@@ -743,7 +743,9 @@ public partial class App : Application
 
         // After a data folder move this run still writes to the old folder until the restart; what it
         // wrote since the copy has to follow, or the new folder would start without it.
-        AppPaths.SyncPendingDataFolder();
+        // The elevated worker writes no files: it must not even touch AppPaths.
+        if (!_isWorker)
+            AppPaths.SyncPendingDataFolder();
 
         _mainViewModel?.DiscardUnstartedSelfUpdate();
 
@@ -763,6 +765,12 @@ public partial class App : Application
 
         // Anything still being counted as a repeat belongs in the file before the process is gone.
         _logging?.Flush();
+
+        // Shutdown(code) only queues the exit, so OnExit runs after OnStartup's report above: this second
+        // line is the one that covers the whole process lifetime.
+        if (_isWorker && Environment.GetCommandLineArgs().Contains(ReportAppPathsTouchArgument))
+            Console.WriteLine($"AppPathsTouched={AppPathsTouchTracker.WasTouched}");
+
         base.OnExit(e);
     }
 
