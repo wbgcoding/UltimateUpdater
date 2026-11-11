@@ -158,6 +158,10 @@ public static class CleanupWorker
             catch (OperationCanceledException)
             {
                 logging.Info($"Cleanup worker stopped at '{target.Id}'.");
+                // Answered like the mismatch path above: without a result line the app reads a stop as
+                // "helper dropped out" and re-runs the target unelevated.
+                if (command.Command == "clean")
+                    Send(writer, jobId, new CleanupWorkerMessage { Type = "result", Id = target.Id, Stopped = true });
                 break;
             }
             catch (Exception ex)
@@ -165,6 +169,8 @@ public static class CleanupWorker
                 // One target failing must never take the session down: the app is waiting for a "done"
                 // and would otherwise sit there for ever.
                 logging.Error($"Cleanup worker failed for '{target.Id}'", ex);
+                if (command.Command == "clean")
+                    Send(writer, jobId, new CleanupWorkerMessage { Type = "result", Id = target.Id, Failed = true });
             }
 
             DrainLog(writer, jobId);
