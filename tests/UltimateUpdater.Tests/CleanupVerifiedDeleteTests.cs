@@ -201,6 +201,66 @@ public class CleanupVerifiedDeleteTests : IDisposable
         Assert.False(VerifiedDelete.ShouldFallBack(32));
     }
 
+    private static string RootFinalPathOf(string root)
+    {
+        var anchor = Path.Combine(root, "anchor.tmp");
+        File.WriteAllText(anchor, "x");
+        using var handle = File.OpenHandle(anchor);
+        return Path.GetDirectoryName(VerifiedDelete.FinalPathOf(handle))!;
+    }
+
+    /// <summary>A name ending in a dot is a different object than the same name without it; normalising the
+    /// path would open the wrong one.</summary>
+    [Fact]
+    public void A_file_named_with_a_trailing_dot_is_deleted_itself_not_its_sibling()
+    {
+        Directory.CreateDirectory(_root);
+        var rootFinal = RootFinalPathOf(_root);
+        var dotted = Path.Combine(_root, "x.");
+        var plain = Path.Combine(_root, "x");
+        File.WriteAllText(@"\\?\" + dotted, "dotted");
+        File.WriteAllText(@"\\?\" + plain, "plain");
+
+        try
+        {
+            var outcome = VerifiedDelete.TryDeleteFile(rootFinal, dotted, out _);
+
+            Assert.Equal(VerifiedDelete.Outcome.Deleted, outcome);
+            Assert.False(File.Exists(@"\\?\" + dotted), "the listed file is still there");
+            Assert.True(File.Exists(@"\\?\" + plain), "the sibling without the dot was deleted instead");
+        }
+        finally
+        {
+            Directory.Delete(@"\\?\" + _root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void A_file_below_a_folder_with_a_trailing_dot_is_deleted_in_that_folder()
+    {
+        Directory.CreateDirectory(_root);
+        var rootFinal = RootFinalPathOf(_root);
+        var dottedDir = Path.Combine(_root, "sub.");
+        var plainDir = Path.Combine(_root, "sub");
+        Directory.CreateDirectory(@"\\?\" + dottedDir);
+        Directory.CreateDirectory(plainDir);
+        File.WriteAllText(@"\\?\" + Path.Combine(dottedDir, "same.dat"), "dotted");
+        File.WriteAllText(Path.Combine(plainDir, "same.dat"), "plain");
+
+        try
+        {
+            var outcome = VerifiedDelete.TryDeleteFile(rootFinal, Path.Combine(dottedDir, "same.dat"), out _);
+
+            Assert.Equal(VerifiedDelete.Outcome.Deleted, outcome);
+            Assert.False(File.Exists(@"\\?\" + Path.Combine(dottedDir, "same.dat")));
+            Assert.True(File.Exists(Path.Combine(plainDir, "same.dat")));
+        }
+        finally
+        {
+            Directory.Delete(@"\\?\" + _root, recursive: true);
+        }
+    }
+
     [Fact]
     public void Inside_root_requires_a_separator_boundary()
     {

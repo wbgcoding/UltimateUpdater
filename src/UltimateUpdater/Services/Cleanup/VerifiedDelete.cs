@@ -313,13 +313,37 @@ internal static class VerifiedDelete
 
     private static string ToExtendedPath(string path)
     {
-        var full = Path.GetFullPath(path);
+        // GetFullPath strips trailing dots and spaces from every segment, so "x." would open "x" (or a
+        // sibling's content). A path that is already clean is used exactly as listed.
+        var full = NeedsNormalizing(path) ? Path.GetFullPath(path) : path;
         if (full.StartsWith(@"\\?\", StringComparison.Ordinal))
             return full;
 
         return full.StartsWith(@"\\", StringComparison.Ordinal)
             ? @"\\?\UNC\" + full[2..]
             : @"\\?\" + full;
+    }
+
+    /// <summary>True unless the path is fully qualified and already in canonical shape (backslashes only, no
+    /// "." or ".." segment, no doubled separator, no NUL), so it can be handed to the OS exactly as listed.</summary>
+    private static bool NeedsNormalizing(string path)
+    {
+        if (!Path.IsPathFullyQualified(path) || path.Contains('/') || path.Contains('\0'))
+            return true;
+
+        var body = path.StartsWith(@"\\?\", StringComparison.Ordinal) ? path[4..]
+            : path.StartsWith(@"\\", StringComparison.Ordinal) ? path[2..]
+            : path;
+        if (body.Contains(@"\\", StringComparison.Ordinal))
+            return true;
+
+        foreach (var segment in body.Split('\\'))
+        {
+            if (segment is "." or "..")
+                return true;
+        }
+
+        return false;
     }
 
     private static Exception ExceptionFor(int error, string path)
