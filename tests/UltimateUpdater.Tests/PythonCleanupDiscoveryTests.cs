@@ -228,6 +228,27 @@ public class PythonCleanupDiscoveryTests : IDisposable
     }
 
     [Fact]
+    public void An_older_interpreter_pip_resolves_to_is_never_offered_when_python_resolves_to_another()
+    {
+        var older = CreateInterpreter("Python312");
+        var newer = CreateInterpreter("Python313");
+        var olderExe = Path.Combine(older, "python.exe");
+        var newerExe = Path.Combine(newer, "python.exe");
+        var pipOnPath = Path.Combine(older, "Scripts", "pip.exe");
+
+        var registry = new FakeRegistry()
+            .AddTag(HkcuRoot, "3.12", olderExe)
+            .AddTag(HkcuRoot, "3.13", newerExe)
+            .AddUninstallEntry(HkcuUninstallRoot, "{python-3.12}", "Python 3.12.5 (64-bit)",
+                uninstallString: olderExe, quietUninstallString: olderExe + " /quiet");
+
+        var found = PythonCleanupDiscovery.DiscoverOldVersions(
+            registry, name => name == "python" ? newerExe : name == "pip" ? pipOnPath : null);
+
+        Assert.Empty(found);
+    }
+
+    [Fact]
     public void The_interpreter_path_resolves_pip_to_via_its_scripts_folder_is_never_offered()
     {
         var older = CreateInterpreter("Python312");

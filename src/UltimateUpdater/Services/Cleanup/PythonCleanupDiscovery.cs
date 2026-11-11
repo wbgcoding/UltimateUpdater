@@ -143,13 +143,13 @@ public static class PythonCleanupDiscovery
     {
         var resolve = resolveOnPath ?? ProcessRunner.Resolve;
         var interpreters = PythonInterpreters.Discover(registry);
-        var pathExe = ResolvePathInterpreter(interpreters, resolve);
+        var pathExes = ResolvePathInterpreters(interpreters, resolve);
 
         var candidates = new List<PythonVersionCandidate>();
 
         foreach (var interpreter in PythonInterpreters.FindOlderVersions(interpreters))
         {
-            if (pathExe is not null && PathsEqual(interpreter.PythonExe, pathExe))
+            if (pathExes.Any(pathExe => PathsEqual(interpreter.PythonExe, pathExe)))
                 continue;
 
             var command = PythonInterpreters.FindUninstallCommand(registry, interpreter);
@@ -372,28 +372,27 @@ public static class PythonCleanupDiscovery
     }
 
     /// <summary>
-    /// The interpreter PATH itself resolves <c>python</c> or <c>pip</c> to, checked both ways: pip's own
+    /// Every interpreter PATH itself resolves <c>python</c> or <c>pip</c> to, checked both ways: pip's own
     /// launcher lives in the interpreter's Scripts folder, never next to python.exe itself, so matching
-    /// python.exe alone would miss a machine where only "pip" is ever actually typed.
+    /// python.exe alone would miss a machine where only "pip" is ever actually typed. Both lookups always
+    /// run: PATH can resolve <c>python</c> to one interpreter and <c>pip</c> to another.
     /// </summary>
-    private static string? ResolvePathInterpreter(
+    private static IReadOnlyList<string> ResolvePathInterpreters(
         IReadOnlyList<PythonInterpreter> interpreters, Func<string, string?> resolve)
     {
+        var found = new List<string>();
+
         var pythonOnPath = resolve("python");
-        var byPython = pythonOnPath is null
-            ? null
-            : interpreters.Select(i => i.PythonExe).FirstOrDefault(exe => PathsEqual(exe, pythonOnPath));
-        if (byPython is not null)
-            return byPython;
+        if (pythonOnPath is not null)
+            found.AddRange(interpreters.Select(i => i.PythonExe).Where(exe => PathsEqual(exe, pythonOnPath)));
 
         var pipOnPath = resolve("pip");
         var pipDirectory = pipOnPath is null ? null : SafeDirectoryName(pipOnPath);
-        if (pipDirectory is null)
-            return null;
+        if (pipDirectory is not null)
+            found.AddRange(interpreters.Select(i => i.PythonExe)
+                .Where(exe => PathsEqual(pipDirectory, Path.Combine(SafeDirectoryName(exe) ?? string.Empty, "Scripts"))));
 
-        return interpreters.Select(i => i.PythonExe)
-            .FirstOrDefault(exe =>
-                PathsEqual(pipDirectory, Path.Combine(SafeDirectoryName(exe) ?? string.Empty, "Scripts")));
+        return found;
     }
 
     private static string? SafeDirectoryName(string path)
