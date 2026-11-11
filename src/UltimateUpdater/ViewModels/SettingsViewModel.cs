@@ -805,6 +805,10 @@ public partial class SettingsViewModel : ObservableObject
             return;
 
         var picked = dialog.FolderName;
+
+        // Only a subfolder this move creates may be removed again if a later step fails. Read before the
+        // validation, which creates the subfolder (only its probe file is removed again).
+        var createdTarget = !Directory.Exists(AppPaths.EffectiveDataFolderTarget(picked));
         var rejection = AppPaths.ValidateNewDataFolder(picked);
         if (rejection != AppPaths.DataFolderRejection.None)
         {
@@ -815,9 +819,6 @@ public partial class SettingsViewModel : ObservableObject
         // The destination is always the dedicated subfolder, never the picked folder itself.
         var effectiveTarget = AppPaths.EffectiveDataFolderTarget(picked);
         var oldFolder = AppPaths.DataDirectory;
-
-        // Only a subfolder this move creates may be removed again if a later step fails.
-        var createdTarget = !Directory.Exists(effectiveTarget);
 
         // The copy covers logs, caches, history and backups and can take a while on a slow drive or a
         // network share, so it runs off the UI thread; the command stays disabled until it is done.
