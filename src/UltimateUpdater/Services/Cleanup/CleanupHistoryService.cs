@@ -144,7 +144,12 @@ public sealed class CleanupHistoryService
 
         var entries = JsonSerializer.Deserialize<List<CleanupHistoryEntry>>(text, JsonOptions);
 
-        return entries?.OrderByDescending(e => e.Timestamp).ToList() ?? [];
+        // A file that parses can still hold a null element or a null area list (hand-edited, half restored).
+        return entries?
+            .Where(e => e is not null)
+            .Select(e => { e.Areas ??= []; return e; })
+            .OrderByDescending(e => e.Timestamp)
+            .ToList() ?? [];
     }
 
     /// <summary>

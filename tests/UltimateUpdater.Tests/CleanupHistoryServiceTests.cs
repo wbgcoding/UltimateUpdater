@@ -27,6 +27,21 @@ public class CleanupHistoryServiceTests
     }
 
     [Fact]
+    public void A_null_element_and_a_null_area_list_do_not_break_load_or_append()
+    {
+        var path = TempHistoryPath();
+        File.WriteAllText(path, "[null, {\"timestamp\":\"2026-01-01T00:00:00+00:00\",\"areas\":null}]");
+        var service = new CleanupHistoryService(new LoggingService(), path);
+
+        var loaded = service.Load();
+
+        Assert.Single(loaded);
+        Assert.Empty(loaded[0].Areas);
+        service.Append(Entry(DateTimeOffset.UtcNow));
+        Assert.Equal(2, service.Load().Count);
+    }
+
+    [Fact]
     public void Append_writes_the_entry_to_disk_and_a_fresh_read_sees_it()
     {
         var path = TempHistoryPath();
