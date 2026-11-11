@@ -35,14 +35,17 @@ public static class CleanupEntryClassifier
 
         if (sampleExtensions is { Count: > 0 })
         {
-            if (sampleExtensions.Any(ext => ext is ".dmp" or ".mdmp"))
+            if (sampleExtensions.Any(ext => IsExtension(ext, ".dmp") || IsExtension(ext, ".mdmp")))
                 return CleanupEntryType.CrashReports;
-            if (sampleExtensions.All(ext => ext is ".log" or ".txt"))
+            if (sampleExtensions.All(ext => IsExtension(ext, ".log") || IsExtension(ext, ".txt")))
                 return CleanupEntryType.Logs;
         }
 
         return CleanupEntryType.Other;
     }
+
+    private static bool IsExtension(string ext, string expected) =>
+        ext.Equals(expected, StringComparison.OrdinalIgnoreCase);
 
     private static bool ContainsAny(string name, string[] hints) =>
         hints.Any(hint => name.Contains(hint, StringComparison.OrdinalIgnoreCase));

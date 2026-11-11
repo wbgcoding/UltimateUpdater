@@ -26,6 +26,13 @@ public class CleanupEntryClassifierTests
         Assert.Equal(CleanupEntryType.CrashReports, CleanupEntryClassifier.Classify(@"C:\ProgramData\Acme\SomeApp", [".dmp", ".ini"]));
 
     [Fact]
+    public void The_extension_fallback_ignores_case()
+    {
+        Assert.Equal(CleanupEntryType.CrashReports, CleanupEntryClassifier.Classify(@"C:\x\Stuff", [".DMP"]));
+        Assert.Equal(CleanupEntryType.Logs, CleanupEntryClassifier.Classify(@"C:\x\Stuff", [".LOG", ".txt"]));
+    }
+
+    [Fact]
     public void An_unindicative_name_with_mixed_extensions_and_no_dump_is_Other() =>
         Assert.Equal(CleanupEntryType.Other, CleanupEntryClassifier.Classify(@"C:\ProgramData\Acme\SomeApp", [".bin", ".dat"]));
 
