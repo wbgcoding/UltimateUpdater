@@ -109,7 +109,8 @@ public sealed class EnrichmentCache
             return false;
 
         var age = DateTimeOffset.UtcNow - DateTimeOffset.FromUnixTimeSeconds(entry.FetchedAtUnix);
-        if (age > Ttl)
+        // A negative age is a fetch stamped by a clock that was ahead: it must not stay fresh until then.
+        if (age < TimeSpan.Zero || age > Ttl)
         {
             _entries.TryRemove(key, out _);
             _dirty = true;
@@ -219,7 +220,11 @@ public sealed class EnrichmentCache
             var now = DateTimeOffset.UtcNow;
             foreach (var (key, entry) in loaded)
             {
-                if (entry is not null && now - DateTimeOffset.FromUnixTimeSeconds(entry.FetchedAtUnix) <= Ttl)
+                if (entry is null)
+                    continue;
+
+                var age = now - DateTimeOffset.FromUnixTimeSeconds(entry.FetchedAtUnix);
+                if (age >= TimeSpan.Zero && age <= Ttl)
                     _entries[key] = entry;
             }
         }

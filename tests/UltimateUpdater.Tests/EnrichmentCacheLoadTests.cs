@@ -47,6 +47,21 @@ public class EnrichmentCacheLoadTests : IDisposable
         Assert.True(cache.TryGet("winget:a:1", out _));
     }
 
+    /// <summary>An entry stamped in the future (the clock was ahead when it was fetched) must not stay fresh
+    /// until the clock catches up with it.</summary>
+    [Fact]
+    public async Task An_entry_fetched_in_the_future_is_not_loaded_as_fresh()
+    {
+        var path = Path.Combine(_folder, "enrichment-cache.json");
+        var future = DateTimeOffset.UtcNow.AddDays(30).ToUnixTimeSeconds();
+        File.WriteAllText(path, "{\"winget:a:1\":{\"size\":7,\"fetchedAtUnix\":" + future + "}}");
+
+        var cache = new EnrichmentCache(new LoggingService(), path);
+        await cache.LoadAsync();
+
+        Assert.False(cache.TryGet("winget:a:1", out _));
+    }
+
     [Fact]
     public void A_lookup_before_the_load_was_asked_for_still_sees_the_file()
     {
