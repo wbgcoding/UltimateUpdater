@@ -165,6 +165,10 @@ public static class CleanupWorker
                 // One target failing must never take the session down: the app is waiting for a "done"
                 // and would otherwise sit there for ever.
                 logging.Error($"Cleanup worker failed for '{target.Id}'", ex);
+                // Answered like the mismatch path above: without a result line the app reads this as "helper
+                // dropped out" and re-runs the target unelevated (or shows an admin-only one as needing admin).
+                if (command.Command == "clean")
+                    Send(writer, jobId, new CleanupWorkerMessage { Type = "result", Id = target.Id, Failed = true });
             }
 
             DrainLog(writer, jobId);
