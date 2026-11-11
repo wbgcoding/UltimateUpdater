@@ -21,6 +21,26 @@ public class ChangelogFormatterTests
     }
 
     [Fact]
+    public void Strip_never_leaves_a_lone_surrogate_where_the_output_cap_cuts()
+    {
+        var result = ChangelogFormatter.Strip(new string('a', 19_999) + "\U0001F600" + "tail");
+
+        Assert.Equal("…", result[^1].ToString());
+        Assert.False(char.IsHighSurrogate(result[^2]));
+        Assert.Equal(result, System.Text.Encoding.UTF8.GetString(System.Text.Encoding.UTF8.GetBytes(result)));
+    }
+
+    [Fact]
+    public void Strip_never_leaves_a_lone_surrogate_where_the_input_cap_cuts()
+    {
+        // The padding is dropped as control characters, so only the input cap (not the output cap) can cut the emoji.
+        var result = ChangelogFormatter.Strip("head" + new string('\u0001', 79_995) + "\U0001F600" + "tail");
+
+        Assert.Equal("head", result);
+        Assert.Equal(result, System.Text.Encoding.UTF8.GetString(System.Text.Encoding.UTF8.GetBytes(result)));
+    }
+
+    [Fact]
     public void Strip_turns_bullets_into_a_plain_marker()
     {
         var result = ChangelogFormatter.Strip("- first\n* second\n+ third");

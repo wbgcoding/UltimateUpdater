@@ -40,7 +40,7 @@ public static class ChangelogFormatter
 
         // Cut well before the passes below: the result is capped anyway, and nothing past this point of a
         // release body could still reach it.
-        var text = markdown.Length > MaxInputLength ? markdown[..MaxInputLength] : markdown;
+        var text = markdown.Length > MaxInputLength ? Cut(markdown, MaxInputLength) : markdown;
         text = text.Replace("\r\n", "\n");
         text = ControlCharacters.Replace(text, string.Empty);
         text = CodeFence.Replace(text, string.Empty);
@@ -60,6 +60,11 @@ public static class ChangelogFormatter
         text = ExtraBlankLines.Replace(text, "\n\n");
         text = text.Trim();
 
-        return text.Length > MaxLength ? text[..MaxLength].TrimEnd() + "…" : text;
+        return text.Length > MaxLength ? Cut(text, MaxLength).TrimEnd() + "…" : text;
     }
+
+    /// <summary>The first <paramref name="length"/> chars, stepping back one when the cut would split a
+    /// surrogate pair (an emoji) and leave a lone high surrogate behind.</summary>
+    private static string Cut(string text, int length) =>
+        char.IsHighSurrogate(text[length - 1]) ? text[..(length - 1)] : text[..length];
 }
