@@ -582,7 +582,13 @@ public static class AppPaths
             return DataFolderRejection.NotWritable;
         }
 
-        if (Cleanup.CleanupSafety.AncestryLeadsThroughLink(full))
+        // The copy/pointer destination is always a dedicated subfolder, never the picked
+        // folder itself, so a folder holding the user's own unrelated files is never touched.
+        var effective = EffectiveDataFolderTarget(full);
+
+        // The walk covers the dedicated subfolder too (it skips a missing leaf): that is the folder
+        // actually written, and it may already exist as a junction.
+        if (Cleanup.CleanupSafety.AncestryLeadsThroughLink(effective))
             return DataFolderRejection.Link;
 
         if (IsUnderAny(full, SystemFolders))
@@ -595,10 +601,6 @@ public static class AppPaths
         // heuristic, reused rather than duplicated) is refused outright, same as %TEMP% itself.
         if (IsUnder(full, tempPath) || Cleanup.CleanupSafety.LooksLikeTempOrCacheLocation(full))
             return DataFolderRejection.TempOrCache;
-
-        // The copy/pointer destination is always a dedicated subfolder, never the picked
-        // folder itself, so a folder holding the user's own unrelated files is never touched.
-        var effective = EffectiveDataFolderTarget(full);
 
         // Equal to, inside, or an ancestor of the CURRENT data folder would otherwise let
         // CopyRecursive copy the folder into itself (or write a pointer that points at itself).

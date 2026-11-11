@@ -101,6 +101,53 @@ public class DataFolderTests
     }
 
     [Fact]
+    public void A_dedicated_subfolder_that_is_a_junction_is_rejected()
+    {
+        var picked = NewTempDir("picked");
+        var outside = NewTempDir("junction-outside");
+        var link = AppPaths.EffectiveDataFolderTarget(picked);
+        CreateJunction(link, outside);
+
+        try
+        {
+            Assert.Equal(
+                AppPaths.DataFolderRejection.Link,
+                AppPaths.ValidateNewDataFolder(
+                    picked, isInstalled: false, baseDirectory: Path.GetTempPath(),
+                    currentDataDirectory: DummyCurrentDataDirectory, tempPath: DummyTempPath));
+            Assert.Empty(Directory.EnumerateFileSystemEntries(outside));
+        }
+        finally
+        {
+            Directory.Delete(link);
+            Directory.Delete(outside, recursive: true);
+            Directory.Delete(picked, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void Validation_creates_a_previously_missing_dedicated_subfolder()
+    {
+        var picked = NewTempDir("precondition");
+        var effective = AppPaths.EffectiveDataFolderTarget(picked);
+
+        try
+        {
+            Assert.False(Directory.Exists(effective));
+            Assert.Equal(
+                AppPaths.DataFolderRejection.None,
+                AppPaths.ValidateNewDataFolder(
+                    picked, isInstalled: false, baseDirectory: Path.GetTempPath(),
+                    currentDataDirectory: DummyCurrentDataDirectory, tempPath: DummyTempPath));
+            Assert.True(Directory.Exists(effective));
+        }
+        finally
+        {
+            Directory.Delete(picked, recursive: true);
+        }
+    }
+
+    [Fact]
     public void A_windows_system_folder_is_rejected()
     {
         var windowsFolder = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
