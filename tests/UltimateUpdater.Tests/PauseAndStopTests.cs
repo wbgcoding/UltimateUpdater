@@ -152,6 +152,28 @@ public class PauseAndStopTests
         Assert.True(write < attach, "handle?.Attach runs before the job envelope is written.");
     }
 
+    /// <summary>
+    /// The session is published (generation, then its end signal) before IsRunning flips: a caller that
+    /// sees IsRunning true in the window between would capture the previous session's already completed
+    /// end signal, or a stale generation, and be told a healthy new session failed. Asserted on the source
+    /// text for the real start, which needs a real elevated worker.
+    /// </summary>
+    [Fact]
+    public void The_elevated_session_is_published_before_it_is_announced_as_running()
+    {
+        var source = File.ReadAllText(FindSourceFile("Services", "ElevatedHost.cs"));
+        var start = source[source.IndexOf("private async Task<bool> StartAsync(", StringComparison.Ordinal)..];
+
+        var generation = start.IndexOf("++_generation", StringComparison.Ordinal);
+        var ended = start.IndexOf("_sessionEnded = sessionEnded", StringComparison.Ordinal);
+        var running = start.IndexOf("SetRunning(true)", StringComparison.Ordinal);
+        var pump = start.IndexOf("_pump = Task.Run", StringComparison.Ordinal);
+
+        Assert.True(generation >= 0 && ended >= 0 && running >= 0 && pump >= 0, "StartAsync changed shape.");
+        Assert.True(generation < running && ended < running, "SetRunning(true) runs before the session is published.");
+        Assert.True(running < pump, "the pump starts before IsRunning is true.");
+    }
+
     private static string FindSourceFile(params string[] relativeParts)
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);

@@ -37,6 +37,47 @@ public class ElevatedHostPumpTests
         Assert.False(host.IsRunning);
     }
 
+    /// <summary>A listener that submits a job the moment the helper is announced as running must be tied
+    /// to the NEW session, not to the previous one's already finished end signal (which answered "failed"
+    /// at once while the new worker was healthy).</summary>
+    [Fact]
+    public async Task A_job_submitted_from_the_running_notification_belongs_to_the_new_session()
+    {
+        var host = new ElevatedHost(new LoggingService());
+        using var firstToApp = new AnonymousPipeServerStream(PipeDirection.In);
+        using var firstEnd = new AnonymousPipeClientStream(PipeDirection.Out, firstToApp.ClientSafePipeHandle);
+        host.AttachSessionForTest(
+            new StreamReader(firstToApp, Encoding.UTF8),
+            new StreamWriter(new MemoryStream(), new UTF8Encoding(false)) { AutoFlush = true });
+
+        firstEnd.Dispose();
+        for (var i = 0; i < 100 && host.IsRunning; i++)
+            await Task.Delay(50);
+        Assert.False(host.IsRunning, "the first session should have ended");
+
+        using var secondToApp = new AnonymousPipeServerStream(PipeDirection.In);
+        using var secondEnd = new AnonymousPipeClientStream(PipeDirection.Out, secondToApp.ClientSafePipeHandle);
+        Task<bool>? run = null;
+        host.StateChanged += () =>
+        {
+            if (host.IsRunning)
+                run = host.RunAsync("scan", new { }, _ => true, CancellationToken.None, allowStart: false);
+        };
+
+        host.AttachSessionForTest(
+            new StreamReader(secondToApp, Encoding.UTF8),
+            new StreamWriter(new MemoryStream(), new UTF8Encoding(false)) { AutoFlush = true });
+
+        Assert.NotNull(run);
+        await Task.Delay(300);
+        Assert.False(run.IsCompleted, "the job was answered against the previous session's end signal");
+
+        secondEnd.Dispose();
+        var finished = await Task.WhenAny(run, Task.Delay(TimeSpan.FromSeconds(5)));
+        Assert.Same(run, finished);
+        Assert.False(await run);
+    }
+
     /// <summary>A job that must never raise a prompt checks the helper is up and then goes straight on;
     /// asking the start sequence in between would launch the helper if it ended in that instant.</summary>
     [Fact]

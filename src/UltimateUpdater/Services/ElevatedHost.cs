@@ -290,10 +290,10 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     {
         _reader = reader;
         _writer = writer;
-        SetRunning(true);
         var generation = ++_generation;
         var sessionEnded = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _sessionEnded = sessionEnded;
+        SetRunning(true);
         _pump = Task.Run(() => PumpAsync(generation, sessionEnded));
     }
 
@@ -408,10 +408,12 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
             _worker = worker;
             _reader = new StreamReader(server, Encoding.UTF8, detectEncodingFromByteOrderMarks: false, leaveOpen: true);
             _writer = new StreamWriter(server, new UTF8Encoding(false)) { AutoFlush = true };
-            SetRunning(true);
             var generation = ++_generation;
             var sessionEnded = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             _sessionEnded = sessionEnded;
+            // Announced only once the session is fully published: a caller that sees IsRunning (or a
+            // StateChanged listener that calls RunAsync) must capture THIS generation and THIS sessionEnded.
+            SetRunning(true);
             _pump = Task.Run(() => PumpAsync(generation, sessionEnded));
             logging.Info("Elevated helper started; further admin work needs no second prompt.");
             return true;
