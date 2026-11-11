@@ -1081,9 +1081,14 @@ public static partial class RegistryBackupService
             return Path.Combine(backupFolder, $"{FilePrefix}{date} {time} ({n}).reg");
         }
 
+        // The plain name reads as 00:00 (the oldest of its day), so it is only handed out while no backup of
+        // that date exists at all; after pruning removed the day's plain file it would sort below newer ones.
         var basePath = Path.Combine(backupFolder, $"{FilePrefix}{date}.reg");
-        if (!File.Exists(basePath))
+        if (!Directory.Exists(backupFolder)
+            || !Directory.EnumerateFiles(backupFolder, $"{FilePrefix}{date}*.reg").Any())
+        {
             return basePath;
+        }
 
         var timeOnly = moment.ToString("HH-mm", CultureInfo.InvariantCulture);
         return Path.Combine(backupFolder, $"{FilePrefix}{date} {timeOnly}.reg");

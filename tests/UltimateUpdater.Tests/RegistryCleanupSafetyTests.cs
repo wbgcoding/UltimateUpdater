@@ -264,6 +264,25 @@ public class RegistryBackupServiceTests
     }
 
     [Fact]
+    public void A_later_backup_does_not_reuse_the_plain_name_once_a_timed_one_of_the_day_exists()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), $"wu-regbackup-test-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(folder);
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, "ultimate updater registry backup 31.07.2026 09-00.reg"), "x");
+
+            var path = RegistryBackupService.BuildBackupPath(folder, new DateTime(2026, 7, 31, 11, 0, 0));
+
+            Assert.EndsWith("ultimate updater registry backup 31.07.2026 11-00.reg", path);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [Fact]
     public void A_same_day_rerun_gets_a_time_suffix_instead_of_overwriting()
     {
         var folder = Path.Combine(Path.GetTempPath(), $"wu-regbackup-test-{Guid.NewGuid():N}");
