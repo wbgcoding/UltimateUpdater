@@ -327,7 +327,7 @@ public sealed class SetupApiDriverInventoryProvider : IDriverInventoryProvider
     private const int DEVPROP_TYPE_FILETIME = 0x00000010;
 
     private const uint DICS_FLAG_GLOBAL = 0x00000001;
-    private const uint DIREG_DRV = 0x00000001;
+    private const uint DIREG_DRV = 0x00000002;
     private const uint KEY_READ = 0x00020019;
     private static readonly IntPtr InvalidHandleValue = new(-1);
 
