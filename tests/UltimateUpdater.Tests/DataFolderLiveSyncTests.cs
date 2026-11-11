@@ -172,6 +172,28 @@ public class DataFolderLiveSyncTests : IDisposable
         }
     }
 
+    [Fact]
+    public void A_file_symlink_in_the_new_folder_is_not_written_through()
+    {
+        var outsideFile = Path.Combine(_root, "outside.txt");
+        File.WriteAllText(outsideFile, "mine");
+        File.WriteAllText(Path.Combine(_source, "history.jsonl"), "new");
+        var link = Path.Combine(_destination, "history.jsonl");
+        try
+        {
+            File.CreateSymbolicLink(link, outsideFile);
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            // A symlink needs developer mode or elevation; nothing to prove without one.
+            return;
+        }
+
+        Assert.False(AppPaths.SyncLiveData(_source, _destination, includeSettings: false));
+
+        Assert.Equal("mine", File.ReadAllText(outsideFile));
+    }
+
     private static void CreateJunction(string link, string target)
     {
         using var mklink = Process.Start(new ProcessStartInfo

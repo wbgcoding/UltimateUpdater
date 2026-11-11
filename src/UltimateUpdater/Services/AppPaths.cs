@@ -379,7 +379,7 @@ public static class AppPaths
                 }
                 else if (File.Exists(from))
                 {
-                    if (IsReparsePoint(from))
+                    if (IsReparsePoint(from) || ClassifyEntry(to) == EntryKind.Link)
                         return false;
 
                     File.Copy(from, to, overwrite: true);
