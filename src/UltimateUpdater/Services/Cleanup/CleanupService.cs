@@ -1412,7 +1412,7 @@ public class CleanupService(LoggingService logging)
         {
             return drive.VolumeLabel;
         }
-        catch (IOException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             return null;
         }
