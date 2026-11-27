@@ -7,8 +7,8 @@ using static UltimateUpdater.Tests.UninstallerViewModelTests;
 namespace UltimateUpdater.Tests;
 
 /// <summary>
-/// Opening the uninstaller: the saved rows first (greyed, with a note), the cheap recheck, then the full read merged into
-/// the same row objects, so a tick and the scroll position survive. Plus the cache being written after a read and a run.
+/// Opening the uninstaller: the saved rows first (tickable, with a note; the run waits), the cheap recheck, then the full
+/// read merged into the same row objects, so a tick and the scroll position survive. Plus the cache being written after a read and a run.
 /// </summary>
 [Collection("UiLanguage")]
 public class UninstallPreviewViewModelTests
@@ -51,7 +51,7 @@ public class UninstallPreviewViewModelTests
     }
 
     [Fact]
-    public async Task Saved_rows_show_at_once_greyed_with_the_note_until_the_recheck_confirms_them()
+    public async Task Saved_rows_show_at_once_and_can_be_ticked_but_the_run_waits_for_the_full_read()
     {
         var recheck = new TaskCompletionSource();
         var read = new TaskCompletionSource();
@@ -66,25 +66,54 @@ public class UninstallPreviewViewModelTests
         Assert.True(vm.HasPreviewNote);
         Assert.False(vm.ShowsLoadingText);
         Assert.Equal("As of " + SavedAt.LocalDateTime.ToString("g", CultureInfo.CurrentCulture) + ", updating", vm.PreviewNote);
-        Assert.All(vm.AllRows, row => Assert.False(row.Selectable));
+        Assert.Equal(vm.PreviewNote, vm.StatusText);
+        Assert.All(vm.AllRows, row => Assert.True(row.Selectable));
 
+        // The user can choose at once; the button waits and says why.
         Row(vm, "A").IsSelected = true;
-        Assert.False(Row(vm, "A").IsSelected);
+        Row(vm, "Gone").IsSelected = true;
+        Assert.Equal(2, vm.SelectedCount);
+        Assert.False(vm.CanUninstall);
+        Assert.False(vm.UninstallSelectedCommand.CanExecute(null));
+        Assert.True(vm.ShowsWaitingForList);
 
-        // The recheck only proves a row is not gone: the rows stay greyed (and refuse a tick) until the full read merged.
+        // The recheck drops the row that is gone, its tick with it, and the note names it.
         recheck.SetResult();
         await WaitUntilAsync(() => vm.AllRows.Count == 2);
-        Assert.All(vm.AllRows, row => Assert.False(row.Selectable));
-        Row(vm, "A").IsSelected = true;
-        Assert.False(Row(vm, "A").IsSelected);
-        Assert.True(vm.HasPreviewNote);
+        Assert.Equal(1, vm.SelectedCount);
+        Assert.Contains("Gone", vm.SelectionNote);
+        Assert.False(vm.CanUninstall);
 
         read.SetResult();
         await open.WaitAsync(Patience);
-        Assert.All(vm.AllRows, row => Assert.True(row.Selectable));
+        Assert.True(Row(vm, "A").IsSelected);
+        Assert.True(vm.CanUninstall);
+        Assert.False(vm.ShowsWaitingForList);
         Assert.False(vm.HasPreviewNote);
+        Assert.False(vm.HasStatusText);
         Assert.False(vm.IsLoading);
         Assert.Single(backend.Saved);
+    }
+
+    [Fact]
+    public async Task A_ticked_saved_row_that_the_full_read_no_longer_lists_is_unticked_and_named()
+    {
+        var read = new TaskCompletionSource();
+        var (vm, backend) = Open([Listing("A"), Listing("Vanished")], Listing("A"));
+        backend.ListGate = read.Task;
+        var open = vm.OpenAsync();
+        Row(vm, "Vanished").IsSelected = true;
+        Row(vm, "A").IsSelected = true;
+
+        read.SetResult();
+        await open.WaitAsync(Patience);
+
+        Assert.Equal(["A"], vm.SelectedRows.Select(row => row.Name));
+        Assert.Equal("No longer selected, as it is gone or can no longer be removed: Vanished", vm.SelectionNote);
+
+        // The next choice of the user clears the note.
+        vm.ClickRow(Row(vm, "A"), vm.ActiveSection.Rows, extendRange: false);
+        Assert.False(vm.HasSelectionNote);
     }
 
     [Fact]
@@ -121,11 +150,11 @@ public class UninstallPreviewViewModelTests
         var open = vm.OpenAsync();
 
         Assert.Equal(["A"], vm.AllRows.Select(row => row.Name));
-        Assert.False(Row(vm, "A").Selectable);
+        Assert.False(Row(vm, "A").IsVerified);
 
         read.SetResult();
         await open.WaitAsync(Patience);
-        Assert.True(Row(vm, "A").Selectable);
+        Assert.True(Row(vm, "A").IsVerified);
     }
 
     [Fact]

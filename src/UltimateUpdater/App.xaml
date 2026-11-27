@@ -287,6 +287,10 @@
             <Style x:Key="DangerButtonLabel" TargetType="TextBlock">
                 <Setter Property="Foreground" Value="White"/>
                 <Style.Triggers>
+                    <!-- A disabled danger button gets the neutral disabled fill: white text would vanish on it in the light theme. -->
+                    <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=ui:Button}}" Value="False">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}"/>
+                    </DataTrigger>
                     <DataTrigger Binding="{Binding Path=(SystemParameters.HighContrast), Mode=OneWay}" Value="True">
                         <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
                     </DataTrigger>
@@ -295,6 +299,10 @@
             <Style x:Key="DangerButtonIcon" TargetType="ui:SymbolIcon">
                 <Setter Property="Foreground" Value="White"/>
                 <Style.Triggers>
+                    <!-- A disabled danger button gets the neutral disabled fill: white text would vanish on it in the light theme. -->
+                    <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=ui:Button}}" Value="False">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}"/>
+                    </DataTrigger>
                     <DataTrigger Binding="{Binding Path=(SystemParameters.HighContrast), Mode=OneWay}" Value="True">
                         <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
                     </DataTrigger>

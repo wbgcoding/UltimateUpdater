@@ -32,6 +32,9 @@ public sealed partial class UninstallerViewModel
 
     public bool HasSuggestions => Suggestions.Count > 0;
 
+    /// <summary>The card shows on the programs tab, where its entries live.</summary>
+    public bool ShowsSuggestions => HasSuggestions && ActiveSection.Kind == UninstallSection.Programs;
+
     public string SuggestionsTitle => $"{Loc["UninstallerSuggestTitle"]} ({Suggestions.Count})";
 
     /// <summary>Whether the card shows its lines; the header stays either way.</summary>
@@ -110,6 +113,7 @@ public sealed partial class UninstallerViewModel
         }
 
         OnPropertyChanged(nameof(HasSuggestions));
+        OnPropertyChanged(nameof(ShowsSuggestions));
         OnPropertyChanged(nameof(SuggestionsTitle));
     }
 
@@ -144,13 +148,17 @@ public sealed partial class UninstallerViewModel
         RebuildSuggestions();
     }
 
-    /// <summary>Opens the sections the rows are in, asks the window to scroll to them and flashes them when asked.</summary>
+    /// <summary>Switches to the tab of the first row (clearing a search that hides the rows), asks the window to scroll to them and flashes them when asked.</summary>
     private void Reveal(IReadOnlyList<UninstallRowViewModel> rows, bool highlight)
     {
-        foreach (var row in rows)
+        if (rows.Count == 0)
+            return;
+
+        if (Sections.FirstOrDefault(section => section.Kind == SectionOf(rows[0])) is { } section)
         {
-            if (Sections.FirstOrDefault(section => section.Kind == SectionOf(row)) is { } section)
-                section.IsExpanded = true;
+            ActiveSection = section;
+            if (rows.Any(row => !section.Rows.Contains(row)) && SearchText.Length > 0)
+                SearchText = string.Empty;
         }
 
         _highlightCts?.Cancel();

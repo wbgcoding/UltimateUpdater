@@ -2578,14 +2578,14 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
     <value>Programme suchen…</value>
   </data>
-  <data name="UninstallerSelectAll" xml:space="preserve">
-    <value>Alle auswählen</value>
-  </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Auswahl aufheben</value>
   </data>
   <data name="UninstallerRefresh" xml:space="preserve">
     <value>Neu prüfen</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Liste neu einlesen (F5)</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} ausgewählt</value>
@@ -2631,6 +2631,33 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="UninstallerButton" xml:space="preserve">
     <value>Ausgewählte deinstallieren</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Nicht entfernbare ausblenden ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Hier lässt sich nichts entfernen, darum blendet der Filter alle Einträge aus.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Trotzdem anzeigen</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>In anderen Bereichen gibt es Treffer:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>Nicht mehr ausgewählt, weil nicht mehr vorhanden oder nicht mehr entfernbar: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>Die Liste wird noch geprüft, danach lässt sich deinstallieren.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Deinstallieren ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Alle angezeigten auswählen (riskante bleiben abgewählt)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} ausgewählt · {1}</value>
   </data>
   <data name="UninstallerConfirm" xml:space="preserve">
     <value>{0} Einträge deinstallieren? Programme ohne stillen Modus zeigen ihr eigenes Fenster.</value>
@@ -2796,9 +2823,6 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="SettingsCleanupReminderDesc" xml:space="preserve">
     <value>Zeigt im Hauptfenster einen Hinweis, wenn die letzte Bereinigung lange zurückliegt.</value>
-  </data>
-  <data name="UninstallerUnavailableChecking" xml:space="preserve">
-    <value>Es wird noch geprüft, ob dieser Eintrag installiert ist</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Für diesen Eintrag gibt es keinen automatischen Weg zum Entfernen</value>

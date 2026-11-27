@@ -38,44 +38,35 @@ public partial class UninstallerWindow
         Closed += (_, _) => viewModel.RowsRevealRequested -= OnRowsReveal;
 
         DialogKeyboard.CloseOnEscape(this);
+        PreviewKeyDown += OnWindowKeyDown;
     }
 
-    /// <summary>A suggestion's button asked to see rows: scroll the first one into view once the section that holds it has opened and laid out.</summary>
+    /// <summary>Ctrl+F puts the cursor in the search box, from anywhere in the window.</summary>
+    private void OnWindowKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            SearchBox.Focus();
+            SearchBox.SelectAll();
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>A suggestion's button asked to see rows: the view model already switched to their tab; scroll the first one into view once the list has laid out.</summary>
     private void OnRowsReveal(IReadOnlyList<UninstallRowViewModel> rows)
     {
         Dispatcher.InvokeAsync(
             () =>
             {
-                foreach (var row in rows)
-                {
-                    if (FindContainer(this, row) is { } item)
-                    {
-                        item.BringIntoView();
-                        return;
-                    }
-                }
+                if (rows.FirstOrDefault(row => RowList.Items.Contains(row)) is { } first)
+                    RowList.ScrollIntoView(first);
             },
             System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
-    private static ListBoxItem? FindContainer(DependencyObject parent, UninstallRowViewModel row)
-    {
-        for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(parent); i++)
-        {
-            var child = System.Windows.Media.VisualTreeHelper.GetChild(parent, i);
-            if (child is System.Windows.Controls.ListBox list && list.ItemContainerGenerator.ContainerFromItem(row) is ListBoxItem item)
-                return item;
-
-            if (FindContainer(child, row) is { } found)
-                return found;
-        }
-
-        return null;
-    }
-
     /// <summary>
     /// A left click anywhere on a row (the box, the name, the empty space) toggles its tick; Shift+click ticks the range
-    /// from the last click. Left unhandled, so the list still highlights the row for Space and Ctrl/Shift selection.
+    /// from the last click. Left unhandled, so the list still moves its keyboard focus to the row for Space.
     /// </summary>
     private void OnRowListMouseDown(object sender, MouseButtonEventArgs e)
     {
@@ -89,13 +80,27 @@ public partial class UninstallerWindow
         _viewModel.ClickRow(row, list.Items.OfType<UninstallRowViewModel>().ToList(), (Keyboard.Modifiers & ModifierKeys.Shift) != 0);
     }
 
-    /// <summary>Space ticks or unticks the highlighted rows together (one row: like its own checkbox).</summary>
+    /// <summary>Space ticks or unticks the focused row; Ctrl+A works like the header box.</summary>
     private void OnRowListKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {
-        if (e.Key != Key.Space || sender is not System.Windows.Controls.ListBox list)
+        if (sender is not System.Windows.Controls.ListBox list)
             return;
 
-        _viewModel.ToggleRows(list.SelectedItems.OfType<UninstallRowViewModel>().ToList());
+        if (e.Key == Key.A && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            _viewModel.SelectAllCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
+
+        if (e.Key != Key.Space)
+            return;
+
+        var focused = (Keyboard.FocusedElement as FrameworkElement)?.DataContext as UninstallRowViewModel
+                      ?? list.SelectedItem as UninstallRowViewModel;
+        if (focused is not null)
+            _viewModel.ToggleRows([focused]);
+
         e.Handled = true;
     }
 }

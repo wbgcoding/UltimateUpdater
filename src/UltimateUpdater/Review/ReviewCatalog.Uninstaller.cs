@@ -66,11 +66,20 @@ internal static partial class ReviewCatalog
         Listing("7-Zip", size: 5_600_000, version: "24.09", publisher: "Igor Pavlov"),
     ];
 
+    /// <summary>A full machine: a few hundred programs, for the scroll and the virtualized list.</summary>
+    private static IReadOnlyList<UninstallListing> UninstallerManyPrograms() =>
+    [
+        .. UninstallerInventory(),
+        .. Enumerable.Range(1, 300).Select(index => Listing(
+            $"Program {index:D3}", size: index * 7_300_000L, version: $"{index % 9}.{index % 7}.{index}", publisher: index % 3 == 0 ? "Contoso" : "Fabrikam",
+            runnable: index % 25 != 0, level: index % 11 == 0 ? CleanupRiskLevel.Considered : CleanupRiskLevel.Safe)),
+    ];
+
     private static void AddUninstaller(List<ReviewSurface> list)
     {
         Add(list, "uninstaller.lookalike", UninstallerArea, "Uninstaller with two same-named games from different launchers and a Steam game with an empty folder", s =>
         {
-            var viewModel = s.NewUninstallerViewModel(UninstallerLookalikes(), expandAll: true);
+            var viewModel = s.NewUninstallerViewModel(UninstallerLookalikes(), showUnavailable: false);
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
@@ -83,26 +92,41 @@ internal static partial class ReviewCatalog
             ];
             var viewModel = s.NewUninstallerViewModel(
                 listings,
-                expandAll: false,
+                showUnavailable: false,
                 (entries, _) => entries.Where(entry => entry.Name == "Old Game Collection").ToDictionary(entry => entry.Key, _ => DateTime.UtcNow.AddDays(-420)));
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
-        Add(list, "uninstaller.default", UninstallerArea, "Uninstaller as it opens: programs section open, others collapsed", s =>
+        Add(list, "uninstaller.default", UninstallerArea, "Uninstaller as it opens: programs tab, entries that cannot be removed hidden", s =>
         {
-            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), expandAll: false);
+            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: false);
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
-        Add(list, "uninstaller.expanded", UninstallerArea, "Uninstaller with every section open", s =>
+        Add(list, "uninstaller.unavailable", UninstallerArea, "Uninstaller with the filter off: locked rows with their reason", s =>
         {
-            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), expandAll: true);
+            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: true);
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
-        Add(list, "uninstaller.selected", UninstallerArea, "Uninstaller with rows ticked, mixed risk", s =>
+        Add(list, "uninstaller.drivers", UninstallerArea, "Uninstaller on the drivers tab", s =>
         {
-            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), expandAll: true);
+            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: true, tab: UninstallSection.Drivers);
+            return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
+        });
+
+        Add(list, "uninstaller.many", UninstallerArea, "Uninstaller with three hundred programs, two ticked", s =>
+        {
+            var viewModel = s.NewUninstallerViewModel(UninstallerManyPrograms(), showUnavailable: false);
+            foreach (var row in viewModel.ActiveSection.Rows.Where(row => row.Selectable).Skip(3).Take(2))
+                row.IsSelected = true;
+
+            return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
+        });
+
+        Add(list, "uninstaller.selected", UninstallerArea, "Uninstaller with rows ticked through the header box, mixed risk", s =>
+        {
+            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: false);
             var window = new UninstallerWindow(viewModel);
             var scene = new ReviewScene { Window = window };
             scene.AfterShown = () =>
@@ -113,9 +137,17 @@ internal static partial class ReviewCatalog
             return Task.FromResult(scene);
         });
 
+        Add(list, "uninstaller.othertab", UninstallerArea, "Uninstaller after a search that matches only on another tab", s =>
+        {
+            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: false);
+            const string driverQuery = "Intel";
+            viewModel.SearchText = driverQuery;
+            return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
+        });
+
         Add(list, "uninstaller.nomatch", UninstallerArea, "Uninstaller after a search that matches nothing", s =>
         {
-            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), expandAll: true);
+            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: false);
             const string noMatchQuery = "no such program";
             viewModel.SearchText = noMatchQuery;
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
@@ -123,7 +155,7 @@ internal static partial class ReviewCatalog
 
         Add(list, "uninstaller.empty", UninstallerArea, "Uninstaller with nothing installed", s =>
         {
-            var viewModel = s.NewUninstallerViewModel([], expandAll: false);
+            var viewModel = s.NewUninstallerViewModel([], showUnavailable: false);
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
     }

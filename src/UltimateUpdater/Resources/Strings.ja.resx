@@ -2578,14 +2578,14 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
     <value>プログラムを検索…</value>
   </data>
-  <data name="UninstallerSelectAll" xml:space="preserve">
-    <value>すべて選択</value>
-  </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>選択を解除</value>
   </data>
   <data name="UninstallerRefresh" xml:space="preserve">
     <value>再スキャン</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>一覧を再読み込み (F5)</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} 件を選択</value>
@@ -2631,6 +2631,33 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="UninstallerButton" xml:space="preserve">
     <value>選択をアンインストール</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>削除できない項目を非表示 ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>ここには削除できる項目がないため、フィルターですべて非表示になっています。</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>表示する</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>他のタブに一致する項目があります:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>存在しないか削除できなくなったため、選択を解除しました: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>一覧を確認中です。完了するとアンインストールできます。</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>アンインストール ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>表示中の項目をすべて選択 (危険な項目は除外)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} 件を選択 · {1}</value>
   </data>
   <data name="UninstallerConfirm" xml:space="preserve">
     <value>{0} 件をアンインストールしますか? サイレントモードのないプログラムは独自のウィンドウを表示します。</value>
@@ -2796,9 +2823,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="SettingsCleanupReminderDesc" xml:space="preserve">
     <value>前回のクリーンアップから長い時間がたつと、メインウィンドウにお知らせを表示します。</value>
-  </data>
-  <data name="UninstallerUnavailableChecking" xml:space="preserve">
-    <value>このエントリがインストールされているか確認中です</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>このエントリを自動で削除する方法はありません</value>

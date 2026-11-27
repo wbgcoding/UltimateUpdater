@@ -42,9 +42,8 @@ public sealed partial class UninstallerViewModel
     private void OnBusyChanged()
     {
         OnPropertyChanged(nameof(IsBusy));
-        OnPropertyChanged(nameof(CanUninstall));
         OnPropertyChanged(nameof(CanRemoveLeftovers));
-        UninstallSelectedCommand.NotifyCanExecuteChanged();
+        UpdateSelectionState();
         RemoveLeftoversCommand.NotifyCanExecuteChanged();
     }
 
@@ -71,7 +70,7 @@ public sealed partial class UninstallerViewModel
     [RelayCommand(CanExecute = nameof(CanUninstall))]
     private Task UninstallSelected()
     {
-        if (IsBusy)
+        if (IsBusy || !IsListConfirmed)
             return Task.CompletedTask;
 
         var rows = SelectedRows;

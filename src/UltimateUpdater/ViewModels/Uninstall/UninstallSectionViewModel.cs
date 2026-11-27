@@ -16,16 +16,15 @@ public enum UninstallSection
 }
 
 /// <summary>
-/// One collapsible group of the uninstaller table. Hidden while it holds no row (after a search, or while its source
-/// has nothing).
+/// One tab of the uninstaller table: its rows as the search and the filter leave them, and how many it holds in all.
+/// The tab is hidden while its kind has no entry on the machine at all; a search that empties it keeps it, with 0.
 /// </summary>
 public sealed partial class UninstallSectionViewModel : ObservableObject
 {
-    public UninstallSectionViewModel(UninstallSection kind, string titleKey, bool expanded)
+    public UninstallSectionViewModel(UninstallSection kind, string titleKey)
     {
         Kind = kind;
         TitleKey = titleKey;
-        isExpanded = expanded;
     }
 
     public UninstallSection Kind { get; }
@@ -34,18 +33,24 @@ public sealed partial class UninstallSectionViewModel : ObservableObject
 
     public string Title => LocalizationService.Instance[TitleKey];
 
-    /// <summary>The rows shown now: filtered and sorted by the owner.</summary>
+    /// <summary>The rows shown now: searched, filtered and sorted by the owner.</summary>
     public ObservableCollection<UninstallRowViewModel> Rows { get; } = [];
 
     public bool HasRows => Rows.Count > 0;
 
-    /// <summary>Whether the section's header shows at all.</summary>
-    public bool IsVisible => HasRows;
+    /// <summary>Every entry of this kind, before search and filter. Set by the owner.</summary>
+    public int TotalCount { get; private set; }
 
-    /// <summary>The title with the row count.</summary>
+    /// <summary>Whether the tab shows at all: the machine has entries of this kind.</summary>
+    public bool IsVisible => TotalCount > 0;
+
+    /// <summary>The number on the tab: the rows on show.</summary>
+    public string CountText => Rows.Count.ToString(System.Globalization.CultureInfo.CurrentCulture);
+
+    /// <summary>The tab's accessible name: title and count.</summary>
     public string Header => $"{Title} ({Rows.Count})";
 
-    /// <summary>The space the section's rows take together, for the header; empty when no row has a known size.</summary>
+    /// <summary>The space the shown rows take together; empty when no row has a known size.</summary>
     public string TotalSizeText
     {
         get
@@ -57,8 +62,28 @@ public sealed partial class UninstallSectionViewModel : ObservableObject
 
     public bool HasTotalSize => TotalSizeText.Length > 0;
 
+    /// <summary>True for the tab on show. Set through the owner's <see cref="UninstallerViewModel.ActiveSection"/>; the tab's radio button writes it too.</summary>
     [ObservableProperty]
-    private bool isExpanded;
+    private bool isActive;
+
+    /// <summary>Raised when the user picks this tab (its radio button set <see cref="IsActive"/>).</summary>
+    internal Action<UninstallSectionViewModel>? Activated { get; set; }
+
+    partial void OnIsActiveChanged(bool value)
+    {
+        if (value)
+            Activated?.Invoke(this);
+    }
+
+    internal void SetTotalCount(int count)
+    {
+        if (TotalCount == count)
+            return;
+
+        TotalCount = count;
+        OnPropertyChanged(nameof(TotalCount));
+        OnPropertyChanged(nameof(IsVisible));
+    }
 
     /// <summary>
     /// Brings the shown rows to the given list by removing, moving and inserting only what differs, so the rows that stay
@@ -92,7 +117,7 @@ public sealed partial class UninstallSectionViewModel : ObservableObject
     private void RaiseState()
     {
         OnPropertyChanged(nameof(HasRows));
-        OnPropertyChanged(nameof(IsVisible));
+        OnPropertyChanged(nameof(CountText));
         OnPropertyChanged(nameof(Header));
         OnPropertyChanged(nameof(TotalSizeText));
         OnPropertyChanged(nameof(HasTotalSize));
@@ -102,5 +127,7 @@ public sealed partial class UninstallSectionViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(Header));
+        OnPropertyChanged(nameof(CountText));
+        OnPropertyChanged(nameof(TotalSizeText));
     }
 }

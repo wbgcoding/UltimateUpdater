@@ -26,11 +26,20 @@ public partial class WindowLayoutTests
             WpfHarness.ApplyTheme(theme);
             LocalizationService.Instance.Apply("en");
 
-            var uninstaller = new UninstallerWindow(CreateUninstallerViewModel());
+            // Measured enabled (a row ticked): a disabled control is exempt from the contrast minimum, and the
+            // disabled label must not stay white, which vanished on the neutral disabled fill of the light theme.
+            var uninstallerViewModel = CreateUninstallerViewModel();
+            var uninstaller = new UninstallerWindow(uninstallerViewModel);
             var uninstallContent = (FrameworkElement)uninstaller.Content;
             WpfHarness.RenderWindow(uninstaller, $"danger-uninstaller-{theme}", (int)uninstaller.Width, (int)uninstaller.Height);
             var uninstallButton = FindByName<Wpf.Ui.Controls.Button>(uninstallContent, "UninstallButton")!;
             var uninstallLabel = FindByName<TextBlock>(uninstallContent, "UninstallButtonLabel")!;
+            Assert.False(uninstallButton.IsEnabled);
+            Assert.NotEqual(Colors.White, (uninstallLabel.Foreground as SolidColorBrush)?.Color);
+
+            uninstallerViewModel.AllRows.First(row => row.Selectable && !row.IsRisky).IsSelected = true;
+            uninstaller.UpdateLayout();
+            Assert.True(uninstallButton.IsEnabled);
             AssertReadable(theme, "uninstall button", uninstallLabel, uninstallButton);
 
             var dialog = new MessageDialogWindow(new MessageDialogViewModel(

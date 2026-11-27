@@ -2578,14 +2578,14 @@ Continue with admin rights?</value>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
     <value>Search programs…</value>
   </data>
-  <data name="UninstallerSelectAll" xml:space="preserve">
-    <value>Select all</value>
-  </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Select none</value>
   </data>
   <data name="UninstallerRefresh" xml:space="preserve">
     <value>Rescan</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Read the list again (F5)</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} selected</value>
@@ -2631,6 +2631,33 @@ Continue with admin rights?</value>
   </data>
   <data name="UninstallerButton" xml:space="preserve">
     <value>Uninstall selected</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Hide entries that can't be removed ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Nothing in this tab can be removed here, so the filter hides every entry.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Show them</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Other tabs have matches:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>No longer selected, as it is gone or can no longer be removed: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>The list is still being checked; you can uninstall once it is done.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Uninstall ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Select all shown entries (risky ones stay unticked)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} selected · {1}</value>
   </data>
   <data name="UninstallerConfirm" xml:space="preserve">
     <value>Uninstall {0} items? Programs without a silent mode show their own window.</value>
@@ -2796,9 +2823,6 @@ Continue with admin rights?</value>
   </data>
   <data name="SettingsCleanupReminderDesc" xml:space="preserve">
     <value>Shows a reminder in the main window when the last cleanup was a long time ago.</value>
-  </data>
-  <data name="UninstallerUnavailableChecking" xml:space="preserve">
-    <value>Still checking whether this entry is installed</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>There is no automatic way to remove this entry</value>

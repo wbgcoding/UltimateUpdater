@@ -71,6 +71,10 @@ public sealed class AppSettings
     /// plus a name or entry key), case-insensitive. A listed key is never suggested again; a stale one is simply never matched.</summary>
     public List<string> UninstallSuggestionsDismissed { get; set; } = [];
 
+    /// <summary>The uninstaller hides entries that cannot be removed there (this app, a driver a device uses, an entry
+    /// without any way to remove it). On by default; the window's filter switch sets it.</summary>
+    public bool UninstallerHideUnavailable { get; set; } = true;
+
     /// <summary>How many days may pass since the last cleanup (or since the app was set up, if
     /// none ever ran) before the main window's quiet reminder banner offers one.</summary>
     public int CleanupReminderDays { get; set; } = 90;

@@ -103,17 +103,16 @@ internal sealed class ReviewSession : IDisposable
 
     public UninstallerViewModel NewUninstallerViewModel(
         IReadOnlyList<UninstallListing> listings,
-        bool expandAll,
-        Func<IReadOnlyList<InstalledProgramEntry>, CancellationToken, IReadOnlyDictionary<string, DateTime>>? usageReader = null)
+        bool showUnavailable,
+        Func<IReadOnlyList<InstalledProgramEntry>, CancellationToken, IReadOnlyDictionary<string, DateTime>>? usageReader = null,
+        UninstallSection tab = UninstallSection.Programs)
     {
         var viewModel = new UninstallerViewModel(new ReviewUninstallerBackend(listings), Logging) { UsageReader = usageReader };
+        viewModel.HideUnavailable = !showUnavailable;
         ReviewPump.Wait(viewModel.LoadAsync());
         ReviewPump.Wait(viewModel.SuggestionsReady);
-        if (expandAll)
-        {
-            foreach (var section in viewModel.Sections)
-                section.IsExpanded = true;
-        }
+        if (viewModel.Sections.FirstOrDefault(section => section.Kind == tab && section.IsVisible) is { } picked)
+            viewModel.ActiveSection = picked;
 
         return viewModel;
     }

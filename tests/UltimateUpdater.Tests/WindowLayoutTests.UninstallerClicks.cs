@@ -75,6 +75,73 @@ public partial class WindowLayoutTests
             Assert.Equal(ownRow.UnavailableReason, VisualDescendants<Grid>(own).First().ToolTip);
             Assert.NotEmpty(ownRow.UnavailableReason);
             Assert.Equal(row.MethodText, VisualDescendants<Grid>(firefox).First().ToolTip);
+
+            // The reason is also written on the row itself, not only in the tooltip.
+            var reasonLine = VisualDescendants<TextBlock>(own).FirstOrDefault(text => text.Text == ownRow.UnavailableReason);
+            Assert.NotNull(reasonLine);
+            Assert.True(reasonLine!.Visibility == Visibility.Visible && reasonLine.ActualHeight > 0, "the reason line of a locked row is not shown");
+        });
+    }
+
+    /// <summary>The header box ticks every safe row of the tab on show and clears them on the next click; its state follows hand ticks.</summary>
+    [Fact]
+    public void Uninstaller_the_header_box_ticks_the_shown_tab()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply("en");
+            ApplyTheme("dark");
+
+            var viewModel = CreateUninstallerViewModel();
+            var window = new UninstallerWindow(viewModel);
+            var content = (FrameworkElement)window.Content;
+            WpfHarness.RenderWindow(window, "uninstaller-header-en", (int)window.Width, (int)window.Height);
+
+            var header = FindByName<CheckBox>(content, "HeaderCheck");
+            Assert.NotNull(header);
+            Assert.True(header!.IsEnabled);
+            Assert.Equal(false, header.IsChecked);
+
+            header.IsChecked = true;   // what a click does to a TwoWay-bound box
+            var programs = viewModel.ActiveSection.Rows;
+            Assert.All(programs.Where(r => r.Selectable && !r.IsRisky), r => Assert.True(r.IsSelected));
+            Assert.All(programs.Where(r => r.IsRisky || !r.Selectable), r => Assert.False(r.IsSelected));
+            Assert.All(viewModel.AllRows.Where(r => !programs.Contains(r)), r => Assert.False(r.IsSelected));
+
+            programs.First(r => r.IsSelected).IsSelected = false;
+            Assert.Null(header.IsChecked);
+
+            viewModel.HeaderCheckState = true;
+            viewModel.HeaderCheckState = false;
+            Assert.Equal(0, viewModel.SelectedCount);
+            Assert.Equal(false, header.IsChecked);
+        });
+    }
+
+    /// <summary>The table is one virtualizing list: with hundreds of rows only the visible ones get containers.</summary>
+    [Fact]
+    public void Uninstaller_the_table_virtualizes_its_rows()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply("en");
+            ApplyTheme("dark");
+
+            var listings = Enumerable.Range(0, 400)
+                .Select(i => UninstallerViewModelTests.Listing($"Program {i:000}", size: (i + 1) * 1024L * 1024))
+                .ToList();
+            var viewModel = new UninstallerViewModel(new StaticUninstallerBackend(listings), new LoggingService());
+            viewModel.LoadAsync().GetAwaiter().GetResult();
+            var window = new UninstallerWindow(viewModel);
+            var content = (FrameworkElement)window.Content;
+            WpfHarness.RenderWindow(window, "uninstaller-many-en", (int)window.Width, (int)window.Height);
+
+            var list = FindByName<ListBox>(content, "RowList");
+            Assert.NotNull(list);
+            Assert.Equal(400, list!.Items.Count);
+            Assert.True(VirtualizingPanel.GetIsVirtualizing(list));
+            var containers = VisualDescendants<ListBoxItem>(content).Count();
+            Assert.InRange(containers, 1, 60);
         });
     }
 }

@@ -7,16 +7,17 @@ using UltimateUpdater.ViewModels.Main;
 namespace UltimateUpdater.ViewModels.Uninstall;
 
 /// <summary>
-/// Backs the uninstaller window: the table of everything installed with a search box, sortable columns and a
-/// checkbox per row, the selection rules (<see cref="UninstallerViewModel"/>.Selection) and the run
-/// (<c>.Run</c>). Like the cleanup window's, it outlives its window: closing the window mid-run keeps the run going
-/// and reopening picks it back up.
+/// Backs the uninstaller window: one table per kind of entry (the tabs), a search box, a filter for entries that cannot
+/// be removed, sortable columns and a tick per row, the selection rules (<see cref="UninstallerViewModel"/>.Selection)
+/// and the run (<c>.Run</c>). Like the cleanup window's, it outlives its window: closing the window mid-run keeps the
+/// run going and reopening picks it back up.
 /// </summary>
 public sealed partial class UninstallerViewModel : ObservableObject
 {
     private readonly IUninstallerBackend _backend;
     private readonly LoggingService _logging;
     private List<UninstallRowViewModel> _all = [];
+    private List<UninstallRowViewModel> _matching = [];
     private CancellationTokenSource? _loadCts;
 
     public UninstallerViewModel(IUninstallerBackend backend, LoggingService logging)
@@ -25,11 +26,17 @@ public sealed partial class UninstallerViewModel : ObservableObject
         _logging = logging;
         Sections =
         [
-            new(UninstallSection.Programs, "UninstallerSectionPrograms", expanded: true),
-            new(UninstallSection.Packages, "UninstallerSectionPackages", expanded: false),
-            new(UninstallSection.Drivers, "UninstallerSectionDrivers", expanded: false),
-            new(UninstallSection.Updates, "UninstallerSectionUpdates", expanded: false),
+            new(UninstallSection.Programs, "UninstallerSectionPrograms"),
+            new(UninstallSection.Packages, "UninstallerSectionPackages"),
+            new(UninstallSection.Drivers, "UninstallerSectionDrivers"),
+            new(UninstallSection.Updates, "UninstallerSectionUpdates"),
         ];
+
+        foreach (var section in Sections)
+            section.Activated = picked => ActiveSection = picked;
+
+        activeSection = Sections[0];
+        activeSection.IsActive = true;
     }
 
     public LocalizationService Loc => LocalizationService.Instance;
@@ -38,24 +45,49 @@ public sealed partial class UninstallerViewModel : ObservableObject
 
     public ObservableCollection<UninstallSectionViewModel> Sections { get; }
 
+    /// <summary>The tab on show; the table lists its rows.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowsEmptyText), nameof(ShowsLoadingText))]
+    private UninstallSectionViewModel activeSection;
+
+    partial void OnActiveSectionChanged(UninstallSectionViewModel? oldValue, UninstallSectionViewModel newValue)
+    {
+        foreach (var section in Sections)
+            section.IsActive = ReferenceEquals(section, newValue);
+
+        CountUnavailable();
+        RaiseTableState();
+        UpdateSelectionState();
+    }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsLoadingText), nameof(StatusText), nameof(HasStatusText))]
     private bool isLoading;
+
+    partial void OnIsLoadingChanged(bool value)
+    {
+        RaiseTableState();
+        UpdateSelectionState();
+    }
 
     /// <summary>When the rows on show were read, while they come from the saved listing and the real read is still running; null otherwise.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(PreviewNote), nameof(HasPreviewNote), nameof(ShowsLoadingText))]
+    [NotifyPropertyChangedFor(nameof(PreviewNote), nameof(HasPreviewNote), nameof(ShowsLoadingText), nameof(StatusText), nameof(HasStatusText))]
     private DateTimeOffset? previewSavedAt;
 
-    /// <summary>"As of ..., updating": the header note over rows taken from the saved listing.</summary>
+    /// <summary>"As of ..., updating": the status over rows taken from the saved listing.</summary>
     public string PreviewNote => PreviewSavedAt is { } at
         ? string.Format(Loc["UninstallerPreviewNote"], at.LocalDateTime.ToString("g", System.Globalization.CultureInfo.CurrentCulture))
         : string.Empty;
 
     public bool HasPreviewNote => PreviewSavedAt is not null;
 
-    /// <summary>The plain "Loading" line: while a read runs and no saved rows are on show instead.</summary>
-    public bool ShowsLoadingText => IsLoading && !HasPreviewNote;
+    /// <summary>The big "Loading" line in the empty table: while a read runs and no saved rows are on show instead.</summary>
+    public bool ShowsLoadingText => IsLoading && _all.Count == 0;
+
+    /// <summary>The status line over the table while a read runs: the saved listing's age, or that the list is being read.</summary>
+    public string StatusText => !IsLoading ? string.Empty : HasPreviewNote ? PreviewNote : Loc["UninstallerLoading"];
+
+    public bool HasStatusText => StatusText.Length > 0;
 
     [ObservableProperty]
     private string searchText = string.Empty;
@@ -67,34 +99,111 @@ public sealed partial class UninstallerViewModel : ObservableObject
     [ObservableProperty]
     private bool sortDescending;
 
+    private bool _hideUnavailableLocal = true;
+
+    /// <summary>
+    /// Hides the rows that cannot be removed here (this app, a driver a device uses, an entry without any way to remove
+    /// it). On by default; kept in the settings. A row that is part of a run stays visible either way.
+    /// </summary>
+    public bool HideUnavailable
+    {
+        get => Settings?.Current.UninstallerHideUnavailable ?? _hideUnavailableLocal;
+        set
+        {
+            if (HideUnavailable == value)
+                return;
+
+            if (Settings is { } settings)
+            {
+                settings.Current.UninstallerHideUnavailable = value;
+                settings.SaveDeferred();
+            }
+            else
+            {
+                _hideUnavailableLocal = value;
+            }
+
+            OnPropertyChanged();
+            Refresh();
+        }
+    }
+
+    /// <summary>How many rows of the active tab match the search but stay hidden because they cannot be removed.</summary>
+    public int HiddenUnavailableCount { get; private set; }
+
+    /// <summary>The filter switch's label, with the number of rows it hides (or would hide) in this tab.</summary>
+    public string HideUnavailableText => string.Format(Loc["UninstallerHideUnavailable"], UnavailableInActiveTab);
+
+    /// <summary>Rows of the active tab that match the search and cannot be removed, shown or not.</summary>
+    private int UnavailableInActiveTab { get; set; }
+
     /// <summary>Every row that exists, searched or not.</summary>
     public IReadOnlyList<UninstallRowViewModel> AllRows => _all;
 
-    /// <summary>The rows the search lets through, across all sections.</summary>
+    /// <summary>The rows the search and the filter let through, across all tabs.</summary>
     public int VisibleCount => Sections.Sum(section => section.Rows.Count);
 
-    public bool ShowsEmptyText => !IsLoading && VisibleCount == 0;
+    /// <summary>The empty-table block: the active tab shows no row and no read is filling a table that has none yet.</summary>
+    public bool ShowsEmptyText => !ShowsLoadingText && ActiveSection.Rows.Count == 0;
 
     /// <summary>True when the last list read threw: the empty table then says so instead of claiming the machine has nothing installed (the toolbar's reload button and F5 try again).</summary>
     public bool LoadFailed => _loadFailed;
 
     private bool _loadFailed;
 
-    public string EmptyText => Loc[_all.Count > 0 ? "UninstallerNoMatch" : _loadFailed ? "UninstallerLoadFailed" : "UninstallerEmpty"];
+    /// <summary>True when the active tab is empty only because the filter hides its rows.</summary>
+    public bool EmptyBecauseFiltered => _all.Count > 0 && ActiveSection.Rows.Count == 0 && HiddenUnavailableCount > 0
+                                        && SearchText.Trim().Length == 0;
 
-    /// <summary>The short explanation under the empty line: what would fill the table, or how to get the search results back; none after a failed read (that line already says to reload).</summary>
-    public string EmptyHint => _all.Count > 0 ? Loc["UninstallerNoMatchHint"] : _loadFailed ? string.Empty : Loc["UninstallerEmptyHint"];
+    public string EmptyText => Loc[
+        _all.Count == 0 ? (_loadFailed ? "UninstallerLoadFailed" : "UninstallerEmpty")
+        : EmptyBecauseFiltered ? "UninstallerAllUnavailable"
+        : "UninstallerNoMatch"];
+
+    /// <summary>The short explanation under the empty line: what would fill the table, or how to get the rows back; none after a failed read (that line already says to reload).</summary>
+    public string EmptyHint => _all.Count == 0
+        ? (_loadFailed ? string.Empty : Loc["UninstallerEmptyHint"])
+        : EmptyBecauseFiltered ? string.Empty
+        : OtherMatches.Count > 0 ? Loc["UninstallerNoMatchOtherTabs"] : Loc["UninstallerNoMatchHint"];
 
     public bool HasEmptyHint => EmptyHint.Length > 0;
 
+    /// <summary>The other tabs that have rows for the current search, offered as buttons when the active one has none.</summary>
+    public IReadOnlyList<UninstallSectionViewModel> OtherMatches =>
+        _all.Count == 0 || ActiveSection.Rows.Count > 0
+            ? []
+            : Sections.Where(section => !ReferenceEquals(section, ActiveSection) && section.HasRows).ToList();
+
+    public bool HasOtherMatches => OtherMatches.Count > 0;
+
+    /// <summary>Says which ticked entries a fresh read took out of the selection (gone, or no longer removable); empty otherwise.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSelectionNote))]
+    private string selectionNote = string.Empty;
+
+    public bool HasSelectionNote => SelectionNote.Length > 0;
+
     partial void OnSearchTextChanged(string value) => Refresh();
 
-    /// <summary>Reads the machine's installed entries on a background thread and fills the table. A second call replaces the first.</summary>
+    /// <summary>Switches to a tab (the empty table's "matches in" buttons).</summary>
+    [RelayCommand]
+    private void ShowSection(UninstallSectionViewModel? section)
+    {
+        if (section is not null)
+            ActiveSection = section;
+    }
+
+    /// <summary>The empty table's button when the filter hides every row of the tab.</summary>
+    [RelayCommand]
+    private void ShowUnavailable() => HideUnavailable = false;
+
+    /// <summary>Reads the machine's installed entries on a background thread and brings the table to them. A second call replaces the first.</summary>
     public async Task LoadAsync()
     {
         _loadCts?.Cancel();
         var cts = _loadCts = new CancellationTokenSource();
         IsLoading = true;
+        SelectionNote = string.Empty;
         try
         {
             var listings = await _backend.ListAsync(cts.Token);
@@ -102,7 +211,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
                 return;
 
             _loadFailed = false;
-            SetListings(listings);
+            if (_all.Count == 0)
+                SetListings(listings);
+            else
+                MergeListings(listings);
+
             await SaveCacheAsync(listings);
         }
         catch (OperationCanceledException)
@@ -123,11 +236,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Fills the table when the window opens: the saved listing at once (greyed, not tickable) with a note, then the
-    /// cheap recheck that drops what is certainly gone, then the full read merged into the same rows, which is what
-    /// makes them tickable (the recheck only proves a program is not gone, not that its plan and rating still hold).
-    /// Without a saved listing it is a plain <see cref="LoadAsync"/>. The full read saves the listing (the backend's
-    /// part), so a window open writes it once.
+    /// Fills the table when the window opens: the saved listing at once (already tickable, so the user can start
+    /// choosing), then the cheap recheck that drops what is certainly gone, then the full read merged into the same rows.
+    /// The uninstall button waits for that merge (<see cref="CanUninstall"/>): the recheck only proves a program is not
+    /// gone, not that its plan and rating still hold, and a run always takes the plan of the full read. Without a saved
+    /// listing it is a plain read. The full read saves the listing (the backend's part), so a window open writes it once.
     /// </summary>
     public async Task OpenAsync()
     {
@@ -169,8 +282,8 @@ public sealed partial class UninstallerViewModel : ObservableObject
         {
             _logging.Warn($"Uninstaller list failed: {ex.Message}");
 
-            // Saved rows were never confirmed by a full read, so they are not left on show (greyed for good, or worse
-            // ticked): the table says the read failed, like a window without a saved listing.
+            // Saved rows were never confirmed by a full read, so they are not left on show (ticked, but never
+            // removable): the table says the read failed, like a window without a saved listing.
             if (_all.Count == 0 || _all.Any(row => !row.IsVerified))
             {
                 _loadFailed = true;
@@ -183,13 +296,13 @@ public sealed partial class UninstallerViewModel : ObservableObject
         {
             if (ReferenceEquals(_loadCts, cts))
             {
-                IsLoading = false;
                 PreviewSavedAt = null;
+                IsLoading = false;
             }
         }
     }
 
-    /// <summary>Shows the saved rows, greyed until the recheck confirms them.</summary>
+    /// <summary>Shows the saved rows; they can be ticked at once, the run waits for the full read.</summary>
     private void ShowPreview(UninstallCachedListing cached)
     {
         _all = cached.Listings.Select(listing => new UninstallRowViewModel(listing, OnRowSelectionChanged).AsUnverified()).ToList();
@@ -200,11 +313,13 @@ public sealed partial class UninstallerViewModel : ObservableObject
         ResolveIcons();
     }
 
-    /// <summary>The recheck's verdict: rows it no longer lists vanish. The others stay greyed until the full read merged.</summary>
+    /// <summary>The recheck's verdict: rows it no longer lists vanish (a tick on them with them).</summary>
     private void ConfirmPreview(IReadOnlyList<UninstallListing> kept)
     {
         var keptKeys = kept.Select(listing => listing.Entry.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var dropped = _all.Where(row => !keptKeys.Contains(row.Entry.Key)).ToList();
         _all = _all.Where(row => keptKeys.Contains(row.Entry.Key)).ToList();
+        NoteDroppedTicks(dropped.Where(row => row.IsSelected).ToList());
         Refresh();
         UpdateSelectionState();
     }
@@ -212,6 +327,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// <summary>
     /// Brings the table to a fresh full read without replacing it: a row whose key is still there keeps its object
     /// (tick, place in the list) and takes the new data, a new key adds a row, a key that vanished removes its row.
+    /// A ticked row that vanished or can no longer be removed loses its tick, and the note under the table names it.
     /// Skipped while a run or a leftover step is working, whose rows (including the removed ones the summary counts)
     /// must stay as they are.
     /// </summary>
@@ -223,6 +339,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
             return;
         }
 
+        var ticked = _all.Where(row => row.IsSelected).ToList();
         var existing = new Dictionary<string, UninstallRowViewModel>(StringComparer.OrdinalIgnoreCase);
         foreach (var row in _all)
             existing.TryAdd(row.Entry.Key, row);
@@ -244,10 +361,24 @@ public sealed partial class UninstallerViewModel : ObservableObject
         }
 
         _all = merged;
+        foreach (var gone in ticked.Where(row => !used.Contains(row)))
+            gone.IsSelected = false;
+
+        NoteDroppedTicks(ticked.Where(row => !row.IsSelected).ToList());
         Refresh();
         UpdateSelectionState();
         ResolveIcons();
         RefreshSuggestions();
+    }
+
+    /// <summary>Names the entries a read took out of the selection; nothing to name leaves an earlier note alone.</summary>
+    private void NoteDroppedTicks(IReadOnlyList<UninstallRowViewModel> dropped)
+    {
+        if (dropped.Count == 0)
+            return;
+
+        _logging.Info($"uninstaller: {dropped.Count} ticked rows dropped by the fresh read");
+        SelectionNote = string.Format(Loc["UninstallerSelectionDropped"], string.Join(", ", dropped.Select(row => row.Name)));
     }
 
     /// <summary>Saves the entries as the listing of the last full read; a failure is the backend's to log, never ours to show.</summary>
@@ -266,7 +397,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     [RelayCommand]
     private Task Reload() => IsBusy ? Task.CompletedTask : LoadAsync();
 
-    /// <summary>Replaces the table's content. Ticks do not survive a reload: the rows are new.</summary>
+    /// <summary>Replaces the table's content. Ticks do not survive: the rows are new.</summary>
     internal void SetListings(IReadOnlyList<UninstallListing> listings)
     {
         _all = listings.Select(listing => new UninstallRowViewModel(listing, OnRowSelectionChanged)).ToList();
@@ -284,21 +415,54 @@ public sealed partial class UninstallerViewModel : ObservableObject
         _ => UninstallSection.Programs,
     };
 
-    /// <summary>Applies the search and the sort to every section.</summary>
+    /// <summary>Whether the filter keeps the row out: it cannot be removed and is not part of a run.</summary>
+    private bool FilteredOut(UninstallRowViewModel row) =>
+        HideUnavailable && !row.Selectable && row.State == UninstallRowState.Idle;
+
+    /// <summary>Applies the search, the filter and the sort to every tab, and moves off a tab that no longer has entries.</summary>
     internal void Refresh()
     {
         var query = SearchText.Trim();
-        var visible = _all.Where(row => Matches(row, query)).ToList();
+        var matching = _matching = _all.Where(row => Matches(row, query)).ToList();
+        var visible = matching.Where(row => !FilteredOut(row)).ToList();
         MarkSharedNames(visible);
 
         foreach (var section in Sections)
+        {
+            section.SetTotalCount(_all.Count(row => SectionOf(row) == section.Kind));
             section.Replace(Sort(visible.Where(row => SectionOf(row) == section.Kind)));
+        }
 
+        CountUnavailable();
+        if (!ActiveSection.IsVisible && Sections.FirstOrDefault(section => section.IsVisible) is { } first)
+            ActiveSection = first;
+
+        RaiseTableState();
+    }
+
+    /// <summary>Counts the rows of the active tab that match the search and cannot be removed, and how many of them the filter hides.</summary>
+    private void CountUnavailable()
+    {
+        var inTab = _matching.Where(row => SectionOf(row) == ActiveSection.Kind).ToList();
+        UnavailableInActiveTab = inTab.Count(row => !row.Selectable && row.State == UninstallRowState.Idle);
+        HiddenUnavailableCount = inTab.Count(FilteredOut);
+    }
+
+    private void RaiseTableState()
+    {
         OnPropertyChanged(nameof(VisibleCount));
+        OnPropertyChanged(nameof(ShowsLoadingText));
         OnPropertyChanged(nameof(ShowsEmptyText));
+        OnPropertyChanged(nameof(EmptyBecauseFiltered));
         OnPropertyChanged(nameof(EmptyText));
         OnPropertyChanged(nameof(EmptyHint));
         OnPropertyChanged(nameof(HasEmptyHint));
+        OnPropertyChanged(nameof(OtherMatches));
+        OnPropertyChanged(nameof(HasOtherMatches));
+        OnPropertyChanged(nameof(HiddenUnavailableCount));
+        OnPropertyChanged(nameof(HideUnavailableText));
+        OnPropertyChanged(nameof(HeaderCheckState));
+        OnPropertyChanged(nameof(ShowsSuggestions));
     }
 
     /// <summary>Tells every row whether another visible row has its name, so look-alike entries always show where they come from.</summary>
@@ -383,10 +547,10 @@ public sealed partial class UninstallerViewModel : ObservableObject
         foreach (var section in Sections)
             section.RefreshText();
 
-        OnPropertyChanged(nameof(EmptyText));
-        OnPropertyChanged(nameof(EmptyHint));
-        OnPropertyChanged(nameof(HasEmptyHint));
+        RaiseTableState();
         OnPropertyChanged(nameof(PreviewNote));
+        OnPropertyChanged(nameof(StatusText));
+        UpdateSelectionState();
         RefreshSuggestionText();
         RefreshLeftoverText();
     }

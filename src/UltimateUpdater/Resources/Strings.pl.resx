@@ -2578,14 +2578,14 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
     <value>Szukaj programów…</value>
   </data>
-  <data name="UninstallerSelectAll" xml:space="preserve">
-    <value>Zaznacz wszystko</value>
-  </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Odznacz wszystko</value>
   </data>
   <data name="UninstallerRefresh" xml:space="preserve">
     <value>Skanuj ponownie</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Wczytaj listę ponownie (F5)</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>Zaznaczono: {0}</value>
@@ -2631,6 +2631,33 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="UninstallerButton" xml:space="preserve">
     <value>Odinstaluj zaznaczone</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Ukryj pozycje, których nie można usunąć ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Tutaj nic nie można usunąć, więc filtr ukrywa wszystkie pozycje.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Pokaż je</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Wyniki są w innych kartach:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>Odznaczono, bo już nie istnieje lub nie można tego usunąć: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>Lista jest jeszcze sprawdzana; po zakończeniu można odinstalować.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Odinstaluj ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Zaznacz wszystkie widoczne (ryzykowne pozostają odznaczone)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>Zaznaczono: {0} · {1}</value>
   </data>
   <data name="UninstallerConfirm" xml:space="preserve">
     <value>Odinstalować {0} pozycji? Programy bez trybu cichego pokazują własne okno.</value>
@@ -2796,9 +2823,6 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="SettingsCleanupReminderDesc" xml:space="preserve">
     <value>Pokazuje przypomnienie w głównym oknie, gdy ostatnie czyszczenie było dawno temu.</value>
-  </data>
-  <data name="UninstallerUnavailableChecking" xml:space="preserve">
-    <value>Trwa sprawdzanie, czy ten wpis jest zainstalowany</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Nie ma automatycznego sposobu usunięcia tego wpisu</value>

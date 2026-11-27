@@ -2578,14 +2578,14 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
     <value>Cerca programmi…</value>
   </data>
-  <data name="UninstallerSelectAll" xml:space="preserve">
-    <value>Seleziona tutto</value>
-  </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Deseleziona tutto</value>
   </data>
   <data name="UninstallerRefresh" xml:space="preserve">
     <value>Analizza di nuovo</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Rileggi l'elenco (F5)</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} selezionati</value>
@@ -2631,6 +2631,33 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="UninstallerButton" xml:space="preserve">
     <value>Disinstalla selezionati</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Nascondi le voci non rimovibili ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Qui non si può rimuovere nulla, quindi il filtro nasconde tutte le voci.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Mostrale</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Ci sono risultati in altre schede:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>Non più selezionato perché non presente o non più rimovibile: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>L'elenco è ancora in verifica; potrai disinstallare al termine.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Disinstalla ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Seleziona tutte le voci mostrate (quelle rischiose restano escluse)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} selezionati · {1}</value>
   </data>
   <data name="UninstallerConfirm" xml:space="preserve">
     <value>Disinstallare {0} elementi? I programmi senza modalità silenziosa mostrano una finestra propria.</value>
@@ -2796,9 +2823,6 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="SettingsCleanupReminderDesc" xml:space="preserve">
     <value>Mostra un promemoria nella finestra principale quando l'ultima pulizia risale a molto tempo fa.</value>
-  </data>
-  <data name="UninstallerUnavailableChecking" xml:space="preserve">
-    <value>Verifica in corso: questa voce è installata?</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Non esiste un modo automatico per rimuovere questa voce</value>

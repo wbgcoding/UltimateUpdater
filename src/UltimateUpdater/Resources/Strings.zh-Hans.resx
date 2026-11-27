@@ -2578,14 +2578,14 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
     <value>搜索程序…</value>
   </data>
-  <data name="UninstallerSelectAll" xml:space="preserve">
-    <value>全选</value>
-  </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>取消选择</value>
   </data>
   <data name="UninstallerRefresh" xml:space="preserve">
     <value>重新扫描</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>重新读取列表 (F5)</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>已选择 {0} 项</value>
@@ -2631,6 +2631,33 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="UninstallerButton" xml:space="preserve">
     <value>卸载所选项</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>隐藏无法删除的条目 ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>此处没有可删除的条目，因此筛选器隐藏了全部条目。</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>仍然显示</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>其他标签页中有匹配项：</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>已取消选择，因为它已不存在或无法再删除：{0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>仍在检查列表，完成后即可卸载。</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>卸载 ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>选择所有显示的条目（有风险的除外）</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>已选择 {0} 项 · {1}</value>
   </data>
   <data name="UninstallerConfirm" xml:space="preserve">
     <value>要卸载 {0} 项吗?没有静默模式的程序会显示自己的窗口。</value>
@@ -2796,9 +2823,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="SettingsCleanupReminderDesc" xml:space="preserve">
     <value>距上次清理很久时，在主窗口显示提醒。</value>
-  </data>
-  <data name="UninstallerUnavailableChecking" xml:space="preserve">
-    <value>仍在检查此条目是否已安装</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>无法自动移除此条目</value>

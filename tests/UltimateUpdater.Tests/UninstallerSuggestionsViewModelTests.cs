@@ -104,11 +104,10 @@ public class UninstallerSuggestionsViewModelTests
     }
 
     [Fact]
-    public async Task Show_on_a_duplicate_ticks_nothing_but_opens_the_section_highlights_both_rows_and_asks_the_window_to_scroll()
+    public async Task Show_on_a_duplicate_ticks_nothing_but_switches_to_its_tab_highlights_both_rows_and_asks_the_window_to_scroll()
     {
         var vm = await LoadAsync(null, Steam("Apex Legends", 72 * GB), Ea("Apex Legends", 104 * GB));
-        foreach (var section in vm.Sections)
-            section.IsExpanded = false;
+        vm.ActiveSection = vm.Sections[2];
 
         IReadOnlyList<UninstallRowViewModel>? revealed = null;
         vm.RowsRevealRequested += rows => revealed = rows;
@@ -117,7 +116,7 @@ public class UninstallerSuggestionsViewModelTests
 
         Assert.All(vm.AllRows, row => Assert.False(row.IsSelected));
         Assert.All(vm.AllRows, row => Assert.True(row.IsHighlighted));
-        Assert.True(vm.Sections[0].IsExpanded);
+        Assert.Same(vm.Sections[0], vm.ActiveSection);
         Assert.Equal(2, revealed?.Count);
     }
 

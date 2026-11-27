@@ -52,8 +52,7 @@ public partial class WindowLayoutTests
 
         var viewModel = new UninstallerViewModel(new StaticUninstallerBackend(listings), new LoggingService());
         viewModel.LoadAsync().GetAwaiter().GetResult();
-        foreach (var section in viewModel.Sections)
-            section.IsExpanded = true;
+        viewModel.HideUnavailable = false;
 
         return viewModel;
     }

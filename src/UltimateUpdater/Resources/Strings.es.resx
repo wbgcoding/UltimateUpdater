@@ -2578,14 +2578,14 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
     <value>Buscar programas…</value>
   </data>
-  <data name="UninstallerSelectAll" xml:space="preserve">
-    <value>Seleccionar todo</value>
-  </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Quitar la selección</value>
   </data>
   <data name="UninstallerRefresh" xml:space="preserve">
     <value>Volver a analizar</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Volver a leer la lista (F5)</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} seleccionados</value>
@@ -2631,6 +2631,33 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="UninstallerButton" xml:space="preserve">
     <value>Desinstalar la selección</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Ocultar entradas que no se pueden quitar ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Aquí no se puede quitar nada, por eso el filtro oculta todas las entradas.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Mostrarlas</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Hay coincidencias en otras pestañas:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>Ya no está seleccionado porque ya no existe o ya no se puede quitar: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>La lista aún se está comprobando; podrás desinstalar cuando termine.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Desinstalar ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Seleccionar todas las entradas mostradas (las arriesgadas no se marcan)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} seleccionados · {1}</value>
   </data>
   <data name="UninstallerConfirm" xml:space="preserve">
     <value>¿Desinstalar {0} elementos? Los programas sin modo silencioso muestran su propia ventana.</value>
@@ -2796,9 +2823,6 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="SettingsCleanupReminderDesc" xml:space="preserve">
     <value>Muestra un aviso en la ventana principal cuando la última limpieza fue hace mucho.</value>
-  </data>
-  <data name="UninstallerUnavailableChecking" xml:space="preserve">
-    <value>Aún se está comprobando si esta entrada está instalada</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>No hay una forma automática de quitar esta entrada</value>

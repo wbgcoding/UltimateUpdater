@@ -2578,14 +2578,14 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
     <value>Program ara…</value>
   </data>
-  <data name="UninstallerSelectAll" xml:space="preserve">
-    <value>Tümünü seç</value>
-  </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Seçimi kaldır</value>
   </data>
   <data name="UninstallerRefresh" xml:space="preserve">
     <value>Yeniden tara</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Listeyi yeniden oku (F5)</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} seçili</value>
@@ -2631,6 +2631,33 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="UninstallerButton" xml:space="preserve">
     <value>Seçilenleri kaldır</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Kaldırılamayan girdileri gizle ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Burada hiçbir şey kaldırılamıyor, bu yüzden filtre tüm girdileri gizliyor.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Yine de göster</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Diğer sekmelerde sonuç var:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>Artık yok veya kaldırılamıyor, bu yüzden seçimden çıkarıldı: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>Liste hâlâ denetleniyor; bittiğinde kaldırabilirsin.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Kaldır ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Gösterilen tüm girdileri seç (riskli olanlar hariç)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} seçili · {1}</value>
   </data>
   <data name="UninstallerConfirm" xml:space="preserve">
     <value>{0} öğe kaldırılsın mı? Sessiz modu olmayan programlar kendi pencerelerini gösterir.</value>
@@ -2796,9 +2823,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="SettingsCleanupReminderDesc" xml:space="preserve">
     <value>Son temizlik uzun zaman önce yapıldıysa ana pencerede bir hatırlatma gösterir.</value>
-  </data>
-  <data name="UninstallerUnavailableChecking" xml:space="preserve">
-    <value>Bu girdinin kurulu olup olmadığı hâlâ denetleniyor</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Bu girdiyi kaldırmanın otomatik bir yolu yok</value>

@@ -2578,14 +2578,14 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
     <value>Programma's zoeken…</value>
   </data>
-  <data name="UninstallerSelectAll" xml:space="preserve">
-    <value>Alles selecteren</value>
-  </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Selectie opheffen</value>
   </data>
   <data name="UninstallerRefresh" xml:space="preserve">
     <value>Opnieuw scannen</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Lijst opnieuw inlezen (F5)</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} geselecteerd</value>
@@ -2631,6 +2631,33 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="UninstallerButton" xml:space="preserve">
     <value>Selectie verwijderen</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Niet-verwijderbare items verbergen ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Hier kan niets worden verwijderd, daarom verbergt het filter alle items.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Toch tonen</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Andere tabbladen hebben resultaten:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>Niet meer geselecteerd, omdat het weg is of niet meer verwijderd kan worden: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>De lijst wordt nog gecontroleerd; daarna kun je verwijderen.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Verwijderen ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Alle getoonde items selecteren (riskante blijven uit)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} geselecteerd · {1}</value>
   </data>
   <data name="UninstallerConfirm" xml:space="preserve">
     <value>{0} items verwijderen? Programma's zonder stille modus tonen een eigen venster.</value>
@@ -2796,9 +2823,6 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="SettingsCleanupReminderDesc" xml:space="preserve">
     <value>Toont een herinnering in het hoofdvenster als de laatste opruiming lang geleden is.</value>
-  </data>
-  <data name="UninstallerUnavailableChecking" xml:space="preserve">
-    <value>Er wordt nog gecontroleerd of dit item is geïnstalleerd</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Er is geen automatische manier om dit item te verwijderen</value>

@@ -36,7 +36,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     /// <summary>What the row shows. Replaced in place by <see cref="Update"/> when a fresh read changes the entry, so the row (its tick, its place in the list) survives.</summary>
     public UninstallListing Listing { get; private set; }
 
-    /// <summary>False for a row taken from the saved listing that the cheap recheck has not confirmed yet: shown, but greyed and not tickable.</summary>
+    /// <summary>False for a row taken from the saved listing that no full read has confirmed yet: tickable, but the run waits for the confirmation.</summary>
     public bool IsVerified { get; private set; } = true;
 
     public InstalledProgramEntry Entry => Listing.Entry;
@@ -73,8 +73,8 @@ public sealed partial class UninstallRowViewModel : ObservableObject
 
     public CleanupRiskLevel RiskLevel => Listing.Risk.Level;
 
-    /// <summary>False for the entries the window shows greyed and without a checkbox (this app itself, entries with no safe way to remove).</summary>
-    public bool Selectable => IsVerified && Listing.Risk.Selectable && Listing.Plan.IsRunnable;
+    /// <summary>False for the entries the window shows with a lock instead of a checkbox (this app itself, entries with no safe way to remove).</summary>
+    public bool Selectable => Listing.Risk.Selectable && Listing.Plan.IsRunnable;
 
     public bool IsRisky => RiskLevel == CleanupRiskLevel.Risky;
 
@@ -93,6 +93,11 @@ public sealed partial class UninstallRowViewModel : ObservableObject
 
     /// <summary>Why the row cannot be ticked (the hover on its lock); empty for a selectable row.</summary>
     public string UnavailableReason => UninstallRowText.Unavailable(this);
+
+    /// <summary>The small line under the details: why a locked row cannot be removed, else the plan's note (a Windows update that may be refused, an empty game folder).</summary>
+    public string InfoText => Selectable ? NoteText : UnavailableReason;
+
+    public bool HasInfo => InfoText.Length > 0;
 
     /// <summary>The game launcher the entry came through (Steam, EA app, Epic Games, GOG, Ubisoft Connect, Battle.net), empty when none.</summary>
     public string SourceLabel => UninstallEntryOrigin.Label(Entry) ?? string.Empty;
@@ -179,24 +184,15 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         _selectionChanged?.Invoke(this);
     }
 
-    /// <summary>A row of the saved listing, not yet confirmed by the recheck: greyed, no checkbox.</summary>
+    /// <summary>A row of the saved listing, not yet confirmed by a full read.</summary>
     internal UninstallRowViewModel AsUnverified()
     {
         IsVerified = false;
         return this;
     }
 
-    /// <summary>The recheck (or the full read) confirmed the row: it becomes selectable.</summary>
-    internal void MarkVerified()
-    {
-        if (IsVerified)
-            return;
-
-        IsVerified = true;
-        OnPropertyChanged(nameof(Selectable));
-        OnPropertyChanged(nameof(UnavailableReason));
-        OnPropertyChanged(nameof(RowTooltip));
-    }
+    /// <summary>The full read confirmed the row.</summary>
+    internal void MarkVerified() => IsVerified = true;
 
     /// <summary>Takes a fresh read's data over, keeping the row itself. A ticked row that stops being selectable is unticked.</summary>
     internal void Update(UninstallListing listing)
@@ -225,7 +221,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         nameof(SizeText), nameof(InstalledText), nameof(RiskLevel), nameof(Selectable), nameof(IsRisky), nameof(RiskLevelText),
         nameof(ReasonText), nameof(RiskTooltip), nameof(MethodText), nameof(NoteText), nameof(HasNote), nameof(UnavailableReason), nameof(SortName),
         nameof(SourceLabel), nameof(FolderText), nameof(FolderPath), nameof(OriginText), nameof(HasOrigin),
-        nameof(DetailText), nameof(HasDetail), nameof(ShowsMethodTag), nameof(RowTooltip),
+        nameof(DetailText), nameof(HasDetail), nameof(ShowsMethodTag), nameof(RowTooltip), nameof(InfoText), nameof(HasInfo),
     ];
 
     /// <summary>Re-reads every localized text after a language change.</summary>
@@ -237,6 +233,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         OnPropertyChanged(nameof(MethodText));
         OnPropertyChanged(nameof(NoteText));
         OnPropertyChanged(nameof(UnavailableReason));
+        OnPropertyChanged(nameof(InfoText));
         OnPropertyChanged(nameof(RowTooltip));
         OnPropertyChanged(nameof(StateText));
         OnPropertyChanged(nameof(SizeText));
@@ -269,7 +266,7 @@ internal static class UninstallRowText
         _ => string.Empty,
     };
 
-    /// <summary>Why a row cannot be ticked: not confirmed yet, the risk rating bars it (this app), the plan refused it (a driver in use, an update Windows keeps), or
+    /// <summary>Why a row cannot be ticked: the risk rating bars it (this app), the plan refused it (a driver in use, an update Windows keeps), or
     /// there is simply no way to remove it. Empty when the row is selectable.</summary>
     internal static string Unavailable(UninstallRowViewModel row)
     {
@@ -277,9 +274,6 @@ internal static class UninstallRowText
             return string.Empty;
 
         var loc = LocalizationService.Instance;
-        if (!row.IsVerified)
-            return loc["UninstallerUnavailableChecking"];
-
         if (!row.Listing.Risk.Selectable)
             return row.ReasonText;
 

@@ -188,7 +188,7 @@ public class UninstallerViewModelTests
         viewModel.AllRows.Single(row => row.Name == name);
 
     [Fact]
-    public async Task Rows_are_sorted_into_their_sections_and_only_programs_start_expanded()
+    public async Task Rows_are_sorted_into_their_tabs_and_the_programs_tab_is_shown_first()
     {
         var (vm, _) = await LoadedAsync(
             Listing("A"), Listing("Pkg", kind: UninstallEntryKind.Package), Listing("Drv", kind: UninstallEntryKind.Driver),
@@ -199,9 +199,36 @@ public class UninstallerViewModelTests
         Assert.Equal(["Pkg"], vm.Sections[1].Rows.Select(row => row.Name));
         Assert.Equal(["Drv"], vm.Sections[2].Rows.Select(row => row.Name));
         Assert.Equal(["Upd"], vm.Sections[3].Rows.Select(row => row.Name));
-        Assert.True(vm.Sections[0].IsExpanded);
-        Assert.All(vm.Sections.Skip(1), section => Assert.False(section.IsExpanded));
+        Assert.Same(vm.Sections[0], vm.ActiveSection);
+        Assert.True(vm.Sections[0].IsActive);
+        Assert.All(vm.Sections.Skip(1), section => Assert.False(section.IsActive));
+        Assert.All(vm.Sections, section => Assert.True(section.IsVisible));
         Assert.Equal("Programs and apps (2)", vm.Sections[0].Header);
+        Assert.Equal("2", vm.Sections[0].CountText);
+    }
+
+    [Fact]
+    public async Task Picking_a_tab_shows_its_rows_and_a_kind_with_no_entry_has_no_tab()
+    {
+        var (vm, _) = await LoadedAsync(Listing("A"), Listing("Drv", kind: UninstallEntryKind.Driver));
+
+        Assert.False(vm.Sections[1].IsVisible);
+        Assert.False(vm.Sections[3].IsVisible);
+
+        vm.Sections[2].IsActive = true;   // what the tab's radio button does
+
+        Assert.Same(vm.Sections[2], vm.ActiveSection);
+        Assert.False(vm.Sections[0].IsActive);
+        Assert.Equal(["Drv"], vm.ActiveSection.Rows.Select(row => row.Name));
+    }
+
+    [Fact]
+    public async Task Without_any_program_the_first_tab_with_entries_is_shown()
+    {
+        var (vm, _) = await LoadedAsync(Listing("Upd", kind: UninstallEntryKind.WindowsUpdate));
+
+        Assert.Equal(UninstallSection.Updates, vm.ActiveSection.Kind);
+        Assert.False(vm.ShowsEmptyText);
     }
 
     [Fact]
