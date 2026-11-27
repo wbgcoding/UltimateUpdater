@@ -97,6 +97,7 @@ public sealed class SettingsService
             Current.CleanupReminderDays = defaults.CleanupReminderDays;
             Current.CleanupReminderOff = defaults.CleanupReminderOff;
             Current.HistoryRetentionDays = defaults.HistoryRetentionDays;
+            Current.UninstallerHideUnavailable = defaults.UninstallerHideUnavailable;
             // A factory reset should let the hardware auto-tune run again too.
             Current.ParallelismChosenByUser = defaults.ParallelismChosenByUser;
             Current.Sources.Clear();

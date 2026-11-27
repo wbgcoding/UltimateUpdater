@@ -140,7 +140,7 @@ internal static partial class ReviewCatalog
         Add(list, "uninstaller.othertab", UninstallerArea, "Uninstaller after a search that matches only on another tab", s =>
         {
             var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: false);
-            const string driverQuery = "Intel";
+            const string driverQuery = "Bluetooth";
             viewModel.SearchText = driverQuery;
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });

@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -80,6 +81,35 @@ public partial class WindowLayoutTests
             var reasonLine = VisualDescendants<TextBlock>(own).FirstOrDefault(text => text.Text == ownRow.UnavailableReason);
             Assert.NotNull(reasonLine);
             Assert.True(reasonLine!.Visibility == Visibility.Visible && reasonLine.ActualHeight > 0, "the reason line of a locked row is not shown");
+        });
+    }
+
+    /// <summary>
+    /// The 20 px box of the header and of every row is drawn whole: the check box template's default padding (11 px a
+    /// side) once squeezed it into a 36 px column, which cut the box to 14 px.
+    /// </summary>
+    [Fact]
+    public void Uninstaller_the_check_boxes_are_not_cut()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply("de");
+            ApplyTheme("dark");
+
+            var window = new UninstallerWindow(CreateUninstallerViewModel());
+            var content = (FrameworkElement)window.Content;
+            WpfHarness.RenderWindow(window, "uninstaller-boxes-de", (int)window.MinWidth, (int)window.MinHeight);
+
+            var boxes = VisualDescendants<CheckBox>(content)
+                .Where(box => box.Name == "HeaderCheck" || box.DataContext is UninstallRowViewModel)
+                .Where(box => box.Visibility == Visibility.Visible)
+                .ToList();
+            Assert.True(boxes.Count >= 2, $"only {boxes.Count} boxes found");
+            foreach (var box in boxes)
+            {
+                var glyph = VisualDescendants<System.Windows.Controls.Primitives.BulletDecorator>(box).Single();
+                Assert.True(glyph.ActualWidth >= 20, $"the box of '{AutomationProperties.GetName(box)}' is only {glyph.ActualWidth} px wide");
+            }
         });
     }
 

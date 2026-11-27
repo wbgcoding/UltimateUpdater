@@ -41,7 +41,7 @@
                                     <TextBlock x:Name="Label" Text="{Binding Title}" FontSize="14" VerticalAlignment="Center"
                                                Foreground="{TemplateBinding Foreground}"/>
                                     <Border x:Name="Badge" Margin="8,0,0,0" Padding="7,1,7,2" CornerRadius="9" MinWidth="22" VerticalAlignment="Center"
-                                            Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                            Background="{DynamicResource ControlAltFillColorQuarternaryBrush}">
                                         <TextBlock Text="{Binding CountText}" FontSize="11" HorizontalAlignment="Center"
                                                    Style="{StaticResource TabularNumberText}" Foreground="{TemplateBinding Foreground}"/>
                                     </Border>
@@ -156,7 +156,7 @@
 
                         <!-- The tick is drawn here but clicked on the row (OnRowListMouseDown), so one path serves a click on the box and on the row.
                              A row that cannot be removed shows a lock instead; the line under its name says why. -->
-                        <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" MinWidth="0" Margin="4,0,0,0"
+                        <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" MinWidth="0" Margin="5,0,0,0" Padding="0"
                                   IsHitTestVisible="False" IsTabStop="False" Focusable="False"
                                   AutomationProperties.Name="{Binding Name}"
                                   Visibility="{Binding Selectable, Converter={StaticResource BoolToHiddenVisibility}}"/>
@@ -437,7 +437,7 @@
                             <ColumnDefinition Width="{StaticResource RiskColumn}"/>
                         </Grid.ColumnDefinitions>
                         <!-- Ticks every row on show a bulk tick may take (Risky ones stay unticked); with all of them ticked it clears the tab. -->
-                        <CheckBox x:Name="HeaderCheck" Grid.Column="0" MinWidth="0" Margin="4,0,0,0" VerticalAlignment="Center"
+                        <CheckBox x:Name="HeaderCheck" Grid.Column="0" MinWidth="0" Margin="5,0,0,0" Padding="0" VerticalAlignment="Center"
                                   IsThreeState="False" IsChecked="{Binding HeaderCheckState, Mode=TwoWay}"
                                   IsEnabled="{Binding CanUseHeaderCheck}"
                                   ToolTip="{Binding Loc[UninstallerHeaderCheck]}" AutomationProperties.Name="{Binding Loc[UninstallerHeaderCheck]}"/>
