@@ -25,18 +25,36 @@ public sealed class InstalledProgramInventory
     }
 
     /// <summary>The registry programs, the Store apps, and winget ids on the programs that match one exactly.
-    /// A reader that fails leaves its part out; the others still list.</summary>
-    public async Task<IReadOnlyList<InstalledProgramEntry>> ReadAsync(CancellationToken cancellationToken)
+    /// A reader that fails leaves its part out; the others still list. The three reads run side by side (winget and the
+    /// Store packages each take seconds on a full machine), and <paramref name="timings"/> learns how long each took.</summary>
+    public async Task<IReadOnlyList<InstalledProgramEntry>> ReadAsync(
+        CancellationToken cancellationToken, Action<string, long>? timings = null)
     {
-        var programs = ReadRegistryPrograms();
+        var winget = Timed("winget", () => SafeAsync(() => _winget.ListAsync(cancellationToken), cancellationToken), timings);
+        var apps = Timed("store", () => SafeAsync(() => _appx.ReadAsync(cancellationToken), cancellationToken), timings);
+        var programs = await Timed("registry", () => Task.FromResult(ReadRegistryPrograms()), timings);
 
-        var wingetText = await SafeAsync(() => _winget.ListAsync(cancellationToken), cancellationToken);
+        var wingetText = await winget;
         if (!string.IsNullOrWhiteSpace(wingetText))
             programs = WingetListParser.AttachIds(programs, WingetListParser.Parse(wingetText));
 
-        var apps = await SafeAsync(() => _appx.ReadAsync(cancellationToken), cancellationToken);
-        return apps is null ? programs : [.. programs, .. apps];
+        var appList = await apps;
+        return appList is null ? programs : [.. programs, .. appList];
     }
+
+    /// <summary>Runs one read on a pool thread (a reader may block before its first await) and reports its duration.</summary>
+    internal static Task<T> Timed<T>(string name, Func<Task<T>> read, Action<string, long>? timings) => Task.Run(async () =>
+    {
+        var started = System.Diagnostics.Stopwatch.GetTimestamp();
+        try
+        {
+            return await read();
+        }
+        finally
+        {
+            timings?.Invoke(name, (long)System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+        }
+    });
 
     private static async Task<T?> SafeAsync<T>(Func<Task<T?>> read, CancellationToken cancellationToken)
         where T : class

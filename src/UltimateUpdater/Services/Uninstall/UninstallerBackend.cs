@@ -168,22 +168,43 @@ public sealed class UninstallerBackend(
     public Task<IReadOnlyList<UninstallListing>> ListAsync(CancellationToken cancellationToken) => Task.Run(
         async () =>
         {
-            // The hotfix list (WMI, names the update rows) is the slowest single read: it runs beside the rest.
-            var fixes = Task.Run(() => new WindowsUpdateLister(logging).ReadQuickFixes(cancellationToken), cancellationToken);
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            var phases = new System.Collections.Concurrent.ConcurrentDictionary<string, long>();
+            void Note(string name, long ms) => phases[name] = ms;
 
-            // When the rest of the read fails first the hotfix read is never awaited: its failure must not go unobserved.
-            _ = fixes.ContinueWith(
-                finished => _ = finished.Exception, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+            // Every part reads on its own pool thread, side by side: the hotfix list (WMI), the driver store (SetupAPI),
+            // winget and the Store packages each take seconds on a full machine, so in a row they added up.
+            var fixes = InstalledProgramInventory.Timed(
+                "hotfixes", () => Task.FromResult(new WindowsUpdateLister(logging).ReadQuickFixes(cancellationToken)), Note);
+            var drivers = InstalledProgramInventory.Timed(
+                "drivers", () => Task.FromResult(DriverEntries(new SetupApiDriverInventoryProvider(logging.Warn), cancellationToken)), Note);
+
+            // When the rest of the read fails first these are never awaited: their failures must not go unobserved.
+            foreach (var side in new Task[] { fixes, drivers })
+            {
+                _ = side.ContinueWith(
+                    finished => _ = finished.Exception, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+            }
+
             var inventory = new InstalledProgramInventory(
                 WindowsRegistryView.Instance, new AppxPackageReader(), new WingetListReader());
-            var entries = UninstallEntryOrigin.MarkEmptyFolders(await inventory.ReadAsync(cancellationToken), UninstallEntryOrigin.IsEmptyFolder);
+            var programs = await inventory.ReadAsync(cancellationToken, Note);
+            var entries = UninstallEntryOrigin.MarkEmptyFolders(programs, UninstallEntryOrigin.IsEmptyFolder);
             entries =
             [
                 .. entries,
-                .. DriverEntries(new SetupApiDriverInventoryProvider(logging.Warn), cancellationToken),
+                .. await drivers,
                 .. UpdateEntries(WindowsRegistryView.Instance, await fixes, key => LocalizationService.Instance[key]),
             ];
-            return Rate(entries, new FileSystemUninstallProbe(), WindowsDirectory);
+
+            var rateStarted = timer.ElapsedMilliseconds;
+            var listings = Rate(entries, new FileSystemUninstallProbe(), WindowsDirectory);
+            Note("rate", timer.ElapsedMilliseconds - rateStarted);
+            logging.Info(
+                $"uninstaller read: {listings.Count} rows in {timer.ElapsedMilliseconds} ms ("
+                + string.Join(", ", phases.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => $"{pair.Key} {pair.Value}"))
+                + ")");
+            return listings;
         },
         cancellationToken);
 
@@ -210,30 +231,36 @@ public sealed class UninstallerBackend(
         }
     }
 
-    /// <summary>Plans and rates every entry. Pure apart from the probe the planner reads installers with.</summary>
+    /// <summary>
+    /// Plans and rates every entry, in the entries' order. Pure apart from the probe the planner reads installers with;
+    /// that read (the head of each uninstaller) is what makes it slow on a cold disk, so a few entries are planned at once.
+    /// </summary>
     internal static IReadOnlyList<UninstallListing> Rate(
         IReadOnlyList<InstalledProgramEntry> entries, IUninstallFileProbe probe, string windowsDirectory)
     {
-        var listings = new List<UninstallListing>(entries.Count);
-        foreach (var entry in entries)
-        {
-            var plan = UninstallPlanner.Plan(entry, probe);
-            var risk = UninstallRiskClassifier.Classify(new UninstallRiskInput
-            {
-                Kind = entry.Kind,
-                DisplayName = entry.Name,
-                Publisher = entry.Publisher,
-                PackageFamilyName = entry.PackageFamilyName,
-                Scope = entry.Scope,
-                Method = plan.Method,
-                UninstallKeyName = KeyName(entry.Key),
-                InstallLocation = entry.InstallLocation,
-                WindowsDirectory = windowsDirectory,
-            });
-            listings.Add(new UninstallListing(entry, plan, risk));
-        }
-
+        var listings = new UninstallListing[entries.Count];
+        Parallel.For(
+            0, entries.Count, new ParallelOptions { MaxDegreeOfParallelism = 4 },
+            index => listings[index] = RateOne(entries[index], probe, windowsDirectory));
         return listings;
+    }
+
+    private static UninstallListing RateOne(InstalledProgramEntry entry, IUninstallFileProbe probe, string windowsDirectory)
+    {
+        var plan = UninstallPlanner.Plan(entry, probe);
+        var risk = UninstallRiskClassifier.Classify(new UninstallRiskInput
+        {
+            Kind = entry.Kind,
+            DisplayName = entry.Name,
+            Publisher = entry.Publisher,
+            PackageFamilyName = entry.PackageFamilyName,
+            Scope = entry.Scope,
+            Method = plan.Method,
+            UninstallKeyName = KeyName(entry.Key),
+            InstallLocation = entry.InstallLocation,
+            WindowsDirectory = windowsDirectory,
+        });
+        return new UninstallListing(entry, plan, risk);
     }
 
     private static string KeyName(string key)
