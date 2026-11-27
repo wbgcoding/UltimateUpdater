@@ -8,12 +8,15 @@ versioning: [SemVer](https://semver.org).
 ### Updates
 - New uninstall window (toolbar button or Ctrl+U): lists installed programs, Store apps, package manager
   entries, drivers and Windows updates with size, removal method and a risk level, and removes the
-  ticked ones. Entries rated Risky are never ticked by Select all and need an extra confirmation.
+  ticked ones. Entries rated Risky are never ticked by the select-all box and need an extra confirmation.
   Afterwards it lists what the removed programs left behind (folders, registry keys, shortcuts) and
   removes the ticked ones; only a certain match starts ticked, and a run ends with a one-line summary.
 - The uninstall window opens with the last known list at once and refreshes it live; the list is read in
   the background after start. Rows show the program icon (or a symbol for the kind), Store apps their
   real name and publisher, and games installed twice say where each copy comes from (Steam, EA app).
+  The entries sit in tabs per kind in one fast scrolling table; a click anywhere on a row ticks it, the
+  saved rows can be ticked at once, and ticks stay across tabs and reloads. Entries that cannot be
+  removed show a lock with the reason on the row and are hidden by a switch that is on by default.
   Installed Windows updates are listed without an administrator prompt. A Suggestions card proposes large
   programs unused for a long time, games installed twice and entries without files; each can be hidden.
 - Windows updates: an update that is already installed counts as done instead of failing, an install

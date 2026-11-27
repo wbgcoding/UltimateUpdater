@@ -46,16 +46,23 @@ and asks once for all of them: close the programs and continue, skip those updat
 
 ## Uninstalling
 
-The Uninstall button in the toolbar (Ctrl+U) opens a window of its own that lists what is installed:
-programs and Store apps, package manager entries, drivers and Windows updates. Every row shows its
-publisher, version, size, install date, how it would be removed (silently, in the program's own window,
-or not automatically) and a risk level. The last three sections start collapsed.
+The Uninstall button in the toolbar (Ctrl+U) opens a window of its own that lists what is installed, in four
+tabs: programs and Store apps, package manager entries, drivers and Windows updates. Each tab shows how many
+entries it holds; a kind with no entry has no tab. Every row shows its publisher, version, size, install date,
+how it would be removed (silently, in the program's own window, or not automatically) and a risk level. The
+list from the last opening shows at once and is checked again in the background; you can tick rows right away,
+and the Uninstall button works once the check is done. A ticked row the check no longer finds, or can no longer
+remove, is unticked, and the footer names it.
 
-Tick the rows to remove and press Uninstall selected. Select all, Shift+click ranges and Space on several
-highlighted rows never tick a row rated Risky; such a row is ticked only by its own checkbox. A selection
-with Risky rows lists them with the reason and asks you to tick that you understand they can affect
-Windows or other programs before the Uninstall button works. Rows that cannot be removed automatically
-are greyed out without a checkbox. Stop lets the removals already running finish and starts no further one.
+A click anywhere on a row ticks or unticks it, Shift+click ticks the range from the last click, and Space ticks
+the focused row. The box in the table header (or Ctrl+A) ticks every row of the tab on show except Risky ones and
+clears them all on the next click; a Risky row is ticked only by its own click. Ticks stay when you switch tabs or
+reload the list, and the footer counts them across all tabs with their total size; Clear selection unticks
+everything. A selection with Risky rows lists them with the reason and asks you to tick that you understand they
+can affect Windows or other programs before the Uninstall button works. Rows that cannot be removed automatically
+show a lock and say why on the row. They are hidden by default; Hide entries that can't be removed in the toolbar
+shows them again and the choice is kept. A search with no match in the tab on show offers the tabs that have
+matches. Stop lets the removals already running finish and starts no further one.
 
 When the run ends, a summary line counts what was removed, what failed and how many leftovers were
 removed. For every removed program the window then looks for what it left behind (its folders, registry
