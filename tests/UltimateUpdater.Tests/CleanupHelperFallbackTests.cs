@@ -12,8 +12,32 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 [Collection("UiLanguage")]
 [Trait("Layer", "UI")]
-public class CleanupHelperFallbackTests
+public class CleanupHelperFallbackTests : IDisposable
 {
+    private readonly List<string> _folders = [];
+
+    public void Dispose()
+    {
+        foreach (var folder in _folders)
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                // a late settings save may still hold a file; a leftover temp folder is harmless
+            }
+        }
+    }
+
+    private string NewTempFolder(string prefix)
+    {
+        var folder = Directory.CreateTempSubdirectory(prefix).FullName;
+        _folders.Add(folder);
+        return folder;
+    }
+
     /// <summary>The local pass: reports a live figure, then returns its own outcome (or throws).</summary>
     private sealed class LocalPassService(LoggingService logging, long liveBytes, long finalBytes, bool fail = false)
         : CleanupService(logging)
@@ -137,7 +161,7 @@ public class CleanupHelperFallbackTests
         }
     }
 
-    private static (CleanupViewModel ViewModel, CleanupItemViewModel Item) CreateRun(
+    private (CleanupViewModel ViewModel, CleanupItemViewModel Item) CreateRun(
         CleanupService service, DroppingWorker worker, CleanupKind kind = CleanupKind.Directories)
     {
         ElevationService.IsElevatedForTest.Value = false;
@@ -146,9 +170,9 @@ public class CleanupHelperFallbackTests
         var host = new ElevatedHost(logging);
         worker.AttachTo(host);
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-fallback-s-").FullName, "settings.json"));
+            logging, Path.Combine(NewTempFolder("wu-fallback-s-"), "settings.json"));
         var history = new CleanupHistoryService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-fallback-h-").FullName, "history.json"));
+            logging, Path.Combine(NewTempFolder("wu-fallback-h-"), "history.json"));
 
         CleanupViewModel? viewModel = null;
         WpfHarness.OnUiThread(() =>
