@@ -100,7 +100,7 @@ public static class DriverUninstallDiscovery
             Name = $"{title} ({package.PackageName})",
             Publisher = package.Provider.Trim(),
             Version = package.DriverVersion ?? string.Empty,
-            InstallDate = package.DriverDate is { } date ? DateOnly.FromDateTime(date.LocalDateTime) : null,
+            InstallDate = package.DriverDate is { } date ? DateOnly.FromDateTime(date.DateTime) : null,
             SizeBytes = package.StoreFolderSizeBytes > 0 ? package.StoreFolderSizeBytes : null,
             Scope = UninstallScope.Machine,
             InUseBy = candidate.InUse ? UsedByText(candidate.UsedBy) : null,

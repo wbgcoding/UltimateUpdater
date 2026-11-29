@@ -142,6 +142,18 @@ public class UninstallDriverTests : IDisposable
         Assert.Equal("Wifi Card", entry.InUseBy);
     }
 
+    /// <summary>The INF date is a calendar day stored as midnight in its own offset: the entry shows that
+    /// day whatever zone this machine is in.</summary>
+    [Fact]
+    public void The_driver_date_keeps_the_calendar_day_of_its_stored_offset()
+    {
+        var package = Package("oem7.inf") with { DriverDate = new DateTimeOffset(2024, 5, 6, 0, 0, 0, TimeSpan.FromHours(10)) };
+
+        var entry = DriverUninstallDiscovery.ToEntry(new DriverUninstallCandidate(package, []));
+
+        Assert.Equal(new DateOnly(2024, 5, 6), entry.InstallDate);
+    }
+
     [Theory]
     [InlineData("driver:oem12.inf", "oem12.inf")]
     [InlineData("driver:OEM3.INF", "OEM3.INF")]
