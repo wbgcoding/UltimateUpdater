@@ -920,7 +920,7 @@ public class CleanupAdversarialAuditTests : IDisposable
             "test-repair", "x", "y", CleanupKind.SystemRepair, DefaultEnabled: true,
             RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "x", NeedsElevation: true)
         {
-            RepairSteps = [new RepairStep(CmdExePath, ["/c", $"echo ran > \"{marker}\""], "step")],
+            RepairSteps = [new RepairStep(CmdExePath, ["/c", "echo", "ran", ">", marker], "step")],
         };
 
         using var cts = new CancellationTokenSource();
