@@ -441,7 +441,7 @@ public sealed class AndroidSdkSource(LoggingService logging, HttpClient httpClie
         {
             throw;
         }
-        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or InvalidOperationException)
+        catch (Exception ex) when (ex is HttpRequestException or IOException or OperationCanceledException or InvalidOperationException)
         {
             // NOT marked fetched: a transient network failure should not silently disable size
             // enrichment for the rest of the process's lifetime, the next scan tries again.

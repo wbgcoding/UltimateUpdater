@@ -1,3 +1,4 @@
+using System.IO;
 using System.Net;
 using System.Net.Http;
 using UltimateUpdater.Services.Sources;
@@ -18,6 +19,37 @@ public class AndroidSdkRetryTests
             Calls++;
             return Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent("<manifest/>") });
         }
+    }
+
+    /// <summary>A body stream that fails mid-read, like a connection dropped while the manifest streams.</summary>
+    private sealed class DroppingStream : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override int Read(byte[] buffer, int offset, int count) => throw new IOException("connection dropped");
+        public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) =>
+            throw new IOException("connection dropped");
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+    }
+
+    private sealed class DroppingHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StreamContent(new DroppingStream()) });
+    }
+
+    [Fact]
+    public async Task A_connection_dropped_while_the_manifest_streams_gives_no_index_instead_of_throwing()
+    {
+        var source = new AndroidSdkSource(new LoggingService(), new HttpClient(new DroppingHandler()));
+
+        Assert.Null(await source.GetRepositoryIndexAsync(CancellationToken.None));
     }
 
     private static AndroidSdkSource SourceWith(SequenceHandler handler) =>
