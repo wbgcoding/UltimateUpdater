@@ -1127,6 +1127,8 @@ public static class ProcessRunner
     {
         var directories = (pathVariable ?? string.Empty)
             .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
+            .Select(directory => directory.Trim().Trim('"'))
+            .Where(directory => directory.Length > 0)
             .ToList();
         if (aliasDirectory is { Length: > 0 })
             directories.Add(aliasDirectory);

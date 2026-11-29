@@ -36,6 +36,17 @@ public class ProcessRunnerResolveTests : IDisposable
     }
 
     [Fact]
+    public void A_quoted_path_entry_is_searched_without_its_quotes()
+    {
+        var tool = Path.Combine(_directory, "tool.cmd");
+        File.WriteAllBytes(tool, [1]);
+        var quoted = "\"" + _directory + "\"";
+
+        Assert.Equal(tool, ProcessRunner.Resolve("tool", quoted, ".cmd", aliasDirectory: null));
+        Assert.Equal(tool, ProcessRunner.ResolveTrusted("tool", quoted, aliasDirectory: null));
+    }
+
+    [Fact]
     public void A_name_with_an_extension_resolves_as_written()
     {
         var tool = Path.Combine(_directory, "tool.exe");
