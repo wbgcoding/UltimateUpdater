@@ -132,7 +132,10 @@ public static partial class AppPaths
     internal static DataFolderRejection ValidateRegistryBackupFolder(
         string path, bool isInstalled, string baseDirectory, string tempPath, string userProfile)
     {
-        if (!Cleanup.RegistryBackupService.IsWithinUserProfile(path, userProfile))
+        // A relative or drive-relative folder would resolve against whatever the working directory is at
+        // launch, and the elevated worker refuses anything that is not fully qualified.
+        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path)
+            || !Cleanup.RegistryBackupService.IsWithinUserProfile(path, userProfile))
             return DataFolderRejection.OutsideUserProfile;
 
         var full = Path.GetFullPath(path);

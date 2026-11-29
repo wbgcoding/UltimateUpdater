@@ -37,6 +37,18 @@ public class AppPathsTests
         Assert.Equal(AppPaths.DataFolderRejection.OutsideUserProfile, Validate(path));
 
     [Fact]
+    public void A_relative_folder_is_rejected_even_when_the_working_directory_lies_in_the_profile()
+    {
+        var cwd = Environment.CurrentDirectory;
+        var driveRelative = cwd.Substring(0, 2) + "Backups";
+
+        Assert.Equal(AppPaths.DataFolderRejection.OutsideUserProfile,
+            AppPaths.ValidateRegistryBackupFolder("Backups", true, ProgramFolder, Temp, cwd));
+        Assert.Equal(AppPaths.DataFolderRejection.OutsideUserProfile,
+            AppPaths.ValidateRegistryBackupFolder(driveRelative, true, ProgramFolder, Temp, cwd));
+    }
+
+    [Fact]
     public void A_temp_or_cache_folder_inside_the_profile_is_rejected() =>
         Assert.Equal(AppPaths.DataFolderRejection.TempOrCache, Validate(@"C:\Users\User\AppData\Local\Temp\backups"));
 
