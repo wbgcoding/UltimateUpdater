@@ -353,7 +353,7 @@ public partial class CleanupViewModel
                     var unmeasured = elevated.Where(item => !measuredByHelper.Contains(item)).ToList();
                     if (quietMode && !reached)
                         helperMissed.AddRange(unmeasured);
-                    else if (!quietMode)
+                    else if (!quietMode && !cts.IsCancellationRequested)
                         MarkUnmeasured(unmeasured);
 
                     // A helper that died mid-scan must not leave rows spinning for ever.

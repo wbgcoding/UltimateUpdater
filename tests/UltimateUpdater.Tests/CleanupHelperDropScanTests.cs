@@ -46,4 +46,38 @@ public class CleanupHelperDropScanTests
             Assert.True(row.ShowsElevationHint);
         });
     }
+
+    /// <summary>A scan cancelled while the helper works (a run starting, or Cancel) must not wipe the rows the helper had not reached: the run cleans them from what the user confirmed.</summary>
+    [Fact]
+    public async Task A_cancelled_open_scan_keeps_the_figures_of_admin_rows_the_helper_had_not_reached()
+    {
+        ElevationService.IsElevatedForTest.Value = false;
+        Dialogs.SuppressInteractiveDialogs = true;
+
+        var logging = new LoggingService();
+        var host = new ElevatedHost(logging);
+        host.SetRunningForTest(true);
+        var settings = new SettingsService(
+            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-helper-cancel-").FullName, "settings.json"));
+        var viewModel = new CleanupViewModel(new QuietCleanupService(logging), logging, settings, elevated: host);
+        host.EnsureStartedOverrideForTest = _ =>
+        {
+            viewModel.CancelScan();
+            return Task.FromResult(false);
+        };
+        WpfHarness.WaitForCleanupCatalog(viewModel);
+
+        var admin = viewModel.Items.Where(i => i.Target.NeedsElevation).ToList();
+        Assert.NotEmpty(admin);
+        foreach (var row in admin)
+            row.Bytes = 5_000;
+
+        await viewModel.StartOpenScanAsync();
+
+        Assert.All(admin, row =>
+        {
+            Assert.Equal(5_000, row.Bytes);
+            Assert.False(row.IsScanning);
+        });
+    }
 }
