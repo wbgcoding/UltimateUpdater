@@ -38,10 +38,19 @@ public class ColumnChooserTests
         {
             var window = new Window { Width = 10, Height = 10, ShowInTaskbar = false, Style = new Style(typeof(Window)) };
             var anchor = MakeAnchor(window);
+            ContextMenu? menu = null;
+            try
+            {
+                menu = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
 
-            var menu = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
-
-            Assert.True(menu?.IsOpen);
+                Assert.True(menu?.IsOpen);
+            }
+            finally
+            {
+                if (menu is not null)
+                    menu.IsOpen = false;
+                window.Close();
+            }
         });
     }
 
@@ -55,10 +64,19 @@ public class ColumnChooserTests
         {
             var window = new Window { Width = 10, Height = 10, ShowInTaskbar = false, Style = new Style(typeof(Window)) };
             var anchor = MakeAnchor(window);
+            ContextMenu? menu = null;
+            try
+            {
+                menu = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
 
-            ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
-
-            Assert.False(anchor.IsHitTestVisible);
+                Assert.False(anchor.IsHitTestVisible);
+            }
+            finally
+            {
+                if (menu is not null)
+                    menu.IsOpen = false;
+                window.Close();
+            }
         });
     }
 
@@ -75,14 +93,23 @@ public class ColumnChooserTests
         {
             var window = new Window { Width = 10, Height = 10, ShowInTaskbar = false, Style = new Style(typeof(Window)) };
             var anchor = MakeAnchor(window);
+            ContextMenu? menu = null;
+            try
+            {
+                menu = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
+                Assert.True(menu?.IsOpen);
 
-            var menu = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
-            Assert.True(menu?.IsOpen);
+                var second = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
 
-            var second = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
-
-            Assert.Null(second);
-            Assert.False(menu!.IsOpen);
+                Assert.Null(second);
+                Assert.False(menu!.IsOpen);
+            }
+            finally
+            {
+                if (menu is not null)
+                    menu.IsOpen = false;
+                window.Close();
+            }
         });
     }
 
@@ -107,20 +134,26 @@ public class ColumnChooserTests
             {
                 var window = new Window { Width = 10, Height = 10, ShowInTaskbar = false, Style = new Style(typeof(Window)) };
                 var anchor = MakeAnchor(window);
+                try
+                {
+                    var menu = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
+                    var closed = false;
+                    menu!.Closed += (_, _) => closed = true;
+                    menu.IsOpen = false;
+                    for (var i = 0; i < 40 && !closed; i++)
+                        PumpFor(TimeSpan.FromMilliseconds(25));
+                    PumpFor(TimeSpan.FromMilliseconds(120));
+                    Assert.True(closed);
+                    Assert.False(anchor.IsHitTestVisible);
 
-                var menu = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
-                var closed = false;
-                menu!.Closed += (_, _) => closed = true;
-                menu.IsOpen = false;
-                for (var i = 0; i < 40 && !closed; i++)
-                    PumpFor(TimeSpan.FromMilliseconds(25));
-                PumpFor(TimeSpan.FromMilliseconds(120));
-                Assert.True(closed);
-                Assert.False(anchor.IsHitTestVisible);
-
-                pressed = false;
-                PumpFor(TimeSpan.FromMilliseconds(120));
-                Assert.True(anchor.IsHitTestVisible);
+                    pressed = false;
+                    PumpFor(TimeSpan.FromMilliseconds(120));
+                    Assert.True(anchor.IsHitTestVisible);
+                }
+                finally
+                {
+                    window.Close();
+                }
             }
             finally
             {
@@ -147,13 +180,22 @@ public class ColumnChooserTests
         {
             var window = new Window { Width = 10, Height = 10, ShowInTaskbar = false, Style = new Style(typeof(Window)) };
             var anchor = MakeAnchor(window);
+            ContextMenu? second = null;
+            try
+            {
+                var firstMenu = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
+                firstMenu!.IsOpen = false;
 
-            var firstMenu = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
-            firstMenu!.IsOpen = false;
+                second = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
 
-            var second = ColumnChooser.ShowFor(anchor, OneColumn, _ => false, (_, _) => { }, () => { });
-
-            Assert.True(second?.IsOpen);
+                Assert.True(second?.IsOpen);
+            }
+            finally
+            {
+                if (second is not null)
+                    second.IsOpen = false;
+                window.Close();
+            }
         });
     }
 }
