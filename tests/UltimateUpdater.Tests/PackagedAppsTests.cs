@@ -73,6 +73,16 @@ public class PackagedAppsTests : IDisposable
         Assert.Null(apps.Find("Zq Pad Pro"));
     }
 
+    [Fact]
+    public void A_package_whose_own_name_ends_in_a_bracket_is_found_by_that_exact_name()
+    {
+        var root = Package();
+        var apps = new PackagedApps(new Table(new() { [FullName] = ("Zq Pad (Preview)", root) }));
+
+        Assert.Equal("Zq Pad (Preview)", apps.Find("Zq Pad (Preview)")?.Name);
+        Assert.Null(apps.Find("Zq Pad"));
+    }
+
     /// <summary>The root folder is user-writable registry text: a bare drive or share root would make every
     /// process on it look like the package's, and a relative one follows the working directory.</summary>
     [Theory]

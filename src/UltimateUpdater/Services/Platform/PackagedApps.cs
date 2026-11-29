@@ -67,9 +67,11 @@ public sealed class PackagedApps
     public IEnumerable<Package> FindAll(string displayName)
     {
         var wanted = IconCacheService.CleanName(displayName);
+        var exact = displayName.Trim();
         return wanted.Length == 0
             ? []
-            : Packages().Where(p => string.Equals(p.Name, wanted, StringComparison.OrdinalIgnoreCase));
+            : Packages().Where(p => string.Equals(p.Name, wanted, StringComparison.OrdinalIgnoreCase) ||
+                                    string.Equals(p.Name, exact, StringComparison.OrdinalIgnoreCase));
     }
 
     public Package? Find(string displayName) => FindAll(displayName).FirstOrDefault();
