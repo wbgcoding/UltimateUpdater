@@ -31,7 +31,7 @@ public partial class CleanupViewModelTests
             ByteSize.Format(viewModel.Items.Sum(i => i.Bytes)));
 
         Assert.Equal(expected, viewModel.SelectedOfFoundText);
-        Assert.StartsWith(ByteSize.Format(1024 * 1024) + " / ", viewModel.SelectedOfFoundText);
+        Assert.Equal(1024L * 1024, first.SelectedEntryBytes);
     }
 
     [Fact]
