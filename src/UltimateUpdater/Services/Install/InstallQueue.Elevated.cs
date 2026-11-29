@@ -109,6 +109,10 @@ public sealed partial class InstallQueue
                     reported.Add(Key(item));
                     DeclinedItemRecordedForTest?.Invoke(item);
                 }
+
+                // In a retry round the row's real first failure is still held back; the decision above must
+                // not swallow it, and FailRemaining skips rows already in reported.
+                FlushDeferredFailure(item, action);
             }
 
             return;
