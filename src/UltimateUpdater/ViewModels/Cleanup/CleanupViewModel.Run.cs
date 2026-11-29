@@ -621,6 +621,7 @@ public partial class CleanupViewModel
         });
 
         string? failureText = null;
+        var ranLocally = false;
 
         // A target only an administrator can run is never started unelevated (DISM exit 740): it is skipped and the row says why.
         var frozen = SelectionFor(item);
@@ -651,14 +652,15 @@ public partial class CleanupViewModel
                 // A job dropped because of the stop answers with no result. That is a stop, not a lost helper: redoing the target here would run it after Stop.
                 cancellationToken.ThrowIfCancellationRequested();
 
+                ranLocally = true;
                 var freedByHelper = liveFreed;
                 reportBase = freedByHelper;
                 var local = await CleanLocallyAsync();
                 return local with { FreedBytes = local.FreedBytes + freedByHelper };
             }
 
-            // A per-user interpreter's uninstaller must never run in the elevated worker (HKCU is user-writable; see PythonVersionCleanupExecutor). The elevated pass acts only on machine-wide rows, so this local pass handles per-user ones. Skipped after a stop.
-            if (item.Target.Kind == CleanupKind.OldPythonVersions && elevatedTargets.Contains(item) && !outcome.WasStopped)
+            // A per-user interpreter's uninstaller must never run in the elevated worker (HKCU is user-writable; see PythonVersionCleanupExecutor). The elevated pass acts only on machine-wide rows, so this local pass handles per-user ones. Skipped after a stop, and when the fallback above already ran the local pass.
+            if (item.Target.Kind == CleanupKind.OldPythonVersions && elevatedTargets.Contains(item) && !outcome.WasStopped && !ranLocally)
             {
                 var localOutcome = await CleanLocallyAsync();
                 outcome = new CleanupOutcome(

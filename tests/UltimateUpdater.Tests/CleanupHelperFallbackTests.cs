@@ -106,8 +106,39 @@ public class CleanupHelperFallbackTests
         }
     }
 
+    /// <summary>Counts the local passes of a target kind.</summary>
+    private sealed class CountingService(LoggingService logging, CleanupKind kind) : CleanupService(logging)
+    {
+        private int _calls;
+
+        public int Calls => _calls;
+
+        public override Task<CleanupScanResult> ScanAsync(
+            CleanupTarget target, CancellationToken cancellationToken, int recycleBinMinAgeDays = 0) =>
+            Task.FromResult(new CleanupScanResult(0, 0, 0));
+
+        public override Task<CleanupOutcome> CleanAsync(
+            CleanupTarget target, IProgress<CleanupProgress>? progress, CancellationToken cancellationToken,
+            PauseGate? pause = null, Models.Settings.RegistryCleanupSettings? registrySettings = null,
+            IReadOnlyCollection<string>? selectedLeftoverPaths = null,
+            IReadOnlyList<RegistryFinding>? registryFindings = null,
+            IReadOnlyCollection<string>? excludedEntryPaths = null,
+            bool recycleInsteadOfDelete = false,
+            int recycleBinMinAgeDays = 0,
+            IReadOnlyCollection<string>? selectedDriverDeviceInstanceIds = null,
+            IReadOnlyCollection<string>? selectedDriverPackageNames = null,
+            IReadOnlyCollection<string>? selectedPythonVersionPaths = null,
+            IReadOnlyCollection<string>? confirmedEntryPaths = null)
+        {
+            if (target.Kind == kind)
+                Interlocked.Increment(ref _calls);
+
+            return Task.FromResult(new CleanupOutcome(0, 0, 0));
+        }
+    }
+
     private static (CleanupViewModel ViewModel, CleanupItemViewModel Item) CreateRun(
-        CleanupService service, DroppingWorker worker)
+        CleanupService service, DroppingWorker worker, CleanupKind kind = CleanupKind.Directories)
     {
         ElevationService.IsElevatedForTest.Value = false;
         Dialogs.SuppressInteractiveDialogs = true;
@@ -127,7 +158,7 @@ public class CleanupHelperFallbackTests
             viewModel.ComponentStoreResult = new ComponentStoreAnalysis(1_000_000_000, null, null, null);
         });
 
-        var item = viewModel!.Items.First(i => i.Target.Kind == CleanupKind.Directories && i.Target.NeedsElevation);
+        var item = viewModel!.Items.First(i => i.Target.Kind == kind && i.Target.NeedsElevation);
         WpfHarness.OnUiThread(() =>
         {
             foreach (var other in viewModel.Items)
@@ -154,6 +185,18 @@ public class CleanupHelperFallbackTests
 
         Assert.Equal(1_700, viewModel.FreedBytes);
         Assert.Equal(1_700, item.FreedBytes);
+    }
+
+    [Fact]
+    public async Task A_dropped_helper_runs_the_per_user_python_pass_once_not_twice()
+    {
+        using var worker = new DroppingWorker(0);
+        var service = new CountingService(new LoggingService(), CleanupKind.OldPythonVersions);
+        var (viewModel, _) = CreateRun(service, worker, CleanupKind.OldPythonVersions);
+
+        await OnUi(() => viewModel.RunCleanupAsync()).WaitAsync(TimeSpan.FromSeconds(30));
+
+        Assert.Equal(1, service.Calls);
     }
 
     [Fact]
