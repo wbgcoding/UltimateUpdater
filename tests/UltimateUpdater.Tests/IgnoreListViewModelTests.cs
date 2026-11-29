@@ -5,11 +5,29 @@ namespace UltimateUpdater.Tests;
 /// <see cref="Models.Settings.AppSettings.Excludes"/> and writes straight back, the same round-trip
 /// discipline <see cref="SettingsViewModel"/>'s own ExcludedPaths list already follows.</summary>
 [Collection("UiLanguage")]
-public class IgnoreListViewModelTests
+public class IgnoreListViewModelTests : IDisposable
 {
-    private static SettingsService CreateSettings(string prefix, out string path)
+    private readonly List<string> _tempFolders = [];
+
+    public void Dispose()
     {
-        path = System.IO.Path.Combine(System.IO.Directory.CreateTempSubdirectory(prefix).FullName, "settings.json");
+        foreach (var folder in _tempFolders)
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (IOException)
+            {
+            }
+        }
+    }
+
+    private SettingsService CreateSettings(string prefix, out string path)
+    {
+        var folder = System.IO.Directory.CreateTempSubdirectory(prefix).FullName;
+        _tempFolders.Add(folder);
+        path = System.IO.Path.Combine(folder, "settings.json");
         return new SettingsService(new LoggingService(), path);
     }
 
