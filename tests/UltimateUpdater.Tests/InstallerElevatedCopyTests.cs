@@ -122,13 +122,15 @@ public class InstallerElevatedCopyTests
         Assert.Contains("if (-not ($o -and $o.Sid)) { $busy = $true; continue }", recheck);
         Assert.Contains("catch { $busy = $true }", recheck);
         Assert.Contains("if ($busy) { exit ' + IntToStr(BusyExitCode) + ' }", recheck);
-        Assert.True(
-            stop.IndexOf("StopBusyRecheckScript", StringComparison.Ordinal) < stop.IndexOf("Stop-Process", StringComparison.Ordinal),
-            "the busy look has to come before the copies are stopped");
+        var recheckAt = stop.IndexOf("StopBusyRecheckScript", StringComparison.Ordinal);
+        var stopProcessAt = stop.IndexOf("Stop-Process", StringComparison.Ordinal);
+        var exitSignalAt = stop.IndexOf("$hidden.Count -gt 0 -and (Running)) { foreach", StringComparison.Ordinal);
+        Assert.True(recheckAt >= 0, "StopRunningCopies no longer runs the busy re-check");
+        Assert.True(stopProcessAt >= 0, "StopRunningCopies no longer ends the copies");
+        Assert.True(exitSignalAt >= 0, "StopRunningCopies no longer signals the exit event");
+        Assert.True(recheckAt < stopProcessAt, "the busy look has to come before the copies are stopped");
         // and before any hidden copy was asked to end, so a busy verdict leaves every copy running
-        Assert.True(
-            stop.IndexOf("StopBusyRecheckScript", StringComparison.Ordinal) < stop.IndexOf("$hidden.Count -gt 0 -and (Running)) { foreach", StringComparison.Ordinal),
-            "the busy look has to come before the exit event is signalled");
+        Assert.True(recheckAt < exitSignalAt, "the busy look has to come before the exit event is signalled");
 
         // a busy verdict is not "could not be closed": it is its own result
         Assert.Contains("ResultCode = BusyExitCode", stop);
