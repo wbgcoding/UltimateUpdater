@@ -539,7 +539,10 @@ public class InstallWorkerTests
     public async Task An_uninstall_never_triggers_the_version_recheck()
     {
         var (writer, buffer) = NewWriter();
-        var source = new VersionRecheckSource("chocolatey", "1.0", failIfAsked: true);
+        // The look-up would answer "1.0", the version the row already has: a re-check that wrongly ran for an
+        // uninstall would flag versionUnchanged. (A source that throws instead would not show, since the
+        // re-check swallows a failing look-up.)
+        var source = new VersionRecheckSource("chocolatey", "1.0");
         var job = new InstallJob
         {
             Action = InstallAction.Uninstall,
