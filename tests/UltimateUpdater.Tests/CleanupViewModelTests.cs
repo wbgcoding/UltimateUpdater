@@ -10,8 +10,24 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 [Collection("UiLanguage")]
 [Trait("Layer", "UI")]
-public partial class CleanupViewModelTests
+public partial class CleanupViewModelTests : IDisposable
 {
+    private readonly List<string> _historyFolders = [];
+
+    public void Dispose()
+    {
+        foreach (var folder in _historyFolders)
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (IOException)
+            {
+            }
+        }
+    }
+
     private static CleanupViewModel Create(
         SettingsService settings, CleanupHistoryService? history = null, CleanupService? service = null)
     {
@@ -28,9 +44,12 @@ public partial class CleanupViewModelTests
     /// <summary>Isolated from a real machine's cleanup-history.json, the default `history: null` falls back to
     /// the production path, which is fine for tests that never look at History but wrong for ones that
     /// assert on it (a machine with real past runs would make an "is empty" test fail).</summary>
-    private static CleanupHistoryService CreateHistory() => new(
-        new LoggingService(),
-        Path.Combine(Directory.CreateTempSubdirectory("wu-cleanup-history-").FullName, "history.json"));
+    private CleanupHistoryService CreateHistory()
+    {
+        var folder = Directory.CreateTempSubdirectory("wu-cleanup-history-").FullName;
+        _historyFolders.Add(folder);
+        return new CleanupHistoryService(new LoggingService(), Path.Combine(folder, "history.json"));
+    }
 
     private static CleanupItemViewModel Find(CleanupViewModel viewModel, string targetId) =>
         viewModel.Items.First(i => i.Target.Id == targetId);
