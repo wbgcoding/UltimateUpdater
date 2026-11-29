@@ -37,7 +37,7 @@ public class CleanupSkippedTextTests
         var item = new CleanupItemViewModel(Target(), () => { }) { SkippedBytes = 3072, ProtectedBytes = 1024 };
 
         Assert.Equal(
-            string.Format(L("CleanupInUse"), ByteSize.Format(2048)) + ", " + string.Format(L("CleanupProtected"), ByteSize.Format(1024)),
+            string.Format(L("CleanupInUse"), ByteSize.Format(2048)) + LabelValue.ListSeparator + string.Format(L("CleanupProtected"), ByteSize.Format(1024)),
             item.SkippedText);
     }
 
