@@ -49,4 +49,28 @@ public partial class MainViewModelTests
             Assert.False(viewModel.CanInstallSelected);
         });
     }
+
+    /// <summary>The header checkbox is bound one way and relies on a property change to snap back after a click.
+    /// With nothing installable on screen the click must still raise it, or the box shows a tick over no selection.</summary>
+    [Fact]
+    public void Select_all_with_nothing_installable_still_refreshes_the_header_checkbox()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var viewModel = Create();
+            var row = new UpdateRowViewModel(Item("busy.app", "Busy", "winget"));
+            viewModel.Updates.Add(row);
+            row.BeginInstall();
+            viewModel.RefreshSelectionState();
+            Assert.False(row.CanInstall);
+            var raised = new List<string?>();
+            viewModel.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+            viewModel.SelectAllCommand.Execute(null);
+
+            Assert.Contains(nameof(MainViewModel.AllVisibleSelected), raised);
+            Assert.False(viewModel.AllVisibleSelected);
+            Assert.False(row.IsSelected);
+        });
+    }
 }

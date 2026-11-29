@@ -983,7 +983,11 @@ public partial class MainViewModel
         // Tier C rows have nothing to install, and "all" means all that is on screen: read from VisibleRows, not Updates, or a search would also tick every hidden row.
         var installable = VisibleRows.Where(u => u.CanInstall).ToList();
         if (installable.Count == 0)
+        {
+            // The header checkbox is one-way: the click toggled it locally, only a change notification snaps it back to false.
+            RefreshSelectionState();
             return;
+        }
 
         SetSelected(installable, installable.Any(u => !u.IsSelected));
         RefreshSelectionState();
