@@ -8,8 +8,21 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 [Collection("UiLanguage")]
 [Trait("Layer", "UI")]
-public class HistoryViewModelTests
+public class HistoryViewModelTests : IDisposable
 {
+    private readonly string _tempDir = Directory.CreateTempSubdirectory("uu-history-vm-").FullName;
+
+    public void Dispose()
+    {
+        try
+        {
+            Directory.Delete(_tempDir, recursive: true);
+        }
+        catch (IOException)
+        {
+        }
+    }
+
     private static HistoryRowViewModel Row(
         string name, string? from, string? to, string sourceId, bool success = true, string? error = null) =>
         new(new HistoryEntry
@@ -31,10 +44,10 @@ public class HistoryViewModelTests
             FromVersion = "1.0", ToVersion = "2.0", Success = true, VersionUnchanged = true,
         }, unchangedCount: count);
 
-    private static HistoryViewModel ViewModelFor(params HistoryEntry[] entries)
+    private HistoryViewModel ViewModelFor(params HistoryEntry[] entries)
     {
         var history = new HistoryService(
-            new LoggingService(), Path.Combine(Directory.CreateTempSubdirectory("uu-history-rollback-").FullName, "history.jsonl"));
+            new LoggingService(), Path.Combine(_tempDir, Guid.NewGuid().ToString("N") + ".jsonl"));
         foreach (var entry in entries)
             history.Append(entry);
 
@@ -225,7 +238,7 @@ public class HistoryViewModelTests
     [Fact]
     public async Task CreateAsync_loads_the_same_entries_the_synchronous_constructor_does()
     {
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-history-vm-").FullName, "history.jsonl");
+        var path = Path.Combine(_tempDir, Guid.NewGuid().ToString("N") + ".jsonl");
         var history = new HistoryService(new LoggingService(), path);
         foreach (var name in new[] { "a", "b" })
         {
@@ -250,7 +263,7 @@ public class HistoryViewModelTests
         {
             var resources = System.Windows.Application.Current!.Resources;
             var history = new HistoryService(
-                new LoggingService(), Path.Combine(Directory.CreateTempSubdirectory("wu-history-vm-").FullName, "history.jsonl"));
+                new LoggingService(), Path.Combine(_tempDir, Guid.NewGuid().ToString("N") + ".jsonl"));
             try
             {
                 // A column hidden earlier leaves its app-wide width at 0; a full reset deletes the saved
