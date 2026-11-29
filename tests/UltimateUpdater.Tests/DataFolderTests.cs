@@ -679,6 +679,7 @@ public class DataFolderTests
 
         try
         {
+            AppPaths.ConsumeLegacyDataFolderMigrationMessage();
             AppPaths.TryMigrateLegacyDataFolder(roaming, legacy);
 
             Assert.True(File.Exists(Path.Combine(roaming, "settings.json")));
