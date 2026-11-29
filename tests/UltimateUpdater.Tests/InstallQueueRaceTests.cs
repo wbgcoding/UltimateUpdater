@@ -33,7 +33,7 @@ public class InstallQueueRaceTests
 
     /// <summary>Waits for a release signal and ignores the stop token, so a stop that was swallowed leaves
     /// the run alive instead of ending it.</summary>
-    private sealed class ReleasableSource(string id) : IUpdateSource
+    private sealed class ReleasableSource(string id, string? blockOnlyOn = null) : IUpdateSource
     {
         public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -51,6 +51,9 @@ public class InstallQueueRaceTests
 
         public async Task InstallAsync(UpdateItem item, IProgress<Models.InstallProgress> progress, CancellationToken cancellationToken)
         {
+            if (blockOnlyOn is not null && item.Id != blockOnlyOn)
+                return;
+
             Started.TrySetResult();
             await Release.Task;
         }
@@ -85,19 +88,22 @@ public class InstallQueueRaceTests
     [Fact]
     public async Task A_finished_row_leaves_nothing_behind_for_a_stop_to_find()
     {
-        var source = new ReleasableSource("scoop");
+        // "one" finishes at once and "two" holds the run alive, so a stop on "one" is looked up while the run
+        // is still registered: a stop source that leaked from the finished row would be found and cancelled.
+        var source = new ReleasableSource("scoop", blockOnlyOn: "two");
         var queue = Create(null, source);
         var seen = 0;
         queue.BeforeItemCancelForTest = _ => Interlocked.Increment(ref seen);
 
-        var run = queue.RunAsync([Item("one", "scoop")], CancellationToken.None);
+        var run = queue.RunAsync([Item("one", "scoop"), Item("two", "scoop")], CancellationToken.None);
         await source.Started.Task.WaitAsync(TimeSpan.FromSeconds(20));
-        source.Release.SetResult();
-        await run.WaitAsync(TimeSpan.FromSeconds(20));
 
         queue.CancelItem("scoop", "one");
 
         Assert.Equal(0, seen);
+
+        source.Release.SetResult();
+        await run.WaitAsync(TimeSpan.FromSeconds(20));
     }
 
     [Fact]
