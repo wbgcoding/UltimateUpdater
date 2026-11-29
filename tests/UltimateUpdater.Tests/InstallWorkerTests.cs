@@ -400,7 +400,8 @@ public class InstallWorkerTests
         }
 
         var (writer, buffer) = NewWriter();
-        var source = new SlowLoggingSource("winget", TimeSpan.FromSeconds(3));
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var source = new SlowLoggingSource("winget", TimeSpan.Zero, gate: gate);
         var job = new InstallJob
         {
             Items = [new InstallJobItem { SourceId = "winget", ItemId = "slow", Name = "slow" }],
@@ -408,15 +409,25 @@ public class InstallWorkerTests
 
         var runTask = InstallWorker.RunJobAsync(job, writer, "job1", new LoggingService(), CancellationToken.None, [source]);
 
-        // Comfortably past the 1-second periodic flush, comfortably short of the item's own 3-second
-        // install: if the line is visible here, the timer delivered it, not the item's own completion.
-        await Task.Delay(TimeSpan.FromSeconds(1.5));
+        // The item stays open until the gate is released, so a line that shows up here was delivered by the
+        // periodic flush, never by the item's own completion. Polled on a snapshot: ReadAll would move the
+        // buffer's position under the timer's writes.
+        var deadline = DateTime.UtcNow.AddSeconds(20);
+        var midFlightOutput = string.Empty;
+        while (DateTime.UtcNow < deadline)
+        {
+            midFlightOutput = System.Text.Encoding.UTF8.GetString(buffer.ToArray());
+            if (midFlightOutput.Contains("during the slow install", StringComparison.Ordinal))
+                break;
 
-        var midFlightOutput = ReadAll(buffer);
+            await Task.Delay(50);
+        }
+
         Assert.Contains("\"type\":\"log\"", midFlightOutput);
         Assert.Contains("during the slow install", midFlightOutput);
         Assert.DoesNotContain("\"type\":\"result\"", midFlightOutput);
 
+        gate.SetResult();
         await runTask;
     }
 
@@ -458,7 +469,8 @@ public class InstallWorkerTests
     /// <summary>Installs nothing real; only enqueues one log line as soon as its own install starts, then
     /// blocks for <paramref name="delay"/> so a test can observe whether that line was flushed WHILE the
     /// install was still running.</summary>
-    private sealed class SlowLoggingSource(string id, TimeSpan delay, CountdownEvent? bothLogged = null) : IUpdateSource
+    private sealed class SlowLoggingSource(
+        string id, TimeSpan delay, CountdownEvent? bothLogged = null, TaskCompletionSource? gate = null) : IUpdateSource
     {
         public string Id => id;
 
@@ -483,7 +495,11 @@ public class InstallWorkerTests
                 bothLogged.Wait(TimeSpan.FromSeconds(10), cancellationToken);
             }
 
-            await Task.Delay(delay, cancellationToken);
+            if (gate is not null)
+                await gate.Task.WaitAsync(cancellationToken);
+            else
+                await Task.Delay(delay, cancellationToken);
+
             progress.Report(new Models.InstallProgress { PercentComplete = 100, StatusText = item.Name });
         }
     }
