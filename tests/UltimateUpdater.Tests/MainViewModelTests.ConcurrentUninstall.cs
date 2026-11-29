@@ -102,15 +102,15 @@ public partial class MainViewModelTests
     private static void StartGatedBatch(MainViewModel viewModel, HoldSource source, UpdateRowViewModel row)
     {
         ((IRowActions)viewModel).InstallSingle(row);
-        Pump(WaitUntilAsync(() => source.Calls("install", row.Item.Id) == 1, ConcurrentWait));
-        Pump(WaitUntilAsync(() => row.InstallState == RowInstallState.Running, ConcurrentWait));
+        RunPumped(WaitUntilAsync(() => source.Calls("install", row.Item.Id) == 1, ConcurrentWait));
+        RunPumped(WaitUntilAsync(() => row.InstallState == RowInstallState.Running, ConcurrentWait));
     }
 
     private static Task StartGatedUninstall(MainViewModel viewModel, HoldSource source, UpdateRowViewModel row)
     {
         var task = viewModel.UninstallRowAsync(row);
-        Pump(WaitUntilAsync(() => source.Calls("uninstall", row.Item.Id) == 1, ConcurrentWait));
-        Pump(WaitUntilAsync(() => row.InstallState == RowInstallState.Running, ConcurrentWait));
+        RunPumped(WaitUntilAsync(() => source.Calls("uninstall", row.Item.Id) == 1, ConcurrentWait));
+        RunPumped(WaitUntilAsync(() => row.InstallState == RowInstallState.Running, ConcurrentWait));
         return task;
     }
 
@@ -139,7 +139,7 @@ public partial class MainViewModelTests
             Assert.Equal(0, source.Calls("uninstall", "batch.app"));
 
             source.Release("install", "batch.app");
-            Pump(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
             Assert.Equal(RowInstallState.Succeeded, batchRow.InstallState);
         });
     }
@@ -174,7 +174,7 @@ public partial class MainViewModelTests
                 source.Release("uninstall", "remove.app");
                 RunPumped(uninstall);
                 source.Release("install", "batch.app");
-                Pump(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
+                RunPumped(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
             });
         }
         finally
@@ -200,9 +200,9 @@ public partial class MainViewModelTests
             Assert.Equal(RowInstallState.Succeeded, removeRow.InstallState);
 
             source.Fail("install", "batch.app");
-            Pump(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
 
-            Pump(WaitUntilAsync(() => batchRow.InstallState == RowInstallState.Failed, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => batchRow.InstallState == RowInstallState.Failed, ConcurrentWait));
             Assert.Equal(RowInstallState.Failed, batchRow.InstallState);
             Assert.Equal(RowInstallState.Succeeded, removeRow.InstallState);
             Assert.True(viewModel.IsSecondAttemptActive, "the batch's own retry round is still announced");
@@ -223,12 +223,12 @@ public partial class MainViewModelTests
 
             source.Fail("uninstall", "remove.app");
             RunPumped(uninstall);
-            Pump(WaitUntilAsync(() => removeRow.InstallState == RowInstallState.Failed, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => removeRow.InstallState == RowInstallState.Failed, ConcurrentWait));
             Assert.Equal(RowInstallState.Failed, removeRow.InstallState);
             Assert.Equal(RowInstallState.Running, batchRow.InstallState);
 
             source.Release("install", "batch.app");
-            Pump(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
 
             Assert.Equal(RowInstallState.Succeeded, batchRow.InstallState);
             Assert.Equal(RowInstallState.Failed, removeRow.InstallState);
@@ -252,7 +252,7 @@ public partial class MainViewModelTests
 
             // The batch ends first; the uninstall is still going.
             source.Release("install", "batch.app");
-            Pump(WaitUntilAsync(() => batchRow.InstallState == RowInstallState.Succeeded, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => batchRow.InstallState == RowInstallState.Succeeded, ConcurrentWait));
             Pump(Task.Delay(300));
 
             Assert.True(viewModel.IsInstalling);
@@ -261,7 +261,7 @@ public partial class MainViewModelTests
 
             // A click that lands now queues behind the remaining work instead of racing it.
             ((IRowActions)viewModel).InstallSingle(laterRow);
-            Pump(WaitUntilAsync(() => laterRow.InstallState == RowInstallState.Queued, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => laterRow.InstallState == RowInstallState.Queued, ConcurrentWait));
             Pump(Task.Delay(300));
             Assert.Equal(0, source.Calls("install", "later.app"));
             Assert.True(viewModel.IsInstalling);
@@ -269,11 +269,11 @@ public partial class MainViewModelTests
             // Only the end of the last piece of work clears the state and hands the queued row on.
             source.Release("uninstall", "remove.app");
             RunPumped(uninstall);
-            Pump(WaitUntilAsync(() => source.Calls("install", "later.app") == 1, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => source.Calls("install", "later.app") == 1, ConcurrentWait));
             Assert.True(viewModel.IsInstalling);
 
             source.Release("install", "later.app");
-            Pump(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
             Assert.False(InstallActivityRunning(viewModel));
             Assert.Equal(RowInstallState.Succeeded, removeRow.InstallState);
             Assert.Equal(RowInstallState.Succeeded, laterRow.InstallState);
@@ -298,7 +298,7 @@ public partial class MainViewModelTests
             Assert.True(InstallActivityRunning(viewModel));
 
             source.Release("install", "batch.app");
-            Pump(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
             Assert.False(InstallActivityRunning(viewModel));
         });
     }
@@ -314,7 +314,7 @@ public partial class MainViewModelTests
 
             StartGatedBatch(viewModel, source, batchRow);
             var uninstall = viewModel.UninstallRowAsync(removeRow);
-            Pump(WaitUntilAsync(() => removeRow.InstallState == RowInstallState.Queued, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => removeRow.InstallState == RowInstallState.Queued, ConcurrentWait));
 
             // Give a wrongly parallel run every chance to start before asserting that it did not.
             Pump(Task.Delay(400));
@@ -322,13 +322,13 @@ public partial class MainViewModelTests
             Assert.Equal(RowInstallState.Queued, removeRow.InstallState);
 
             source.Release("install", "batch.app");
-            Pump(WaitUntilAsync(() => source.Calls("uninstall", "remove.app") == 1, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => source.Calls("uninstall", "remove.app") == 1, ConcurrentWait));
             Assert.Equal(RowInstallState.Succeeded, batchRow.InstallState);
 
             source.Release("uninstall", "remove.app");
             RunPumped(uninstall);
             Assert.Equal(RowInstallState.Succeeded, removeRow.InstallState);
-            Pump(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
         });
     }
 
@@ -343,7 +343,7 @@ public partial class MainViewModelTests
 
             StartGatedBatch(viewModel, source, batchRow);
             var uninstall = viewModel.UninstallRowAsync(removeRow);
-            Pump(WaitUntilAsync(() => removeRow.InstallState == RowInstallState.Queued, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => removeRow.InstallState == RowInstallState.Queued, ConcurrentWait));
 
             ((IRowActions)viewModel).CancelSingle(removeRow);
             RunPumped(uninstall);
@@ -353,7 +353,7 @@ public partial class MainViewModelTests
             Assert.Equal(RowInstallState.Running, batchRow.InstallState);
 
             source.Release("install", "batch.app");
-            Pump(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
+            RunPumped(WaitUntilAsync(() => !viewModel.IsInstalling, ConcurrentWait));
             Assert.Equal(RowInstallState.Succeeded, batchRow.InstallState);
         });
     }
