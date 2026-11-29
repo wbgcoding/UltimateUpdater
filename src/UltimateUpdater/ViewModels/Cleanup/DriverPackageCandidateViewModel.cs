@@ -56,10 +56,10 @@ public sealed partial class DriverPackageCandidateViewModel : ObservableObject
             var hasVersion = !string.IsNullOrWhiteSpace(Version);
             var hasDate = Date is not null;
             if (hasVersion && hasDate)
-                return string.Format(LocalizationService.Instance["CleanupDriverVersionDate"], Version, Date!.Value.ToLocalTime().ToString("d", CultureInfo.CurrentUICulture));
+                return string.Format(LocalizationService.Instance["CleanupDriverVersionDate"], Version, Date!.Value.ToString("d", CultureInfo.CurrentUICulture));
             if (hasVersion)
                 return Version!;
-            return hasDate ? Date!.Value.ToLocalTime().ToString("d", CultureInfo.CurrentUICulture) : string.Empty;
+            return hasDate ? Date!.Value.ToString("d", CultureInfo.CurrentUICulture) : string.Empty;
         }
     }
 
@@ -74,7 +74,7 @@ public sealed partial class DriverPackageCandidateViewModel : ObservableObject
                 return loc["CleanupDriverReasonUnused"];
 
             if (!string.IsNullOrWhiteSpace(candidate.NewerVersion) && candidate.NewerDate is { } newerDate)
-                return string.Format(loc["CleanupDriverReasonSuperseded"], candidate.NewerVersion, newerDate.ToLocalTime().ToString("d", CultureInfo.CurrentUICulture));
+                return string.Format(loc["CleanupDriverReasonSuperseded"], candidate.NewerVersion, newerDate.ToString("d", CultureInfo.CurrentUICulture));
 
             return loc["CleanupDriverReasonSupersededPlain"];
         }
@@ -104,11 +104,11 @@ public sealed partial class DriverPackageCandidateViewModel : ObservableObject
             Add(loc["CleanupDriverOriginalNameLabel"], OriginalName);
             Add(loc["CleanupDriverStorePathLabel"], StorePath);
             Add(loc["ColumnVersion"], Version);
-            Add(loc["ColumnDate"], Date?.ToLocalTime().ToString("d", CultureInfo.CurrentUICulture));
+            Add(loc["ColumnDate"], Date?.ToString("d", CultureInfo.CurrentUICulture));
             Add(loc["ColumnSize"], SizeBytes > 0 ? ByteSize.Format(SizeBytes) : null);
 
             if (candidate.NewerVersion is { } newerVersion && candidate.NewerDate is { } newerDate)
-                lines.Add(string.Format(loc["CleanupDriverInstalledNow"], newerVersion, newerDate.ToLocalTime().ToString("d", CultureInfo.CurrentUICulture)));
+                lines.Add(string.Format(loc["CleanupDriverInstalledNow"], newerVersion, newerDate.ToString("d", CultureInfo.CurrentUICulture)));
 
             return string.Join("\n", lines);
         }

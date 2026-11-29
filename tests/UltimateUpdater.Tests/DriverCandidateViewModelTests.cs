@@ -16,6 +16,10 @@ public class DriverCandidateViewModelTests
     private static string Day(DateTimeOffset value) =>
         value.ToLocalTime().ToString("d", System.Globalization.CultureInfo.CurrentUICulture);
 
+    /// <summary>Driver INF dates are calendar dates stored as midnight UTC: shown as that very day in every time zone.</summary>
+    private static string InfDay(DateTimeOffset value) =>
+        value.ToString("d", System.Globalization.CultureInfo.CurrentUICulture);
+
     private static DriverDeviceCandidateDto DeviceDto(
         DateTimeOffset? lastConnected = null, DriverLastSeenKind kind = DriverLastSeenKind.Unknown,
         string? provider = null, string? originalName = null, string? storePath = null,
@@ -89,7 +93,7 @@ public class DriverCandidateViewModelTests
         LocalizationService.Instance.Apply("en");
         var vm = new DriverDeviceCandidateViewModel(DeviceDto(version: "1.2.3.4", date: SampleDate));
 
-        Assert.Equal($"Version 1.2.3.4, {Day(SampleDate)}", vm.VersionDateText);
+        Assert.Equal($"Version 1.2.3.4, {InfDay(SampleDate)}", vm.VersionDateText);
         Assert.True(vm.HasVersionDateText);
     }
 
@@ -106,7 +110,7 @@ public class DriverCandidateViewModelTests
     {
         var vm = new DriverDeviceCandidateViewModel(DeviceDto(date: SampleDate));
 
-        Assert.Equal(Day(SampleDate), vm.VersionDateText);
+        Assert.Equal(InfDay(SampleDate), vm.VersionDateText);
     }
 
     [Fact]
@@ -135,7 +139,7 @@ public class DriverCandidateViewModelTests
         Assert.Contains("Original name: acmescan.inf", lines);
         Assert.Contains(@"Driver store path: C:\Windows\System32\DriverStore\FileRepository\acmescan.inf_amd64_abc", lines);
         Assert.Contains("Version: 1.2.3.4", lines);
-        Assert.Contains($"Date: {Day(SampleDate)}", lines);
+        Assert.Contains($"Date: {InfDay(SampleDate)}", lines);
         Assert.DoesNotContain(lines, l => l.StartsWith("Installed now", StringComparison.Ordinal));
     }
 
@@ -146,7 +150,7 @@ public class DriverCandidateViewModelTests
         var newerDate = SampleDate.AddYears(1);
         var vm = new DriverDeviceCandidateViewModel(DeviceDto(newerVersion: "2.0.0.0", newerDate: newerDate));
 
-        Assert.Equal($"Installed now: version 2.0.0.0, {Day(newerDate)}", vm.DetailTooltipText.Split('\n')[^1]);
+        Assert.Equal($"Installed now: version 2.0.0.0, {InfDay(newerDate)}", vm.DetailTooltipText.Split('\n')[^1]);
     }
 
     [Fact]
@@ -166,7 +170,7 @@ public class DriverCandidateViewModelTests
             version: "3.0.0.0", date: SampleDate, sizeBytes: 8L * 1024 * 1024,
             originalName: "acmesnd.inf", storePath: @"C:\Windows\System32\DriverStore\FileRepository\acmesnd.inf_amd64_def"));
 
-        Assert.Equal($"Version 3.0.0.0, {Day(SampleDate)}", vm.VersionDateText);
+        Assert.Equal($"Version 3.0.0.0, {InfDay(SampleDate)}", vm.VersionDateText);
         var lines = vm.DetailTooltipText.Split('\n');
         Assert.Contains("Provider: Acme", lines);
         Assert.Contains("INF file: oem7.inf", lines);
@@ -180,7 +184,7 @@ public class DriverCandidateViewModelTests
         var newerDate = SampleDate.AddMonths(1);
         var vm = new DriverPackageCandidateViewModel(PackageDto(newerVersion: "4.0.0.0", newerDate: newerDate));
 
-        Assert.Equal($"Installed now: version 4.0.0.0, {Day(newerDate)}", vm.DetailTooltipText.Split('\n')[^1]);
+        Assert.Equal($"Installed now: version 4.0.0.0, {InfDay(newerDate)}", vm.DetailTooltipText.Split('\n')[^1]);
     }
 
     [Fact]
@@ -191,7 +195,7 @@ public class DriverCandidateViewModelTests
             newerVersion: "4.0.0.0", newerDate: SampleDate, isSuperseded: true));
 
         Assert.True(vm.IsSelected);
-        Assert.Equal($"Replaced by version 4.0.0.0 ({Day(SampleDate)})", vm.ReasonText);
+        Assert.Equal($"Replaced by version 4.0.0.0 ({InfDay(SampleDate)})", vm.ReasonText);
     }
 
     [Fact]
