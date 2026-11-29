@@ -902,7 +902,7 @@ public partial class CleanupViewModelTests
         finally
         {
             CultureInfo.CurrentCulture = originalCulture;
-            LocalizationService.Instance.Apply("de");
+            LocalizationService.Instance.Apply("en");
         }
     }
 
