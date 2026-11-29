@@ -209,7 +209,7 @@ public partial class MainViewModelTests
             InvokeEnqueueInstall(viewModel, [wingetRow, npmRow]);
 
             // The admin row's own first attempt must have genuinely started before this proves anything.
-            Pump(wingetAttemptStarted.Task.WaitAsync(TimeSpan.FromSeconds(10)));
+            RunPumped(wingetAttemptStarted.Task.WaitAsync(TimeSpan.FromSeconds(10)));
 
             // The real, timing-independent guard: winget's own admin row is still blocked on its first
             // attempt here (wingetGate is not yet released), so npm's retry cannot have recorded its
@@ -222,7 +222,7 @@ public partial class MainViewModelTests
             Assert.DoesNotContain("npm-attempt-2", order);
 
             wingetGate.SetResult();
-            Pump(npmAttempt2Done.Task.WaitAsync(TimeSpan.FromSeconds(10)));
+            RunPumped(npmAttempt2Done.Task.WaitAsync(TimeSpan.FromSeconds(10)));
 
             Assert.Contains("winget-done", order);
             Assert.Contains("npm-attempt-2", order);
@@ -262,12 +262,12 @@ public partial class MainViewModelTests
             };
 
             InvokeEnqueueInstall(viewModel, [slowRow]);
-            Pump(slowStarted.Task.WaitAsync(TimeSpan.FromSeconds(10)));
+            RunPumped(slowStarted.Task.WaitAsync(TimeSpan.FromSeconds(10)));
 
             InvokeEnqueueInstall(viewModel, [fastRow]);
             try
             {
-                Pump(fastDone.Task.WaitAsync(TimeSpan.FromSeconds(10)));
+                RunPumped(fastDone.Task.WaitAsync(TimeSpan.FromSeconds(10)));
                 Assert.DoesNotContain("winget-done", order);
                 Assert.NotEqual(RowInstallState.Succeeded, slowRow.InstallState);
             }
@@ -276,7 +276,7 @@ public partial class MainViewModelTests
                 slowGate.TrySetResult();
             }
 
-            Pump(Task.Run(async () =>
+            RunPumped(Task.Run(async () =>
             {
                 while (viewModel.IsInstalling)
                     await Task.Delay(20);
