@@ -23,6 +23,7 @@ public class DeliveryOptimizationRowTests
     [Fact]
     public void The_disk_cleanup_row_names_the_delivery_optimization_files()
     {
+        LocalizationService.Instance.Apply("en");
         var disk = CleanupCatalog.Build().Single(t => t.Id == "disk-cleanup");
 
         var text = LocalizationService.Instance[disk.DescriptionKey];
