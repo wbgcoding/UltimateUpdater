@@ -368,6 +368,18 @@ public class IconSourceLookupTests : IDisposable
     }
 
     [Fact]
+    public void A_DisplayIcon_naming_an_image_file_with_an_upper_case_extension_is_used()
+    {
+        var image = Path.Combine(Folder("upper"), "Logo.PNG");
+        File.WriteAllBytes(image, [1, 2, 3]);
+
+        Assert.True(IconCacheService.HasIconResource(image, 0));
+        var source = IconCacheService.ParseIconValue(image);
+        Assert.NotNull(source);
+        Assert.True(source.IsImageFile);
+    }
+
+    [Fact]
     public void A_DisplayIcon_index_past_the_last_icon_is_not_used()
     {
         Assert.NotNull(IconCacheService.ParseIconValue($"{ExeWithIcon},0"));

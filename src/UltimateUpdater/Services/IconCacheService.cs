@@ -257,7 +257,7 @@ public sealed class IconCacheService
 
         if (shortcut.IconPath is { } iconPath && !IsScriptsLauncher(iconPath) && File.Exists(iconPath) && HasIconResource(iconPath, shortcut.IconIndex))
         {
-            var isImage = Path.GetExtension(iconPath) is ".png" or ".jpg" or ".jpeg" or ".bmp";
+            var isImage = IsImageExtension(iconPath);
             return new IconSource(iconPath, shortcut.IconIndex, isImage);
         }
 
@@ -311,13 +311,23 @@ public sealed class IconCacheService
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
 
+    /// <summary>True for a plain image file by extension; file names are case-insensitive on Windows.</summary>
+    private static bool IsImageExtension(string path)
+    {
+        var extension = Path.GetExtension(path);
+        return extension.Equals(".png", StringComparison.OrdinalIgnoreCase)
+            || extension.Equals(".jpg", StringComparison.OrdinalIgnoreCase)
+            || extension.Equals(".jpeg", StringComparison.OrdinalIgnoreCase)
+            || extension.Equals(".bmp", StringComparison.OrdinalIgnoreCase);
+    }
+
     /// <summary>
     /// False for an executable with no icon resource (Windows would draw its generic program icon) and
     /// for a file that is not there. Plain image files always count.
     /// </summary>
     internal static bool HasIconResource(string path, int index)
     {
-        if (Path.GetExtension(path) is ".png" or ".jpg" or ".jpeg" or ".bmp")
+        if (IsImageExtension(path))
             return File.Exists(path);
 
         try
@@ -341,7 +351,7 @@ public sealed class IconCacheService
             return null;
         }
 
-        var isImage = Path.GetExtension(path) is ".png" or ".jpg" or ".jpeg" or ".bmp";
+        var isImage = IsImageExtension(path);
         return new IconSource(path, 0, isImage);
     }
 
@@ -368,7 +378,7 @@ public sealed class IconCacheService
         if (IsScriptsLauncher(text) || !File.Exists(text) || !HasIconResource(text, index))
             return null;
 
-        var isImage = Path.GetExtension(text) is ".png" or ".jpg" or ".jpeg" or ".bmp";
+        var isImage = IsImageExtension(text);
         return new IconSource(text, index, isImage);
     }
 
