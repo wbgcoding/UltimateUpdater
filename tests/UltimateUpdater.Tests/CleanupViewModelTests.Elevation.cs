@@ -84,10 +84,13 @@ public partial class CleanupViewModelTests
         WpfHarness.WaitForCleanupCatalog(viewModel);
         var row = viewModel.Items.First(i => i.NeedsElevation);
 
-        // This thread plays the UI thread: it blocks right here while the other thread raises the change.
+        // The view model's own dispatcher thread plays the UI thread (the shared harness thread once a UI test
+        // created the Application, else this thread): it blocks right here while another thread raises the change.
         // The block is the point of the test, so an awaiting async test would not reproduce it.
+        var dispatcher = System.Windows.Application.Current?.Dispatcher
+            ?? System.Windows.Threading.Dispatcher.CurrentDispatcher;
 #pragma warning disable xUnit1031
-        var raised = Task.Run(() => elevated.SetRunningForTest(true)).Wait(TimeSpan.FromSeconds(10));
+        var raised = dispatcher.Invoke(() => Task.Run(() => elevated.SetRunningForTest(true)).Wait(TimeSpan.FromSeconds(10)));
 #pragma warning restore xUnit1031
 
         Assert.True(raised, "raising the state change blocked on the UI thread");
