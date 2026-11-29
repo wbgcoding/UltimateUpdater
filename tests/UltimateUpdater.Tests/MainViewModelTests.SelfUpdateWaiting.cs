@@ -1,5 +1,6 @@
 using System.Reflection;
 using UltimateUpdater.Services.SelfUpdate;
+using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Tests;
 
@@ -51,6 +52,47 @@ public partial class MainViewModelTests
             viewModel.IsInstalling = true;
             viewModel.IsInstalling = false;
             Assert.Single(applied);
+        });
+    }
+
+    /// <summary>A mapped row's uninstall is running work that never touches the installing flag: when it ends
+    /// the update that waited for it must apply, not stay "waiting" until some other work happens to end.</summary>
+    [Fact]
+    public void A_waiting_update_applies_when_a_mapped_uninstall_ends()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (viewModel, backend) = CreateMapped(null, UninstallerViewModelTests.Listing("Fancy Tool"));
+            var release = new TaskCompletionSource<UninstallExecutionResult>();
+            backend.Handler = (_, _) => release.Task;
+            var row = AddRow(viewModel, GitHubItem("Fancy Tool"));
+            RunPumped(viewModel.LoadUninstallMappingAsync(row));
+
+            var applied = new List<string>();
+            var exited = new TaskCompletionSource();
+            viewModel.OfferSelfUpdateForTest(OfferedUpdate());
+            viewModel.SelfUpdateDownloadForTest = (_, _) =>
+                Task.FromResult(new SelfUpdateDownloadResult(SelfUpdateDownloadOutcome.Downloaded, "verified.exe"));
+            viewModel.SelfUpdateApplyForTest = path =>
+            {
+                applied.Add(path);
+                return SelfUpdateApplyResult.Started;
+            };
+            viewModel.SelfUpdateExitForTest = () => exited.TrySetResult();
+
+            var uninstall = viewModel.UninstallRowAsync(row);
+            Pump(WaitUntilAsync(() => backend.Started.Count == 1, TimeSpan.FromSeconds(5)));
+
+            Pump(viewModel.InstallSelfUpdateCommand.ExecuteAsync(null));
+            Assert.True(viewModel.SelfUpdateWaitingForWork);
+            Assert.Empty(applied);
+
+            release.SetResult(new UninstallExecutionResult(0));
+            Pump(uninstall);
+            Pump(exited.Task);
+
+            Assert.Equal(["verified.exe"], applied);
+            Assert.False(viewModel.SelfUpdateWaitingForWork);
         });
     }
 

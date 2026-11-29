@@ -137,6 +137,7 @@ public partial class MainViewModel
         finally
         {
             _mappedUninstalls.Remove(row);
+            ApplyWaitingSelfUpdateWhenIdle();
             _uninstallingKeys.Remove(key);
             ReportRebootsFor([row]);
         }
