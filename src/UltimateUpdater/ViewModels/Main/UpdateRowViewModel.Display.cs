@@ -460,6 +460,7 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(ReinstallHeader));
         OnPropertyChanged(nameof(ReinstallTooltip));
         OnPropertyChanged(nameof(InteractiveRunningText));
+        OnPropertyChanged(nameof(StopSingleTooltip));
         OnPropertyChanged(nameof(OpenHeader));
         OnPropertyChanged(nameof(OpenTargetHeader));
         OnPropertyChanged(nameof(DetailsHeader));
