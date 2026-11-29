@@ -86,19 +86,33 @@ public class CleanupHistoryStatsTests
     public void A_repair_result_survives_the_history_file_and_an_old_file_without_one_still_loads()
     {
         var folder = Directory.CreateTempSubdirectory("wu-cleanup-history-").FullName;
-        var path = Path.Combine(folder, "history.json");
-        var service = new CleanupHistoryService(new LoggingService(), path);
-        service.Append(Run(Now, 0, Check("system-repair-sfc", RepairResult.Repaired), Check("other", null)));
+        try
+        {
+            var path = Path.Combine(folder, "history.json");
+            var service = new CleanupHistoryService(new LoggingService(), path);
+            service.Append(Run(Now, 0, Check("system-repair-sfc", RepairResult.Repaired), Check("other", null)));
 
-        var reloaded = new CleanupHistoryService(new LoggingService(), path).Load();
+            var reloaded = new CleanupHistoryService(new LoggingService(), path).Load();
 
-        Assert.Equal(RepairResult.Repaired, reloaded[0].Areas[0].RepairResult);
-        Assert.Null(reloaded[0].Areas[1].RepairResult);
+            Assert.Equal(RepairResult.Repaired, reloaded[0].Areas[0].RepairResult);
+            Assert.Null(reloaded[0].Areas[1].RepairResult);
 
-        File.WriteAllText(path, """[{"timestamp":"2026-08-01T10:00:00+00:00","freedBytes":5,"areas":[{"id":"a","titleKey":"CleanupUserTemp","freedBytes":5}]}]""");
-        var old = new CleanupHistoryService(new LoggingService(), path).Load();
-        Assert.Single(old);
-        Assert.Null(old[0].Areas[0].RepairResult);
+            File.WriteAllText(path, """[{"timestamp":"2026-08-01T10:00:00+00:00","freedBytes":5,"areas":[{"id":"a","titleKey":"CleanupUserTemp","freedBytes":5}]}]""");
+            var old = new CleanupHistoryService(new LoggingService(), path).Load();
+            Assert.Single(old);
+            Assert.Null(old[0].Areas[0].RepairResult);
+        }
+        finally
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                // a leftover temp folder is harmless
+            }
+        }
     }
 
     [Fact]
