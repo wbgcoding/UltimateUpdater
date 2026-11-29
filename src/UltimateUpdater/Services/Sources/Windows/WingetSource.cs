@@ -647,11 +647,22 @@ public sealed class WingetSource : IUpdateSource, IFreshInstallSource, IScanNote
     // a reported failure.
     private static async Task<bool> IsListedAsync(string id, CancellationToken cancellationToken)
     {
-        var result = await ProcessRunner.RunAsync(
-            "winget", ["list", "--id", id, "--exact", "--disable-interactivity", "--accept-source-agreements"],
-            ShowTimeout, cancellationToken);
-        return !result.TimedOut && result.ExitCode == 0
-            && WingetUpgradeParser.ParseListVersion(result.StandardOutput, id) is not null;
+        try
+        {
+            var result = await ProcessRunner.RunAsync(
+                "winget", ["list", "--id", id, "--exact", "--disable-interactivity", "--accept-source-agreements"],
+                ShowTimeout, cancellationToken);
+            return !result.TimedOut && result.ExitCode == 0
+                && WingetUpgradeParser.ParseListVersion(result.StandardOutput, id) is not null;
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException or UntrustedToolException)
+        {
+            return false;
+        }
     }
 
     /// <summary>
