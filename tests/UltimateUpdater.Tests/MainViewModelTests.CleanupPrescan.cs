@@ -20,7 +20,7 @@ public partial class MainViewModelTests
 
         var logging = new LoggingService();
         var settings = new SettingsService(logging, Path.Combine(
-            Directory.CreateTempSubdirectory("wu-vm-prescan-").FullName, "settings.json"));
+            Directory.CreateDirectory(Path.Combine(AppPaths.DataDirectory, "wu-vm-prescan-" + Guid.NewGuid().ToString("N"))).FullName, "settings.json"));
         settings.Current.Ui.Language = "en";
         settings.Current.CleanupPrescanAtStartup = settingOn;
 
@@ -71,6 +71,22 @@ public partial class MainViewModelTests
         Pump(viewModel.ScanCommand.ExecuteAsync(null));
         if (viewModel.CleanupPrescanTask is { } task)
             Pump(task);
+    }
+
+    [Fact]
+    public void The_rig_and_the_shared_helper_leave_no_settings_folders_in_temp()
+    {
+        int Count() => Directory.GetDirectories(Path.GetTempPath(), "wu-vm-*").Length;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            var before = Count();
+
+            _ = CreatePrescanRig();
+            _ = Create();
+
+            Assert.Equal(before, Count());
+        });
     }
 
     [Fact]

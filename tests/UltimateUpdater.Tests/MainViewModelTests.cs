@@ -1231,7 +1231,7 @@ public partial class MainViewModelTests
     {
         var logging = new LoggingService();
         var settings = new SettingsService(logging, Path.Combine(
-            Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+            Directory.CreateDirectory(Path.Combine(AppPaths.DataDirectory, "wu-vm-test-" + Guid.NewGuid().ToString("N"))).FullName, "settings.json"));
         settings.Current.Ui.Language = "en";
 
         var allSources = sources ?? MockUpdateSource.CreateAll();
