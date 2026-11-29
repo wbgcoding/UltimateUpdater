@@ -181,4 +181,44 @@ public class LoggingQueueTests
             Directory.Delete(dir, recursive: true);
         }
     }
+
+    /// <summary>
+    /// A line written across midnight opens the new day's writer while the old day's is still open. The
+    /// old one must be closed (flushing its buffered lines) rather than dropped, or its lines are lost and
+    /// its handle keeps the file from being archived.
+    /// </summary>
+    [Fact]
+    public void Opening_a_new_writer_closes_the_previous_one_and_keeps_its_buffered_lines()
+    {
+        var dir = NewTempLogsDirectory();
+        var seeded = Path.Combine(dir, "previous-day.log");
+        var writer = new StreamWriter(
+            new FileStream(seeded, FileMode.Append, FileAccess.Write, FileShare.ReadWrite))
+        {
+            AutoFlush = false,
+        };
+
+        try
+        {
+            var logging = new LoggingService(dir);
+            writer.WriteLine("buffered before midnight");
+            var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            typeof(LoggingService).GetField("_openWriter", flags)!.SetValue(logging, writer);
+            typeof(LoggingService).GetField("_openPath", flags)!.SetValue(logging, seeded);
+            // The day's sweep is already done, so only the writer switch (not the sweep) can close the seeded one.
+            typeof(LoggingService).GetField("_lastArchiveSweep", flags)!.SetValue(logging, DateTime.Now.Date);
+
+            logging.Info("first line of the new day");
+            logging.Flush();
+
+            Assert.Contains("buffered before midnight", File.ReadAllText(seeded));
+            File.Delete(seeded);
+            Assert.False(File.Exists(seeded));
+        }
+        finally
+        {
+            writer.Dispose();
+            Directory.Delete(dir, recursive: true);
+        }
+    }
 }

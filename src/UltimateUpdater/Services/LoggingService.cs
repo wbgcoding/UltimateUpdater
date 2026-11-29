@@ -632,6 +632,7 @@ public sealed class LoggingService
     /// </summary>
     private void OpenWriterFor(string path)
     {
+        CloseOpenWriter();
         _openWriter = new StreamWriter(
             new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite), Utf8NoBom)
         {
