@@ -426,9 +426,10 @@ end;", RegexOptions.Singleline);
         Assert.Contains("SuppressibleMsgBox(CustomMessage('BusyPrompt'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDYES)", uninstall.Value);
 
         // the prompt and its abort come before the app is stopped; the stop is the by-path one that waits
+        var stopDeclared = script.IndexOf("function StopRunningCopies", StringComparison.Ordinal);
+        Assert.True(stopDeclared >= 0, "StopRunningCopies is gone");
         Assert.True(
-            script.IndexOf("procedure StopRunningCopies", StringComparison.Ordinal)
-                < script.IndexOf("function InitializeUninstall", StringComparison.Ordinal),
+            stopDeclared < script.IndexOf("function InitializeUninstall", StringComparison.Ordinal),
             "StopRunningCopies must be declared before InitializeUninstall");
         Assert.True(
             uninstall.Value.IndexOf("Result := False;", StringComparison.Ordinal)
