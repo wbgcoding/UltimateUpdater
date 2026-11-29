@@ -221,7 +221,7 @@ public static class InstallErrorExplainer
                 // else is unknown) still get the honest generic sentence naming the code, never silence.
                 return WuResultCodeTable.TryGetValue(wuCode, out var wuCodeExplanation)
                     ? wuCodeExplanation
-                    : GenericExplanation(wuCode.ToString());
+                    : GenericExplanation(wuCode.ToString(CultureInfo.InvariantCulture));
             }
 
             // COM session/searcher/search/collection setup failures (WindowsUpdateSource.Install). none
@@ -279,7 +279,7 @@ public static class InstallErrorExplainer
         // A code WAS found but matches nothing above: an honest generic sentence naming it, never a
         // fabricated cause. Never invent an explanation without evidence for it.
         if (vendorCode is { } unmatchedDecimal)
-            return GenericExplanation(unmatchedDecimal.ToString());
+            return GenericExplanation(unmatchedDecimal.ToString(CultureInfo.InvariantCulture));
 
         if (hexCode is { } unmatchedHex)
             return GenericExplanation($"0x{unmatchedHex:X8}");

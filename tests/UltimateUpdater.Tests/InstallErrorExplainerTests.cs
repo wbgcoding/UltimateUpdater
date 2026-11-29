@@ -40,7 +40,28 @@ public class InstallErrorExplainerTests
 
         Assert.NotNull(explanation);
         Assert.Equal("InstallErrorGenericWhat", explanation!.WhatHappenedKey);
-        Assert.Equal([unchecked((int)3221226505u).ToString()], explanation.WhatHappenedArgs);
+        Assert.Equal([unchecked((int)3221226505u).ToString(System.Globalization.CultureInfo.InvariantCulture)], explanation.WhatHappenedArgs);
+    }
+
+    /// <summary>The code names what the vendor documents, so a culture with its own minus sign (sv-SE writes
+    /// U+2212) must not change how it reads.</summary>
+    [Fact]
+    public void A_negative_exit_code_keeps_the_plain_minus_sign_under_any_culture()
+    {
+        var previous = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("sv-SE");
+
+            var explanation = InstallErrorExplainer.Explain("chocolatey", "(exit code -5)");
+
+            Assert.NotNull(explanation);
+            Assert.Equal(["-5"], explanation!.WhatHappenedArgs);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = previous;
+        }
     }
 
     /// <summary>A matched-but-unreadable code must not stop the remaining wordings from being tried.</summary>
