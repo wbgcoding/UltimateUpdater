@@ -160,12 +160,20 @@ public class FreshInstallTests
     public void A_user_scope_fresh_install_stays_in_process_and_everything_else_keeps_its_routing(string? scope, InstallAction action, bool elevated)
     {
         var logging = new LoggingService();
-        var settings = new SettingsService(logging, Path.Combine(Directory.CreateTempSubdirectory("wu-fresh-test-").FullName, "settings.json"));
-        var queue = new InstallQueue([new RecordingSource("winget")], settings, new HistoryService(logging), logging);
-        var item = new UpdateItem { Id = "Example.Widget", SourceId = "winget", Category = UpdateCategory.Software, Name = "Example Widget" }
-            .WithInstallScope(scope);
+        var folder = Directory.CreateTempSubdirectory("wu-fresh-test-").FullName;
+        try
+        {
+            var settings = new SettingsService(logging, Path.Combine(folder, "settings.json"));
+            var queue = new InstallQueue([new RecordingSource("winget")], settings, new HistoryService(logging), logging);
+            var item = new UpdateItem { Id = "Example.Widget", SourceId = "winget", Category = UpdateCategory.Software, Name = "Example Widget" }
+                .WithInstallScope(scope);
 
-        Assert.Equal(elevated, queue.RequiresElevation(item, action));
+            Assert.Equal(elevated, queue.RequiresElevation(item, action));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
     }
 
     [Fact]
@@ -215,19 +223,27 @@ public class FreshInstallTests
     public async Task The_queue_sends_a_fresh_install_to_the_fresh_path_only()
     {
         var logging = new LoggingService();
-        var settings = new SettingsService(logging, Path.Combine(Directory.CreateTempSubdirectory("wu-fresh-test-").FullName, "settings.json"));
-        var source = new RecordingSource("winget");
-        var queue = new InstallQueue([source], settings, new HistoryService(logging), logging, isMockSession: true);
-        var statuses = new List<InstallItemStatus>();
-        queue.StatusChanged += statuses.Add;
+        var folder = Directory.CreateTempSubdirectory("wu-fresh-test-").FullName;
+        try
+        {
+            var settings = new SettingsService(logging, Path.Combine(folder, "settings.json"));
+            var source = new RecordingSource("winget");
+            var queue = new InstallQueue([source], settings, new HistoryService(logging), logging, isMockSession: true);
+            var statuses = new List<InstallItemStatus>();
+            queue.StatusChanged += statuses.Add;
 
-        await queue.RunAsync(
-            [new UpdateItem { Id = "Example.Widget", SourceId = "winget", Category = UpdateCategory.Software, Name = "Example Widget", InstalledVersion = "1.0", AvailableVersion = "2.0" }],
-            CancellationToken.None,
-            InstallAction.FreshInstall);
+            await queue.RunAsync(
+                [new UpdateItem { Id = "Example.Widget", SourceId = "winget", Category = UpdateCategory.Software, Name = "Example Widget", InstalledVersion = "1.0", AvailableVersion = "2.0" }],
+                CancellationToken.None,
+                InstallAction.FreshInstall);
 
-        Assert.Equal(["fresh"], source.Calls);
-        Assert.Contains(statuses, s => s.Success == true);
+            Assert.Equal(["fresh"], source.Calls);
+            Assert.Contains(statuses, s => s.Success == true);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
     }
 
     [Theory]
