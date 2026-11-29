@@ -83,7 +83,7 @@ public static class CommandDenyList
     /// </summary>
     private static string NormalizedStem(string fileName)
     {
-        var name = SafeFileName(fileName);
+        var name = SafeFileName(fileName.Trim().Trim('"')).Trim().Trim('"');
         var colon = name.IndexOf(':');
         if (colon >= 0)
             name = name[..colon];
