@@ -31,7 +31,48 @@ public sealed class DriverBackupStagingTests : IDisposable
         DriverBackupStaging.ProgramDataRootOverride = null;
         DriverBackupStaging.StagingNameOverride = null;
         DriverBackupStaging.ProductionOwnerRulesForTest = false;
+        GrantFullControlTo(_root);
         try { Directory.Delete(_root, recursive: true); } catch { }
+    }
+
+    // The staging folders carry the protected ACL (Users read/execute only), so the unelevated test user
+    // cannot delete them without first being given back full control; the owner may always change the ACL.
+    private static void GrantFullControlTo(string root)
+    {
+        var user = WindowsIdentity.GetCurrent().User;
+        if (user is null || !Directory.Exists(root))
+            return;
+
+        var rule = new FileSystemAccessRule(
+            user,
+            FileSystemRights.FullControl,
+            InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+            PropagationFlags.None,
+            AccessControlType.Allow);
+
+        var pending = new Stack<string>();
+        pending.Push(root);
+        while (pending.Count > 0)
+        {
+            var dir = pending.Pop();
+            try
+            {
+                var info = new DirectoryInfo(dir);
+                if (info.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                    continue;
+
+                var security = info.GetAccessControl();
+                security.AddAccessRule(rule);
+                info.SetAccessControl(security);
+
+                foreach (var child in Directory.EnumerateDirectories(dir))
+                    pending.Push(child);
+            }
+            catch
+            {
+                // best effort: a folder that cannot be opened stays for the delete below to skip
+            }
+        }
     }
 
     [Fact]
