@@ -1,3 +1,4 @@
+using System.Globalization;
 
 namespace UltimateUpdater.Tests;
 
@@ -15,7 +16,23 @@ public class LoggingReadBackTests : IDisposable
     private LoggingService Logging() => new(_tempDir);
 
     private void WriteLog(DateTime day, params string[] lines) =>
-        File.WriteAllLines(Path.Combine(_tempDir, $"{day:yyyy-MM-dd}.log"), lines);
+        File.WriteAllLines(Path.Combine(_tempDir, day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".log"), lines);
+
+    [Fact]
+    public void Fixture_names_and_timestamps_hold_under_a_non_gregorian_culture()
+    {
+        var original = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("th-TH");
+            ReadAround_returns_only_the_lines_inside_the_window();
+            ReadAround_reads_the_archived_logs_of_that_day_in_order();
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = original;
+        }
+    }
 
     [Fact]
     public void ReadAround_returns_only_the_lines_inside_the_window()
@@ -46,12 +63,12 @@ public class LoggingReadBackTests : IDisposable
         void Zip(string name, string line)
         {
             using var zip = System.IO.Compression.ZipFile.Open(Path.Combine(archiveDir, name), System.IO.Compression.ZipArchiveMode.Create);
-            using var writer = new StreamWriter(zip.CreateEntry($"{day:yyyy-MM-dd}.log").Open());
+            using var writer = new StreamWriter(zip.CreateEntry(day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".log").Open());
             writer.WriteLine(line);
         }
 
-        Zip($"{day:yyyy-MM-dd}.zip", "23:15:00 I inst first rollover");
-        Zip($"{day:yyyy-MM-dd}_1.zip", "23:15:01 I inst second rollover");
+        Zip(day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".zip", "23:15:00 I inst first rollover");
+        Zip(day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + "_1.zip", "23:15:01 I inst second rollover");
         WriteLog(day, "23:15:02 I inst still in the plain file");
 
         var lines = Logging().ReadAround(
@@ -114,7 +131,7 @@ public class LoggingReadBackTests : IDisposable
         try
         {
             Environment.CurrentDirectory = _tempDir;
-            WriteLog(DateTime.Now, $"{DateTime.Now:HH:mm:ss} I inst present in the process's own directory");
+            WriteLog(DateTime.Now, string.Create(CultureInfo.InvariantCulture, $"{DateTime.Now:HH:mm:ss} I inst present in the process's own directory"));
 
             var sinkLogging = new LoggingService(_ => { });
             Assert.Empty(sinkLogging.ReadAround(DateTimeOffset.Now, TimeSpan.FromMinutes(5)));
