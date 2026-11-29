@@ -59,6 +59,26 @@ public class NodeEngineRangeTests
         Assert.Null(NodeEngineRange.Satisfies(range, node));
     }
 
+    /// <summary>A comparator that cannot be read makes the whole alternative unknown, even after an earlier one failed.</summary>
+    [Theory]
+    [InlineData("14 - 18", "16.20.0")]
+    [InlineData(">=14 1.x", "12.0.0")]
+    public void An_unreadable_comparator_after_a_failed_one_is_still_unknown(string range, string node)
+    {
+        Assert.Null(NodeEngineRange.Satisfies(range, node));
+    }
+
+    /// <summary>A bound part at int.MaxValue would overflow when a ceiling adds one; it reads as unknown.</summary>
+    [Theory]
+    [InlineData("~1.2147483647")]
+    [InlineData("^2147483647")]
+    [InlineData("<=2147483647")]
+    [InlineData("^0.0.2147483647")]
+    public void A_bound_part_that_would_overflow_is_unknown_not_a_crash(string range)
+    {
+        Assert.Null(NodeEngineRange.Satisfies(range, "20.0.0"));
+    }
+
     [Fact]
     public void Engine_is_read_from_the_manifest_or_null()
     {

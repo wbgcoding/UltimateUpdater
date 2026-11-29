@@ -63,6 +63,9 @@ public static class NodeEngineRange
         if (comparators.Length == 0)
             return null;
 
+        // Every comparator is read before a verdict: an unreadable one anywhere makes the alternative
+        // unknown, even when an earlier one already failed ("14 - 18" must not become "unsatisfied").
+        var failed = false;
         foreach (var comparator in comparators)
         {
             var result = SatisfiesOne(comparator, version);
@@ -70,10 +73,10 @@ public static class NodeEngineRange
                 return null;
 
             if (result == false)
-                return false;
+                failed = true;
         }
 
-        return true;
+        return !failed;
     }
 
     private static bool? SatisfiesOne(string comparator, Version version)
@@ -130,7 +133,9 @@ public static class NodeEngineRange
         var numbers = new int[3];
         for (var i = 0; i < parts.Length; i++)
         {
-            if (!int.TryParse(parts[i], NumberStyles.None, CultureInfo.InvariantCulture, out numbers[i]))
+            // int.MaxValue is refused too: the range ceilings add one to a part and would overflow.
+            if (!int.TryParse(parts[i], NumberStyles.None, CultureInfo.InvariantCulture, out numbers[i])
+                || numbers[i] == int.MaxValue)
                 return false;
         }
 
