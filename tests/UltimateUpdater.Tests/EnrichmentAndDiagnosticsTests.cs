@@ -1093,7 +1093,8 @@ public class EnrichmentAndDiagnosticsTests
 
         var path = Path.Combine(AppPaths.DataDirectory, "enrichment-cache.json");
         Assert.True(File.Exists(path));
-        Assert.False(File.Exists(path + ".tmp"), "a temporary file must never survive a save");
+        var leftovers = Directory.GetFiles(Path.GetDirectoryName(path)!, Path.GetFileName(path) + ".*.tmp");
+        Assert.True(leftovers.Length == 0, "a temporary file must never survive a save");
 
         // Every key written must have survived, but not "and nothing else": the cache file is shared with
         // whatever else used this data directory, and an absolute count made the test depend on that.
