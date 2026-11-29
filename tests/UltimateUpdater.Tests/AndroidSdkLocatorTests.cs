@@ -42,6 +42,22 @@ public class AndroidSdkLocatorTests
         Assert.Equal([@"D:\AndroidStudio\SDK"], paths);
     }
 
+    /// <summary>Studio writes every path under the user profile as a <c>$USER_HOME$</c> macro.</summary>
+    [Fact]
+    public void A_user_home_macro_is_expanded_to_the_profile_folder()
+    {
+        const string xml = """
+            <application><component name="ProjectJdkTable"><jdk version="2">
+              <type value="Android SDK" />
+              <homePath value="$USER_HOME$/Tools/Sdk" />
+            </jdk></component></application>
+            """;
+
+        var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+
+        Assert.Equal([Path.Combine(profile, "Tools", "Sdk")], AndroidSdkLocator.ParseStudioSdkPaths(xml));
+    }
+
     /// <summary>A Java SDK entry sits in the same file and must not be mistaken for the Android one.</summary>
     [Fact]
     public void A_java_sdk_entry_is_not_an_android_sdk() =>

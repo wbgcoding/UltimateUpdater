@@ -222,6 +222,14 @@ public static class AndroidSdkLocator
             if (string.IsNullOrWhiteSpace(home))
                 continue;
 
+            // Studio writes every path under the user profile as the $USER_HOME$ macro.
+            const string UserHomeMacro = "$USER_HOME$";
+            if (home.StartsWith(UserHomeMacro, StringComparison.OrdinalIgnoreCase) &&
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) is { Length: > 0 } profile)
+            {
+                home = profile + home[UserHomeMacro.Length..];
+            }
+
             // Studio writes forward slashes even on Windows.
             var normalised = home.Replace('/', '\\').TrimEnd('\\');
             if (!paths.Contains(normalised, StringComparer.OrdinalIgnoreCase))
