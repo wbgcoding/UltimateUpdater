@@ -256,6 +256,19 @@ public class WingetUpgradeParserTests
           sample
         """;
 
+    [Theory]
+    [InlineData("Release Notes: Fixes a crash on startup.", "Fixes a crash on startup.")]
+    [InlineData("Versionshinweise: Behebt einen Absturz.", "Behebt einen Absturz.")]
+    public void ParseShowReleaseNotes_reads_a_one_line_field_printed_inline(string line, string expected)
+    {
+        var show = $"Found Sample [Sample.Sample]\nVersion: 1.2.3\n{line}\nRelease Notes Url: https://example.com/r\n";
+
+        var (body, url) = WingetUpgradeParser.ParseShowReleaseNotes(show);
+
+        Assert.Equal(expected, body);
+        Assert.Equal("https://example.com/r", url);
+    }
+
     [Fact]
     public void ParseShowReleaseNotes_reads_the_English_field()
     {

@@ -570,7 +570,21 @@ public static class WingetUpgradeParser
 
             var trimmed = rawLine.Trim();
             if (ReleaseNotesLabels.Any(label => trimmed.Equals(label, StringComparison.OrdinalIgnoreCase)))
+            {
                 collecting = true;
+                continue;
+            }
+
+            // A one-line field is printed inline after its label ("Release Notes: Fixes a crash.").
+            var inline = ReleaseNotesLabels
+                .Where(label => trimmed.StartsWith(label, StringComparison.OrdinalIgnoreCase))
+                .Select(label => trimmed[label.Length..].Trim())
+                .FirstOrDefault(text => text.Length > 0);
+            if (inline is not null)
+            {
+                bodyLines.Add(inline);
+                break;
+            }
         }
 
         var body = bodyLines.Count > 0 ? string.Join('\n', bodyLines).Trim() : null;
