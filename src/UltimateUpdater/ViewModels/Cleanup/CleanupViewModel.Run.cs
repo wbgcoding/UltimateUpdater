@@ -751,7 +751,10 @@ public partial class CleanupViewModel
             failureText = item.SkipReason.Text;
             _logging.Error($"Cleanup failed for '{item.Target.Id}'", ex);
 
-            // Its outcome never arrived: take its live part back out so the failed target adds nothing.
+            // Its outcome never arrived: take its live part back out so the failed target adds nothing, and clear the row's own reported figure so the section and history sums agree with the total.
+            if (!settled)
+                item.FreedBytes = 0;
+
             settled = true;
             FreedBytes -= liveFreed;
             liveFreed = 0;

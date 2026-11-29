@@ -175,6 +175,7 @@ public class CleanupLiveFreedTests : IDisposable
         await live.Run.WaitAsync(TimeSpan.FromSeconds(30));
 
         Assert.Equal(0, live.ViewModel.FreedBytes);
+        Assert.Equal(0, live.Item.FreedBytes);
     }
 
     [Fact]
