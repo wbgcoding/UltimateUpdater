@@ -222,7 +222,9 @@ public class InstallQueueTests
 
         await queue.RunAsync([Item("eslint", "npm")], CancellationToken.None);
 
-        var logFile = Path.Combine(temp, $"{DateTime.Now:yyyy-MM-dd}.log");
+        // The log is written by a background consumer: wait for it before reading the file.
+        logging.Flush();
+        var logFile = Path.Combine(temp, string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{DateTime.Now:yyyy-MM-dd}.log"));
         var lines = File.ReadAllLines(logFile);
 
         var downloadDoneIndex = Array.FindIndex(lines, l => l.Contains(" dl ") && l.Contains("done npm:eslint"));
