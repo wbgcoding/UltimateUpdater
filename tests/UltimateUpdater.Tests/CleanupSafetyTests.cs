@@ -880,8 +880,8 @@ public class CleanupAdversarialAuditTests : IDisposable
         {
             RepairSteps =
             [
-                new RepairStep(CmdExePath, ["/c", $"ping -n 2 127.0.0.1 >nul && echo done > {marker1}"], "step1"),
-                new RepairStep(CmdExePath, ["/c", $"echo done > {marker2}"], "step2"),
+                new RepairStep(CmdExePath, ["/c", "ping", "-n", "2", "127.0.0.1", ">nul", "&&", "echo", "done", ">", marker1], "step1"),
+                new RepairStep(CmdExePath, ["/c", "echo", "done", ">", marker2], "step2"),
             ],
         };
 
