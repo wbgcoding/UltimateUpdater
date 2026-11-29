@@ -36,4 +36,35 @@ public class MainViewModelLanguageSwitchTests
             LocalizationService.Instance.Apply("de");
         });
     }
+
+    [Fact]
+    public void The_scan_strip_and_install_band_texts_follow_a_language_switch()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (viewModel, _, _) = WindowLayoutTests.CreateMainViewModel("de");
+            try
+            {
+                LocalizationService.Instance.Apply("de");
+                viewModel.WasOffline = true;
+                var germanBanner = viewModel.OfflineBannerText;
+
+                var raised = new List<string?>();
+                ((INotifyPropertyChanged)viewModel).PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+                LocalizationService.Instance.Apply("en");
+                viewModel.RefreshLocalizedText();
+
+                Assert.Contains(nameof(viewModel.CachedResultAgeText), raised);
+                Assert.Contains(nameof(viewModel.OfflineBannerText), raised);
+                Assert.Contains(nameof(viewModel.InstallRunningCountText), raised);
+                Assert.Equal(LocalizationService.Instance["ScanOfflineBanner"], viewModel.OfflineBannerText);
+                Assert.NotEqual(germanBanner, viewModel.OfflineBannerText);
+            }
+            finally
+            {
+                LocalizationService.Instance.Apply("de");
+            }
+        });
+    }
 }

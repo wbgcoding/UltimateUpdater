@@ -253,6 +253,9 @@ public partial class MainViewModel : ObservableObject, IRowActions
         OnPropertyChanged(nameof(QueuePanelHeaderText));
         OnPropertyChanged(nameof(RebootInfoText));
         OnPropertyChanged(nameof(CleanupReminderText));
+        OnPropertyChanged(nameof(CachedResultAgeText));
+        OnPropertyChanged(nameof(OfflineBannerText));
+        OnPropertyChanged(nameof(InstallRunningCountText));
 
         foreach (var row in Updates)
             row.RefreshLocalizedText();
