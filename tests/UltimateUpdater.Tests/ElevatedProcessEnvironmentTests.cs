@@ -122,6 +122,27 @@ public class ElevatedProcessEnvironmentTests
     }
 
     [Fact]
+    public void An_elevated_child_gets_the_windows_folder_and_command_interpreter_from_the_known_folders()
+    {
+        using var tool = Pinned(Path.Combine(System32, "cmd.exe"));
+        var planted = new Dictionary<string, string>
+        {
+            ["SystemRoot"] = @"C:\Planted",
+            ["windir"] = @"C:\Planted",
+            ["ComSpec"] = @"C:\Planted\cmd.exe",
+        };
+
+        var elevated = Build(tool, elevated: true, environment: planted);
+        var unelevated = Build(tool, elevated: false, environment: planted);
+
+        Assert.Equal(Windows, elevated.Environment["SystemRoot"], ignoreCase: true);
+        Assert.Equal(Windows, elevated.Environment["windir"], ignoreCase: true);
+        Assert.Equal(Path.Combine(System32, "cmd.exe"), elevated.Environment["ComSpec"], ignoreCase: true);
+        Assert.Equal(@"C:\Planted", unelevated.Environment["SystemRoot"]);
+        Assert.Equal(@"C:\Planted\cmd.exe", unelevated.Environment["ComSpec"]);
+    }
+
+    [Fact]
     public void An_unelevated_launch_keeps_the_inherited_directory_and_path()
     {
         using var tool = Pinned(Path.Combine(System32, "cmd.exe"));

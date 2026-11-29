@@ -405,7 +405,21 @@ public static class ProcessRunner
         // Applied after the caller's variables: nothing may name the install root of a package manager
         // that runs scripts from it, whoever supplies it.
         if (scrubEnvironment ?? elevated)
+        {
             ApplyChocolateyInstallRoot(startInfo.Environment, machineVariable ?? ElevatedPathTrust.ReadMachineVariable, trustedDirectory ?? ElevatedPathTrust.IsTrustedDirectory);
+
+            // SystemRoot, windir and ComSpec come from HKCU\Environment in an elevated child, a key the
+            // unelevated user can write; installers and scripts run "%SystemRoot%\System32\msiexec.exe" or
+            // %ComSpec% from them, so they are pinned to the known folders, never to the environment.
+            var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+            if (windows.Length > 0)
+            {
+                startInfo.Environment["SystemRoot"] = windows;
+                startInfo.Environment["windir"] = windows;
+            }
+
+            startInfo.Environment["ComSpec"] = Path.Combine(Environment.SystemDirectory, "cmd.exe");
+        }
 
         if (elevated)
         {
