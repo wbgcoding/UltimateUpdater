@@ -105,7 +105,8 @@ public static class UpdateManifest
                     name,
                     GetString(asset, "browser_download_url"),
                     GetString(asset, "url"),
-                    asset.TryGetProperty("size", out var size) && size.TryGetInt64(out var bytes) ? bytes : 0));
+                    asset.TryGetProperty("size", out var size) && size.ValueKind == JsonValueKind.Number &&
+                    size.TryGetInt64(out var bytes) ? bytes : 0));
             }
         }
 

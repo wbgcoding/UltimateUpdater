@@ -119,6 +119,21 @@ public class SelfUpdateTests
     }
 
     [Fact]
+    public void An_asset_whose_size_is_not_a_number_is_kept_with_size_zero()
+    {
+        const string json = """
+            {"tag_name":"v0.4.0","assets":[
+              {"name":"a.exe","browser_download_url":"https://github.com/x/y/releases/download/v0.4.0/a.exe","url":"","size":null},
+              {"name":"b.exe","browser_download_url":"https://github.com/x/y/releases/download/v0.4.0/b.exe","url":"","size":"123"}]}
+            """;
+
+        var release = UpdateManifest.ParseRelease(json)!;
+
+        Assert.Equal(2, release.Assets.Count);
+        Assert.All(release.Assets, asset => Assert.Equal(0, asset.Size));
+    }
+
+    [Fact]
     public void An_asset_entry_that_is_not_an_object_is_skipped_and_the_valid_asset_kept()
     {
         const string json = """
