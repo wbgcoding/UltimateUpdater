@@ -291,6 +291,11 @@ public static class DriverCleanupDiscovery
         if (a.DriverDate is { } dateA && b.DriverDate is { } dateB && dateA != dateB)
             return dateA > dateB;
 
+        // One side dated and the other not cannot be ordered: comparing versions here would make the
+        // relation cyclic (dated v3, undated v2, later-dated v1) and could supersede every copy.
+        if (a.DriverDate.HasValue != b.DriverDate.HasValue)
+            return false;
+
         if (Version.TryParse(a.DriverVersion, out var versionA) && Version.TryParse(b.DriverVersion, out var versionB)
             && versionA != versionB)
             return versionA > versionB;

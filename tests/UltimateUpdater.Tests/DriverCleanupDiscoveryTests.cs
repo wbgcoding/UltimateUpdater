@@ -573,6 +573,37 @@ public class DriverCleanupDiscoveryTests
     }
 
     [Fact]
+    public void A_package_without_a_parseable_date_never_makes_every_copy_superseded()
+    {
+        var packages = new[]
+        {
+            Package("oem1.inf", "Acme", "Sound", "3.0.0.0", new DateTimeOffset(2020, 1, 1, 0, 0, 0, TimeSpan.Zero), "acmesnd.inf"),
+            Package("oem2.inf", "Acme", "Sound", "2.0.0.0", null, "acmesnd.inf"),
+            Package("oem3.inf", "Acme", "Sound", "1.0.0.0", new DateTimeOffset(2021, 1, 1, 0, 0, 0, TimeSpan.Zero), "acmesnd.inf"),
+        };
+
+        var found = DriverCleanupDiscovery.DiscoverOldPackages([], packages).ToDictionary(c => c.PackageName);
+
+        Assert.True(found["oem1.inf"].IsSuperseded);
+        Assert.False(found["oem2.inf"].IsSuperseded);
+        Assert.False(found["oem3.inf"].IsSuperseded);
+    }
+
+    [Fact]
+    public void A_dated_and_an_undated_copy_are_never_judged_against_each_other()
+    {
+        var packages = new[]
+        {
+            Package("oem1.inf", "Acme", "Sound", "1.0.0.0", new DateTimeOffset(2020, 1, 1, 0, 0, 0, TimeSpan.Zero), "acmesnd.inf"),
+            Package("oem2.inf", "Acme", "Sound", "2.0.0.0", null, "acmesnd.inf"),
+        };
+
+        var found = DriverCleanupDiscovery.DiscoverOldPackages([], packages);
+
+        Assert.All(found, c => Assert.False(c.IsSuperseded));
+    }
+
+    [Fact]
     public void A_superseded_package_still_bound_to_a_connected_device_is_not_offered_at_all()
     {
         var packages = new[]
