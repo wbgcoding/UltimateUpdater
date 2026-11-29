@@ -608,6 +608,7 @@ public partial class UpdateRowViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowDowngradeButton));
         OnPropertyChanged(nameof(ShowStateLabel));
         OnPropertyChanged(nameof(ShowStateWord));
+        OnPropertyChanged(nameof(ShowPersistentFailureHint));
         OnPropertyChanged(nameof(IgnoreHeader));
         OnPropertyChanged(nameof(IgnoreSimpleHeader));
         OnPropertyChanged(nameof(ShowSnoozeMenu));

@@ -689,4 +689,27 @@ public partial class MainViewModelTests
             Assert.Contains(nameof(UpdateRowViewModel.ShowStateWord), changed);
         });
     }
+
+    /// <summary>The three-strikes hint button toggles the ignore flag, so once the row is ignored it must go,
+    /// or the shown "ignore this package" button would un-ignore it.</summary>
+    [Fact]
+    public void The_persistent_failure_hint_disappears_once_the_row_is_ignored()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var row = new UpdateRowViewModel(Item("Hint.Tool", "Hint Tool", "npm"));
+            row.InstallState = RowInstallState.NeedsManualWork;
+            Assert.True(row.ShowPersistentFailureHint);
+            var changed = new List<string?>();
+            row.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+            row.IsIgnored = true;
+
+            Assert.False(row.ShowPersistentFailureHint);
+            Assert.Contains(nameof(UpdateRowViewModel.ShowPersistentFailureHint), changed);
+
+            row.IsIgnored = false;
+            Assert.True(row.ShowPersistentFailureHint);
+        });
+    }
 }

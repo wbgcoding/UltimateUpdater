@@ -356,7 +356,7 @@ public partial class UpdateRowViewModel
     };
 
     /// <summary>The one-line nudge shown once the three-strikes tally flags this row; wired to <see cref="IgnoreCommand"/>.</summary>
-    public bool ShowPersistentFailureHint => InstallState == RowInstallState.NeedsManualWork;
+    public bool ShowPersistentFailureHint => InstallState == RowInstallState.NeedsManualWork && !IsIgnored;
 
     public string PersistentFailureHintText =>
         string.Format(
