@@ -291,11 +291,17 @@ public static class PythonInterpreters
 
     /// <summary>True when an uninstall entry's name states an architecture the interpreter does not have
     /// ("Python 3.11.5 (32-bit)" for a 64-bit interpreter). A name that states none says nothing.</summary>
-    private static bool NamesOtherArchitecture(string displayName, PythonInterpreter interpreter) =>
-        interpreter.Is64Bit
-            ? displayName.Contains("32-bit", StringComparison.OrdinalIgnoreCase)
-            : displayName.Contains("64-bit", StringComparison.OrdinalIgnoreCase)
-              || displayName.Contains("ARM64", StringComparison.OrdinalIgnoreCase);
+    private static bool NamesOtherArchitecture(string displayName, PythonInterpreter interpreter)
+    {
+        // python.org names x64 "(64-bit)" and ARM64 "(ARM64)", which never contain each other.
+        var names32 = displayName.Contains("32-bit", StringComparison.OrdinalIgnoreCase);
+        var names64 = displayName.Contains("64-bit", StringComparison.OrdinalIgnoreCase);
+        var namesArm64 = displayName.Contains("ARM64", StringComparison.OrdinalIgnoreCase);
+        if (interpreter.IsArm64)
+            return names32 || names64;
+
+        return interpreter.Is64Bit ? names32 || namesArm64 : names64 || namesArm64;
+    }
 
     private static string? UninstallCommandOf(IRegistryView registry, string keyPath)
     {

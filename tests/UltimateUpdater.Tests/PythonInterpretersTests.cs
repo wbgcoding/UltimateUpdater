@@ -479,6 +479,34 @@ public class PythonInterpretersTests
     }
 
     [Fact]
+    public void An_x64_and_an_arm64_entry_of_one_version_are_told_apart_by_name()
+    {
+        var registry = new FakeRegistry();
+        registry.AddUninstallEntry(HkcuUninstallRoot, "{python-3.12-x64}", "Python 3.12.0 (64-bit)",
+            uninstallString: @"C:\x64\uninstall.exe");
+        registry.AddUninstallEntry(HkcuUninstallRoot, "{python-3.12-arm}", "Python 3.12.0 (ARM64)",
+            uninstallString: @"C:\arm\uninstall.exe");
+
+        var x64 = new PythonInterpreter(@"C:\Py312\python.exe", new Version(3, 12), PerUser: true, Is64Bit: true);
+        var arm = new PythonInterpreter(@"C:\Py312a\python.exe", new Version(3, 12), PerUser: true, Is64Bit: true, IsArm64: true);
+
+        Assert.Equal(@"C:\x64\uninstall.exe /uninstall /quiet", PythonInterpreters.FindUninstallCommand(registry, x64));
+        Assert.Equal(@"C:\arm\uninstall.exe /uninstall /quiet", PythonInterpreters.FindUninstallCommand(registry, arm));
+    }
+
+    [Fact]
+    public void An_x64_interpreter_never_gets_the_arm64_entry_when_its_own_is_missing()
+    {
+        var registry = new FakeRegistry();
+        registry.AddUninstallEntry(HkcuUninstallRoot, "{python-3.12-arm}", "Python 3.12.0 (ARM64)",
+            uninstallString: @"C:\arm\uninstall.exe");
+
+        var x64 = new PythonInterpreter(@"C:\Py312\python.exe", new Version(3, 12), PerUser: true, Is64Bit: true);
+
+        Assert.Null(PythonInterpreters.FindUninstallCommand(registry, x64));
+    }
+
+    [Fact]
     public void Two_fallback_entries_the_name_cannot_tell_apart_give_no_uninstaller()
     {
         var registry = new FakeRegistry();
