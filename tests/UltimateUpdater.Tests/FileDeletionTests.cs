@@ -29,22 +29,36 @@ public class FileDeletionTests
     public void A_locked_file_invokes_onFailed_and_does_not_throw()
     {
         var path = Path.GetTempFileName();
-        using var handle = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-        Exception? caught = null;
+        try
+        {
+            using var handle = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            Exception? caught = null;
 
-        FileDeletion.TryDelete(path, ex => caught = ex);
+            FileDeletion.TryDelete(path, ex => caught = ex);
 
-        Assert.NotNull(caught);
-        Assert.IsAssignableFrom<IOException>(caught);
+            Assert.NotNull(caught);
+            Assert.IsAssignableFrom<IOException>(caught);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     [Fact]
     public void A_locked_file_with_no_onFailed_callback_just_stays_silent()
     {
         var path = Path.GetTempFileName();
-        using var handle = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        try
+        {
+            using var handle = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
 
-        FileDeletion.TryDelete(path);
+            FileDeletion.TryDelete(path);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     [Fact]
