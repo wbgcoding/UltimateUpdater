@@ -228,7 +228,7 @@
                         <TextBlock x:Name="CleanupStatusHeadline" Grid.Column="1" Text="{Binding StatusHeadlineText}"
                                    FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis"
-                                   ToolTip="{Binding StatusHeadlineText}"
+                                   ToolTip="{Binding StatusHeadlineText, Converter={StaticResource EmptyToNull}}"
                                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         <TextBlock Grid.Column="2" Text="{Binding CurrentAreaPercentText}" FontSize="12" Margin="8,0,0,0"
                                    VerticalAlignment="Center" Style="{StaticResource TabularNumberText}"
@@ -242,14 +242,14 @@
                                Text="{Binding CurrentPathText}" FontSize="11"
                                FontFamily="{StaticResource MonoFontFamily}"
                                TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
-                               ToolTip="{Binding CurrentDetailText}"
+                               ToolTip="{Binding CurrentDetailText, Converter={StaticResource EmptyToNull}}"
                                AutomationProperties.Name="{Binding CurrentDetailText}"
                                Visibility="{Binding IsCleaning, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
                     <TextBlock x:Name="CleanupStatusLastDone" Grid.Row="4" Margin="0,3,0,0"
                                Text="{Binding LastDoneText}" FontSize="11" TextTrimming="CharacterEllipsis"
-                               ToolTip="{Binding LastDoneText}"
+                               ToolTip="{Binding LastDoneText, Converter={StaticResource EmptyToNull}}"
                                AutomationProperties.Name="{Binding LastDoneText}"
                                Visibility="{Binding IsCleaning, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
