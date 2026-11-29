@@ -76,13 +76,19 @@ public class AndroidSdkLocatorTests
     public void A_directory_without_any_sdk_marker_is_not_an_sdk_root()
     {
         var empty = Directory.CreateTempSubdirectory("wu-sdk-test-").FullName;
+        try
+        {
+            Assert.False(AndroidSdkLocator.IsSdkRoot(empty));
+            Assert.False(AndroidSdkLocator.IsSdkRoot(Path.Combine(empty, "does-not-exist")));
+            Assert.False(AndroidSdkLocator.IsSdkRoot(null));
 
-        Assert.False(AndroidSdkLocator.IsSdkRoot(empty));
-        Assert.False(AndroidSdkLocator.IsSdkRoot(Path.Combine(empty, "does-not-exist")));
-        Assert.False(AndroidSdkLocator.IsSdkRoot(null));
-
-        Directory.CreateDirectory(Path.Combine(empty, "platform-tools"));
-        Assert.True(AndroidSdkLocator.IsSdkRoot(empty));
+            Directory.CreateDirectory(Path.Combine(empty, "platform-tools"));
+            Assert.True(AndroidSdkLocator.IsSdkRoot(empty));
+        }
+        finally
+        {
+            Directory.Delete(empty, recursive: true);
+        }
     }
 
     /// <summary>A minimal SDK holds only the command-line tools, and that still counts.</summary>
@@ -90,9 +96,16 @@ public class AndroidSdkLocatorTests
     public void Command_line_tools_alone_are_enough_to_count_as_an_sdk()
     {
         var root = Directory.CreateTempSubdirectory("wu-sdk-test-").FullName;
-        Directory.CreateDirectory(Path.Combine(root, "cmdline-tools"));
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(root, "cmdline-tools"));
 
-        Assert.True(AndroidSdkLocator.IsSdkRoot(root));
+            Assert.True(AndroidSdkLocator.IsSdkRoot(root));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
     }
 
     private static string CmdlineToolsBin(string root, string version)
@@ -109,14 +122,21 @@ public class AndroidSdkLocatorTests
     public void The_android_cli_beside_the_chosen_sdkmanager_is_found()
     {
         var root = Directory.CreateTempSubdirectory("wu-sdk-test-").FullName;
-        CmdlineToolsBin(root, "9.0");
-        var bin = CmdlineToolsBin(root, "23.0");
-        File.WriteAllText(Path.Combine(bin, "android.exe"), "x");
+        try
+        {
+            CmdlineToolsBin(root, "9.0");
+            var bin = CmdlineToolsBin(root, "23.0");
+            File.WriteAllText(Path.Combine(bin, "android.exe"), "x");
 
-        var sdkManager = AndroidSdkLocator.SdkManagerIn(root);
+            var sdkManager = AndroidSdkLocator.SdkManagerIn(root);
 
-        Assert.Equal(Path.Combine(bin, "sdkmanager.bat"), sdkManager);
-        Assert.Equal(Path.Combine(bin, "android.exe"), AndroidSdkLocator.AndroidCliNextTo(sdkManager));
+            Assert.Equal(Path.Combine(bin, "sdkmanager.bat"), sdkManager);
+            Assert.Equal(Path.Combine(bin, "android.exe"), AndroidSdkLocator.AndroidCliNextTo(sdkManager));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
     }
 
     /// <summary>Older command-line tools have no CLI: sdkmanager stays the executable.</summary>
@@ -124,13 +144,20 @@ public class AndroidSdkLocatorTests
     public void Without_an_android_cli_the_sdkmanager_stays_in_charge()
     {
         var root = Directory.CreateTempSubdirectory("wu-sdk-test-").FullName;
-        CmdlineToolsBin(root, "9.0");
+        try
+        {
+            CmdlineToolsBin(root, "9.0");
 
-        var sdkManager = AndroidSdkLocator.SdkManagerIn(root);
+            var sdkManager = AndroidSdkLocator.SdkManagerIn(root);
 
-        Assert.NotNull(sdkManager);
-        Assert.Null(AndroidSdkLocator.AndroidCliNextTo(sdkManager));
-        Assert.Null(AndroidSdkLocator.AndroidCliNextTo(null));
+            Assert.NotNull(sdkManager);
+            Assert.Null(AndroidSdkLocator.AndroidCliNextTo(sdkManager));
+            Assert.Null(AndroidSdkLocator.AndroidCliNextTo(null));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
     }
 
     /// <summary>The CLI of an OLDER tools folder must not be picked just because it has one: the CLI beside
@@ -139,9 +166,16 @@ public class AndroidSdkLocatorTests
     public void The_android_cli_of_an_older_tools_folder_is_ignored()
     {
         var root = Directory.CreateTempSubdirectory("wu-sdk-test-").FullName;
-        File.WriteAllText(Path.Combine(CmdlineToolsBin(root, "9.0"), "android.exe"), "x");
-        CmdlineToolsBin(root, "23.0");
+        try
+        {
+            File.WriteAllText(Path.Combine(CmdlineToolsBin(root, "9.0"), "android.exe"), "x");
+            CmdlineToolsBin(root, "23.0");
 
-        Assert.Null(AndroidSdkLocator.AndroidCliNextTo(AndroidSdkLocator.SdkManagerIn(root)));
+            Assert.Null(AndroidSdkLocator.AndroidCliNextTo(AndroidSdkLocator.SdkManagerIn(root)));
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
     }
 }
