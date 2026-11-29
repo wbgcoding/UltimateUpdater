@@ -5,10 +5,31 @@ namespace UltimateUpdater.Tests;
 /// <summary>Deleting history, one entry or all of them, has to actually rewrite the
 /// file on disk, not just clear whatever is in memory. Real temp files, no mocking, same reasoning as
 /// every other test in this suite that touches actual persistence.</summary>
-public class CleanupHistoryServiceTests
+public class CleanupHistoryServiceTests : IDisposable
 {
-    private static string TempHistoryPath() =>
-        Path.Combine(Directory.CreateTempSubdirectory("wu-cleanup-history-").FullName, "history.json");
+    private readonly List<string> _folders = [];
+
+    private string TempHistoryPath()
+    {
+        var folder = Directory.CreateTempSubdirectory("wu-cleanup-history-").FullName;
+        _folders.Add(folder);
+        return Path.Combine(folder, "history.json");
+    }
+
+    public void Dispose()
+    {
+        foreach (var folder in _folders)
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                // a leftover temp folder is harmless
+            }
+        }
+    }
 
     private static CleanupHistoryEntry Entry(DateTimeOffset timestamp, long freedBytes = 100) => new()
     {
