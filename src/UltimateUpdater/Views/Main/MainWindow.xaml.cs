@@ -329,10 +329,11 @@ public partial class MainWindow : FluentWindow
         }
         else
         {
-            if (_toolbarSweepClock is null || _toolbarSweepPausedForVisibility)
+            if (_toolbarSweepPausedForVisibility)
                 return;
 
-            _toolbarSweepClock.Controller?.Pause();
+            // Recorded even with no clock yet: a clean started later from the independent cleanup window must begin paused.
+            _toolbarSweepClock?.Controller?.Pause();
             _toolbarSweepPausedForVisibility = true;
         }
     }

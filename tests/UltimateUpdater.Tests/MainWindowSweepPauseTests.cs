@@ -50,6 +50,35 @@ public class MainWindowSweepPauseTests : IDisposable
         });
     }
 
+    /// <summary>The cleanup window is independent of the main window, so a clean can start while the main
+    /// window is already hidden or minimised: the fresh clock must start paused, not run unseen.</summary>
+    [Fact]
+    public void A_sweep_started_while_the_window_is_hidden_starts_paused_and_resumes_on_restore()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (viewModel, theme, settings) = WindowLayoutTests.CreateMainViewModel("de");
+            var window = new MainWindow(viewModel, theme, settings);
+            var content = (FrameworkElement)window.Content;
+
+            CallWithArg(window, "ApplyToolbarSweepVisibility", false);
+            viewModel.IsCleanupRunning = true;
+            content.UpdateLayout();
+
+            var clock = TickUntilField(window);
+            Assert.NotNull(clock);
+            Assert.True(TickUntil(() => clock!.CurrentGlobalSpeed == 0), "the sweep ran while the window was hidden");
+
+            CallWithArg(window, "ApplyToolbarSweepVisibility", true);
+            Assert.True(
+                TickUntil(() => (clock!.CurrentGlobalSpeed ?? 0) > 0),
+                "restoring the window never resumed the sweep");
+
+            viewModel.IsCleanupRunning = false;
+            content.UpdateLayout();
+        });
+    }
+
     private static AnimationClock? TickUntilField(MainWindow window)
     {
         AnimationClock? clock = null;
