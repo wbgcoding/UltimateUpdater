@@ -28,6 +28,26 @@ public class LauncherResolverTests
         Assert.Equal(exe, LauncherResolver.Resolve(BattleNet(), registry, path => path == exe));
     }
 
+    /// <summary>An MSI entry can name msiexec or an uninstaller as its icon; neither starts the launcher.</summary>
+    [Theory]
+    [InlineData("System32", "msiexec.exe")]
+    [InlineData("Installer", "icon.exe")]
+    [InlineData(null, "Uninstall.exe")]
+    public void An_icon_that_is_not_the_launcher_falls_back_to_its_install_location(string? windowsFolder, string icon)
+    {
+        const string directory = @"D:\Games\Battle.net";
+        var exe = Path.Combine(directory, "Battle.net Launcher.exe");
+        var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+        var iconPath = windowsFolder is null ? Path.Combine(directory, icon) : Path.Combine(windows, windowsFolder, icon);
+
+        var registry = new FakeRegistry()
+            .Set($@"{MachineUninstall}\Battle.net", "DisplayName", "Battle.net")
+            .Set($@"{MachineUninstall}\Battle.net", "DisplayIcon", iconPath)
+            .Set($@"{MachineUninstall}\Battle.net", "InstallLocation", directory);
+
+        Assert.Equal(exe, LauncherResolver.Resolve(BattleNet(), registry, path => path == exe || path == iconPath));
+    }
+
     [Fact]
     public void An_entry_without_an_icon_falls_back_to_its_install_location()
     {

@@ -111,7 +111,7 @@ public static class LauncherResolver
                 if (registry.Value(entry, "DisplayIcon") is { } icon)
                 {
                     var path = CleanPath(StripIconIndex(icon));
-                    if (path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                    if (path.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && !IsNotTheLauncher(path))
                         yield return path;
                 }
 
@@ -122,6 +122,20 @@ public static class LauncherResolver
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// MSI products often point DisplayIcon at msiexec, a copy under the Windows Installer cache, or at their
+    /// uninstaller: none of those starts the launcher.
+    /// </summary>
+    private static bool IsNotTheLauncher(string exePath)
+    {
+        if (Path.GetFileName(exePath).Contains("unins", StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows).TrimEnd('\\', '/');
+        return windows.Length > 0 && new[] { "Installer", "System32", "SysWOW64" }.Any(folder =>
+            exePath.StartsWith($@"{windows}\{folder}\", StringComparison.OrdinalIgnoreCase));
     }
 
     private static IEnumerable<string> Combine(string directory, IReadOnlyList<string> executables)
