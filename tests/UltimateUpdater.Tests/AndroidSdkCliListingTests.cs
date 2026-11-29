@@ -103,6 +103,20 @@ public class AndroidSdkCliListingTests
         Assert.False(AndroidSdkSource.OffersNoUpdateFor(new ProcessResult(127, withoutEmulator, string.Empty), "emulator"));
     }
 
+    /// <summary>A listing cut short by the scan timeout is a truncated one: a row missing from it proves
+    /// nothing, so neither a removal nor an update is confirmed from it.</summary>
+    [Fact]
+    public void A_listing_that_timed_out_confirms_neither_a_removal_nor_an_update()
+    {
+        var withoutAuto = string.Join('\n', Listing.Split('\n').Where(l => !l.Contains("extras/google/auto")));
+        var afterUpdate = Listing.Replace("37.1.11              ->        37.2.12", "37.2.12                                ");
+
+        Assert.False(AndroidSdkSource.IsGoneFromListing(
+            new ProcessResult(-1, withoutAuto, string.Empty) { TimedOut = true }, "extras/google/auto"));
+        Assert.False(AndroidSdkSource.OffersNoUpdateFor(
+            new ProcessResult(-1, afterUpdate, string.Empty) { TimedOut = true }, "emulator"));
+    }
+
     /// <summary>An unreadable listing proves nothing, so it never counts as a confirmed update.</summary>
     [Fact]
     public void An_unreadable_listing_does_not_confirm_an_update() =>

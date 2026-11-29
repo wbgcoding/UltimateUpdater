@@ -359,7 +359,7 @@ public sealed class AndroidSdkSource(LoggingService logging, HttpClient httpClie
     internal static bool IsGoneFromListing(ProcessResult listing, string packageId)
     {
         PackageManagerParsers.ParseSdkManagerList(listing.StandardOutput, out var recognized);
-        return recognized && !InstalledListParsers.ParseSdkManagerInstalled(listing.StandardOutput)
+        return !listing.TimedOut && recognized && !InstalledListParsers.ParseSdkManagerInstalled(listing.StandardOutput)
             .Any(p => string.Equals(p.Id, packageId, StringComparison.Ordinal));
     }
 
@@ -369,7 +369,8 @@ public sealed class AndroidSdkSource(LoggingService logging, HttpClient httpClie
         var packages = PackageManagerParsers.ParseSdkManagerList(listing.StandardOutput, out var recognized);
         // Still listed as installed, too: an update that failed halfway through deleting the old copy
         // leaves no row offering an update either, and must not read as a success.
-        return recognized
+        return !listing.TimedOut
+            && recognized
             && packages.All(p => !string.Equals(p.Id, packageId, StringComparison.Ordinal))
             && !IsGoneFromListing(listing, packageId);
     }
