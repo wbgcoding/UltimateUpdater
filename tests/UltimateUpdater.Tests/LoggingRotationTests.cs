@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO.Compression;
 
 namespace UltimateUpdater.Tests;
@@ -11,10 +12,25 @@ namespace UltimateUpdater.Tests;
 public class LoggingRotationTests
 {
     [Fact]
+    public void Rotation_expectations_hold_under_a_non_gregorian_culture()
+    {
+        var original = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("th-TH");
+            An_oversized_log_is_archived_and_the_live_file_starts_fresh();
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = original;
+        }
+    }
+
+    [Fact]
     public void An_oversized_log_is_archived_and_the_live_file_starts_fresh()
     {
         var logging = new LoggingService();
-        var logPath = Path.Combine(AppPaths.LogsDirectory, $"{DateTime.Now:yyyy-MM-dd}.log");
+        var logPath = Path.Combine(AppPaths.LogsDirectory, DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".log");
         var archiveDir = Path.Combine(AppPaths.LogsDirectory, "archive");
         var before = Directory.Exists(archiveDir) ? Directory.GetFiles(archiveDir, "*.zip") : [];
 
