@@ -341,7 +341,7 @@ public class HistoryServiceTests : IDisposable
             service.CleanupOldEntries(retentionDays: 30);
         }
 
-        Assert.False(File.Exists(path + ".tmp"));
+        Assert.Empty(Directory.GetFiles(_tempDir, "history.jsonl.*.tmp"));
         var survivors = File.ReadAllLines(path);
         Assert.Equal(2, survivors.Length);
         Assert.Contains("kept-a", survivors[0]);
