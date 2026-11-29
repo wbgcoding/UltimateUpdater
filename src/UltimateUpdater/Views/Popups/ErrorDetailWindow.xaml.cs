@@ -100,6 +100,11 @@ public partial class ErrorDetailWindow : FluentWindow
 
     /// <summary>The click starts the row's confirmed reinstall flow (the bound command); this window has nothing
     /// left to show once it does, as the progress is in the main window.</summary>
-    private void OnReinstallClicked(object sender, RoutedEventArgs e) =>
+    private void OnReinstallClicked(object sender, RoutedEventArgs e)
+    {
+        // Hidden at once so a dialog the command shows right away takes the main window as owner: closing this
+        // window later would otherwise destroy that owned dialog.
+        Hide();
         Dispatcher.BeginInvoke(new Action(Close), System.Windows.Threading.DispatcherPriority.Background);
+    }
 }
