@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 
 namespace UltimateUpdater.Tests;
 
@@ -18,6 +19,26 @@ public class LoggingQueueTests
         return dir;
     }
 
+    /// <summary>The service names its file with the invariant culture, so the expectation must too.</summary>
+    private static string TodayLogName() =>
+        DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + ".log";
+
+    [Fact]
+    public void Log_file_expectations_hold_under_a_non_gregorian_culture()
+    {
+        var original = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("th-TH");
+            Flush_waits_for_every_queued_line_to_actually_be_on_disk();
+            Flush_leaves_the_log_file_closed();
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = original;
+        }
+    }
+
     [Fact]
     public void Flush_waits_for_every_queued_line_to_actually_be_on_disk()
     {
@@ -25,7 +46,7 @@ public class LoggingQueueTests
         try
         {
             var logging = new LoggingService(dir);
-            var logPath = Path.Combine(dir, $"{DateTime.Now:yyyy-MM-dd}.log");
+            var logPath = Path.Combine(dir, TodayLogName());
 
             for (var i = 0; i < 300; i++)
                 logging.Info($"line {i}");
@@ -53,7 +74,7 @@ public class LoggingQueueTests
         {
             var dir = NewTempLogsDirectory();
             var logging = new LoggingService(dir);
-            var logPath = Path.Combine(dir, $"{DateTime.Now:yyyy-MM-dd}.log");
+            var logPath = Path.Combine(dir, TodayLogName());
 
             for (var i = 0; i < 200; i++)
                 logging.Info($"attempt {attempt} line {i}");
@@ -80,7 +101,7 @@ public class LoggingQueueTests
         try
         {
             var logging = new LoggingService(dir);
-            var logPath = Path.Combine(dir, $"{DateTime.Now:yyyy-MM-dd}.log");
+            var logPath = Path.Combine(dir, TodayLogName());
 
             const int writerCount = 8;
             const int perWriter = 250;
@@ -168,7 +189,7 @@ public class LoggingQueueTests
             logging.Info("after recovery");
             logging.Flush();
 
-            var text = File.ReadAllText(Path.Combine(dir, $"{DateTime.Now:yyyy-MM-dd}.log"));
+            var text = File.ReadAllText(Path.Combine(dir, TodayLogName()));
             Assert.Contains("lines dropped", text);
             Assert.Contains("after recovery", text);
         }
