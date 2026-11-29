@@ -768,14 +768,15 @@ public sealed class InstallQueue
         var key = Key(item);
 
         // Linked to the batch token, not the item's: the item's own source is disposed as soon as the caller
-        // returns, which would cut the link to the batch. A stop that already landed carries over by hand.
+        // returns, which would cut the link to the batch. A stop that already landed carries over by hand,
+        // inside the lock that registers recheckCts: a stop is then either seen here or finds recheckCts.
         var recheckCts = CancellationTokenSource.CreateLinkedTokenSource(batchToken);
-        if (itemToken.IsCancellationRequested)
-            recheckCts.Cancel();
         Task task;
         lock (_queueLock)
         {
             run.ItemCancellations[key] = recheckCts;
+            if (itemToken.IsCancellationRequested)
+                recheckCts.Cancel();
             task = Task.Run(async () =>
             {
                 var unchanged = false;
