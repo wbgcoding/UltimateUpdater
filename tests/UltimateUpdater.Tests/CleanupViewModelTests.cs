@@ -735,21 +735,28 @@ public partial class CleanupViewModelTests
             Areas = [],
         });
 
-        LocalizationService.Instance.Apply("de");
-        var germanViewModel = Create(settings, history);
-        Assert.True(germanViewModel.HasLastCleanup);
-        Assert.Contains(timestamp.LocalDateTime.ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture), germanViewModel.LastCleanupText);
-        Assert.Contains("123", germanViewModel.LastCleanupText);
+        try
+        {
+            LocalizationService.Instance.Apply("de");
+            var germanViewModel = Create(settings, history);
+            Assert.True(germanViewModel.HasLastCleanup);
+            Assert.Contains(timestamp.LocalDateTime.ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture), germanViewModel.LastCleanupText);
+            Assert.Contains("123", germanViewModel.LastCleanupText);
 
-        LocalizationService.Instance.Apply("en");
-        var englishViewModel = Create(settings, history);
-        // Explicit provider, not just the pattern from CurrentUICulture: a custom format string's "/"
-        // is the AMBIENT CurrentCulture's date separator, not a literal slash, the same missing-provider
-        // mistake WhenText_follows_the_UI_culture_... below guards against in production code, here in
-        // the test's own expected-value computation.
-        Assert.Contains(
-            timestamp.LocalDateTime.ToString($"{CultureInfo.CurrentUICulture.DateTimeFormat.ShortDatePattern} HH:mm", CultureInfo.CurrentUICulture),
-            englishViewModel.LastCleanupText);
+            LocalizationService.Instance.Apply("en");
+            var englishViewModel = Create(settings, history);
+            // Explicit provider, not just the pattern from CurrentUICulture: a custom format string's "/"
+            // is the AMBIENT CurrentCulture's date separator, not a literal slash, the same missing-provider
+            // mistake WhenText_follows_the_UI_culture_... below guards against in production code, here in
+            // the test's own expected-value computation.
+            Assert.Contains(
+                timestamp.LocalDateTime.ToString($"{CultureInfo.CurrentUICulture.DateTimeFormat.ShortDatePattern} HH:mm", CultureInfo.CurrentUICulture),
+                englishViewModel.LastCleanupText);
+        }
+        finally
+        {
+            LocalizationService.Instance.Apply("en");
+        }
     }
 
     /// <summary>Exactly one selected target reporting exactly one measured file reads "1 file measured",
