@@ -12,6 +12,17 @@ public class PsGalleryScanScriptTests
         Assert.Contains("$_.Repository -eq 'PSGallery'", PsGallerySource.ScanScript, StringComparison.Ordinal);
     }
 
+    /// <summary>PowerShellGet installs CurrentUser modules under the Documents folder, which can sit outside the profile.</summary>
+    [Fact]
+    public void The_scan_also_accepts_modules_under_a_relocated_documents_folder()
+    {
+        var script = PsGallerySource.ScanScript;
+
+        Assert.Contains("GetFolderPath('MyDocuments')", script, StringComparison.Ordinal);
+        Assert.Contains("$_.InstalledLocation.StartsWith($docs,", script, StringComparison.Ordinal);
+        Assert.Contains("($docs -and", script, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void The_repository_check_is_part_of_the_same_filter_as_the_location_check()
     {

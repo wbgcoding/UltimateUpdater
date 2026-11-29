@@ -26,8 +26,10 @@ public sealed class PsGallerySource(LoggingService logging, HttpClient httpClien
     // from a private feed is unknown to the public gallery and would get a made-up update.
     internal const string ScanScript =
         "$ErrorActionPreference='Stop'; " +
+        "$docs=[Environment]::GetFolderPath('MyDocuments'); " +
         "Get-InstalledModule | Where-Object { $_.Repository -eq 'PSGallery' -and $_.InstalledLocation -and " +
-        "  $_.InstalledLocation.StartsWith($env:USERPROFILE, [System.StringComparison]::OrdinalIgnoreCase) } | " +
+        "  ($_.InstalledLocation.StartsWith($env:USERPROFILE, [System.StringComparison]::OrdinalIgnoreCase) -or " +
+        "  ($docs -and $_.InstalledLocation.StartsWith($docs, [System.StringComparison]::OrdinalIgnoreCase))) } | " +
         "ForEach-Object { [pscustomobject]@{ Name=$_.Name; Installed=$_.Version.ToString() } } | " +
         "ConvertTo-Json -Compress";
 
