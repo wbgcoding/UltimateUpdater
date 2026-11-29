@@ -257,6 +257,9 @@
   <data name="HistoryCopied" xml:space="preserve">
     <value>{0} entries copied</value>
   </data>
+  <data name="HistoryCopiedOne" xml:space="preserve">
+    <value>{0} entry copied</value>
+  </data>
   <data name="HistoryCopyColumnFrom" xml:space="preserve">
     <value>From</value>
   </data>
@@ -431,6 +434,9 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="UninstallBlockedByActivity" xml:space="preserve">
     <value>Cannot uninstall right now: an installation is in progress. Try again once it has finished.</value>
+  </data>
+  <data name="ReinstallBlockedByActivity" xml:space="preserve">
+    <value>Cannot reinstall right now: an installation is in progress. Try again once it has finished.</value>
   </data>
   <data name="RowDowngrade" xml:space="preserve">
     <value>Back to {0}</value>
@@ -772,6 +778,9 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Ultimate Updater has to close. Details are in the log folder:
 {0}</value>
   </data>
+  <data name="FatalErrorOpenLogFolder" xml:space="preserve">
+    <value>Open log folder</value>
+  </data>
   <data name="InstallFailed" xml:space="preserve">
     <value>Update failed. Open the details for the reason.</value>
   </data>
@@ -784,6 +793,9 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="HeadlineUpdatesOne" xml:space="preserve">
     <value>{0} update available</value>
   </data>
+  <data name="HeadlineCritical" xml:space="preserve">
+    <value>{0} critical</value>
+  </data>
   <data name="NotifyFoundOne" xml:space="preserve">
     <value>{0} update available</value>
   </data>
@@ -792,6 +804,9 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>This source could not be checked. Open the details for the reason.</value>
+  </data>
+  <data name="ScanSourceStillBusy" xml:space="preserve">
+    <value>Still busy with the previous scan.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>Waiting…</value>
@@ -1762,6 +1777,12 @@ Continue with admin rights?</value>
   <data name="InstallErrorWuHresult80240022Now" xml:space="preserve">
     <value>Trying again later usually helps.</value>
   </data>
+  <data name="InstallErrorWuHresult800704C7What" xml:space="preserve">
+    <value>Windows cancelled the installation of this update.</value>
+  </data>
+  <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
+    <value>This usually happens when Windows Update installs on its own at the same time or the PC is shutting down. Try again later; if Windows already installed the update, the row disappears with the next scan.</value>
+  </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Windows Update's own service did not respond the way this app expected.</value>
   </data>
@@ -1876,6 +1897,9 @@ Continue with admin rights?</value>
   <data name="InstallSpaceUnknown" xml:space="preserve">
     <value>{0} packages do not report a size.</value>
   </data>
+  <data name="InstallSpaceUnknownOne" xml:space="preserve">
+    <value>{0} package does not report a size.</value>
+  </data>
   <data name="InstallSpaceOpenCleanup" xml:space="preserve">
     <value>Open cleanup</value>
   </data>
@@ -1975,6 +1999,15 @@ Continue with admin rights?</value>
   <data name="CleanupPipLeftoversConsequence" xml:space="preserve">
     <value>pip stops warning about them; nothing else on this machine uses these folders.</value>
   </data>
+  <data name="CleanupLeftoverInstalls" xml:space="preserve">
+    <value>Leftovers of removed programs</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDesc" xml:space="preserve">
+    <value>Folders of programs that are no longer installed, found in AppData, ProgramData and Program Files. Only folders that nothing on this PC refers to and that have not been touched for six months are listed, each with its size and last use. Nothing is ticked for you.</value>
+  </data>
+  <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
+    <value>The folders you tick move to the Recycle Bin, so you can restore them. The settings and saved data of that program are no longer where it expects them.</value>
+  </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Older Python versions</value>
   </data>
@@ -1986,6 +2019,9 @@ Continue with admin rights?</value>
   </data>
   <data name="CleanupOldPythonVersionDetail" xml:space="preserve">
     <value>{0} ({1} packages)</value>
+  </data>
+  <data name="CleanupOldPythonVersionDetailOne" xml:space="preserve">
+    <value>{0} ({1} package)</value>
   </data>
   <data name="CleanupDriverInstalledDate" xml:space="preserve">
     <value>Installed {0}</value>
@@ -2113,8 +2149,14 @@ Continue with admin rights?</value>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>Show all {0} ignored updates again?</value>
   </data>
+  <data name="IgnoreListRemoveAllHeadlineOne" xml:space="preserve">
+    <value>Show the ignored update again?</value>
+  </data>
   <data name="IgnoreListRemoveAllBody" xml:space="preserve">
     <value>They return to the update list on the next search.</value>
+  </data>
+  <data name="IgnoreListRemoveAllBodyOne" xml:space="preserve">
+    <value>It returns to the update list on the next search.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
     <value>No source could be checked</value>
@@ -2195,7 +2237,7 @@ Continue with admin rights?</value>
     <value>Cleanup stopped</value>
   </data>
   <data name="ToolbarCleanupRunning" xml:space="preserve">
-    <value>Clean up {0} %</value>
+    <value>Cleaning up {0} %</value>
   </data>
   <data name="SelfUpdatePhaseDownloading" xml:space="preserve">
     <value>Downloading… {0} %</value>
@@ -2347,6 +2389,12 @@ Continue with admin rights?</value>
   <data name="WingetShortIdNote" xml:space="preserve">
     <value>Some winget updates could not be listed.</value>
   </data>
+  <data name="WindowsUpdateRestartPendingNoteOne" xml:space="preserve">
+    <value>1 installed update is waiting for a restart.</value>
+  </data>
+  <data name="WindowsUpdateRestartPendingNote" xml:space="preserve">
+    <value>{0} installed updates are waiting for a restart.</value>
+  </data>
   <data name="WingetBootstrapDone" xml:space="preserve">
     <value>winget is installed.</value>
   </data>
@@ -2409,5 +2457,413 @@ Continue with admin rights?</value>
   </data>
   <data name="FilterShowManual" xml:space="preserve">
     <value>Show entries to open yourself</value>
+  </data>
+  <data name="SettingsAutoUpdateCheck" xml:space="preserve">
+    <value>Check for new versions automatically</value>
+  </data>
+  <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
+    <value>Asks GitHub at start and with each interval scan.</value>
+  </data>
+  <data name="UninstallNotRemovable" xml:space="preserve">
+    <value>This program cannot be removed automatically. Remove it in Windows Settings under Apps.</value>
+  </data>
+  <data name="UninstallRefusedUntrusted" xml:space="preserve">
+    <value>Its uninstaller is in a folder that is not protected, so it is not run as administrator. Remove it in Windows Settings under Apps.</value>
+  </data>
+  <data name="UninstallStillPresent" xml:space="preserve">
+    <value>The uninstaller finished, but the program is still installed.</value>
+  </data>
+  <data name="UninstallWaitedForInput" xml:space="preserve">
+    <value>The uninstaller waited for input and was stopped. Run it from Programs and Features instead.</value>
+  </data>
+  <data name="UninstallCancelled" xml:space="preserve">
+    <value>The uninstall was cancelled.</value>
+  </data>
+  <data name="UninstallBusy" xml:space="preserve">
+    <value>Another installation is running. Try again when it has finished.</value>
+  </data>
+  <data name="UninstallBlockedByPolicy" xml:space="preserve">
+    <value>A policy on this PC blocks the removal.</value>
+  </data>
+  <data name="UninstallErrorCode" xml:space="preserve">
+    <value>The uninstaller reported an error (code {0}).</value>
+  </data>
+  <data name="UninstallCouldNotStart" xml:space="preserve">
+    <value>The uninstaller could not be started.</value>
+  </data>
+  <data name="UninstallNeedsRestart" xml:space="preserve">
+    <value>Removed. Restart Windows to finish.</value>
+  </data>
+  <data name="UninstallNotStarted" xml:space="preserve">
+    <value>Not started.</value>
+  </data>
+  <data name="UninstallRiskOwn" xml:space="preserve">
+    <value>This app; uninstall it from Windows Settings.</value>
+  </data>
+  <data name="UninstallRiskDriver" xml:space="preserve">
+    <value>Driver: removing it can disable a device.</value>
+  </data>
+  <data name="UninstallRiskUpdate" xml:space="preserve">
+    <value>Windows update: removing it can reopen security gaps.</value>
+  </data>
+  <data name="UninstallRiskPackageManagerItself" xml:space="preserve">
+    <value>Removes the package manager itself.</value>
+  </data>
+  <data name="UninstallRiskAccessibility" xml:space="preserve">
+    <value>Accessibility software: someone may depend on it to use this PC.</value>
+  </data>
+  <data name="UninstallRiskDataLoss" xml:space="preserve">
+    <value>Removing it also deletes data stored inside it (games, saves, virtual disks or containers).</value>
+  </data>
+  <data name="UninstallRiskSecurity" xml:space="preserve">
+    <value>Security or encryption software: the PC may be left unprotected or encrypted data unreadable.</value>
+  </data>
+  <data name="UninstallRiskCompanyAccess" xml:space="preserve">
+    <value>Company management or network access: the PC may lose its company connection or protection.</value>
+  </data>
+  <data name="UninstallRiskRuntime" xml:space="preserve">
+    <value>Shared runtime: other programs may stop working.</value>
+  </data>
+  <data name="UninstallRiskHardware" xml:space="preserve">
+    <value>Hardware component: a device or a key function may stop working.</value>
+  </data>
+  <data name="UninstallRiskVirtualization" xml:space="preserve">
+    <value>Virtualization: virtual machines stop starting and its network adapters are removed.</value>
+  </data>
+  <data name="UninstallRiskMicrosoft" xml:space="preserve">
+    <value>Windows component from Microsoft: Windows or other programs may depend on it.</value>
+  </data>
+  <data name="UninstallRiskRemote" xml:space="preserve">
+    <value>Remote access or VPN: a remote session or network connection through it ends.</value>
+  </data>
+  <data name="UninstallRiskSync" xml:space="preserve">
+    <value>Backup or sync: backups stop and files kept only online no longer open on this PC.</value>
+  </data>
+  <data name="UninstallRiskGamePlatform" xml:space="preserve">
+    <value>Game platform or anti-cheat: games that need it stop starting.</value>
+  </data>
+  <data name="UninstallRiskInputMethod" xml:space="preserve">
+    <value>Input method or keyboard layout: typing in that language or layout stops working.</value>
+  </data>
+  <data name="UninstallRiskDevRuntime" xml:space="preserve">
+    <value>Programming runtime: tools and programs built on it stop working.</value>
+  </data>
+  <data name="UninstallRiskOemTool" xml:space="preserve">
+    <value>Manufacturer tool: may handle drivers, firmware or special keys.</value>
+  </data>
+  <data name="UninstallRiskNeededByOthers" xml:space="preserve">
+    <value>Other installed packages need it.</value>
+  </data>
+  <data name="UninstallRiskStoreData" xml:space="preserve">
+    <value>Store app: its data on this PC is deleted with it.</value>
+  </data>
+  <data name="UninstallRiskInteractive" xml:space="preserve">
+    <value>Shows its own uninstaller, which may ask questions.</value>
+  </data>
+  <data name="UninstallRiskUnknown" xml:space="preserve">
+    <value>Unknown publisher, installed for all users.</value>
+  </data>
+  <data name="UninstallRiskIncomplete" xml:space="preserve">
+    <value>Not enough information to rate it.</value>
+  </data>
+  <data name="UninstallRiskOrdinary" xml:space="preserve">
+    <value>Ordinary program without known dependencies.</value>
+  </data>
+  <data name="UninstallerTitle" xml:space="preserve">
+    <value>Uninstall programs</value>
+  </data>
+  <data name="ToolbarUninstallerLabel" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="UninstallerSearchPlaceholder" xml:space="preserve">
+    <value>Search programs…</value>
+  </data>
+  <data name="UninstallerSelectNone" xml:space="preserve">
+    <value>Select none</value>
+  </data>
+  <data name="UninstallerRefresh" xml:space="preserve">
+    <value>Rescan</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Read the list again (F5)</value>
+  </data>
+  <data name="UninstallerSelectedCount" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="UninstallerColName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="UninstallerColPublisher" xml:space="preserve">
+    <value>Publisher</value>
+  </data>
+  <data name="UninstallerColVersion" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="UninstallerColSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="UninstallerColInstalled" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="UninstallerColRisk" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="UninstallerMethodSilent" xml:space="preserve">
+    <value>Silent</value>
+  </data>
+  <data name="UninstallerMethodOwnWindow" xml:space="preserve">
+    <value>Shows its own window</value>
+  </data>
+  <data name="UninstallerMethodCannot" xml:space="preserve">
+    <value>Cannot be removed automatically</value>
+  </data>
+  <data name="UninstallerSectionPrograms" xml:space="preserve">
+    <value>Programs and apps</value>
+  </data>
+  <data name="UninstallerSectionPackages" xml:space="preserve">
+    <value>Package managers</value>
+  </data>
+  <data name="UninstallerSectionDrivers" xml:space="preserve">
+    <value>Drivers</value>
+  </data>
+  <data name="UninstallerSectionUpdates" xml:space="preserve">
+    <value>Windows updates</value>
+  </data>
+  <data name="UninstallerButton" xml:space="preserve">
+    <value>Uninstall selected</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Hide entries that can't be removed ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Nothing in this tab can be removed here, so the filter hides every entry.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Show them</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Other tabs have matches:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>No longer selected, as it is gone or can no longer be removed: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>The list is still being checked; you can uninstall once it is done.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Uninstall ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Select all shown entries (risky ones stay unticked)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} selected · {1}</value>
+  </data>
+  <data name="UninstallerConfirm" xml:space="preserve">
+    <value>Uninstall {0} items? Programs without a silent mode show their own window.</value>
+  </data>
+  <data name="UninstallerAcknowledge" xml:space="preserve">
+    <value>I understand these can affect Windows or other programs.</value>
+  </data>
+  <data name="UninstallerLoading" xml:space="preserve">
+    <value>Reading installed programs…</value>
+  </data>
+  <data name="UninstallerPreviewNote" xml:space="preserve">
+    <value>As of {0}, updating</value>
+  </data>
+  <data name="UninstallerEmpty" xml:space="preserve">
+    <value>Nothing installed was found.</value>
+  </data>
+  <data name="UninstallerNoMatch" xml:space="preserve">
+    <value>No program matches the search.</value>
+  </data>
+  <data name="UninstallerStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="UninstallerStateWaiting" xml:space="preserve">
+    <value>Waiting</value>
+  </data>
+  <data name="UninstallerStateRunning" xml:space="preserve">
+    <value>Removing…</value>
+  </data>
+  <data name="UninstallerStateRemoved" xml:space="preserve">
+    <value>Removed</value>
+  </data>
+  <data name="UninstallerStateFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="UninstallerStateNeedsRestart" xml:space="preserve">
+    <value>Removed, restart needed</value>
+  </data>
+  <data name="UninstallerStateNotStarted" xml:space="preserve">
+    <value>Not started</value>
+  </data>
+  <data name="UninstallerSummary" xml:space="preserve">
+    <value>{0} removed, {1} failed, {2} leftovers removed</value>
+  </data>
+  <data name="UninstallerRemoveLeftovers" xml:space="preserve">
+    <value>Remove leftovers</value>
+  </data>
+  <data name="UninstallerLeftoversHeading" xml:space="preserve">
+    <value>Leftovers found</value>
+  </data>
+  <data name="UninstallerLeftoversScanning" xml:space="preserve">
+    <value>Looking for leftovers…</value>
+  </data>
+  <data name="UninstallerLeftoverFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="UninstallerLeftoverRegistry" xml:space="preserve">
+    <value>Registry key</value>
+  </data>
+  <data name="UninstallerLeftoverShortcut" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <data name="SettingsUninstallBackup" xml:space="preserve">
+    <value>Backup before uninstalling</value>
+  </data>
+  <data name="SettingsUninstallBackupDesc" xml:space="preserve">
+    <value>Automatic only for programs that need admin rights.</value>
+  </data>
+  <data name="SettingsUninstallBackupAutomatic" xml:space="preserve">
+    <value>Automatic (recommended)</value>
+  </data>
+  <data name="SettingsUninstallBackupAlways" xml:space="preserve">
+    <value>Always create a restore point</value>
+  </data>
+  <data name="SettingsUninstallBackupOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="UninstallerRestorePointReused" xml:space="preserve">
+    <value>Using the restore point from {0}</value>
+  </data>
+  <data name="UninstallerRestorePointFailed" xml:space="preserve">
+    <value>No restore point could be created. Uninstall anyway?</value>
+  </data>
+  <data name="UninstallerRestorePointFailedButton" xml:space="preserve">
+    <value>Uninstall anyway</value>
+  </data>
+  <data name="UninstallerLeftoversRestorable" xml:space="preserve">
+    <value>Removed leftovers can be restored for 14 days from the history.</value>
+  </data>
+  <data name="HistoryLeftoversRemoved" xml:space="preserve">
+    <value>Leftovers removed</value>
+  </data>
+  <data name="HistoryRestoreLeftovers" xml:space="preserve">
+    <value>Restore leftovers</value>
+  </data>
+  <data name="HistoryRestoreResult" xml:space="preserve">
+    <value>Restored: {0}. Already present and left alone: {1}. Failed: {2}.</value>
+  </data>
+  <data name="HistoryRestoreNothing" xml:space="preserve">
+    <value>Nothing to restore: the leftovers were restored already or are no longer stored.</value>
+  </data>
+  <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
+    <value>The machine-wide items were not restored because the administrator prompt was declined or failed.</value>
+  </data>
+  <data name="HistoryRestoreFailed" xml:space="preserve">
+    <value>The leftovers could not be restored.</value>
+  </data>
+  <data name="UninstallerDriverInUse" xml:space="preserve">
+    <value>In use by {0}, cannot be removed here.</value>
+  </data>
+  <data name="UninstallDriverKept" xml:space="preserve">
+    <value>Windows kept the driver package, a device may still use it (code {0}).</value>
+  </data>
+  <data name="UninstallerUpdateKept" xml:space="preserve">
+    <value>Windows does not allow removing this update</value>
+  </data>
+  <data name="UninstallerUpdateMayRefuse" xml:space="preserve">
+    <value>Windows may refuse to remove this update</value>
+  </data>
+  <data name="UninstallerSteamFolderEmpty" xml:space="preserve">
+    <value>Folder empty, game probably no longer installed</value>
+  </data>
+  <data name="UninstallerUpdateCumulative" xml:space="preserve">
+    <value>Cumulative update (build {0})</value>
+  </data>
+  <data name="UninstallerUpdateServicingStack" xml:space="preserve">
+    <value>Servicing stack update</value>
+  </data>
+  <data name="UninstallerUpdateDotNetRollup" xml:space="preserve">
+    <value>.NET Framework cumulative update</value>
+  </data>
+  <data name="UninstallDismFailed" xml:space="preserve">
+    <value>Windows could not remove the update (code {0}).</value>
+  </data>
+  <data name="LabelValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="SubheadlineScanningWithSources" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HistoryCopyFailed" xml:space="preserve">
+    <value>The list could not be copied. Another program may be using the clipboard.</value>
+  </data>
+  <data name="CleanupTargetFailed" xml:space="preserve">
+    <value>Failed, see the log</value>
+  </data>
+  <data name="UninstallerLoadFailed" xml:space="preserve">
+    <value>The installed programs could not be read. Reload to try again.</value>
+  </data>
+  <data name="UninstallerLeftoversFailed" xml:space="preserve">
+    <value>The leftovers could not be removed. Details are in the log.</value>
+  </data>
+  <data name="CleanupComponentCleanupConsequence" xml:space="preserve">
+    <value>Superseded component versions can no longer be rolled back to.</value>
+  </data>
+  <data name="CleanupComponentResetBaseConsequence" xml:space="preserve">
+    <value>Installed Windows updates can no longer be uninstalled afterwards.</value>
+  </data>
+  <data name="SettingsParallelScansDesc" xml:space="preserve">
+    <value>How many sources are checked at once. More is faster but uses more processor and network.</value>
+  </data>
+  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
+    <value>Shows a reminder in the main window when the last cleanup was a long time ago.</value>
+  </data>
+  <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
+    <value>There is no automatic way to remove this entry</value>
+  </data>
+  <data name="UninstallerEmptyHint" xml:space="preserve">
+    <value>Programs, Store apps, packages, drivers and updates show up here as soon as the PC has some.</value>
+  </data>
+  <data name="UninstallerNoMatchHint" xml:space="preserve">
+    <value>Try another name or publisher, or clear the search to see everything again.</value>
+  </data>
+  <data name="UninstallerSuggestTitle" xml:space="preserve">
+    <value>Suggestions</value>
+  </data>
+  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
+    <value>Installed twice ({0})</value>
+  </data>
+  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
+    <value>Installed {0} times ({1})</value>
+  </data>
+  <data name="UninstallerSuggestEmpty" xml:space="preserve">
+    <value>Entry without game files</value>
+  </data>
+  <data name="UninstallerSuggestUnused" xml:space="preserve">
+    <value>Not used since {0}</value>
+  </data>
+  <data name="UninstallerSuggestSelect" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="UninstallerSuggestShow" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="UninstallerSuggestDismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
+    <value>Select {0}</value>
+  </data>
+  <data name="UninstallerSuggestShowFor" xml:space="preserve">
+    <value>Show {0}</value>
+  </data>
+  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
+    <value>Dismiss the suggestion for {0}</value>
   </data>
 </root>

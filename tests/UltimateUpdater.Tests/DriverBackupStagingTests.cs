@@ -3,7 +3,6 @@ using System.IO;
 using System.Linq;
 using System.Security.AccessControl;
 using System.Security.Principal;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
 using Xunit;
 
@@ -31,6 +30,7 @@ public sealed class DriverBackupStagingTests : IDisposable
     {
         DriverBackupStaging.ProgramDataRootOverride = null;
         DriverBackupStaging.StagingNameOverride = null;
+        DriverBackupStaging.ProductionOwnerRulesForTest = false;
         try { Directory.Delete(_root, recursive: true); } catch { }
     }
 
@@ -101,7 +101,7 @@ public sealed class DriverBackupStagingTests : IDisposable
         var backups = Path.Combine(_root, "UltimateUpdater", "driver-backups");
         Directory.CreateDirectory(backups);
         var child = Path.Combine(backups, name);
-        CreateJunction(child, elsewhere);
+        TestLinks.CreateJunction(child, elsewhere);
 
         try
         {
@@ -167,7 +167,6 @@ public sealed class DriverBackupStagingTests : IDisposable
         Assert.False(staging.IsStillSafe(), "an unpinned folder is no longer vouched for");
         Assert.True(Directory.Exists(backupRoot));
     }
-
 
     private static readonly SecurityIdentifier UsersSid = new(WellKnownSidType.BuiltinUsersSid, null);
     private static readonly SecurityIdentifier AdminsSid = new(WellKnownSidType.BuiltinAdministratorsSid, null);
@@ -246,7 +245,7 @@ public sealed class DriverBackupStagingTests : IDisposable
         var elsewhere = Path.Combine(Path.GetTempPath(), "wu-driverstaging-app-" + Guid.NewGuid());
         Directory.CreateDirectory(elsewhere);
         var appRoot = Path.Combine(_root, "UltimateUpdater");
-        CreateJunction(appRoot, elsewhere);
+        TestLinks.CreateJunction(appRoot, elsewhere);
 
         try
         {
@@ -260,21 +259,6 @@ public sealed class DriverBackupStagingTests : IDisposable
             try { Directory.Delete(appRoot); } catch { }
             try { Directory.Delete(elsewhere, recursive: true); } catch { }
         }
-    }
-
-    private static void CreateJunction(string link, string target)
-    {
-        using var mklink = Process.Start(new ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{link}\" \"{target}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!;
-        Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-        Assert.Equal(0, mklink.ExitCode);
     }
 
     /// <summary>
@@ -292,7 +276,7 @@ public sealed class DriverBackupStagingTests : IDisposable
         // Replace the plain override directory with a junction pointing elsewhere: PrepareStagingRoot must
         // detect this at the FIRST existing ancestor of the target path, not just at a leaf it creates.
         Directory.Delete(_root);
-        CreateJunction(_root, realTarget);
+        TestLinks.CreateJunction(_root, realTarget);
 
         try
         {
@@ -403,6 +387,31 @@ public sealed class DriverBackupStagingTests : IDisposable
         Assert.DoesNotContain("2099-01-01_000000", Left());
         Assert.Equal(5, Directory.GetDirectories(BackupsRoot).Length);
         Assert.Contains("2020-01-02_000000", Left());
+    }
+
+    [Fact]
+    public void PruneOldStagings_ranks_copied_folders_by_their_name_when_the_copy_reversed_the_creation_times()
+    {
+        // A data-folder move copies the backups one by one: creation times then run against the names.
+        MakeBackup("2020-01-01_000000", Epoch.AddDays(30));
+        MakeBackup("2020-01-02_000000", Epoch.AddDays(20));
+        MakeBackup("2020-01-03_000000", Epoch.AddDays(10));
+        MakeBackup("2020-01-09_000000", Epoch.AddDays(9));
+
+        DriverBackupStaging.PruneOldStagings(BackupsRoot, "2020-01-09_000000", 2, new LoggingService());
+
+        Assert.Equal(new List<string?> { "2020-01-03_000000", "2020-01-09_000000" }, Left());
+    }
+
+    [Fact]
+    public void A_name_in_the_future_ranks_by_the_creation_time_a_name_in_the_past_by_the_name()
+    {
+        var now = new DateTime(2026, 9, 26, 12, 0, 0, DateTimeKind.Local);
+        var past = MakeBackup("2020-01-01_000000", new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+        var future = MakeBackup("2099-01-01_000000", new DateTime(2019, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+
+        Assert.Equal(new DateTime(2020, 1, 1, 0, 0, 0), DriverBackupStaging.RankMoment(past, now));
+        Assert.True(DriverBackupStaging.RankMoment(future, now).Year is 2018 or 2019);
     }
 
     [Fact]
@@ -532,23 +541,99 @@ public sealed class DriverBackupStagingTests : IDisposable
             MakeBackup($"2020-01-0{day}_000000", Epoch.AddDays(day));
 
         var link = Path.Combine(BackupsRoot, "2019-12-31_000000");
-        using (var mklink = Process.Start(new ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{link}\" \"{outside}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-        })!)
-        {
-            Assert.True(mklink.WaitForExit(60_000));
-            Assert.Equal(0, mklink.ExitCode);
-        }
+        TestLinks.CreateJunction(link, outside);
 
         DriverBackupStaging.PruneOldStagings(BackupsRoot, "2020-01-06_000000", DriverBackupStaging.KeepNewest, new LoggingService());
 
         Assert.True(File.Exists(Path.Combine(outside, "keep.txt")));
         Assert.True(Directory.Exists(link), "a link is not a backup folder and stays");
         Assert.False(Directory.Exists(Path.Combine(BackupsRoot, "2020-01-01_000000")));
+    }
+
+    private static readonly SecurityIdentifier PlainUser = new("S-1-5-21-1111111111-2222222222-3333333333-1001");
+
+    /// <summary>Runs <paramref name="check"/> with a fake non-admin token owner (what an elevated token reports under
+    /// the "object creator" policy) and the seams restored afterwards.</summary>
+    private static void WithTokenOwner(SecurityIdentifier owner, bool productionRules, Action check)
+    {
+        DriverBackupStaging.TokenOwnerOverride = owner;
+        DriverBackupStaging.ProductionOwnerRulesForTest = productionRules;
+        try
+        {
+            check();
+        }
+        finally
+        {
+            DriverBackupStaging.TokenOwnerOverride = null;
+            DriverBackupStaging.ProductionOwnerRulesForTest = false;
+        }
+    }
+
+    [Fact]
+    public void The_production_rules_never_trust_or_grant_the_token_owner_and_force_administrators_as_owner()
+    {
+        WithTokenOwner(PlainUser, productionRules: true, () =>
+        {
+            Assert.Equal(AdminsSid, DriverBackupStaging.ExpectedOwner());
+
+            var parent = DriverBackupStaging.ParentSecurity(usersCanRead: false);
+            Assert.Equal(AdminsSid, parent.GetOwner(typeof(SecurityIdentifier)));
+            var rules = parent.GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<FileSystemAccessRule>().ToList();
+            Assert.Equal(2, rules.Count);
+            Assert.DoesNotContain(rules, r => r.IdentityReference.Equals(PlainUser));
+
+            var child = DriverBackupStaging.ExpectedSecurity(usersCanRead: false);
+            Assert.Equal(AdminsSid, child.GetOwner(typeof(SecurityIdentifier)));
+        });
+    }
+
+    [Fact]
+    public void A_redirected_test_root_still_trusts_and_grants_the_token_owner()
+    {
+        WithTokenOwner(PlainUser, productionRules: false, () =>
+        {
+            Assert.Equal(PlainUser, DriverBackupStaging.ExpectedOwner());
+
+            var rules = DriverBackupStaging.ParentSecurity(usersCanRead: false)
+                .GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<FileSystemAccessRule>().ToList();
+            Assert.Contains(rules, r => r.IdentityReference.Equals(PlainUser) && r.FileSystemRights.HasFlag(FileSystemRights.FullControl));
+        });
+    }
+
+    [Fact]
+    public void An_administrator_or_system_token_owner_behaves_as_before_under_the_production_rules()
+    {
+        WithTokenOwner(AdminsSid, productionRules: true, () =>
+        {
+            Assert.Equal(AdminsSid, DriverBackupStaging.ExpectedOwner());
+            Assert.Null(DriverBackupStaging.ExpectedSecurity().GetOwner(typeof(SecurityIdentifier)));
+            Assert.Equal(2, DriverBackupStaging.ParentSecurity(usersCanRead: false)
+                .GetAccessRules(true, true, typeof(SecurityIdentifier)).Count);
+        });
+
+        WithTokenOwner(SystemAccount, productionRules: true, () => Assert.Equal(SystemAccount, DriverBackupStaging.ExpectedOwner()));
+    }
+
+    [Fact]
+    public void PrepareStagingRoot_under_the_production_rules_refuses_an_app_folder_a_plain_user_owns()
+    {
+        var appRoot = Path.Combine(_root, "UltimateUpdater");
+        Directory.CreateDirectory(appRoot);
+        var owner = new DirectoryInfo(appRoot).GetAccessControl().GetOwner(typeof(SecurityIdentifier));
+        if (owner is null || owner.Equals(AdminsSid) || owner.Equals(SystemAccount))
+            return;   // the creating account is itself an administrator owner: nothing to tell apart here
+
+        DriverBackupStaging.ProductionOwnerRulesForTest = true;
+        try
+        {
+            using var result = DriverBackupStaging.PrepareStagingRoot(new LoggingService());
+
+            Assert.Null(result);
+            Assert.False(Directory.Exists(Path.Combine(appRoot, "driver-backups")));
+        }
+        finally
+        {
+            DriverBackupStaging.ProductionOwnerRulesForTest = false;
+        }
     }
 }

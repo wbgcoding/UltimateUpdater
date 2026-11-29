@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using UltimateUpdater.Services;
 
 namespace UltimateUpdater.Tests;
 
@@ -72,7 +71,7 @@ public class InstallStallWatchTests
     }
 
     /// <summary>A child that runs until it is killed, then ends and closes its pipes, like a real tree stop.</summary>
-    private sealed class HangingChild : IChildProcess
+    internal sealed class HangingChild : IChildProcess
     {
         private readonly TaskCompletionSource _killed = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
@@ -122,6 +121,7 @@ public class InstallStallWatchTests
         }
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task A_silent_idle_installer_is_stopped_after_the_window_and_reported_as_stalled()
     {
@@ -150,6 +150,7 @@ public class InstallStallWatchTests
         }
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task A_busy_installer_is_left_alone_until_it_ends()
     {
@@ -179,7 +180,7 @@ public class InstallStallWatchTests
     [Fact]
     public void The_stalled_row_says_so_in_one_plain_sentence_and_does_not_count_as_a_repeat_failure()
     {
-        var text = UltimateUpdater.Services.Sources.InstallErrorExplainer.RowText(
+        var text = InstallErrorExplainer.RowText(
             "winget", new InstallerStalledException("winget").Message, key => key);
 
         Assert.Equal("InstallStalled", text);

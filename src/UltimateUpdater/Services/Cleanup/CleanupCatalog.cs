@@ -104,7 +104,8 @@ public static class CleanupCatalog
                 RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupUserTempConsequence")
             {
                 MinFileAge = TempMinFileAge,
-                Directories = Distinct([Path.GetTempPath(), Path.Combine(local, "Temp")]),
+                // The same list the caller reports to the worker, so the row and the worker's skip list cannot drift.
+                Directories = OwnTempPaths(),
             },
 
             new CleanupTarget("all-users-temp", "CleanupAllUsersTemp", "CleanupAllUsersTempDesc",
@@ -197,10 +198,12 @@ public static class CleanupCatalog
                 MinFileAge = CacheMinFileAge,
             },
 
-            // The LeftoverInstalls catalogue entry is intentionally absent. LeftoverInstallDiscovery and
-            // LeftoverInstallSafety stay in the codebase, built and tested, for when a stronger detection
-            // signal exists; nothing reachable may delete a real,
-            // installed program in the meantime.
+            // Whole folders of programs that are gone, found by AppDataLeftoverDiscovery: only folders no
+            // evidence on this machine explains and nothing has touched for months. OFF and never
+            // pre-selected, every folder is its own row the user ticks, and deletion goes to the recycle bin.
+            new CleanupTarget("leftover-programs", "CleanupLeftoverInstalls", "CleanupLeftoverInstallsDesc",
+                CleanupKind.LeftoverInstalls, DefaultEnabled: false,
+                RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupLeftoverInstallsConsequence"),
 
             // Folders pip itself leaves behind under a "~"-prefixed name after an install got interrupted
             // mid-rename; unambiguous by construction, see PythonCleanupDiscovery, so this is safe and on
@@ -271,7 +274,7 @@ public static class CleanupCatalog
             new CleanupTarget(
                 "component-cleanup", "CleanupComponentCleanup", "CleanupComponentCleanupDesc",
                 CleanupKind.SystemRepair, DefaultEnabled: true,
-                RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupComponentCleanupDesc", NeedsElevation: true)
+                RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupComponentCleanupConsequence", NeedsElevation: true)
             {
                 RepairSteps =
                 [
@@ -283,7 +286,7 @@ public static class CleanupCatalog
             new CleanupTarget(
                 "component-resetbase", "CleanupComponentResetBase", "CleanupComponentResetBaseDesc",
                 CleanupKind.SystemRepair, DefaultEnabled: false,
-                RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupComponentResetBaseDesc", NeedsElevation: true)
+                RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupComponentResetBaseConsequence", NeedsElevation: true)
             {
                 RepairSteps =
                 [
@@ -329,7 +332,7 @@ public static class CleanupCatalog
     /// <summary>
     /// One target PER drive whose media type could actually be determined:
     /// "never guess between the two" means a drive <see cref="DriveMediaTypeReader"/> could not classify at
-    /// all is still never offered, not shown with a placeholder action word - but a drive found and answering
+    /// all is still never offered, not shown with a placeholder action word, but a drive found and answering
     /// with no specific media type (<see cref="DriveMediaType.Unspecified"/>) now gets its own row, and a
     /// USB-attached drive gets one even where <see cref="DriveInfo.DriveType"/> reports it as
     /// <see cref="DriveType.Removable"/> rather than <see cref="DriveType.Fixed"/>. Off by
@@ -357,7 +360,7 @@ public static class CleanupCatalog
     /// <summary>
     /// Runs <paramref name="extract"/> over every drive-like source, skipping (and reporting through
     /// <paramref name="logWarning"/>) any one that throws while its facts are read instead of faulting the
-    /// whole catalogue - a drive can be pulled, or a share can turn restricted, at any point between the
+    /// whole catalogue: a drive can be pulled, or a share can turn restricted, at any point between the
     /// <see cref="DriveInfo.IsReady"/> check above and a property read such as <see cref="DriveInfo.TotalSize"/>.
     /// Generic over the source rather than <see cref="DriveInfo"/> directly, which is sealed and exposes no
     /// way to fabricate a throwing instance, so a test can prove the skip with a fake list instead.
@@ -493,9 +496,14 @@ public static class CleanupCatalog
     /// half a cache): the cleanup stops waiting and counts the folder as not freed.</summary>
     internal static readonly TimeSpan UvCacheCleanTimeout = TimeSpan.FromMinutes(10);
 
-    /// <summary>The uv cache is emptied by uv itself, never file by file: a half-emptied entry would still be
-    /// linked into new environments. The folder is passed explicitly so uv cleans exactly the folder that was
-    /// measured, whatever its own settings or environment say.</summary>
+    /// <summary>How long the cleanup waits for npm to clear its cache; past it npm is left to finish on its own.</summary>
+    internal static readonly TimeSpan NpmCacheCleanTimeout = TimeSpan.FromMinutes(10);
+
+    /// <summary>The uv and npm caches are emptied by their own tool, never file by file. A half-emptied uv entry
+    /// would still be linked into new environments; npm keeps an index beside the content, and an index entry
+    /// whose content file is gone makes every later npm call that reads it fail with ENOENT. The folder is passed
+    /// explicitly so the tool cleans exactly the folder that was measured, whatever its own settings or
+    /// environment say.</summary>
     internal static IReadOnlyDictionary<string, DirectoryCleanCommand> PackageCacheCleanCommands(string local, string profile)
     {
         var commands = new Dictionary<string, DirectoryCleanCommand>(StringComparer.OrdinalIgnoreCase);
@@ -506,6 +514,16 @@ public static class CleanupCatalog
                 "uv", Path.Combine(profile, ".local", "bin", "uv.exe"),
                 ["cache", "clean", "--cache-dir", DirectoryCleanCommand.FolderToken, "--no-config", "--no-progress"],
                 "uv cache clean", UvCacheCleanTimeout);
+        }
+
+        var npmCache = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.Combine(local, "npm-cache", "_cacache")));
+        if (Directory.Exists(npmCache))
+        {
+            commands[npmCache] = new DirectoryCleanCommand(
+                "npm", null,
+                ["cache", "clean", "--force", "--cache", DirectoryCleanCommand.ParentFolderToken,
+                 "--no-update-notifier", "--loglevel=error"],
+                "npm cache clean", NpmCacheCleanTimeout);
         }
 
         return commands;
@@ -594,6 +612,7 @@ public static class CleanupCatalog
                 Path.GetFullPath(Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Temp")),
             ];
+
             // A caller path is opened here with admin rights, so it must be a local, link-free folder: a share
             // would make the admin account sign in to it. One that is not leaves nothing to offer (fail closed).
             foreach (var callerTemp in callerTempPaths ?? [])
@@ -614,6 +633,7 @@ public static class CleanupCatalog
             return Distinct(ExcludeOwnTemp(profiles
                 .Where(profile => IsUsableProfileFolder(profile, logWarning))
                 .Select(profile => Path.Combine(profile, "AppData", "Local", "Temp"))
+                .Where(CleanupSafety.IsLocalPathWithoutLinks)
                 .Where(Directory.Exists),
                 ownTemps, logWarning));
         }

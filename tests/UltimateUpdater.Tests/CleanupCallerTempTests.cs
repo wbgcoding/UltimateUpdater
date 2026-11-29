@@ -116,11 +116,26 @@ public class CleanupCallerTempTests : IDisposable
         var callerTemp = ProfileTemp("signedin");
         ProfileTemp("someoneelse");
         var link = Path.Combine(_usersRoot, "linked-temp");
-        CreateJunction(link, callerTemp);
+        TestLinks.CreateJunction(link, callerTemp);
 
         var directories = AllUsersTemp(new CleanupCommand { CallerTempPaths = [link] }, null, _usersRoot);
 
         Assert.Empty(directories);
+    }
+
+    [Fact]
+    public void A_profile_temp_that_is_a_junction_is_never_offered()
+    {
+        var otherTemp = ProfileTemp("someoneelse");
+        var elsewhere = Path.Combine(_usersRoot, "elsewhere");
+        Directory.CreateDirectory(elsewhere);
+        var linkedLocal = Path.Combine(_usersRoot, "linked", "AppData", "Local");
+        Directory.CreateDirectory(linkedLocal);
+        TestLinks.CreateJunction(Path.Combine(linkedLocal, "Temp"), elsewhere);
+
+        var directories = AllUsersTemp(new CleanupCommand(), null, _usersRoot);
+
+        Assert.Equal([otherTemp], directories);
     }
 
     [Theory]
@@ -143,21 +158,6 @@ public class CleanupCallerTempTests : IDisposable
         Assert.Equal(profile, PythonCleanupDiscovery.ResolveProfile(profile));
     }
 
-    private static void CreateJunction(string link, string target)
-    {
-        using var mklink = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{link}\" \"{target}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!;
-        Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-        Assert.Equal(0, mklink.ExitCode);
-    }
-
     [Fact]
     public void The_apps_own_temp_paths_are_the_redirected_and_the_profile_temp()
     {
@@ -166,6 +166,14 @@ public class CleanupCallerTempTests : IDisposable
         Assert.Contains(own, p => string.Equals(
             p, Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath())), StringComparison.OrdinalIgnoreCase));
         Assert.All(own, p => Assert.True(Path.IsPathFullyQualified(p)));
+    }
+
+    [Fact]
+    public void The_user_temp_row_lists_exactly_the_apps_own_temp_paths()
+    {
+        var row = CleanupCatalog.Build().Single(t => t.Id == "user-temp");
+
+        Assert.Equal(CleanupCatalog.OwnTempPaths(), row.Directories);
     }
 
     public void Dispose()

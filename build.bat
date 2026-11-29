@@ -6,7 +6,8 @@ rem A double-click run (Explorer starts it as cmd /c) gets a small window that c
 rem successful build. Automated runs (WU_NOPAUSE=1: CI and the autobuild hook) are never resized or held.
 set INTERACTIVE=
 if not "%WU_NOPAUSE%"=="1" (
-    echo %CMDCMDLINE% | findstr /i /c:"/c" >nul && set INTERACTIVE=1
+    set "CMDLINE=!CMDCMDLINE!"
+    if not "!CMDLINE: /c =!"=="!CMDLINE!" set INTERACTIVE=1
 )
 if defined INTERACTIVE mode con cols=100 lines=25
 
@@ -47,8 +48,25 @@ for /f "usebackq delims=" %%A in (`powershell -NoProfile -ExecutionPolicy Remote
 if defined BSFRESH goto :bs_uptodate
 :bs_start
 
+rem The icon comes first, so the build below already compiles the final one. The script rewrites a file
+rem only when its bytes change: a fresh timestamp alone made the publish compile the whole app again.
+echo === icon === [%time:~0,8%]
+rem The py launcher picks the newest installed Python; plain python is whatever PATH finds first.
+where py >nul 2>nul
+if errorlevel 1 (
+    python "%ROOT%tools\make-icon.py"
+) else (
+    py -3 "%ROOT%tools\make-icon.py"
+)
+if errorlevel 1 goto :error
 
-echo === build ===
+rem The sources as they are when the build proper starts. Saving the stamp is refused when they
+rem changed while it ran (a file edited mid-build would otherwise be stamped as built).
+set "BSFP="
+if exist "%BS%" for /f "usebackq delims=" %%A in (`powershell -NoProfile -ExecutionPolicy RemoteSigned -File "%BS%" -Fingerprint -Project "%~dp0." -Key "%BSKEY%" -Extra "%BSEXTRA%"`) do set "BSFP=%%A"
+
+echo.
+echo === build === [%time:~0,8%]
 dotnet build "%ROOT%UltimateUpdater.slnx" -c %CONFIG%
 if errorlevel 1 goto :error
 
@@ -63,15 +81,15 @@ set "SNAP=%ROOT%build\snapshots"
 if not exist "%ROOT%build" mkdir "%ROOT%build"
 del /q "%SNAP%-1.rc" "%SNAP%-2.rc" >nul 2>nul
 echo.
-echo === ui snapshots + live style checks (not a gate, in the background) ===
+echo === ui snapshots + live style checks (not a gate, in the background) === [%time:~0,8%]
 start "" /b cmd /c ""%ROOT%tools\run-snapshots.cmd" "%ROOT%tests\UltimateUpdater.Tests\UltimateUpdater.Tests.csproj" %CONFIG% "%SNAP%-1.log" "%SNAP%-1.rc" 1"
 start "" /b cmd /c ""%ROOT%tools\run-snapshots.cmd" "%ROOT%tests\UltimateUpdater.Tests\UltimateUpdater.Tests.csproj" %CONFIG% "%SNAP%-2.log" "%SNAP%-2.rc" 2"
 set "SNAPSTARTED=1"
 set "SNAPWAITS=0"
 
 echo.
-echo === test ===
-rem Delayed expansion eats the "!" in the filter, and the whole suite ran instead of the gate - so this
+echo === test === [%time:~0,8%]
+rem Delayed expansion eats the "!" in the filter, and the whole suite ran instead of the gate: so this
 rem one command runs with it switched off. endlocal keeps the errorlevel, which is all that is needed here.
 rem LiveButtonContrastTests is excluded alongside WindowLayoutTests: it renders through the SAME WpfHarness
 rem (ApplicationThemeManager.Apply loads a WPF-UI theme dictionary via a "pack:" URI), so it is exposed to
@@ -82,49 +100,6 @@ rem --no-build: the solution build above already built the test project.
 setlocal disabledelayedexpansion
 dotnet test "%ROOT%tests\UltimateUpdater.Tests\UltimateUpdater.Tests.csproj" -c %CONFIG% --no-build --blame-hang --blame-hang-timeout 2min --blame-hang-dump-type none --filter "FullyQualifiedName!~WindowLayoutTests&FullyQualifiedName!~LiveButtonContrastTests&FullyQualifiedName!~PressedPixelTests"
 endlocal
-if errorlevel 1 goto :error
-
-rem No parenthesised if-block here: one of those swallowed the whole icon/version/dist-reset section that
-rem follows and the build silently produced a Setup with an empty version in its name. GOTO instead - the
-rem same reason this file avoids CALL throughout: a called label runs in its own scope, and an errorlevel
-rem set inside it does not reliably reach the caller. ping is the wait because timeout.exe refuses to run
-rem with redirected input, which every automated run has.
-echo.
-echo === waiting for the ui snapshots ===
-:snapshots_wait
-if not exist "%SNAP%-1.rc" goto :snapshots_sleep
-if exist "%SNAP%-2.rc" goto :snapshots_read
-:snapshots_sleep
-rem Bounded (about 15 minutes): a job that died without writing its .rc must not hang the build.
-set /a SNAPWAITS+=1
-if !SNAPWAITS! gtr 450 goto :snapshots_warn
-ping -n 3 127.0.0.1 >nul
-goto :snapshots_wait
-:snapshots_read
-type "%SNAP%-1.log"
-type "%SNAP%-2.log"
-findstr /x /c:"ok" "%SNAP%-1.rc" >nul
-if errorlevel 1 goto :snapshots_warn
-findstr /x /c:"ok" "%SNAP%-2.rc" >nul
-if not errorlevel 1 goto :snapshots_done
-:snapshots_warn
-echo.
-echo WARNING: the UI snapshot/live-style renders did not pass - that part was NOT verified this run.
-echo          The build continues; look at tests\...\ui-snapshots\ or re-run to check the UI.
-:snapshots_done
-rem errorlevel survives until something else sets it, so a failed snapshot run would make the NEXT
-rem "if errorlevel 1 goto :error" fire and abort a perfectly good build. Clear it deliberately.
-ver > nul
-
-echo.
-echo === icon ===
-rem The py launcher picks the newest installed Python; plain python is whatever PATH finds first.
-where py >nul 2>nul
-if errorlevel 1 (
-    python "%ROOT%tools\make-icon.py"
-) else (
-    py -3 "%ROOT%tools\make-icon.py"
-)
 if errorlevel 1 goto :error
 
 rem Version comes from the csproj alone, so it is read back rather than repeated.
@@ -139,7 +114,7 @@ echo Version: %VERSION%
 
 rem Inlined rather than a CALL'd subroutine: CALL to a label defined later in the file proved
 rem unreliable in this exact script after the tasklist/version FOR /F loops above it (a known
-rem cmd.exe quirk around CALL following command-substitution FOR /F) - GOTO :error, used
+rem cmd.exe quirk around CALL following command-substitution FOR /F): GOTO :error, used
 rem everywhere else in this file, is unaffected and keeps working normally.
 rem A copy started from dist\ or build\publish\ keeps its exe locked: Windows refuses to delete a
 rem running image but allows renaming it. So whatever cannot be deleted is moved into build\stale\
@@ -162,15 +137,23 @@ for %%d in ("%STAGE%" "%DIST%") do (
 
 for %%a in (x64 arm64) do (
     echo.
-    echo === publish win-%%a ===
+    echo === publish win-%%a === [!time:~0,8!]
     rem Self-contained single file: no runtime prerequisite on the target machine.
-    rem PublishTrimmed is deliberately NOT used - WPF does not support it.
+    rem PublishTrimmed is deliberately NOT used: WPF does not support it.
     rem IncludeNativeLibrariesForSelfExtract is REQUIRED for the portable exe: without it WPF's native DLLs stay next to
     rem the exe and the "portable" exe dies with DllNotFoundException as soon as it is moved alone.
     rem
+    rem PublishReadyToRun precompiles the app's own code: without it every window's code is compiled on
+    rem first use, which froze the UI for up to a second the first time a larger window (cleanup, history)
+    rem opened.
+    rem
+    rem PublishReadyToRunComposite=false keeps the runtime's own assemblies as Microsoft ships them, already
+    rem precompiled. The self-contained default recompiles the whole runtime into one composite image on
+    rem every publish: about 35 seconds more per architecture and about 20 MB more per exe.
+    rem
     rem EnableCompressionInSingleFile is deliberately NOT used, so the exe is never mistaken for malware.
     rem It deflate-compresses the whole payload into the exe, which leaves a
-    rem file with no readable strings and the entropy profile of a packer - exactly what the generic
+    rem file with no readable strings and the entropy profile of a packer, exactly what the generic
     rem machine-learning detections (Trojan:Win64/Lazy!MTB and friends) are built to catch, and the single
     rem most reported cause of false positives on self-contained .NET apps. The exe gets larger; the
     rem installer barely changes, because Inno compresses its payload with LZMA2 itself. Startup is also
@@ -178,6 +161,7 @@ for %%a in (x64 arm64) do (
     dotnet publish "%ROOT%src\UltimateUpdater\UltimateUpdater.csproj" ^
         -c %CONFIG% -r win-%%a --self-contained ^
         -p:PublishSingleFile=true ^
+        -p:PublishReadyToRun=true -p:PublishReadyToRunComposite=false ^
         -p:IncludeNativeLibrariesForSelfExtract=true ^
         -p:DebugType=pdbonly ^
         -o "%STAGE%\win-%%a"
@@ -195,6 +179,7 @@ for %%a in (x64 arm64) do (
     dotnet publish "%ROOT%src\UltimateUpdater\UltimateUpdater.csproj" ^
         -c %CONFIG% -r win-%%a --self-contained ^
         -p:PublishSingleFile=true ^
+        -p:PublishReadyToRun=true -p:PublishReadyToRunComposite=false ^
         -p:IncludeNativeLibrariesForSelfExtract=false ^
         -p:DebugType=pdbonly ^
         -o "%STAGE%\installer-win-%%a"
@@ -225,12 +210,12 @@ for %%a in (x64 arm64) do (
 )
 
 echo.
-echo === signing ===
+echo === signing === [%time:~0,8%]
 rem Signing is what actually stops a scanner from treating this as an unknown binary, and it is the one
 rem measure that works for every user rather than only for the ones who click through the warning. It is
 rem opt-in because it needs a certificate: set WU_SIGN_THUMBPRINT to the SHA1 thumbprint of a code signing
 rem certificate in the current user's store and every artifact is signed and timestamped. Nothing about the
-rem certificate is ever written into the repository - the thumbprint alone selects it, the private key never
+rem certificate is ever written into the repository: the thumbprint alone selects it, the private key never
 rem leaves the store, and no password appears on a command line.
 rem
 rem Without it the build carries on and says so: an unsigned build is still a correct build, and refusing to
@@ -239,7 +224,11 @@ if not defined WU_SIGN_THUMBPRINT goto :nosign
 
 set SIGNTOOL=
 for /f "delims=" %%i in ('where signtool 2^>nul') do set "SIGNTOOL=%%i"
-if not defined SIGNTOOL for /f "delims=" %%i in ('dir /b /s "%ProgramFiles(x86)%\Windows Kits\10\bin\*\x64\signtool.exe" 2^>nul') do set "SIGNTOOL=%%i"
+rem dir refuses a wildcard in the middle of a path, so the version folders are walked with for /d. They come
+rem in ascending order and the last hit wins, which is the newest SDK; x64 is taken before arm64.
+set "SDKBIN=%ProgramFiles(x86)%\Windows Kits\10\bin"
+if not defined SIGNTOOL if exist "%SDKBIN%\x64\signtool.exe" set "SIGNTOOL=%SDKBIN%\x64\signtool.exe"
+if not defined SIGNTOOL for /d %%V in ("%SDKBIN%\10.*") do if exist "%%~V\x64\signtool.exe" (set "SIGNTOOL=%%~V\x64\signtool.exe") else if exist "%%~V\arm64\signtool.exe" set "SIGNTOOL=%%~V\arm64\signtool.exe"
 if defined SIGNTOOL goto :havesigntool
 echo ERROR: WU_SIGN_THUMBPRINT is set but signtool.exe was not found ^(install the Windows SDK^).
 goto :error
@@ -252,19 +241,28 @@ rem payloads rather than wrapping unsigned ones.
 "%SIGNTOOL%" sign /sha1 %WU_SIGN_THUMBPRINT% /fd SHA256 /td SHA256 /tr "%WU_SIGN_TIMESTAMP_URL%" "%STAGE%\win-x64\UltimateUpdater.exe" "%STAGE%\win-arm64\UltimateUpdater.exe" "%STAGE%\installer-win-x64\UltimateUpdater.exe" "%STAGE%\installer-win-arm64\UltimateUpdater.exe"
 if errorlevel 1 goto :error
 
-rem dist\ took its copy inside the publish loop, before this ran - refresh it so the shipped portable
+rem dist\ took its copy inside the publish loop, before this ran: refresh it so the shipped portable
 rem executable is the signed one.
 copy /y "%STAGE%\win-x64\UltimateUpdater.exe" "%DIST%\UltimateUpdater.exe" >nul
 if errorlevel 1 goto :error
 goto :signdone
 
 :nosign
-echo No WU_SIGN_THUMBPRINT set - artifacts stay unsigned.
+echo No WU_SIGN_THUMBPRINT set: artifacts stay unsigned.
 
 :signdone
 
+rem The licence texts of everything bundled in the exe travel beside the portable exe; the installer
+rem carries the same file into the install folder from the repository root.
+if not exist "%ROOT%THIRD-PARTY-NOTICES.txt" (
+    echo ERROR: THIRD-PARTY-NOTICES.txt is missing from the repository root.
+    goto :error
+)
+copy /y "%ROOT%THIRD-PARTY-NOTICES.txt" "%DIST%\THIRD-PARTY-NOTICES.txt" >nul
+if errorlevel 1 goto :error
+
 echo.
-echo === installer ===
+echo === installer === [%time:~0,8%]
 rem winget installs Inno Setup per USER by default, which puts it nowhere near PATH. Looking only at
 rem PATH meant a release quietly shipped without its installer on a machine that has the tool.
 set "PF86=%ProgramFiles(x86)%"
@@ -274,8 +272,16 @@ if not defined ISCC if exist "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" set
 if not defined ISCC if exist "%PF86%\Inno Setup 6\ISCC.exe" set "ISCC=%PF86%\Inno Setup 6\ISCC.exe"
 if not defined ISCC if exist "%ProgramFiles%\Inno Setup 6\ISCC.exe" set "ISCC=%ProgramFiles%\Inno Setup 6\ISCC.exe"
 
+set "NOSETUP="
 if not defined ISCC (
-    echo WARNING: Inno Setup ^(ISCC.exe^) not found - skipping the installer.
+    if "%WU_RELEASE%"=="1" (
+        echo ERROR: WU_RELEASE=1 but Inno Setup ^(ISCC.exe^) was not found, so this build could not be shipped.
+        goto :error
+    )
+    rem No Setup in dist means the build is incomplete: no freshness stamp is saved below, so the next plain run
+    rem builds again once Inno Setup is installed instead of reporting "up to date".
+    set "NOSETUP=1"
+    echo WARNING: Inno Setup ^(ISCC.exe^) not found: skipping the installer and not marking this build up to date.
 ) else (
     echo Using "%ISCC%"
     rem Compiled outside dist and moved in finished: anything that opens a new exe the moment it
@@ -284,25 +290,39 @@ if not defined ISCC (
     if exist "%ROOT%build\setup-out" rmdir /s /q "%ROOT%build\setup-out"
     "%ISCC%" /O"%ROOT%build\setup-out" /DAppVersion=%VERSION% "%ROOT%installer\UltimateUpdater.iss"
     if errorlevel 1 goto :error
-    move /y "%ROOT%build\setup-out\Setup-UltimateUpdater-%VERSION%.exe" "%DIST%\" >nul
+    move /y "%ROOT%build\setup-out\UltimateUpdater-Setup-%VERSION%.exe" "%DIST%\" >nul
     if errorlevel 1 goto :error
 )
 
 rem And the installer itself, which is the file most users actually download.
 if not defined WU_SIGN_THUMBPRINT goto :nosignsetup
-if not exist "%DIST%\Setup-UltimateUpdater-%VERSION%.exe" goto :nosignsetup
-"%SIGNTOOL%" sign /sha1 %WU_SIGN_THUMBPRINT% /fd SHA256 /td SHA256 /tr "%WU_SIGN_TIMESTAMP_URL%" "%DIST%\Setup-UltimateUpdater-%VERSION%.exe"
+if not exist "%DIST%\UltimateUpdater-Setup-%VERSION%.exe" goto :nosignsetup
+"%SIGNTOOL%" sign /sha1 %WU_SIGN_THUMBPRINT% /fd SHA256 /td SHA256 /tr "%WU_SIGN_TIMESTAMP_URL%" "%DIST%\UltimateUpdater-Setup-%VERSION%.exe"
 if errorlevel 1 goto :error
 :nosignsetup
 
+rem Transition copy: installed versions older than the rename look for "Setup-UltimateUpdater-<version>.exe" and
+rem would otherwise find no update. It is copied AFTER the signing above so both files are byte-identical, and
+rem it gets its own checksum line and signature like the new name below. Dropped once no supported release
+rem still looks for the old name.
+if not exist "%DIST%\UltimateUpdater-Setup-%VERSION%.exe" goto :nooldname
+copy /y "%DIST%\UltimateUpdater-Setup-%VERSION%.exe" "%DIST%\Setup-UltimateUpdater-%VERSION%.exe" >nul
+if errorlevel 1 (
+    echo ERROR: could not write the old-name copy of the installer.
+    goto :error
+)
+:nooldname
+
 echo.
-echo === checksums ===
+echo === checksums === [%time:~0,8%]
 rem One SHA256SUMS.txt over every shipped artifact; the self-updater verifies against it.
 rem Get-FileHash is used rather than certutil, whose output is localized and would break parsing.
 rem The first line names the version. The file is signed, so the app can tell this release's digests from an
 rem older signed release re-published under a newer tag.
+set "UU_SUMS_DIST=%DIST%"
+set "UU_SUMS_VERSION=%VERSION%"
 powershell -NoProfile -Command ^
-    "$l = @('# version %VERSION%'); $l += Get-ChildItem -Path '%DIST%\*.exe' | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }; $l | Set-Content -Path '%DIST%\SHA256SUMS.txt' -Encoding ascii"
+    "$d = $env:UU_SUMS_DIST; $l = @('# version ' + $env:UU_SUMS_VERSION); $l += Get-ChildItem -LiteralPath $d -Filter '*.exe' | Where-Object { $_.Extension -eq '.exe' } | ForEach-Object { '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }; $l | Set-Content -LiteralPath (Join-Path $d 'SHA256SUMS.txt') -Encoding ascii"
 if errorlevel 1 goto :error
 if not exist "%DIST%\SHA256SUMS.txt" (
     echo ERROR: no checksum file was produced.
@@ -310,7 +330,7 @@ if not exist "%DIST%\SHA256SUMS.txt" (
 )
 
 echo.
-echo === release signatures ===
+echo === release signatures === [%time:~0,8%]
 rem Every exe and SHA256SUMS.txt gets a <name>.sig made with the release key (ECDSA P-256), which the app
 rem checks before it installs an update. The private key sits in the gitignored .signing folder; UU_SIGNING_KEY
 rem points at another key file (used to try this step with a throwaway key). No key: the build goes on, unsigned,
@@ -322,7 +342,7 @@ if not exist "%SIGNKEY%" (
         echo ERROR: WU_RELEASE=1 but no release key was found at %SIGNKEY%, so this build could not be shipped.
         goto :error
     )
-    echo WARNING: Unsigned build - no release key found, so the app will refuse this build as an update.
+    echo WARNING: Unsigned build: no release key found, so the app will refuse this build as an update.
     goto :releasesigndone
 )
 where py >nul 2>nul
@@ -342,6 +362,40 @@ if errorlevel 1 (
 )
 :releasesigndone
 
+rem The snapshot runs only read the test project's output, so publishing and the installer go ahead while
+rem they render; they are collected here, at the end.
+rem No parenthesised if-block here: one of those once swallowed the section after it and the build
+rem silently produced a Setup with an empty version in its name. GOTO instead: the same reason this file
+rem avoids CALL throughout: a called label runs in its own scope, and an errorlevel set inside it does not
+rem reliably reach the caller. ping is the wait because timeout.exe refuses to run with redirected input,
+rem which every automated run has.
+echo.
+echo === waiting for the ui snapshots === [%time:~0,8%]
+:snapshots_wait
+if not exist "%SNAP%-1.rc" goto :snapshots_sleep
+if exist "%SNAP%-2.rc" goto :snapshots_read
+:snapshots_sleep
+rem Bounded (about 15 minutes): a job that died without writing its .rc must not hang the build.
+set /a SNAPWAITS+=1
+if !SNAPWAITS! gtr 450 goto :snapshots_warn
+ping -n 3 127.0.0.1 >nul
+goto :snapshots_wait
+:snapshots_read
+type "%SNAP%-1.log"
+type "%SNAP%-2.log"
+findstr /x /c:"ok" "%SNAP%-1.rc" >nul
+if errorlevel 1 goto :snapshots_warn
+findstr /x /c:"ok" "%SNAP%-2.rc" >nul
+if not errorlevel 1 goto :snapshots_done
+:snapshots_warn
+echo.
+echo WARNING: the UI snapshot/live-style renders did not pass: that part was NOT verified this run.
+echo          The build continues; look at tests\...\ui-snapshots\ or re-run to check the UI.
+:snapshots_done
+rem errorlevel survives until something else sets it, so a failed snapshot run would make the NEXT
+rem "if errorlevel 1 goto :error" fire and abort a perfectly good build. Clear it deliberately.
+ver > nul
+
 echo.
 echo Artifacts in %DIST%
 type "%DIST%\SHA256SUMS.txt"
@@ -349,9 +403,11 @@ type "%DIST%\SHA256SUMS.txt"
 echo.
 rem === build freshness: save (every final file in dist: exes, signatures, checksums) ===
 set "BSART=dist\UltimateUpdater.exe"
-for %%f in ("%DIST%\*.exe" "%DIST%\*.sig" "%DIST%\SHA256SUMS.txt") do if /i not "%%~nxf"=="UltimateUpdater.exe" set "BSART=!BSART!,dist\%%~nxf"
-if exist "%BS%" powershell -NoProfile -ExecutionPolicy RemoteSigned -File "%BS%" -Save -Project "%~dp0." -Key "%BSKEY%" -Extra "%BSEXTRA%" -Artifact "!BSART!" >nul 2>&1
-echo BUILD OK - artifacts are in dist\.
+for %%f in ("%DIST%\*.exe" "%DIST%\*.sig" "%DIST%\SHA256SUMS.txt" "%DIST%\THIRD-PARTY-NOTICES.txt") do if /i not "%%~nxf"=="UltimateUpdater.exe" set "BSART=!BSART!,dist\%%~nxf"
+set "BSEXPECT="
+if defined BSFP set "BSEXPECT=-Expect !BSFP!"
+if not defined NOSETUP if exist "%BS%" powershell -NoProfile -ExecutionPolicy RemoteSigned -File "%BS%" -Save -Project "%~dp0." -Key "%BSKEY%" -Extra "%BSEXTRA%" -Artifact "!BSART!" !BSEXPECT! >nul 2>&1
+echo BUILD OK: artifacts are in dist\.
 if defined INTERACTIVE "%SystemRoot%\System32\timeout.exe" /t 10
 endlocal
 exit /b 0

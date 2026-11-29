@@ -1,6 +1,4 @@
 using System.ComponentModel;
-using UltimateUpdater.Services;
-using UltimateUpdater.ViewModels;
 
 namespace UltimateUpdater.Tests;
 
@@ -39,6 +37,29 @@ public class SettingsViewModelTests
         settings.Current.CleanupRecycleInsteadOfDelete = true;
         viewModel.ReloadFromSettings();
         Assert.True(viewModel.CleanupRecycleInsteadOfDelete);
+    }
+
+    /// <summary>The automatic check for a new app version contacts GitHub, so it is off until the user turns
+    /// it on; the switch writes the setting the start and interval checks read, and survives a reload.</summary>
+    [Fact]
+    public void The_automatic_update_check_is_off_by_default_and_the_switch_persists_it()
+    {
+        var logging = new LoggingService();
+        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-settings-viewmodel-").FullName, "settings.json");
+        var settings = new SettingsService(logging, path);
+        var viewModel = new SettingsViewModel(settings, logging, new ThemeService(), new AutostartService(logging));
+        Assert.False(viewModel.AutoUpdateCheck);
+        Assert.False(settings.Current.SelfUpdate.Enabled);
+
+        viewModel.AutoUpdateCheck = true;
+
+        Assert.True(settings.Current.SelfUpdate.Enabled);
+        settings.Flush();
+        Assert.True(new SettingsService(logging, path).Current.SelfUpdate.Enabled);
+
+        settings.Current.SelfUpdate.Enabled = false;
+        viewModel.ReloadFromSettings();
+        Assert.False(viewModel.AutoUpdateCheck);
     }
 
     /// <summary>The startup prescan switch: on by default, flipping it writes the setting the main window
@@ -297,7 +318,7 @@ public class SettingsViewModelTests
     /// <summary>WPF's ComboBoxItem automation peer falls back to the bound object's ToString() for
     /// the item's accessible name whenever the item is not itself a string, without an override here,
     /// a screen reader announced the full ".NET type name" instead of the visible text (found live on
-    /// the VM via `vmctl items`, all four settings dropdowns backed by these three option types).
+    /// the VM with the UI Automation reader, all four settings dropdowns backed by these three option types).
     /// Before the fix this asserted the type name; ToString() had no override at all.</summary>
     [Fact]
     public void Option_types_used_as_combobox_items_have_their_display_text_as_ToString()
@@ -388,7 +409,7 @@ public class SettingsViewModelTests
     [Fact]
     public void Releasing_all_excluded_paths_is_declined_without_confirmation()
     {
-        Services.Dialogs.SuppressInteractiveDialogs = true;
+        Dialogs.SuppressInteractiveDialogs = true;
 
         var logging = new LoggingService();
         var path = Path.Combine(Directory.CreateTempSubdirectory("wu-excluded-releaseall-").FullName, "settings.json");
@@ -472,17 +493,17 @@ public class SettingsViewModelTests
         var (viewModel, settings) = CreateWithSettings();
         var before = settings.Current.RegistryCleanup.BackupFolder;
         var warnings = new List<string>();
-        var suppress = Services.Dialogs.SuppressInteractiveDialogs;
-        Services.Dialogs.SuppressInteractiveDialogs = true;
-        Services.Dialogs.WarnObserverForTests = warnings.Add;
+        var suppress = Dialogs.SuppressInteractiveDialogs;
+        Dialogs.SuppressInteractiveDialogs = true;
+        Dialogs.WarnObserverForTests = warnings.Add;
         try
         {
             viewModel.RegistryBackupFolder = @"Z:\Not\In\The\Profile";
         }
         finally
         {
-            Services.Dialogs.WarnObserverForTests = null;
-            Services.Dialogs.SuppressInteractiveDialogs = suppress;
+            Dialogs.WarnObserverForTests = null;
+            Dialogs.SuppressInteractiveDialogs = suppress;
         }
 
         Assert.Equal(before, viewModel.RegistryBackupFolder);
@@ -497,14 +518,14 @@ public class SettingsViewModelTests
         var folder = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Documents", "wu-test-registry-backups");
         var warnings = new List<string>();
-        Services.Dialogs.WarnObserverForTests = warnings.Add;
+        Dialogs.WarnObserverForTests = warnings.Add;
         try
         {
             viewModel.RegistryBackupFolder = folder;
         }
         finally
         {
-            Services.Dialogs.WarnObserverForTests = null;
+            Dialogs.WarnObserverForTests = null;
         }
 
         Assert.Equal(folder, settings.Current.RegistryCleanup.BackupFolder);
@@ -519,14 +540,14 @@ public class SettingsViewModelTests
         var (viewModel, settings) = CreateWithSettings();
         settings.Current.RegistryCleanup.BackupFolder = @"Z:\Edited\By\Hand";
         var warnings = new List<string>();
-        Services.Dialogs.WarnObserverForTests = warnings.Add;
+        Dialogs.WarnObserverForTests = warnings.Add;
         try
         {
             viewModel.ReloadFromSettings();
         }
         finally
         {
-            Services.Dialogs.WarnObserverForTests = null;
+            Dialogs.WarnObserverForTests = null;
         }
 
         Assert.Equal(@"Z:\Edited\By\Hand", viewModel.RegistryBackupFolder);

@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -96,6 +95,7 @@ public class ScanProcessPriorityTests
         Assert.Equal(Process.GetCurrentProcess().PriorityClass.ToString(), outside);
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task A_suspended_alias_child_started_inside_the_scope_runs_below_normal()
     {

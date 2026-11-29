@@ -1,8 +1,5 @@
 using System.Windows;
 using System.Windows.Controls;
-using UltimateUpdater.Services;
-using UltimateUpdater.ViewModels;
-using UltimateUpdater.Views;
 
 namespace UltimateUpdater.Tests;
 
@@ -14,21 +11,41 @@ public partial class WindowLayoutTests
         double width)
     {
         var logging = new LoggingService();
-        var settings = new SettingsService(logging);
+        // A settings file of its own: the default path follows AppPaths, which other tests in the same run
+        // move and fill, so the page could open with whatever state they left behind.
+        var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
         LocalizationService.Instance.Apply("en");
 
         var viewModel = new SettingsViewModel(
             settings, logging, new ThemeService(), new AutostartService(logging), ["winget"]);
         var window = new SettingsWindow(viewModel);
 
+        // Laid out in a host of its own, as WpfHarness.RenderWindow does: left inside the unshown window,
+        // a layout pass could reach the window first, which measured the page at no size at all in a
+        // long test run (extent 0, viewport 0). The names stay registered on the window.
         var root = (FrameworkElement)window.Content;
-        root.Measure(new Size(width, window.Height));
-        root.Arrange(new Rect(0, 0, width, window.Height));
-        root.UpdateLayout();
+        var dataContext = window.DataContext;
+        window.Content = null;
+        var host = new Border { Width = width, Height = window.Height, Child = root, DataContext = dataContext };
+        host.Measure(new Size(width, window.Height));
+        host.Arrange(new Rect(0, 0, width, window.Height));
+        host.UpdateLayout();
 
-        return (window,
-            (System.Windows.Controls.ScrollViewer)window.FindName("SettingsScroll")!,
-            (ListBox)window.FindName("SettingsNav")!);
+        // The scroll viewer copies extent and viewport from its presenter after layout, in a step of its own;
+        // late in a long run that step had not run yet (sized 604x672, extent 0, viewport 0). Pump the
+        // dispatcher until it has, 3 s at most, as a shown window's own message loop would.
+        var scroll = (System.Windows.Controls.ScrollViewer)window.FindName("SettingsScroll")!;
+        var deadline = DateTime.UtcNow.AddSeconds(3);
+        while (scroll.ViewportHeight <= 0 && DateTime.UtcNow < deadline)
+        {
+            System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(
+                System.Windows.Threading.DispatcherPriority.Background, new Action(() => { }));
+            scroll.InvalidateScrollInfo();
+            host.UpdateLayout();
+            System.Threading.Thread.Sleep(10);
+        }
+
+        return (window, scroll, (ListBox)window.FindName("SettingsNav")!);
     }
 
     private static double HeaderTopInViewport(
@@ -47,7 +64,9 @@ public partial class WindowLayoutTests
             var (window, scroll, nav) = LayOutSettingsWindow(800);
             Assert.Equal(Visibility.Visible, nav.Visibility);
             Assert.True(scroll.ScrollableHeight > 0,
-                $"the settings page does not scroll (extent {scroll.ExtentHeight:0.#}, viewport {scroll.ViewportHeight:0.#})");
+                $"the settings page does not scroll (extent {scroll.ExtentHeight:0.#}, viewport {scroll.ViewportHeight:0.#}, "
+                + $"window height {window.Height:0.#}, scroll {scroll.ActualWidth:0.#}x{scroll.ActualHeight:0.#}, "
+                + $"measured {scroll.IsMeasureValid}, visible {scroll.IsVisible}/{scroll.Visibility})");
 
             var entry = nav.Items.OfType<ListBoxItem>().Single(i => (string)i.Tag == "NotifyHeader");
             nav.SelectedItem = entry;

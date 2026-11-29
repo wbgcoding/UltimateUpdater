@@ -6,11 +6,8 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Sources;
-using UltimateUpdater.ViewModels;
-using UltimateUpdater.Views;
 using Xunit;
 
 namespace UltimateUpdater.Tests;
@@ -30,6 +27,7 @@ namespace UltimateUpdater.Tests;
 /// rule; see <see cref="Wait_indicators_carry_a_stable_automation_id"/> for what they gained instead.
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class AccessibilityWalkTests
 {
     [Fact]
@@ -80,10 +78,10 @@ public class AccessibilityWalkTests
         var viewsDirectory = FindViewsDirectory();
         var offenders = new List<string>();
 
-        foreach (var file in Directory.EnumerateFiles(viewsDirectory, "*.xaml"))
+        foreach (var (fileName, file) in ViewSources.AllXaml(viewsDirectory))
         {
             if (File.ReadAllText(file).Contains("TabIndex", StringComparison.Ordinal))
-                offenders.Add(Path.GetFileName(file));
+                offenders.Add(fileName);
         }
 
         Assert.True(offenders.Count == 0,
@@ -280,7 +278,7 @@ public class AccessibilityWalkTests
     /// This app's own controls only. WPF-UI's title bar buttons and every plain WPF ScrollBar/RepeatButton/
     /// Thumb come from a library control template, never declared in any file this batch owns, and WPF-UI
     /// already names its own chrome through its own localization, not through AutomationProperties.Name or
-    /// a literal ToolTip string, which is what this walk can actually see. Nothing in Views/*.xaml declares
+    /// a literal ToolTip string, which is what this walk can actually see. Nothing in Views/**/*.xaml declares
     /// a bare ScrollBar, RepeatButton or Thumb directly (every one on screen belongs to a ListBox/TextBox/
     /// DataGrid's own default template), so excluding the type is exact, not a guess.
     /// </summary>
@@ -327,7 +325,9 @@ public class AccessibilityWalkTests
     private static string DescribePath(UIElement element)
     {
         var name = (element as FrameworkElement)?.Name;
-        return string.IsNullOrEmpty(name) ? element.GetType().Name : $"{element.GetType().Name} '{name}'";
+        var context = (element as FrameworkElement)?.DataContext?.GetType().Name;
+        var label = string.IsNullOrEmpty(name) ? element.GetType().Name : $"{element.GetType().Name} '{name}'";
+        return context is null ? label : $"{label} (data: {context})";
     }
 
     /// <summary>Every window type this app has, each with the minimum realistic content its own render

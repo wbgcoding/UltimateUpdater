@@ -257,6 +257,9 @@
   <data name="HistoryCopied" xml:space="preserve">
     <value>{0} items gekopieerd</value>
   </data>
+  <data name="HistoryCopiedOne" xml:space="preserve">
+    <value>{0} item gekopieerd</value>
+  </data>
   <data name="HistoryCopyColumnFrom" xml:space="preserve">
     <value>Van</value>
   </data>
@@ -431,6 +434,9 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="UninstallBlockedByActivity" xml:space="preserve">
     <value>Nu niet mogelijk om te verwijderen: er loopt een installatie. Probeer het opnieuw zodra deze is voltooid.</value>
+  </data>
+  <data name="ReinstallBlockedByActivity" xml:space="preserve">
+    <value>Nu niet mogelijk om opnieuw te installeren: er loopt een installatie. Probeer het opnieuw zodra deze is voltooid.</value>
   </data>
   <data name="RowDowngrade" xml:space="preserve">
     <value>Terug naar {0}</value>
@@ -772,6 +778,9 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Ultimate Updater moet worden afgesloten. Details staan in de logmap:
 {0}</value>
   </data>
+  <data name="FatalErrorOpenLogFolder" xml:space="preserve">
+    <value>Logmap openen</value>
+  </data>
   <data name="InstallFailed" xml:space="preserve">
     <value>Update mislukt. Open de details voor de oorzaak.</value>
   </data>
@@ -784,6 +793,9 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="HeadlineUpdatesOne" xml:space="preserve">
     <value>{0} update beschikbaar</value>
   </data>
+  <data name="HeadlineCritical" xml:space="preserve">
+    <value>{0} kritiek</value>
+  </data>
   <data name="NotifyFoundOne" xml:space="preserve">
     <value>{0} update beschikbaar</value>
   </data>
@@ -792,6 +804,9 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>Deze bron kon niet worden gecontroleerd. Open de details voor de oorzaak.</value>
+  </data>
+  <data name="ScanSourceStillBusy" xml:space="preserve">
+    <value>Nog bezig met de vorige controle.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>Wachten…</value>
@@ -1762,6 +1777,12 @@ Doorgaan met beheerdersrechten?</value>
   <data name="InstallErrorWuHresult80240022Now" xml:space="preserve">
     <value>Het later opnieuw proberen helpt meestal.</value>
   </data>
+  <data name="InstallErrorWuHresult800704C7What" xml:space="preserve">
+    <value>Windows heeft de installatie van deze update geannuleerd.</value>
+  </data>
+  <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
+    <value>Dit gebeurt meestal als Windows Update tegelijk zelf installeert of de pc wordt afgesloten. Probeer het later opnieuw; heeft Windows de update al geïnstalleerd, dan verdwijnt de rij bij de volgende scan.</value>
+  </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>De eigen service van Windows Update reageerde niet zoals deze app verwachtte.</value>
   </data>
@@ -1876,6 +1897,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="InstallSpaceUnknown" xml:space="preserve">
     <value>{0} pakketten melden geen grootte.</value>
   </data>
+  <data name="InstallSpaceUnknownOne" xml:space="preserve">
+    <value>{0} pakket meldt geen grootte.</value>
+  </data>
   <data name="InstallSpaceOpenCleanup" xml:space="preserve">
     <value>Opschonen openen</value>
   </data>
@@ -1975,6 +1999,15 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupPipLeftoversConsequence" xml:space="preserve">
     <value>pip waarschuwt hier niet meer over; niets anders op deze computer gebruikt deze mappen.</value>
   </data>
+  <data name="CleanupLeftoverInstalls" xml:space="preserve">
+    <value>Resten van verwijderde programma's</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDesc" xml:space="preserve">
+    <value>Mappen van programma's die niet meer geïnstalleerd zijn, in AppData, ProgramData en Program Files. Alleen mappen waar niets op deze pc naar verwijst en die zes maanden niet zijn aangeraakt, worden getoond, elk met grootte en laatste gebruik. Er wordt niets voor je aangevinkt.</value>
+  </data>
+  <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
+    <value>De mappen die je aanvinkt gaan naar de Prullenbak, dus je kunt ze terugzetten. De instellingen en opgeslagen gegevens van dat programma staan dan niet meer waar het ze verwacht.</value>
+  </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Oudere Python-versies</value>
   </data>
@@ -1987,11 +2020,14 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupOldPythonVersionDetail" xml:space="preserve">
     <value>{0} ({1} pakketten)</value>
   </data>
+  <data name="CleanupOldPythonVersionDetailOne" xml:space="preserve">
+    <value>{0} ({1} pakket)</value>
+  </data>
   <data name="CleanupDriverInstalledDate" xml:space="preserve">
     <value>Geïnstalleerd op {0}</value>
   </data>
   <data name="CleanupDriverProviderLabel" xml:space="preserve">
-    <value>Provider</value>
+    <value>Fabrikant</value>
   </data>
   <data name="CleanupDriverClassLabel" xml:space="preserve">
     <value>Klasse</value>
@@ -2113,8 +2149,14 @@ Doorgaan met beheerdersrechten?</value>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>Alle {0} genegeerde updates weer tonen?</value>
   </data>
+  <data name="IgnoreListRemoveAllHeadlineOne" xml:space="preserve">
+    <value>De genegeerde update weer tonen?</value>
+  </data>
   <data name="IgnoreListRemoveAllBody" xml:space="preserve">
     <value>Ze verschijnen bij de volgende controle weer in de updatelijst.</value>
+  </data>
+  <data name="IgnoreListRemoveAllBodyOne" xml:space="preserve">
+    <value>Deze verschijnt bij de volgende controle weer in de updatelijst.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
     <value>Geen enkele bron kon worden gecontroleerd</value>
@@ -2347,6 +2389,12 @@ Doorgaan met beheerdersrechten?</value>
   <data name="WingetShortIdNote" xml:space="preserve">
     <value>Sommige winget-updates konden niet worden weergegeven.</value>
   </data>
+  <data name="WindowsUpdateRestartPendingNoteOne" xml:space="preserve">
+    <value>1 geïnstalleerde update wacht op een herstart.</value>
+  </data>
+  <data name="WindowsUpdateRestartPendingNote" xml:space="preserve">
+    <value>{0} geïnstalleerde updates wachten op een herstart.</value>
+  </data>
   <data name="WingetBootstrapDone" xml:space="preserve">
     <value>winget is geïnstalleerd.</value>
   </data>
@@ -2409,5 +2457,413 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="FilterShowManual" xml:space="preserve">
     <value>Zelf te openen items tonen</value>
+  </data>
+  <data name="SettingsAutoUpdateCheck" xml:space="preserve">
+    <value>Automatisch naar nieuwe versies zoeken</value>
+  </data>
+  <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
+    <value>Vraagt GitHub bij het starten en bij elke periodieke scan.</value>
+  </data>
+  <data name="UninstallNotRemovable" xml:space="preserve">
+    <value>Dit programma kan niet automatisch worden verwijderd. Verwijder het in Windows-instellingen onder Apps.</value>
+  </data>
+  <data name="UninstallRefusedUntrusted" xml:space="preserve">
+    <value>Het verwijderprogramma staat in een onbeveiligde map en wordt daarom niet met beheerdersrechten uitgevoerd. Verwijder het in Windows-instellingen onder Apps.</value>
+  </data>
+  <data name="UninstallStillPresent" xml:space="preserve">
+    <value>Het verwijderprogramma is klaar, maar het programma staat nog steeds geïnstalleerd.</value>
+  </data>
+  <data name="UninstallWaitedForInput" xml:space="preserve">
+    <value>Het verwijderprogramma wachtte op invoer en is gestopt. Voer het uit via Programma's en onderdelen.</value>
+  </data>
+  <data name="UninstallCancelled" xml:space="preserve">
+    <value>Het verwijderen is geannuleerd.</value>
+  </data>
+  <data name="UninstallBusy" xml:space="preserve">
+    <value>Er loopt al een andere installatie. Probeer het opnieuw als die klaar is.</value>
+  </data>
+  <data name="UninstallBlockedByPolicy" xml:space="preserve">
+    <value>Een beleidsregel op deze pc blokkeert het verwijderen.</value>
+  </data>
+  <data name="UninstallErrorCode" xml:space="preserve">
+    <value>Het verwijderprogramma meldde een fout (code {0}).</value>
+  </data>
+  <data name="UninstallCouldNotStart" xml:space="preserve">
+    <value>Het verwijderprogramma kon niet worden gestart.</value>
+  </data>
+  <data name="UninstallNeedsRestart" xml:space="preserve">
+    <value>Verwijderd. Start Windows opnieuw op om het af te ronden.</value>
+  </data>
+  <data name="UninstallNotStarted" xml:space="preserve">
+    <value>Niet gestart.</value>
+  </data>
+  <data name="UninstallRiskOwn" xml:space="preserve">
+    <value>Deze app; verwijder hem via Windows-instellingen.</value>
+  </data>
+  <data name="UninstallRiskDriver" xml:space="preserve">
+    <value>Stuurprogramma: verwijderen kan een apparaat onbruikbaar maken.</value>
+  </data>
+  <data name="UninstallRiskUpdate" xml:space="preserve">
+    <value>Windows-update: verwijderen kan beveiligingslekken weer openen.</value>
+  </data>
+  <data name="UninstallRiskPackageManagerItself" xml:space="preserve">
+    <value>Verwijdert de pakketbeheerder zelf.</value>
+  </data>
+  <data name="UninstallRiskAccessibility" xml:space="preserve">
+    <value>Toegankelijkheidssoftware: iemand kan ervan afhankelijk zijn om deze pc te bedienen.</value>
+  </data>
+  <data name="UninstallRiskDataLoss" xml:space="preserve">
+    <value>Verwijderen wist ook de gegevens erin (games, savegames, virtuele schijven of containers).</value>
+  </data>
+  <data name="UninstallRiskSecurity" xml:space="preserve">
+    <value>Beveiligings- of versleutelingssoftware: de pc kan onbeschermd achterblijven of versleutelde gegevens kunnen onleesbaar worden.</value>
+  </data>
+  <data name="UninstallRiskCompanyAccess" xml:space="preserve">
+    <value>Bedrijfsbeheer of netwerktoegang: de pc kan de verbinding met het bedrijf of zijn beveiliging verliezen.</value>
+  </data>
+  <data name="UninstallRiskRuntime" xml:space="preserve">
+    <value>Gedeelde runtime: andere programma's kunnen niet meer werken.</value>
+  </data>
+  <data name="UninstallRiskHardware" xml:space="preserve">
+    <value>Hardwarecomponent: een apparaat of een belangrijke functie kan uitvallen.</value>
+  </data>
+  <data name="UninstallRiskVirtualization" xml:space="preserve">
+    <value>Virtualisatie: virtuele machines starten niet meer en de netwerkadapters ervan worden verwijderd.</value>
+  </data>
+  <data name="UninstallRiskMicrosoft" xml:space="preserve">
+    <value>Windows-onderdeel van Microsoft: Windows of andere programma's kunnen ervan afhangen.</value>
+  </data>
+  <data name="UninstallRiskRemote" xml:space="preserve">
+    <value>Toegang op afstand of VPN: een externe sessie of netwerkverbinding via dit programma wordt verbroken.</value>
+  </data>
+  <data name="UninstallRiskSync" xml:space="preserve">
+    <value>Back-up of synchronisatie: back-ups stoppen en bestanden die alleen online staan, openen niet meer op deze pc.</value>
+  </data>
+  <data name="UninstallRiskGamePlatform" xml:space="preserve">
+    <value>Gameplatform of anticheat: games die het nodig hebben, starten niet meer.</value>
+  </data>
+  <data name="UninstallRiskInputMethod" xml:space="preserve">
+    <value>Invoermethode of toetsenbordindeling: typen in die taal of indeling werkt niet meer.</value>
+  </data>
+  <data name="UninstallRiskDevRuntime" xml:space="preserve">
+    <value>Programmeer-runtime: tools en programma's die erop draaien, werken niet meer.</value>
+  </data>
+  <data name="UninstallRiskOemTool" xml:space="preserve">
+    <value>Fabrikanttool: kan stuurprogramma's, firmware of speciale toetsen beheren.</value>
+  </data>
+  <data name="UninstallRiskNeededByOthers" xml:space="preserve">
+    <value>Andere geïnstalleerde pakketten hebben het nodig.</value>
+  </data>
+  <data name="UninstallRiskStoreData" xml:space="preserve">
+    <value>Store-app: de gegevens ervan op deze pc worden mee verwijderd.</value>
+  </data>
+  <data name="UninstallRiskInteractive" xml:space="preserve">
+    <value>Toont een eigen verwijderprogramma, dat vragen kan stellen.</value>
+  </data>
+  <data name="UninstallRiskUnknown" xml:space="preserve">
+    <value>Onbekende uitgever, geïnstalleerd voor alle gebruikers.</value>
+  </data>
+  <data name="UninstallRiskIncomplete" xml:space="preserve">
+    <value>Te weinig gegevens om het te beoordelen.</value>
+  </data>
+  <data name="UninstallRiskOrdinary" xml:space="preserve">
+    <value>Gewoon programma zonder bekende afhankelijkheden.</value>
+  </data>
+  <data name="UninstallerTitle" xml:space="preserve">
+    <value>Programma's verwijderen</value>
+  </data>
+  <data name="ToolbarUninstallerLabel" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="UninstallerSearchPlaceholder" xml:space="preserve">
+    <value>Programma's zoeken…</value>
+  </data>
+  <data name="UninstallerSelectNone" xml:space="preserve">
+    <value>Selectie opheffen</value>
+  </data>
+  <data name="UninstallerRefresh" xml:space="preserve">
+    <value>Opnieuw scannen</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Lijst opnieuw inlezen (F5)</value>
+  </data>
+  <data name="UninstallerSelectedCount" xml:space="preserve">
+    <value>{0} geselecteerd</value>
+  </data>
+  <data name="UninstallerColName" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="UninstallerColPublisher" xml:space="preserve">
+    <value>Uitgever</value>
+  </data>
+  <data name="UninstallerColVersion" xml:space="preserve">
+    <value>Versie</value>
+  </data>
+  <data name="UninstallerColSize" xml:space="preserve">
+    <value>Grootte</value>
+  </data>
+  <data name="UninstallerColInstalled" xml:space="preserve">
+    <value>Geïnstalleerd</value>
+  </data>
+  <data name="UninstallerColRisk" xml:space="preserve">
+    <value>Risico</value>
+  </data>
+  <data name="UninstallerMethodSilent" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="UninstallerMethodOwnWindow" xml:space="preserve">
+    <value>Toont een eigen venster</value>
+  </data>
+  <data name="UninstallerMethodCannot" xml:space="preserve">
+    <value>Niet automatisch te verwijderen</value>
+  </data>
+  <data name="UninstallerSectionPrograms" xml:space="preserve">
+    <value>Programma's en apps</value>
+  </data>
+  <data name="UninstallerSectionPackages" xml:space="preserve">
+    <value>Pakketbeheerders</value>
+  </data>
+  <data name="UninstallerSectionDrivers" xml:space="preserve">
+    <value>Stuurprogramma's</value>
+  </data>
+  <data name="UninstallerSectionUpdates" xml:space="preserve">
+    <value>Windows-updates</value>
+  </data>
+  <data name="UninstallerButton" xml:space="preserve">
+    <value>Selectie verwijderen</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Niet-verwijderbare items verbergen ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Hier kan niets worden verwijderd, daarom verbergt het filter alle items.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Toch tonen</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Andere tabbladen hebben resultaten:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>Niet meer geselecteerd, omdat het weg is of niet meer verwijderd kan worden: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>De lijst wordt nog gecontroleerd; daarna kun je verwijderen.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Verwijderen ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Alle getoonde items selecteren (riskante blijven uit)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} geselecteerd · {1}</value>
+  </data>
+  <data name="UninstallerConfirm" xml:space="preserve">
+    <value>{0} items verwijderen? Programma's zonder stille modus tonen een eigen venster.</value>
+  </data>
+  <data name="UninstallerAcknowledge" xml:space="preserve">
+    <value>Ik begrijp dat dit Windows of andere programma's kan beïnvloeden.</value>
+  </data>
+  <data name="UninstallerLoading" xml:space="preserve">
+    <value>Geïnstalleerde programma's worden gelezen…</value>
+  </data>
+  <data name="UninstallerPreviewNote" xml:space="preserve">
+    <value>Stand van {0}, wordt bijgewerkt</value>
+  </data>
+  <data name="UninstallerEmpty" xml:space="preserve">
+    <value>Er is niets geïnstalleerds gevonden.</value>
+  </data>
+  <data name="UninstallerNoMatch" xml:space="preserve">
+    <value>Geen programma komt overeen met de zoekopdracht.</value>
+  </data>
+  <data name="UninstallerStop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="UninstallerStateWaiting" xml:space="preserve">
+    <value>Wacht</value>
+  </data>
+  <data name="UninstallerStateRunning" xml:space="preserve">
+    <value>Wordt verwijderd…</value>
+  </data>
+  <data name="UninstallerStateRemoved" xml:space="preserve">
+    <value>Verwijderd</value>
+  </data>
+  <data name="UninstallerStateFailed" xml:space="preserve">
+    <value>Mislukt</value>
+  </data>
+  <data name="UninstallerStateNeedsRestart" xml:space="preserve">
+    <value>Verwijderd, herstart nodig</value>
+  </data>
+  <data name="UninstallerStateNotStarted" xml:space="preserve">
+    <value>Niet gestart</value>
+  </data>
+  <data name="UninstallerSummary" xml:space="preserve">
+    <value>{0} verwijderd, {1} mislukt, {2} restanten verwijderd</value>
+  </data>
+  <data name="UninstallerRemoveLeftovers" xml:space="preserve">
+    <value>Restanten verwijderen</value>
+  </data>
+  <data name="UninstallerLeftoversHeading" xml:space="preserve">
+    <value>Gevonden restanten</value>
+  </data>
+  <data name="UninstallerLeftoversScanning" xml:space="preserve">
+    <value>Zoeken naar restanten…</value>
+  </data>
+  <data name="UninstallerLeftoverFolder" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="UninstallerLeftoverRegistry" xml:space="preserve">
+    <value>Registersleutel</value>
+  </data>
+  <data name="UninstallerLeftoverShortcut" xml:space="preserve">
+    <value>Snelkoppeling</value>
+  </data>
+  <data name="SettingsUninstallBackup" xml:space="preserve">
+    <value>Back-up vóór het verwijderen</value>
+  </data>
+  <data name="SettingsUninstallBackupDesc" xml:space="preserve">
+    <value>Automatisch alleen voor programma's die beheerdersrechten nodig hebben.</value>
+  </data>
+  <data name="SettingsUninstallBackupAutomatic" xml:space="preserve">
+    <value>Automatisch (aanbevolen)</value>
+  </data>
+  <data name="SettingsUninstallBackupAlways" xml:space="preserve">
+    <value>Altijd een herstelpunt maken</value>
+  </data>
+  <data name="SettingsUninstallBackupOff" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="UninstallerRestorePointReused" xml:space="preserve">
+    <value>Het herstelpunt van {0} wordt gebruikt</value>
+  </data>
+  <data name="UninstallerRestorePointFailed" xml:space="preserve">
+    <value>Er kon geen herstelpunt worden gemaakt. Toch verwijderen?</value>
+  </data>
+  <data name="UninstallerRestorePointFailedButton" xml:space="preserve">
+    <value>Toch verwijderen</value>
+  </data>
+  <data name="UninstallerLeftoversRestorable" xml:space="preserve">
+    <value>Verwijderde restanten kunnen 14 dagen lang vanuit de geschiedenis worden hersteld.</value>
+  </data>
+  <data name="HistoryLeftoversRemoved" xml:space="preserve">
+    <value>Restanten verwijderd</value>
+  </data>
+  <data name="HistoryRestoreLeftovers" xml:space="preserve">
+    <value>Restanten herstellen</value>
+  </data>
+  <data name="HistoryRestoreResult" xml:space="preserve">
+    <value>Hersteld: {0}. Al aanwezig en ongemoeid gelaten: {1}. Mislukt: {2}.</value>
+  </data>
+  <data name="HistoryRestoreNothing" xml:space="preserve">
+    <value>Niets te herstellen: de restanten zijn al hersteld of niet meer opgeslagen.</value>
+  </data>
+  <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
+    <value>De items voor het hele systeem zijn niet hersteld omdat de beheerdersprompt is geweigerd of mislukte.</value>
+  </data>
+  <data name="HistoryRestoreFailed" xml:space="preserve">
+    <value>De restanten konden niet worden hersteld.</value>
+  </data>
+  <data name="UninstallerDriverInUse" xml:space="preserve">
+    <value>In gebruik door {0}, kan hier niet worden verwijderd.</value>
+  </data>
+  <data name="UninstallDriverKept" xml:space="preserve">
+    <value>Windows heeft het stuurprogrammapakket behouden, mogelijk gebruikt een apparaat het nog (code {0}).</value>
+  </data>
+  <data name="UninstallerUpdateKept" xml:space="preserve">
+    <value>Windows staat het verwijderen van deze update niet toe</value>
+  </data>
+  <data name="UninstallerUpdateMayRefuse" xml:space="preserve">
+    <value>Windows weigert het verwijderen van deze update mogelijk</value>
+  </data>
+  <data name="UninstallerSteamFolderEmpty" xml:space="preserve">
+    <value>Map leeg, spel waarschijnlijk niet meer geïnstalleerd</value>
+  </data>
+  <data name="UninstallerUpdateCumulative" xml:space="preserve">
+    <value>Cumulatieve update (build {0})</value>
+  </data>
+  <data name="UninstallerUpdateServicingStack" xml:space="preserve">
+    <value>Update van de servicestack</value>
+  </data>
+  <data name="UninstallerUpdateDotNetRollup" xml:space="preserve">
+    <value>Cumulatieve update voor .NET Framework</value>
+  </data>
+  <data name="UninstallDismFailed" xml:space="preserve">
+    <value>Windows kon de update niet verwijderen (code {0}).</value>
+  </data>
+  <data name="LabelValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="SubheadlineScanningWithSources" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HistoryCopyFailed" xml:space="preserve">
+    <value>De lijst kon niet worden gekopieerd. Mogelijk gebruikt een ander programma het klembord.</value>
+  </data>
+  <data name="CleanupTargetFailed" xml:space="preserve">
+    <value>Mislukt, zie het logboek</value>
+  </data>
+  <data name="UninstallerLoadFailed" xml:space="preserve">
+    <value>De geïnstalleerde programma's konden niet worden gelezen. Laad opnieuw om het nog eens te proberen.</value>
+  </data>
+  <data name="UninstallerLeftoversFailed" xml:space="preserve">
+    <value>De restanten konden niet worden verwijderd. Details staan in het logboek.</value>
+  </data>
+  <data name="CleanupComponentCleanupConsequence" xml:space="preserve">
+    <value>Vervangen onderdeelversies kunnen niet meer worden hersteld.</value>
+  </data>
+  <data name="CleanupComponentResetBaseConsequence" xml:space="preserve">
+    <value>Geïnstalleerde Windows-updates kunnen daarna niet meer worden verwijderd.</value>
+  </data>
+  <data name="SettingsParallelScansDesc" xml:space="preserve">
+    <value>Hoeveel bronnen tegelijk worden gecontroleerd. Meer is sneller, maar kost meer processor en netwerk.</value>
+  </data>
+  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
+    <value>Toont een herinnering in het hoofdvenster als de laatste opruiming lang geleden is.</value>
+  </data>
+  <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
+    <value>Er is geen automatische manier om dit item te verwijderen</value>
+  </data>
+  <data name="UninstallerEmptyHint" xml:space="preserve">
+    <value>Programma's, Store-apps, pakketten, stuurprogramma's en updates verschijnen hier zodra de pc ze heeft.</value>
+  </data>
+  <data name="UninstallerNoMatchHint" xml:space="preserve">
+    <value>Probeer een andere naam of uitgever, of wis de zoekopdracht om weer alles te zien.</value>
+  </data>
+  <data name="UninstallerSuggestTitle" xml:space="preserve">
+    <value>Suggesties</value>
+  </data>
+  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
+    <value>Twee keer geïnstalleerd ({0})</value>
+  </data>
+  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
+    <value>{0} keer geïnstalleerd ({1})</value>
+  </data>
+  <data name="UninstallerSuggestEmpty" xml:space="preserve">
+    <value>Item zonder spelbestanden</value>
+  </data>
+  <data name="UninstallerSuggestUnused" xml:space="preserve">
+    <value>Niet gebruikt sinds {0}</value>
+  </data>
+  <data name="UninstallerSuggestSelect" xml:space="preserve">
+    <value>Selecteren</value>
+  </data>
+  <data name="UninstallerSuggestShow" xml:space="preserve">
+    <value>Tonen</value>
+  </data>
+  <data name="UninstallerSuggestDismiss" xml:space="preserve">
+    <value>Verbergen</value>
+  </data>
+  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
+    <value>{0} selecteren</value>
+  </data>
+  <data name="UninstallerSuggestShowFor" xml:space="preserve">
+    <value>{0} tonen</value>
+  </data>
+  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
+    <value>Suggestie voor {0} verbergen</value>
   </data>
 </root>

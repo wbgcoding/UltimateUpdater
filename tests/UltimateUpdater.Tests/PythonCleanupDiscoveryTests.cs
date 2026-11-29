@@ -415,6 +415,57 @@ public class PythonCleanupDiscoveryTests : IDisposable
         Assert.Single(eligibleForElevatedWorker);
     }
 
+    [Fact]
+    public void The_callers_path_interpreter_is_kept_even_when_the_worker_path_names_another()
+    {
+        var older = CreateInterpreter("Python312");
+        var newer = CreateInterpreter("Python313");
+        var olderExe = Path.Combine(older, "python.exe");
+
+        var registry = new FakeRegistry()
+            .AddTag(HklmRoot, "3.12", olderExe)
+            .AddTag(HklmRoot, "3.13", Path.Combine(newer, "python.exe"))
+            .AddUninstallEntry(HklmUninstallRoot, "{python-3.12}", "Python 3.12.5 (64-bit)",
+                uninstallString: Path.Combine(older, "uninstall.exe"),
+                quietUninstallString: Path.Combine(older, "uninstall.exe") + " /quiet");
+
+        Assert.Single(PythonCleanupDiscovery.DiscoverOldVersions(registry, _ => null));
+
+        var caller = new PythonCallerView([olderExe], ForeignUser: true);
+        Assert.Empty(PythonCleanupDiscovery.DiscoverOldVersions(registry, _ => null, caller: caller));
+    }
+
+    [Fact]
+    public void A_foreign_accounts_per_user_interpreters_are_left_out_but_machine_wide_ones_stay()
+    {
+        var perUser = CreateInterpreter("Python310");
+        var machine = CreateInterpreter("Python311");
+        var newer = CreateInterpreter("Python313");
+        var perUserExe = Path.Combine(perUser, "python.exe");
+        var machineExe = Path.Combine(machine, "python.exe");
+
+        var registry = new FakeRegistry()
+            .AddTag(HkcuRoot, "3.10", perUserExe)
+            .AddTag(HklmRoot, "3.11", machineExe)
+            .AddTag(HklmRoot, "3.13", Path.Combine(newer, "python.exe"))
+            .AddUninstallEntry(HkcuUninstallRoot, "{python-3.10}", "Python 3.10.5 (64-bit)",
+                uninstallString: Path.Combine(perUser, "uninstall.exe"),
+                quietUninstallString: Path.Combine(perUser, "uninstall.exe") + " /quiet")
+            .AddUninstallEntry(HklmUninstallRoot, "{python-3.11}", "Python 3.11.5 (64-bit)",
+                uninstallString: Path.Combine(machine, "uninstall.exe"),
+                quietUninstallString: Path.Combine(machine, "uninstall.exe") + " /quiet");
+
+        Assert.Equal(2, PythonCleanupDiscovery.DiscoverOldVersions(registry, _ => null).Count);
+
+        var foreign = PythonCleanupDiscovery.DiscoverOldVersions(
+            registry, _ => null, caller: new PythonCallerView([], ForeignUser: true));
+        Assert.Equal(machineExe, Assert.Single(foreign).PythonExe);
+
+        var same = PythonCleanupDiscovery.DiscoverOldVersions(
+            registry, _ => null, caller: new PythonCallerView([], ForeignUser: false));
+        Assert.Equal(2, same.Count);
+    }
+
     // ---- virtual environments that still use an old interpreter ----
 
     private string MakeVenv(string parent, string name, string home)
@@ -456,7 +507,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
         var candidate = Assert.Single(counted);
         Assert.Equal(1, candidate.VenvUseCount);
 
-        var row = new UltimateUpdater.ViewModels.PythonVersionCandidateViewModel(new PythonVersionCandidateDto
+        var row = new PythonVersionCandidateViewModel(new PythonVersionCandidateDto
         {
             PythonExe = candidate.PythonExe,
             DisplayLabel = candidate.DisplayLabel,
@@ -511,19 +562,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
         var outside = Path.Combine(_root, "outside");
         MakeVenv(outside, ".venv", older);
         var link = Path.Combine(_root, "linked-root");
-        using (var mklink = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{link}\" \"{outside}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!)
-        {
-            Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-            Assert.Equal(0, mklink.ExitCode);
-        }
+        TestLinks.CreateJunction(link, outside);
 
         try
         {
@@ -546,19 +585,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
         var outside = Path.Combine(_root, "outside");
         MakeVenv(outside, ".venv", older);
         Directory.CreateDirectory(profile);
-        using (var mklink = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{Path.Combine(profile, "link")}\" \"{outside}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!)
-        {
-            Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-            Assert.Equal(0, mklink.ExitCode);
-        }
+        TestLinks.CreateJunction(Path.Combine(profile, "link"), outside);
 
         try
         {
@@ -673,11 +700,30 @@ public class PythonCleanupDiscoveryTests : IDisposable
         File.WriteAllText(Path.Combine(target, "keep.txt"), "x");
         MakeStale(target);
         var link = Path.Combine(sitePackages, "~ip");
-        CreateJunction(link, target);
+        TestLinks.CreateJunction(link, target);
 
         // A clock three days ahead makes the junction itself old enough, so only the link rule can keep it.
         var later = DateTime.UtcNow.AddDays(3);
         Assert.Empty(PythonCleanupDiscovery.DiscoverPipLeftovers(new FakeRegistry(), roamingAppData: roaming, utcNow: later));
+        Assert.True(File.Exists(Path.Combine(target, "keep.txt")));
+    }
+
+    [Fact]
+    public void A_tilde_folder_that_is_a_junction_in_a_registered_interpreter_is_not_offered()
+    {
+        var interpreterRoot = CreateInterpreter("Python313");
+        var sitePackages = Path.Combine(interpreterRoot, "Lib", "site-packages");
+        var target = Path.Combine(_root, "elsewhere-interpreter");
+        Directory.CreateDirectory(target);
+        File.WriteAllText(Path.Combine(target, "keep.txt"), "x");
+        MakeStale(target);
+        TestLinks.CreateJunction(Path.Combine(sitePackages, "~ip"), target);
+
+        var registry = new FakeRegistry().AddTag(HkcuRoot, "3.13", Path.Combine(interpreterRoot, "python.exe"));
+
+        // A clock three days ahead makes the junction itself old enough, so only the link rule can keep it.
+        var later = DateTime.UtcNow.AddDays(3);
+        Assert.Empty(PythonCleanupDiscovery.DiscoverPipLeftovers(registry, utcNow: later));
         Assert.True(File.Exists(Path.Combine(target, "keep.txt")));
     }
 
@@ -689,23 +735,8 @@ public class PythonCleanupDiscoveryTests : IDisposable
         Directory.CreateDirectory(real);
         MakeStale(real);
         Directory.CreateDirectory(Path.Combine(roaming, "Python"));
-        CreateJunction(Path.Combine(roaming, "Python", "Python313"), Path.Combine(_root, "realpython"));
+        TestLinks.CreateJunction(Path.Combine(roaming, "Python", "Python313"), Path.Combine(_root, "realpython"));
 
         Assert.Empty(PythonCleanupDiscovery.DiscoverPipLeftovers(new FakeRegistry(), roamingAppData: roaming));
-    }
-
-    private static void CreateJunction(string link, string target)
-    {
-        using var mklink = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{link}\" \"{target}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!;
-        Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-        Assert.Equal(0, mklink.ExitCode);
     }
 }

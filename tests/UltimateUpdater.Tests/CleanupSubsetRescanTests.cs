@@ -1,10 +1,7 @@
 using System.Windows;
 using System.Collections.Concurrent;
 using System.Windows.Controls;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
-using UltimateUpdater.ViewModels;
-using UltimateUpdater.Views;
 
 namespace UltimateUpdater.Tests;
 
@@ -13,6 +10,7 @@ namespace UltimateUpdater.Tests;
 /// pass over the chosen rows only, and is refused whenever the full rescan is.
 /// </summary>
 [Collection("UiLanguage")]
+[Trait("Layer", "UI")]
 public class CleanupSubsetRescanTests
 {
     /// <summary>Answers each target with a figure that grows by one step per call, so a test can tell the

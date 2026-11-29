@@ -11,6 +11,7 @@ namespace UltimateUpdater.Tests;
 /// string appears anywhere, forcing a deliberate decision (translate it, or add it here with a reason)
 /// instead of a silent slip.
 /// </summary>
+[Trait("Layer", "UI")]
 public class HardwiredTextTests
 {
     /// <summary>Attributes that render literal text to the user. Not scanned: Style/converter/resource
@@ -54,6 +55,8 @@ public class HardwiredTextTests
         // measuring state already shows elsewhere in this window (built in code, so this scan never saw
         // it there), punctuation, not a language-dependent word.
         "CleanupWindow.xaml: Text=\"…\"",
+        // The middle dot between a row's publisher, source and version, a separator glyph read the same in every locale.
+        "UninstallerWindow.xaml: Text=\"&#183;\"",
     ];
 
     [Fact]
@@ -63,9 +66,8 @@ public class HardwiredTextTests
         var approved = ApprovedExceptions.ToHashSet(StringComparer.Ordinal);
         var unexpected = new List<string>();
 
-        foreach (var file in Directory.EnumerateFiles(viewsDirectory, "*.xaml", SearchOption.AllDirectories))
+        foreach (var (fileName, file) in ViewSources.AllXaml(viewsDirectory))
         {
-            var fileName = Path.GetFileName(file);
             var xaml = File.ReadAllText(file);
 
             foreach (var entry in FindUnapproved(fileName, xaml, approved))
@@ -119,7 +121,7 @@ public class HardwiredTextTests
         // containing this literal (renamed, removed, converted to a binding), the exception is dead
         // weight that would silently hide a REAL new hardwired string added elsewhere in its place.
         var viewsDirectory = FindViewsDirectory();
-        var xaml = File.ReadAllText(Path.Combine(viewsDirectory, "SettingsWindow.xaml"));
+        var xaml = File.ReadAllText(ViewSources.Find(viewsDirectory, "SettingsWindow.xaml"));
         Assert.Contains($"Content=\"{expectedWord}\"", xaml, StringComparison.Ordinal);
     }
 

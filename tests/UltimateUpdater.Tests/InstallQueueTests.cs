@@ -4,7 +4,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -15,6 +14,7 @@ namespace UltimateUpdater.Tests;
 /// here installs anything real, the sources are stubs and the elevated worker is driven over a pipe
 /// inside the test process.
 /// </summary>
+[Trait("Layer", "UI")]
 public class InstallQueueTests
 {
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
@@ -160,7 +160,7 @@ public class InstallQueueTests
     [Fact]
     public async Task RunJobAsync_treats_a_null_items_payload_as_an_empty_job()
     {
-        var job = JsonSerializer.Deserialize<InstallJobFile>("""{"action":0,"items":null}""", Json);
+        var job = JsonSerializer.Deserialize<InstallJob>("""{"action":0,"items":null}""", Json);
         var logging = new LoggingService();
         using var stream = new MemoryStream();
         await using var writer = new StreamWriter(stream) { AutoFlush = true };
@@ -1420,7 +1420,7 @@ public class InstallQueueTests
         var reader = new StreamReader(server, Encoding.UTF8, detectEncodingFromByteOrderMarks: false, leaveOpen: true);
 
         // CreateRestorePoint stays FALSE: this runs on a real machine and must change nothing.
-        var job = new InstallJobFile
+        var job = new InstallJob
         {
             CreateRestorePoint = false,
             Language = "en",
@@ -1481,7 +1481,7 @@ public class InstallQueueTests
             id,
             kind = "install",
             exclusive = true,
-            payload = new InstallJobFile
+            payload = new InstallJob
             {
                 CreateRestorePoint = false,
                 Language = "en",
@@ -1544,7 +1544,7 @@ public class InstallQueueTests
                 id = "empty-1",
                 kind = "install",
                 exclusive = true,
-                payload = new InstallJobFile { CreateRestorePoint = false, Language = "en", Items = [] },
+                payload = new InstallJob { CreateRestorePoint = false, Language = "en", Items = [] },
             },
             Json));
 
@@ -1788,7 +1788,7 @@ public class InstallQueueTests
     }
 
     /// <summary>
-    /// Fails on its FIRST attempt with a message <see cref="Sources.InstallErrorExplainer"/>
+    /// Fails on its FIRST attempt with a message <see cref="InstallErrorExplainer"/>
     /// marks as safe to retry automatically (same message shape as
     /// <see cref="A_retryable_failure_is_retried_exactly_once_and_can_still_succeed"/>'s own source), after
     /// reporting real download progress, then SUCCEEDS on the retry round with its own real progress too -

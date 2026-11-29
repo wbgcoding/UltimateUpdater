@@ -81,6 +81,7 @@ public class DiskCleanupProfileLifetimeTests
         Assert.Equal(1, removed);
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task A_profile_that_could_not_be_written_skips_the_run_and_still_clears_what_was_set()
     {
@@ -115,7 +116,7 @@ public class DiskCleanupTimeLimitTests
         using var process = StartNeverEndingProcess();
         try
         {
-            var service = new CleanupService(new UltimateUpdater.Services.LoggingService());
+            var service = new CleanupService(new LoggingService());
 
             var outcome = await service.WaitForDiskCleanupAsync(process, TimeSpan.FromMilliseconds(300), CancellationToken.None);
 
@@ -136,7 +137,7 @@ public class DiskCleanupTimeLimitTests
         using var process = StartNeverEndingProcess();
         try
         {
-            var service = new CleanupService(new UltimateUpdater.Services.LoggingService());
+            var service = new CleanupService(new LoggingService());
             using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(200));
 
             var outcome = await service.WaitForDiskCleanupAsync(process, TimeSpan.FromMinutes(5), cts.Token);
@@ -160,8 +161,8 @@ public class DiskCleanupTimeLimitTests
     {
         var message = new CleanupWorkerMessage { Type = "result", Id = "disk-cleanup", TimedOut = true };
 
-        var (state, _) = UltimateUpdater.ViewModels.CleanupViewModel.ApplySingleTargetMessage(
-            UltimateUpdater.ViewModels.CleanupViewModel.SingleTargetCleanupState.Initial, message);
+        var (state, _) = CleanupViewModel.ApplySingleTargetMessage(
+            CleanupViewModel.SingleTargetCleanupState.Initial, message);
 
         Assert.True(state.Outcome!.Value.TimedOut);
         Assert.False(state.Outcome.Value.WasStopped);

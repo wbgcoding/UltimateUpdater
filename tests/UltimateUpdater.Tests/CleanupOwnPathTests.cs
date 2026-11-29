@@ -1,5 +1,4 @@
 using System.IO;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
@@ -83,6 +82,19 @@ public class CleanupOwnPathTests : IDisposable
 
         Assert.True(CleanupSafety.IsOwnPath(Path.Combine(_temp, ".net", "App", "abc")));
         Assert.True(CleanupSafety.IsOwnPath(Path.Combine(_temp, "UltimateUpdater")));
+    }
+
+    [Fact]
+    public void The_extraction_folder_is_protected_under_every_temp_spelling_given()
+    {
+        var first = Path.Combine(_temp, "wu-ownpath-a-" + Guid.NewGuid());
+        var second = Path.Combine(_temp, "wu-ownpath-b-" + Guid.NewGuid());
+
+        CleanupSafety.OwnPathsOverrideForTest.Value = CleanupSafety.BuildOwnPaths(null, null, [first, second], []);
+
+        Assert.True(CleanupSafety.IsOwnPath(Path.Combine(first, ".net", "App")));
+        Assert.True(CleanupSafety.IsOwnPath(Path.Combine(second, ".net", "App")));
+        Assert.True(CleanupSafety.IsOwnPath(Path.Combine(second, "UltimateUpdater")));
     }
 
     [Fact]

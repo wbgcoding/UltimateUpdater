@@ -3,10 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
-using UltimateUpdater.ViewModels;
-using UltimateUpdater.Views;
 using Wpf.Ui.Appearance;
 
 namespace UltimateUpdater.Tests;
@@ -18,6 +15,7 @@ namespace UltimateUpdater.Tests;
 /// collapsed and the page back at its closed height, and that the About card shows the app logo.
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class SettingsExpanderTests : IDisposable
 {
     public SettingsExpanderTests()

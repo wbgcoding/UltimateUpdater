@@ -34,7 +34,8 @@ public enum SelfUpdatePhase { Downloading, Verifying }
 /// declined the elevation prompt (the verified file is kept for a second try), or it failed.</summary>
 public enum SelfUpdateApplyResult { Started, Declined, Failed }
 
-/// <summary>One progress reading; <see cref="Total"/> is null when the server did not say how big the file is.</summary>
+/// <summary>One progress reading; <see cref="Total"/> is null when the server did not say how big the file
+/// is.</summary>
 public readonly record struct SelfUpdateProgress(SelfUpdatePhase Phase, long Read = 0, long? Total = null);
 
 public sealed record SelfUpdateDownloadResult(SelfUpdateDownloadOutcome Outcome, string? Path = null);
@@ -56,11 +57,9 @@ public sealed partial class SelfUpdateService
     private const long MaxAssetBytes = 300L * 1024 * 1024;
 
     /// <summary>
-    /// The shared client runs without a timeout on purpose; its 100 second default also covers reading
-    /// the response body, and these artifacts are well over 100 MB, so every download died part-way
-    /// through. That left the OPERATIONS unbounded instead: a check that never answers hung for the rest
-    /// of the process's life, holding whatever the caller passed. Each operation now carries its
-    /// own deadline: seconds for the small JSON check, generous but finite for the download.
+    /// The shared client has no timeout on purpose: its 100 second default also covers reading the body,
+    /// and these artifacts are well over 100 MB. Each operation carries its own deadline instead: seconds
+    /// for the small JSON check, generous but finite for the download.
     /// </summary>
     private static readonly TimeSpan CheckTimeout = ExternalCallTimeouts.Long;
 
@@ -85,6 +84,11 @@ public sealed partial class SelfUpdateService
     /// <summary>Holds the verified artifact open so it cannot be swapped before it is executed.</summary>
     private FileStream? _verified;
 
+    /// <summary>The pin of a Setup that was started and may still run from its file. Kept apart from
+    /// <see cref="_verified"/> so a later download (a cancelled quit lets the user click Install again)
+    /// cannot release it and let the file be replaced under the running Setup.</summary>
+    private FileStream? _handedOverSetup;
+
     /// <summary>The digest the verified artifact actually hashed to; see <see cref="ApplyPortable"/>.</summary>
     private string? _verifiedDigest;
 
@@ -99,18 +103,27 @@ public sealed partial class SelfUpdateService
     /// <summary>The key releases must be signed with; a test passes its own so no real key is ever needed.</summary>
     private readonly string _publicKeyPem;
 
-    /// <summary>Whether this copy was set up by the installer; decides which asset it may take. A test passes its own.</summary>
+    /// <summary>Whether this copy was set up by the installer; decides which asset it may take. A test passes its
+    /// own.</summary>
     private readonly Func<bool> _isInstalled;
 
-    /// <summary>Starts the installer for an installed copy; a test replaces it so no process is ever launched.</summary>
+    /// <summary>Starts the installer for an installed copy; a test replaces it so no process is ever
+    /// launched.</summary>
     private readonly Func<ProcessStartInfo, Process?> _startSetup;
+
+    /// <summary>The app's logs folder, whose <c>setup</c> subfolder takes the install log of the Setup this
+    /// service starts; null means no log. A test that replaces the Setup start never writes to the real
+    /// folder.</summary>
+    private readonly Func<string?> _setupLogsDirectory;
 
     public SelfUpdateService(
         HttpClient httpClient, LoggingService logging, IUpdateChannel channel, Func<string?>? currentImagePath = null,
-        string? publicKeyPem = null, Func<bool>? isInstalled = null, Func<ProcessStartInfo, Process?>? startSetup = null)
+        string? publicKeyPem = null, Func<bool>? isInstalled = null, Func<ProcessStartInfo, Process?>? startSetup = null,
+        string? setupLogsDirectory = null)
     {
         _isInstalled = isInstalled ?? (() => AppPaths.IsInstalled);
         _startSetup = startSetup ?? Process.Start;
+        _setupLogsDirectory = () => setupLogsDirectory ?? (startSetup is null ? AppPaths.LogsDirectory : null);
         _httpClient = httpClient;
         _logging = logging;
         _channel = channel;
@@ -119,9 +132,8 @@ public sealed partial class SelfUpdateService
     }
 
     /// <summary>
-    /// The running version INCLUDING a prerelease suffix ("0.4.0-beta.1"). The assembly version cannot carry
-    /// one, so a beta build read as "0.4.0": it was never offered the next beta, nor 0.4.0 itself (equal),
-    /// until 0.4.1. The csproj sets InformationalVersion to $(Version) without the commit hash.
+    /// The running version including a prerelease suffix ("0.4.0-beta.1"), which the assembly version cannot
+    /// carry. The csproj sets InformationalVersion to $(Version) without the commit hash.
     /// </summary>
     public static string CurrentVersion { get; } = ReadCurrentVersion();
 
@@ -255,8 +267,8 @@ public sealed partial class SelfUpdateService
             // The artifact signature covers bytes only, so the name decides what Apply does with them: a signed
             // portable exe renamed to a Setup name would otherwise be started elevated as an installer. Only the
             // exact name for this install kind is taken.
-            var expectedName = ExpectedAssetName(_isInstalled(), update.Version);
-            if (!string.Equals(update.Asset.Name, expectedName, StringComparison.Ordinal))
+            var acceptedNames = AcceptedAssetNames(_isInstalled(), update.Version);
+            if (!acceptedNames.Contains(update.Asset.Name, StringComparer.Ordinal))
             {
                 _logging.EventFailed(ActivityLog.SelfUpdate, $"'{update.Asset.Name}' is not the artifact this install takes; refusing the update");
                 return new SelfUpdateDownloadResult(SelfUpdateDownloadOutcome.SignatureInvalid);
@@ -354,7 +366,7 @@ public sealed partial class SelfUpdateService
             }
 
             // Second opinion from the installed antivirus, on the file the checksum just proved is the one
-            // the release published (opt-out, and fail-open: no scanner never blocks an update). A
+            // the release published (opt-in, off by default, and fail-open: no scanner never blocks an update). A
             // detection here means the published artifact itself is bad; refuse it (the finally releases the
             // handle and removes the file) so nothing unverified stays on disk.
             var scan = await new Security.MalwareScanner(_logging).ScanFileAsync(targetPath, cancellationToken);
@@ -404,9 +416,17 @@ public sealed partial class SelfUpdateService
             target.Report(new SelfUpdateProgress(SelfUpdatePhase.Downloading, value.Read, value.Total));
     }
 
-    /// <summary>Gives up a verified download that will not be started: drops the pin and removes the staged file.</summary>
+    /// <summary>Gives up a verified download that will not be started: drops the pin and removes the staged
+    /// file.</summary>
     internal void DiscardVerified(string path)
     {
+        if (_handedOverSetup is not null
+            && string.Equals(_handedOverSetup.Name, path, StringComparison.OrdinalIgnoreCase))
+        {
+            _handedOverSetup.Dispose();
+            _handedOverSetup = null;
+        }
+
         ReleaseVerified();
         TryDeleteStaged(path);
     }
@@ -486,16 +506,17 @@ public sealed partial class SelfUpdateService
     /// <summary>
     /// How the verified setup is started. For an all-users install it is started elevated right here, while
     /// the verified file is still pinned, so Setup never has to start its own file again by path to get
-    /// elevation. A per-user install needs no elevation and starts as before.
+    /// elevation. A per-user install needs no elevation.
     /// </summary>
-    internal static ProcessStartInfo BuildSetupStartInfo(string verifiedPath, bool machineScope)
+    internal static ProcessStartInfo BuildSetupStartInfo(string verifiedPath, bool machineScope, string? setupLogPath = null)
     {
         var info = new ProcessStartInfo { UseShellExecute = true };
-        ConfigureSetupStartInfo(info, verifiedPath, machineScope);
+        ConfigureSetupStartInfo(info, verifiedPath, machineScope, setupLogPath);
         return info;
     }
 
-    private static void ConfigureSetupStartInfo(ProcessStartInfo info, string verifiedPath, bool machineScope)
+    private static void ConfigureSetupStartInfo(
+        ProcessStartInfo info, string verifiedPath, bool machineScope, string? setupLogPath)
     {
         info.FileName = verifiedPath;
         // SILENT, not VERYSILENT: Setup shows its own progress window, so the seconds after this app has
@@ -505,6 +526,13 @@ public sealed partial class SelfUpdateService
         // reliably, so it is asked for explicitly. FROMAPP tells Setup the app itself started it, which is the
         // only run that may close a busy app without asking.
         info.Arguments = "/SILENT /SUPPRESSMSGBOXES /NORESTART /FORCECLOSEAPPLICATIONS /RELAUNCH=1 /FROMAPP";
+        // /LOG: a silent update that fails would otherwise leave no trace at all. The path is built here, never
+        // taken from outside, and a path that cannot be quoted safely just means no log. Not for the elevated
+        // Setup: it would create and overwrite that file as administrator inside a folder this user owns, where
+        // a junction put in its place could redirect the write. It logs to its own default (SetupLogging=yes)
+        // in the temp folder of the elevated context.
+        if (!machineScope && SetupLog.Argument(setupLogPath) is { } logArgument)
+            info.Arguments += " " + logArgument;
         // The elevated Setup runs from a staging folder under %TEMP%, which any process of this user can write
         // to. That is acceptable because the folder is fresh, randomly named and holds only the pinned,
         // signature-verified file, and because Inno Setup 6 protects its Setup against DLL preloading (6.3
@@ -512,6 +540,32 @@ public sealed partial class SelfUpdateService
         // Nothing else is trusted to be in that folder.
         if (machineScope)
             info.Verb = "runas";
+    }
+
+    /// <summary>Makes room for this Setup's install log and returns its path; null when logging is off, the
+    /// Setup runs elevated (<paramref name="machineScope"/>: it logs to its own default) or the folder cannot be
+    /// made, which never stops the update. The folder must exist before Setup starts: Setup exits with an error
+    /// and no log when the folder of <c>/LOG</c> is missing.</summary>
+    internal string? PrepareSetupLog(bool machineScope)
+    {
+        if (machineScope)
+            return null;
+
+        try
+        {
+            var logs = _setupLogsDirectory();
+            if (logs is null)
+                return null;
+
+            Directory.CreateDirectory(SetupLog.FolderFor(logs));
+            SetupLog.Prune(logs, SetupLog.KeepCount - 1);
+            return SetupLog.PathFor(logs, DateTime.Now);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            _logging.Warn($"Self-update: the install log folder is not available: {ex.Message}");
+            return null;
+        }
     }
 
     /// <summary>
@@ -552,7 +606,7 @@ public sealed partial class SelfUpdateService
                 try
                 {
                     var setupInfo = new ProcessStartInfo { UseShellExecute = true };
-                    ConfigureSetupStartInfo(setupInfo, verifiedPath, machineScope);
+                    ConfigureSetupStartInfo(setupInfo, verifiedPath, machineScope, PrepareSetupLog(machineScope));
                     _startSetup(setupInfo)?.Dispose();
                 }
                 catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == ErrorCancelled)
@@ -596,6 +650,9 @@ public sealed partial class SelfUpdateService
                 // Setup is already running (elevated for an all-users install, so it never starts its own
                 // file again by path) and keeps running from this file after we return, so the pin is kept
                 // until this process exits and the file is neither released nor deleted here.
+                _handedOverSetup?.Dispose();
+                _handedOverSetup = _verified;
+                _verified = null;
                 _verifiedDigest = null;
                 _verifiedVersion = null;
             }
@@ -847,19 +904,37 @@ public sealed partial class SelfUpdateService
     /// </summary>
     private const string PortableAssetName = "UltimateUpdater.exe";
 
-    private ReleaseAsset? SelectAssetForThisMachine(ReleaseInfo release)
+    internal ReleaseAsset? SelectAssetForThisMachine(ReleaseInfo release)
     {
         // Installed builds take the installer, portable builds the fixed-name portable exe. ONE installer
         // carries both architectures and picks at install time, so its name has no architecture in it. The
         // portable download is x64-only; an ARM64 machine running a portable copy is not a supported shape,
-        // ARM64 users take the installer.
-        var expected = ExpectedAssetName(_isInstalled(), release.Version);
-        return release.Assets.FirstOrDefault(a => string.Equals(a.Name, expected, StringComparison.Ordinal));
+        // ARM64 users take the installer. The names are tried in order, so the current name wins and the
+        // old one is only a fallback for a release that carries nothing else.
+        foreach (var name in AcceptedAssetNames(_isInstalled(), release.Version))
+        {
+            var asset = release.Assets.FirstOrDefault(a => string.Equals(a.Name, name, StringComparison.Ordinal));
+            if (asset is not null)
+                return asset;
+        }
+
+        return null;
     }
 
-    /// <summary>The one asset name this install kind may take for <paramref name="version"/>.</summary>
+    /// <summary>The asset name this install kind prefers for <paramref name="version"/>.</summary>
     internal static string ExpectedAssetName(bool installed, string version) =>
-        installed ? $"Setup-UltimateUpdater-{version}.exe" : PortableAssetName;
+        installed ? $"UltimateUpdater-Setup-{version}.exe" : PortableAssetName;
+
+    /// <summary>
+    /// Every asset name this install kind may take for <paramref name="version"/>, preferred first. The
+    /// installer used to be called "Setup-UltimateUpdater-&lt;version&gt;.exe" and releases still ship a
+    /// byte-identical copy under that name for the installed copies that look for it; the exact name is
+    /// still required, never a pattern.
+    /// </summary>
+    internal static IReadOnlyList<string> AcceptedAssetNames(bool installed, string version) =>
+        installed
+            ? [ExpectedAssetName(true, version), $"Setup-UltimateUpdater-{version}.exe"]
+            : [PortableAssetName];
 
     private static string ChooseUrl(ReleaseAsset asset) =>
         string.IsNullOrEmpty(asset.DownloadUrl) ? asset.ApiUrl : asset.DownloadUrl;

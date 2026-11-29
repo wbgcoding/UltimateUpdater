@@ -2,9 +2,7 @@ using System.IO;
 using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
-using UltimateUpdater.ViewModels;
 
 namespace UltimateUpdater.Tests;
 
@@ -13,6 +11,7 @@ namespace UltimateUpdater.Tests;
 /// gone before it dropped counts once, not twice, in the run total.
 /// </summary>
 [Collection("UiLanguage")]
+[Trait("Layer", "UI")]
 public class CleanupHelperFallbackTests
 {
     /// <summary>The local pass: reports a live figure, then returns its own outcome (or throws).</summary>
@@ -167,5 +166,7 @@ public class CleanupHelperFallbackTests
 
         Assert.Equal(CleanupTargetState.Skipped, item.RunState);
         Assert.Equal(0, viewModel.FreedBytes);
+        Assert.Equal("CleanupTargetFailed", item.SkipReason?.Key);
+        Assert.Equal(item.SkipReason!.Text, item.DetailText);
     }
 }

@@ -1,6 +1,5 @@
 using System.Net.Http;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -87,6 +86,53 @@ public class GitHubReleaseSourceTests
         Assert.Empty(items);
     }
 
+    /// <summary>A scan after the first asks "changed since?" with the stored ETag; the 304 that answers it
+    /// costs no rate-limit budget and still yields the same row from the stored release.</summary>
+    [Fact]
+    public async Task A_second_scan_sends_the_stored_etag_and_reuses_the_answer_on_a_304()
+    {
+        var handler = new ETagHandler();
+        using var httpClient = new HttpClient(handler);
+        var source = new GitHubReleaseSource(new LoggingService(), httpClient, ThingRegistry(), []);
+
+        var first = await ScanAsync(source);
+        var second = await ScanAsync(source);
+
+        Assert.Single(first);
+        Assert.Single(second);
+        Assert.Equal("2.0", second[0].AvailableVersion);
+        Assert.Equal([null, "\"x\""], handler.IfNoneMatchSeen);
+    }
+
+    private static async Task<List<UpdateItem>> ScanAsync(GitHubReleaseSource source)
+    {
+        var items = new List<UpdateItem>();
+        await foreach (var item in source.ScanAsync(CancellationToken.None))
+            items.Add(item);
+        return items;
+    }
+
+    private sealed class ETagHandler : HttpMessageHandler
+    {
+        public List<string?> IfNoneMatchSeen { get; } = [];
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            var sent = request.Headers.TryGetValues("If-None-Match", out var values) ? values.Single() : null;
+            IfNoneMatchSeen.Add(sent);
+
+            if (sent == "\"x\"")
+                return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.NotModified));
+
+            var response = new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new StringContent("{\"tag_name\":\"2.0\",\"html_url\":\"https://github.com/someone/thing/releases/tag/2.0\"}"),
+            };
+            response.Headers.ETag = new System.Net.Http.Headers.EntityTagHeaderValue("\"x\"");
+            return Task.FromResult(response);
+        }
+    }
+
     private static FakeRegistry ThingRegistry() => new FakeRegistry()
         .Set(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\thing", "DisplayName", "Thing")
         .Set(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\thing", "DisplayVersion", "1.0")
@@ -127,6 +173,34 @@ public class GitHubReleaseSourceTests
 
         Assert.Empty(items);
         Assert.False(handler.WasCalled, "a winget-owned install location must be filtered out before any HTTP call is made");
+    }
+
+    /// <summary>An entry with an empty DisplayIcon and its real location only in UninstallString must still be
+    /// recognised as package-manager owned.</summary>
+    [Fact]
+    public async Task An_empty_display_icon_falls_back_to_the_uninstall_string_for_the_ownership_check()
+    {
+        var wingetExe = System.IO.Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "WinGet", "Packages", "jdx.mise_x64", "mise.exe");
+
+        var key = @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\mise";
+        var registry = new FakeRegistry()
+            .Set(key, "DisplayName", "mise-en-place")
+            .Set(key, "DisplayVersion", "2026.7.12")
+            .Set(key, "URLInfoAbout", "https://github.com/jdx/mise")
+            .Set(key, "DisplayIcon", "")
+            .Set(key, "UninstallString", "\"" + wingetExe + "\" uninstall");
+
+        var handler = new ThrowingHandler();
+        using var httpClient = new HttpClient(handler);
+        var source = new GitHubReleaseSource(new LoggingService(), httpClient, registry, []);
+
+        var items = new List<UpdateItem>();
+        await foreach (var item in source.ScanAsync(CancellationToken.None))
+            items.Add(item);
+
+        Assert.Empty(items);
+        Assert.False(handler.WasCalled, "the uninstall string places this under winget's store, so no lookup may happen");
     }
 
     private sealed class ThrowingHandler : HttpMessageHandler

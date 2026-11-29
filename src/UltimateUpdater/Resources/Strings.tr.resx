@@ -257,6 +257,9 @@
   <data name="HistoryCopied" xml:space="preserve">
     <value>{0} kayıt kopyalandı</value>
   </data>
+  <data name="HistoryCopiedOne" xml:space="preserve">
+    <value>{0} kayıt kopyalandı</value>
+  </data>
   <data name="HistoryCopyColumnFrom" xml:space="preserve">
     <value>Eski</value>
   </data>
@@ -431,6 +434,9 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="UninstallBlockedByActivity" xml:space="preserve">
     <value>Şu anda kaldırma yapılamıyor: bir yükleme devam ediyor. Tamamlandıktan sonra tekrar deneyin.</value>
+  </data>
+  <data name="ReinstallBlockedByActivity" xml:space="preserve">
+    <value>Şu anda yeniden yükleme yapılamıyor: bir yükleme devam ediyor. Tamamlandıktan sonra tekrar deneyin.</value>
   </data>
   <data name="RowDowngrade" xml:space="preserve">
     <value>{0} sürümüne dön</value>
@@ -772,6 +778,9 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Ultimate Updater'ın kapatılması gerekiyor. Ayrıntılar günlük klasöründe:
 {0}</value>
   </data>
+  <data name="FatalErrorOpenLogFolder" xml:space="preserve">
+    <value>Günlük klasörünü aç</value>
+  </data>
   <data name="InstallFailed" xml:space="preserve">
     <value>Güncelleme başarısız oldu. Nedeni için ayrıntıları açın.</value>
   </data>
@@ -784,6 +793,9 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="HeadlineUpdatesOne" xml:space="preserve">
     <value>{0} güncelleme mevcut</value>
   </data>
+  <data name="HeadlineCritical" xml:space="preserve">
+    <value>{0} kritik</value>
+  </data>
   <data name="NotifyFoundOne" xml:space="preserve">
     <value>{0} güncelleme mevcut</value>
   </data>
@@ -792,6 +804,9 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>Bu kaynak kontrol edilemedi. Nedeni için ayrıntıları açın.</value>
+  </data>
+  <data name="ScanSourceStillBusy" xml:space="preserve">
+    <value>Önceki kontrol hâlâ sürüyor.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>Bekleniyor…</value>
@@ -1762,6 +1777,12 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="InstallErrorWuHresult80240022Now" xml:space="preserve">
     <value>Daha sonra tekrar denemek genellikle yardımcı olur.</value>
   </data>
+  <data name="InstallErrorWuHresult800704C7What" xml:space="preserve">
+    <value>Windows bu güncelleştirmenin yüklenmesini iptal etti.</value>
+  </data>
+  <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
+    <value>Bu genellikle Windows Update aynı anda kendi yüklemesini yaparken veya bilgisayar kapanırken olur. Daha sonra tekrar deneyin; Windows güncelleştirmeyi zaten yüklediyse satır bir sonraki taramada kaybolur.</value>
+  </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Windows Update'in kendi hizmeti bu uygulamanın beklediği şekilde yanıt vermedi.</value>
   </data>
@@ -1876,6 +1897,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="InstallSpaceUnknown" xml:space="preserve">
     <value>{0} paket boyut bildirmiyor.</value>
   </data>
+  <data name="InstallSpaceUnknownOne" xml:space="preserve">
+    <value>{0} paket boyut bildirmiyor.</value>
+  </data>
   <data name="InstallSpaceOpenCleanup" xml:space="preserve">
     <value>Temizliği aç</value>
   </data>
@@ -1975,6 +1999,15 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupPipLeftoversConsequence" xml:space="preserve">
     <value>pip artık bunlar hakkında uyarmaz; bu bilgisayarda başka hiçbir şey bu klasörleri kullanmaz.</value>
   </data>
+  <data name="CleanupLeftoverInstalls" xml:space="preserve">
+    <value>Kaldırılan programların artıkları</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDesc" xml:space="preserve">
+    <value>AppData, ProgramData ve Program Files içindeki, artık kurulu olmayan programların klasörleri. Bu bilgisayarda hiçbir şeyin başvurmadığı ve altı aydır dokunulmamış klasörler, boyutları ve son kullanım tarihleriyle listelenir. Sizin yerinize hiçbir şey işaretlenmez.</value>
+  </data>
+  <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
+    <value>İşaretlediğiniz klasörler Geri Dönüşüm Kutusu'na taşınır, böylece geri yükleyebilirsiniz. O programın ayarları ve kayıtlı verileri artık programın beklediği yerde olmaz.</value>
+  </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Eski Python sürümleri</value>
   </data>
@@ -1985,6 +2018,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Bu sürümü hâlâ kullanan programlar ve betikler artık çalışmaz. İçindeki yüklü paketler de onunla birlikte kaldırılır.</value>
   </data>
   <data name="CleanupOldPythonVersionDetail" xml:space="preserve">
+    <value>{0} ({1} paket)</value>
+  </data>
+  <data name="CleanupOldPythonVersionDetailOne" xml:space="preserve">
     <value>{0} ({1} paket)</value>
   </data>
   <data name="CleanupDriverInstalledDate" xml:space="preserve">
@@ -2113,8 +2149,14 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>Yoksayılan {0} güncellemenin tümü yeniden gösterilsin mi?</value>
   </data>
+  <data name="IgnoreListRemoveAllHeadlineOne" xml:space="preserve">
+    <value>Yoksayılan güncelleme yeniden gösterilsin mi?</value>
+  </data>
   <data name="IgnoreListRemoveAllBody" xml:space="preserve">
     <value>Bir sonraki denetimde güncelleme listesine geri dönerler.</value>
+  </data>
+  <data name="IgnoreListRemoveAllBodyOne" xml:space="preserve">
+    <value>Bir sonraki denetimde güncelleme listesine geri döner.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
     <value>Hiçbir kaynak denetlenemedi</value>
@@ -2195,7 +2237,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Temizlik durduruldu</value>
   </data>
   <data name="ToolbarCleanupRunning" xml:space="preserve">
-    <value>Temizle %{0}</value>
+    <value>Temizleniyor %{0}</value>
   </data>
   <data name="SelfUpdatePhaseDownloading" xml:space="preserve">
     <value>İndiriliyor… {0} %</value>
@@ -2347,6 +2389,12 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="WingetShortIdNote" xml:space="preserve">
     <value>Bazı winget güncellemeleri listelenemedi.</value>
   </data>
+  <data name="WindowsUpdateRestartPendingNoteOne" xml:space="preserve">
+    <value>Yüklenen 1 güncelleme yeniden başlatmayı bekliyor.</value>
+  </data>
+  <data name="WindowsUpdateRestartPendingNote" xml:space="preserve">
+    <value>Yüklenen {0} güncelleme yeniden başlatmayı bekliyor.</value>
+  </data>
   <data name="WingetBootstrapDone" xml:space="preserve">
     <value>winget yüklendi.</value>
   </data>
@@ -2409,5 +2457,413 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="FilterShowManual" xml:space="preserve">
     <value>Elle açılacak girişleri göster</value>
+  </data>
+  <data name="SettingsAutoUpdateCheck" xml:space="preserve">
+    <value>Yeni sürümleri otomatik olarak ara</value>
+  </data>
+  <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
+    <value>Başlangıçta ve her aralıklı taramada GitHub'a sorar.</value>
+  </data>
+  <data name="UninstallNotRemovable" xml:space="preserve">
+    <value>Bu program otomatik olarak kaldırılamıyor. Windows Ayarları'nda Uygulamalar bölümünden kaldırın.</value>
+  </data>
+  <data name="UninstallRefusedUntrusted" xml:space="preserve">
+    <value>Kaldırıcısı korumasız bir klasörde olduğu için yönetici haklarıyla çalıştırılmaz. Windows Ayarları'nda Uygulamalar bölümünden kaldırın.</value>
+  </data>
+  <data name="UninstallStillPresent" xml:space="preserve">
+    <value>Kaldırıcı tamamlandı ancak program hâlâ yüklü.</value>
+  </data>
+  <data name="UninstallWaitedForInput" xml:space="preserve">
+    <value>Kaldırıcı bir girdi bekliyordu ve durduruldu. Bunun yerine Programlar ve Özellikler'den çalıştırın.</value>
+  </data>
+  <data name="UninstallCancelled" xml:space="preserve">
+    <value>Kaldırma işlemi iptal edildi.</value>
+  </data>
+  <data name="UninstallBusy" xml:space="preserve">
+    <value>Başka bir yükleme çalışıyor. Bitince yeniden deneyin.</value>
+  </data>
+  <data name="UninstallBlockedByPolicy" xml:space="preserve">
+    <value>Bu bilgisayardaki bir ilke kaldırmayı engelliyor.</value>
+  </data>
+  <data name="UninstallErrorCode" xml:space="preserve">
+    <value>Kaldırıcı bir hata bildirdi (kod {0}).</value>
+  </data>
+  <data name="UninstallCouldNotStart" xml:space="preserve">
+    <value>Kaldırıcı başlatılamadı.</value>
+  </data>
+  <data name="UninstallNeedsRestart" xml:space="preserve">
+    <value>Kaldırıldı. Tamamlamak için Windows'u yeniden başlatın.</value>
+  </data>
+  <data name="UninstallNotStarted" xml:space="preserve">
+    <value>Başlatılmadı.</value>
+  </data>
+  <data name="UninstallRiskOwn" xml:space="preserve">
+    <value>Bu uygulama; Windows Ayarları'ndan kaldırın.</value>
+  </data>
+  <data name="UninstallRiskDriver" xml:space="preserve">
+    <value>Sürücü: kaldırmak bir aygıtı devre dışı bırakabilir.</value>
+  </data>
+  <data name="UninstallRiskUpdate" xml:space="preserve">
+    <value>Windows güncelleştirmesi: kaldırmak güvenlik açıklarını yeniden açabilir.</value>
+  </data>
+  <data name="UninstallRiskPackageManagerItself" xml:space="preserve">
+    <value>Paket yöneticisinin kendisini kaldırır.</value>
+  </data>
+  <data name="UninstallRiskAccessibility" xml:space="preserve">
+    <value>Erişilebilirlik yazılımı: biri bu bilgisayarı kullanmak için ona bağımlı olabilir.</value>
+  </data>
+  <data name="UninstallRiskDataLoss" xml:space="preserve">
+    <value>Kaldırmak, içinde saklanan verileri de siler (oyunlar, kayıtlar, sanal diskler veya kapsayıcılar).</value>
+  </data>
+  <data name="UninstallRiskSecurity" xml:space="preserve">
+    <value>Güvenlik veya şifreleme yazılımı: bilgisayar korumasız kalabilir veya şifrelenmiş veriler okunamaz hale gelebilir.</value>
+  </data>
+  <data name="UninstallRiskCompanyAccess" xml:space="preserve">
+    <value>Şirket yönetimi veya ağ erişimi: bilgisayar şirket bağlantısını veya korumasını kaybedebilir.</value>
+  </data>
+  <data name="UninstallRiskRuntime" xml:space="preserve">
+    <value>Paylaşılan çalışma zamanı: diğer programlar çalışmayabilir.</value>
+  </data>
+  <data name="UninstallRiskHardware" xml:space="preserve">
+    <value>Donanım bileşeni: bir aygıt veya önemli bir işlev çalışmayabilir.</value>
+  </data>
+  <data name="UninstallRiskVirtualization" xml:space="preserve">
+    <value>Sanallaştırma: sanal makineler başlamaz ve ağ bağdaştırıcıları kaldırılır.</value>
+  </data>
+  <data name="UninstallRiskMicrosoft" xml:space="preserve">
+    <value>Microsoft'un Windows bileşeni: Windows veya diğer programlar ona bağlı olabilir.</value>
+  </data>
+  <data name="UninstallRiskRemote" xml:space="preserve">
+    <value>Uzaktan erişim veya VPN: onun üzerinden bir uzak oturum veya ağ bağlantısı kesilir.</value>
+  </data>
+  <data name="UninstallRiskSync" xml:space="preserve">
+    <value>Yedekleme veya eşitleme: yedeklemeler durur ve yalnızca çevrimiçi tutulan dosyalar bu bilgisayarda açılmaz.</value>
+  </data>
+  <data name="UninstallRiskGamePlatform" xml:space="preserve">
+    <value>Oyun platformu veya hile önleme: ona bağlı oyunlar başlamaz.</value>
+  </data>
+  <data name="UninstallRiskInputMethod" xml:space="preserve">
+    <value>Giriş yöntemi veya klavye düzeni: o dilde veya düzende yazmak artık çalışmaz.</value>
+  </data>
+  <data name="UninstallRiskDevRuntime" xml:space="preserve">
+    <value>Programlama çalışma zamanı: üzerine kurulu araçlar ve programlar çalışmaz.</value>
+  </data>
+  <data name="UninstallRiskOemTool" xml:space="preserve">
+    <value>Üretici aracı: sürücüleri, bellenimi veya özel tuşları yönetiyor olabilir.</value>
+  </data>
+  <data name="UninstallRiskNeededByOthers" xml:space="preserve">
+    <value>Yüklü diğer paketler buna ihtiyaç duyuyor.</value>
+  </data>
+  <data name="UninstallRiskStoreData" xml:space="preserve">
+    <value>Mağaza uygulaması: bu bilgisayardaki verileri de onunla birlikte silinir.</value>
+  </data>
+  <data name="UninstallRiskInteractive" xml:space="preserve">
+    <value>Kendi kaldırma programını gösterir; bu program sorular sorabilir.</value>
+  </data>
+  <data name="UninstallRiskUnknown" xml:space="preserve">
+    <value>Yayımcı bilinmiyor, tüm kullanıcılar için yüklenmiş.</value>
+  </data>
+  <data name="UninstallRiskIncomplete" xml:space="preserve">
+    <value>Değerlendirmek için yeterli bilgi yok.</value>
+  </data>
+  <data name="UninstallRiskOrdinary" xml:space="preserve">
+    <value>Bilinen bağımlılığı olmayan sıradan program.</value>
+  </data>
+  <data name="UninstallerTitle" xml:space="preserve">
+    <value>Programları kaldır</value>
+  </data>
+  <data name="ToolbarUninstallerLabel" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="UninstallerSearchPlaceholder" xml:space="preserve">
+    <value>Program ara…</value>
+  </data>
+  <data name="UninstallerSelectNone" xml:space="preserve">
+    <value>Seçimi kaldır</value>
+  </data>
+  <data name="UninstallerRefresh" xml:space="preserve">
+    <value>Yeniden tara</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Listeyi yeniden oku (F5)</value>
+  </data>
+  <data name="UninstallerSelectedCount" xml:space="preserve">
+    <value>{0} seçili</value>
+  </data>
+  <data name="UninstallerColName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="UninstallerColPublisher" xml:space="preserve">
+    <value>Yayımcı</value>
+  </data>
+  <data name="UninstallerColVersion" xml:space="preserve">
+    <value>Sürüm</value>
+  </data>
+  <data name="UninstallerColSize" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="UninstallerColInstalled" xml:space="preserve">
+    <value>Yüklendi</value>
+  </data>
+  <data name="UninstallerColRisk" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="UninstallerMethodSilent" xml:space="preserve">
+    <value>Sessiz</value>
+  </data>
+  <data name="UninstallerMethodOwnWindow" xml:space="preserve">
+    <value>Kendi penceresini gösterir</value>
+  </data>
+  <data name="UninstallerMethodCannot" xml:space="preserve">
+    <value>Otomatik olarak kaldırılamaz</value>
+  </data>
+  <data name="UninstallerSectionPrograms" xml:space="preserve">
+    <value>Programlar ve uygulamalar</value>
+  </data>
+  <data name="UninstallerSectionPackages" xml:space="preserve">
+    <value>Paket yöneticileri</value>
+  </data>
+  <data name="UninstallerSectionDrivers" xml:space="preserve">
+    <value>Sürücüler</value>
+  </data>
+  <data name="UninstallerSectionUpdates" xml:space="preserve">
+    <value>Windows güncelleştirmeleri</value>
+  </data>
+  <data name="UninstallerButton" xml:space="preserve">
+    <value>Seçilenleri kaldır</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Kaldırılamayan girdileri gizle ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Burada hiçbir şey kaldırılamıyor, bu yüzden filtre tüm girdileri gizliyor.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Yine de göster</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Diğer sekmelerde sonuç var:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>Artık yok veya kaldırılamıyor, bu yüzden seçimden çıkarıldı: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>Liste hâlâ denetleniyor; bittiğinde kaldırabilirsin.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Kaldır ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Gösterilen tüm girdileri seç (riskli olanlar hariç)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} seçili · {1}</value>
+  </data>
+  <data name="UninstallerConfirm" xml:space="preserve">
+    <value>{0} öğe kaldırılsın mı? Sessiz modu olmayan programlar kendi pencerelerini gösterir.</value>
+  </data>
+  <data name="UninstallerAcknowledge" xml:space="preserve">
+    <value>Bunların Windows'u veya diğer programları etkileyebileceğini anlıyorum.</value>
+  </data>
+  <data name="UninstallerLoading" xml:space="preserve">
+    <value>Yüklü programlar okunuyor…</value>
+  </data>
+  <data name="UninstallerPreviewNote" xml:space="preserve">
+    <value>{0} tarihli durum, güncelleniyor</value>
+  </data>
+  <data name="UninstallerEmpty" xml:space="preserve">
+    <value>Yüklü bir şey bulunamadı.</value>
+  </data>
+  <data name="UninstallerNoMatch" xml:space="preserve">
+    <value>Aramayla eşleşen program yok.</value>
+  </data>
+  <data name="UninstallerStop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="UninstallerStateWaiting" xml:space="preserve">
+    <value>Bekliyor</value>
+  </data>
+  <data name="UninstallerStateRunning" xml:space="preserve">
+    <value>Kaldırılıyor…</value>
+  </data>
+  <data name="UninstallerStateRemoved" xml:space="preserve">
+    <value>Kaldırıldı</value>
+  </data>
+  <data name="UninstallerStateFailed" xml:space="preserve">
+    <value>Başarısız</value>
+  </data>
+  <data name="UninstallerStateNeedsRestart" xml:space="preserve">
+    <value>Kaldırıldı, yeniden başlatma gerekli</value>
+  </data>
+  <data name="UninstallerStateNotStarted" xml:space="preserve">
+    <value>Başlatılmadı</value>
+  </data>
+  <data name="UninstallerSummary" xml:space="preserve">
+    <value>{0} kaldırıldı, {1} başarısız, {2} artık kaldırıldı</value>
+  </data>
+  <data name="UninstallerRemoveLeftovers" xml:space="preserve">
+    <value>Artıkları kaldır</value>
+  </data>
+  <data name="UninstallerLeftoversHeading" xml:space="preserve">
+    <value>Bulunan artıklar</value>
+  </data>
+  <data name="UninstallerLeftoversScanning" xml:space="preserve">
+    <value>Artıklar aranıyor…</value>
+  </data>
+  <data name="UninstallerLeftoverFolder" xml:space="preserve">
+    <value>Klasör</value>
+  </data>
+  <data name="UninstallerLeftoverRegistry" xml:space="preserve">
+    <value>Kayıt defteri anahtarı</value>
+  </data>
+  <data name="UninstallerLeftoverShortcut" xml:space="preserve">
+    <value>Kısayol</value>
+  </data>
+  <data name="SettingsUninstallBackup" xml:space="preserve">
+    <value>Kaldırmadan önce yedekleme</value>
+  </data>
+  <data name="SettingsUninstallBackupDesc" xml:space="preserve">
+    <value>Otomatik yalnızca yönetici hakları gerektiren programlar için.</value>
+  </data>
+  <data name="SettingsUninstallBackupAutomatic" xml:space="preserve">
+    <value>Otomatik (önerilen)</value>
+  </data>
+  <data name="SettingsUninstallBackupAlways" xml:space="preserve">
+    <value>Her zaman geri yükleme noktası oluştur</value>
+  </data>
+  <data name="SettingsUninstallBackupOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="UninstallerRestorePointReused" xml:space="preserve">
+    <value>{0} tarihli geri yükleme noktası kullanılıyor</value>
+  </data>
+  <data name="UninstallerRestorePointFailed" xml:space="preserve">
+    <value>Geri yükleme noktası oluşturulamadı. Yine de kaldırılsın mı?</value>
+  </data>
+  <data name="UninstallerRestorePointFailedButton" xml:space="preserve">
+    <value>Yine de kaldır</value>
+  </data>
+  <data name="UninstallerLeftoversRestorable" xml:space="preserve">
+    <value>Kaldırılan artıklar 14 gün boyunca geçmişten geri yüklenebilir.</value>
+  </data>
+  <data name="HistoryLeftoversRemoved" xml:space="preserve">
+    <value>Artıklar kaldırıldı</value>
+  </data>
+  <data name="HistoryRestoreLeftovers" xml:space="preserve">
+    <value>Artıkları geri yükle</value>
+  </data>
+  <data name="HistoryRestoreResult" xml:space="preserve">
+    <value>Geri yüklenen: {0}. Zaten var ve dokunulmadı: {1}. Başarısız: {2}.</value>
+  </data>
+  <data name="HistoryRestoreNothing" xml:space="preserve">
+    <value>Geri yüklenecek bir şey yok: artıklar zaten geri yüklendi veya artık saklanmıyor.</value>
+  </data>
+  <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
+    <value>Yönetici istemi reddedildiği veya başarısız olduğu için makine genelindeki öğeler geri yüklenmedi.</value>
+  </data>
+  <data name="HistoryRestoreFailed" xml:space="preserve">
+    <value>Artıklar geri yüklenemedi.</value>
+  </data>
+  <data name="UninstallerDriverInUse" xml:space="preserve">
+    <value>{0} tarafından kullanılıyor, burada kaldırılamaz.</value>
+  </data>
+  <data name="UninstallDriverKept" xml:space="preserve">
+    <value>Windows sürücü paketini kaldırmadı, bir aygıt hâlâ kullanıyor olabilir (kod {0}).</value>
+  </data>
+  <data name="UninstallerUpdateKept" xml:space="preserve">
+    <value>Windows bu güncelleştirmenin kaldırılmasına izin vermiyor</value>
+  </data>
+  <data name="UninstallerUpdateMayRefuse" xml:space="preserve">
+    <value>Windows bu güncelleştirmenin kaldırılmasını reddedebilir</value>
+  </data>
+  <data name="UninstallerSteamFolderEmpty" xml:space="preserve">
+    <value>Klasör boş, oyun büyük olasılıkla artık yüklü değil</value>
+  </data>
+  <data name="UninstallerUpdateCumulative" xml:space="preserve">
+    <value>Toplu güncelleştirme (derleme {0})</value>
+  </data>
+  <data name="UninstallerUpdateServicingStack" xml:space="preserve">
+    <value>Hizmet yığını güncelleştirmesi</value>
+  </data>
+  <data name="UninstallerUpdateDotNetRollup" xml:space="preserve">
+    <value>.NET Framework toplu güncelleştirmesi</value>
+  </data>
+  <data name="UninstallDismFailed" xml:space="preserve">
+    <value>Windows güncelleştirmeyi kaldıramadı (kod {0}).</value>
+  </data>
+  <data name="LabelValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="SubheadlineScanningWithSources" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HistoryCopyFailed" xml:space="preserve">
+    <value>Liste kopyalanamadı. Panoyu başka bir program kullanıyor olabilir.</value>
+  </data>
+  <data name="CleanupTargetFailed" xml:space="preserve">
+    <value>Başarısız, günlüğe bakın</value>
+  </data>
+  <data name="UninstallerLoadFailed" xml:space="preserve">
+    <value>Yüklü programlar okunamadı. Yeniden denemek için yeniden yükleyin.</value>
+  </data>
+  <data name="UninstallerLeftoversFailed" xml:space="preserve">
+    <value>Kalıntılar kaldırılamadı. Ayrıntılar günlükte.</value>
+  </data>
+  <data name="CleanupComponentCleanupConsequence" xml:space="preserve">
+    <value>Yerine geçilen bileşen sürümlerine artık geri dönülemez.</value>
+  </data>
+  <data name="CleanupComponentResetBaseConsequence" xml:space="preserve">
+    <value>Yüklü Windows güncellemeleri artık kaldırılamaz.</value>
+  </data>
+  <data name="SettingsParallelScansDesc" xml:space="preserve">
+    <value>Aynı anda kaç kaynağın denetlendiği. Daha fazlası daha hızlıdır ama işlemciyi ve ağı daha çok kullanır.</value>
+  </data>
+  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
+    <value>Son temizlik uzun zaman önce yapıldıysa ana pencerede bir hatırlatma gösterir.</value>
+  </data>
+  <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
+    <value>Bu girdiyi kaldırmanın otomatik bir yolu yok</value>
+  </data>
+  <data name="UninstallerEmptyHint" xml:space="preserve">
+    <value>Programlar, Mağaza uygulamaları, paketler, sürücüler ve güncellemeler bilgisayarda olur olmaz burada görünür.</value>
+  </data>
+  <data name="UninstallerNoMatchHint" xml:space="preserve">
+    <value>Başka bir ad veya yayımcı deneyin ya da her şeyi yeniden görmek için aramayı temizleyin.</value>
+  </data>
+  <data name="UninstallerSuggestTitle" xml:space="preserve">
+    <value>Öneriler</value>
+  </data>
+  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
+    <value>İki kez yüklenmiş ({0})</value>
+  </data>
+  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
+    <value>{0} kez yüklenmiş ({1})</value>
+  </data>
+  <data name="UninstallerSuggestEmpty" xml:space="preserve">
+    <value>Oyun dosyası olmayan kayıt</value>
+  </data>
+  <data name="UninstallerSuggestUnused" xml:space="preserve">
+    <value>{0} tarihinden beri kullanılmadı</value>
+  </data>
+  <data name="UninstallerSuggestSelect" xml:space="preserve">
+    <value>Seç</value>
+  </data>
+  <data name="UninstallerSuggestShow" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="UninstallerSuggestDismiss" xml:space="preserve">
+    <value>Gizle</value>
+  </data>
+  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
+    <value>{0} öğesini seç</value>
+  </data>
+  <data name="UninstallerSuggestShowFor" xml:space="preserve">
+    <value>{0} öğesini göster</value>
+  </data>
+  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
+    <value>{0} önerisini gizle</value>
   </data>
 </root>

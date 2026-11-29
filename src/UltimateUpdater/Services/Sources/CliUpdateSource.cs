@@ -10,15 +10,20 @@ namespace UltimateUpdater.Services.Sources;
 /// process aborted rather than reporting an error on purpose, most often a native runtime mismatch
 /// underneath a wrapper script (Android's sdkmanager.bat aborting under a Java
 /// runtime older than its cmdline-tools require). Kept distinct from the generic scan-failed exception
-/// so the pill's tooltip can name the likely cause instead of a bare exit code number.
+/// so the pill's tooltip can name the likely cause instead of a bare exit code number. The
+/// <see cref="Exception.Message"/> is English like every scan exception (it reaches the log);
+/// <see cref="LocalizedMessage"/> is the sentence shown to the user.
 /// </summary>
 public sealed class ExternalToolCrashedException(string toolPath, int exitCode)
-    : Exception(string.Format(
-        LocalizationService.Instance["ScanFailedToolCrashed"], toolPath, $"0x{unchecked((uint)exitCode):X8}"))
+    : Exception($"'{toolPath}' crashed (0x{unchecked((uint)exitCode):X8}) instead of reporting a normal error.")
 {
     public string ToolPath { get; } = toolPath;
 
     public int ExitCode { get; } = exitCode;
+
+    /// <summary>The explanation in the current UI language, including the likely cause.</summary>
+    public string LocalizedMessage() => string.Format(
+        LocalizationService.Instance["ScanFailedToolCrashed"], ToolPath, $"0x{unchecked((uint)ExitCode):X8}");
 }
 
 /// <summary>
@@ -112,7 +117,7 @@ public abstract class CliUpdateSource : IUpdateSource
     }
 
     /// <summary>
-    /// The executable this item's install/retry runs through: the source's own by default. A source
+    /// The executable this item's install, removal, retry and version re-check run through: the source's own by default. A source
     /// overrides this for the rare case where the SAFE way to run a command differs by item, e.g. pip
     /// upgrading itself must run through the interpreter (`python -m pip`) rather than through its own
     /// locked launcher file.
@@ -144,6 +149,49 @@ public abstract class CliUpdateSource : IUpdateSource
 
     public virtual bool CanUninstall(UpdateItem item) => UninstallArguments(item) is not null;
 
+    /// <summary>The command that lists every installed package (not only the outdated ones), or null when this manager has no such listing.</summary>
+    protected internal virtual IReadOnlyList<string>? ListInstalledArguments => null;
+
+    /// <summary>Reads the output of <see cref="ListInstalledArguments"/>; a line it cannot read is skipped.</summary>
+    protected internal virtual IReadOnlyList<InstalledPackage> ParseInstalledList(string stdout) => [];
+
+    /// <summary>True for a listing that ran although the exit code is not zero (npm exits 1 for a tree with a problem and still prints it).</summary>
+    protected internal virtual bool IsCompleteInstalledListing(ProcessResult result) => false;
+
+    /// <summary>
+    /// Implements <see cref="IUpdateSource.ListInstalledAsync"/> for every CLI source that names a listing command;
+    /// declared here so an override takes part in interface dispatch. A listing that failed or timed out throws, like
+    /// a scan: it must never look like a machine with nothing installed.
+    /// </summary>
+    public virtual async Task<IReadOnlyList<UpdateItem>> ListInstalledAsync(CancellationToken cancellationToken)
+    {
+        if (ListInstalledArguments is not { } arguments)
+            return [];
+
+        var run = await RunAsync(arguments, cancellationToken, ProcessEnvironment);
+        EnsureListCompleted(run);
+        return ToInstalledItems(ParseInstalledList(run.StandardOutput));
+    }
+
+    /// <summary>Like <see cref="EnsureScanCompleted"/> but strict: only exit code zero (or a listing the source vouches for) counts.</summary>
+    protected internal void EnsureListCompleted(ProcessResult result)
+    {
+        if (result.TimedOut)
+            throw new TimeoutException($"{Id}: listing timed out after {ScanTimeout.TotalSeconds:0} seconds.");
+
+        if (result.ExitCode == 0 || IsCompleteInstalledListing(result))
+            return;
+
+        if (ProcessExitCodes.IsCrash(result.ExitCode))
+            throw new ExternalToolCrashedException(Executable, result.ExitCode);
+
+        throw new InvalidOperationException($"{Id}: listing failed; '{Executable}' exited with code {result.ExitCode}.");
+    }
+
+    /// <summary>The items of a listing, shaped like the scan's own rows so <see cref="UninstallAsync"/> accepts them.</summary>
+    protected internal IReadOnlyList<UpdateItem> ToInstalledItems(IEnumerable<InstalledPackage> packages) =>
+        packages.Select(p => CreateItem(p.Id, p.Name, p.Version, null, requiredByOthers: p.RequiredByOthers)).ToList();
+
     /// <summary>
     /// Implements the interface's enrichment hook for every CLI source (default: nothing to add), so a
     /// subclass can simply <c>override</c> it. Declared here rather than left to the interface's own
@@ -170,7 +218,7 @@ public abstract class CliUpdateSource : IUpdateSource
 
         try
         {
-            var result = await ProcessRunner.RunAsync(Executable, arguments, ScanTimeout, cancellationToken);
+            var result = await ProcessRunner.RunAsync(ExecutableFor(item), arguments, ScanTimeout, cancellationToken);
             return result.TimedOut || result.ExitCode != 0 ? null : ParseInstalledVersion(result.StandardOutput, id);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -202,12 +250,13 @@ public abstract class CliUpdateSource : IUpdateSource
         progress.Report(new Models.InstallProgress { PercentComplete = 0, StatusText = item.Name });
 
         var result = await ProcessRunner.RunStreamingAsync(
-            Executable,
+            ExecutableFor(item),
             arguments,
             InstallTimeout,
             segment => ReportSegment(progress, item.Name, segment),
             cancellationToken,
-            ProcessEnvironment);
+            ProcessEnvironment,
+            stallWatch: StallWatchOptions.ForInstall);
 
         if (result.TimedOut)
             throw new InvalidOperationException($"{Id}: uninstall timed out for '{item.Id}'.");
@@ -238,7 +287,8 @@ public abstract class CliUpdateSource : IUpdateSource
     protected virtual bool IsRebootRequired(ProcessResult result) => false;
 
     protected UpdateItem CreateItem(
-        string id, string name, string? installed, string? available, IReadOnlyDictionary<string, string>? meta = null) => new()
+        string id, string name, string? installed, string? available, IReadOnlyDictionary<string, string>? meta = null,
+        bool? requiredByOthers = null) => new()
     {
         Id = id,
         SourceId = Id,
@@ -248,6 +298,7 @@ public abstract class CliUpdateSource : IUpdateSource
         AvailableVersion = available,
         IsCritical = SecurityRelevance.IsSecurityRelevant(id, name),
         Meta = meta ?? new Dictionary<string, string>(),
+        RequiredByOthers = requiredByOthers,
     };
 
     /// <summary>

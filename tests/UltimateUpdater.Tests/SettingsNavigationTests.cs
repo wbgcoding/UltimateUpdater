@@ -1,16 +1,14 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
-using UltimateUpdater.ViewModels;
-using UltimateUpdater.Views;
 
 namespace UltimateUpdater.Tests;
 
 /// <summary>The section list beside the settings page follows the scroll position; a click that
 /// scrolls nowhere must not leave it waiting for an arrival that never comes.</summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class SettingsNavigationTests
 {
     private static SettingsWindow CreateWindow()

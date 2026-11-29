@@ -2,13 +2,13 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
 
 /// <summary>The key-tree delete opens everything first and deletes through the held handles; these prove
 /// the two refusals (a link below, a child that appeared since) and the depth rule for the classes mount.</summary>
+[Trait("Layer", "Integration")]
 public class RegistryTreeDeleteTests : IDisposable
 {
     private const uint RegLinkType = 6;

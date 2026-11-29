@@ -1,0 +1,106 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+
+namespace UltimateUpdater.Views.Uninstall;
+
+/// <summary>The uninstaller window. Unowned and independent like the cleanup window (see MainViewModel.ShowUninstaller); deliberately no DismissOnDeactivate, so working in the main window leaves it open.</summary>
+public partial class UninstallerWindow
+{
+    private readonly UninstallerViewModel _viewModel;
+
+    public UninstallerWindow(UninstallerViewModel viewModel)
+    {
+        InitializeComponent();
+        WindowBackdropType = ThemeService.ActiveBackdrop;
+        DataContext = viewModel;
+        _viewModel = viewModel;
+
+        void OnLanguageChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => viewModel.RefreshText();
+        LocalizationService.Instance.PropertyChanged += OnLanguageChanged;
+        Closed += (_, _) => LocalizationService.Instance.PropertyChanged -= OnLanguageChanged;
+
+        Loaded += async (_, _) =>
+        {
+            try
+            {
+                if (viewModel.AllRows.Count == 0 && !viewModel.IsLoading)
+                    await viewModel.OpenAsync();
+            }
+            catch (Exception ex)
+            {
+                // OpenAsync already catches everything it can; this is the second line of defence, since an exception in an async void continuation takes the whole app down.
+                viewModel.Logging.Error("Uninstaller: the first list load faulted unexpectedly.", ex);
+            }
+        };
+
+        viewModel.RowsRevealRequested += OnRowsReveal;
+        Closed += (_, _) => viewModel.RowsRevealRequested -= OnRowsReveal;
+
+        DialogKeyboard.CloseOnEscape(this);
+        PreviewKeyDown += OnWindowKeyDown;
+    }
+
+    /// <summary>Ctrl+F puts the cursor in the search box, from anywhere in the window.</summary>
+    private void OnWindowKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            SearchBox.Focus();
+            SearchBox.SelectAll();
+            e.Handled = true;
+        }
+    }
+
+    /// <summary>A suggestion's button asked to see rows: the view model already switched to their tab; scroll the first one into view once the list has laid out.</summary>
+    private void OnRowsReveal(IReadOnlyList<UninstallRowViewModel> rows)
+    {
+        Dispatcher.InvokeAsync(
+            () =>
+            {
+                if (rows.FirstOrDefault(row => RowList.Items.Contains(row)) is { } first)
+                    RowList.ScrollIntoView(first);
+            },
+            System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <summary>
+    /// A left click anywhere on a row (the box, the name, the empty space) toggles its tick; Shift+click ticks the range
+    /// from the last click. Left unhandled, so the list still moves its keyboard focus to the row for Space.
+    /// </summary>
+    private void OnRowListMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.ListBox list || e.OriginalSource is not DependencyObject source)
+            return;
+
+        var item = ItemsControl.ContainerFromElement(list, source) as ListBoxItem;
+        if (item?.DataContext is not UninstallRowViewModel row)
+            return;
+
+        _viewModel.ClickRow(row, list.Items.OfType<UninstallRowViewModel>().ToList(), (Keyboard.Modifiers & ModifierKeys.Shift) != 0);
+    }
+
+    /// <summary>Space ticks or unticks the focused row; Ctrl+A works like the header box.</summary>
+    private void OnRowListKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.ListBox list)
+            return;
+
+        if (e.Key == Key.A && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            _viewModel.SelectAllCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
+
+        if (e.Key != Key.Space)
+            return;
+
+        var focused = (Keyboard.FocusedElement as FrameworkElement)?.DataContext as UninstallRowViewModel
+                      ?? list.SelectedItem as UninstallRowViewModel;
+        if (focused is not null)
+            _viewModel.ToggleRows([focused]);
+
+        e.Handled = true;
+    }
+}

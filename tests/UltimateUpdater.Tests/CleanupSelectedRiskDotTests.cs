@@ -3,10 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Wpf.Ui.Appearance;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
-using UltimateUpdater.ViewModels;
-using UltimateUpdater.Views;
 
 namespace UltimateUpdater.Tests;
 
@@ -15,6 +12,7 @@ namespace UltimateUpdater.Tests;
 /// among what is ticked underneath, live, and show nothing (never green) while that is Safe.
 /// </summary>
 [Collection("UiLanguage")]
+[Trait("Layer", "UI")]
 public class CleanupSelectedRiskDotTests
 {
     /// <summary>Every target answers with a Safe cache row, plus a crash-report row (level Considered) for
@@ -144,6 +142,9 @@ public class CleanupSelectedRiskDotTests
     public async Task The_group_checkbox_and_the_standard_selection_move_the_dot_too()
     {
         var (vm, _) = await CreateScannedAsync();
+        // CreateScannedAsync's own elevation override does not reach this async flow, so the group would read the
+        // real token: an elevated runner then ticks the admin-only entries the expectation below leaves out
+        ElevationService.IsElevatedForTest.Value = false;
         UntickEverything(vm);
         var considered = FirstWithTargetLevel(vm, CleanupRiskLevel.Considered);
         var group = GroupOf(vm, considered);

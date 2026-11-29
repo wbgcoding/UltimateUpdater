@@ -1,6 +1,6 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
-using UltimateUpdater.ViewModels;
+using UltimateUpdater.ViewModels.Uninstall;
 
 namespace UltimateUpdater.Tests;
 
@@ -9,6 +9,7 @@ namespace UltimateUpdater.Tests;
 /// stays empty. Renaming a view-model property and missing one XAML reference therefore ships a blank
 /// button with a green build. Every binding in every window is checked against the real types here.
 /// </summary>
+[Trait("Layer", "UI")]
 public class XamlBindingTests
 {
     private static readonly string ViewsDirectory = FindViewsDirectory();
@@ -54,6 +55,17 @@ public class XamlBindingTests
             typeof(CleanupHistoryAreaViewModel));
 
     [Fact]
+    public void UninstallerWindow_bindings_all_exist() =>
+        AssertBindingsResolve(
+            "UninstallerWindow.xaml",
+            typeof(UninstallerViewModel),
+            typeof(UninstallSectionViewModel),
+            typeof(UninstallRowViewModel),
+            typeof(UninstallLeftoverGroupViewModel),
+            typeof(UninstallLeftoverItemViewModel),
+            typeof(UninstallSuggestionViewModel));
+
+    [Fact]
     public void CleanupHistoryWindow_bindings_all_exist() =>
         AssertBindingsResolve(
             "CleanupHistoryWindow.xaml",
@@ -73,7 +85,7 @@ public class XamlBindingTests
 
     private static void AssertBindingsResolve(string fileName, params Type[] candidates)
     {
-        var xaml = File.ReadAllText(Path.Combine(ViewsDirectory, fileName));
+        var xaml = ViewSources.ReadWindow(ViewsDirectory, fileName);
 
         var known = candidates
             .SelectMany(type => type.GetProperties(BindingFlags.Public | BindingFlags.Instance))

@@ -20,11 +20,14 @@ public class NpmChangelogLookupTests
     // Real captured `npm view left-pad homepage repository --json` output, 2026-09-17: the repository's
     // url is an SSH form GitHubReleaseParsers.TryExtractOwnerRepo does not accept, and homepage is the
     // package's own GitHub Pages-style readme link rather than a plain project root.
-    private const string LeftPadView = """
+    // Split so the ssh user and host do not read as an e-mail address in the source.
+    private const string LeftPadSshUrl = "git+ssh://git" + "@github.com/stevemao/left-pad.git";
+
+    private const string LeftPadView = $$"""
         {
           "homepage": "https://github.com/stevemao/left-pad#readme",
           "repository": {
-            "url": "git+ssh://git@github.com/stevemao/left-pad.git",
+            "url": "{{LeftPadSshUrl}}",
             "type": "git"
           }
         }
@@ -44,7 +47,7 @@ public class NpmChangelogLookupTests
     {
         var result = NpmChangelogLookup.ParseView(LeftPadView);
 
-        Assert.Equal("git+ssh://git@github.com/stevemao/left-pad.git", result.RepositoryUrl);
+        Assert.Equal(LeftPadSshUrl, result.RepositoryUrl);
         Assert.Equal("https://github.com/stevemao/left-pad#readme", result.Homepage);
     }
 
@@ -57,6 +60,35 @@ public class NpmChangelogLookupTests
 
         Assert.Equal("git+https://github.com/owner/repo.git", result.RepositoryUrl);
         Assert.Equal("https://example.com", result.Homepage);
+    }
+
+    /// <summary>With a single field asked for, npm prints the bare value instead of a keyed object.</summary>
+    [Fact]
+    public void ParseView_reads_a_bare_homepage_string_of_a_single_field_query()
+    {
+        var result = NpmChangelogLookup.ParseView("\"https://react.dev/\"", "homepage");
+
+        Assert.Null(result.RepositoryUrl);
+        Assert.Equal("https://react.dev/", result.Homepage);
+    }
+
+    [Fact]
+    public void ParseView_reads_a_bare_repository_object_and_a_bare_repository_string_of_a_single_field_query()
+    {
+        var asObject = NpmChangelogLookup.ParseView(
+            """{"url":"git+https://github.com/react/react.git","type":"git","directory":"packages/react"}""", "repository");
+        var asString = NpmChangelogLookup.ParseView("\"git+https://github.com/owner/repo.git\"", "repository");
+
+        Assert.Equal("git+https://github.com/react/react.git", asObject.RepositoryUrl);
+        Assert.Null(asObject.Homepage);
+        Assert.Equal("git+https://github.com/owner/repo.git", asString.RepositoryUrl);
+        Assert.Null(asString.Homepage);
+    }
+
+    [Fact]
+    public void ParseView_without_a_single_field_still_ignores_a_bare_value()
+    {
+        Assert.Equal(default, NpmChangelogLookup.ParseView("\"https://react.dev/\""));
     }
 
     /// <summary>An unpublished/removed package's `npm view --json` prints an error object with neither
@@ -100,7 +132,7 @@ public class NpmChangelogLookupTests
     [Fact]
     public void TryBuildGitHubReleasesUrl_returns_null_for_an_ssh_form_repository()
     {
-        var url = NpmChangelogLookup.TryBuildGitHubReleasesUrl("git+ssh://git@github.com/stevemao/left-pad.git");
+        var url = NpmChangelogLookup.TryBuildGitHubReleasesUrl(LeftPadSshUrl);
 
         Assert.Null(url);
     }

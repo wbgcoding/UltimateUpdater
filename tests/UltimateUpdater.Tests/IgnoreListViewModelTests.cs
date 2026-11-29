@@ -1,5 +1,3 @@
-using UltimateUpdater.Services;
-using UltimateUpdater.ViewModels;
 
 namespace UltimateUpdater.Tests;
 
@@ -20,7 +18,7 @@ public class IgnoreListViewModelTests
     [Fact]
     public void A_scoped_npm_package_keeps_its_name_and_version_apart()
     {
-        Services.LocalizationService.Instance.Apply("en");
+        LocalizationService.Instance.Apply("en");
 
         var settings = CreateSettings("wu-ignorelist-scoped-", out _);
         settings.Current.Excludes.AddRange(["npm:@angular/cli", "npm:@vue/cli@5.0.8"]);
@@ -47,7 +45,7 @@ public class IgnoreListViewModelTests
     [Fact]
     public void The_list_is_built_from_settings_and_resolves_known_names()
     {
-        Services.LocalizationService.Instance.Apply("en");
+        LocalizationService.Instance.Apply("en");
 
         var settings = CreateSettings("wu-ignorelist-build-", out _);
         settings.Current.Excludes.AddRange(["winget:git", "npm:eslint@9.0.0", "scoop:ghost-tool"]);
@@ -126,6 +124,20 @@ public class IgnoreListViewModelTests
         Assert.Equal(loc["IgnoreListRemoveAllBody"], body);
         Assert.NotEmpty(body);
         Assert.Equal(loc["IgnoreListRemoveAll"], confirmText);
+    }
+
+    [Fact]
+    public void The_remove_all_confirmation_speaks_of_one_update_when_only_one_is_ignored()
+    {
+        var settings = CreateSettings("wu-ignorelist-removeall-one-", out _);
+        settings.Current.Excludes.Add("winget:git");
+
+        var viewModel = new IgnoreListViewModel(settings);
+        var (headline, body, _) = viewModel.BuildRemoveAllConfirmation();
+
+        var loc = LocalizationService.Instance;
+        Assert.Equal(loc["IgnoreListRemoveAllHeadlineOne"], headline);
+        Assert.Equal(loc["IgnoreListRemoveAllBodyOne"], body);
     }
 
     /// <summary>Same fail-closed proof as <c>SettingsViewModelTests.Releasing_all_excluded_paths_is_declined_without_confirmation</c>:

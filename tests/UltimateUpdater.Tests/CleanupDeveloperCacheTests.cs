@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.IO;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
@@ -205,6 +204,47 @@ public class CleanupDeveloperCacheTests : IDisposable
         Assert.False(CleanupCatalog.Build().First(t => t.Id == "package-manager-cache").NeedsElevation);
     }
 
+    [Fact]
+    public void The_npm_cache_is_cleaned_by_npm_with_its_cache_root_passed_explicitly()
+    {
+        var npm = Folder(_local, "npm-cache", "_cacache");
+
+        var commands = CleanupCatalog.PackageCacheCleanCommands(_local, _profile);
+
+        var command = Assert.Single(commands);
+        Assert.Equal(Path.GetFullPath(npm), command.Key, ignoreCase: true);
+        Assert.Equal("npm", command.Value.ToolName);
+        Assert.Null(command.Value.FallbackPath);
+        Assert.Equal(TimeSpan.FromMinutes(10), command.Value.Timeout);
+        Assert.Equal(["cache", "clean", "--force", "--cache", DirectoryCleanCommand.ParentFolderToken,
+            "--no-update-notifier", "--loglevel=error"], command.Value.Arguments);
+        Assert.Contains(Path.GetFullPath(npm),
+            CleanupCatalog.PackageCacheDirectories(_local, _profile, Path.Combine(_root, "tmp")), StringComparer.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task The_parent_token_hands_the_tool_the_folder_above_the_cleaned_one()
+    {
+        var npm = Folder(_local, "npm-cache", "_cacache");
+        AgedFile(npm, "index.bin", TimeSpan.FromDays(3), 300);
+        var tool = new FakeTool();
+        var command = new DirectoryCleanCommand(
+            "npm", null, ["cache", "clean", "--force", "--cache", DirectoryCleanCommand.ParentFolderToken],
+            "npm cache clean", TimeSpan.FromSeconds(120));
+        var target = new CleanupTarget("test-pkg", "x", "y", CleanupKind.Directories, DefaultEnabled: true,
+            RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "x")
+        {
+            Directories = [npm],
+            MinFileAge = CleanupCatalog.CacheMinFileAge,
+            CleanCommands = new Dictionary<string, DirectoryCleanCommand>(StringComparer.OrdinalIgnoreCase) { [npm] = command },
+        };
+
+        await ServiceWith(tool, @"C:\tools\npm.cmd").CleanAsync(target, progress: null, CancellationToken.None);
+
+        var call = Assert.Single(tool.Calls);
+        Assert.Equal(["cache", "clean", "--force", "--cache", Path.GetDirectoryName(npm)!], call.Args);
+    }
+
     // ---- the uv cache is cleaned by uv, never file by file ----
 
     private sealed class FakeTool
@@ -356,6 +396,8 @@ public class CleanupDeveloperCacheTests : IDisposable
         ProcessRunner.ChildFactoryForTest.Value = () => child;
         try
         {
+            // The run policy refuses an elevated app, so no command would start on an elevated runner
+            ElevationService.IsElevatedForTest.Value = false;
             // The real runner, so the choice of not killing is the one the cleanup makes.
             var service = new CleanupService(new LoggingService());
             service.TrustedToolResolver = _ => Environment.ProcessPath;
@@ -433,7 +475,7 @@ public class CleanupDeveloperCacheTests : IDisposable
         var realBin = Folder(_root, "realbin");
         File.WriteAllText(Path.Combine(realBin, "uv.exe"), "stub");
         Folder(_profile, ".local");
-        RunCmd($"mklink /J \"{Path.Combine(_profile, ".local", "bin")}\" \"{realBin}\"");
+        TestLinks.CreateJunction(Path.Combine(_profile, ".local", "bin"), realBin);
         var tool = new FakeTool();
 
         await ServiceWith(tool, resolved: null).CleanAsync(UvTarget(uv), progress: null, CancellationToken.None);
@@ -567,18 +609,4 @@ public class CleanupDeveloperCacheTests : IDisposable
         Assert.Contains(inner, result.ExcludedDirectories, StringComparer.OrdinalIgnoreCase);
     }
 
-    private static void RunCmd(string arguments)
-    {
-        using var process = Process.Start(new ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = "/c " + arguments,
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!;
-        Assert.True(process.WaitForExit(60_000), "cmd did not finish");
-        Assert.Equal(0, process.ExitCode);
-    }
 }

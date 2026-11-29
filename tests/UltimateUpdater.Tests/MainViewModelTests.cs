@@ -1,11 +1,8 @@
 using System.Net.Http;
 using System.Reflection;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.SelfUpdate;
 using UltimateUpdater.Services.Sources;
-using UltimateUpdater.ViewModels;
-using UltimateUpdater.Views;
 
 namespace UltimateUpdater.Tests;
 
@@ -15,6 +12,7 @@ namespace UltimateUpdater.Tests;
 /// the raw collection, or rows nobody could see would be installed with admin rights.
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public partial class MainViewModelTests
 {
     [Fact]
@@ -42,6 +40,46 @@ public partial class MainViewModelTests
     }
 
     [Fact]
+    public void Version_sort_is_numeric_and_keeps_rows_without_a_version_last_in_both_directions()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var viewModel = Create();
+            UpdateItem Row(string id, string? version) => new()
+            {
+                Id = id, SourceId = "winget", Category = UpdateCategory.Software, Name = id,
+                InstalledVersion = "1.0", AvailableVersion = version,
+            };
+            viewModel.Updates.AddRange(new[]
+            {
+                new UpdateRowViewModel(Row("NoVersion", null)),
+                new UpdateRowViewModel(Row("Ten", "10.0")),
+                new UpdateRowViewModel(Row("Nine", "9.1")),
+            });
+
+            string Order() => string.Join(",", viewModel.UpdatesView.Cast<UpdateRowViewModel>()
+                .Where(row => row.Item.Id is "NoVersion" or "Ten" or "Nine").Select(row => row.Item.Id));
+
+            viewModel.SortByCommand.Execute("version");
+            Assert.False(viewModel.SortDescending);
+            Assert.Equal("Nine,Ten,NoVersion", Order());
+
+            viewModel.SortByCommand.Execute("version");
+            Assert.Equal("Ten,Nine,NoVersion", Order());
+        });
+    }
+
+    [Theory]
+    [InlineData("9.1", "10.0")]
+    [InlineData("1.2", "1.10")]
+    [InlineData("1.0", "1.0.1")]
+    [InlineData("v2", "v10")]
+    public void VersionSortKey_orders_versions_by_their_numbers(string lower, string higher)
+    {
+        Assert.True(string.CompareOrdinal(VersionSortKey.For(lower), VersionSortKey.For(higher)) < 0);
+    }
+
+    [Fact]
     public void GlyphFor_shows_nothing_for_an_inactive_sortable_column()
     {
         WpfHarness.OnUiThread(() =>
@@ -65,17 +103,17 @@ public partial class MainViewModelTests
         WpfHarness.OnUiThread(() =>
         {
             var viewModel = Create();
-            UltimateUpdater.Services.LocalizationService.Instance.Apply(language);
+            LocalizationService.Instance.Apply(language);
             try
             {
                 Assert.Equal(expected, viewModel.DateSortTooltip);
-                Assert.Contains(UltimateUpdater.Services.LocalizationService.Instance["ColumnName"], viewModel.NameSortTooltip);
-                Assert.Contains(UltimateUpdater.Services.LocalizationService.Instance["ColumnVersion"], viewModel.VersionSortTooltip);
-                Assert.Contains(UltimateUpdater.Services.LocalizationService.Instance["ColumnSize"], viewModel.SizeSortTooltip);
+                Assert.Contains(LocalizationService.Instance["ColumnName"], viewModel.NameSortTooltip);
+                Assert.Contains(LocalizationService.Instance["ColumnVersion"], viewModel.VersionSortTooltip);
+                Assert.Contains(LocalizationService.Instance["ColumnSize"], viewModel.SizeSortTooltip);
             }
             finally
             {
-                UltimateUpdater.Services.LocalizationService.Instance.Apply("en");
+                LocalizationService.Instance.Apply("en");
             }
         });
     }
@@ -1185,10 +1223,10 @@ public partial class MainViewModelTests
     private static MainViewModel Create(
         IReadOnlyList<IUpdateSource>? sources = null,
         Func<string, CancellationToken, Task<string?>>? changelogFetcher = null,
-        Func<string, CancellationToken, Task<Services.Sources.NpmChangelogLookup.NpmChangelogSource>>? npmChangelogLookup = null,
+        Func<string, CancellationToken, Task<NpmChangelogLookup.NpmChangelogSource>>? npmChangelogLookup = null,
         Services.Install.InstallBlockers? installBlockers = null,
         Services.SelfUpdate.SelfUpdateService? selfUpdate = null,
-        Services.WingetBootstrapService? wingetBootstrap = null,
+        WingetBootstrapService? wingetBootstrap = null,
         Func<bool>? canShowWingetOffer = null)
     {
         var logging = new LoggingService();

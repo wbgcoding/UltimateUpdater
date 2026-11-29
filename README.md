@@ -43,6 +43,12 @@ it in one go. A separate cleanup window frees disk space and runs Windows' own m
   their own update page.
 - Comes with a cleanup window for temp files, caches, old drivers, old Python versions, the component
   store, drive optimisation and system repair, each with its size and a risk level.
+- Comes with an uninstall window (Ctrl+U) that lists installed programs, Store apps, package manager
+  entries, drivers and Windows updates with their size, how they would be removed and a risk level;
+  entries that can affect Windows or other programs need an extra confirmation.
+  A restore point is made first when a removal needs administrator rights or is rated risky, and the
+  leftovers it removes can be restored from the history for 14 days. A row in the update table offers
+  Uninstall too when it maps to exactly one installed program.
 - Lets you undo: an optional restore point before the first admin batch, a registry backup before
   registry cleanup, a driver export before a driver package is removed, and a rollback to the previous
   version for winget packages.
@@ -99,7 +105,7 @@ tiers and the cleanup categories in detail.
 | Download | What it is |
 | --- | --- |
 | `UltimateUpdater.exe` | Portable, x64, no installation, keeps its data in `data\` next to itself |
-| `Setup-UltimateUpdater-<version>.exe` | Installer for x64 and ARM64: all users, just you, or a portable copy |
+| `UltimateUpdater-Setup-<version>.exe` | Installer for x64 and ARM64: all users, just you, or a portable copy |
 
 Requirements: Windows 10 1809 or newer. The .NET runtime is included, nothing else is needed.
 
@@ -138,23 +144,42 @@ No account, no ads. Nothing about you or your PC is sent to the author. The app 
   PyPI, npm, Windows Update),
 - the download hosts those sources name, with a header-only request to show the download size,
 - NVIDIA's driver lookup, which receives your GPU model and Windows version, when an NVIDIA GPU is present,
-- GitHub, for the app's own update check and, when you ask for it, to repair winget.
+- GitHub, for the app's own update check (automatic only when turned on in Settings, off by default), to
+  repair winget when you ask for it, and on every scan to look up the newest release of installed programs
+  that publish their releases there: it receives their repository names (owner and project), taken from
+  the program's own uninstall entry, plus the names of a few tools such as the gh extensions, deno, bun and
+  uv, and GitLab, when you open the changelog of an update whose notes are published there (it receives
+  the project path and release tag),
+- Steam's news API, which receives the ids of your installed games to find their latest patch notes,
+- the VS Code Marketplace, which receives the ids of your installed extensions,
+- the Ollama registry, which receives the names of your installed library models,
+- the package registries of the managers on your PC (PyPI, npm, NuGet, Chocolatey, RubyGems, Packagist,
+  the PowerShell Gallery), which receive the names of your installed packages.
+
+Only sources found on your PC are queried, and each of the lookups above can be avoided by switching that
+source off in Settings.
 
 Each of these hosts sees your IP address, as with any download. When the Windows proxy fails, requests are
-retried without it and the log notes that. Settings, history and logs stay on your PC, and the log redacts
-user paths and anything shaped like a credential.
+retried without it and the log notes that. Settings, history, logs and crash dumps stay on your PC, and the log
+redacts user paths and anything shaped like a credential. Uninstalling programs adds no host: it only runs the programs' own uninstallers and reads the
+registry and the Windows package lists on your PC.
+The uninstaller reads when you last started each program from the usage records Windows keeps for your account (and from Steam's own game files) to suggest large programs you have not used for a long time, and none of it leaves your PC.
+It keeps its list of installed programs in `uninstall-cache.json` in the logs and caches folder so the window opens on filled rows, and you can delete that file at any time.
 
 ## Where it keeps things
 
-| Mode | Data folder |
-| --- | --- |
-| Installed | `%APPDATA%\UltimateUpdater` |
-| Portable | `data\` next to the executable |
+| Mode | Data folder | Logs, caches, error reports, crash dumps |
+| --- | --- | --- |
+| Installed | `%APPDATA%\UltimateUpdater` | `%LOCALAPPDATA%\UltimateUpdater` |
+| Portable | `data\` next to the executable | the same `data\` folder |
 
-Settings, install history, driver backups and logs live there. Uninstalling leaves the folder
-behind; *Reset everything* in Settings clears caches, history and logs, or delete the folder yourself.
-The folder can be moved in Settings. After a crash, a short redacted note goes to
-`%TEMP%\UltimateUpdater-crash.log`.
+Settings, install history and driver backups live in the data folder. Logs, the icon cache, saved error
+reports and crash dumps stay out of the roaming folder, in the local one. Uninstalling leaves both
+folders behind; *Reset everything* in Settings clears caches, history and logs and removes the local
+folder, or delete the folders yourself. The data folder can be moved in Settings. After a crash, a
+small memory dump (the newest three are kept) goes next to the logs, and the crash window has a button
+that opens that folder; a short redacted note also goes to `%TEMP%\UltimateUpdater-crash.log`.
+The dumps never leave your PC.
 
 Two kinds of backup live elsewhere: registry backups go to `%APPDATA%\UltimateUpdater\registry-backups`
 (portable copies included; the folder can be changed in Settings), and every driver backup is also kept
@@ -164,8 +189,9 @@ leaves behind as well.
 <details>
 <summary><strong>Building from source</strong></summary>
 
-Requirements: the .NET 10 SDK, Python with Pillow (app icon) and
-[Inno Setup](https://jrsoftware.org/isinfo.php) (installer). The version number lives only in
+Requirements: the .NET 10 SDK, Python 3 with Pillow (app icon), started through the `py` launcher, and
+[Inno Setup](https://jrsoftware.org/isinfo.php) (installer). Signing a release also needs the Python
+`cryptography` package (`py -3 -m pip install cryptography`). The version number lives only in
 `src/UltimateUpdater/UltimateUpdater.csproj`.
 
 ```
@@ -178,8 +204,11 @@ self-contained executables for x64 and ARM64, the installer and checksums. `dist
 | File | What it is |
 | --- | --- |
 | `UltimateUpdater.exe` | portable build (x64) |
-| `Setup-UltimateUpdater-<version>.exe` | installer with both architectures |
-| `SHA256SUMS.txt` | checksums for both |
+| `UltimateUpdater-Setup-<version>.exe` | installer with both architectures |
+| `Setup-UltimateUpdater-<version>.exe` | identical copy under the old installer name, so installed older versions still find the update |
+| `SHA256SUMS.txt` | checksums for every exe |
+| `*.sig` | detached release signatures of every exe and of `SHA256SUMS.txt` (only with a release key), checked by the self-update |
+| `THIRD-PARTY-NOTICES.txt` | licence texts of the bundled components, also installed beside the app |
 
 A second run with nothing changed reports "Build is up to date" and exits; `build.bat --force` (or `FORCE=1`) rebuilds anyway.
 
@@ -214,7 +243,8 @@ dotnet publish src\UltimateUpdater\UltimateUpdater.csproj -c Release -r win-x64 
 
 Open an [issue](https://github.com/wbgcoding/UltimateUpdater/issues) with what you expected and what
 happened, the app version (Settings, About), portable or installed, the source involved and the relevant
-log lines. The log sits in the data folder and already redacts paths and credentials.
+log lines. The log sits in `%LOCALAPPDATA%\UltimateUpdater\logs` (a portable copy: `data\logs` next to the
+exe) and already redacts paths and credentials.
 
 ## Disclaimer
 
@@ -239,6 +269,6 @@ under CC0 (see [`NOTICE-brand-icons.md`](NOTICE-brand-icons.md)); bundled librar
 
 ## Licence
 
-[MIT](LICENSE) © 2026 BGCoding
+[MIT](LICENSE)
 
 <p align="right">© 2026 BGCoding · Made with Claude</p>

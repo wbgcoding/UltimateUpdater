@@ -39,7 +39,7 @@ public static partial class RegistryBackupService
 
     // A same-user registry link cycle must never recurse forever; this is generous for any
     // real key tree while still being a hard, provable bound.
-    private const int MaxKeyDepth = 64;
+    internal const int MaxKeyDepth = 64;
 
     // A value that keeps growing between the size query and the read retries with the
     // freshly reported size; bounded so a value that never stops growing cannot spin here indefinitely.
@@ -61,11 +61,12 @@ public static partial class RegistryBackupService
     /// backups beyond <paramref name="retentionCount"/>. Returns the backup file path with the roots it
     /// holds, or null when there was nothing to back up (none of the keys exist) OR when a key that DOES
     /// exist could not be exported, the caller must not delete anything in the latter case, and there is
-    /// nothing to delete in the former either way.
+    /// nothing to delete in the former either way. The folder must lie inside the user profile, or inside
+    /// <paramref name="allowedRoot"/> when one is given (the leftover quarantine's own folder).
     /// </summary>
     internal static async Task<RegistryBackupResult?> BackupRootsBeforeWriteAsync(
         IReadOnlyList<string> rootKeys, string backupFolder, int retentionCount, LoggingService logging,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, string? allowedRoot = null)
     {
         if (rootKeys.Count == 0)
             return null;
@@ -74,7 +75,7 @@ public static partial class RegistryBackupService
         // check an edited (or tampered) settings.json could point an ELEVATED process at an arbitrary path,
         // e.g. a system directory the user could not otherwise write to. Keep the elevated write inside
         // the same boundary the user already fully owns.
-        if (!IsWithinUserProfile(backupFolder))
+        if (!IsWithinUserProfile(backupFolder, allowedRoot))
         {
             logging.Error($"Registry cleanup: refusing to back up to '{backupFolder}', outside the user profile.");
             return null;
@@ -198,7 +199,7 @@ public static partial class RegistryBackupService
                 }
 
                 // The link check above proves what the path SAID a moment ago, not
-                // where THIS handle actually landed - a junction planted in the gap between that check and
+                // where THIS handle actually landed: a junction planted in the gap between that check and
                 // this CreateNew would still have let it succeed, just somewhere else entirely. Verifying
                 // the open handle's own resolved path is the only way to know where the bytes about to be
                 // written really are, so this is checked before a single byte of the export goes into it.
@@ -243,7 +244,7 @@ public static partial class RegistryBackupService
     }
 
     /// <summary>
-    /// A.reg file's header line must appear exactly once; every export after the first carries its own
+    /// A .reg file's header line must appear exactly once; every export after the first carries its own
     /// copy, which would otherwise corrupt the merged file. Pure and unit-tested on its own.
     /// </summary>
     internal static string MergeSections(IReadOnlyList<string> sections)
@@ -728,7 +729,7 @@ public static partial class RegistryBackupService
 
     /// <summary><c>reg export</c> always writes the long hive name, never the <c>HKLM</c>/<c>HKCU</c>
     /// shorthand this app's own key paths use internally.</summary>
-    private static string ToFullHiveName(string keyPath)
+    internal static string ToFullHiveName(string keyPath)
     {
         var separator = keyPath.IndexOf('\\');
         var (hive, rest) = separator <= 0 ? (keyPath, string.Empty) : (keyPath[..separator], keyPath[separator..]);
@@ -1081,17 +1082,27 @@ public static partial class RegistryBackupService
             return Path.Combine(backupFolder, $"{FilePrefix}{date} {time} ({n}).reg");
         }
 
-        // The plain name reads as 00:00 (the oldest of its day), so it is only handed out while no backup of
-        // that date exists at all; after pruning removed the day's plain file it would sort below newer ones.
+        // The plain name sorts first, so reusing it after a prune freed it would hand the newest backup of the
+        // day to the next prune. It is only used while the day has no backup at all.
         var basePath = Path.Combine(backupFolder, $"{FilePrefix}{date}.reg");
-        if (!Directory.Exists(backupFolder)
-            || !Directory.EnumerateFiles(backupFolder, $"{FilePrefix}{date}*.reg").Any())
-        {
+        if (!File.Exists(basePath) && !HasBackupForDate(backupFolder, date))
             return basePath;
-        }
 
         var timeOnly = moment.ToString("HH-mm", CultureInfo.InvariantCulture);
         return Path.Combine(backupFolder, $"{FilePrefix}{date} {timeOnly}.reg");
+    }
+
+    private static bool HasBackupForDate(string backupFolder, string date)
+    {
+        try
+        {
+            return Directory.Exists(backupFolder)
+                && Directory.EnumerateFiles(backupFolder, $"{FilePrefix}{date}*.reg").Any();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return true;
+        }
     }
 
     /// <summary>The moment a backup file name stands for: its date, the time when the name carries one

@@ -1,8 +1,6 @@
 using System.Net.Http;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.SelfUpdate;
 using UltimateUpdater.Services.Sources;
-using UltimateUpdater.ViewModels;
 
 namespace UltimateUpdater.Tests;
 
@@ -25,6 +23,7 @@ namespace UltimateUpdater.Tests;
 /// silently reaching the real files or another test's leftovers.
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class ScanCacheIsolationGuardTests
 {
     [Fact]

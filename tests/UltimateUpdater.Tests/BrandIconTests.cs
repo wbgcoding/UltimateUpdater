@@ -1,7 +1,5 @@
 using System.Windows.Media;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services;
-using UltimateUpdater.ViewModels;
 using Wpf.Ui.Appearance;
 using Color = System.Windows.Media.Color;
 using Colors = System.Windows.Media.Colors;
@@ -13,6 +11,7 @@ namespace UltimateUpdater.Tests;
 /// logo on a row is worse than no logo. These cover both directions, the matches that must work,
 /// and the rows that must stay without one.
 /// </summary>
+[Trait("Layer", "UI")]
 public class BrandIconTests
 {
     [Theory]
@@ -216,6 +215,20 @@ public class BrandIconTests
 
             WpfHarness.ApplyTheme(ApplicationTheme.Dark);
         });
+    }
+
+    /// <summary>Row names are free text, so a miss must not be remembered: the cache would grow with every
+    /// distinct name a scan ever shows.</summary>
+    [Fact]
+    public void A_name_without_a_mark_leaves_the_cache_unchanged()
+    {
+        BrandIcons.Resolve("Firefox", "winget", "Mozilla.Firefox");
+        var before = BrandIcons.CachedMarkCount;
+
+        for (var i = 0; i < 20; i++)
+            Assert.Null(BrandIcons.Resolve($"Internal Tool Number {i}", "chocolatey", $"acme-internal-{i}"));
+
+        Assert.Equal(before, BrandIcons.CachedMarkCount);
     }
 
     private static UpdateItem Item(string name, string sourceId, string id) => new()

@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.IO;
-using UltimateUpdater.Services;
 
 namespace UltimateUpdater.Tests;
 
@@ -102,19 +101,7 @@ public class ElevationServiceTests
 
         try
         {
-            using (var mklink = Process.Start(new ProcessStartInfo
-            {
-                FileName = "cmd.exe",
-                Arguments = $"/c mklink /J \"{link}\" \"{real}\"",
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-            })!)
-            {
-                Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-                Assert.Equal(0, mklink.ExitCode);
-            }
+            TestLinks.CreateJunction(link, real);
 
             ElevationService.ResetElevationRefusalForTests();
 
@@ -130,6 +117,35 @@ public class ElevationServiceTests
             ElevationService.ReleaseSelfImageLock();
             try { Directory.Delete(link); } catch { }
             try { Directory.Delete(root, recursive: true); } catch { }
+        }
+    }
+
+    /// <summary>The portable self-update gives the lock up while it swaps the exe; a worker launch in that
+    /// window would start a missing or unpinned image by path. The launch decision is tested here, because
+    /// a real launch is structurally blocked in the test process.</summary>
+    [Fact]
+    public void Worker_launch_is_refused_while_the_self_image_is_unlocked()
+    {
+        var path = Path.Combine(Path.GetTempPath(), "wu-selfimage-gate-" + Guid.NewGuid() + ".exe");
+        File.WriteAllBytes(path, [0]);
+
+        try
+        {
+            ElevationService.ReleaseSelfImageLock();
+            ElevationService.ResetElevationRefusalForTests();
+            Assert.NotNull(ElevationService.WorkerRefusalReason());
+
+            ElevationService.LockSelfImageAt(new LoggingService(), path);
+            Assert.Null(ElevationService.WorkerRefusalReason());
+
+            ElevationService.ReleaseSelfImageLock();
+            Assert.NotNull(ElevationService.WorkerRefusalReason());
+        }
+        finally
+        {
+            ElevationService.ResetElevationRefusalForTests();
+            ElevationService.ReleaseSelfImageLock();
+            try { File.Delete(path); } catch { }
         }
     }
 

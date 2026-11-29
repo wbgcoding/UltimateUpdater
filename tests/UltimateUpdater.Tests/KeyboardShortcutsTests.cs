@@ -1,5 +1,4 @@
 using System.Windows.Input;
-using UltimateUpdater.Views;
 using Xunit;
 
 namespace UltimateUpdater.Tests;
@@ -10,6 +9,7 @@ namespace UltimateUpdater.Tests;
 /// than to the table's own good intentions.
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class KeyboardShortcutsTests
 {
     [Fact]
@@ -77,7 +77,7 @@ public class KeyboardShortcutsTests
     [Fact]
     public void Every_control_bound_shortcut_is_named_in_its_own_tooltip()
     {
-        var xaml = File.ReadAllText(Path.Combine(FindViewsDirectory(), "MainWindow.xaml"));
+        var xaml = ViewSources.ReadWindow(FindViewsDirectory(), "MainWindow.xaml");
         var violations = new List<string>();
 
         foreach (var entry in KeyboardShortcuts.All)

@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.IO;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
@@ -37,21 +36,6 @@ public class CleanupNamedFileTests : IDisposable
         File.SetCreationTimeUtc(path, DateTime.UtcNow - age);
         File.SetLastWriteTimeUtc(path, DateTime.UtcNow - age);
         return path;
-    }
-
-    private static void RunCmd(string arguments)
-    {
-        using var process = Process.Start(new ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = "/c " + arguments,
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!;
-        Assert.True(process.WaitForExit(60_000), "cmd did not finish");
-        Assert.Equal(0, process.ExitCode);
     }
 
     [Fact]
@@ -95,7 +79,7 @@ public class CleanupNamedFileTests : IDisposable
         File.SetCreationTimeUtc(inner, DateTime.UtcNow.AddDays(-3));
         File.SetLastWriteTimeUtc(inner, DateTime.UtcNow.AddDays(-3));
         var link = Path.Combine(_root, "MEMORY.DMP");
-        RunCmd($"mklink /J \"{link}\" \"{elsewhere}\"");
+        TestLinks.CreateJunction(link, elsewhere);
         var target = FileTarget(CleanupCatalog.CacheMinFileAge, link);
 
         var scan = await _service.ScanAsync(target, CancellationToken.None);
@@ -208,8 +192,13 @@ public class CleanupNamedFileTests : IDisposable
     {
         var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
 
-        Assert.True(CleanupSafety.IsSafeToEmpty(Path.Combine(windows, "LiveKernelReports"), out var reason), reason);
-        Assert.True(CleanupSafety.IsSafeToEmpty(Path.Combine(windows, "Minidump"), out reason), reason);
+        // The existence check is the last rule of the gate, so a folder this machine never made ("does not exist",
+        // as on a fresh CI image) has passed every name and location rule before it.
+        foreach (var folder in new[] { "LiveKernelReports", "Minidump" })
+        {
+            var safe = CleanupSafety.IsSafeToEmpty(Path.Combine(windows, folder), out var reason);
+            Assert.True(safe || reason == "does not exist", $"{folder}: {reason}");
+        }
     }
 
     [Fact]

@@ -1,8 +1,6 @@
 using System.Net.Http;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
-using UltimateUpdater.ViewModels;
 
 namespace UltimateUpdater.Tests;
 
@@ -187,7 +185,7 @@ public class UninstallCommandTests
     /// <see cref="ClientLauncherSource.CreateKnown"/> are covered generically below instead, since their
     /// count varies with <see cref="LauncherCatalog"/>.
     /// </summary>
-    private static readonly Dictionary<string, bool> ExpectedCanUninstall = new()
+    internal static readonly Dictionary<string, bool> ExpectedCanUninstall = new()
     {
         // has removal
         ["winget"] = true,

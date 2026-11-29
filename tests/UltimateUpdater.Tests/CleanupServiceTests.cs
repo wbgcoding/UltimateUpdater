@@ -1,5 +1,4 @@
 using System.Text;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
@@ -368,6 +367,7 @@ public class CleanupServiceTests : IDisposable
     /// with a real broken App Paths entry present that a live scan of this exact category WOULD find,
     /// proving CleanAsync never falls back to scanning for itself.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task CleanAsync_with_no_registry_findings_touches_nothing_even_if_a_live_scan_would_find_something()
     {
@@ -401,6 +401,7 @@ public class CleanupServiceTests : IDisposable
     /// CleanAsync cleans ONLY the findings it was given, never "everything broken in the category", a
     /// second, equally broken entry the caller did not pass in must survive.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task CleanAsync_cleans_only_the_given_registry_findings_not_every_broken_entry_in_the_category()
     {
@@ -445,10 +446,11 @@ public class CleanupServiceTests : IDisposable
     /// category must therefore never touch a finding that belongs to another one, it would be gone before
     /// its own target had a chance to back it up, and which of the two lost is decided by catalogue order.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task CleanAsync_never_deletes_a_registry_finding_belonging_to_another_category()
     {
-        const string ownName = "wu-test-scope-own.exe";
+        var ownName = "wu-test-scope-own-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
         const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
         var ownKeyPath = $@"HKCU\{appPathsRoot}\{ownName}";
 
@@ -499,13 +501,14 @@ public class CleanupServiceTests : IDisposable
     /// entry end to end, proving a single scan of the merged row genuinely aggregates more than one
     /// underlying category rather than only ever reporting whichever came first.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task ScanAsync_on_the_merged_orphaned_references_target_reports_findings_from_more_than_one_category()
     {
         const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
         const string autostartRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
-        const string exeName = "wu-test-item95-apppaths.exe";
-        const string valueName = "wu-test-item95-autostart";
+        var exeName = "wu-test-item95-apppaths-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
+        var valueName = "wu-test-item95-autostart-" + Guid.NewGuid().ToString("N")[..8];
 
         using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{exeName}"))
             key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-item95-a.exe");
@@ -540,13 +543,14 @@ public class CleanupServiceTests : IDisposable
 
     /// <summary>Cleaning the merged row must delete findings from every category it covers in one pass,
     /// backed up together, never just the first category it happens to see.</summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task CleanAsync_on_the_merged_orphaned_references_target_deletes_findings_from_more_than_one_category()
     {
         const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
         const string autostartRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
-        const string exeName = "wu-test-item95-clean-apppaths.exe";
-        const string valueName = "wu-test-item95-clean-autostart";
+        var exeName = "wu-test-item95-clean-apppaths-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
+        var valueName = "wu-test-item95-clean-autostart-" + Guid.NewGuid().ToString("N")[..8];
         var appPathsKeyPath = $@"HKCU\{appPathsRoot}\{exeName}";
 
         using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{exeName}"))
@@ -586,11 +590,12 @@ public class CleanupServiceTests : IDisposable
     /// Unticking a registry row, for this run, or permanently through the context menu, which also
     /// lowers the count the dialog shows, decides what is cleaned exactly as it does for a file row.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task CleanAsync_leaves_an_excluded_registry_finding_untouched()
     {
-        const string keptName = "wu-test-excluded-kept.exe";
-        const string cleanedName = "wu-test-excluded-cleaned.exe";
+        var keptName = "wu-test-excluded-kept-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
+        var cleanedName = "wu-test-excluded-cleaned-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
         const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
         var keptKeyPath = $@"HKCU\{appPathsRoot}\{keptName}";
         var cleanedKeyPath = $@"HKCU\{appPathsRoot}\{cleanedName}";
@@ -714,6 +719,49 @@ public class CleanupServiceTests : IDisposable
         var plan = Assert.Single(CleanupService.PlanRecycleBinEmpty(fresh, drives, null, confirmedEntryPaths: [a, b]));
 
         Assert.True(plan.UseShellEmpty);
+    }
+
+    /// <summary>The whole-bin call also destroys an item recycled between the plan and the call, so it needs a
+    /// fresh count equal to the planned one; a plan of 3 over a bin that now holds 4 (or one that cannot be
+    /// counted) falls back to the three planned rows.</summary>
+    [Fact]
+    public void The_whole_bin_call_needs_the_fresh_count_to_equal_the_planned_one()
+    {
+        const string a = @"C:\$Recycle.Bin\S-1-5-21-1-2-3-1001\$RAAA.txt";
+        const string b = @"C:\$Recycle.Bin\S-1-5-21-1-2-3-1001\$RBBB.txt";
+        const string c = @"C:\$Recycle.Bin\S-1-5-21-1-2-3-1001\$RCCC.txt";
+        CleanupEntry[] fresh =
+        [
+            RecycledFile(a, @"C:\Users\x\a.txt", 100),
+            RecycledFile(b, @"C:\Users\x\b.txt", 100),
+            RecycledFile(c, @"C:\Users\x\c.txt", 100),
+        ];
+        RecycleBinDriveSummary[] drives = [new(@"C:\", @"C:\", 3, 3, 300, 300, DetailsAvailable: true)];
+
+        var plan = Assert.Single(CleanupService.PlanRecycleBinEmpty(fresh, drives, null));
+
+        Assert.True(plan.UseShellEmpty);
+        Assert.Equal(3, plan.FoundCount);
+        Assert.Equal([a, b, c], plan.FallbackEntries!.Select(e => e.Path).Order());
+        Assert.True(CleanupService.ShellEmptyStillMatchesPlan(plan, queried: true, itemsNow: 3, bytesNow: 300));
+        Assert.False(CleanupService.ShellEmptyStillMatchesPlan(plan, queried: true, itemsNow: 4, bytesNow: 400));
+        Assert.False(CleanupService.ShellEmptyStillMatchesPlan(plan, queried: false, itemsNow: 0, bytesNow: 0));
+        Assert.Equal(300, plan.FoundBytes);
+    }
+
+    /// <summary>One item restored and another recycled in its place keeps the count: only the byte total
+    /// shows the swap, and the whole-bin call must not be taken then.</summary>
+    [Fact]
+    public void The_whole_bin_call_is_refused_when_the_count_holds_but_the_byte_total_changed()
+    {
+        const string a = @"C:\$Recycle.Bin\S-1-5-21-1-2-3-1001\$RAAA.txt";
+        CleanupEntry[] fresh = [RecycledFile(a, @"C:\Users\x\a.txt", 100)];
+        RecycleBinDriveSummary[] drives = [new(@"C:\", @"C:\", 1, 1, 100, 100, DetailsAvailable: true)];
+
+        var plan = Assert.Single(CleanupService.PlanRecycleBinEmpty(fresh, drives, null));
+
+        Assert.True(CleanupService.ShellEmptyStillMatchesPlan(plan, queried: true, itemsNow: 1, bytesNow: 100));
+        Assert.False(CleanupService.ShellEmptyStillMatchesPlan(plan, queried: true, itemsNow: 1, bytesNow: 250));
     }
 
     /// <summary>Nothing confirmed means nothing deleted, however much the bin holds now.</summary>
@@ -1047,6 +1095,7 @@ public class CleanupServiceTests : IDisposable
 
     /// <summary>The scan side of the same rule: ScanAsync's result must carry the actual registry findings,
     /// not just their count, so the caller has something to hand back to CleanAsync later.</summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task ScanAsync_carries_the_actual_registry_findings_not_just_a_count()
     {

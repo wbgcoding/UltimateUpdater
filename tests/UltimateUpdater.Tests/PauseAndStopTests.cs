@@ -3,7 +3,6 @@ using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services;
 
 namespace UltimateUpdater.Tests;
 
@@ -76,6 +75,7 @@ public class PauseAndStopTests
     /// had) is a race, not an error: it is dropped and the session carries on serving jobs. Anything else
     /// would let a late stop take the whole elevated helper down with it.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task An_unmatched_control_line_does_not_end_the_session()
     {
@@ -100,7 +100,7 @@ public class PauseAndStopTests
                 id = "j1",
                 kind = "install",
                 exclusive = true,
-                payload = new InstallJobFile
+                payload = new InstallJob
                 {
                     CreateRestorePoint = false,
                     Language = "en",
@@ -142,7 +142,7 @@ public class PauseAndStopTests
     [Fact]
     public void The_job_handle_is_attached_only_after_the_job_envelope_has_been_written()
     {
-        var source = File.ReadAllText(FindSourceFile("Services", "ElevatedHost.cs"));
+        var source = File.ReadAllText(FindSourceFile("Services", "Elevation", "ElevatedHost.cs"));
         var runAsync = source[source.IndexOf("public async Task<bool> RunAsync(", StringComparison.Ordinal)..];
 
         var write = runAsync.IndexOf("_writer.WriteLineAsync(envelope", StringComparison.Ordinal);
@@ -161,7 +161,7 @@ public class PauseAndStopTests
     [Fact]
     public void The_elevated_session_is_published_before_it_is_announced_as_running()
     {
-        var source = File.ReadAllText(FindSourceFile("Services", "ElevatedHost.cs"));
+        var source = File.ReadAllText(FindSourceFile("Services", "Elevation", "ElevatedHost.cs"));
         var start = source[source.IndexOf("private async Task<bool> StartAsync(", StringComparison.Ordinal)..];
 
         var generation = start.IndexOf("++_generation", StringComparison.Ordinal);
@@ -172,6 +172,57 @@ public class PauseAndStopTests
         Assert.True(generation >= 0 && ended >= 0 && running >= 0 && pump >= 0, "StartAsync changed shape.");
         Assert.True(generation < running && ended < running, "SetRunning(true) runs before the session is published.");
         Assert.True(running < pump, "the pump starts before IsRunning is true.");
+    }
+
+    /// <summary>
+    /// A second job under an id still in flight must not replace the first job's stop switch: a Stop, and the
+    /// stop-all on a lost pipe, would no longer reach the first job. Asserted on the source text because
+    /// keeping a job reliably in flight over a real pipe needs a real elevated handler.
+    /// </summary>
+    [Fact]
+    public void A_job_id_already_in_flight_never_replaces_its_stop_switch()
+    {
+        var source = File.ReadAllText(FindSourceFile("Services", "Elevation", "ElevatedWorker.cs"));
+
+        Assert.Contains("if (!Active.TryAdd(job.Id, control))", source);
+        Assert.DoesNotContain("Active[job.Id] =", source);
+        Assert.Contains("Active.TryRemove(new KeyValuePair<string, JobControl>(job.Id, control));", source);
+    }
+
+    [Fact]
+    public void A_stop_for_an_item_of_a_finished_job_is_dropped_and_keeps_nothing()
+    {
+        var control = new ElevatedWorker.JobControl();
+        Assert.Equal(ElevatedWorker.ItemStop.Remembered, control.RememberStop("winget:a"));
+        Assert.Single(control.ItemCancellations);
+
+        control.ReleaseItems();
+
+        Assert.Equal(ElevatedWorker.ItemStop.JobFinished, control.RememberStop("winget:b"));
+        Assert.Empty(control.ItemCancellations);
+    }
+
+    [Fact]
+    public void A_stop_for_an_item_that_registered_its_own_source_stops_that_source()
+    {
+        var control = new ElevatedWorker.JobControl();
+        using var own = new CancellationTokenSource();
+        control.ItemCancellations["winget:a"] = own;
+
+        Assert.Equal(ElevatedWorker.ItemStop.StoppedRunning, control.RememberStop("winget:a"));
+
+        Assert.True(own.IsCancellationRequested);
+        control.ReleaseItems();
+    }
+
+    [Theory]
+    [InlineData("install")]
+    [InlineData("anything")]
+    public void A_job_without_a_payload_is_not_a_windows_update_job(string kind)
+    {
+        var job = new ElevatedJob { Id = "1", Kind = kind, Payload = default };
+
+        Assert.False(ElevatedWorker.ContainsWindowsUpdateItem(job));
     }
 
     private static string FindSourceFile(params string[] relativeParts)

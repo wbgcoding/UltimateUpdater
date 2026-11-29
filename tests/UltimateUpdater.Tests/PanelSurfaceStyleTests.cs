@@ -14,6 +14,7 @@ namespace UltimateUpdater.Tests;
 /// shared test Application, while the contract that actually matters, "this Border uses the shared tone",
 /// lives in the markup itself.
 /// </summary>
+[Trait("Layer", "UI")]
 public class PanelSurfaceStyleTests
 {
     private static readonly XNamespace Presentation =
@@ -22,13 +23,13 @@ public class PanelSurfaceStyleTests
     private static readonly XNamespace X =
         "http://schemas.microsoft.com/winfx/2006/xaml";
 
-    private static readonly XNamespace Views =
-        "clr-namespace:UltimateUpdater.Views";
+    private static readonly XNamespace Behaviors =
+        "clr-namespace:UltimateUpdater.Views.Behaviors";
 
     private static string? Key(XElement element) => (string?)element.Attribute(X + "Key");
 
     private static string? GlassCardHighlightShow(XElement element) =>
-        (string?)element.Attribute(Views + "GlassCardHighlight.Show");
+        (string?)element.Attribute(Behaviors + "GlassCardHighlight.Show");
 
     private static XElement LoadXaml(string relativePath)
     {
@@ -63,13 +64,13 @@ public class PanelSurfaceStyleTests
         Assert.Equal("{DynamicResource CardBackgroundFillColorDefaultBrush}", SetterValue(style!, "Background"));
         Assert.Equal("{DynamicResource CardStrokeColorDefaultBrush}", SetterValue(style!, "BorderBrush"));
         Assert.Equal("8", SetterValue(style!, "CornerRadius"));
-        Assert.Equal("True", SetterValue(style!, "views:GlassCardHighlight.Show"));
+        Assert.Equal("True", SetterValue(style!, "behaviors:GlassCardHighlight.Show"));
     }
 
     [Fact]
     public void Main_window_section_card_derives_from_the_shared_panel_surface_style()
     {
-        var style = LoadXaml("Views/MainWindow.xaml").Descendants(Presentation + "Style")
+        var style = LoadXaml("Views/Main/UpdatesTable.xaml").Descendants(Presentation + "Style")
             .FirstOrDefault(s => Key(s) == "SectionCard");
 
         Assert.NotNull(style);
@@ -79,7 +80,7 @@ public class PanelSurfaceStyleTests
     [Fact]
     public void Settings_window_card_derives_from_the_shared_panel_surface_style()
     {
-        var style = LoadXaml("Views/SettingsWindow.xaml").Descendants(Presentation + "Style")
+        var style = LoadXaml("Views/Settings/SettingsWindow.xaml").Descendants(Presentation + "Style")
             .FirstOrDefault(s => Key(s) == "Card");
 
         Assert.NotNull(style);
@@ -87,17 +88,25 @@ public class PanelSurfaceStyleTests
     }
 
     [Fact]
-    public void Cleanup_window_group_card_template_carries_the_glass_highlight()
+    public void Cleanup_window_category_is_a_flat_section_of_the_card_that_carries_the_glass_highlight()
     {
-        var style = LoadXaml("Views/CleanupWindow.xaml").Descendants(Presentation + "Style")
-            .FirstOrDefault(s => Key(s) == "CleanupGroupCard");
+        var xaml = LoadXaml("Views/Cleanup/CleanupWindow.xaml");
+        var templates = LoadXaml("Views/Cleanup/CleanupTemplates.xaml");
+        var style = templates.Descendants(Presentation + "Style").FirstOrDefault(s => Key(s) == "CleanupGroupCard");
 
         Assert.NotNull(style);
         var border = style!.Descendants(Presentation + "Border").FirstOrDefault();
 
+        // A category is a row of the list card, like a group of the main table: no second card fill.
         Assert.NotNull(border);
-        Assert.Equal("{DynamicResource CardBackgroundFillColorDefaultBrush}",
-            (string?)border!.Attribute("Background"));
-        Assert.Equal("True", GlassCardHighlightShow(border));
+        Assert.Equal("Transparent", (string?)border!.Attribute("Background"));
+        Assert.Null(GlassCardHighlightShow(border));
+
+        // The list card itself is the surface and carries the highlight.
+        var card = xaml.Descendants(Presentation + "Border")
+            .FirstOrDefault(b => (string?)b.Attribute(X + "Name") == "CleanupTargetsCard");
+        Assert.NotNull(card);
+        Assert.Equal("{DynamicResource CardBackgroundFillColorDefaultBrush}", (string?)card!.Attribute("Background"));
+        Assert.Equal("True", GlassCardHighlightShow(card));
     }
 }

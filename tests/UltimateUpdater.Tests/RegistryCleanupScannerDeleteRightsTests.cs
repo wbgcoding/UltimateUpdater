@@ -13,6 +13,7 @@ namespace UltimateUpdater.Tests;
 /// ACE, never against a real elevated worker or a real UAC prompt: the ACL is always restored and
 /// the key always removed in <c>finally</c>.
 /// </summary>
+[Trait("Layer", "Integration")]
 public class RegistryCleanupScannerDeleteRightsTests
 {
     private static SecurityIdentifier CurrentUserSid => WindowsIdentity.GetCurrent().User!;
@@ -83,6 +84,28 @@ public class RegistryCleanupScannerDeleteRightsTests
         finally
         {
             RestoreOwnAccess(childPath);
+            Registry.CurrentUser.DeleteSubKeyTree(relativePath, throwOnMissingSubKey: false);
+        }
+    }
+
+    [Fact]
+    public void A_tree_nested_deeper_than_the_delete_cap_is_not_offered()
+    {
+        var relativePath = NewScratchPath();
+        try
+        {
+            var deep = relativePath;
+            for (var i = 0; i < RegistryBackupService.MaxKeyDepth + 6; i++)
+                deep += @"\k";
+            Registry.CurrentUser.CreateSubKey(deep).Dispose();
+
+            var finding = new RegistryFinding(
+                RegistryCleanupCategory.ActiveXCom, $@"HKCU\{relativePath}", ValueName: null, "Scratch", "C:\\missing.dll");
+
+            Assert.False(RegistryCleanupScanner.CanDeleteForTest(finding));
+        }
+        finally
+        {
             Registry.CurrentUser.DeleteSubKeyTree(relativePath, throwOnMissingSubKey: false);
         }
     }

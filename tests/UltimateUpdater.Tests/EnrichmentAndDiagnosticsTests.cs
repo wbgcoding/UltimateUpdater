@@ -2,9 +2,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
-using UltimateUpdater.ViewModels;
 using Xunit;
 
 namespace UltimateUpdater.Tests;
@@ -486,6 +484,30 @@ public class EnrichmentAndDiagnosticsTests
         Assert.Equal(1, publishDate!.Value.Month);
     }
 
+    /// <summary>A patch release of the same core ("1.2.0-patch1") is a different release than "1.2.0", even
+    /// when Packagist lists it first.</summary>
+    [Fact]
+    public void Packagist_version_does_not_match_a_pre_release_or_patch_of_a_stable_target()
+    {
+        const string json = """
+            {
+              "packages": {
+                "vendor/pkg": [
+                  { "version": "v1.2.0-patch1", "version_normalized": "1.2.0.0-patch1",
+                    "time": "2026-07-01T00:00:00+00:00", "dist": { "url": "https://example/patch.zip" } },
+                  { "version": "v1.2.0", "version_normalized": "1.2.0.0",
+                    "time": "2026-01-01T00:00:00+00:00", "dist": { "url": "https://example/stable.zip" } }
+                ]
+              }
+            }
+            """;
+
+        var (publishDate, downloadUrl) = PackageMetadataParsers.ParsePackagistVersion(json, "vendor/pkg", "1.2.0");
+
+        Assert.Equal("https://example/stable.zip", downloadUrl);
+        Assert.Equal(1, publishDate!.Value.Month);
+    }
+
     // Real manifest fetched live from ScoopInstaller/Main (raw.githubusercontent.com/.../bucket/7zip.json,
     // 2026-07-31), verifies the parser against scoop's actual schema, not a guessed shape.
     private const string ScoopSevenZipManifest = """
@@ -609,6 +631,50 @@ public class EnrichmentAndDiagnosticsTests
         Assert.Equal(sizeKnown ? 12345678 : null, AndroidSize(AndroidSdkManifest, "platform-tools", offered));
     }
 
+    // The live manifest lists one release per channel under the same path, and the first is not always the
+    // stable one (emulator, platform-tools), or is a preview (ndk-bundle).
+    private const string AndroidSdkChannelManifest = """
+        <sdk:sdk-repository xmlns:sdk="http://schemas.android.com/sdk/android/repo/repository2/3">
+          <remotePackage path="emulator">
+            <revision><major>37</major><minor>3</minor><micro>9</micro></revision>
+            <channelRef ref="channel-1"/>
+            <archives><archive><complete><size>3000</size></complete><host-os>windows</host-os></archive></archives>
+          </remotePackage>
+          <remotePackage path="emulator">
+            <revision><major>37</major><minor>2</minor><micro>13</micro></revision>
+            <channelRef ref="channel-0"/>
+            <archives><archive><complete><size>2000</size></complete><host-os>windows</host-os></archive></archives>
+          </remotePackage>
+          <remotePackage path="ndk-bundle">
+            <revision><major>23</major><minor>0</minor><micro>7344513</micro><preview>4</preview></revision>
+            <channelRef ref="channel-1"/>
+            <archives><archive><complete><size>900</size></complete><host-os>windows</host-os></archive></archives>
+          </remotePackage>
+          <remotePackage path="ndk-bundle">
+            <revision><major>22</major><minor>1</minor><micro>7171670</micro></revision>
+            <channelRef ref="channel-0"/>
+            <archives><archive><complete><size>800</size></complete><host-os>windows</host-os></archive></archives>
+          </remotePackage>
+        </sdk:sdk-repository>
+        """;
+
+    [Theory]
+    [InlineData("emulator", "37.2.13", 2000)]
+    [InlineData("emulator", "37.3.9", 3000)]
+    [InlineData("emulator", "36.0.0", null)]
+    [InlineData("ndk-bundle", "22.1.7171670", 800)]
+    [InlineData("ndk-bundle", "23.0.7344513", null)]
+    public void Android_sdk_size_comes_from_the_channel_whose_revision_is_offered(string path, string offered, int? expected)
+    {
+        Assert.Equal(expected, AndroidSize(AndroidSdkChannelManifest, path, offered));
+    }
+
+    [Fact]
+    public void Android_sdk_size_without_a_comparable_offer_uses_the_first_stable_release()
+    {
+        Assert.Equal(800, AndroidSize(AndroidSdkChannelManifest, "ndk-bundle", null));
+    }
+
     [Fact]
     public void Packagist_missing_package_or_version_yields_nothing()
     {
@@ -645,6 +711,19 @@ public class EnrichmentAndDiagnosticsTests
 
         Assert.Contains("5", summary);
         Assert.NotEqual(string.Empty, summary.Trim());
+    }
+
+    /// <summary>winget repaints a waiting line behind a spinner once per frame; a real failure's summary
+    /// was nothing but copies of it. Each frame collapses to one line and the error stays visible.</summary>
+    [Fact]
+    public void Summarize_collapses_a_status_line_repainted_behind_a_spinner()
+    {
+        var frames = Enumerable.Range(0, 40).Select(i => "-\\|/"[i % 4] + " Waiting for another install to complete...");
+        var stdout = string.Join("\r", frames) + "\nInstaller failed with exit code: 1618";
+
+        var summary = ToolOutput.Summarize(stdout, standardError: null, exitCode: 1618);
+
+        Assert.Equal("Waiting for another install to complete... · Installer failed with exit code: 1618 (exit code 1618)", summary);
     }
 
     [Fact]
@@ -958,21 +1037,24 @@ public class EnrichmentAndDiagnosticsTests
 
         Assert.True(dated.SortDate > undated.SortDate);
         Assert.Equal(0L, undated.SortSize);
-        Assert.Equal("1.1", dated.SortVersion);
+        Assert.Equal(VersionSortKey.For("1.1"), dated.SortVersion);
+        Assert.True(dated.HasPublishDate);
+        Assert.False(undated.HasPublishDate);
+        Assert.False(undated.HasDownloadSize);
     }
 
     [Fact]
     public void Winget_reboot_codes_are_recognised_but_still_count_as_success()
     {
-        Assert.True(UltimateUpdater.Services.Sources.WingetSource.IsRebootRequired(3010));
-        Assert.True(UltimateUpdater.Services.Sources.WingetSource.IsRebootRequired(1641));
-        Assert.True(UltimateUpdater.Services.Sources.WingetSource.IsRebootRequired(unchecked((int)0x8A150109u)));
+        Assert.True(WingetSource.IsRebootRequired(3010));
+        Assert.True(WingetSource.IsRebootRequired(1641));
+        Assert.True(WingetSource.IsRebootRequired(unchecked((int)0x8A150109u)));
 
-        Assert.False(UltimateUpdater.Services.Sources.WingetSource.IsRebootRequired(0));
-        Assert.False(UltimateUpdater.Services.Sources.WingetSource.IsRebootRequired(unchecked((int)0x8A15002Bu)));
+        Assert.False(WingetSource.IsRebootRequired(0));
+        Assert.False(WingetSource.IsRebootRequired(unchecked((int)0x8A15002Bu)));
 
         // reboot codes are still success, the update did install
-        Assert.True(UltimateUpdater.Services.Sources.WingetSource.IsInstallSuccess(3010));
+        Assert.True(WingetSource.IsInstallSuccess(3010));
     }
 
     [Fact]

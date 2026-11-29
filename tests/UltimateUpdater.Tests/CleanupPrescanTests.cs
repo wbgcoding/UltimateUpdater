@@ -1,8 +1,6 @@
 using System.Collections.Concurrent;
 using System.Globalization;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
-using UltimateUpdater.ViewModels;
 
 namespace UltimateUpdater.Tests;
 
@@ -11,6 +9,7 @@ namespace UltimateUpdater.Tests;
 /// opened afterwards does with its result.
 /// </summary>
 [Collection("UiLanguage")]
+[Trait("Layer", "UI")]
 public class CleanupPrescanTests
 {
     /// <summary>Records which targets were measured in-process and answers at once.</summary>

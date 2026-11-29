@@ -1,6 +1,4 @@
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
-using UltimateUpdater.ViewModels;
 using Xunit;
 
 namespace UltimateUpdater.Tests;
@@ -21,6 +19,14 @@ public class CleanupGroupsTests
                 CleanupGroups.For(target) is not null,
                 $"'{target.Id}' has no group mapping in CleanupGroups, add one before it ships.");
         }
+    }
+
+    /// <summary>The risk dot's tooltip reads "level: consequence"; a consequence that repeats the row's own description says nothing new.</summary>
+    [Fact]
+    public void No_catalogue_target_reuses_its_description_as_its_consequence()
+    {
+        foreach (var target in CleanupCatalog.Build())
+            Assert.NotEqual(target.DescriptionKey, target.ConsequenceKey);
     }
 
     [Fact]

@@ -1,5 +1,7 @@
 using System.IO;
 using System.Text.Json;
+using UltimateUpdater.Services.Sources.Windows;
+using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Services.Cleanup;
 
@@ -37,13 +39,24 @@ public static class CleanupWorker
         CancellationToken cancellationToken, PauseGate pause, CleanupService? serviceOverride = null,
         Func<string, bool>? isTrustedDirectory = null, string? workerSidOverride = null)
     {
-        if (command is null || command.Command is not ("scan" or "clean" or "analyze"))
+        if (command is null || command.Command is not ("scan" or "clean" or "analyze" or "leftovers"))
         {
             Send(writer, jobId, new CleanupWorkerMessage { Type = "done" });
             return;
         }
 
         LocalizationService.Instance.Apply(command.Language);
+
+        // Set for this command's async flow only (it unwinds when this method returns).
+        CleanupSafety.CallerFoldersForRun.Value =
+            CleanupSafety.CallerFolders.From(command.CallerProtectedFolders, command.CallerUserDataFolders);
+
+        // Traces of a removed program in the machine-wide places: no catalogue target, its own safety gate.
+        if (command.Command == "leftovers")
+        {
+            await RunLeftoversCommandAsync(command, writer, jobId, logging, cancellationToken, isTrustedDirectory);
+            return;
+        }
 
         // No target list, no registry backup settings, nothing to resolve against the catalogue: this
         // is a single read-only DISM call, answered and finished before the "scan"/"clean"
@@ -85,6 +98,8 @@ public static class CleanupWorker
 
         var targets = ResolveElevatedTargets(command, logging.Warn);
         var workerSid = workerSidOverride ?? RecycleBinScanner.TryGetOwnSid();
+        service.PythonCaller = new PythonCallerView(
+            command.CallerPythonOnPath ?? [], IsForeignUser(command.CallerSid, workerSid));
 
         // A restore point before installs already exists (InstallWorker), and a cleaning run that
         // touches the registry, repairs Windows' own files, or removes a driver gets one too: those are
@@ -165,8 +180,10 @@ public static class CleanupWorker
                 // One target failing must never take the session down: the app is waiting for a "done"
                 // and would otherwise sit there for ever.
                 logging.Error($"Cleanup worker failed for '{target.Id}'", ex);
-                // Answered like the mismatch path above: without a result line the app reads this as "helper
-                // dropped out" and re-runs the target unelevated (or shows an admin-only one as needing admin).
+
+                // A clean with no result looks like a dropped helper to the app, which would then redo the
+                // target without administrator rights. A failed result says what really happened. A scan
+                // needs nothing: the app marks a row with no scan message as not measured.
                 if (command.Command == "clean")
                     Send(writer, jobId, new CleanupWorkerMessage { Type = "result", Id = target.Id, Failed = true });
             }
@@ -177,6 +194,99 @@ public static class CleanupWorker
         ElevatedWorker.StopLogFlushTimer(logFlushTimer);
         DrainLog(writer, jobId);
         Send(writer, jobId, new CleanupWorkerMessage { Type = "done" });
+    }
+
+    /// <summary>Most ticked leftovers one command may carry; anything beyond is ignored.</summary>
+    internal const int MaxSelectedLeftovers = 500;
+
+    private static async Task RunLeftoversCommandAsync(
+        CleanupCommand command, StreamWriter writer, string jobId, LoggingService logging,
+        CancellationToken cancellationToken, Func<string, bool>? isTrustedDirectory)
+    {
+        try
+        {
+            var roots = LeftoverRoots.Current();
+            var registry = WindowsRegistryView.Instance;
+            var remover = new LeftoverRemover(new LeftoverScanner(roots, registry), roots, logging);
+            var backupFolder = ChooseRegistryBackupFolder(
+                command.RegistryBackupFolder, Models.Settings.RegistryCleanupSettings.DefaultBackupFolder, logging,
+                isTrustedDirectory ?? ElevatedPathTrust.IsTrustedDirectory);
+
+            // Quarantine folders past their 14 days are pruned here, by the next elevated removal (no extra prompt).
+            QuarantineStore.Prune(QuarantineStore.MachineRoot(), DateTime.Now, logging, requireProtectedAcl: true);
+
+            using var quarantine = command.LeftoverSubject is { } subject && command.SelectedLeftovers.Count > 0
+                ? QuarantineSession.OpenMachine(subject.Name, logging)
+                : null;
+            Send(writer, jobId, await LeftoversResultAsync(command, remover, registry, backupFolder, cancellationToken, quarantine, logging));
+        }
+        catch (OperationCanceledException)
+        {
+            logging.Info("Cleanup worker stopped during the leftover removal.");
+        }
+        catch (Exception ex)
+        {
+            logging.Error("Cleanup worker failed to remove leftovers", ex);
+            Send(writer, jobId, new CleanupWorkerMessage { Type = "result", Id = LeftoversId, Failed = true });
+        }
+
+        DrainLog(writer, jobId);
+        Send(writer, jobId, new CleanupWorkerMessage { Type = "done" });
+    }
+
+    /// <summary>True when <paramref name="key"/> names an Uninstall key whose parent still lists it.</summary>
+    private static bool IsStillListed(IRegistryView registry, string key)
+    {
+        var split = key.LastIndexOf('\\');
+        if (split <= 0 || split == key.Length - 1)
+            return false;
+
+        var parent = key[..split];
+        var leaf = key[(split + 1)..];
+        return registry.SubKeyNames(parent).Contains(leaf, StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>The id the "result" of a "leftovers" command carries.</summary>
+    internal const string LeftoversId = "leftovers";
+
+    /// <summary>
+    /// The machine-lane removal of one "leftovers" command and its result message. Only the machine lane is
+    /// ever handled here (Program Files, ProgramData, HKLM, all-users shortcuts); the user's own places are the
+    /// app's to remove, and an elevated process may be another account. The ticked items are looked up again in
+    /// a scan made here from this process's own view of the machine, so nothing the pipe carries can name a
+    /// path or key the worker did not find itself.
+    /// </summary>
+    internal static async Task<CleanupWorkerMessage> LeftoversResultAsync(
+        CleanupCommand command, LeftoverRemover remover, IRegistryView registry, string backupFolder,
+        CancellationToken cancellationToken, QuarantineSession? quarantine = null, LoggingService? logging = null)
+    {
+        if (command.LeftoverSubject is not { } subject || command.SelectedLeftovers.Count == 0)
+            return new CleanupWorkerMessage { Type = "result", Id = LeftoversId };
+
+        // The subject comes over the pipe. A program the machine still lists is not a removed program, and
+        // leaving its own entry out of the claims would let its install folder pass as a leftover.
+        if (IsStillListed(registry, subject.Key))
+        {
+            logging?.Warn("Cleanup worker refused a leftover removal: the program's uninstall entry is still installed.");
+            return new CleanupWorkerMessage { Type = "result", Id = LeftoversId };
+        }
+
+        var claims = LeftoverClaims.FromRegistry(registry)
+            .WithText(command.LeftoverClaimedNames, command.LeftoverClaimedPublishers, command.LeftoverClaimedPaths);
+
+        var removal = await remover.RemoveAsync(
+            subject, claims, LeftoverLane.Machine, command.SelectedLeftovers.Take(MaxSelectedLeftovers).ToList(),
+            backupFolder, command.RegistryBackupRetentionCount, cancellationToken, quarantine);
+
+        return new CleanupWorkerMessage
+        {
+            Type = "result",
+            Id = LeftoversId,
+            QuarantineFolder = quarantine is { HasItems: true } ? quarantine.FolderName : null,
+            Freed = removal.FreedBytes,
+            Files = removal.Removed,
+            Skipped = removal.Skipped,
+        };
     }
 
     /// <summary>
@@ -212,6 +322,11 @@ public static class CleanupWorker
         && target.RegistryCategories
             .SelectMany(RegistryCleanupScanner.RootKeys)
             .Any(root => root.StartsWith(@"HKCU\",StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>True unless both SIDs are known and equal (a missing SID fails closed, like the hive check).</summary>
+    internal static bool IsForeignUser(string? callerSid, string? workerSid) =>
+        string.IsNullOrWhiteSpace(callerSid) || string.IsNullOrWhiteSpace(workerSid)
+        || !string.Equals(callerSid, workerSid, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Why a target must not run in this worker, or null when it may. A per-user registry target runs only
@@ -399,8 +514,10 @@ public static class CleanupWorker
 
         try
         {
-            // Drive-letter paths only: a UNC or device path is not a local folder to probe as admin.
-            if (!Path.IsPathFullyQualified(requested) || requested.StartsWith(@"\\", StringComparison.Ordinal))
+            // A local, link-free folder inside this account's profile only: a share, a link or a spot outside
+            // the profile is not somewhere the backup may be written to or pruned in, and the backup refuses
+            // it later anyway. Rejected here it falls back to the default instead of failing the run.
+            if (!CleanupSafety.IsLocalPathWithoutLinks(requested) || !RegistryBackupService.IsWithinUserProfile(requested))
                 return RejectBackupFolder(requested, workerDefault, logging);
 
             var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(requested));

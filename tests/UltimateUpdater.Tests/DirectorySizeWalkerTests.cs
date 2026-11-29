@@ -27,28 +27,13 @@ public class DirectorySizeWalkerTests : IDisposable
         File.WriteAllBytes(path, new byte[bytes]);
     }
 
-    private static void CreateJunction(string link, string target)
-    {
-        using var mklink = Process.Start(new ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{link}\" \"{target}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!;
-        Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-        Assert.Equal(0, mklink.ExitCode);
-    }
-
     [Fact]
     public void A_junction_back_to_the_parent_returns_the_plain_total_and_terminates()
     {
         WriteFile(Path.Combine(_root, "a.bin"), 10);
         WriteFile(Path.Combine(_root, "sub", "b.bin"), 5);
-        CreateJunction(Path.Combine(_root, "loop"), _root);
-        CreateJunction(Path.Combine(_root, "sub", "loop2"), _root);
+        TestLinks.CreateJunction(Path.Combine(_root, "loop"), _root);
+        TestLinks.CreateJunction(Path.Combine(_root, "sub", "loop2"), _root);
 
         var total = DirectorySizeWalker.Measure(_root, DirectorySizeWalker.DefaultMaxDepth, 20000);
 
@@ -66,6 +51,22 @@ public class DirectorySizeWalkerTests : IDisposable
 
         Assert.Equal(3, DirectorySizeWalker.Measure(_root, maxDepth: 2, maxFiles: 100));
         Assert.Equal(10, DirectorySizeWalker.Measure(_root, maxDepth: 6, maxFiles: 100));
+    }
+
+    [Fact]
+    public void Hidden_and_system_files_count_like_any_other_in_the_listing_based_total()
+    {
+        WriteFile(Path.Combine(_root, "plain.bin"), 10);
+        var hidden = Path.Combine(_root, "sub", "hidden.bin");
+        WriteFile(hidden, 20);
+        File.SetAttributes(hidden, FileAttributes.Hidden);
+        var system = Path.Combine(_root, "sub", "system.bin");
+        WriteFile(system, 40);
+        File.SetAttributes(system, FileAttributes.Hidden | FileAttributes.System | FileAttributes.ReadOnly);
+
+        Assert.Equal(70, DirectorySizeWalker.Measure(_root, DirectorySizeWalker.DefaultMaxDepth, 20000));
+
+        File.SetAttributes(system, FileAttributes.Normal);
     }
 
     [Fact]

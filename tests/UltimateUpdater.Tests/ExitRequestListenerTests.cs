@@ -2,7 +2,6 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
-using UltimateUpdater.Services;
 
 namespace UltimateUpdater.Tests;
 
@@ -96,6 +95,12 @@ public class ExitRequestListenerTests
 
         listener.Dispose();
 
+        // The thread pool drops its own duplicate of the event handle asynchronously after the wait is
+        // unregistered, so the name goes away a moment after Dispose returns: poll for it, bounded.
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        while (Exists(listener.Name) && DateTime.UtcNow < deadline)
+            Thread.Sleep(5);
+
         Assert.False(Exists(listener.Name));
         Assert.False(listener.IsListening);
     }
@@ -115,7 +120,7 @@ public class ExitRequestListenerTests
 
         Assert.StartsWith("D:P", dacl);
         // Windows prints the bare modify-state bit 0x2 with the directory-service alias DC
-        Assert.Contains($"(A;;DC;;;{sid})", dacl);
+        Assert.Contains($"(A;;DC;;;{SddlAlias(sid)})", dacl);
         Assert.Contains("(A;;0x1f0003;;;SY)", dacl);
         Assert.Contains("(A;;0x1f0003;;;BA)", dacl);
         // the owner keeps only reading: its implicit right to rewrite the DACL would let it grant itself the wait right
@@ -175,7 +180,7 @@ public class ExitRequestListenerTests
 
         var dacl = ReadSddl(OpenMutexW, name, DaclInformation);
 
-        Assert.Contains($"(A;;0x100000;;;{NamedObjectSecurity.CurrentUserSid()})", dacl);
+        Assert.Contains($"(A;;0x100000;;;{SddlAlias(NamedObjectSecurity.CurrentUserSid())})", dacl);
         Assert.Contains("(A;;0x1f0001;;;SY)", dacl);
         Assert.Contains("(A;;0x1f0001;;;BA)", dacl);
         Assert.Contains("(A;;RC;;;OW)", dacl);
@@ -187,6 +192,7 @@ public class ExitRequestListenerTests
 
     /// <summary>Somebody created the name first, with a default DACL they or others can signal: the app must not
     /// listen on an object it did not make, and the squatter's signal must do nothing.</summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_squatted_event_name_is_never_listened_on()
     {
@@ -203,6 +209,7 @@ public class ExitRequestListenerTests
         Assert.Equal(0, calls);
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_squatter_of_another_object_kind_does_not_crash_the_start()
     {
@@ -215,6 +222,7 @@ public class ExitRequestListenerTests
         Assert.False(listener.IsListening);
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_name_that_is_free_again_can_be_used_by_the_next_start()
     {
@@ -281,6 +289,38 @@ public class ExitRequestListenerTests
             CloseHandle(handle);
         }
     }
+
+    /// <summary>
+    /// How Windows prints this SID when it reads a descriptor back: the built-in administrator account (RID 500,
+    /// the account a hosted runner uses) comes back as the alias LA, other accounts as the plain SID. Asking the
+    /// system itself keeps the expectation exact for whatever account runs the test.
+    /// </summary>
+    private static string SddlAlias(string sid)
+    {
+        Assert.True(ConvertStringSecurityDescriptorToSecurityDescriptorW($"D:(A;;GA;;;{sid})", 1, out var descriptor, out _));
+        try
+        {
+            Assert.True(ConvertSecurityDescriptorToStringSecurityDescriptorW(descriptor, 1, DaclInformation, out var text, out _));
+            try
+            {
+                var printed = Marshal.PtrToStringUni(text)!;
+                var start = printed.LastIndexOf(";;;", StringComparison.Ordinal) + 3;
+                return printed[start..printed.LastIndexOf(')')];
+            }
+            finally
+            {
+                LocalFree(text);
+            }
+        }
+        finally
+        {
+            LocalFree(descriptor);
+        }
+    }
+
+    [DllImport("advapi32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern bool ConvertStringSecurityDescriptorToSecurityDescriptorW(
+        string sddl, uint revision, out IntPtr descriptor, out uint size);
 
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     private static extern IntPtr OpenEventW(uint access, bool inherit, string name);

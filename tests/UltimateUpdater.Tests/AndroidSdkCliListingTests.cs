@@ -1,4 +1,3 @@
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -84,6 +83,16 @@ public class AndroidSdkCliListingTests
         Assert.False(AndroidSdkSource.IsGoneFromListing(new ProcessResult(127, Listing, string.Empty), "extras/google/auto"));
         Assert.True(AndroidSdkSource.IsGoneFromListing(new ProcessResult(127, withoutAuto, string.Empty), "extras/google/auto"));
         Assert.False(AndroidSdkSource.IsGoneFromListing(new ProcessResult(127, "garbage", string.Empty), "extras/google/auto"));
+    }
+
+    [Fact]
+    public void A_package_that_is_only_available_counts_as_gone_from_the_installed_section()
+    {
+        const string listing =
+            "Installed packages:\n  emulator  37.2.12  Android Emulator\nAvailable packages:\n  extras/google/auto  2.0.0  Auto\n";
+
+        Assert.True(AndroidSdkSource.IsGoneFromListing(new ProcessResult(0, listing, string.Empty), "extras/google/auto"));
+        Assert.False(AndroidSdkSource.IsGoneFromListing(new ProcessResult(0, listing, string.Empty), "emulator"));
     }
 
     [Fact]

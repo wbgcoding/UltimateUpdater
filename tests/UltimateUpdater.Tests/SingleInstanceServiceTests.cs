@@ -1,7 +1,6 @@
 using System.IO;
 using System.IO.Pipes;
 using System.Text;
-using UltimateUpdater.Services;
 
 namespace UltimateUpdater.Tests;
 
@@ -85,6 +84,7 @@ public class SingleInstanceServiceTests
         }
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_mutex_that_already_exists_means_another_instance_runs()
     {
@@ -102,6 +102,7 @@ public class SingleInstanceServiceTests
         }
     }
 
+    [Trait("Layer", "Integration")]
     [Theory]
     [InlineData("S-1-5-21-1-2-3-500")]
     [InlineData(null)]
@@ -123,6 +124,7 @@ public class SingleInstanceServiceTests
         }
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void The_owner_read_route_recognises_a_mutex_created_by_this_user()
     {
@@ -209,6 +211,7 @@ public class SingleInstanceServiceTests
         }
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task An_oversized_request_gets_no_answer_and_does_not_raise_the_window()
     {
@@ -244,6 +247,59 @@ public class SingleInstanceServiceTests
         finally
         {
             stop.Cancel();
+        }
+    }
+
+    [Fact]
+    public void The_retry_wait_doubles_after_each_failure_and_stops_at_thirty_seconds()
+    {
+        var baseDelay = TimeSpan.FromMilliseconds(250);
+
+        Assert.Equal(baseDelay, SingleInstanceService.NextRetryDelay(0, baseDelay));
+        Assert.Equal(baseDelay, SingleInstanceService.NextRetryDelay(1, baseDelay));
+        Assert.Equal(TimeSpan.FromMilliseconds(500), SingleInstanceService.NextRetryDelay(2, baseDelay));
+        Assert.Equal(TimeSpan.FromSeconds(1), SingleInstanceService.NextRetryDelay(3, baseDelay));
+        Assert.Equal(TimeSpan.FromSeconds(30), SingleInstanceService.NextRetryDelay(40, baseDelay));
+        Assert.Equal(TimeSpan.FromSeconds(30), SingleInstanceService.NextRetryDelay(int.MaxValue, baseDelay));
+    }
+
+    [Trait("Layer", "Integration")]
+    [Fact]
+    public async Task A_pipe_name_that_is_taken_is_logged_once_and_the_recovery_is_logged_too()
+    {
+        var name = SingleInstanceService.BuildPipeName(9997, "S-test-" + Guid.NewGuid().ToString("N"));
+        var lines = new List<string>();
+        var logging = new LoggingService(line => { lock (lines) lines.Add(line); });
+        using var stop = new CancellationTokenSource();
+
+        var occupier = new NamedPipeServerStream(
+            name, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+        try
+        {
+            SingleInstanceService.StartListening(() => { }, name, stop.Token, logging, TimeSpan.FromMilliseconds(5));
+            await Task.Delay(600);
+
+            logging.Flush();
+            lock (lines)
+                Assert.Single(lines, line => line.Contains("could not create its pipe", StringComparison.Ordinal));
+
+            occupier.Dispose();
+
+            var recovered = false;
+            for (var i = 0; i < 100 && !recovered; i++)
+            {
+                await Task.Delay(100);
+                logging.Flush();
+                lock (lines)
+                    recovered = lines.Any(line => line.Contains("is running again", StringComparison.Ordinal));
+            }
+
+            Assert.True(recovered);
+        }
+        finally
+        {
+            stop.Cancel();
+            occupier.Dispose();
         }
     }
 }

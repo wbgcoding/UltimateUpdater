@@ -1,16 +1,27 @@
 # Host side. Builds two signed MSIX versions of a tiny packaged WinForms app for the VM Store tests.
 # The exe has its own icon (dark shape on white) while the package logo is a white glyph on the manifest
-# color, the same split a real Store app like ChatGPT has. The private key lives only in the host's
+# color, the same split many real Store apps have. The private key lives only in the host's
 # CurrentUser store and is deleted again once both versions are signed; only the .cer leaves the host.
 #   powershell -NoProfile -File tools\vm\build-store-test.ps1 [-OutDir <dir>] [-Versions 1.0.0.0,2.0.0.0]
 param(
   [string]$OutDir = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) '.tmp\store-test'),
   [string[]]$Versions = @('1.0.0.0', '2.0.0.0'),
-  [string]$Kits = 'C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64'
+  [string]$Kits = ''
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 
+if (-not $Kits) {
+  # the newest installed Windows SDK that carries both tools
+  $bin = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+  $Kits = Get-ChildItem $bin -Directory -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -match '^\d+(\.\d+){3}$' } |
+    Sort-Object { [version]$_.Name } -Descending |
+    ForEach-Object { Join-Path $_.FullName 'x64' } |
+    Where-Object { (Test-Path (Join-Path $_ 'makeappx.exe')) -and (Test-Path (Join-Path $_ 'signtool.exe')) } |
+    Select-Object -First 1
+  if (-not $Kits) { throw 'no Windows SDK with makeappx.exe and signtool.exe found; pass -Kits <bin folder>' }
+}
 $subject = 'CN=UUTestStore'
 $makeappx = Join-Path $Kits 'makeappx.exe'
 $signtool = Join-Path $Kits 'signtool.exe'
@@ -124,7 +135,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'signtool failed' }
     Remove-Item -Recurse -Force $stage
 
-    # one self-contained guest script per version: `vmctl script` is the only channel that needs no file copy
+    # one self-contained guest script per version: a script run through the VM test harness is the only channel that needs no file copy
     $b64 = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($msix))
     $cerB64 = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $OutDir 'UUTestStore.cer')))
     # Add-AppxPackage fails with 0x80070005 (process lifetime manager) from an SSH session, so the package step
@@ -143,7 +154,7 @@ Import-Certificate -FilePath `$cer -CertStoreLocation Cert:\LocalMachine\Trusted
 Remove-Item `$log -ErrorAction SilentlyContinue
 Set-Content `$inner ("Add-AppxPackage -Path `$msix *> `$log; 'DONE' | Add-Content `$log") -Encoding Ascii
 `$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `$inner"
-`$p = New-ScheduledTaskPrincipal -UserId "`$env:COMPUTERNAME\claude" -LogonType Interactive -RunLevel Limited
+`$p = New-ScheduledTaskPrincipal -UserId "`$env:COMPUTERNAME\`$env:USERNAME" -LogonType Interactive -RunLevel Limited
 Register-ScheduledTask -TaskName uuStoreInner -Action `$a -Principal `$p -Force | Out-Null
 Start-ScheduledTask uuStoreInner
 for (`$i = 0; `$i -lt 90; `$i++) { Start-Sleep 1; if ((Test-Path `$log) -and (Select-String -Path `$log -Pattern 'DONE' -Quiet)) { break } }
@@ -189,11 +200,11 @@ New-Item -ItemType Directory -Force `$dir | Out-Null
 `$rootCer = Join-Path `$dir 'localhost.cer'
 Export-Certificate -Cert `$cert -FilePath `$rootCer | Out-Null
 Import-Certificate -FilePath `$rootCer -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
-netsh http add urlacl url=https://localhost:19443/ user=claude | Out-Null
+netsh http add urlacl url=https://localhost:19443/ user=`$env:USERNAME | Out-Null
 netsh http add sslcert ipport=0.0.0.0:19443 certhash=`$(`$cert.Thumbprint) appid='{5b6b8d3a-4c1f-4f0e-9a39-6f0d6a7f1e11}' | Out-Null
 netsh http add sslcert ipport=[::]:19443 certhash=`$(`$cert.Thumbprint) appid='{5b6b8d3a-4c1f-4f0e-9a39-6f0d6a7f1e12}' | Out-Null
 `$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `$dir\server.ps1 `$dir\config.json"
-`$p = New-ScheduledTaskPrincipal -UserId "`$env:COMPUTERNAME\claude" -LogonType Interactive -RunLevel Limited
+`$p = New-ScheduledTaskPrincipal -UserId "`$env:COMPUTERNAME\`$env:USERNAME" -LogonType Interactive -RunLevel Limited
 Register-ScheduledTask -TaskName uuStoreSource -Action `$a -Principal `$p -Force | Out-Null
 Start-ScheduledTask uuStoreSource
 Start-Sleep -Seconds 4

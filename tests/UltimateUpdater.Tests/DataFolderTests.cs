@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
@@ -45,21 +44,6 @@ public class DataFolderTests
         return dir;
     }
 
-    private static void CreateJunction(string link, string target)
-    {
-        using var mklink = Process.Start(new ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{link}\" \"{target}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!;
-        Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-        Assert.Equal(0, mklink.ExitCode);
-    }
-
     [Fact]
     public void An_ordinary_writable_folder_is_accepted()
     {
@@ -83,7 +67,7 @@ public class DataFolderTests
     {
         var real = NewTempDir("junction-target");
         var link = Path.Combine(Path.GetTempPath(), "wu-datafolder-junction-link-" + Guid.NewGuid());
-        CreateJunction(link, real);
+        TestLinks.CreateJunction(link, real);
 
         try
         {
@@ -106,7 +90,7 @@ public class DataFolderTests
         var picked = NewTempDir("picked");
         var outside = NewTempDir("junction-outside");
         var link = AppPaths.EffectiveDataFolderTarget(picked);
-        CreateJunction(link, outside);
+        TestLinks.CreateJunction(link, outside);
 
         try
         {
@@ -653,7 +637,7 @@ public class DataFolderTests
         var elsewhere = NewTempDir("rollback-link-elsewhere");
         File.WriteAllText(Path.Combine(elsewhere, "precious.txt"), "keep");
         var target = Path.Combine(parent, "UltimateUpdater");
-        CreateJunction(target, elsewhere);
+        TestLinks.CreateJunction(target, elsewhere);
 
         try
         {
@@ -912,6 +896,128 @@ public class DataFolderTests
         }
     }
 
+    /// <summary>The app creates the new folder on every start, so a failed copy must leave a trace that makes
+    /// the next start try again instead of running for good on defaults.</summary>
+    [Fact]
+    public void A_failed_migration_is_retried_on_the_next_start_although_the_new_folder_now_exists()
+    {
+        var legacy = NewTempDir("retry-legacy");
+        var roaming = Path.Combine(TestRoot, "wu-datafolder-retry-roaming-" + Guid.NewGuid());
+        var settings = Path.Combine(legacy, "settings.json");
+        File.WriteAllText(settings, "{\"old\":true}");
+        AppPaths.ConsumeLegacyDataFolderMigrationMessage();
+        try
+        {
+            using (new FileStream(settings, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            {
+                AppPaths.TryMigrateLegacyDataFolder(roaming, legacy);
+            }
+
+            // What the start does next: it prepares the new folder and carries on with defaults.
+            Directory.CreateDirectory(roaming);
+
+            AppPaths.TryMigrateLegacyDataFolder(roaming, legacy);
+
+            Assert.Equal("{\"old\":true}", File.ReadAllText(Path.Combine(roaming, "settings.json")));
+            Assert.NotNull(AppPaths.ConsumeLegacyDataFolderMigrationMessage());
+        }
+        finally
+        {
+            Directory.Delete(legacy, recursive: true);
+            if (Directory.Exists(roaming))
+                Directory.Delete(roaming, recursive: true);
+        }
+    }
+
+    /// <summary>The failed start only wrote defaults into the new folder, so the retry lays the legacy data
+    /// over them; once a retry has succeeded no later start copies anything again.</summary>
+    [Fact]
+    public void A_retry_replaces_the_defaults_of_the_failed_start_and_runs_only_once()
+    {
+        var legacy = NewTempDir("retry-keep-legacy");
+        var roaming = Path.Combine(TestRoot, "wu-datafolder-retry-keep-roaming-" + Guid.NewGuid());
+        var settings = Path.Combine(legacy, "settings.json");
+        File.WriteAllText(settings, "old");
+        File.WriteAllText(Path.Combine(legacy, "history.json"), "history");
+        AppPaths.ConsumeLegacyDataFolderMigrationMessage();
+        try
+        {
+            using (new FileStream(settings, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            {
+                AppPaths.TryMigrateLegacyDataFolder(roaming, legacy);
+            }
+
+            Directory.CreateDirectory(roaming);
+            File.WriteAllText(Path.Combine(roaming, "settings.json"), "defaults");
+            File.WriteAllText(Path.Combine(roaming, "window.json"), "only new");
+
+            AppPaths.TryMigrateLegacyDataFolder(roaming, legacy);
+
+            Assert.Equal("old", File.ReadAllText(Path.Combine(roaming, "settings.json")));
+            Assert.Equal("defaults", File.ReadAllText(Path.Combine(roaming, "settings.json.before-migration")));
+            Assert.Equal("only new", File.ReadAllText(Path.Combine(roaming, "window.json")));
+            Assert.Equal("history", File.ReadAllText(Path.Combine(roaming, "history.json")));
+
+            File.WriteAllText(Path.Combine(legacy, "late.json"), "late");
+            AppPaths.TryMigrateLegacyDataFolder(roaming, legacy);
+
+            Assert.False(File.Exists(Path.Combine(roaming, "late.json")));
+        }
+        finally
+        {
+            Directory.Delete(legacy, recursive: true);
+            if (Directory.Exists(roaming))
+                Directory.Delete(roaming, recursive: true);
+        }
+    }
+
+    /// <summary>A marker that could not be deleted after a successful retry is closed with "done" instead,
+    /// and a closed marker never reopens the merge.</summary>
+    [Fact]
+    public void A_closed_migration_marker_does_not_merge_again()
+    {
+        var legacy = NewTempDir("retry-done-legacy");
+        var roaming = NewTempDir("retry-done-roaming");
+        File.WriteAllText(Path.Combine(legacy, "settings.json"), "old");
+        File.WriteAllText(Path.Combine(roaming, "settings.json"), "mine");
+        File.WriteAllText(Path.Combine(roaming, ".migration-pending"), "done");
+        try
+        {
+            AppPaths.TryMigrateLegacyDataFolder(roaming, legacy);
+
+            Assert.Equal("mine", File.ReadAllText(Path.Combine(roaming, "settings.json")));
+        }
+        finally
+        {
+            Directory.Delete(legacy, recursive: true);
+            Directory.Delete(roaming, recursive: true);
+        }
+    }
+
+    /// <summary>A second merge into the same folder finds the first merge's legacy copy in place of the user's
+    /// own file; the backup of the user's file from the first merge must survive it.</summary>
+    [Fact]
+    public void A_second_merge_keeps_the_first_backup_of_the_users_own_file()
+    {
+        var source = NewTempDir("merge-twice-source");
+        var destination = NewTempDir("merge-twice-destination");
+        File.WriteAllText(Path.Combine(destination, "settings.json"), "A");
+        File.WriteAllText(Path.Combine(source, "settings.json"), "L");
+        try
+        {
+            Assert.True(AppPaths.TryMigrateInto(source, destination));
+            Assert.True(AppPaths.TryMigrateInto(source, destination));
+
+            Assert.Equal("L", File.ReadAllText(Path.Combine(destination, "settings.json")));
+            Assert.Equal("A", File.ReadAllText(Path.Combine(destination, "settings.json.before-migration")));
+        }
+        finally
+        {
+            Directory.Delete(source, recursive: true);
+            Directory.Delete(destination, recursive: true);
+        }
+    }
+
     /// <summary>A locked log is not worth blocking the migration for: logs are rewritten from scratch.</summary>
     [Fact]
     public void A_locked_log_does_not_block_the_migration()
@@ -949,7 +1055,7 @@ public class DataFolderTests
         File.WriteAllText(Path.Combine(source, "settings.json"), "{}");
         File.WriteAllText(Path.Combine(outside, "secret.txt"), "not part of the data");
         var link = Path.Combine(source, "linked");
-        CreateJunction(link, outside);
+        TestLinks.CreateJunction(link, outside);
         var destination = Path.Combine(TestRoot, "wu-datafolder-junction-dest-" + Guid.NewGuid());
 
         try
@@ -978,7 +1084,7 @@ public class DataFolderTests
         var outside = NewTempDir("junction-move-outside");
         File.WriteAllText(Path.Combine(outside, "secret.txt"), "not part of the data");
         var link = Path.Combine(source, "linked");
-        CreateJunction(link, outside);
+        TestLinks.CreateJunction(link, outside);
         var destination = Path.Combine(TestRoot, "wu-datafolder-junction-move-dest-" + Guid.NewGuid());
 
         try

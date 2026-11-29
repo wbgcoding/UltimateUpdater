@@ -16,7 +16,7 @@ public static class RegistryCleanupScanner
     /// <summary>
     /// HKCU as well as HKLM, everywhere a per-user copy of the key exists. Reading only the machine hive
     /// would miss a program installed for the current user alone, while
-    /// <see cref="Sources.LauncherResolver"/> reads its App Paths from HKCU, so the two would disagree about
+    /// <see cref="LauncherResolver"/> reads its App Paths from HKCU, so the two would disagree about
     /// what is there (the "Anwendungspfade" and "ActiveX/COM" categories came back empty in practice).
     /// </summary>
     private static readonly string[] AppPathsRoots =
@@ -153,8 +153,13 @@ public static class RegistryCleanupScanner
     /// just the same permission probe run against a scratch key the test itself owns.</summary>
     internal static bool CanDeleteForTest(RegistryFinding finding) => CanDelete(finding);
 
-    private static bool CanDeleteKeyTree(string keyPath)
+    private static bool CanDeleteKeyTree(string keyPath, int depth = 0)
     {
+        // OpenSubKey follows a registry link, so a link cycle would otherwise recurse without end. The real
+        // delete refuses a tree this deep as well, so such a finding could never be removed anyway.
+        if (depth > RegistryBackupService.MaxKeyDepth)
+            return false;
+
         // Delete alone is not enough to walk the subtree: DeleteSubKeyTree itself needs to enumerate every
         // child before it can delete them (.NET's GetSubKeyNames calls RegQueryInfoKey first, which itself
         // needs KEY_QUERY_VALUE), so this probe requests all three rights together.
@@ -174,7 +179,7 @@ public static class RegistryCleanupScanner
 
         foreach (var child in children)
         {
-            if (!CanDeleteKeyTree($@"{keyPath}\{child}"))
+            if (!CanDeleteKeyTree($@"{keyPath}\{child}", depth + 1))
                 return false;
         }
 
@@ -362,17 +367,26 @@ public static class RegistryCleanupScanner
     /// would offer a working registration for deletion. Such a path, and any path the file system refuses to
     /// evaluate, therefore counts as existing.
     /// </summary>
-    internal static bool ExistsInAnyView(string path, Func<string, bool> isRootReady)
+    internal static bool ExistsInAnyView(string path, Func<string, bool> isRootReady) =>
+        ExistsInAnyView(path, isRootReady, ExistsByAttributes);
+
+    /// <summary>The same judgment with the file probe injected. A UNC path is decided before any probe: the
+    /// answer is "exists" either way, and a probe would make the machine connect and authenticate to a server
+    /// named by registry data, or stall on an unreachable one.</summary>
+    internal static bool ExistsInAnyView(string path, Func<string, bool> isRootReady, Func<string, bool> existsByAttributes)
     {
+        if (path.StartsWith(@"\\", StringComparison.Ordinal))
+            return true;
+
         try
         {
-            if (ExistsByAttributes(path))
+            if (existsByAttributes(path))
                 return true;
 
             foreach (var (native, wow) in WowRedirectedFolders.Value)
             {
                 if (path.StartsWith(native + @"\", StringComparison.OrdinalIgnoreCase)
-                    && ExistsByAttributes(wow + path[native.Length..]))
+                    && existsByAttributes(wow + path[native.Length..]))
                 {
                     return true;
                 }
@@ -455,7 +469,8 @@ public static class RegistryCleanupScanner
 
         RegistryCleanupCategory.SharedDlls =>
             finding.ValueName is { Length: > 0 } dllPath && !ExistsInAnyView(dllPath)
-                && ValueNames(SharedDllsKey).Contains(dllPath, StringComparer.OrdinalIgnoreCase),
+                && string.Equals(finding.KeyPath, SharedDllsKey, StringComparison.OrdinalIgnoreCase)
+                && ValueExists(SharedDllsKey, dllPath),
 
         RegistryCleanupCategory.ActiveXCom =>
             RegistryCleanupSafety.TryGetAllBrokenPaths(
@@ -472,47 +487,6 @@ public static class RegistryCleanupScanner
 
         _ => false,
     };
-
-    /// <summary>
-    /// Every real directory any installed program's uninstall entry claims as its own; InstallLocation
-    /// verbatim, plus the directory portion of a confidently-parsed DisplayIcon/UninstallString. Used by
-    /// the leftover-folder scanner to rule out a folder that a REAL, registered install still owns; unlike
-    /// the rest of this class, this reads every entry regardless of whether it looks broken.
-    /// </summary>
-    public static IReadOnlyList<string> AllUninstallInstallPaths()
-    {
-        var paths = new List<string>();
-        foreach (var root in WindowsRegistryRoots.Uninstall)
-        {
-            foreach (var subKeyName in SubKeyNames(root))
-            {
-                var keyPath = $@"{root}\{subKeyName}";
-
-                if (ReadValue(keyPath, "InstallLocation") is { Length: > 0 } location)
-                    paths.Add(location);
-
-                foreach (var raw in new[] { ReadValue(keyPath, "DisplayIcon"), ReadValue(keyPath, "UninstallString") })
-                {
-                    if (RegistryCleanupSafety.ExtractFilePath(raw, ExistsInAnyView) is { Length: > 0 } filePath)
-                    {
-                        try
-                        {
-                            if (Path.GetDirectoryName(filePath) is { Length: > 0 } directory)
-                                paths.Add(directory);
-                        }
-                        catch (ArgumentException)
-                        {
-                            // A malformed registry value with invalid path characters is simply skipped; this
-                            // static method has no logger and feeds only LeftoverInstallDiscovery's best-effort
-                            // heuristic, never a delete. Deliberate.
-                        }
-                    }
-                }
-            }
-        }
-
-        return paths;
-    }
 
     private static List<RegistryFinding> ScanAppPaths(CancellationToken cancellationToken)
     {
@@ -696,6 +670,19 @@ public static class RegistryCleanupScanner
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
         {
             return [];
+        }
+    }
+
+    private static bool ValueExists(string keyPath, string valueName)
+    {
+        try
+        {
+            using var key = OpenReadable(keyPath);
+            return key?.GetValue(valueName) is not null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            return false;
         }
     }
 

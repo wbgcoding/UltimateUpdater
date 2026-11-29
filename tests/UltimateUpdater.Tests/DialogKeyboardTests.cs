@@ -1,9 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
-using UltimateUpdater.Services;
-using UltimateUpdater.ViewModels;
-using UltimateUpdater.Views;
 
 namespace UltimateUpdater.Tests;
 
@@ -16,6 +13,7 @@ namespace UltimateUpdater.Tests;
 /// raising its own event is just itself, so that is not needed) rather than only reading the source.
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class DialogKeyboardTests
 {
     /// <summary>Never shown, never sized, exists only so <see cref="KeyEventArgs"/>'s constructor has a
@@ -48,7 +46,7 @@ public class DialogKeyboardTests
             PressEscape(window);
 
             Assert.True(closed, "Escape must close the dialog, matching the title bar's own close behaviour.");
-            Assert.Equal(UltimateUpdater.Services.ThreeWayChoice.Dismissed, window.Choice);
+            Assert.Equal(ThreeWayChoice.Dismissed, window.Choice);
         });
     }
 

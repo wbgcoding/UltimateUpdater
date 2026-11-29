@@ -1,6 +1,5 @@
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -252,6 +251,16 @@ public class PackagedAppLogoTests : IDisposable
 
         Assert.False(logo?.IsExecutable);
         Assert.NotNull(logo?.Plate);
+    }
+
+    [Fact]
+    public void With_a_package_family_the_package_is_found_by_it_and_a_matching_display_name_alone_is_not_enough()
+    {
+        var logos = Logos(WhiteMarkPackage());
+
+        Assert.NotNull(logos.Find("Some Other Name", "Zq.Chat_0123456789abc"));
+        Assert.Null(logos.Find(PackageName, "Other.Family_0123456789abc"));
+        Assert.NotNull(logos.Find(PackageName));
     }
 
     [Fact]

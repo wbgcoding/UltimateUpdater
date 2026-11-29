@@ -257,6 +257,9 @@
   <data name="HistoryCopied" xml:space="preserve">
     <value>已复制 {0} 条记录</value>
   </data>
+  <data name="HistoryCopiedOne" xml:space="preserve">
+    <value>已复制 {0} 条记录</value>
+  </data>
   <data name="HistoryCopyColumnFrom" xml:space="preserve">
     <value>从</value>
   </data>
@@ -431,6 +434,9 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="UninstallBlockedByActivity" xml:space="preserve">
     <value>现在无法卸载：有安装正在进行。请等其完成后再试。</value>
+  </data>
+  <data name="ReinstallBlockedByActivity" xml:space="preserve">
+    <value>现在无法重新安装：有安装正在进行。请等其完成后再试。</value>
   </data>
   <data name="RowDowngrade" xml:space="preserve">
     <value>回退到 {0}</value>
@@ -772,6 +778,9 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>Ultimate Updater 必须关闭。详情见日志文件夹：
 {0}</value>
   </data>
+  <data name="FatalErrorOpenLogFolder" xml:space="preserve">
+    <value>打开日志文件夹</value>
+  </data>
   <data name="InstallFailed" xml:space="preserve">
     <value>更新失败。打开详情查看原因。</value>
   </data>
@@ -784,6 +793,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="HeadlineUpdatesOne" xml:space="preserve">
     <value>有 {0} 个可用更新</value>
   </data>
+  <data name="HeadlineCritical" xml:space="preserve">
+    <value>{0} 个严重</value>
+  </data>
   <data name="NotifyFoundOne" xml:space="preserve">
     <value>有 {0} 个可用更新</value>
   </data>
@@ -792,6 +804,9 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>无法检查此来源。打开详情查看原因。</value>
+  </data>
+  <data name="ScanSourceStillBusy" xml:space="preserve">
+    <value>仍在处理上一次检查。</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>等待中…</value>
@@ -1762,6 +1777,12 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="InstallErrorWuHresult80240022Now" xml:space="preserve">
     <value>稍后重试通常会有帮助。</value>
   </data>
+  <data name="InstallErrorWuHresult800704C7What" xml:space="preserve">
+    <value>Windows 取消了此更新的安装。</value>
+  </data>
+  <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
+    <value>这通常发生在 Windows 更新同时自行安装或电脑正在关机时。请稍后重试；如果 Windows 已安装此更新，该行会在下次扫描时消失。</value>
+  </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Windows 更新自身的服务未按此应用预期的方式响应。</value>
   </data>
@@ -1876,6 +1897,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="InstallSpaceUnknown" xml:space="preserve">
     <value>{0} 个软件包未报告大小。</value>
   </data>
+  <data name="InstallSpaceUnknownOne" xml:space="preserve">
+    <value>{0} 个软件包未报告大小。</value>
+  </data>
   <data name="InstallSpaceOpenCleanup" xml:space="preserve">
     <value>打开清理</value>
   </data>
@@ -1975,6 +1999,15 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupPipLeftoversConsequence" xml:space="preserve">
     <value>pip 将不再发出此警告；此计算机上没有其他任何东西使用这些文件夹。</value>
   </data>
+  <data name="CleanupLeftoverInstalls" xml:space="preserve">
+    <value>已卸载程序的残留</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDesc" xml:space="preserve">
+    <value>位于 AppData、ProgramData 和 Program Files 中、已不再安装的程序的文件夹。只列出这台电脑上没有任何内容引用、且六个月未被触碰的文件夹，并显示各自的大小和最后使用时间。不会替你勾选任何项目。</value>
+  </data>
+  <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
+    <value>你勾选的文件夹会移到回收站，因此可以还原。该程序的设置和已保存的数据将不再位于它期望的位置。</value>
+  </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>较旧的 Python 版本</value>
   </data>
@@ -1985,6 +2018,9 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>仍在使用此版本的程序和脚本将无法运行。其中安装的软件包也会一并删除。</value>
   </data>
   <data name="CleanupOldPythonVersionDetail" xml:space="preserve">
+    <value>{0}（{1} 个软件包）</value>
+  </data>
+  <data name="CleanupOldPythonVersionDetailOne" xml:space="preserve">
     <value>{0}（{1} 个软件包）</value>
   </data>
   <data name="CleanupDriverInstalledDate" xml:space="preserve">
@@ -2113,8 +2149,14 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>重新显示全部 {0} 个已忽略的更新？</value>
   </data>
+  <data name="IgnoreListRemoveAllHeadlineOne" xml:space="preserve">
+    <value>重新显示已忽略的更新？</value>
+  </data>
   <data name="IgnoreListRemoveAllBody" xml:space="preserve">
     <value>它们会在下次检查时重新出现在更新列表中。</value>
+  </data>
+  <data name="IgnoreListRemoveAllBodyOne" xml:space="preserve">
+    <value>它会在下次检查时重新出现在更新列表中。</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
     <value>无法检查任何来源</value>
@@ -2195,7 +2237,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>清理已停止</value>
   </data>
   <data name="ToolbarCleanupRunning" xml:space="preserve">
-    <value>清理 {0}%</value>
+    <value>清理中 {0}%</value>
   </data>
   <data name="SelfUpdatePhaseDownloading" xml:space="preserve">
     <value>正在下载… {0} %</value>
@@ -2347,6 +2389,12 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="WingetShortIdNote" xml:space="preserve">
     <value>部分 winget 更新无法列出。</value>
   </data>
+  <data name="WindowsUpdateRestartPendingNoteOne" xml:space="preserve">
+    <value>1 个已安装的更新正在等待重启。</value>
+  </data>
+  <data name="WindowsUpdateRestartPendingNote" xml:space="preserve">
+    <value>{0} 个已安装的更新正在等待重启。</value>
+  </data>
   <data name="WingetBootstrapDone" xml:space="preserve">
     <value>winget 已安装。</value>
   </data>
@@ -2409,5 +2457,413 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="FilterShowManual" xml:space="preserve">
     <value>显示需手动打开的条目</value>
+  </data>
+  <data name="SettingsAutoUpdateCheck" xml:space="preserve">
+    <value>自动检查新版本</value>
+  </data>
+  <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
+    <value>启动时和每次定期扫描时向 GitHub 查询。</value>
+  </data>
+  <data name="UninstallNotRemovable" xml:space="preserve">
+    <value>无法自动卸载此程序。请在 Windows 设置的“应用”中卸载。</value>
+  </data>
+  <data name="UninstallRefusedUntrusted" xml:space="preserve">
+    <value>其卸载程序位于未受保护的文件夹中，因此不会以管理员权限运行。请在 Windows 设置的“应用”中卸载。</value>
+  </data>
+  <data name="UninstallStillPresent" xml:space="preserve">
+    <value>卸载程序已结束，但该程序仍已安装。</value>
+  </data>
+  <data name="UninstallWaitedForInput" xml:space="preserve">
+    <value>卸载程序在等待输入，已被停止。请改从“程序和功能”运行它。</value>
+  </data>
+  <data name="UninstallCancelled" xml:space="preserve">
+    <value>卸载已取消。</value>
+  </data>
+  <data name="UninstallBusy" xml:space="preserve">
+    <value>另一项安装正在进行。请在其完成后重试。</value>
+  </data>
+  <data name="UninstallBlockedByPolicy" xml:space="preserve">
+    <value>此电脑上的策略阻止了卸载。</value>
+  </data>
+  <data name="UninstallErrorCode" xml:space="preserve">
+    <value>卸载程序报告了错误（代码 {0}）。</value>
+  </data>
+  <data name="UninstallCouldNotStart" xml:space="preserve">
+    <value>无法启动卸载程序。</value>
+  </data>
+  <data name="UninstallNeedsRestart" xml:space="preserve">
+    <value>已卸载。请重启 Windows 以完成。</value>
+  </data>
+  <data name="UninstallNotStarted" xml:space="preserve">
+    <value>未开始。</value>
+  </data>
+  <data name="UninstallRiskOwn" xml:space="preserve">
+    <value>此应用本身；请在 Windows 设置中卸载。</value>
+  </data>
+  <data name="UninstallRiskDriver" xml:space="preserve">
+    <value>驱动程序：卸载可能导致设备无法使用。</value>
+  </data>
+  <data name="UninstallRiskUpdate" xml:space="preserve">
+    <value>Windows 更新：卸载可能重新引入安全漏洞。</value>
+  </data>
+  <data name="UninstallRiskPackageManagerItself" xml:space="preserve">
+    <value>会卸载包管理器本身。</value>
+  </data>
+  <data name="UninstallRiskAccessibility" xml:space="preserve">
+    <value>辅助功能软件：可能有人需要它才能使用这台电脑。</value>
+  </data>
+  <data name="UninstallRiskDataLoss" xml:space="preserve">
+    <value>卸载还会删除其中存储的数据（游戏、存档、虚拟磁盘或容器）。</value>
+  </data>
+  <data name="UninstallRiskSecurity" xml:space="preserve">
+    <value>安全或加密软件：电脑可能失去保护，加密的数据可能无法读取。</value>
+  </data>
+  <data name="UninstallRiskCompanyAccess" xml:space="preserve">
+    <value>公司管理或网络访问：电脑可能失去与公司的连接或保护。</value>
+  </data>
+  <data name="UninstallRiskRuntime" xml:space="preserve">
+    <value>共享运行时：其他程序可能无法运行。</value>
+  </data>
+  <data name="UninstallRiskHardware" xml:space="preserve">
+    <value>硬件组件：某个设备或重要功能可能无法使用。</value>
+  </data>
+  <data name="UninstallRiskVirtualization" xml:space="preserve">
+    <value>虚拟化：虚拟机将无法启动，其网络适配器也会被移除。</value>
+  </data>
+  <data name="UninstallRiskMicrosoft" xml:space="preserve">
+    <value>Microsoft 的 Windows 组件：Windows 或其他程序可能依赖它。</value>
+  </data>
+  <data name="UninstallRiskRemote" xml:space="preserve">
+    <value>远程访问或 VPN：通过它建立的远程会话或网络连接将中断。</value>
+  </data>
+  <data name="UninstallRiskSync" xml:space="preserve">
+    <value>备份或同步：备份将停止，仅保存在线上的文件将无法在这台电脑上打开。</value>
+  </data>
+  <data name="UninstallRiskGamePlatform" xml:space="preserve">
+    <value>游戏平台或反作弊：依赖它的游戏将无法启动。</value>
+  </data>
+  <data name="UninstallRiskInputMethod" xml:space="preserve">
+    <value>输入法或键盘布局：使用该语言或布局输入将不再可用。</value>
+  </data>
+  <data name="UninstallRiskDevRuntime" xml:space="preserve">
+    <value>编程运行时：基于它的工具和程序将无法运行。</value>
+  </data>
+  <data name="UninstallRiskOemTool" xml:space="preserve">
+    <value>厂商工具：可能负责驱动程序、固件或特殊按键。</value>
+  </data>
+  <data name="UninstallRiskNeededByOthers" xml:space="preserve">
+    <value>其他已安装的包需要它。</value>
+  </data>
+  <data name="UninstallRiskStoreData" xml:space="preserve">
+    <value>应用商店应用：它在这台电脑上的数据会一并删除。</value>
+  </data>
+  <data name="UninstallRiskInteractive" xml:space="preserve">
+    <value>会显示它自己的卸载程序，可能会提出询问。</value>
+  </data>
+  <data name="UninstallRiskUnknown" xml:space="preserve">
+    <value>发布者未知，为所有用户安装。</value>
+  </data>
+  <data name="UninstallRiskIncomplete" xml:space="preserve">
+    <value>信息不足，无法评估。</value>
+  </data>
+  <data name="UninstallRiskOrdinary" xml:space="preserve">
+    <value>没有已知依赖项的普通程序。</value>
+  </data>
+  <data name="UninstallerTitle" xml:space="preserve">
+    <value>卸载程序</value>
+  </data>
+  <data name="ToolbarUninstallerLabel" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="UninstallerSearchPlaceholder" xml:space="preserve">
+    <value>搜索程序…</value>
+  </data>
+  <data name="UninstallerSelectNone" xml:space="preserve">
+    <value>取消选择</value>
+  </data>
+  <data name="UninstallerRefresh" xml:space="preserve">
+    <value>重新扫描</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>重新读取列表 (F5)</value>
+  </data>
+  <data name="UninstallerSelectedCount" xml:space="preserve">
+    <value>已选择 {0} 项</value>
+  </data>
+  <data name="UninstallerColName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="UninstallerColPublisher" xml:space="preserve">
+    <value>发布者</value>
+  </data>
+  <data name="UninstallerColVersion" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="UninstallerColSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="UninstallerColInstalled" xml:space="preserve">
+    <value>安装日期</value>
+  </data>
+  <data name="UninstallerColRisk" xml:space="preserve">
+    <value>风险</value>
+  </data>
+  <data name="UninstallerMethodSilent" xml:space="preserve">
+    <value>静默</value>
+  </data>
+  <data name="UninstallerMethodOwnWindow" xml:space="preserve">
+    <value>显示自己的窗口</value>
+  </data>
+  <data name="UninstallerMethodCannot" xml:space="preserve">
+    <value>无法自动卸载</value>
+  </data>
+  <data name="UninstallerSectionPrograms" xml:space="preserve">
+    <value>程序和应用</value>
+  </data>
+  <data name="UninstallerSectionPackages" xml:space="preserve">
+    <value>包管理器</value>
+  </data>
+  <data name="UninstallerSectionDrivers" xml:space="preserve">
+    <value>驱动程序</value>
+  </data>
+  <data name="UninstallerSectionUpdates" xml:space="preserve">
+    <value>Windows 更新</value>
+  </data>
+  <data name="UninstallerButton" xml:space="preserve">
+    <value>卸载所选项</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>隐藏无法删除的条目 ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>此处没有可删除的条目，因此筛选器隐藏了全部条目。</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>仍然显示</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>其他标签页中有匹配项：</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>已取消选择，因为它已不存在或无法再删除：{0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>仍在检查列表，完成后即可卸载。</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>卸载 ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>选择所有显示的条目（有风险的除外）</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>已选择 {0} 项 · {1}</value>
+  </data>
+  <data name="UninstallerConfirm" xml:space="preserve">
+    <value>要卸载 {0} 项吗?没有静默模式的程序会显示自己的窗口。</value>
+  </data>
+  <data name="UninstallerAcknowledge" xml:space="preserve">
+    <value>我明白这些项目可能影响 Windows 或其他程序。</value>
+  </data>
+  <data name="UninstallerLoading" xml:space="preserve">
+    <value>正在读取已安装的程序…</value>
+  </data>
+  <data name="UninstallerPreviewNote" xml:space="preserve">
+    <value>截至 {0} 的状态，正在更新</value>
+  </data>
+  <data name="UninstallerEmpty" xml:space="preserve">
+    <value>未找到已安装的项目。</value>
+  </data>
+  <data name="UninstallerNoMatch" xml:space="preserve">
+    <value>没有与搜索匹配的程序。</value>
+  </data>
+  <data name="UninstallerStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="UninstallerStateWaiting" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="UninstallerStateRunning" xml:space="preserve">
+    <value>正在卸载…</value>
+  </data>
+  <data name="UninstallerStateRemoved" xml:space="preserve">
+    <value>已卸载</value>
+  </data>
+  <data name="UninstallerStateFailed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="UninstallerStateNeedsRestart" xml:space="preserve">
+    <value>已卸载,需要重启</value>
+  </data>
+  <data name="UninstallerStateNotStarted" xml:space="preserve">
+    <value>未开始</value>
+  </data>
+  <data name="UninstallerSummary" xml:space="preserve">
+    <value>已卸载 {0} 项，失败 {1} 项，已清除残留 {2} 项</value>
+  </data>
+  <data name="UninstallerRemoveLeftovers" xml:space="preserve">
+    <value>清除残留</value>
+  </data>
+  <data name="UninstallerLeftoversHeading" xml:space="preserve">
+    <value>发现的残留</value>
+  </data>
+  <data name="UninstallerLeftoversScanning" xml:space="preserve">
+    <value>正在查找残留…</value>
+  </data>
+  <data name="UninstallerLeftoverFolder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="UninstallerLeftoverRegistry" xml:space="preserve">
+    <value>注册表项</value>
+  </data>
+  <data name="UninstallerLeftoverShortcut" xml:space="preserve">
+    <value>快捷方式</value>
+  </data>
+  <data name="SettingsUninstallBackup" xml:space="preserve">
+    <value>卸载前备份</value>
+  </data>
+  <data name="SettingsUninstallBackupDesc" xml:space="preserve">
+    <value>自动：仅针对需要管理员权限的程序。</value>
+  </data>
+  <data name="SettingsUninstallBackupAutomatic" xml:space="preserve">
+    <value>自动 (推荐)</value>
+  </data>
+  <data name="SettingsUninstallBackupAlways" xml:space="preserve">
+    <value>始终创建还原点</value>
+  </data>
+  <data name="SettingsUninstallBackupOff" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="UninstallerRestorePointReused" xml:space="preserve">
+    <value>使用 {0} 的还原点</value>
+  </data>
+  <data name="UninstallerRestorePointFailed" xml:space="preserve">
+    <value>无法创建还原点。仍要卸载吗?</value>
+  </data>
+  <data name="UninstallerRestorePointFailedButton" xml:space="preserve">
+    <value>仍要卸载</value>
+  </data>
+  <data name="UninstallerLeftoversRestorable" xml:space="preserve">
+    <value>已移除的残留项可在 14 天内从历史记录中还原。</value>
+  </data>
+  <data name="HistoryLeftoversRemoved" xml:space="preserve">
+    <value>已移除残留项</value>
+  </data>
+  <data name="HistoryRestoreLeftovers" xml:space="preserve">
+    <value>还原残留项</value>
+  </data>
+  <data name="HistoryRestoreResult" xml:space="preserve">
+    <value>已还原: {0}。已存在而保持不变: {1}。失败: {2}。</value>
+  </data>
+  <data name="HistoryRestoreNothing" xml:space="preserve">
+    <value>没有可还原的内容:残留项已还原或不再保存。</value>
+  </data>
+  <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
+    <value>由于管理员提示被拒绝或失败,整台电脑范围的项目未被还原。</value>
+  </data>
+  <data name="HistoryRestoreFailed" xml:space="preserve">
+    <value>无法还原残留项。</value>
+  </data>
+  <data name="UninstallerDriverInUse" xml:space="preserve">
+    <value>正被 {0} 使用，无法在此处删除。</value>
+  </data>
+  <data name="UninstallDriverKept" xml:space="preserve">
+    <value>Windows 保留了该驱动程序包，可能仍有设备在使用它（代码 {0}）。</value>
+  </data>
+  <data name="UninstallerUpdateKept" xml:space="preserve">
+    <value>Windows 不允许删除此更新</value>
+  </data>
+  <data name="UninstallerUpdateMayRefuse" xml:space="preserve">
+    <value>Windows 可能会拒绝删除此更新</value>
+  </data>
+  <data name="UninstallerSteamFolderEmpty" xml:space="preserve">
+    <value>文件夹为空，游戏可能已不再安装</value>
+  </data>
+  <data name="UninstallerUpdateCumulative" xml:space="preserve">
+    <value>累积更新（版本 {0}）</value>
+  </data>
+  <data name="UninstallerUpdateServicingStack" xml:space="preserve">
+    <value>服务堆栈更新</value>
+  </data>
+  <data name="UninstallerUpdateDotNetRollup" xml:space="preserve">
+    <value>.NET Framework 累积更新</value>
+  </data>
+  <data name="UninstallDismFailed" xml:space="preserve">
+    <value>Windows 无法删除该更新（代码 {0}）。</value>
+  </data>
+  <data name="LabelValue" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="SubheadlineScanningWithSources" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HistoryCopyFailed" xml:space="preserve">
+    <value>无法复制列表。可能有其他程序正在使用剪贴板。</value>
+  </data>
+  <data name="CleanupTargetFailed" xml:space="preserve">
+    <value>失败，请查看日志</value>
+  </data>
+  <data name="UninstallerLoadFailed" xml:space="preserve">
+    <value>无法读取已安装的程序。请重新加载后再试。</value>
+  </data>
+  <data name="UninstallerLeftoversFailed" xml:space="preserve">
+    <value>无法删除残留项。详细信息见日志。</value>
+  </data>
+  <data name="CleanupComponentCleanupConsequence" xml:space="preserve">
+    <value>将无法再回退到已被取代的组件版本。</value>
+  </data>
+  <data name="CleanupComponentResetBaseConsequence" xml:space="preserve">
+    <value>安装的 Windows 更新之后将无法卸载。</value>
+  </data>
+  <data name="SettingsParallelScansDesc" xml:space="preserve">
+    <value>同时检查的来源数量。数量越多速度越快，但会占用更多处理器和网络资源。</value>
+  </data>
+  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
+    <value>距上次清理很久时，在主窗口显示提醒。</value>
+  </data>
+  <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
+    <value>无法自动移除此条目</value>
+  </data>
+  <data name="UninstallerEmptyHint" xml:space="preserve">
+    <value>电脑上一旦有程序、应用商店应用、软件包、驱动程序或更新，就会显示在这里。</value>
+  </data>
+  <data name="UninstallerNoMatchHint" xml:space="preserve">
+    <value>请尝试其他名称或发布者，或清除搜索以重新显示全部内容。</value>
+  </data>
+  <data name="UninstallerSuggestTitle" xml:space="preserve">
+    <value>建议</value>
+  </data>
+  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
+    <value>已安装两次 ({0})</value>
+  </data>
+  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
+    <value>已安装 {0} 次 ({1})</value>
+  </data>
+  <data name="UninstallerSuggestEmpty" xml:space="preserve">
+    <value>没有游戏文件的条目</value>
+  </data>
+  <data name="UninstallerSuggestUnused" xml:space="preserve">
+    <value>自 {0} 起未使用</value>
+  </data>
+  <data name="UninstallerSuggestSelect" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="UninstallerSuggestShow" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="UninstallerSuggestDismiss" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
+    <value>选择 {0}</value>
+  </data>
+  <data name="UninstallerSuggestShowFor" xml:space="preserve">
+    <value>显示 {0}</value>
+  </data>
+  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
+    <value>隐藏 {0} 的建议</value>
   </data>
 </root>

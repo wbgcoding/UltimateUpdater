@@ -56,11 +56,16 @@ public static partial class RegistryCleanupSafety
             if (closing <= 1)
                 return null; // an unterminated quote is not a value we understand
 
-            var quoted = value[1..closing];
+            // Windows reads a ",<index>" inside the quotes as an icon index too. A file whose own name ends that
+            // way is only kept when the stripped path is missing and the full one exists: existence keeps the entry.
+            var inQuotes = value[1..closing];
+            var quoted = UninstallEntryPaths.StripIconIndex(inQuotes);
+            if (quoted != inQuotes && IsConfidentlyQualified(inQuotes) && !fileExists(quoted) && fileExists(inQuotes))
+                quoted = inQuotes;
             return quoted.Length > 0 && IsConfidentlyQualified(quoted) ? quoted : null;
         }
 
-        if (!value.Contains(' '))
+        if (!value.Any(char.IsWhiteSpace))
         {
             var stripped = UninstallEntryPaths.StripIconIndex(value);
 
@@ -81,7 +86,7 @@ public static partial class RegistryCleanupSafety
         var candidates = new List<string>();
         for (var i = 0; i < value.Length; i++)
         {
-            var atTokenBoundary = i == value.Length - 1 || value[i + 1] == ' ';
+            var atTokenBoundary = i == value.Length - 1 || char.IsWhiteSpace(value[i + 1]);
             if (!atTokenBoundary)
                 continue;
 
@@ -92,10 +97,10 @@ public static partial class RegistryCleanupSafety
         }
 
         if (candidates.Count == 0)
-            return null; // no plausible executable boundary anywhere in the value - stay silent
+            return null; // no plausible executable boundary anywhere in the value: stay silent
 
         // Candidates were built shortest-first (left to right), so the first one that exists is also the
-        // FIRST in reading order, and the last one is the longest - exactly the two the contract asks for.
+        // FIRST in reading order, and the last one is the longest, exactly the two the contract asks for.
         return candidates.FirstOrDefault(fileExists) ?? candidates[^1];
     }
 
@@ -103,7 +108,7 @@ public static partial class RegistryCleanupSafety
     private static partial Regex FileGluedToSwitchRegex();
 
     [GeneratedRegex(
-        @"^""?msiexec(\.exe)?""?\s+/[xi]\s*(\{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\})",
+        @"^""?(?:[A-Za-z]:\\Windows\\(?:System32|SysWOW64)\\)?msiexec(\.exe)?""?\s+/[xi]\s*(\{[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\})",
         RegexOptions.IgnoreCase)]
     private static partial Regex MsiExecCommandRegex();
 
@@ -176,6 +181,11 @@ public static partial class RegistryCleanupSafety
     /// </summary>
     private static bool IsConfidentlyQualified(string path)
     {
+        // A REG_SZ can carry a %VAR% that Windows expands when it uses the value; this process does not, so
+        // the literal text would never exist and a working entry would read as broken.
+        if (path.Contains('%'))
+            return false;
+
         try
         {
             return Path.IsPathFullyQualified(path);

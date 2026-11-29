@@ -1,7 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using UltimateUpdater.Views;
 
 namespace UltimateUpdater.Tests;
 
@@ -10,6 +9,7 @@ namespace UltimateUpdater.Tests;
 /// through implicit application styles, including the menus built in code, which no window resource reaches.
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class AppMenuStyleTests
 {
     private static T? FindNamed<T>(DependencyObject root, string name)

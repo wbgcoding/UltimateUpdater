@@ -2,7 +2,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
-using UltimateUpdater.Services;
 
 namespace UltimateUpdater.Tests;
 
@@ -11,6 +10,7 @@ namespace UltimateUpdater.Tests;
 /// target, resumed only on a match. The generic tests use cmd.exe as a stand-in image; the host test runs
 /// the real winget alias through the same code.
 /// </summary>
+[Trait("Layer", "Integration")]
 public class SuspendedLaunchTests
 {
     private static readonly string Cmd = Path.Combine(Environment.SystemDirectory, "cmd.exe");

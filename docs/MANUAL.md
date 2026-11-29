@@ -44,6 +44,52 @@ and one failed update never stops the rest.
 If a program that is about to be updated is still open, a short window lists it before the batch starts
 and asks once for all of them: close the programs and continue, skip those updates, or try anyway.
 
+## Uninstalling
+
+The Uninstall button in the toolbar (Ctrl+U) opens a window of its own that lists what is installed, in four
+tabs: programs and Store apps, package manager entries, drivers and Windows updates. Each tab shows how many
+entries it holds; a kind with no entry has no tab. Every row shows its publisher, version, size, install date,
+how it would be removed (silently, in the program's own window, or not automatically) and a risk level. The
+list from the last opening shows at once and is checked again in the background; you can tick rows right away,
+and the Uninstall button works once the check is done. A ticked row the check no longer finds, or can no longer
+remove, is unticked, and the footer names it.
+
+A click anywhere on a row ticks or unticks it, Shift+click ticks the range from the last click, and Space ticks
+the focused row. The box in the table header (or Ctrl+A) ticks every row of the tab on show except Risky ones and
+clears them all on the next click; a Risky row is ticked only by its own click. Ticks stay when you switch tabs or
+reload the list, and the footer counts them across all tabs with their total size; Clear selection unticks
+everything. A selection with Risky rows lists them with the reason and asks you to tick that you understand they
+can affect Windows or other programs before the Uninstall button works. Rows that cannot be removed automatically
+show a lock and say why on the row. They are hidden by default; Hide entries that can't be removed in the toolbar
+shows them again and the choice is kept. A search with no match in the tab on show offers the tabs that have
+matches. Stop lets the removals already running finish and starts no further one.
+
+When the run ends, a summary line counts what was removed, what failed and how many leftovers were
+removed. For every removed program the window then looks for what it left behind (its folders, registry
+keys and shortcuts) and lists them under the program's name. Only an item the scan is sure belongs to
+the removed program starts ticked. Remove leftovers takes the ticked ones: folders and shortcuts are
+moved to a restorable quarantine and registry keys are exported there first (details below). Items in Program Files,
+ProgramData or HKLM need administrator rights and are removed by the elevated helper. The window cannot
+start a new run while the removals or the leftover step are still working, and closing it mid-run does
+not stop them.
+
+Before the removals start, the window can create a system restore point. Settings, Install, Backup before
+uninstalling decides when: Automatic (the default) creates one when a program that needs administrator
+rights is among the ticked rows or a row rated Risky is, Always creates one for every run, Off never does.
+At most one restore point is made per 24 hours, shared with the install restore point: a run within that
+time says which point it uses instead. If Windows cannot create one, the window asks whether to uninstall
+anyway; Cancel leaves everything as it was. Every removed program is also written to the history.
+
+Leftovers you remove after an uninstall are not deleted at once: folders and shortcuts are moved into a quarantine
+(per user below the local app data folder, for all users below ProgramData, readable by administrators only) and
+registry keys are exported there before they are removed. In the history, the entry of the removed leftovers
+has a Restore leftovers button for 14 days: it moves the items back and imports the registry exports. A place
+that exists again is left alone and counted, never overwritten; restoring all-users items asks for administrator
+rights. Quarantine folders older than 14 days are deleted at the next removal. An item that cannot be moved
+(another drive, a locked file) goes to the recycle bin as before and is not restorable from the history.
+
+A row of the update table can be removed from its context menu too. Rows of sources that have an uninstall of their own (winget, Scoop, Chocolatey and similar) always offer it. A row found through its GitHub repository, or a game launcher itself, offers Uninstall only when it matches exactly one installed program by name (and publisher, where both are known). With two possible matches, or none, the entry is simply not there, so nothing is ever removed by a guess. Drivers, Windows updates and the games of a launcher never get it. The installed programs are read when you first open such a menu and kept until the next scan finishes. The removal asks first, makes the restore point the backup setting asks for, and lands in the history like a removal from the uninstall window.
+
 ## Cleanup categories
 
 The cleanup window groups its targets into seven sections. None of them touches your own folders
@@ -73,6 +119,16 @@ always uses the system colours.
 
 Installed: `%APPDATA%\UltimateUpdater`. Portable: a `data` folder next to the executable. If that
 folder cannot be written to (Program Files, a read-only share), the portable copy uses `%APPDATA%`
-instead. Settings, install history, cleanup history and logs all live in that one folder, and
-uninstalling the app leaves it behind. You can move it in Settings, and Reset everything in Settings
-clears caches, history and logs.
+instead. Settings, install history and cleanup history live in that one folder. Logs, the icon cache,
+saved error reports and crash dumps of an installed copy live in `%LOCALAPPDATA%\UltimateUpdater`
+instead, so they do not roam with your profile; a portable copy keeps them in its `data` folder. The
+first start after an update moves existing logs, caches and reports over; a file that cannot be moved
+stays where it was. Uninstalling the app leaves both folders behind. You can move the data folder in
+Settings, and Reset everything in Settings clears caches, history and logs and removes the local folder.
+
+If the app crashes, it saves a small memory dump next to the logs (the newest three are kept) and the
+crash window offers a button that opens that folder. Dumps stay on your PC and are never uploaded.
+
+When the app updates itself in an installed copy, the Setup it starts writes an install log to
+`%LOCALAPPDATA%\UltimateUpdater\logs\setup\setup-<date>-<time>.log` (the newest five are kept). If an
+update does not arrive, that file shows why.

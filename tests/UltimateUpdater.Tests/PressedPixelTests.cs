@@ -3,7 +3,6 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using UltimateUpdater.Services;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 using Button = Wpf.Ui.Controls.Button;
@@ -21,6 +20,7 @@ namespace UltimateUpdater.Tests;
 /// environment dependency and build.bat runs it in the warning-only step rather than as a gate.
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class PressedPixelTests
 {
     /// <summary>Anything darker than this counts as "black", deep enough to exclude ordinary dark text

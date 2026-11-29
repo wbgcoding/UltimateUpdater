@@ -313,6 +313,17 @@ public class InstallErrorExplainerTests
             InstallErrorExplainer.Describe("winget", ladder, key => key));
     }
 
+    /// <summary>The exit code an error report quotes must come from the rung the explanation follows.</summary>
+    [Fact]
+    public void The_extracted_code_of_a_winget_ladder_is_the_last_rungs()
+    {
+        var ladder = "[upgrade] winget install failed for 'Corsair.iCUE' (exit 0x8A15002B). No applicable upgrade found."
+                     + Environment.NewLine
+                     + "[install] winget install failed for 'Corsair.iCUE' (exit 0xC0000005). Access violation.";
+
+        Assert.Equal(unchecked((int)0xC0000005), InstallErrorExplainer.TryExtractCode(ladder));
+    }
+
     [Fact]
     public void A_vendor_installer_crash_is_recognized_from_the_ntstatus_range()
     {
@@ -386,6 +397,7 @@ public class InstallErrorExplainerTests
     [InlineData("0x80070422", "InstallErrorWuHresult80070422What")]
     [InlineData("0x8024002D", "InstallErrorWuHresult8024002DWhat")]
     [InlineData("0x80240022", "InstallErrorWuHresult80240022What")]
+    [InlineData("0x800704C7", "InstallErrorWuHresult800704C7What")]
     public void Every_known_windows_update_hresult_is_recognized(string hex, string expectedKey)
     {
         var text = $"Windows Update install returned result code 4 (failed), HRESULT {hex}.";
@@ -393,6 +405,18 @@ public class InstallErrorExplainerTests
 
         Assert.NotNull(explanation);
         Assert.Equal(expectedKey, explanation!.WhatHappenedKey);
+    }
+
+    /// <summary>A COMException out of the update installer carries nothing but its HRESULT as its message
+    /// (seen in a real log as just "0x8024001E"); that bare form must still be explained.</summary>
+    [Fact]
+    public void A_bare_service_stop_hresult_from_windows_update_is_explained_as_cancelled()
+    {
+        var explanation = InstallErrorExplainer.Explain("windowsupdate", "0x8024001E");
+
+        Assert.NotNull(explanation);
+        Assert.Equal("InstallErrorWuHresult800704C7What", explanation!.WhatHappenedKey);
+        Assert.Equal(InstallErrorClassification.Recoverable, explanation.Classification);
     }
 
     [Fact]

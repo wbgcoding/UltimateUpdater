@@ -3,7 +3,6 @@ using System.Reflection;
 using System.Text.Json;
 using UltimateUpdater.Models;
 using UltimateUpdater.Models.Settings;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -317,7 +316,7 @@ public class SettingsServiceTests : IDisposable
         Assert.True(service.Current.Install.PreselectCritical);
         Assert.Equal("system", service.Current.Ui.Theme);
         Assert.Equal("system", service.Current.Ui.Language);
-        Assert.True(service.Current.SelfUpdate.Enabled);
+        Assert.False(service.Current.SelfUpdate.Enabled);
         Assert.False(service.Current.Security.ScanDownloads);
         Assert.Empty(service.Current.Excludes);
         Assert.Equal(30, service.Current.Logs.RetentionDays);
@@ -384,6 +383,17 @@ public class SettingsServiceTests : IDisposable
         var service = new SettingsService(_logging, SettingsPath);
 
         Assert.Equal([@"C:\Temp\A"], service.Current.CleanupPermanentlyExcludedPaths);
+    }
+
+    /// <summary>The hidden uninstaller suggestions are looked up on every list load: a null list or a blank key must not survive loading.</summary>
+    [Fact]
+    public void The_dismissed_uninstaller_suggestions_survive_null_and_blank_entries()
+    {
+        File.WriteAllText(SettingsPath, """{ "uninstallSuggestionsDismissed": ["dup:apex legends", null, "  "] }""");
+        Assert.Equal(["dup:apex legends"], new SettingsService(_logging, SettingsPath).Current.UninstallSuggestionsDismissed);
+
+        File.WriteAllText(SettingsPath, """{ "uninstallSuggestionsDismissed": null }""");
+        Assert.Empty(new SettingsService(_logging, SettingsPath).Current.UninstallSuggestionsDismissed);
     }
 
     /// <summary>A null inside the ignore list is a key nothing can look up; it is dropped on load.</summary>
@@ -582,6 +592,7 @@ public class SettingsServiceTests : IDisposable
         service.Current.CleanupPrescanAtStartup = false;
         service.Current.HistoryRetentionDays = 365;
         service.Current.CleanupPermanentlyExcludedPaths.Add(@"C:\keep-me");
+        service.Current.UninstallSuggestionsDismissed.Add("empty:some key");
 
         service.Reset();
 
@@ -606,6 +617,7 @@ public class SettingsServiceTests : IDisposable
         Assert.True(service.Current.CleanupPrescanAtStartup);
         Assert.Equal(defaults.HistoryRetentionDays, service.Current.HistoryRetentionDays);
         Assert.Empty(service.Current.CleanupPermanentlyExcludedPaths);
+        Assert.Empty(service.Current.UninstallSuggestionsDismissed);
     }
 
     /// <summary>

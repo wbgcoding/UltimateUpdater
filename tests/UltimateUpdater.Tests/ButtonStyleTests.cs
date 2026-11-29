@@ -13,6 +13,7 @@ namespace UltimateUpdater.Tests;
 /// and failed in the full run, the contract that actually matters is "the property is set, and the style is
 /// derived correctly", and that lives in the file.
 /// </summary>
+[Trait("Layer", "UI")]
 public class ButtonStyleTests
 {
     private static readonly XNamespace Presentation =
@@ -86,7 +87,7 @@ public class ButtonStyleTests
         string? xamlPath = null;
         while (directory is not null && xamlPath is null)
         {
-            var candidate = Path.Combine(directory.FullName, "src", "UltimateUpdater", "Views", "MainWindow.xaml");
+            var candidate = Path.Combine(directory.FullName, "src", "UltimateUpdater", "Views", "Main", "UpdatesTable.xaml");
             if (File.Exists(candidate))
                 xamlPath = candidate;
             directory = directory.Parent;

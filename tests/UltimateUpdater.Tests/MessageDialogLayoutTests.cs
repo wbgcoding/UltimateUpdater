@@ -1,9 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using UltimateUpdater.Services;
-using UltimateUpdater.ViewModels;
-using UltimateUpdater.Views;
 
 namespace UltimateUpdater.Tests;
 
@@ -15,6 +12,7 @@ namespace UltimateUpdater.Tests;
 /// are asserted here, it has to grow for the three-way case, and it must NOT grow for an ordinary one.
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper output)
 {
     // Fixture text only, standing in for a realistically long German headline/body: these tests exercise

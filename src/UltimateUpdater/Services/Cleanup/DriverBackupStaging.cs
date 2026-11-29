@@ -36,6 +36,18 @@ internal static class DriverBackupStaging
     internal static SecurityIdentifier? TokenOwnerOverride { get; set; }
 
     /// <summary>
+    /// Test-only seam: applies the production owner rules although <see cref="ProgramDataRootOverride"/> is set.
+    /// Those rules (no extra trust and no extra ACL entry for this process' own token owner, the creator's owner
+    /// forced to Administrators) are what the real, elevated worker always runs under.
+    /// </summary>
+    internal static bool ProductionOwnerRulesForTest { get; set; }
+
+    /// <summary>True for the real ProgramData (or when a test asks for it). Only a redirected root, which exists for
+    /// the unelevated test process, may trust its own token owner: on a real machine an elevated token's default
+    /// owner can be a plain user account (the "object creator" policy), which must never count as trusted.</summary>
+    private static bool ProductionRules => ProgramDataRootOverride is null || ProductionOwnerRulesForTest;
+
+    /// <summary>
     /// The folder the exports go into, held open for as long as this object lives: the handle has no delete
     /// share, so the folder and every directory above it can be neither renamed nor replaced by a link while
     /// the exports run (an admin process writing into whatever a same-user process re-pointed the path at is
@@ -120,8 +132,13 @@ internal static class DriverBackupStaging
     /// this process' own token owner and carrying exactly that ACL. Returns null on any failure; the caller's
     /// contract is to treat that as "nowhere safe to export" and skip every row rather than delete without a
     /// backup.
+    /// The leftover quarantine uses the same creation under its own <paramref name="subfolder"/> with
+    /// <paramref name="usersCanRead"/> off (SYSTEM and Administrators only, two entries): what a removed
+    /// program left is for an administrator to put back. <paramref name="label"/> only names the caller in the log.
     /// </summary>
-    internal static StagingFolder? PrepareStagingRoot(LoggingService logging)
+    internal static StagingFolder? PrepareStagingRoot(
+        LoggingService logging, string subfolder = "driver-backups", bool usersCanRead = true,
+        string? folderName = null, string label = "Driver cleanup")
     {
         // SpecialFolder.CommonApplicationData resolves through the Win32 known-folder API
         // (SHGetKnownFolderPath), never through the %ProgramData% environment variable, which a same-user
@@ -129,13 +146,13 @@ internal static class DriverBackupStaging
         // ever started.
         var programData = ProgramDataRootOverride ?? Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
         var appRoot = Path.Combine(programData, "UltimateUpdater");
-        var backupsRoot = Path.Combine(appRoot, "driver-backups");
-        var folderName = StagingNameOverride ?? DateTime.Now.ToString("yyyy-MM-dd_HHmmss", CultureInfo.InvariantCulture);
+        var backupsRoot = Path.Combine(appRoot, subfolder);
+        folderName ??= StagingNameOverride ?? DateTime.Now.ToString("yyyy-MM-dd_HHmmss", CultureInfo.InvariantCulture);
         var target = Path.Combine(backupsRoot, folderName);
 
         if (CleanupSafety.AncestryLeadsThroughLink(target))
         {
-            logging.Error("Driver cleanup: refusing to stage backups, part of the ProgramData path is a reparse point.");
+            logging.Error($"{label}: refusing to stage backups, part of the ProgramData path is a reparse point.");
             return null;
         }
 
@@ -145,15 +162,16 @@ internal static class DriverBackupStaging
             // pre-create these two or swap one for a junction. Each is born protected, and one that already
             // exists must be a real directory that only an administrator could have created. CreateDirectory
             // accepts an existing folder silently, hence the owner check runs after it as well.
-            if (!EnsureAdminOnlyDirectory(appRoot) || !EnsureAdminOnlyDirectory(backupsRoot))
+            if (!EnsureAdminOnlyDirectory(appRoot, usersCanRead: true) || !EnsureAdminOnlyDirectory(backupsRoot, usersCanRead))
             {
-                logging.Error("Driver cleanup: refusing to stage backups, a staging parent folder is a link or not owned by an administrator.");
+                logging.Error($"{label}: refusing to stage backups, a staging parent folder is a link or not owned by an administrator.");
                 return null;
             }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException
+                                       or InvalidOperationException)
         {
-            logging.Error($"Driver cleanup: could not prepare the backup staging folder: {ex.Message}");
+            logging.Error($"{label}: could not prepare the backup staging folder: {ex.Message}");
             return null;
         }
 
@@ -161,7 +179,7 @@ internal static class DriverBackupStaging
         // junction could be planted in the window between the check above and CreateDirectory resolving it.
         if (CleanupSafety.AncestryLeadsThroughLink(target))
         {
-            logging.Error("Driver cleanup: refusing to stage backups, a reparse point appeared while preparing the folder.");
+            logging.Error($"{label}: refusing to stage backups, a reparse point appeared while preparing the folder.");
             return null;
         }
 
@@ -169,29 +187,30 @@ internal static class DriverBackupStaging
         // was put there by someone else. Never adopted, never "repaired".
         if (PathExists(target))
         {
-            logging.Error("Driver cleanup: refusing to stage backups, the staging folder already exists.");
+            logging.Error($"{label}: refusing to stage backups, the staging folder already exists.");
             return null;
         }
 
         SafeFileHandle? pin = null;
         try
         {
-            ExpectedSecurity().CreateDirectory(target);
+            (usersCanRead ? ExpectedSecurity() : ParentSecurity(usersCanRead: false)).CreateDirectory(target);
 
             // CreateDirectory accepts an existing directory silently, so the checks below are what proves
             // this one is ours, not the exists-check above (which a racing process can still beat).
             pin = CleanupSafety.TryLockForUse(target);
-            if (pin is null || !IsOurOwnNewFolder(pin, target))
+            if (pin is null || !IsOurOwnNewFolder(pin, target, usersCanRead))
             {
                 pin?.Dispose();
-                logging.Error("Driver cleanup: refusing to stage backups, the staging folder is not the one just created.");
+                logging.Error($"{label}: refusing to stage backups, the staging folder is not the one just created.");
                 return null;
             }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException
+                                       or InvalidOperationException)
         {
             pin?.Dispose();
-            logging.Error($"Driver cleanup: could not create the backup folder with its ACL: {ex.Message}");
+            logging.Error($"{label}: could not create the backup folder with its ACL: {ex.Message}");
             return null;
         }
 
@@ -212,8 +231,10 @@ internal static class DriverBackupStaging
     /// more than <paramref name="keepNewest"/> remain. <paramref name="keepName"/> (the running job's own
     /// folder) is never touched and counts as one of the kept ones. Only a plain folder whose name is exactly
     /// the timestamp shape is a candidate: a link, a file or anything with another name is left alone, and
-    /// a path that leads through a link is not entered. Folders are ranked by their creation time (a clock
-    /// that was wrong once cannot pin a slot through its name), empty ones neither count nor go, and nothing
+    /// a path that leads through a link is not entered. Folders are ranked by the moment in their name (a
+    /// copied or moved data folder resets creation times, which would make the newest backup look oldest),
+    /// except a name that lies in the future: a clock that ran ahead once must not pin a slot through its
+    /// name, so such a folder is ranked by its creation time. Empty ones neither count nor go, and nothing
     /// is pruned at all unless the running job's own folder holds something. With
     /// <paramref name="requireProtectedAcl"/> (the elevated side) a stale folder is deleted only when it is
     /// still exactly the folder this code creates: real directory, our own token owner, the protected
@@ -230,12 +251,13 @@ internal static class DriverBackupStaging
 
         try
         {
+            var now = DateTime.Now;
             // SafeEnumerate.Directories leaves out every reparse point, so a planted junction is never a candidate.
             var older = SafeEnumerate.Directories(backupsRoot)
                 .Where(d => StagingNamePattern.IsMatch(Path.GetFileName(d))
                     && !string.Equals(Path.GetFileName(d), keepName, StringComparison.OrdinalIgnoreCase))
                 .Where(HasContent)
-                .OrderByDescending(Directory.GetCreationTimeUtc)
+                .OrderByDescending(d => RankMoment(d, now))
                 .ThenByDescending(d => Path.GetFileName(d), StringComparer.Ordinal)
                 .ToList();
 
@@ -265,6 +287,21 @@ internal static class DriverBackupStaging
         {
             logging.Warn($"Driver cleanup: could not prune old backups in '{backupsRoot}': {ex.Message}");
         }
+    }
+
+    /// <summary>The moment a backup folder ranks by: the one in its name, or, when that lies more than a day
+    /// ahead of <paramref name="now"/> (or cannot be read), the folder's creation time.</summary>
+    internal static DateTime RankMoment(string folder, DateTime now)
+    {
+        if (DateTime.TryParseExact(
+                Path.GetFileName(folder), "yyyy-MM-dd_HHmmss", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var named)
+            && named <= now.AddDays(1))
+        {
+            return named;
+        }
+
+        return Directory.GetCreationTime(folder);
     }
 
     /// <summary>The data-folder side of the retention, run after this run's copy arrived. Never from an
@@ -301,17 +338,45 @@ internal static class DriverBackupStaging
 
     private static SecurityIdentifier? TokenOwner() => TokenOwnerOverride ?? WindowsIdentity.GetCurrent().Owner;
 
-    /// <summary>Administrators and SYSTEM, plus this process' own token owner (what a folder this very call
-    /// creates is owned by; an elevated token's is Administrators).</summary>
+    /// <summary>Administrators and SYSTEM, plus <paramref name="tokenOwner"/> when one is given (a test process'
+    /// own account; see <see cref="ExtraTrustedOwner"/>).</summary>
     internal static bool IsTrustedFolderOwner(SecurityIdentifier owner, SecurityIdentifier? tokenOwner) =>
-        owner.Equals(AdministratorsSid) || owner.Equals(SystemSid) || (tokenOwner is not null && owner.Equals(tokenOwner));
+        IsAdminOrSystem(owner) || (tokenOwner is not null && owner.Equals(tokenOwner));
+
+    private static bool IsAdminOrSystem(SecurityIdentifier sid) => sid.Equals(AdministratorsSid) || sid.Equals(SystemSid);
+
+    /// <summary>The one extra account a folder owner may be: this process' own token owner, but only under a
+    /// redirected test root. Never on the real machine, where an elevated token's default owner may be an
+    /// ordinary user account that could have pre-created the folder.</summary>
+    private static SecurityIdentifier? ExtraTrustedOwner() => ProductionRules ? null : TokenOwner();
+
+    /// <summary>The owner a folder this code creates must have: Administrators (SYSTEM when the process runs as
+    /// SYSTEM) on a real machine, this process' own token owner under a redirected test root.</summary>
+    internal static SecurityIdentifier? ExpectedOwner()
+    {
+        var tokenOwner = TokenOwner();
+        if (!ProductionRules)
+            return tokenOwner;
+
+        return tokenOwner is not null && tokenOwner.Equals(SystemSid) ? SystemSid : AdministratorsSid;
+    }
+
+    /// <summary>Makes the new folder owned by <see cref="ExpectedOwner"/> when the token's default owner would be
+    /// someone else (the "object creator" policy gives an elevated token its user account as owner).</summary>
+    private static DirectorySecurity WithExpectedOwner(DirectorySecurity security)
+    {
+        if (ExpectedOwner() is { } expected && !Equals(expected, TokenOwner()))
+            security.SetOwner(expected);
+
+        return security;
+    }
 
     /// <summary>Creates the directory with the admin-only protected ACL when it is missing, then demands that
     /// what is there is a real directory (no reparse point) with a trusted owner.</summary>
-    private static bool EnsureAdminOnlyDirectory(string path)
+    private static bool EnsureAdminOnlyDirectory(string path, bool usersCanRead)
     {
         if (!PathExists(path))
-            ParentSecurity().CreateDirectory(path);
+            ParentSecurity(usersCanRead).CreateDirectory(path);
 
         try
         {
@@ -321,7 +386,7 @@ internal static class DriverBackupStaging
 
             var security = info.GetAccessControl(AccessControlSections.Owner);
             return security.GetOwner(typeof(SecurityIdentifier)) is SecurityIdentifier owner
-                && IsTrustedFolderOwner(owner, TokenOwner());
+                && IsTrustedFolderOwner(owner, ExtraTrustedOwner());
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException
                                        or ArgumentException or NotSupportedException or InvalidOperationException)
@@ -354,29 +419,33 @@ internal static class DriverBackupStaging
 
     /// <summary>The ACL the folder is born with. Inheritance off: a folder this narrow must not pick up
     /// whatever ProgramData's own ACL happens to grant, now or after some future change to it.</summary>
-    private static DirectorySecurity ExpectedSecurity()
+    internal static DirectorySecurity ExpectedSecurity(bool usersCanRead = true)
     {
-        var security = new DirectorySecurity();
+        var security = WithExpectedOwner(new DirectorySecurity());
         security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
         security.AddAccessRule(new FileSystemAccessRule(
             SystemSid, FileSystemRights.FullControl, Inherit, PropagationFlags.None, AccessControlType.Allow));
         security.AddAccessRule(new FileSystemAccessRule(
             AdministratorsSid, FileSystemRights.FullControl, Inherit, PropagationFlags.None, AccessControlType.Allow));
-        security.AddAccessRule(new FileSystemAccessRule(
-            UsersSid, FileSystemRights.ReadAndExecute, Inherit, PropagationFlags.None, AccessControlType.Allow));
+        if (usersCanRead)
+        {
+            security.AddAccessRule(new FileSystemAccessRule(
+                UsersSid, FileSystemRights.ReadAndExecute, Inherit, PropagationFlags.None, AccessControlType.Allow));
+        }
+
         return security;
     }
 
     /// <summary>
     /// The ACL of the two parent levels: the staging folder's own ACL, plus FullControl for this process' own
-    /// token owner when that is not already Administrators or SYSTEM. An elevated worker's token owner IS
-    /// Administrators, so there nothing is added; it only keeps the creating account able to create the
-    /// child inside a parent it just made when this runs without elevation (the tests).
+    /// token owner when that is not already Administrators or SYSTEM, only under a redirected test root. It
+    /// keeps the creating account able to create the child inside a parent it just made when this runs without
+    /// elevation (the tests). The real elevated worker never gets the extra entry, whatever its token owner is.
     /// </summary>
-    private static DirectorySecurity ParentSecurity()
+    internal static DirectorySecurity ParentSecurity(bool usersCanRead = true)
     {
-        var security = ExpectedSecurity();
-        if (TokenOwner() is { } owner && !owner.Equals(AdministratorsSid) && !owner.Equals(SystemSid))
+        var security = ExpectedSecurity(usersCanRead);
+        if (!ProductionRules && TokenOwner() is { } owner && !IsAdminOrSystem(owner))
         {
             security.AddAccessRule(new FileSystemAccessRule(
                 owner, FileSystemRights.FullControl, Inherit, PropagationFlags.None, AccessControlType.Allow));
@@ -387,10 +456,10 @@ internal static class DriverBackupStaging
 
     /// <summary>
     /// Read through the pin (which cannot be swapped any more): the handle resolves to exactly this path
-    /// with no reparse point, the owner is this process' own default owner (a folder someone else created
+    /// with no reparse point, the owner is <see cref="ExpectedOwner"/> (a folder someone else created
     /// first is owned by them), and the ACL is exactly <see cref="ExpectedSecurity"/>.
     /// </summary>
-    internal static bool IsOurOwnNewFolder(SafeFileHandle pin, string path)
+    internal static bool IsOurOwnNewFolder(SafeFileHandle pin, string path, bool usersCanRead = true)
     {
         try
         {
@@ -403,23 +472,100 @@ internal static class DriverBackupStaging
 
             var security = info.GetAccessControl(AccessControlSections.Access | AccessControlSections.Owner);
 
+            var expectedOwner = ExpectedOwner();
+            if (expectedOwner is null || security.GetOwner(typeof(SecurityIdentifier)) is not SecurityIdentifier owner || !owner.Equals(expectedOwner))
+                return false;
+
+            // The quarantine child (no Users read) also carries an unelevated creator, as its parents do, or that
+            // account could not use the folder it just made (the tests). The real elevated worker adds nothing.
             var tokenOwner = TokenOwner();
-            if (tokenOwner is null || security.GetOwner(typeof(SecurityIdentifier)) is not SecurityIdentifier owner || !owner.Equals(tokenOwner))
-                return false;
-
-            if (!security.AreAccessRulesProtected)
-                return false;
-
-            var rules = security.GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<FileSystemAccessRule>().ToList();
-            return rules.Count == 3
-                && HasRule(rules, SystemSid, FileSystemRights.FullControl)
-                && HasRule(rules, AdministratorsSid, FileSystemRights.FullControl)
-                && HasRule(rules, UsersSid, FileSystemRights.ReadAndExecute);
+            var ownerExtra = !ProductionRules && !usersCanRead && tokenOwner is not null && !IsAdminOrSystem(tokenOwner);
+            return AclMatches(security, usersCanRead, ownerExtra ? tokenOwner : null);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException
                                        or ArgumentException or NotSupportedException or InvalidOperationException)
         {
             return false;
+        }
+    }
+
+    /// <summary>Protected (no inheritance) and exactly SYSTEM and Administrators full control, plus Users read
+    /// and execute when <paramref name="usersCanRead"/>, plus <paramref name="extraFullControl"/> when given.</summary>
+    private static bool AclMatches(FileSystemSecurity security, bool usersCanRead, SecurityIdentifier? extraFullControl)
+    {
+        if (!security.AreAccessRulesProtected)
+            return false;
+
+        var rules = security.GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<FileSystemAccessRule>().ToList();
+        return rules.Count == (usersCanRead ? 3 : 2) + (extraFullControl is null ? 0 : 1)
+            && HasRule(rules, SystemSid, FileSystemRights.FullControl)
+            && HasRule(rules, AdministratorsSid, FileSystemRights.FullControl)
+            && (!usersCanRead || HasRule(rules, UsersSid, FileSystemRights.ReadAndExecute))
+            && (extraFullControl is null || HasRule(rules, extraFullControl, FileSystemRights.FullControl));
+    }
+
+    /// <summary>
+    /// Holds the three levels of the machine quarantine open and proven, for as long as it lives: the ProgramData
+    /// app folder (a real directory owned by an administrator or SYSTEM), the quarantine root and, when asked for, one
+    /// quarantine folder (each a real directory carrying exactly the protected administrator-only ACL this code
+    /// creates it with, owned by an administrator). The handles have no delete share, so nothing in between can be
+    /// swapped for a link while the caller works. Null, with the reason logged, when any level fails: a folder a
+    /// plain user created first (ProgramData lets them make subfolders and own them) is never trusted, because
+    /// what lies in it could be planted or re-pointed by that user while an elevated process acts on it.
+    /// </summary>
+    internal static IDisposable? PinMachineQuarantine(string root, string? folderName, LoggingService logging, string label)
+    {
+        var pins = new List<SafeFileHandle>(3);
+        var parentExtra = !ProductionRules && TokenOwner() is { } t && !IsAdminOrSystem(t) ? t : null;
+
+        bool Add(string path, bool usersCanRead, bool requireAcl, bool isNewFolder)
+        {
+            var pin = CleanupSafety.TryLockForUse(path);
+            if (pin is null)
+                return false;
+
+            pins.Add(pin);
+            try
+            {
+                if (isNewFolder)
+                    return IsOurOwnNewFolder(pin, path, usersCanRead);
+
+                if (!ResolvesTo(pin, path) || new DirectoryInfo(path).Attributes.HasFlag(FileAttributes.ReparsePoint))
+                    return false;
+
+                var security = new DirectoryInfo(path).GetAccessControl(AccessControlSections.Access | AccessControlSections.Owner);
+                return security.GetOwner(typeof(SecurityIdentifier)) is SecurityIdentifier owner
+                    && IsTrustedFolderOwner(owner, ExtraTrustedOwner())
+                    && (!requireAcl || AclMatches(security, usersCanRead, parentExtra));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException
+                                           or ArgumentException or NotSupportedException or InvalidOperationException)
+            {
+                return false;
+            }
+        }
+
+        var appRoot = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)));
+        var ok = appRoot is not null
+            && Add(appRoot, usersCanRead: true, requireAcl: false, isNewFolder: false)
+            && Add(root, usersCanRead: false, requireAcl: true, isNewFolder: false)
+            && (folderName is null || Add(Path.Combine(root, folderName), usersCanRead: false, requireAcl: true, isNewFolder: true));
+        if (ok)
+            return new PinSet(pins);
+
+        foreach (var pin in pins)
+            pin.Dispose();
+
+        logging.Warn($"{label}: the machine quarantine is not the protected administrator-only folder this tool creates; not used.");
+        return null;
+    }
+
+    private sealed class PinSet(List<SafeFileHandle> pins) : IDisposable
+    {
+        public void Dispose()
+        {
+            foreach (var pin in pins)
+                pin.Dispose();
         }
     }
 

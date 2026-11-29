@@ -3,7 +3,7 @@
 ;
 ; There are two ways to end up with the app, chosen on the mode page right after Welcome: a standard
 ; installation (per-machine or per-user, Start menu entry, uninstaller, updates in place) or a
-; portable copy - one self-contained file dropped into a folder the user picks, with nothing else
+; portable copy: one self-contained file dropped into a folder the user picks, with nothing else
 ; written to this PC. Everything downstream reads IsPortableMode in [Code].
 
 ; The elevated Setup runs from a temp folder; that is safe only with the DLL preloading
@@ -13,7 +13,7 @@
 #endif
 
 #ifndef AppVersion
-  #define AppVersion "1.1.2"
+  #error AppVersion is not set: compile through build.bat, which passes /DAppVersion
 #endif
 
 #define AppName "Ultimate Updater"
@@ -68,6 +68,7 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
+AppCopyright=© 2026 BGCoding
 AppPublisherURL={#AppUrl}
 AppSupportURL={#AppUrl}/issues
 AppUpdatesURL={#AppUrl}/releases
@@ -79,11 +80,11 @@ DisableProgramGroupPage=yes
 AllowNoIcons=yes
 
 ; Always show the folder page. The default (auto) SKIPS it once a previous install is detected and
-; reuses that folder - which is exactly why picking a folder for a portable copy appeared to do nothing
+; reuses that folder, which is exactly why picking a folder for a portable copy appeared to do nothing
 ; after the app had been installed once. Portable must always be able to choose where its file goes.
 DisableDirPage=no
 
-; Reuse the folder of an existing installation when Setup runs with no wizard at all - the app's own
+; Reuse the folder of an existing installation when Setup runs with no wizard at all: the app's own
 ; self-updater runs it silently, so nothing else can supply the folder there.
 UsePreviousAppDir=yes
 
@@ -104,52 +105,56 @@ CreateUninstallRegKey=not IsPortableMode
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 
+; The language comes from the Windows display language, never from a picker: Inno shows that picker before any
+; script runs, so a script cannot raise it above other windows. Every language entry below stays available.
+ShowLanguageDialog=no
+LanguageDetectionMethod=uilanguage
 OutputDir=..\dist
 ; No space in the artifact name: it ends up in release URLs and on command lines.
-OutputBaseFilename=Setup-UltimateUpdater-{#AppVersion}
+OutputBaseFilename=UltimateUpdater-Setup-{#AppVersion}
 SetupIconFile=..\src\UltimateUpdater\Assets\app.ico
 UninstallDisplayIcon={code:GetAppExePath}
 UninstallDisplayName={#AppName}
 
 ; The payload entries below carry a Check parameter, because which architecture installs is only known
-; at run time - and Setup leaves entries it cannot decide on out of its "space required" figure. That
-; left the wizard claiming ~4 MB, the size of the uninstaller alone, for an ~84 MB install. Declaring
-; the payload here puts the real number back, and pins the size shown in Programs and Features to it
-; instead of letting that be estimated the same way.
+; at run time, and Setup leaves such entries out of its "space required" figure. Declaring the payload
+; here gives the wizard and Programs and Features the real size.
 #if PayloadSize > 0
 ExtraDiskSpaceRequired={#PayloadSize}
 UninstallDisplaySize={#PayloadSize}
 #endif
 
 ; Highest preset Inno offers, and solid so the two architectures' shared bytes are stored once. The
-; payload exes are already single-file compressed, so the further gain here is small - but this squeezes
+; payload exes are already single-file compressed, so the further gain here is small, but this squeezes
 ; out what remains without dropping either architecture or the self-contained runtime (compression only, no features cut).
+; Eight block threads compress the payload in parallel: about a third of the single-thread compile time for
+; a Setup well under one percent larger.
 Compression=lzma2/ultra64
 LZMAUseSeparateProcess=yes
+LZMANumBlockThreads=8
 SolidCompression=yes
 WizardStyle=modern
+
+; Setup writes an install log, so a failed (silent) install leaves a trace. The self-updater names the
+; file itself with /LOG; a run without it logs to "Setup Log <date> #NNN.txt" in the temp folder.
+SetupLogging=yes
 
 ; Refuse to install on anything older than Windows 10 1809.
 MinVersion=10.0.17763
 ArchitecturesAllowed=x64compatible arm64
 ArchitecturesInstallIn64BitMode=x64compatible arm64
 
-; Updating over a running copy is the normal case - the self-updater does exactly that. Setup closes
+; Updating over a running copy is the normal case: the self-updater does exactly that. Setup closes
 ; the running app through the Restart Manager so the file replacement works without a reboot.
 CloseApplications=yes
-CloseApplicationsFilter=*.exe
-; Left "yes" here, the Restart Manager restarts whatever it
-; closed as soon as the files are copied, which is BEFORE the Finish page - the app came back while
-; the wizard was still open, and the "start now" checkbox on Finish then had nothing left to do. The
-; [Run] section already knew this about the SAME mechanism ("does not do it reliably") for the
-; self-updater's own relaunch two lines above its entry. The app now comes back only through the
-; Finish page's checkbox or through the self-updater's explicit /RELAUNCH=1, never through this.
-; Do not set this back to "yes".
+CloseApplicationsFilter=*.exe,*.dll
+; Must stay "no": the Restart Manager would restart the closed app as soon as the files are copied, before
+; the Finish page. The app comes back only through the Finish page's checkbox or the self-updater's
+; explicit /RELAUNCH=1.
 RestartApplications=no
 
-; LicenseFile carries the MIT text followed by the disclaimer, both in one page the user has to
-; accept before continuing. InfoBeforeFile was dropped here: it used to show the disclaimer alone
-; on its own page, which would now just repeat the second half of the licence page word for word.
+; LicenseFile carries the MIT text followed by the disclaimer, both on one page the user has to accept
+; before continuing.
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"; LicenseFile: "license.en.txt"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"; LicenseFile: "license.de.txt"
@@ -185,8 +190,8 @@ de.UninstallBusyDeclined=Die Deinstallation wurde angehalten, weil {#AppName} ge
 de.ElevatedCopyOpen={#AppName} läuft noch und hat sich nicht beendet, möglicherweise mit Administratorrechten. Bitte schließen Sie es und versuchen Sie es dann erneut.
 
 [Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-Name: "autostart"; Description: "{cm:AutostartTask}"
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+Name: "autostart"; Description: "{cm:AutostartTask}"; Flags: unchecked
 
 [Files]
 ; The published single-file exe for the architecture being installed, taken from the build stage.
@@ -194,7 +199,7 @@ Name: "autostart"; Description: "{cm:AutostartTask}"
 ; from build\publish\ instead of from dist\ (build.bat). The name it lands under depends on the mode
 ; chosen on the early wizard page (see GetExeName in [Code]): the installed copy keeps the plain exe
 ; name, the portable copy gets the same fixed, recognisable name the standalone download uses. In
-; portable mode this one file is the entire installation - it goes straight into the chosen folder,
+; portable mode this one file is the entire installation: it goes straight into the chosen folder,
 ; with no subfolder and no uninstaller (Uninstallable above).
 ;
 ; Install mode takes the non-extracting publish: the exe plus WPF's native DLLs beside it, so nothing is
@@ -206,13 +211,16 @@ Source: "..\build\publish\win-x64\UltimateUpdater.exe"; DestDir: "{app}"; DestNa
 Source: "..\build\publish\win-arm64\UltimateUpdater.exe"; DestDir: "{app}"; DestName: "{code:GetExeName}"; \
     Check: IsPortableMode and IsArm64; Flags: ignoreversion
 Source: "..\build\publish\installer-win-x64\UltimateUpdater.exe"; DestDir: "{app}"; DestName: "{code:GetExeName}"; \
-    Check: (not IsPortableMode) and (not IsArm64); Flags: ignoreversion
+    Check: (not IsPortableMode) and (not IsArm64); Flags: ignoreversion; AfterInstall: WriteInstalledMarker
 Source: "..\build\publish\installer-win-x64\*.dll"; DestDir: "{app}"; \
     Check: (not IsPortableMode) and (not IsArm64); Flags: ignoreversion
 Source: "..\build\publish\installer-win-arm64\UltimateUpdater.exe"; DestDir: "{app}"; DestName: "{code:GetExeName}"; \
-    Check: (not IsPortableMode) and IsArm64; Flags: ignoreversion
+    Check: (not IsPortableMode) and IsArm64; Flags: ignoreversion; AfterInstall: WriteInstalledMarker
 Source: "..\build\publish\installer-win-arm64\*.dll"; DestDir: "{app}"; \
     Check: (not IsPortableMode) and IsArm64; Flags: ignoreversion
+; The licence texts of the bundled components. An installed copy keeps them beside the exe; a portable copy
+; stays one file and gets them from the download page next to the exe instead.
+Source: "..\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Check: not IsPortableMode; Flags: ignoreversion
 
 [Icons]
 ; Portable mode skips the whole Tasks page (ShouldSkipPage), so neither task is ever selected there -
@@ -224,7 +232,7 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{code:GetAppExePath}"; Tasks: deskt
 [Run]
 ; Autostart is written by the APP, not from here. Setup's own HKCU is the hive of whatever account
 ; approved the elevation prompt, which on a machine with a separate administrator account is not the
-; person installing - their Run key would stay empty while a stranger's filled up. runasoriginaluser
+; person installing: their Run key would stay empty while a stranger's filled up. runasoriginaluser
 ; puts the app back in the installing user's context, where its own HKCU is the right one. It writes
 ; the value and exits; nothing is shown. Never in portable mode: a portable copy leaves nothing behind.
 ; Not on a self-update (/RELAUNCH=1) and not on any other silent upgrade (WasUpgrade): Inno reuses the
@@ -234,7 +242,7 @@ Filename: "{code:GetAppExePath}"; Parameters: "--set-autostart"; \
     Flags: runhidden waituntilterminated runasoriginaluser; \
     Tasks: autostart; Check: (not IsPortableMode) and (not WantsRelaunch) and (not KeepsAutostartSetting)
 ; Unticking the task in an interactive (re)install means "do not start with Windows": --clear-autostart
-; was implemented in the app but never sent, so an existing value simply stayed.
+; removes an existing autostart value.
 Filename: "{code:GetAppExePath}"; Parameters: "--clear-autostart"; \
     Flags: runhidden waituntilterminated runasoriginaluser; \
     Tasks: not autostart; Check: (not IsPortableMode) and (not WizardSilent)
@@ -245,7 +253,7 @@ Filename: "{code:GetAppExePath}"; Description: "{cm:LaunchAfter}"; \
 ; The self-updater replaced a copy that was running and has to put it back. The Restart Manager
 ; offers to do that and does not do it reliably, so the app asks for it explicitly with /RELAUNCH=1.
 ; For an all-users install the app starts this Setup already elevated (Verb=runas), so Setup has no
-; unelevated "original user" and runasoriginaluser would bring the app back as administrator - possibly
+; unelevated "original user" and runasoriginaluser would bring the app back as administrator, possibly
 ; as a different admin account with its own %APPDATA%. Starting it through explorer.exe hands the launch to
 ; the signed-in user's own, unelevated shell instead.
 Filename: "{code:GetAppExePath}"; Flags: nowait runasoriginaluser; Check: WantsRelaunch and (not IsAdminInstallMode)
@@ -253,24 +261,24 @@ Filename: "{win}\explorer.exe"; Parameters: """{code:GetAppExePath}"""; Flags: n
     Check: WantsRelaunch and IsAdminInstallMode
 
 [Registry]
-; Creates nothing - the app writes the value itself (see [Run]). This entry exists only so uninstalling
+; Creates nothing: the app writes the value itself (see [Run]). This entry exists only so uninstalling
 ; takes it away again. [UninstallRun] cannot do the same job: it has no runasoriginaluser flag, so it
 ; would look at the elevating account's hive rather than the user's. Uninstalling from the same account
-; that installed - the ordinary case - therefore removes the value cleanly; an uninstall approved with a
+; that installed (the ordinary case) therefore removes the value cleanly; an uninstall approved with a
 ; different administrator account may leave it, and the app's own autostart switch clears it.
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; \
     ValueName: "UltimateUpdater"; Flags: uninsdeletevalue; Check: not IsPortableMode
 
 [UninstallDelete]
 ; The marker file, and nothing else. A standard installation keeps its data in %APPDATA% (AppPaths
-; decides that from the marker), so it never creates {app}\data at all - while an installation into a
+; decides that from the marker), so it never creates {app}\data at all, while an installation into a
 ; folder that already existed (D:\Tools, say) may well find someone else's "data" folder there.
 ; Removing that on uninstall would be silent data loss for a folder this installer never wrote.
 Type: files; Name: "{app}\.installed"
 
 [Code]
 const
-  { Where Inno records a standard installation of this AppId - it appends "_is1" to the AppId. Read
+  { Where Inno records a standard installation of this AppId: it appends "_is1" to the AppId. Read
     to find out whether the app is already installed and, if so, where. Kept as a plain literal:
     nothing expands constants in it, so the braces are just characters. }
   UninstallKeyName =
@@ -281,7 +289,7 @@ var
   { The mode page, shown right after Welcome and before the directory page: everything downstream
     (default folder, whether Tasks/Icons/registry/marker happen, the installed file name, whether an
     uninstaller is built at all) reads the radio buttons rather than a Task, because a Task is only
-    chosen AFTER the directory page in Inno's fixed page order - far too late to steer it. }
+    chosen AFTER the directory page in Inno's fixed page order, far too late to steer it. }
   ModePage: TWizardPage;
   InstallRadio, PortableRadio: TNewRadioButton;
   { Kept so the block can be re-centred once the page is actually shown: InitializeWizard runs before the
@@ -292,24 +300,28 @@ var
   DirPageMode: Integer;
   { True while the wizard is being held above other windows so it cannot start hidden behind them. }
   HoldingFront: Boolean;
-  { True once the foreground has been asked for, so the first page that appears does it and no
-    later page repeats it. }
-  FrontRequested: Boolean;
+  { True once the wizard has really been the foreground window, so asking stops there and a page change
+    never pulls it back in front of a window the user chose to switch to. }
+  FrontReached: Boolean;
   { True when the standard installation of this scope was already there when Setup started, read once in
     InitializeSetup before anything is written. }
   WasUpgrade: Boolean;
+  AutostartTaskSynced: Boolean;
 
 { Windows refuses SetForegroundWindow to a process that is not already in front, which is exactly the
-  position Setup is in when it is launched from a browser, Explorer or another app - so the call alone is
+  position Setup is in when it is launched from a browser, Explorer or another app, so the call alone is
   not enough and the window has to be held on top until it really has the focus.
 
-  Measured live: fsStayOnTop + BringToFront + a bare SetForegroundWindow call, launched from an
+  Observed: fsStayOnTop + BringToFront + a bare SetForegroundWindow call, launched from an
   already-focused console window, exactly the scenario this comment describes, did NOT bring Setup's wizard to the front; the console stayed
   on top the entire run, confirmed by screenshot. Topmost alone is not enough either: a window can be
   WS_EX_TOPMOST and still lose the ACTIVE/focused slot to whatever else is already marked topmost or
   was more recently activated, which is what a plain-launched admin console can already be. }
 function SetForegroundWindow(Wnd: HWND): BOOL;
   external 'SetForegroundWindow@user32.dll stdcall';
+
+function AllowSetForegroundWindow(ProcessId: DWORD): BOOL;
+  external 'AllowSetForegroundWindow@user32.dll stdcall';
 
 function GetForegroundWindow: HWND;
   external 'GetForegroundWindow@user32.dll stdcall';
@@ -334,17 +346,19 @@ const
   HWND_NOTOPMOST = -2;
   SWP_NOMOVE = $2;
   SWP_NOSIZE = $1;
+  { ASFW_ANY: any process may take the foreground from this one. }
+  ASFW_ANY = $FFFFFFFF;
 
 { The actual fix: SetForegroundWindow's own refusal is keyed to which THREAD last received user
   input, not which process. Temporarily attaching Setup's UI thread to the current foreground
-  window's input state removes that restriction for the duration of the attachment - the standard
+  window's input state removes that restriction for the duration of the attachment: the standard
   Win32 workaround for exactly this refusal, stronger than relying on WS_EX_TOPMOST alone. Detaching
   again immediately after is required: leaving two threads attached would make them share input
   state (focus, key state, caret) for as long as both live, which is not something Setup should be
   doing to some other, unrelated foreground process for its whole run.
 
-  Measured on a test VM: the AttachThreadInput trick above still lost
-  on the very FIRST page (ModePage, no elevation involved yet) - GetForegroundWindow still named
+  On a test VM the AttachThreadInput trick above still lost
+  on the very FIRST page (ModePage, no elevation involved yet): GetForegroundWindow still named
   something else right after SetForegroundWindow returned. SwitchToThisWindow does not go through
   the same foreground-lock check user32 applies to SetForegroundWindow, so it is tried as a second
   attempt only when the first one measurably failed; the TOPMOST/NOTOPMOST toggle then forces the
@@ -393,7 +407,7 @@ begin
   Result := (PortableRadio <> nil) and PortableRadio.Checked;
 end;
 
-{ The file name for whichever mode is currently chosen - one function so [Files], [Icons], [Run] and
+{ The file name for whichever mode is currently chosen: one function so [Files], [Icons], [Run] and
   UninstallDisplayIcon all agree on what was actually written to the install folder. }
 function GetExeName(Param: String): String;
 begin
@@ -433,6 +447,8 @@ end;
 { Read once, before Setup writes anything: afterwards the uninstall key is there on a first install too. }
 function InitializeSetup: Boolean;
 begin
+  { Runs un-elevated too, and lets the elevated copy Setup relaunches itself as take the foreground. }
+  AllowSetForegroundWindow(ASFW_ANY);
   WasUpgrade := ExistingInstallDir <> '';
   Result := True;
 end;
@@ -442,6 +458,21 @@ end;
 function KeepsAutostartSetting: Boolean;
 begin
   Result := WizardSilent and WasUpgrade;
+end;
+
+{ An interactive reinstall would also replay the old task choice, so the box could come back ticked after the
+  user turned autostart off in the app. The Tasks page therefore starts from what the Run key says now.
+  Done once, so going Back and Next never undoes a change made on the page. Under another administrator
+  account the key read is that account's, and the box is simply left for the user to set. }
+procedure SyncAutostartTask;
+begin
+  if AutostartTaskSynced or (not WasUpgrade) then
+    Exit;
+  AutostartTaskSynced := True;
+  if RegValueExists(HKEY_CURRENT_USER, 'Software\Microsoft\Windows\CurrentVersion\Run', 'UltimateUpdater') then
+    WizardSelectTasks('autostart')
+  else
+    WizardSelectTasks('!autostart');
 end;
 
 function AddModeRadio(const Title: String; const ALeft, AWidth: Integer): TNewRadioButton;
@@ -510,11 +541,16 @@ begin
   ModePortableInfo.Top := PortableRadio.Top + PortableRadio.Height + TitleGap;
 end;
 
+procedure BringWizardToFront; forward;
+
 procedure InitializeWizard;
 var
   InstallInfo, PortableInfo: TNewStaticText;
   Indent, Surface, ContentWidth, BlockLeft, TitleGap, BlockGap, Top: Integer;
 begin
+  { Asked for here as well as on each page change: this is the earliest point the wizard form exists. }
+  BringWizardToFront;
+
   ModePage := CreateCustomPage(wpWelcome,
     CustomMessage('ModeCaption'), CustomMessage('ModeDescription'));
 
@@ -558,6 +594,7 @@ end;
   else for the rest of the run. }
 procedure WizardActivated(Sender: TObject);
 begin
+  FrontReached := True;
   if HoldingFront then
   begin
     HoldingFront := False;
@@ -574,21 +611,31 @@ end;
   activated. }
 procedure BringWizardToFront;
 begin
-  if FrontRequested then
+  if FrontReached then
     Exit;
 
-  FrontRequested := True;
-  HoldingFront := True;
+  if GetForegroundWindow = WizardForm.Handle then
+  begin
+    WizardActivated(nil);
+    Exit;
+  end;
+
   { The handler goes on BEFORE the activation attempt: if the window comes to the front immediately,
     OnActivate fires during ForceForeground, and hooking it afterwards would miss that and leave
     Setup top-most for the rest of the run. }
   WizardForm.OnActivate := @WizardActivated;
-  WizardForm.FormStyle := fsStayOnTop;
+  if not HoldingFront then
+  begin
+    HoldingFront := True;
+    WizardForm.FormStyle := fsStayOnTop;
+  end;
   WizardForm.BringToFront;
   ForceForeground(WizardForm.Handle);
+  if GetForegroundWindow = WizardForm.Handle then
+    WizardActivated(nil);
 end;
 
-{ Portable mode skips the whole Tasks page - neither task (desktop icon, autostart) means anything for
+{ Portable mode skips the whole Tasks page: neither task (desktop icon, autostart) means anything for
   a copy that is meant to leave nothing behind on the machine. }
 function ShouldSkipPage(PageID: Integer): Boolean;
 begin
@@ -601,19 +648,32 @@ end;
   suggests the folder an existing installation already uses, and Program Files only when there is
   none. Rewritten only when the mode changed, so going Back and Next again never throws away a folder
   the user browsed to or typed. }
+{ A Setup message as caption text. The wizard's own pages expand the [name] and [name/ver] placeholders of a
+  message themselves; a caption set from SetupMessage in code does not, and would show them as typed. }
+function ExpandedSetupMessage(const Id: TSetupMessageID): String;
+begin
+  Result := SetupMessage(Id);
+  StringChangeEx(Result, '[name/ver]', '{#AppName} {#AppVersion}', True);
+  StringChangeEx(Result, '[name]', '{#AppName}', True);
+end;
+
 procedure CurPageChanged(CurPageID: Integer);
 var
   Mode: Integer;
   Existing: String;
 begin
-  { The first page that actually appears is where Setup can first be seen - and where it was being
+  { The first page that actually appears is where Setup can first be seen, and where it was being
     left behind whatever window started it, so it asks for the foreground here.
 
     NOT keyed to wpWelcome, because Inno's default
     is DisableWelcomePage=yes, this script does not turn it back on, so wpWelcome never becomes the
     current page and the call would sit behind a condition that could not be true.
-    BringWizardToFront guards itself, so this fires exactly once. }
+    BringWizardToFront stops for good once the wizard really is the foreground window; until then every
+    page change tries again. }
   BringWizardToFront;
+
+  if CurPageID = wpSelectTasks then
+    SyncAutostartTask;
 
   { The mode page: centre the two choices now that the surface has its real height, and pull the header's
     description text out to the same left edge as the page title, instead of the indent Inno gives it. }
@@ -652,7 +712,7 @@ begin
     end
     else
     begin
-      WizardForm.SelectDirLabel.Caption := SetupMessage(msgSelectDirDesc);
+      WizardForm.SelectDirLabel.Caption := ExpandedSetupMessage(msgSelectDirDesc);
       WizardForm.DirEdit.Text := ExpandConstant('{autopf}\{#AppName}');
     end;
   end;
@@ -697,6 +757,80 @@ const
 function PowerShellPath: String;
 begin
   Result := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe');
+end;
+
+function SetEnvironmentVariable(Name: String; Value: String): Boolean;
+  external 'SetEnvironmentVariableW@kernel32.dll stdcall';
+function ClearEnvironmentVariable(Name: String; Value: Cardinal): Boolean;
+  external 'SetEnvironmentVariableW@kernel32.dll stdcall';
+
+function IsCodeLoadingVariable(const Name: String): Boolean;
+var
+  Upper: String;
+begin
+  Upper := Uppercase(Name);
+  Result := (Pos('COR_', Upper) = 1) or (Pos('CORECLR_', Upper) = 1) or
+    (Pos('COMPLUS_', Upper) = 1) or (Pos('DOTNET_', Upper) = 1);
+end;
+
+procedure ClearCodeLoadingVariablesFrom(const Key: String);
+var
+  Names: TArrayOfString;
+  I: Integer;
+begin
+  if RegGetValueNames(HKEY_CURRENT_USER, Key, Names) then
+    for I := 0 to GetArrayLength(Names) - 1 do
+      if IsCodeLoadingVariable(Names[I]) then
+        ClearEnvironmentVariable(Names[I], 0);
+end;
+
+{ The per-session subkeys below the key (HKCU\Volatile Environment\<SessionId>): Windows loads their values into
+  a new process's environment as well, and the user can write them like the key itself. }
+procedure ClearCodeLoadingVariablesFromSubkeys(const Key: String);
+var
+  Subkeys: TArrayOfString;
+  I: Integer;
+begin
+  if RegGetSubkeyNames(HKEY_CURRENT_USER, Key, Subkeys) then
+    for I := 0 to GetArrayLength(Subkeys) - 1 do
+      ClearCodeLoadingVariablesFrom(Key + '\' + Subkeys[I]);
+end;
+
+{ PowerShell runs elevated here but starts with the user's environment, which any program of that user can
+  change: a command planted in a PATH folder wins over the Windows cmdlets, a module in the Documents folder
+  shadows CimCmdlets, and the .NET profiler variables load a DLL before the script starts. Setup's own
+  environment is therefore reduced to Windows folders before every PowerShell call, and the script pins its
+  module path once more. }
+procedure PrepareElevatedPowerShell;
+var
+  Sys: String;
+begin
+  Sys := ExpandConstant('{sys}');
+  SetEnvironmentVariable('Path', Sys + ';' + Sys + '\Wbem;' + Sys + '\WindowsPowerShell\v1.0');
+  SetEnvironmentVariable('PSModulePath', Sys + '\WindowsPowerShell\v1.0\Modules');
+  { Also user-writable through HKCU\Environment: a changed windir or SystemRoot is a known way to steer
+    elevated Windows code to a folder of the user's choosing. }
+  SetEnvironmentVariable('SystemRoot', ExpandConstant('{win}'));
+  SetEnvironmentVariable('windir', ExpandConstant('{win}'));
+  SetEnvironmentVariable('ComSpec', Sys + '\cmd.exe');
+  SetEnvironmentVariable('PATHEXT', '.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC');
+  ClearCodeLoadingVariablesFrom('Environment');
+  ClearCodeLoadingVariablesFrom('Volatile Environment');
+  ClearCodeLoadingVariablesFromSubkeys('Volatile Environment');
+  ClearEnvironmentVariable('COR_ENABLE_PROFILING', 0);
+  ClearEnvironmentVariable('COR_PROFILER', 0);
+  ClearEnvironmentVariable('COR_PROFILER_PATH', 0);
+  ClearEnvironmentVariable('COR_PROFILER_PATH_32', 0);
+  ClearEnvironmentVariable('COR_PROFILER_PATH_64', 0);
+  ClearEnvironmentVariable('COMPlus_InstallRoot', 0);
+  ClearEnvironmentVariable('COMPlus_Version', 0);
+end;
+
+function PowerShellArgs(const Script: String): String;
+begin
+  PrepareElevatedPowerShell;
+  Result := '-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "' +
+    '$env:PSModulePath = $PSHOME + ''\Modules''; ' + Script + '"';
 end;
 
 { The copies that would hold Setup's files: by PATH, so a portable copy running from somewhere else
@@ -745,7 +879,7 @@ begin
     '{ $m.Dispose(); $busy = $true } } catch { $busy = $true } }; ' +
     'if ($busy) { exit ' + IntToStr(BusyExitCode) + ' } else { exit 0 }';
   Started := Exec(PowerShellPath,
-       '-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "' + Script + '"', '',
+       PowerShellArgs(Script), '',
        SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Result := (not Started) or (ResultCode <> 0);
 end;
@@ -834,9 +968,9 @@ begin
     'if ($busy) { exit ' + IntToStr(BusyExitCode) + ' }; ';
 end;
 
-{ Ends the copies in the install folder and waits for them to be gone. A tray-resident copy used to answer
-  the Restart Manager's close request with "ok" and stay alive, which left Setup on the "applications in
-  use" page; doing it here, before the Restart Manager looks, keeps that page from appearing at all.
+{ Ends the copies in the install folder and waits for them to be gone. A tray-resident copy answers the
+  Restart Manager's close request with "ok" and stays alive, so it is ended here, before the Restart
+  Manager looks, to keep the "applications in use" page from appearing.
   A copy whose path cannot be read (started as administrator) is asked to end through its exit event, named
   after the user and a hash of the install folder (ExitRequestListener builds the same name), so a copy in
   another folder or of another user is not reached; the event is opened for modify access only. After at most
@@ -878,7 +1012,7 @@ begin
     'for ($i = 0; $i -lt 3 -and (Running); $i++) { Start-Sleep -Seconds 1 }; ' +
     'if (Running) { exit ' + IntToStr(StillRunningExitCode) + ' } else { exit 0 }';
   Started := Exec(PowerShellPath,
-       '-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "' + Script + '"', '',
+       PowerShellArgs(Script), '',
        SW_HIDE, ewWaitUntilTerminated, ResultCode);
   { Only the script's own verdict (closed, or still running) is taken at its word. A PowerShell that did not
     start or failed some other way proves nothing about the copies, and calling that "closed" let a silent
@@ -907,7 +1041,7 @@ begin
 end;
 
 { Uninstalling while the app runs blocks on files that cannot be deleted, and a silent uninstall has
-  nobody to ask. Measured on a test machine, it waits for ever. So the app is closed first, always.
+  nobody to ask. It would wait for ever. So the app is closed first, always.
   An interactive uninstall asks first when the app is installing or cleaning up (the same question
   Setup asks before it replaces a running copy); declining stops the uninstall and leaves the app
   running. A silent uninstall cannot ask and closes it. Deliberately keyed to UninstallSilent only for
@@ -919,7 +1053,7 @@ end;
 
   Closed by PATH, not by image name. taskkill /IM matches every process with that name anywhere on
   the machine, so removing an installed copy also shot down a portable copy running from a stick or
-  another folder - possibly in the middle of its own install or cleanup run. Only a copy inside the
+  another folder, possibly in the middle of its own install or cleanup run. Only a copy inside the
   installation folder can hold this uninstall's files, and that is the only one closed. Both names
   are covered because that folder may hold either (portable first, then installed over). }
 function InitializeUninstall: Boolean;
@@ -1004,20 +1138,14 @@ begin
 end;
 
 { An installed copy is marked with a file next to the exe, which the app checks at runtime to decide
-  between installed and portable data locations. A portable install deliberately omits it. }
-procedure CurStepChanged(CurStep: TSetupStep);
-var
-  MarkerPath: string;
+  between installed and portable data locations. A portable install deliberately omits it. Written right
+  after the exe lands, because the [Run] entries start the exe before the post-install step: without the marker
+  that run took itself for portable and created a data folder beside the exe. }
+procedure WriteInstalledMarker;
 begin
-  if (CurStep = ssPostInstall) and not IsPortableMode then
-  begin
-    MarkerPath := ExpandConstant('{app}\.installed');
-    SaveStringToFile(MarkerPath, '', False);
-  end;
+  SaveStringToFile(ExpandConstant('{app}\.installed'), '', False);
 end;
 
 { Settings and history in %APPDATA% are the user's and are always left behind, as Windows apps
-  normally do. There used to be a Yes/No box asking about it at the very end of the uninstall: it is
-  not suppressed by /SUPPRESSMSGBOXES, so an unattended removal stopped there and waited forever with
-  no window to answer. Deleting the question removes the failure mode; the README says where the
-  folder is for anyone who wants it gone. }
+  normally do. No question is asked at the end of the uninstall, since a message box is not suppressed
+  by /SUPPRESSMSGBOXES and an unattended removal would wait forever; the README says where the folder is. }

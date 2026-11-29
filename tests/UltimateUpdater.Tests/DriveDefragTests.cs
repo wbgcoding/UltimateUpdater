@@ -1,6 +1,4 @@
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
-using UltimateUpdater.ViewModels;
 
 namespace UltimateUpdater.Tests;
 
@@ -190,7 +188,7 @@ public class DriveDefragTests
         finally
         {
             DriveMediaTypeReader.Log = _ => { };
-            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealQueryForTests;
+            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealMediaTypeQuery;
         }
     }
 
@@ -211,7 +209,7 @@ public class DriveDefragTests
         finally
         {
             DriveMediaTypeReader.Log = _ => { };
-            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealQueryForTests;
+            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealMediaTypeQuery;
         }
     }
 
@@ -243,7 +241,7 @@ public class DriveDefragTests
         finally
         {
             DriveMediaTypeReader.Log = _ => { };
-            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealQueryForTests;
+            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealMediaTypeQuery;
         }
     }
 
@@ -262,7 +260,7 @@ public class DriveDefragTests
         }
         finally
         {
-            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealQueryForTests;
+            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealMediaTypeQuery;
         }
     }
 
@@ -285,8 +283,8 @@ public class DriveDefragTests
         }
         finally
         {
-            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealQueryForTests;
-            DriveMediaTypeReader.QueryRawBusType = DriveMediaTypeReader.RealBusTypeQueryForTests;
+            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealMediaTypeQuery;
+            DriveMediaTypeReader.QueryRawBusType = DriveMediaTypeReader.RealBusTypeQuery;
         }
     }
 
@@ -305,7 +303,7 @@ public class DriveDefragTests
         }
         finally
         {
-            DriveMediaTypeReader.QueryRawBusType = DriveMediaTypeReader.RealBusTypeQueryForTests;
+            DriveMediaTypeReader.QueryRawBusType = DriveMediaTypeReader.RealBusTypeQuery;
         }
     }
 
@@ -329,7 +327,7 @@ public class DriveDefragTests
         finally
         {
             DriveMediaTypeReader.Log = _ => { };
-            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealQueryForTests;
+            DriveMediaTypeReader.QueryRawMediaType = DriveMediaTypeReader.RealMediaTypeQuery;
         }
     }
 

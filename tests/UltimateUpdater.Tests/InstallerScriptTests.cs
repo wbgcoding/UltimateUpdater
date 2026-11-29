@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using UltimateUpdater.Services;
 
 namespace UltimateUpdater.Tests;
 
@@ -47,6 +46,97 @@ public class InstallerScriptTests
 
         Assert.Equal(companyMatch.Groups[1].Value, publisherMatch.Groups[1].Value);
         Assert.Contains(publisherMatch.Groups[1].Value, copyrightMatch.Groups[1].Value);
+    }
+
+    /// <summary>
+    /// Setup and the uninstaller run PowerShell elevated. Its module path starts with the user's own
+    /// Documents folder, so every call has to go through the helper that limits it to the Windows modules.
+    /// </summary>
+    [Fact]
+    public void Elevated_PowerShell_loads_only_the_modules_that_ship_with_Windows()
+    {
+        var script = Script();
+
+        Assert.Contains("'$env:PSModulePath = $PSHOME + ''\\Modules''; ' + Script", script);
+        var calls = Regex.Matches(script, @"Exec\(PowerShellPath,\s*(\S+)");
+        Assert.NotEmpty(calls);
+        Assert.All(calls, call => Assert.Equal("PowerShellArgs(Script),", call.Groups[1].Value));
+        Assert.DoesNotContain("-Command \"' + Script", script);
+    }
+
+    /// <summary>
+    /// Setup's [Run] entries start the installed exe before ssPostInstall. The marker that tells the app it is
+    /// installed must already exist then, or that run takes itself for portable and writes a data folder
+    /// beside the exe that the uninstaller leaves behind.
+    /// </summary>
+    [Fact]
+    public void The_installed_marker_is_written_as_soon_as_the_exe_is_copied()
+    {
+        var script = Script();
+
+        var installedExes = Regex.Matches(script,
+            @"Source: ""\.\.\\build\\publish\\installer-win-[a-z0-9]+\\UltimateUpdater\.exe"".*?\r?\n.*?\r?\n", RegexOptions.None);
+        Assert.Equal(2, installedExes.Count);
+        Assert.All(installedExes, entry => Assert.Contains("AfterInstall: WriteInstalledMarker", entry.Value));
+        Assert.DoesNotContain("ssPostInstall", script);
+    }
+
+    /// <summary>
+    /// The elevated PowerShell inherits Setup's environment. A command planted in a user PATH folder or a
+    /// .NET profiler variable would run as admin, so Setup resets both before every PowerShell call.
+    /// </summary>
+    /// <summary>
+    /// A caption set from code with a raw setup message shows the [name] placeholder as typed in every language
+    /// (the wizard expands it only for its own pages). Code that copies a message goes through the expanding
+    /// helper.
+    /// </summary>
+    [Fact]
+    public void No_caption_is_set_from_a_raw_setup_message()
+    {
+        var script = Script();
+
+        Assert.DoesNotMatch(@"(Caption|Text|Hint)\s*:=\s*SetupMessage\(", script);
+        Assert.Contains("SelectDirLabel.Caption := ExpandedSetupMessage(msgSelectDirDesc);", script);
+
+        var helper = Regex.Match(script, @"function ExpandedSetupMessage.*?\r?\nend;", RegexOptions.Singleline);
+        Assert.True(helper.Success, "ExpandedSetupMessage is gone");
+        Assert.Contains("StringChangeEx(Result, '[name]',", helper.Value);
+        Assert.Contains("StringChangeEx(Result, '[name/ver]',", helper.Value);
+
+        // Every other use of SetupMessage is inside the helper itself.
+        var rest = script.Replace(helper.Value, "");
+        Assert.DoesNotMatch(@"(?<!Expanded)SetupMessage\(", rest);
+    }
+
+    [Fact]
+    public void Elevated_PowerShell_starts_with_a_Windows_only_environment()
+    {
+        var script = Script();
+
+        var args = Regex.Match(script, @"function PowerShellArgs.*?\r?\nend;", RegexOptions.Singleline);
+        Assert.True(args.Success, "PowerShellArgs is gone");
+        Assert.Contains("PrepareElevatedPowerShell;", args.Value);
+
+        var prepare = Regex.Match(script, @"procedure PrepareElevatedPowerShell;.*?\r?\nend;", RegexOptions.Singleline);
+        Assert.True(prepare.Success, "PrepareElevatedPowerShell is gone");
+        Assert.Contains("SetEnvironmentVariable('Path', Sys + ';' + Sys + '\\Wbem;' + Sys + '\\WindowsPowerShell\\v1.0');", prepare.Value);
+        Assert.Contains("SetEnvironmentVariable('PSModulePath', Sys + '\\WindowsPowerShell\\v1.0\\Modules');", prepare.Value);
+        Assert.Contains("ClearCodeLoadingVariablesFrom('Environment');", prepare.Value);
+        Assert.Contains("ClearCodeLoadingVariablesFrom('Volatile Environment');", prepare.Value);
+        Assert.Contains("ClearCodeLoadingVariablesFromSubkeys('Volatile Environment');", prepare.Value);
+        foreach (var name in new[] { "COR_ENABLE_PROFILING", "COR_PROFILER", "COR_PROFILER_PATH" })
+            Assert.Contains($"ClearEnvironmentVariable('{name}', 0);", prepare.Value);
+
+        // HKCU\Environment can also redirect Windows' own lookups; these four are pinned to Windows values.
+        Assert.Contains("SetEnvironmentVariable('SystemRoot', ExpandConstant('{win}'));", prepare.Value);
+        Assert.Contains("SetEnvironmentVariable('windir', ExpandConstant('{win}'));", prepare.Value);
+        Assert.Contains("SetEnvironmentVariable('ComSpec', Sys + '\\cmd.exe');", prepare.Value);
+        Assert.Contains("SetEnvironmentVariable('PATHEXT', '.COM;.EXE;", prepare.Value);
+
+        var prefixes = Regex.Match(script, @"function IsCodeLoadingVariable.*?\r?\nend;", RegexOptions.Singleline);
+        Assert.True(prefixes.Success, "IsCodeLoadingVariable is gone");
+        foreach (var prefix in new[] { "COR_", "CORECLR_", "COMPLUS_", "DOTNET_" })
+            Assert.Contains($"Pos('{prefix}', Upper) = 1", prefixes.Value);
     }
 
     /// <summary>
@@ -124,15 +214,57 @@ public class InstallerScriptTests
         Assert.Contains("SwitchToThisWindow", forceForeground.Value);
     }
 
-    /// <summary>BringWizardToFront must still fire exactly once, a repeated call would leave Setup
-    /// topmost for the rest of the run (round 4's regression).</summary>
+    /// <summary>
+    /// BringWizardToFront keeps asking on every page change until the wizard has really been the foreground
+    /// window, then stops for good: a page change must never pull Setup back in front of a window the user
+    /// switched to, and the top-most hold is released the moment the wizard is active.
+    /// </summary>
     [Fact]
-    public void BringWizardToFront_guards_itself_with_FrontRequested()
+    public void BringWizardToFront_asks_until_the_wizard_is_in_front_and_then_stops()
     {
-        var bringToFront = Regex.Match(Script(), @"procedure BringWizardToFront;.*?^end;", RegexOptions.Singleline | RegexOptions.Multiline);
+        var script = Script();
+        var bringToFront = Regex.Match(script, @"procedure BringWizardToFront;\s*(?:var.*?)?^begin.*?^end;", RegexOptions.Singleline | RegexOptions.Multiline);
         Assert.True(bringToFront.Success, "BringWizardToFront procedure body not found");
-        Assert.Contains("if FrontRequested then", bringToFront.Value);
+        Assert.Contains("if FrontReached then", bringToFront.Value);
         Assert.Contains("Exit;", bringToFront.Value);
+        Assert.Contains("GetForegroundWindow = WizardForm.Handle", bringToFront.Value);
+
+        var changed = Regex.Match(script, @"procedure CurPageChanged\(CurPageID: Integer\);.*?^end;", RegexOptions.Singleline | RegexOptions.Multiline);
+        Assert.True(changed.Success, "CurPageChanged procedure body not found");
+        Assert.Contains("BringWizardToFront;", changed.Value);
+
+        var init = Regex.Match(script, @"procedure InitializeWizard;.*?^end;", RegexOptions.Singleline | RegexOptions.Multiline);
+        Assert.True(init.Success, "InitializeWizard procedure body not found");
+        Assert.Contains("BringWizardToFront;", init.Value);
+    }
+
+    /// <summary>
+    /// Inno's language picker shows before any script runs, so no script can raise it: the language comes from
+    /// the Windows display language, and every shipped language stays selectable by /LANG.
+    /// </summary>
+    [Fact]
+    public void Setup_picks_its_language_from_Windows_without_a_picker()
+    {
+        var script = Script();
+        var setup = script[script.IndexOf("[Setup]", StringComparison.Ordinal)..script.IndexOf("[Languages]", StringComparison.Ordinal)];
+
+        Assert.Matches(@"(?m)^ShowLanguageDialog=no\s*$", setup);
+        Assert.Matches(@"(?m)^LanguageDetectionMethod=uilanguage\s*$", setup);
+        Assert.Matches(@"(?m)^Name: ""en"";", script);
+        Assert.Matches(@"(?m)^Name: ""de"";", script);
+    }
+
+    /// <summary>Setup lets the elevated copy it relaunches as take the foreground, un-elevated runs included.</summary>
+    [Fact]
+    public void InitializeSetup_allows_any_process_to_take_the_foreground()
+    {
+        var script = Script();
+        Assert.Contains("AllowSetForegroundWindow(ProcessId: DWORD): BOOL;", script);
+        Assert.Contains("ASFW_ANY = $FFFFFFFF;", script);
+
+        var init = Regex.Match(script, @"function InitializeSetup: Boolean;.*?^end;", RegexOptions.Singleline | RegexOptions.Multiline);
+        Assert.True(init.Success, "InitializeSetup function body not found");
+        Assert.Contains("AllowSetForegroundWindow(ASFW_ANY);", init.Value);
     }
 
     /// <summary>
@@ -376,5 +508,138 @@ end;", RegexOptions.Singleline);
             var bare = line.Replace("\"%ISCC%\"", "");
             Assert.False(bare.Contains("%ISCC%") || bare.Contains("%PF86%"), "unquoted expansion: " + line.Trim());
         }
+    }
+
+    private static string ReadBuildScript()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "UltimateUpdater.slnx")))
+            directory = directory.Parent;
+        return File.ReadAllText(Path.Combine(directory!.FullName, "build.bat")).Replace("\r\n", "\n");
+    }
+
+    /// <summary>dir refuses a wildcard inside a path, so the old search never found a signtool.</summary>
+    [Fact]
+    public void The_signtool_search_walks_the_sdk_version_folders_instead_of_a_wildcard_in_the_middle_of_a_path()
+    {
+        var build = ReadBuildScript();
+        var start = build.IndexOf("set SIGNTOOL=", StringComparison.Ordinal);
+        Assert.True(start >= 0, "the signtool search is gone");
+        var block = build[start..build.IndexOf(":havesigntool", start, StringComparison.Ordinal)];
+
+        Assert.DoesNotContain("dir /b /s", block);
+        Assert.DoesNotContain("bin\\*\\", block);
+        Assert.Contains("for /d %%V in (", block);
+        Assert.True(
+            block.IndexOf("%%~V\\x64\\signtool.exe", StringComparison.Ordinal)
+                < block.IndexOf("%%~V\\arm64\\signtool.exe", StringComparison.Ordinal),
+            "x64 must be tried before arm64");
+    }
+
+    [Fact]
+    public void A_missing_installer_compiler_never_marks_the_build_up_to_date_and_fails_a_release()
+    {
+        var build = ReadBuildScript();
+        var start = build.IndexOf("if not defined ISCC (", StringComparison.Ordinal);
+        Assert.True(start >= 0, "the installer block is gone");
+        var missing = build[start..build.IndexOf(") else (", start, StringComparison.Ordinal)];
+
+        var release = missing.IndexOf("if \"%WU_RELEASE%\"==\"1\" (", StringComparison.Ordinal);
+        Assert.True(release >= 0, "WU_RELEASE=1 must be refused when ISCC is missing");
+        Assert.Contains("goto :error", missing[release..missing.IndexOf("set \"NOSETUP=1\"", StringComparison.Ordinal)]);
+
+        var save = build.IndexOf("-Save", StringComparison.Ordinal);
+        var saveLine = build[build.LastIndexOf('\n', save)..save];
+        Assert.Contains("if not defined NOSETUP", saveLine);
+    }
+
+    [Fact]
+    public void Setup_logs_closes_dlls_too_and_refuses_to_compile_without_a_version()
+    {
+        var script = Script();
+
+        Assert.Matches(@"(?m)^SetupLogging=yes\r?$", script);
+        Assert.Matches(@"(?m)^CloseApplicationsFilter=\*\.exe,\*\.dll\r?$", script);
+
+        var guard = Regex.Match(script, @"#ifndef AppVersion\r?\n(.*?)#endif", RegexOptions.Singleline);
+        Assert.True(guard.Success, "the AppVersion guard is gone");
+        Assert.Contains("#error", guard.Groups[1].Value);
+        Assert.DoesNotContain("#define", guard.Groups[1].Value);
+    }
+
+    /// <summary>
+    /// A fresh install offers the desktop icon ticked and autostart unticked. A reinstall or silent update still
+    /// replays the previous choice and the Run-key sync (Inno's default), which is why the defaults are plain flags.
+    /// </summary>
+    [Fact]
+    public void The_task_defaults_are_desktop_icon_on_and_autostart_off()
+    {
+        var tasks = Regex.Match(Script(), @"\[Tasks\]\r?\n(.*?)\r?\n\r?\n", RegexOptions.Singleline);
+        Assert.True(tasks.Success, "the [Tasks] section is gone");
+
+        var desktop = tasks.Groups[1].Value.Split('\n').Single(l => l.Contains("Name: \"desktopicon\"", StringComparison.Ordinal));
+        var autostart = tasks.Groups[1].Value.Split('\n').Single(l => l.Contains("Name: \"autostart\"", StringComparison.Ordinal));
+        Assert.DoesNotContain("unchecked", desktop);
+        Assert.Contains("Flags: unchecked", autostart);
+        Assert.DoesNotMatch(@"(?m)^UsePreviousTasks\s*=\s*no", Script());
+    }
+
+    /// <summary>
+    /// Inno replays the previous task choice on a reinstall, which switched autostart back on after the user had
+    /// turned it off in the app. The Tasks page therefore starts from the real state of the Run key.
+    /// </summary>
+    [Fact]
+    public void An_interactive_reinstall_starts_the_autostart_box_from_the_real_run_key()
+    {
+        var script = Script();
+
+        var sync = Regex.Match(script, @"procedure SyncAutostartTask;.*?\r?\nend;", RegexOptions.Singleline);
+        Assert.True(sync.Success, "SyncAutostartTask is gone");
+        Assert.Contains("RegValueExists(HKEY_CURRENT_USER, 'Software\\Microsoft\\Windows\\CurrentVersion\\Run', 'UltimateUpdater')", sync.Value);
+        Assert.Contains("WizardSelectTasks('autostart')", sync.Value);
+        Assert.Contains("WizardSelectTasks('!autostart')", sync.Value);
+
+        var page = Regex.Match(script, @"procedure CurPageChanged\(CurPageID: Integer\);.*?\r?\nend;", RegexOptions.Singleline);
+        Assert.True(page.Success, "CurPageChanged is gone");
+        Assert.Matches(@"if CurPageID = wpSelectTasks then\s+SyncAutostartTask;", page.Value);
+    }
+
+    /// <summary>
+    /// A spaced hyphen between two words stands in for a dash. Subtraction in the Pascal code is not prose and
+    /// is left out: such a line holds an assignment, a "div" or continues with a plus.
+    /// </summary>
+    [Fact]
+    public void The_installer_files_use_no_spaced_hyphen_as_a_dash()
+    {
+        var root = RepoRootForScripts();
+        var pattern = new Regex(@"(?<=[A-Za-z)]) - (?=[A-Za-z(])");
+        var findings = new List<string>();
+
+        foreach (var relative in new[] { @"installer\UltimateUpdater.iss", "build.bat", @"installer\license.en.txt", @"installer\license.de.txt" })
+        {
+            var lines = File.ReadAllLines(Path.Combine(root, relative));
+            for (var i = 0; i < lines.Length; i++)
+            {
+                if (!IsArithmetic(lines[i]) && pattern.IsMatch(lines[i]))
+                    findings.Add($"{relative}:{i + 1}: {lines[i].Trim()}");
+            }
+        }
+
+        Assert.True(findings.Count == 0, "spaced hyphen found:" + Environment.NewLine + string.Join(Environment.NewLine, findings));
+    }
+
+    private static bool IsArithmetic(string line) =>
+        line.Contains(" div ", StringComparison.Ordinal)
+        || line.Contains(":=", StringComparison.Ordinal)
+        || line.TrimEnd().EndsWith('+');
+
+    private static string RepoRootForScripts()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "UltimateUpdater.slnx")))
+            directory = directory.Parent;
+
+        Assert.True(directory is not null, "the repository root is not above the test binaries any more");
+        return directory!.FullName;
     }
 }

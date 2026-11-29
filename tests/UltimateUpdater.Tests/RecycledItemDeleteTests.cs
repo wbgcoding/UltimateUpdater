@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
@@ -36,21 +35,6 @@ public class RecycledItemDeleteTests : IDisposable
         new(path, "item", 1, 1, DateTimeOffset.Now, DateTimeOffset.Now, CleanupEntryType.Other, @"C:\original\item");
 
     private bool Delete(string path) => _service.DeleteRecycledItem(EntryFor(path), Sid, AcceptAll);
-
-    private static void CreateJunction(string link, string target)
-    {
-        using var mklink = Process.Start(new ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{link}\" \"{target}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!;
-        Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-        Assert.Equal(0, mklink.ExitCode);
-    }
 
     private string MakeOutside()
     {
@@ -101,7 +85,7 @@ public class RecycledItemDeleteTests : IDisposable
         var outside = MakeOutside();
         var content = Path.Combine(BinFolder, "$R3");
         Directory.CreateDirectory(content);
-        CreateJunction(Path.Combine(content, "link"), outside);
+        TestLinks.CreateJunction(Path.Combine(content, "link"), outside);
 
         Assert.True(Delete(content));
 
@@ -124,7 +108,7 @@ public class RecycledItemDeleteTests : IDisposable
                 return;
 
             Directory.Delete(path, recursive: true);
-            CreateJunction(path, outside);
+            TestLinks.CreateJunction(path, outside);
         };
 
         Assert.False(Delete(content));
@@ -147,7 +131,7 @@ public class RecycledItemDeleteTests : IDisposable
                 return;
 
             Directory.Delete(path, recursive: true);
-            CreateJunction(path, Path.Combine(outside, "$R2"));
+            TestLinks.CreateJunction(path, Path.Combine(outside, "$R2"));
         };
 
         Assert.False(Delete(content));
@@ -210,12 +194,54 @@ public class RecycledItemDeleteTests : IDisposable
     }
 
     [Fact]
+    public void A_partly_deleted_recycled_folder_reports_what_it_freed()
+    {
+        var content = Path.Combine(BinFolder, "$R7");
+        Directory.CreateDirectory(content);
+        var gone = Path.Combine(content, "gone.bin");
+        var held = Path.Combine(content, "held.txt");
+        File.WriteAllBytes(gone, new byte[1000]);
+        File.WriteAllText(held, "x");
+
+        bool deleted;
+        long partialFreed;
+        using (new FileStream(held, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            deleted = _service.DeleteRecycledItem(EntryFor(content), Sid, AcceptAll, out partialFreed);
+        }
+
+        Assert.False(deleted);
+        // The delete reports the size on disk (a whole cluster), so only "something was freed" is stable.
+        Assert.True(partialFreed >= 1000);
+        Assert.False(File.Exists(gone));
+        Assert.True(File.Exists(held));
+    }
+
+    [Fact]
+    public void A_dangling_junction_as_the_recycled_item_is_removed_and_counted_deleted()
+    {
+        var gone = Path.Combine(_root, "gone-target");
+        Directory.CreateDirectory(gone);
+        var content = Path.Combine(BinFolder, "$R8");
+        Directory.CreateDirectory(BinFolder);
+        TestLinks.CreateJunction(content, gone);
+        Directory.Delete(gone);
+
+        Assert.True(Delete(content));
+
+        Assert.Null(new FileInfo(content).LinkTarget);
+        Assert.False(new DirectoryInfo(content).Exists);
+        Assert.False(File.Exists(content));
+        Assert.Empty(Directory.EnumerateFileSystemEntries(BinFolder));
+    }
+
+    [Fact]
     public void A_junction_as_the_recycled_item_is_only_unlinked_and_its_target_survives()
     {
         var outside = MakeOutside();
         var content = Path.Combine(BinFolder, "$R6");
         Directory.CreateDirectory(BinFolder);
-        CreateJunction(content, outside);
+        TestLinks.CreateJunction(content, outside);
 
         Delete(content);
 

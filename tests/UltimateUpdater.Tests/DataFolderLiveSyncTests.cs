@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.IO;
-using UltimateUpdater.Services;
 
 namespace UltimateUpdater.Tests;
 
@@ -60,6 +59,17 @@ public class DataFolderLiveSyncTests : IDisposable
 
         Assert.True(File.Exists(Path.Combine(_destination, "reports", "new.txt")));
         Assert.False(File.Exists(Path.Combine(_destination, "reports", "deleted-meanwhile.txt")));
+    }
+
+    [Fact]
+    public void Reports_are_left_alone_when_they_live_outside_the_data_folder()
+    {
+        Directory.CreateDirectory(Path.Combine(_destination, "reports"));
+        File.WriteAllText(Path.Combine(_destination, "reports", "kept.txt"), "x");
+
+        Assert.True(AppPaths.SyncLiveData(_source, _destination, includeSettings: false, includeReports: false));
+
+        Assert.True(File.Exists(Path.Combine(_destination, "reports", "kept.txt")));
     }
 
     [Fact]
@@ -155,7 +165,7 @@ public class DataFolderLiveSyncTests : IDisposable
         Directory.CreateDirectory(outside);
         File.WriteAllText(Path.Combine(outside, "keep.txt"), "mine");
         var link = Path.Combine(_destination, "reports");
-        CreateJunction(link, outside);
+        TestLinks.CreateJunction(link, outside);
         Directory.CreateDirectory(Path.Combine(_source, "reports"));
         File.WriteAllText(Path.Combine(_source, "reports", "new.txt"), "y");
 
@@ -192,20 +202,5 @@ public class DataFolderLiveSyncTests : IDisposable
         Assert.False(AppPaths.SyncLiveData(_source, _destination, includeSettings: false));
 
         Assert.Equal("mine", File.ReadAllText(outsideFile));
-    }
-
-    private static void CreateJunction(string link, string target)
-    {
-        using var mklink = Process.Start(new ProcessStartInfo
-        {
-            FileName = "cmd.exe",
-            Arguments = $"/c mklink /J \"{link}\" \"{target}\"",
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        })!;
-        Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-        Assert.Equal(0, mklink.ExitCode);
     }
 }

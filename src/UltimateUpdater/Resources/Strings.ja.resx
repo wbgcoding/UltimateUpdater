@@ -257,6 +257,9 @@
   <data name="HistoryCopied" xml:space="preserve">
     <value>{0} 件をコピーしました</value>
   </data>
+  <data name="HistoryCopiedOne" xml:space="preserve">
+    <value>{0} 件をコピーしました</value>
+  </data>
   <data name="HistoryCopyColumnFrom" xml:space="preserve">
     <value>変更前</value>
   </data>
@@ -431,6 +434,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="UninstallBlockedByActivity" xml:space="preserve">
     <value>現在アンインストールできません：インストールが進行中です。完了後にもう一度お試しください。</value>
+  </data>
+  <data name="ReinstallBlockedByActivity" xml:space="preserve">
+    <value>現在再インストールできません：インストールが進行中です。完了後にもう一度お試しください。</value>
   </data>
   <data name="RowDowngrade" xml:space="preserve">
     <value>{0} に戻す</value>
@@ -772,6 +778,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>Ultimate Updater を終了する必要があります。詳細はログフォルダーにあります：
 {0}</value>
   </data>
+  <data name="FatalErrorOpenLogFolder" xml:space="preserve">
+    <value>ログフォルダーを開く</value>
+  </data>
   <data name="InstallFailed" xml:space="preserve">
     <value>更新に失敗しました。詳細を開いて原因を確認してください。</value>
   </data>
@@ -784,6 +793,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="HeadlineUpdatesOne" xml:space="preserve">
     <value>{0} 件の更新があります</value>
   </data>
+  <data name="HeadlineCritical" xml:space="preserve">
+    <value>重要 {0} 件</value>
+  </data>
   <data name="NotifyFoundOne" xml:space="preserve">
     <value>{0} 件の更新があります</value>
   </data>
@@ -792,6 +804,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>このソースを確認できませんでした。詳細を開いて原因を確認してください。</value>
+  </data>
+  <data name="ScanSourceStillBusy" xml:space="preserve">
+    <value>前回の確認がまだ終わっていません。</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>待機中…</value>
@@ -1762,6 +1777,12 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="InstallErrorWuHresult80240022Now" xml:space="preserve">
     <value>後でもう一度試すと通常うまくいきます。</value>
   </data>
+  <data name="InstallErrorWuHresult800704C7What" xml:space="preserve">
+    <value>Windows がこの更新プログラムのインストールを取り消しました。</value>
+  </data>
+  <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
+    <value>Windows Update が同時に独自にインストールしているときや、PC がシャットダウン中のときによく起こります。後でもう一度試してください。Windows がすでに更新プログラムをインストールしていれば、次回の検索でこの行は消えます。</value>
+  </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Windows Update 自体のサービスがこのアプリの想定どおりに応答しませんでした。</value>
   </data>
@@ -1876,6 +1897,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="InstallSpaceUnknown" xml:space="preserve">
     <value>{0} 件のパッケージはサイズを報告していません。</value>
   </data>
+  <data name="InstallSpaceUnknownOne" xml:space="preserve">
+    <value>{0} 件のパッケージはサイズを報告していません。</value>
+  </data>
   <data name="InstallSpaceOpenCleanup" xml:space="preserve">
     <value>クリーンアップを開く</value>
   </data>
@@ -1975,6 +1999,15 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupPipLeftoversConsequence" xml:space="preserve">
     <value>pipの警告がなくなります。このフォルダーを使用しているものは他にありません。</value>
   </data>
+  <data name="CleanupLeftoverInstalls" xml:space="preserve">
+    <value>削除済みプログラムの残りファイル</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDesc" xml:space="preserve">
+    <value>AppData、ProgramData、Program Files にある、すでにインストールされていないプログラムのフォルダーです。この PC のどこからも参照されておらず、6 か月間使われていないフォルダーだけを、サイズと最終使用日とともに表示します。自動でチェックされる項目はありません。</value>
+  </data>
+  <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
+    <value>チェックしたフォルダーはごみ箱に移動するため、元に戻せます。そのプログラムの設定や保存データは、本来の場所からなくなります。</value>
+  </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>古いPythonバージョン</value>
   </data>
@@ -1985,6 +2018,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>このバージョンをまだ使用しているプログラムやスクリプトは動作しなくなります。インストール済みのパッケージも一緒に削除されます。</value>
   </data>
   <data name="CleanupOldPythonVersionDetail" xml:space="preserve">
+    <value>{0}（パッケージ{1}個）</value>
+  </data>
+  <data name="CleanupOldPythonVersionDetailOne" xml:space="preserve">
     <value>{0}（パッケージ{1}個）</value>
   </data>
   <data name="CleanupDriverInstalledDate" xml:space="preserve">
@@ -2113,7 +2149,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>無視した {0} 件の更新をすべて再表示しますか？</value>
   </data>
+  <data name="IgnoreListRemoveAllHeadlineOne" xml:space="preserve">
+    <value>無視した更新を再表示しますか？</value>
+  </data>
   <data name="IgnoreListRemoveAllBody" xml:space="preserve">
+    <value>次回の確認で更新の一覧に戻ります。</value>
+  </data>
+  <data name="IgnoreListRemoveAllBodyOne" xml:space="preserve">
     <value>次回の確認で更新の一覧に戻ります。</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
@@ -2195,7 +2237,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>クリーンアップを停止しました</value>
   </data>
   <data name="ToolbarCleanupRunning" xml:space="preserve">
-    <value>クリーンアップ {0}%</value>
+    <value>クリーンアップ中 {0}%</value>
   </data>
   <data name="SelfUpdatePhaseDownloading" xml:space="preserve">
     <value>ダウンロード中… {0} %</value>
@@ -2347,6 +2389,12 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="WingetShortIdNote" xml:space="preserve">
     <value>一部のwingetアップデートを一覧表示できませんでした。</value>
   </data>
+  <data name="WindowsUpdateRestartPendingNoteOne" xml:space="preserve">
+    <value>インストール済みの更新 1 件が再起動を待っています。</value>
+  </data>
+  <data name="WindowsUpdateRestartPendingNote" xml:space="preserve">
+    <value>インストール済みの更新 {0} 件が再起動を待っています。</value>
+  </data>
   <data name="WingetBootstrapDone" xml:space="preserve">
     <value>wingetをインストールしました。</value>
   </data>
@@ -2409,5 +2457,413 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="FilterShowManual" xml:space="preserve">
     <value>手動で開く項目を表示</value>
+  </data>
+  <data name="SettingsAutoUpdateCheck" xml:space="preserve">
+    <value>新しいバージョンを自動で確認する</value>
+  </data>
+  <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
+    <value>起動時と定期スキャンのたびに GitHub に問い合わせます。</value>
+  </data>
+  <data name="UninstallNotRemovable" xml:space="preserve">
+    <value>このプログラムは自動で削除できません。Windows の設定の「アプリ」から削除してください。</value>
+  </data>
+  <data name="UninstallRefusedUntrusted" xml:space="preserve">
+    <value>アンインストーラーが保護されていないフォルダーにあるため、管理者権限では実行しません。Windows の設定の「アプリ」から削除してください。</value>
+  </data>
+  <data name="UninstallStillPresent" xml:space="preserve">
+    <value>アンインストーラーは終了しましたが、プログラムはまだインストールされています。</value>
+  </data>
+  <data name="UninstallWaitedForInput" xml:space="preserve">
+    <value>アンインストーラーが入力を待っていたため停止しました。代わりに「プログラムと機能」から実行してください。</value>
+  </data>
+  <data name="UninstallCancelled" xml:space="preserve">
+    <value>アンインストールはキャンセルされました。</value>
+  </data>
+  <data name="UninstallBusy" xml:space="preserve">
+    <value>別のインストールが実行中です。完了後にもう一度お試しください。</value>
+  </data>
+  <data name="UninstallBlockedByPolicy" xml:space="preserve">
+    <value>このPCのポリシーにより削除がブロックされています。</value>
+  </data>
+  <data name="UninstallErrorCode" xml:space="preserve">
+    <value>アンインストーラーがエラーを報告しました（コード {0}）。</value>
+  </data>
+  <data name="UninstallCouldNotStart" xml:space="preserve">
+    <value>アンインストーラーを起動できませんでした。</value>
+  </data>
+  <data name="UninstallNeedsRestart" xml:space="preserve">
+    <value>削除しました。完了するには Windows を再起動してください。</value>
+  </data>
+  <data name="UninstallNotStarted" xml:space="preserve">
+    <value>開始していません。</value>
+  </data>
+  <data name="UninstallRiskOwn" xml:space="preserve">
+    <value>このアプリ自体です。Windows の設定からアンインストールしてください。</value>
+  </data>
+  <data name="UninstallRiskDriver" xml:space="preserve">
+    <value>ドライバー: 削除するとデバイスが使えなくなる場合があります。</value>
+  </data>
+  <data name="UninstallRiskUpdate" xml:space="preserve">
+    <value>Windows 更新プログラム: 削除するとセキュリティ上の穴が再び開く可能性があります。</value>
+  </data>
+  <data name="UninstallRiskPackageManagerItself" xml:space="preserve">
+    <value>パッケージ マネージャー自体が削除されます。</value>
+  </data>
+  <data name="UninstallRiskAccessibility" xml:space="preserve">
+    <value>アクセシビリティ ソフトウェア: このPCを使うために誰かが必要としている可能性があります。</value>
+  </data>
+  <data name="UninstallRiskDataLoss" xml:space="preserve">
+    <value>削除すると、その中に保存されたデータ（ゲーム、セーブデータ、仮想ディスク、コンテナー）も消えます。</value>
+  </data>
+  <data name="UninstallRiskSecurity" xml:space="preserve">
+    <value>セキュリティまたは暗号化ソフトウェア: PCが無防備になったり、暗号化されたデータが読めなくなったりする可能性があります。</value>
+  </data>
+  <data name="UninstallRiskCompanyAccess" xml:space="preserve">
+    <value>会社の管理またはネットワーク接続: PCが会社への接続や保護を失う可能性があります。</value>
+  </data>
+  <data name="UninstallRiskRuntime" xml:space="preserve">
+    <value>共有ランタイム: 他のプログラムが動作しなくなる可能性があります。</value>
+  </data>
+  <data name="UninstallRiskHardware" xml:space="preserve">
+    <value>ハードウェア コンポーネント: デバイスや重要な機能が使えなくなる可能性があります。</value>
+  </data>
+  <data name="UninstallRiskVirtualization" xml:space="preserve">
+    <value>仮想化: 仮想マシンが起動しなくなり、そのネットワーク アダプターも削除されます。</value>
+  </data>
+  <data name="UninstallRiskMicrosoft" xml:space="preserve">
+    <value>Microsoft の Windows コンポーネント: Windows や他のプログラムが依存している可能性があります。</value>
+  </data>
+  <data name="UninstallRiskRemote" xml:space="preserve">
+    <value>リモート アクセスまたは VPN: それを経由するリモート セッションやネットワーク接続が切断されます。</value>
+  </data>
+  <data name="UninstallRiskSync" xml:space="preserve">
+    <value>バックアップまたは同期: バックアップが止まり、オンラインのみに保存されたファイルをこのPCで開けなくなります。</value>
+  </data>
+  <data name="UninstallRiskGamePlatform" xml:space="preserve">
+    <value>ゲーム プラットフォームまたはチート対策: それを必要とするゲームが起動しなくなります。</value>
+  </data>
+  <data name="UninstallRiskInputMethod" xml:space="preserve">
+    <value>入力方式またはキーボード レイアウト: その言語やレイアウトで入力できなくなります。</value>
+  </data>
+  <data name="UninstallRiskDevRuntime" xml:space="preserve">
+    <value>プログラミング ランタイム: それに基づくツールやプログラムが動作しなくなります。</value>
+  </data>
+  <data name="UninstallRiskOemTool" xml:space="preserve">
+    <value>メーカー製ツール: ドライバー、ファームウェア、特殊キーを管理している場合があります。</value>
+  </data>
+  <data name="UninstallRiskNeededByOthers" xml:space="preserve">
+    <value>他のインストール済みパッケージが必要としています。</value>
+  </data>
+  <data name="UninstallRiskStoreData" xml:space="preserve">
+    <value>ストア アプリ: このPC上のデータもいっしょに削除されます。</value>
+  </data>
+  <data name="UninstallRiskInteractive" xml:space="preserve">
+    <value>独自のアンインストーラーが表示され、確認を求められることがあります。</value>
+  </data>
+  <data name="UninstallRiskUnknown" xml:space="preserve">
+    <value>発行元が不明で、すべてのユーザー向けにインストールされています。</value>
+  </data>
+  <data name="UninstallRiskIncomplete" xml:space="preserve">
+    <value>評価するための情報が足りません。</value>
+  </data>
+  <data name="UninstallRiskOrdinary" xml:space="preserve">
+    <value>既知の依存関係のない通常のプログラムです。</value>
+  </data>
+  <data name="UninstallerTitle" xml:space="preserve">
+    <value>プログラムのアンインストール</value>
+  </data>
+  <data name="ToolbarUninstallerLabel" xml:space="preserve">
+    <value>アンインストール</value>
+  </data>
+  <data name="UninstallerSearchPlaceholder" xml:space="preserve">
+    <value>プログラムを検索…</value>
+  </data>
+  <data name="UninstallerSelectNone" xml:space="preserve">
+    <value>選択を解除</value>
+  </data>
+  <data name="UninstallerRefresh" xml:space="preserve">
+    <value>再スキャン</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>一覧を再読み込み (F5)</value>
+  </data>
+  <data name="UninstallerSelectedCount" xml:space="preserve">
+    <value>{0} 件を選択</value>
+  </data>
+  <data name="UninstallerColName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="UninstallerColPublisher" xml:space="preserve">
+    <value>発行元</value>
+  </data>
+  <data name="UninstallerColVersion" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
+  <data name="UninstallerColSize" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="UninstallerColInstalled" xml:space="preserve">
+    <value>インストール日</value>
+  </data>
+  <data name="UninstallerColRisk" xml:space="preserve">
+    <value>リスク</value>
+  </data>
+  <data name="UninstallerMethodSilent" xml:space="preserve">
+    <value>サイレント</value>
+  </data>
+  <data name="UninstallerMethodOwnWindow" xml:space="preserve">
+    <value>独自のウィンドウを表示</value>
+  </data>
+  <data name="UninstallerMethodCannot" xml:space="preserve">
+    <value>自動では削除できません</value>
+  </data>
+  <data name="UninstallerSectionPrograms" xml:space="preserve">
+    <value>プログラムとアプリ</value>
+  </data>
+  <data name="UninstallerSectionPackages" xml:space="preserve">
+    <value>パッケージマネージャー</value>
+  </data>
+  <data name="UninstallerSectionDrivers" xml:space="preserve">
+    <value>ドライバー</value>
+  </data>
+  <data name="UninstallerSectionUpdates" xml:space="preserve">
+    <value>Windows 更新プログラム</value>
+  </data>
+  <data name="UninstallerButton" xml:space="preserve">
+    <value>選択をアンインストール</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>削除できない項目を非表示 ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>ここには削除できる項目がないため、フィルターですべて非表示になっています。</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>表示する</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>他のタブに一致する項目があります:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>存在しないか削除できなくなったため、選択を解除しました: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>一覧を確認中です。完了するとアンインストールできます。</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>アンインストール ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>表示中の項目をすべて選択 (危険な項目は除外)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} 件を選択 · {1}</value>
+  </data>
+  <data name="UninstallerConfirm" xml:space="preserve">
+    <value>{0} 件をアンインストールしますか? サイレントモードのないプログラムは独自のウィンドウを表示します。</value>
+  </data>
+  <data name="UninstallerAcknowledge" xml:space="preserve">
+    <value>これらが Windows や他のプログラムに影響する可能性があることを理解しています。</value>
+  </data>
+  <data name="UninstallerLoading" xml:space="preserve">
+    <value>インストール済みのプログラムを読み込み中…</value>
+  </data>
+  <data name="UninstallerPreviewNote" xml:space="preserve">
+    <value>{0} 時点の情報です。更新しています</value>
+  </data>
+  <data name="UninstallerEmpty" xml:space="preserve">
+    <value>インストール済みの項目は見つかりませんでした。</value>
+  </data>
+  <data name="UninstallerNoMatch" xml:space="preserve">
+    <value>検索に一致するプログラムはありません。</value>
+  </data>
+  <data name="UninstallerStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="UninstallerStateWaiting" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="UninstallerStateRunning" xml:space="preserve">
+    <value>削除中…</value>
+  </data>
+  <data name="UninstallerStateRemoved" xml:space="preserve">
+    <value>削除済み</value>
+  </data>
+  <data name="UninstallerStateFailed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="UninstallerStateNeedsRestart" xml:space="preserve">
+    <value>削除済み、再起動が必要</value>
+  </data>
+  <data name="UninstallerStateNotStarted" xml:space="preserve">
+    <value>未開始</value>
+  </data>
+  <data name="UninstallerSummary" xml:space="preserve">
+    <value>{0} 件削除、{1} 件失敗、残りファイル {2} 件削除</value>
+  </data>
+  <data name="UninstallerRemoveLeftovers" xml:space="preserve">
+    <value>残りを削除</value>
+  </data>
+  <data name="UninstallerLeftoversHeading" xml:space="preserve">
+    <value>見つかった残り</value>
+  </data>
+  <data name="UninstallerLeftoversScanning" xml:space="preserve">
+    <value>残りを検索中…</value>
+  </data>
+  <data name="UninstallerLeftoverFolder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="UninstallerLeftoverRegistry" xml:space="preserve">
+    <value>レジストリキー</value>
+  </data>
+  <data name="UninstallerLeftoverShortcut" xml:space="preserve">
+    <value>ショートカット</value>
+  </data>
+  <data name="SettingsUninstallBackup" xml:space="preserve">
+    <value>アンインストール前のバックアップ</value>
+  </data>
+  <data name="SettingsUninstallBackupDesc" xml:space="preserve">
+    <value>自動は、管理者権限が必要なプログラムの場合のみ作成します。</value>
+  </data>
+  <data name="SettingsUninstallBackupAutomatic" xml:space="preserve">
+    <value>自動 (推奨)</value>
+  </data>
+  <data name="SettingsUninstallBackupAlways" xml:space="preserve">
+    <value>常に復元ポイントを作成する</value>
+  </data>
+  <data name="SettingsUninstallBackupOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="UninstallerRestorePointReused" xml:space="preserve">
+    <value>{0} の復元ポイントを使用します</value>
+  </data>
+  <data name="UninstallerRestorePointFailed" xml:space="preserve">
+    <value>復元ポイントを作成できませんでした。このままアンインストールしますか?</value>
+  </data>
+  <data name="UninstallerRestorePointFailedButton" xml:space="preserve">
+    <value>このままアンインストール</value>
+  </data>
+  <data name="UninstallerLeftoversRestorable" xml:space="preserve">
+    <value>削除した残りは、履歴から14日間復元できます。</value>
+  </data>
+  <data name="HistoryLeftoversRemoved" xml:space="preserve">
+    <value>残りを削除</value>
+  </data>
+  <data name="HistoryRestoreLeftovers" xml:space="preserve">
+    <value>残りを復元</value>
+  </data>
+  <data name="HistoryRestoreResult" xml:space="preserve">
+    <value>復元: {0}。既に存在し変更なし: {1}。失敗: {2}。</value>
+  </data>
+  <data name="HistoryRestoreNothing" xml:space="preserve">
+    <value>復元するものはありません。残りは既に復元済みか、保存されていません。</value>
+  </data>
+  <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
+    <value>管理者の確認が拒否されたか失敗したため、PC全体の項目は復元されませんでした。</value>
+  </data>
+  <data name="HistoryRestoreFailed" xml:space="preserve">
+    <value>残りを復元できませんでした。</value>
+  </data>
+  <data name="UninstallerDriverInUse" xml:space="preserve">
+    <value>{0} が使用中のため、ここでは削除できません。</value>
+  </data>
+  <data name="UninstallDriverKept" xml:space="preserve">
+    <value>Windows はドライバーパッケージを残しました。デバイスがまだ使用している可能性があります (コード {0})。</value>
+  </data>
+  <data name="UninstallerUpdateKept" xml:space="preserve">
+    <value>この更新プログラムは Windows で削除できません</value>
+  </data>
+  <data name="UninstallerUpdateMayRefuse" xml:space="preserve">
+    <value>この更新プログラムは Windows が削除を拒否する場合があります</value>
+  </data>
+  <data name="UninstallerSteamFolderEmpty" xml:space="preserve">
+    <value>フォルダーが空です。ゲームはおそらくインストールされていません</value>
+  </data>
+  <data name="UninstallerUpdateCumulative" xml:space="preserve">
+    <value>累積更新プログラム (ビルド {0})</value>
+  </data>
+  <data name="UninstallerUpdateServicingStack" xml:space="preserve">
+    <value>サービススタック更新プログラム</value>
+  </data>
+  <data name="UninstallerUpdateDotNetRollup" xml:space="preserve">
+    <value>.NET Framework 累積更新プログラム</value>
+  </data>
+  <data name="UninstallDismFailed" xml:space="preserve">
+    <value>Windows は更新プログラムを削除できませんでした (コード {0})。</value>
+  </data>
+  <data name="LabelValue" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="SubheadlineScanningWithSources" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HistoryCopyFailed" xml:space="preserve">
+    <value>リストをコピーできませんでした。ほかのプログラムがクリップボードを使用している可能性があります。</value>
+  </data>
+  <data name="CleanupTargetFailed" xml:space="preserve">
+    <value>失敗しました。詳細はログを参照してください</value>
+  </data>
+  <data name="UninstallerLoadFailed" xml:space="preserve">
+    <value>インストール済みのプログラムを読み取れませんでした。再読み込みしてもう一度お試しください。</value>
+  </data>
+  <data name="UninstallerLeftoversFailed" xml:space="preserve">
+    <value>残ったデータを削除できませんでした。詳細はログに記録されています。</value>
+  </data>
+  <data name="CleanupComponentCleanupConsequence" xml:space="preserve">
+    <value>置き換えられたコンポーネントのバージョンには、元に戻せなくなります。</value>
+  </data>
+  <data name="CleanupComponentResetBaseConsequence" xml:space="preserve">
+    <value>インストール済みの Windows 更新プログラムは、その後アンインストールできなくなります。</value>
+  </data>
+  <data name="SettingsParallelScansDesc" xml:space="preserve">
+    <value>同時にチェックするソースの数です。多いほど速くなりますが、プロセッサとネットワークの負荷が増えます。</value>
+  </data>
+  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
+    <value>前回のクリーンアップから長い時間がたつと、メインウィンドウにお知らせを表示します。</value>
+  </data>
+  <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
+    <value>このエントリを自動で削除する方法はありません</value>
+  </data>
+  <data name="UninstallerEmptyHint" xml:space="preserve">
+    <value>プログラム、ストアアプリ、パッケージ、ドライバー、更新プログラムは、PC にあればここに表示されます。</value>
+  </data>
+  <data name="UninstallerNoMatchHint" xml:space="preserve">
+    <value>別の名前や発行元を試すか、検索を消去してすべて表示してください。</value>
+  </data>
+  <data name="UninstallerSuggestTitle" xml:space="preserve">
+    <value>提案</value>
+  </data>
+  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
+    <value>2回インストールされています ({0})</value>
+  </data>
+  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
+    <value>{0}回インストールされています ({1})</value>
+  </data>
+  <data name="UninstallerSuggestEmpty" xml:space="preserve">
+    <value>ゲームファイルのないエントリ</value>
+  </data>
+  <data name="UninstallerSuggestUnused" xml:space="preserve">
+    <value>{0}から未使用</value>
+  </data>
+  <data name="UninstallerSuggestSelect" xml:space="preserve">
+    <value>選択</value>
+  </data>
+  <data name="UninstallerSuggestShow" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="UninstallerSuggestDismiss" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
+    <value>{0}を選択</value>
+  </data>
+  <data name="UninstallerSuggestShowFor" xml:space="preserve">
+    <value>{0}を表示</value>
+  </data>
+  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
+    <value>{0}の提案を非表示にする</value>
   </data>
 </root>

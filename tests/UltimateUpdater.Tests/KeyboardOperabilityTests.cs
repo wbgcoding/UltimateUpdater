@@ -1,6 +1,5 @@
 using System.Text.RegularExpressions;
 using UltimateUpdater.Models;
-using UltimateUpdater.ViewModels;
 using Xunit;
 
 namespace UltimateUpdater.Tests;
@@ -22,9 +21,10 @@ namespace UltimateUpdater.Tests;
 /// column headers and MainWindow's source pill), all fixed the same way: the missing ToolTip reuses the
 /// AutomationProperties.Name text already there, and every MouseBinding target gained
 /// <c>Focusable="True"</c> plus a KeyDown handler that runs the SAME Command+CommandParameter the
-/// MouseBinding already carries (<see cref="UltimateUpdater.Views.KeyboardActivation"/>), no second,
+/// MouseBinding already carries (<see cref="KeyboardActivation"/>), no second,
 /// divergeable command wiring.
 /// </summary>
+[Trait("Layer", "UI")]
 public class KeyboardOperabilityTests
 {
     private sealed class RecordingRowActions : IRowActions
@@ -180,10 +180,9 @@ public class KeyboardOperabilityTests
     {
         var violations = new List<string>();
 
-        foreach (var file in Directory.EnumerateFiles(ViewsDirectory, "*.xaml"))
+        foreach (var (fileName, file) in ViewSources.AllXaml(ViewsDirectory))
         {
             var xaml = File.ReadAllText(file);
-            var fileName = Path.GetFileName(file);
 
             // Each <ui:Button> block is carved out by a plain index scan, not one combined regex: a
             // regex alternation of "self-closing OR paired" back-and-forth-backtracks on a GREEDY
@@ -254,10 +253,9 @@ public class KeyboardOperabilityTests
     {
         var violations = new List<string>();
 
-        foreach (var file in Directory.EnumerateFiles(ViewsDirectory, "*.xaml"))
+        foreach (var (fileName, file) in ViewSources.AllXaml(ViewsDirectory))
         {
             var xaml = File.ReadAllText(file);
-            var fileName = Path.GetFileName(file);
 
             foreach (Match binding in Regex.Matches(xaml, @"<MouseBinding\s+MouseAction=""LeftClick"""))
             {
@@ -309,8 +307,7 @@ public class KeyboardOperabilityTests
     [Fact]
     public void No_row_command_is_offered_by_both_the_context_menu_and_an_inline_button()
     {
-        var mainWindowPath = Path.Combine(ViewsDirectory, "MainWindow.xaml");
-        var xaml = File.ReadAllText(mainWindowPath);
+        var xaml = ViewSources.ReadWindow(ViewsDirectory, "MainWindow.xaml");
 
         var menuStart = xaml.IndexOf("<ContextMenu x:Key=\"RowActionsMenu\"", StringComparison.Ordinal);
         var menuEnd = xaml.IndexOf("</ContextMenu>", menuStart, StringComparison.Ordinal);
@@ -354,13 +351,14 @@ public class KeyboardOperabilityTests
         {
             ("CleanupWindow.xaml", "OnHeaderDrag"),
             ("MainWindow.xaml", "OnQueueRowMouseDown"),
+            // The row click that ticks the row (and Shift+click the range); the list itself ticks by Space.
+            ("UninstallerWindow.xaml", "OnRowListMouseDown"),
         };
 
         var found = new HashSet<(string File, string Handler)>();
 
-        foreach (var file in Directory.EnumerateFiles(ViewsDirectory, "*.xaml"))
+        foreach (var (fileName, file) in ViewSources.AllXaml(ViewsDirectory))
         {
-            var fileName = Path.GetFileName(file);
             foreach (Match m in Regex.Matches(
                 File.ReadAllText(file), @"(?:Preview)?Mouse(?:Left|Right)?ButtonDown\s*=\s*""(\w+)"""))
             {
@@ -386,7 +384,7 @@ public class KeyboardOperabilityTests
     [Fact]
     public void The_error_window_no_longer_has_its_own_retry_interactively_button()
     {
-        var xaml = File.ReadAllText(Path.Combine(ViewsDirectory, "ErrorDetailWindow.xaml"));
+        var xaml = File.ReadAllText(ViewSources.Find(ViewsDirectory, "ErrorDetailWindow.xaml"));
 
         Assert.DoesNotContain("RetryInteractiveCommand", xaml);
         Assert.Contains("ErrorDetailRetryInMenu", xaml);

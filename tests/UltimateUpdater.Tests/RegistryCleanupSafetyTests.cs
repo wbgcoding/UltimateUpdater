@@ -50,6 +50,47 @@ public class RegistryCleanupSafetyTests
         Assert.False(RegistryCleanupSafety.IsBrokenFileReference(value, _ => false));
     }
 
+    [Fact]
+    public void An_icon_index_inside_the_quotes_is_not_part_of_the_file_name()
+    {
+        Assert.Equal(
+            @"C:\Program Files\App\app.exe",
+            RegistryCleanupSafety.ExtractFilePath(@"""C:\Program Files\App\app.exe,0""", _ => true));
+        Assert.Equal(
+            @"C:\Program Files\App\app.exe",
+            RegistryCleanupSafety.ExtractFilePath(@"""C:\Program Files\App\app.exe,-12""", _ => true));
+    }
+
+    [Theory]
+    [InlineData("C:\\App\\app.exe\t--minimized")]
+    [InlineData("\"C:\\App\\app.exe\"\t--minimized")]
+    [InlineData("C:\\App\\app.exe --minimized")]
+    public void Any_whitespace_separates_the_program_from_its_arguments(string value)
+    {
+        Assert.Equal(@"C:\App\app.exe", RegistryCleanupSafety.ExtractFilePath(value, p => p == @"C:\App\app.exe"));
+        Assert.False(RegistryCleanupSafety.IsBrokenFileReference(value, p => p == @"C:\App\app.exe"));
+    }
+
+    [Fact]
+    public void A_tab_after_a_path_with_a_space_in_a_folder_name_still_splits()
+    {
+        var value = "C:\\Program Files\\App\\app.exe\t--minimized";
+
+        Assert.Equal(
+            @"C:\Program Files\App\app.exe",
+            RegistryCleanupSafety.ExtractFilePath(value, p => p == @"C:\Program Files\App\app.exe"));
+    }
+
+    [Theory]
+    [InlineData(@"C:\Users\%USERNAME%\App\app.exe")]
+    [InlineData(@"""%ProgramFiles%\App\app.exe""")]
+    [InlineData(@"C:\Program Files\%APP%\app.exe --run")]
+    public void A_value_with_an_unexpanded_variable_is_never_judged_broken(string value)
+    {
+        Assert.Null(RegistryCleanupSafety.ExtractFilePath(value, _ => false));
+        Assert.False(RegistryCleanupSafety.IsBrokenFileReference(value, _ => false));
+    }
+
     [Theory]
     [InlineData(@"C:\Gone\icon.ico", @"C:\Gone\icon.ico")]
     [InlineData(@"C:\Gone\x.dll,3", @"C:\Gone\x.dll")]
@@ -172,14 +213,31 @@ public class RegistryCleanupSafetyTests
         Assert.Equal(@"C:\Windows\System32\mscoree.dll",
             RegistryCleanupSafety.ExtractFilePath("\"C:\\Windows\\System32\\mscoree.dll\"", _ => true));
 
+    [Fact]
+    public void A_quoted_icon_index_is_stripped_unless_a_file_of_that_full_name_exists()
+    {
+        Assert.Equal(@"C:\Tools\app.exe",
+            RegistryCleanupSafety.ExtractFilePath("\"C:\\Tools\\app.exe,0\"", _ => false));
+        Assert.Equal(@"C:\Tools\build,2",
+            RegistryCleanupSafety.ExtractFilePath("\"C:\\Tools\\build,2\"", path => path == @"C:\Tools\build,2"));
+    }
+
     // ---- MSI product-code references (item 8.3) ----
 
     [Theory]
     [InlineData("MsiExec.exe /X{AC76BA86-7AD7-1033-7B44-AC0F074E4100}", "{AC76BA86-7AD7-1033-7B44-AC0F074E4100}")]
     [InlineData("MsiExec.exe /I{AC76BA86-7AD7-1033-7B44-AC0F074E4100}", "{AC76BA86-7AD7-1033-7B44-AC0F074E4100}")]
     [InlineData("\"MsiExec.exe\" /X{ac76ba86-7ad7-1033-7b44-ac0f074e4100}", "{ac76ba86-7ad7-1033-7b44-ac0f074e4100}")]
+    [InlineData("\"C:\\Windows\\System32\\MsiExec.exe\" /X{AC76BA86-7AD7-1033-7B44-AC0F074E4100}", "{AC76BA86-7AD7-1033-7B44-AC0F074E4100}")]
+    [InlineData("C:\\Windows\\SysWOW64\\msiexec.exe /I{AC76BA86-7AD7-1033-7B44-AC0F074E4100}", "{AC76BA86-7AD7-1033-7B44-AC0F074E4100}")]
     public void ExtractMsiProductCode_reads_the_guid_from_an_uninstall_or_repair_command(string command, string expected) =>
         Assert.Equal(expected, RegistryCleanupSafety.ExtractMsiProductCode(command));
+
+    [Theory]
+    [InlineData("C:\\Temp\\msiexec.exe /X{AC76BA86-7AD7-1033-7B44-AC0F074E4100}")]
+    [InlineData("C:\\Windows\\Temp\\msiexec.exe /X{AC76BA86-7AD7-1033-7B44-AC0F074E4100}")]
+    public void ExtractMsiProductCode_is_null_for_a_msiexec_outside_the_system_folders(string command) =>
+        Assert.Null(RegistryCleanupSafety.ExtractMsiProductCode(command));
 
     [Fact]
     public void ExtractMsiProductCode_is_null_for_a_non_msi_command() =>
@@ -304,6 +362,32 @@ public class RegistryBackupServiceTests
         }
     }
 
+    /// <summary>After retention pruned the day's plain-named first backup, a later backup of the same day
+    /// must not reuse that plain name: it sorts as the day's oldest and the prune would delete the file
+    /// that was just written.</summary>
+    [Fact]
+    public void A_pruned_plain_name_is_not_reused_while_timestamped_backups_of_that_day_remain()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), $"wu-regbackup-test-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(folder);
+        try
+        {
+            foreach (var time in new[] { "09-00", "10-00", "11-00" })
+                File.WriteAllText(Path.Combine(folder, $"ultimate updater registry backup 31.07.2026 {time}.reg"), "x");
+
+            var path = RegistryBackupService.BuildBackupPath(folder, new DateTime(2026, 7, 31, 12, 0, 0));
+            File.WriteAllText(path, "new");
+            RegistryBackupService.PruneOldBackups(folder, 3, new LoggingService());
+
+            Assert.EndsWith("ultimate updater registry backup 31.07.2026 12-00.reg", path);
+            Assert.True(File.Exists(path));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
     /// <summary>
     /// two categories backed up in the same minute both built the same
     /// "date HH-mm.reg" name and the second silently overwrote the first. The collision suffix is what
@@ -333,12 +417,12 @@ public class RegistryBackupServiceTests
         Assert.True(RegistryBackupService.IsWithinUserProfile(RegistryCleanupSettings.DefaultBackupFolder));
 
     [Theory]
-    [InlineData(@"C:\Users\TestUser", @"C:\Users\TestUser", true)]
-    [InlineData(@"C:\Users\TestUser\Documents\Backups", @"C:\Users\TestUser", true)]
-    [InlineData(@"C:\Users\TestUser2", @"C:\Users\TestUser", false)] // sibling folder that merely starts with the same text
-    [InlineData(@"C:\Windows\System32", @"C:\Users\TestUser", false)]
-    [InlineData(@"C:\Users\Other\Documents", @"C:\Users\TestUser", false)]
-    [InlineData("", @"C:\Users\TestUser", false)]
+    [InlineData(@"C:\Users\User", @"C:\Users\User", true)]
+    [InlineData(@"C:\Users\User\Documents\Backups", @"C:\Users\User", true)]
+    [InlineData(@"C:\Users\Username", @"C:\Users\User", false)] // sibling folder that merely starts with the same text
+    [InlineData(@"C:\Windows\System32", @"C:\Users\User", false)]
+    [InlineData(@"C:\Users\Guest\Documents", @"C:\Users\User", false)]
+    [InlineData("", @"C:\Users\User", false)]
     public void Backup_folder_boundary_matches_only_the_users_own_profile_tree(string backupFolder, string profile, bool expected) =>
         Assert.Equal(expected, RegistryBackupService.IsWithinUserProfile(backupFolder, profile));
 
@@ -359,21 +443,11 @@ public class RegistryBackupServiceTests
 
         try
         {
-            using var mklink = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-            {
-                FileName = "cmd.exe",
-                Arguments = $"/c mklink /J \"{link}\" \"{target}\"",
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-            })!;
-            Assert.True(mklink.WaitForExit(60_000), "mklink did not finish");
-            Assert.Equal(0, mklink.ExitCode);
+            TestLinks.CreateJunction(link, target);
 
             var result = await RegistryBackupService.BackupBeforeWriteAsync(
                 ["HKEY_CURRENT_USER\\Software\\UltimateUpdaterTestDoesNotExist"],
-                backupFolder, 5, new UltimateUpdater.Services.LoggingService(), CancellationToken.None);
+                backupFolder, 5, new LoggingService(), CancellationToken.None);
 
             Assert.Null(result);
             // must never exist, the folder is checked before any create or write touches it
@@ -392,6 +466,7 @@ public class RegistryBackupServiceTests
     /// never inferred from whether reg.exe happened to leave a temp file behind, which cannot distinguish
     /// "the key does not exist" from "the export genuinely failed and left nothing to back up".
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void KeyExists_is_true_for_a_real_key_and_false_once_removed()
     {
@@ -420,6 +495,7 @@ public class RegistryBackupServiceTests
     /// a program can repair an entry in the real wall-clock time between scan and delete, while the user
     /// reviews the confirmation dialog.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void Delete_skips_an_App_Paths_entry_that_was_repaired_since_the_scan()
     {
@@ -440,7 +516,7 @@ public class RegistryBackupServiceTests
             using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey($@"{appPathsRoot}\{name}", writable: true))
                 key!.SetValue(string.Empty, Environment.GetFolderPath(Environment.SpecialFolder.System) + @"\notepad.exe");
 
-            var deleted = RegistryCleanupScanner.Delete([finding], new UltimateUpdater.Services.LoggingService());
+            var deleted = RegistryCleanupScanner.Delete([finding], new LoggingService());
 
             Assert.Equal(0, deleted);
             Assert.True(RegistryCleanupScanner.KeyExists(keyPath));
@@ -451,6 +527,7 @@ public class RegistryBackupServiceTests
         }
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void Delete_removes_an_App_Paths_entry_that_is_still_broken()
     {
@@ -466,7 +543,7 @@ public class RegistryBackupServiceTests
             var finding = new RegistryFinding(
                 RegistryCleanupCategory.AppPaths, keyPath, null, name, @"C:\this-path-does-not-exist-either.exe");
 
-            var deleted = RegistryCleanupScanner.Delete([finding], new UltimateUpdater.Services.LoggingService());
+            var deleted = RegistryCleanupScanner.Delete([finding], new LoggingService());
 
             Assert.Equal(1, deleted);
             Assert.False(RegistryCleanupScanner.KeyExists(keyPath));
@@ -477,6 +554,7 @@ public class RegistryBackupServiceTests
         }
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void Delete_with_a_cancelled_token_deletes_nothing_and_does_not_throw()
     {
@@ -494,7 +572,7 @@ public class RegistryBackupServiceTests
             using var cts = new CancellationTokenSource();
             cts.Cancel();
 
-            var deleted = RegistryCleanupScanner.Delete([finding], new UltimateUpdater.Services.LoggingService(), cts.Token);
+            var deleted = RegistryCleanupScanner.Delete([finding], new LoggingService(), cts.Token);
 
             Assert.Equal(0, deleted);
             Assert.True(RegistryCleanupScanner.KeyExists(keyPath));
@@ -517,6 +595,7 @@ public class RegistryCleanupScannerMsiEntryTests
     private const string UninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
     private const string ProductsRoot = @"SOFTWARE\Microsoft\Installer\Products";
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void An_msi_entry_with_a_registered_product_code_is_kept()
     {
@@ -543,6 +622,7 @@ public class RegistryCleanupScannerMsiEntryTests
         }
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void An_msi_entry_with_an_unregistered_product_code_and_no_install_location_is_reported()
     {
@@ -570,6 +650,7 @@ public class RegistryCleanupScannerMsiEntryTests
     /// <summary>Existence anywhere means keep: an unregistered product code is still not broken when the
     /// entry's own InstallLocation still points somewhere, the same "one field still confirms it" rule
     /// the file-path side already follows.</summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void An_msi_entry_with_an_unregistered_product_code_but_a_present_install_location_is_kept()
     {
@@ -662,6 +743,7 @@ public class RegistryCleanupExistenceTests : IDisposable
 
     /// <summary>A file the account may not even look at: <c>File.Exists</c> says false (it reads access
     /// denied as "no"), the probe must say it exists so the entry is kept.</summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_file_in_an_acl_denied_folder_counts_as_existing()
     {
@@ -860,6 +942,15 @@ public class RegistryCleanupUnavailableLocationTests
         var asked = false;
         Assert.True(RegistryCleanupScanner.ExistsInAnyView(@"\\server\share\app.exe", _ => { asked = true; return true; }));
         Assert.False(asked);
+    }
+
+    [Fact]
+    public void A_unc_path_is_never_probed_so_no_server_is_contacted()
+    {
+        var probed = 0;
+        Assert.True(RegistryCleanupScanner.ExistsInAnyView(
+            @"\\unreachable\share\x.exe", _ => true, _ => { probed++; return false; }));
+        Assert.Equal(0, probed);
     }
 
     [Fact]

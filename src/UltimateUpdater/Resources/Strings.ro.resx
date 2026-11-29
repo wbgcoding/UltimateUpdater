@@ -257,6 +257,9 @@
   <data name="HistoryCopied" xml:space="preserve">
     <value>{0} intrări copiate</value>
   </data>
+  <data name="HistoryCopiedOne" xml:space="preserve">
+    <value>{0} intrare copiată</value>
+  </data>
   <data name="HistoryCopyColumnFrom" xml:space="preserve">
     <value>De la</value>
   </data>
@@ -431,6 +434,9 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="UninstallBlockedByActivity" xml:space="preserve">
     <value>Nu se poate dezinstala acum: o instalare este în curs. Încercați din nou după ce s-a terminat.</value>
+  </data>
+  <data name="ReinstallBlockedByActivity" xml:space="preserve">
+    <value>Nu se poate reinstala acum: o instalare este în curs. Încercați din nou după ce s-a terminat.</value>
   </data>
   <data name="RowDowngrade" xml:space="preserve">
     <value>Revenire la {0}</value>
@@ -772,6 +778,9 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Ultimate Updater trebuie să se închidă. Detaliile sunt în folderul de jurnale:
 {0}</value>
   </data>
+  <data name="FatalErrorOpenLogFolder" xml:space="preserve">
+    <value>Deschide folderul de jurnale</value>
+  </data>
   <data name="InstallFailed" xml:space="preserve">
     <value>Actualizarea a eșuat. Deschideți detaliile pentru motiv.</value>
   </data>
@@ -784,6 +793,9 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="HeadlineUpdatesOne" xml:space="preserve">
     <value>{0} actualizare disponibilă</value>
   </data>
+  <data name="HeadlineCritical" xml:space="preserve">
+    <value>critice: {0}</value>
+  </data>
   <data name="NotifyFoundOne" xml:space="preserve">
     <value>{0} actualizare disponibilă</value>
   </data>
@@ -792,6 +804,9 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>Această sursă nu a putut fi verificată. Deschideți detaliile pentru motiv.</value>
+  </data>
+  <data name="ScanSourceStillBusy" xml:space="preserve">
+    <value>Încă ocupată cu verificarea anterioară.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>Se așteaptă…</value>
@@ -1762,6 +1777,12 @@ Continuați cu drepturi de administrator?</value>
   <data name="InstallErrorWuHresult80240022Now" xml:space="preserve">
     <value>A încerca din nou mai târziu ajută de obicei.</value>
   </data>
+  <data name="InstallErrorWuHresult800704C7What" xml:space="preserve">
+    <value>Windows a anulat instalarea acestei actualizări.</value>
+  </data>
+  <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
+    <value>De obicei se întâmplă când Windows Update instalează singur în același timp sau PC-ul se închide. Încearcă din nou mai târziu; dacă Windows a instalat deja actualizarea, rândul dispare la următoarea scanare.</value>
+  </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Propriul serviciu al Windows Update nu a răspuns așa cum se aștepta această aplicație.</value>
   </data>
@@ -1876,6 +1897,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="InstallSpaceUnknown" xml:space="preserve">
     <value>{0} pachete nu raportează o dimensiune.</value>
   </data>
+  <data name="InstallSpaceUnknownOne" xml:space="preserve">
+    <value>{0} pachet nu raportează o dimensiune.</value>
+  </data>
   <data name="InstallSpaceOpenCleanup" xml:space="preserve">
     <value>Deschide curățarea</value>
   </data>
@@ -1975,6 +1999,15 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupPipLeftoversConsequence" xml:space="preserve">
     <value>pip nu mai avertizează despre ele; nimic altceva de pe acest calculator nu folosește aceste foldere.</value>
   </data>
+  <data name="CleanupLeftoverInstalls" xml:space="preserve">
+    <value>Resturi ale programelor eliminate</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDesc" xml:space="preserve">
+    <value>Foldere ale programelor care nu mai sunt instalate, din AppData, ProgramData și Program Files. Sunt listate doar folderele la care nu face referire nimic de pe acest PC și care nu au fost atinse de șase luni, fiecare cu dimensiunea și ultima utilizare. Nimic nu este bifat în locul tău.</value>
+  </data>
+  <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
+    <value>Folderele bifate merg în Coșul de reciclare, deci le poți restaura. Setările și datele salvate ale acelui program nu mai sunt unde le caută.</value>
+  </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Versiuni Python mai vechi</value>
   </data>
@@ -1986,6 +2019,9 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupOldPythonVersionDetail" xml:space="preserve">
     <value>{0} ({1} pachete)</value>
+  </data>
+  <data name="CleanupOldPythonVersionDetailOne" xml:space="preserve">
+    <value>{0} ({1} pachet)</value>
   </data>
   <data name="CleanupDriverInstalledDate" xml:space="preserve">
     <value>Instalat la {0}</value>
@@ -2113,8 +2149,14 @@ Continuați cu drepturi de administrator?</value>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>Afișați din nou toate cele {0} actualizări ignorate?</value>
   </data>
+  <data name="IgnoreListRemoveAllHeadlineOne" xml:space="preserve">
+    <value>Afișați din nou actualizarea ignorată?</value>
+  </data>
   <data name="IgnoreListRemoveAllBody" xml:space="preserve">
     <value>Vor reapărea în lista de actualizări la următoarea căutare.</value>
+  </data>
+  <data name="IgnoreListRemoveAllBodyOne" xml:space="preserve">
+    <value>Va reapărea în lista de actualizări la următoarea căutare.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
     <value>Nicio sursă nu a putut fi verificată</value>
@@ -2195,7 +2237,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Curățare oprită</value>
   </data>
   <data name="ToolbarCleanupRunning" xml:space="preserve">
-    <value>Curăță {0} %</value>
+    <value>Curățare {0} %</value>
   </data>
   <data name="SelfUpdatePhaseDownloading" xml:space="preserve">
     <value>Se descarcă… {0} %</value>
@@ -2347,6 +2389,12 @@ Continuați cu drepturi de administrator?</value>
   <data name="WingetShortIdNote" xml:space="preserve">
     <value>Unele actualizări winget nu au putut fi listate.</value>
   </data>
+  <data name="WindowsUpdateRestartPendingNoteOne" xml:space="preserve">
+    <value>1 actualizare instalată așteaptă o repornire.</value>
+  </data>
+  <data name="WindowsUpdateRestartPendingNote" xml:space="preserve">
+    <value>Actualizări instalate care așteaptă o repornire: {0}.</value>
+  </data>
   <data name="WingetBootstrapDone" xml:space="preserve">
     <value>winget este instalat.</value>
   </data>
@@ -2409,5 +2457,413 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="FilterShowManual" xml:space="preserve">
     <value>Arată intrările de deschis manual</value>
+  </data>
+  <data name="SettingsAutoUpdateCheck" xml:space="preserve">
+    <value>Caută automat versiuni noi</value>
+  </data>
+  <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
+    <value>Întreabă GitHub la pornire și la fiecare scanare periodică.</value>
+  </data>
+  <data name="UninstallNotRemovable" xml:space="preserve">
+    <value>Acest program nu poate fi eliminat automat. Elimină-l din Setările Windows, la Aplicații.</value>
+  </data>
+  <data name="UninstallRefusedUntrusted" xml:space="preserve">
+    <value>Programul de dezinstalare se află într-un folder neprotejat, deci nu este rulat cu drepturi de administrator. Elimină-l din Setările Windows, la Aplicații.</value>
+  </data>
+  <data name="UninstallStillPresent" xml:space="preserve">
+    <value>Programul de dezinstalare s-a încheiat, dar programul este încă instalat.</value>
+  </data>
+  <data name="UninstallWaitedForInput" xml:space="preserve">
+    <value>Programul de dezinstalare aștepta o acțiune și a fost oprit. Rulează-l din Programe și caracteristici.</value>
+  </data>
+  <data name="UninstallCancelled" xml:space="preserve">
+    <value>Dezinstalarea a fost anulată.</value>
+  </data>
+  <data name="UninstallBusy" xml:space="preserve">
+    <value>Rulează o altă instalare. Încearcă din nou după ce se termină.</value>
+  </data>
+  <data name="UninstallBlockedByPolicy" xml:space="preserve">
+    <value>O politică de pe acest PC blochează eliminarea.</value>
+  </data>
+  <data name="UninstallErrorCode" xml:space="preserve">
+    <value>Programul de dezinstalare a raportat o eroare (cod {0}).</value>
+  </data>
+  <data name="UninstallCouldNotStart" xml:space="preserve">
+    <value>Programul de dezinstalare nu a putut fi pornit.</value>
+  </data>
+  <data name="UninstallNeedsRestart" xml:space="preserve">
+    <value>Eliminat. Repornește Windows pentru a finaliza.</value>
+  </data>
+  <data name="UninstallNotStarted" xml:space="preserve">
+    <value>Neînceput.</value>
+  </data>
+  <data name="UninstallRiskOwn" xml:space="preserve">
+    <value>Această aplicație; dezinstaleaz-o din Setările Windows.</value>
+  </data>
+  <data name="UninstallRiskDriver" xml:space="preserve">
+    <value>Driver: eliminarea lui poate dezactiva un dispozitiv.</value>
+  </data>
+  <data name="UninstallRiskUpdate" xml:space="preserve">
+    <value>Actualizare Windows: eliminarea ei poate redeschide breșe de securitate.</value>
+  </data>
+  <data name="UninstallRiskPackageManagerItself" xml:space="preserve">
+    <value>Elimină managerul de pachete însuși.</value>
+  </data>
+  <data name="UninstallRiskAccessibility" xml:space="preserve">
+    <value>Software de accesibilitate: cineva poate depinde de el pentru a folosi acest PC.</value>
+  </data>
+  <data name="UninstallRiskDataLoss" xml:space="preserve">
+    <value>Eliminarea șterge și datele stocate în el (jocuri, salvări, discuri virtuale sau containere).</value>
+  </data>
+  <data name="UninstallRiskSecurity" xml:space="preserve">
+    <value>Software de securitate sau criptare: PC-ul poate rămâne neprotejat sau datele criptate pot deveni ilizibile.</value>
+  </data>
+  <data name="UninstallRiskCompanyAccess" xml:space="preserve">
+    <value>Administrare sau acces la rețeaua companiei: PC-ul poate pierde conexiunea cu compania sau protecția.</value>
+  </data>
+  <data name="UninstallRiskRuntime" xml:space="preserve">
+    <value>Mediu de execuție comun: alte programe pot înceta să funcționeze.</value>
+  </data>
+  <data name="UninstallRiskHardware" xml:space="preserve">
+    <value>Componentă hardware: un dispozitiv sau o funcție importantă poate înceta să funcționeze.</value>
+  </data>
+  <data name="UninstallRiskVirtualization" xml:space="preserve">
+    <value>Virtualizare: mașinile virtuale nu mai pornesc, iar adaptoarele lor de rețea sunt eliminate.</value>
+  </data>
+  <data name="UninstallRiskMicrosoft" xml:space="preserve">
+    <value>Componentă Windows de la Microsoft: Windows sau alte programe pot depinde de ea.</value>
+  </data>
+  <data name="UninstallRiskRemote" xml:space="preserve">
+    <value>Acces la distanță sau VPN: o sesiune la distanță sau o conexiune de rețea prin el se întrerupe.</value>
+  </data>
+  <data name="UninstallRiskSync" xml:space="preserve">
+    <value>Backup sau sincronizare: backup-urile se opresc, iar fișierele păstrate doar online nu se mai deschid pe acest PC.</value>
+  </data>
+  <data name="UninstallRiskGamePlatform" xml:space="preserve">
+    <value>Platformă de jocuri sau anti-cheat: jocurile care depind de ea nu mai pornesc.</value>
+  </data>
+  <data name="UninstallRiskInputMethod" xml:space="preserve">
+    <value>Metodă de introducere sau aranjament de tastatură: scrierea în acea limbă sau în acel aranjament nu mai funcționează.</value>
+  </data>
+  <data name="UninstallRiskDevRuntime" xml:space="preserve">
+    <value>Mediu de programare: instrumentele și programele construite pe el nu mai funcționează.</value>
+  </data>
+  <data name="UninstallRiskOemTool" xml:space="preserve">
+    <value>Instrument al producătorului: poate gestiona drivere, firmware sau taste speciale.</value>
+  </data>
+  <data name="UninstallRiskNeededByOthers" xml:space="preserve">
+    <value>Alte pachete instalate au nevoie de el.</value>
+  </data>
+  <data name="UninstallRiskStoreData" xml:space="preserve">
+    <value>Aplicație din Store: datele ei de pe acest PC sunt șterse odată cu ea.</value>
+  </data>
+  <data name="UninstallRiskInteractive" xml:space="preserve">
+    <value>Afișează propriul dezinstalator, care poate pune întrebări.</value>
+  </data>
+  <data name="UninstallRiskUnknown" xml:space="preserve">
+    <value>Editor necunoscut, instalat pentru toți utilizatorii.</value>
+  </data>
+  <data name="UninstallRiskIncomplete" xml:space="preserve">
+    <value>Informații insuficiente pentru a-l evalua.</value>
+  </data>
+  <data name="UninstallRiskOrdinary" xml:space="preserve">
+    <value>Program obișnuit fără dependențe cunoscute.</value>
+  </data>
+  <data name="UninstallerTitle" xml:space="preserve">
+    <value>Dezinstalează programe</value>
+  </data>
+  <data name="ToolbarUninstallerLabel" xml:space="preserve">
+    <value>Dezinstalează</value>
+  </data>
+  <data name="UninstallerSearchPlaceholder" xml:space="preserve">
+    <value>Caută programe…</value>
+  </data>
+  <data name="UninstallerSelectNone" xml:space="preserve">
+    <value>Anulează selecția</value>
+  </data>
+  <data name="UninstallerRefresh" xml:space="preserve">
+    <value>Rescanare</value>
+  </data>
+  <data name="UninstallerRefreshTip" xml:space="preserve">
+    <value>Recitește lista (F5)</value>
+  </data>
+  <data name="UninstallerSelectedCount" xml:space="preserve">
+    <value>{0} selectate</value>
+  </data>
+  <data name="UninstallerColName" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="UninstallerColPublisher" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="UninstallerColVersion" xml:space="preserve">
+    <value>Versiune</value>
+  </data>
+  <data name="UninstallerColSize" xml:space="preserve">
+    <value>Dimensiune</value>
+  </data>
+  <data name="UninstallerColInstalled" xml:space="preserve">
+    <value>Instalat</value>
+  </data>
+  <data name="UninstallerColRisk" xml:space="preserve">
+    <value>Risc</value>
+  </data>
+  <data name="UninstallerMethodSilent" xml:space="preserve">
+    <value>Silențios</value>
+  </data>
+  <data name="UninstallerMethodOwnWindow" xml:space="preserve">
+    <value>Afișează propria fereastră</value>
+  </data>
+  <data name="UninstallerMethodCannot" xml:space="preserve">
+    <value>Nu poate fi eliminat automat</value>
+  </data>
+  <data name="UninstallerSectionPrograms" xml:space="preserve">
+    <value>Programe și aplicații</value>
+  </data>
+  <data name="UninstallerSectionPackages" xml:space="preserve">
+    <value>Manageri de pachete</value>
+  </data>
+  <data name="UninstallerSectionDrivers" xml:space="preserve">
+    <value>Drivere</value>
+  </data>
+  <data name="UninstallerSectionUpdates" xml:space="preserve">
+    <value>Actualizări Windows</value>
+  </data>
+  <data name="UninstallerButton" xml:space="preserve">
+    <value>Dezinstalează selecția</value>
+  </data>
+  <data name="UninstallerHideUnavailable" xml:space="preserve">
+    <value>Ascunde intrările care nu pot fi eliminate ({0})</value>
+  </data>
+  <data name="UninstallerAllUnavailable" xml:space="preserve">
+    <value>Nimic de aici nu poate fi eliminat, de aceea filtrul ascunde toate intrările.</value>
+  </data>
+  <data name="UninstallerShowUnavailable" xml:space="preserve">
+    <value>Afișează-le</value>
+  </data>
+  <data name="UninstallerNoMatchOtherTabs" xml:space="preserve">
+    <value>Există rezultate în alte file:</value>
+  </data>
+  <data name="UninstallerSelectionDropped" xml:space="preserve">
+    <value>Nu mai este selectat, deoarece nu mai există sau nu mai poate fi eliminat: {0}</value>
+  </data>
+  <data name="UninstallerWaitingForList" xml:space="preserve">
+    <value>Lista este încă verificată; poți dezinstala după ce se termină.</value>
+  </data>
+  <data name="UninstallerButtonCount" xml:space="preserve">
+    <value>Dezinstalează ({0})</value>
+  </data>
+  <data name="UninstallerHeaderCheck" xml:space="preserve">
+    <value>Selectează toate intrările afișate (cele riscante rămân nebifate)</value>
+  </data>
+  <data name="UninstallerSelectedCountSize" xml:space="preserve">
+    <value>{0} selectate · {1}</value>
+  </data>
+  <data name="UninstallerConfirm" xml:space="preserve">
+    <value>Dezinstalezi {0} elemente? Programele fără mod silențios afișează propria fereastră.</value>
+  </data>
+  <data name="UninstallerAcknowledge" xml:space="preserve">
+    <value>Înțeleg că acestea pot afecta Windows sau alte programe.</value>
+  </data>
+  <data name="UninstallerLoading" xml:space="preserve">
+    <value>Se citesc programele instalate…</value>
+  </data>
+  <data name="UninstallerPreviewNote" xml:space="preserve">
+    <value>Stare din {0}, se actualizează</value>
+  </data>
+  <data name="UninstallerEmpty" xml:space="preserve">
+    <value>Nu a fost găsit nimic instalat.</value>
+  </data>
+  <data name="UninstallerNoMatch" xml:space="preserve">
+    <value>Niciun program nu corespunde căutării.</value>
+  </data>
+  <data name="UninstallerStop" xml:space="preserve">
+    <value>Oprește</value>
+  </data>
+  <data name="UninstallerStateWaiting" xml:space="preserve">
+    <value>În așteptare</value>
+  </data>
+  <data name="UninstallerStateRunning" xml:space="preserve">
+    <value>Se elimină…</value>
+  </data>
+  <data name="UninstallerStateRemoved" xml:space="preserve">
+    <value>Eliminat</value>
+  </data>
+  <data name="UninstallerStateFailed" xml:space="preserve">
+    <value>Eșuat</value>
+  </data>
+  <data name="UninstallerStateNeedsRestart" xml:space="preserve">
+    <value>Eliminat, repornire necesară</value>
+  </data>
+  <data name="UninstallerStateNotStarted" xml:space="preserve">
+    <value>Neînceput</value>
+  </data>
+  <data name="UninstallerSummary" xml:space="preserve">
+    <value>{0} eliminate, {1} eșuate, {2} resturi eliminate</value>
+  </data>
+  <data name="UninstallerRemoveLeftovers" xml:space="preserve">
+    <value>Elimină resturile</value>
+  </data>
+  <data name="UninstallerLeftoversHeading" xml:space="preserve">
+    <value>Resturi găsite</value>
+  </data>
+  <data name="UninstallerLeftoversScanning" xml:space="preserve">
+    <value>Se caută resturi…</value>
+  </data>
+  <data name="UninstallerLeftoverFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="UninstallerLeftoverRegistry" xml:space="preserve">
+    <value>Cheie de registru</value>
+  </data>
+  <data name="UninstallerLeftoverShortcut" xml:space="preserve">
+    <value>Comandă rapidă</value>
+  </data>
+  <data name="SettingsUninstallBackup" xml:space="preserve">
+    <value>Copie de siguranță înainte de dezinstalare</value>
+  </data>
+  <data name="SettingsUninstallBackupDesc" xml:space="preserve">
+    <value>Automat doar pentru programele care necesită drepturi de administrator.</value>
+  </data>
+  <data name="SettingsUninstallBackupAutomatic" xml:space="preserve">
+    <value>Automat (recomandat)</value>
+  </data>
+  <data name="SettingsUninstallBackupAlways" xml:space="preserve">
+    <value>Creează întotdeauna un punct de restaurare</value>
+  </data>
+  <data name="SettingsUninstallBackupOff" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="UninstallerRestorePointReused" xml:space="preserve">
+    <value>Se folosește punctul de restaurare din {0}</value>
+  </data>
+  <data name="UninstallerRestorePointFailed" xml:space="preserve">
+    <value>Nu s-a putut crea un punct de restaurare. Dezinstalezi oricum?</value>
+  </data>
+  <data name="UninstallerRestorePointFailedButton" xml:space="preserve">
+    <value>Dezinstalează oricum</value>
+  </data>
+  <data name="UninstallerLeftoversRestorable" xml:space="preserve">
+    <value>Resturile eliminate pot fi restaurate din istoric timp de 14 zile.</value>
+  </data>
+  <data name="HistoryLeftoversRemoved" xml:space="preserve">
+    <value>Resturi eliminate</value>
+  </data>
+  <data name="HistoryRestoreLeftovers" xml:space="preserve">
+    <value>Restaurează resturile</value>
+  </data>
+  <data name="HistoryRestoreResult" xml:space="preserve">
+    <value>Restaurate: {0}. Deja prezente și lăsate neschimbate: {1}. Eșuate: {2}.</value>
+  </data>
+  <data name="HistoryRestoreNothing" xml:space="preserve">
+    <value>Nimic de restaurat: resturile au fost deja restaurate sau nu mai sunt păstrate.</value>
+  </data>
+  <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
+    <value>Elementele la nivel de computer nu au fost restaurate, deoarece solicitarea de administrator a fost refuzată sau a eșuat.</value>
+  </data>
+  <data name="HistoryRestoreFailed" xml:space="preserve">
+    <value>Resturile nu au putut fi restaurate.</value>
+  </data>
+  <data name="UninstallerDriverInUse" xml:space="preserve">
+    <value>Folosit de {0}, nu poate fi eliminat de aici.</value>
+  </data>
+  <data name="UninstallDriverKept" xml:space="preserve">
+    <value>Windows a păstrat pachetul de driver, este posibil ca un dispozitiv să îl folosească încă (cod {0}).</value>
+  </data>
+  <data name="UninstallerUpdateKept" xml:space="preserve">
+    <value>Windows nu permite eliminarea acestei actualizări</value>
+  </data>
+  <data name="UninstallerUpdateMayRefuse" xml:space="preserve">
+    <value>Windows poate refuza eliminarea acestei actualizări</value>
+  </data>
+  <data name="UninstallerSteamFolderEmpty" xml:space="preserve">
+    <value>Dosar gol, jocul probabil nu mai este instalat</value>
+  </data>
+  <data name="UninstallerUpdateCumulative" xml:space="preserve">
+    <value>Actualizare cumulativă (versiunea {0})</value>
+  </data>
+  <data name="UninstallerUpdateServicingStack" xml:space="preserve">
+    <value>Actualizare a stivei de servisare</value>
+  </data>
+  <data name="UninstallerUpdateDotNetRollup" xml:space="preserve">
+    <value>Actualizare cumulativă pentru .NET Framework</value>
+  </data>
+  <data name="UninstallDismFailed" xml:space="preserve">
+    <value>Windows nu a putut elimina actualizarea (cod {0}).</value>
+  </data>
+  <data name="LabelValue" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="SubheadlineScanningWithSources" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="HistoryCopyFailed" xml:space="preserve">
+    <value>Lista nu a putut fi copiată. Este posibil ca alt program să folosească clipboardul.</value>
+  </data>
+  <data name="CleanupTargetFailed" xml:space="preserve">
+    <value>Eșuat, vezi jurnalul</value>
+  </data>
+  <data name="UninstallerLoadFailed" xml:space="preserve">
+    <value>Programele instalate nu au putut fi citite. Reîncarcă pentru a încerca din nou.</value>
+  </data>
+  <data name="UninstallerLeftoversFailed" xml:space="preserve">
+    <value>Resturile nu au putut fi eliminate. Detaliile sunt în jurnal.</value>
+  </data>
+  <data name="CleanupComponentCleanupConsequence" xml:space="preserve">
+    <value>Nu se va mai putea reveni la versiunile de componente înlocuite.</value>
+  </data>
+  <data name="CleanupComponentResetBaseConsequence" xml:space="preserve">
+    <value>Actualizările Windows instalate nu vor mai putea fi dezinstalate după aceea.</value>
+  </data>
+  <data name="SettingsParallelScansDesc" xml:space="preserve">
+    <value>Câte surse sunt verificate simultan. Mai multe merg mai repede, dar folosesc mai mult procesorul și rețeaua.</value>
+  </data>
+  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
+    <value>Afișează un memento în fereastra principală când ultima curățare a fost demult.</value>
+  </data>
+  <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
+    <value>Nu există o cale automată de a elimina această intrare</value>
+  </data>
+  <data name="UninstallerEmptyHint" xml:space="preserve">
+    <value>Programele, aplicațiile din Store, pachetele, driverele și actualizările apar aici de îndată ce PC-ul le are.</value>
+  </data>
+  <data name="UninstallerNoMatchHint" xml:space="preserve">
+    <value>Încearcă alt nume sau alt editor, ori șterge căutarea ca să vezi din nou totul.</value>
+  </data>
+  <data name="UninstallerSuggestTitle" xml:space="preserve">
+    <value>Sugestii</value>
+  </data>
+  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
+    <value>Instalat de două ori ({0})</value>
+  </data>
+  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
+    <value>Instalat de {0} ori ({1})</value>
+  </data>
+  <data name="UninstallerSuggestEmpty" xml:space="preserve">
+    <value>Intrare fără fișierele jocului</value>
+  </data>
+  <data name="UninstallerSuggestUnused" xml:space="preserve">
+    <value>Nefolosit din {0}</value>
+  </data>
+  <data name="UninstallerSuggestSelect" xml:space="preserve">
+    <value>Selectează</value>
+  </data>
+  <data name="UninstallerSuggestShow" xml:space="preserve">
+    <value>Arată</value>
+  </data>
+  <data name="UninstallerSuggestDismiss" xml:space="preserve">
+    <value>Ascunde</value>
+  </data>
+  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
+    <value>Selectează {0}</value>
+  </data>
+  <data name="UninstallerSuggestShowFor" xml:space="preserve">
+    <value>Arată {0}</value>
+  </data>
+  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
+    <value>Ascunde sugestia pentru {0}</value>
   </data>
 </root>

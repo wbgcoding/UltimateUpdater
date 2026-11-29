@@ -1,7 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using UltimateUpdater.Views;
 
 namespace UltimateUpdater.Tests;
 
@@ -12,6 +11,7 @@ namespace UltimateUpdater.Tests;
 /// cannot pass as "off".
 /// </summary>
 [Collection("wpf")]
+[Trait("Layer", "UI")]
 public class ContinuousMotionTests : IDisposable
 {
     public void Dispose() => MotionPreference.AnimationsEnabledForTest = null;
@@ -91,8 +91,8 @@ public class ContinuousMotionTests : IDisposable
             var (viewModel, theme, settings) = WindowLayoutTests.CreateMainViewModel("en");
             var window = new MainWindow(viewModel, theme, settings);
             var content = (FrameworkElement)window.Content;
-            var rotate = (RotateTransform)window.FindName("ScanButtonIconRotate")!;
-            var installBar = (UIElement)window.FindName("InstallBar")!;
+            var rotate = (RotateTransform)window.Header.FindName("ScanButtonIconRotate")!;
+            var installBar = window.InstallBand.InstallBar;
             window.Content = null;
 
             var host = new Window
