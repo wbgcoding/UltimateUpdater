@@ -6,8 +6,32 @@ namespace UltimateUpdater.Tests;
 /// figure as if it were just measured.</summary>
 [Collection("UiLanguage")]
 [Trait("Layer", "UI")]
-public class CleanupHelperDropScanTests
+public class CleanupHelperDropScanTests : IDisposable
 {
+    private readonly List<string> _folders = [];
+
+    public void Dispose()
+    {
+        foreach (var folder in _folders)
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                // a late settings save may still hold a file; a leftover temp folder is harmless
+            }
+        }
+    }
+
+    private string NewTempFolder(string prefix)
+    {
+        var folder = Directory.CreateTempSubdirectory(prefix).FullName;
+        _folders.Add(folder);
+        return folder;
+    }
+
     private sealed class QuietCleanupService(LoggingService logging) : CleanupService(logging)
     {
         public override Task<CleanupScanResult> ScanAsync(
@@ -28,7 +52,7 @@ public class CleanupHelperDropScanTests
         // Reported as running, but the job never reaches it.
         host.EnsureStartedOverrideForTest = _ => Task.FromResult(false);
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-helper-drop-").FullName, "settings.json"));
+            logging, Path.Combine(NewTempFolder("wu-helper-drop-"), "settings.json"));
         var viewModel = new CleanupViewModel(new QuietCleanupService(logging), logging, settings, elevated: host);
         WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -58,7 +82,7 @@ public class CleanupHelperDropScanTests
         var host = new ElevatedHost(logging);
         host.SetRunningForTest(true);
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-helper-cancel-").FullName, "settings.json"));
+            logging, Path.Combine(NewTempFolder("wu-helper-cancel-"), "settings.json"));
         var viewModel = new CleanupViewModel(new QuietCleanupService(logging), logging, settings, elevated: host);
         host.EnsureStartedOverrideForTest = _ =>
         {
