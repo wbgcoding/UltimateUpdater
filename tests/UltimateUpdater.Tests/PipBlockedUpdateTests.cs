@@ -249,13 +249,13 @@ public class PipBlockedUpdateTests : IDisposable
     [Fact]
     public void A_file_from_a_newer_format_is_rejected_cleanly()
     {
-        File.WriteAllText(StorePath, "{\"version\": 99, \"blocked\": [{\"interpreter\":\"p\",\"package\":\"a\",\"version\":\"1\"}]}");
+        File.WriteAllText(StorePath, "{\"version\": 99, \"blocked\": [{\"interpreter\":\"p\",\"package\":\"a\",\"version\":\"1\",\"blockedAt\":\"2026-06-01T11:00:00Z\"}]}");
 
         Assert.Empty(NewStore().Load());
     }
 
     [Theory]
-    [InlineData("{\"blocked\": [{\"interpreter\":\"p\",\"package\":\"a\",\"version\":\"1\"}]}")]
+    [InlineData("{\"blocked\": [{\"interpreter\":\"p\",\"package\":\"a\",\"version\":\"1\",\"blockedAt\":\"2026-06-01T11:00:00Z\"}]}")]
     [InlineData("{\"version\": 0, \"blocked\": []}")]
     public void A_file_without_a_usable_version_is_rejected(string json)
     {
