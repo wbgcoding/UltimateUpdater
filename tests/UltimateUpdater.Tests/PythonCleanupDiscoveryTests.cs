@@ -550,7 +550,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
         MakeVenv(Path.Combine(profile, "a", "b", "c"), "deep", older);
 
         var counted = PythonCleanupDiscovery.CountVenvUses(
-            found, RootsOf(profile, depth: 2), TimeSpan.FromSeconds(5), CancellationToken.None);
+            found, RootsOf(profile, depth: 3), TimeSpan.FromSeconds(5), CancellationToken.None);
 
         Assert.Equal(0, Assert.Single(counted).VenvUseCount);
     }
