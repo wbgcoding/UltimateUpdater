@@ -61,6 +61,8 @@ public class ProcessRunnerResolveTests : IDisposable
     {
         Directory.CreateDirectory(Path.Combine(_directory, "sub"));
         File.WriteAllBytes(Path.Combine(_directory, "sub", "tool.exe"), [1]);
+        // The parent-step candidate exists too, so only the separator check can refuse it.
+        File.WriteAllBytes(Path.Combine(_directory, "tool.exe"), [1]);
 
         Assert.Null(ProcessRunner.ResolveTrusted(@"sub\tool.exe", _directory, aliasDirectory: null));
         Assert.Null(ProcessRunner.ResolveTrusted(@"..\tool.exe", Path.Combine(_directory, "sub"), aliasDirectory: null));
