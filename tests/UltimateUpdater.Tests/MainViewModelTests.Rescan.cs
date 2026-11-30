@@ -120,6 +120,30 @@ public partial class MainViewModelTests
         });
     }
 
+    /// <summary>Stop during a single-source rescan that already had rows: the cancelled rescan finds nothing, but
+    /// the user's own cancel must never read as "not offered any more", so the source's rows stay.</summary>
+    [Fact]
+    public void Stop_during_a_single_source_rescan_keeps_the_rows_of_that_source()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var source = new SecondCallGatedSource("windowsupdate");
+            var viewModel = Create(sources: [source]);
+            Pump(viewModel.ScanCommand.ExecuteAsync(null));
+
+            Assert.Contains(viewModel.Updates, u => u.Item.SourceId == "windowsupdate");
+
+            var task = viewModel.RescanSingleSourceAsync("windowsupdate");
+            Assert.True(viewModel.IsScanning);
+
+            Pump(viewModel.CancelScanCommand.ExecuteAsync(null));
+            Pump(task.WaitAsync(TimeSpan.FromSeconds(10)));
+
+            Assert.False(viewModel.IsScanning);
+            Assert.Contains(viewModel.Updates, u => u.Item.SourceId == "windowsupdate");
+        });
+    }
+
     /// <summary>An interval scan the user stopped must not announce whatever stale rows were on screen, while
     /// one that ran to its clean end still does.</summary>
     [Fact]
@@ -228,6 +252,33 @@ public partial class MainViewModelTests
             [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
         {
             if (Interlocked.Increment(ref _calls) == 1)
+                await _gate.Task.WaitAsync(cancellationToken);
+
+            yield return Item("KB5041585", "Security update", id);
+        }
+
+        public Task InstallAsync(UpdateItem item, IProgress<InstallProgress> progress, CancellationToken cancellationToken) =>
+            Task.CompletedTask;
+    }
+
+    /// <summary>Answers its first scan with one item and blocks every later scan until cancelled.</summary>
+    private sealed class SecondCallGatedSource(string id) : IUpdateSource
+    {
+        private readonly TaskCompletionSource _gate = new();
+        private int _calls;
+
+        public string Id => id;
+
+        public UpdateCategory Category => UpdateCategory.Software;
+
+        public SourceTier Tier => SourceTier.A;
+
+        public Task<bool> IsAvailableAsync(CancellationToken cancellationToken) => Task.FromResult(true);
+
+        public async IAsyncEnumerable<UpdateItem> ScanAsync(
+            [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+        {
+            if (Interlocked.Increment(ref _calls) > 1)
                 await _gate.Task.WaitAsync(cancellationToken);
 
             yield return Item("KB5041585", "Security update", id);

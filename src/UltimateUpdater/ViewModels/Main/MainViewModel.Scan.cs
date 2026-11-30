@@ -833,6 +833,9 @@ public partial class MainViewModel
             });
         }
 
+        // Read once: Stop cancels this token, and the orchestrator reports a cancelled run as Done, so the check below needs the token itself.
+        var token = Volatile.Read(ref _rescanCts).Token;
+
         _scanOrchestrator.ItemFound += OnFound;
         _scanOrchestrator.ProviderStatusChanged += OnStatus;
 
@@ -844,7 +847,7 @@ public partial class MainViewModel
 
         try
         {
-            await _scanOrchestrator.RescanSourceAsync(sourceId, Volatile.Read(ref _rescanCts).Token);
+            await _scanOrchestrator.RescanSourceAsync(sourceId, token);
         }
         catch (Exception ex)
         {
@@ -869,7 +872,8 @@ public partial class MainViewModel
 
             // A transient failure or the user's cancel must not read as "not offered any more". OnStatus kept _liveStatuses current, so its value is what this rescan ended on. Only a clean Done or NotInstalled means the source ran its course; anything else (Error, Cancelled, no status) leaves the source's rows as they were, as a full scan's RemoveStaleRows does for cache-only rows.
             var rescanSucceeded = _liveStatuses.TryGetValue(sourceId, out var finalStatus)
-                && finalStatus.State is ProviderScanState.Done or ProviderScanState.NotInstalled;
+                && finalStatus.State is ProviderScanState.Done or ProviderScanState.NotInstalled
+                && !token.IsCancellationRequested;
 
             if (rescanSucceeded)
             {
