@@ -11,6 +11,7 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 public class RecycleBinDeleterTests
 {
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_real_folder_is_actually_moved_to_the_recycle_bin_not_permanently_deleted()
     {
@@ -75,6 +76,7 @@ public class RecycleBinDeleterSinkTests
     public void A_delete_is_allowed_only_when_the_shell_will_recycle_it(uint flags, bool expected) =>
         Assert.Equal(expected, RecycleBinDeleter.AllowDelete(flags));
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_real_delete_is_offered_to_the_sink_as_a_recycle()
     {
