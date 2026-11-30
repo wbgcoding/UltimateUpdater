@@ -430,6 +430,7 @@ public class RegistryBackupServiceTests
     /// The backup folder must be checked for a junction before it is created or written to, not
     /// after; this proves the ordering holds for a junction planted in the profile ahead of time.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task Backup_refuses_a_folder_behind_a_junction_and_never_creates_it()
     {
