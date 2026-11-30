@@ -60,7 +60,7 @@ public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper outpu
     {
         double rowBottom = 0, windowHeight = 0;
 
-        WpfHarness.OnUiThread(() =>
+        OnUiThreadThenEnglish(() =>
         {
             LocalizationService.Instance.Apply("de");
             var loc = LocalizationService.Instance;
@@ -131,7 +131,7 @@ public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper outpu
     {
         RenderResult? shortResult = null, longResult = null;
 
-        WpfHarness.OnUiThread(() =>
+        OnUiThreadThenEnglish(() =>
         {
             LocalizationService.Instance.Apply("de");
             var loc = LocalizationService.Instance;
@@ -168,7 +168,7 @@ public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper outpu
     {
         RenderResult? result = null;
 
-        WpfHarness.OnUiThread(() =>
+        OnUiThreadThenEnglish(() =>
         {
             LocalizationService.Instance.Apply(language);
             var loc = LocalizationService.Instance;
@@ -194,7 +194,7 @@ public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper outpu
     {
         RenderResult? result = null;
 
-        WpfHarness.OnUiThread(() =>
+        OnUiThreadThenEnglish(() =>
         {
             LocalizationService.Instance.Apply("de");
             var theme = new ThemeService();
@@ -211,13 +211,33 @@ public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper outpu
                 loc["InstallBlockerSkip"],
                 tertiaryText: loc["InstallBlockerTryAnyway"]);
             var window = new MessageDialogWindow(vm);
-            result = Render(window, "message-dialog-threeway-light-de");
-
-            theme.Apply("dark");
+            try
+            {
+                result = Render(window, "message-dialog-threeway-light-de");
+            }
+            finally
+            {
+                theme.Apply("dark");
+            }
         });
 
         AssertRendered(result);
     }
+
+    /// <summary>Runs <paramref name="body"/> on the UI thread and puts the process-wide language back to English
+    /// afterwards, so a German test cannot leak into whichever test runs next.</summary>
+    private static void OnUiThreadThenEnglish(Action body) =>
+        WpfHarness.OnUiThread(() =>
+        {
+            try
+            {
+                body();
+            }
+            finally
+            {
+                LocalizationService.Instance.Apply("en");
+            }
+        });
 
     /// <summary>Lays the dialog out the way SizeToContent actually would (see the very-long-body test
     /// above for why that clamp is needed), then hands the resulting size to the render harness, the
@@ -262,7 +282,7 @@ public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper outpu
     {
         Layout? layout = null;
 
-        WpfHarness.OnUiThread(() =>
+        OnUiThreadThenEnglish(() =>
         {
             LocalizationService.Instance.Apply("de");
 
