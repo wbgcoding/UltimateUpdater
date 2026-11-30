@@ -793,6 +793,7 @@ public class RegistryCleanupExistenceTests : IDisposable
 /// A non-MSI uninstall entry whose icon/uninstaller moved is still a program on the machine while its
 /// install folder exists: it stays in Apps and Features.
 /// </summary>
+[Trait("Layer", "Integration")]
 public class RegistryCleanupInstallLocationTests
 {
     private const string UninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
