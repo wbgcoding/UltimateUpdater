@@ -14,11 +14,16 @@ namespace UltimateUpdater.Tests;
 [Trait("Layer", "UI")]
 public class RebootDialogTests
 {
+    /// <summary>A fresh settings folder inside the suite's throwaway data folder, which is deleted when the
+    /// test process exits, so no run leaves folders behind in the user's temp folder.</summary>
+    private static string ScratchFolder(string prefix) =>
+        Directory.CreateDirectory(Path.Combine(AppPaths.DataDirectory, prefix + Guid.NewGuid().ToString("N"))).FullName;
+
     private static MainViewModel Create()
     {
         var logging = new LoggingService();
         var settings = new SettingsService(logging, Path.Combine(
-            Directory.CreateTempSubdirectory("wu-reboot-test-").FullName, "settings.json"));
+            ScratchFolder("wu-reboot-test-"), "settings.json"));
         settings.Current.Ui.Language = "en";
 
         var sources = MockUpdateSource.CreateAll();
@@ -118,7 +123,7 @@ public class RebootDialogTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-reboot-batch-test-").FullName, "settings.json"));
+                ScratchFolder("wu-reboot-batch-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
 
             // Only the reboot-requiring source, so the batch has nothing else to wait on.
@@ -179,7 +184,7 @@ public class RebootDialogTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-reboot-mixed-test-").FullName, "settings.json"));
+                ScratchFolder("wu-reboot-mixed-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
 
             var sources = MockUpdateSource.CreateAll();
@@ -239,7 +244,7 @@ public class RebootDialogTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-reboot-sequential-test-").FullName, "settings.json"));
+                ScratchFolder("wu-reboot-sequential-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
 
             var sources = MockUpdateSource.CreateAll().Where(s => s.Id == "windowsupdate").ToList();
@@ -321,7 +326,7 @@ public class RebootDialogTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-reboot-solo-test-").FullName, "settings.json"));
+                ScratchFolder("wu-reboot-solo-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
             var sources = new List<IUpdateSource> { new RebootingUninstallSource() };
             var history = new HistoryService(logging);
