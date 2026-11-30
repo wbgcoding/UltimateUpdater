@@ -487,6 +487,7 @@ public class RegistryBackupServiceTests
         Assert.False(RegistryCleanupScanner.KeyExists($@"HKCU\{subPath}"));
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void KeyExists_is_false_for_a_key_that_never_existed() =>
         Assert.False(RegistryCleanupScanner.KeyExists(@"HKCU\Software\UltimateUpdaterTests\DoesNotExist" + Guid.NewGuid()));
