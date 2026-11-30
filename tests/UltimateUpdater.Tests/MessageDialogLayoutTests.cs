@@ -38,6 +38,9 @@ public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper outpu
         // A collapsed button would make the row "fit" for the wrong reason and quietly retire this test.
         Assert.Equal(3, layout.Buttons.Count(button => button.Contains("visible=Visible")));
 
+        // Empty labels would measure at the bare MinWidth and let the check pass for the wrong reason.
+        Assert.DoesNotContain(layout.Buttons, button => button.StartsWith(" visible=Visible", StringComparison.Ordinal));
+
         Assert.True(layout.RowWanted <= layout.RowAvailable,
             $"the three German buttons want {layout.RowWanted:F0} px but the dialog offers " +
             $"{layout.RowAvailable:F0} px at its {layout.WindowWidth:F0} px width, so one is clipped:" +
@@ -266,6 +269,18 @@ public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper outpu
             var window = new MessageDialogWindow(build(LocalizationService.Instance));
             var content = (FrameworkElement)window.Content;
 
+            // Bound Text and button Content stay empty until the dispatcher is pumped at DataBind
+            // priority (see Render): without this the row measures at its bare MinWidth and the
+            // clipping check passes whatever the labels' real width.
+            for (var pass = 0; pass < 4; pass++)
+            {
+                content.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                var primeWidth = Math.Max(content.DesiredSize.Width, window.MinWidth);
+                content.Arrange(new Rect(0, 0, primeWidth, content.DesiredSize.Height));
+                content.UpdateLayout();
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.SystemIdle);
+            }
+
             content.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
 
             // What SizeToContent="WidthAndHeight" will settle on, clamped the way the window declares it.
@@ -276,7 +291,10 @@ public class MessageDialogLayoutTests(Xunit.Abstractions.ITestOutputHelper outpu
             var row = window.ButtonRow;
             layout = new Layout(
                 width,
-                row.DesiredSize.Width,
+                // The row's own DesiredSize is clamped to the width it was offered, so it can never exceed
+                // it; the buttons' sizes (StackPanel measures them unconstrained) are what shows a clip.
+                row.Children.OfType<UIElement>().Where(child => child.Visibility != Visibility.Collapsed)
+                    .Sum(child => child.DesiredSize.Width),
                 width - row.Margin.Left - row.Margin.Right,
                 [.. row.Children.OfType<Button>().Select(button =>
                     $"{button.Content} visible={button.Visibility} width={button.DesiredSize.Width:F0}")]);
