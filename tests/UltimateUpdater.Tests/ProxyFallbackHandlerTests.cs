@@ -214,6 +214,7 @@ public class ProxyFallbackHandlerTests
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => invoker.SendAsync(Request(), cancellation.Token));
 
+        Assert.True(cancellation.IsCancellationRequested, "only the caller's 400 ms token may end the attempt");
         Assert.Equal(0, direct.CallCount);
     });
 }
