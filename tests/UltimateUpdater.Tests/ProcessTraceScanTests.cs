@@ -73,7 +73,7 @@ public class ProcessTraceScanTests
 
     [Theory]
     [InlineData("// A normal comment naming no plan item at all.", false)]
-    [InlineData("private const string Bendy = \"Item 3 of 5\";", false)]
+    [InlineData("private const string Bendy = \"Item 30 of 50\";", false)]
     [InlineData("Assert.Equal(\"batch done 3 items 12.4s\", ActivityLog.BatchFinished(3, t));", false)]
     public void PlanItemNumberPattern_only_flags_the_comment_portion_of_a_line(string line, bool expectFinding)
     {
