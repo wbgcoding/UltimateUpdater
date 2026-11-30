@@ -690,6 +690,10 @@ public class PythonCleanupDiscoveryTests : IDisposable
             MakeStale(folder);
         }
 
+        // Creating the nested folder wrote site-packages just now, which alone would make the scan skip it as busy.
+        Directory.SetLastWriteTimeUtc(
+            Path.Combine(roaming, "Python", "Python313", "site-packages"), DateTime.UtcNow.AddDays(-2));
+
         Assert.Empty(PythonCleanupDiscovery.DiscoverPipLeftovers(new FakeRegistry(), roamingAppData: roaming));
     }
 
