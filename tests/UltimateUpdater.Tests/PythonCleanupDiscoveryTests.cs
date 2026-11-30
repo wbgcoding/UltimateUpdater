@@ -114,7 +114,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
 
         var registry = new FakeRegistry().AddTag(HkcuRoot, "3.13", Path.Combine(interpreterRoot, "python.exe"));
 
-        var found = PythonCleanupDiscovery.DiscoverPipLeftovers(registry);
+        var found = PythonCleanupDiscovery.DiscoverPipLeftovers(registry, roamingAppData: _root);
 
         Assert.Single(found);
         Assert.Equal(broken, found[0].Path);
@@ -132,7 +132,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
 
         var registry = new FakeRegistry().AddTag(HkcuRoot, "3.13", Path.Combine(interpreterRoot, "python.exe"));
 
-        var found = PythonCleanupDiscovery.DiscoverPipLeftovers(registry, measure: false);
+        var found = PythonCleanupDiscovery.DiscoverPipLeftovers(registry, measure: false, roamingAppData: _root);
 
         Assert.Single(found);
         Assert.Equal(broken, found[0].Path);
@@ -153,7 +153,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
             .AddTag(HkcuRoot, "3.12", Path.Combine(first, "python.exe"))
             .AddTag(HkcuRoot, "3.13", Path.Combine(second, "python.exe"));
 
-        var found = PythonCleanupDiscovery.DiscoverPipLeftovers(registry);
+        var found = PythonCleanupDiscovery.DiscoverPipLeftovers(registry, roamingAppData: _root);
 
         Assert.Equal(2, found.Count);
     }
@@ -723,7 +723,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
 
         // A clock three days ahead makes the junction itself old enough, so only the link rule can keep it.
         var later = DateTime.UtcNow.AddDays(3);
-        Assert.Empty(PythonCleanupDiscovery.DiscoverPipLeftovers(registry, utcNow: later));
+        Assert.Empty(PythonCleanupDiscovery.DiscoverPipLeftovers(registry, roamingAppData: _root, utcNow: later));
         Assert.True(File.Exists(Path.Combine(target, "keep.txt")));
     }
 
