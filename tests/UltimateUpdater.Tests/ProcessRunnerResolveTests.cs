@@ -69,8 +69,22 @@ public class ProcessRunnerResolveTests : IDisposable
     [Fact]
     public void A_relative_path_entry_is_not_searched()
     {
-        Assert.Null(ProcessRunner.ResolveTrusted("notepad", ".", aliasDirectory: null));
-        Assert.Null(ProcessRunner.ResolveTrusted("notepad", "System32", aliasDirectory: null));
+        // The tool sits where a relative entry would find it: in the working directory.
+        File.WriteAllBytes(Path.Combine(_directory, "tool.exe"), [1]);
+        Directory.CreateDirectory(Path.Combine(_directory, "System32"));
+        File.WriteAllBytes(Path.Combine(_directory, "System32", "tool.exe"), [1]);
+
+        var previous = Environment.CurrentDirectory;
+        Environment.CurrentDirectory = _directory;
+        try
+        {
+            Assert.Null(ProcessRunner.ResolveTrusted("tool", ".", aliasDirectory: null));
+            Assert.Null(ProcessRunner.ResolveTrusted("tool", "System32", aliasDirectory: null));
+        }
+        finally
+        {
+            Environment.CurrentDirectory = previous;
+        }
     }
 
     [Fact]
