@@ -23,6 +23,7 @@ public class ProcessTraceScanTests
         ("personal name", new Regex(@"\b\x42en\b")),
     ];
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void No_tracked_source_file_carries_a_process_trace()
     {
@@ -49,6 +50,7 @@ public class ProcessTraceScanTests
     // count assertion) and none of that is this rule's business.
     private static readonly Regex PlanItemNumberPattern = new(@"\bitems?\s+\d{2,3}\b", RegexOptions.IgnoreCase);
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void No_comment_cites_a_plans_own_item_number()
     {
@@ -131,7 +133,6 @@ public class ProcessTraceScanTests
         Assert.Equal(["personal name"], Findings("// \u0042en's hard limit: at least 2.4 s"));
     }
 
-    [Trait("Layer", "Integration")]
     [Theory]
     [InlineData("// A normal comment explaining the current behavior.")]
     [InlineData("// Fixed a race: a stale pump must still release it.")]
