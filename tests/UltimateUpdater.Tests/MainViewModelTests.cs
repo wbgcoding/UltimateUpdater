@@ -508,20 +508,53 @@ public partial class MainViewModelTests
     {
         WpfHarness.OnUiThread(() =>
         {
-            var viewModel = Create();
-            Populate(viewModel);
+            var source = new VersionedCriticalSource();
+            var viewModel = Create(sources: [source]);
 
-            var critical = viewModel.Updates.First(u => u.IsCritical);
-            viewModel.IgnoreCommand.Execute(critical);
+            Pump(viewModel.ScanCommand.ExecuteAsync(null));
+            var first = Assert.Single(viewModel.Updates);
+            // proves the drain really preselects a critical row, so the check below can fail
+            Assert.True(first.IsSelected);
 
-            // second scan finds the same item again
-            var reloaded = Create();
-            Populate(reloaded);
+            ((IRowActions)viewModel).IgnoreAllVersions(first);
 
-            var again = reloaded.Updates.First(u => u.IsCritical);
+            // the next scan finds a newer version: a brand new row for the same, still ignored package
+            source.AvailableVersion = "3.0";
+            Pump(viewModel.ScanCommand.ExecuteAsync(null));
+            var again = Assert.Single(viewModel.Updates);
 
+            Assert.NotSame(first, again);
+            Assert.True(again.IsIgnored);
             Assert.False(again.IsSelected);
         });
+    }
+
+    /// <summary>One critical item whose available version the test can change between scans.</summary>
+    private sealed class VersionedCriticalSource : IUpdateSource
+    {
+        public string AvailableVersion { get; set; } = "2.0";
+
+        public string Id => "versioned";
+
+        public UpdateCategory Category => UpdateCategory.Software;
+
+        public SourceTier Tier => SourceTier.A;
+
+        public Task<bool> IsAvailableAsync(CancellationToken cancellationToken) => Task.FromResult(true);
+
+        public async IAsyncEnumerable<UpdateItem> ScanAsync(
+            [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken)
+        {
+            await Task.Yield();
+            yield return new UpdateItem
+            {
+                Id = "critical-tool", SourceId = Id, Category = UpdateCategory.Software, Name = "Critical Tool",
+                InstalledVersion = "1.0", AvailableVersion = AvailableVersion, IsCritical = true,
+            };
+        }
+
+        public Task InstallAsync(UpdateItem item, IProgress<InstallProgress> progress, CancellationToken cancellationToken) =>
+            Task.CompletedTask;
     }
 
     [Fact]
