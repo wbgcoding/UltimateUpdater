@@ -275,12 +275,19 @@ public partial class MainViewModelTests
             var keyEn = row.CategoryKey;
             var displayEn = row.CategoryDisplay;
 
-            LocalizationService.Instance.Apply("de");
-            var keyDe = row.CategoryKey;
-            var displayDe = row.CategoryDisplay;
+            try
+            {
+                LocalizationService.Instance.Apply("de");
+                var keyDe = row.CategoryKey;
+                var displayDe = row.CategoryDisplay;
 
-            Assert.Equal(keyEn, keyDe);
-            Assert.NotEqual(displayEn, displayDe);
+                Assert.Equal(keyEn, keyDe);
+                Assert.NotEqual(displayEn, displayDe);
+            }
+            finally
+            {
+                LocalizationService.Instance.Apply("en");
+            }
         });
     }
 
