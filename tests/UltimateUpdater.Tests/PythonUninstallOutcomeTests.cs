@@ -163,9 +163,11 @@ public class PythonUninstallOutcomeTests : IDisposable
     {
         var registry = new FakeRegistry()
             .Add(UninstallRoot, "conda",
-                ("DisplayName", "Anaconda3 2023.09-0 (Python 3.11.5 64-bit)"), ("UninstallString", @"C:\ana\Uninstall-Anaconda3.exe"))
+                ("DisplayName", "Anaconda3 2023.09-0 (Python 3.11.5 64-bit)"), ("InstallLocation", @"C:\Elsewhere\Python311"),
+                ("UninstallString", @"C:\ana\Uninstall-Anaconda3.exe"))
             .Add(UninstallRoot, "mini",
-                ("DisplayName", "Miniconda3 py311_23 (Python 3.11.5 64-bit)"), ("UninstallString", @"C:\mini\Uninstall-Miniconda3.exe"));
+                ("DisplayName", "Miniconda3 py311_23 (Python 3.11.5 64-bit)"), ("InstallLocation", @"C:\Elsewhere\Python311"),
+                ("UninstallString", @"C:\mini\Uninstall-Miniconda3.exe"));
         var interpreter = new PythonInterpreter(@"C:\Elsewhere\Python311\python.exe", new Version(3, 11), PerUser: true, Is64Bit: true);
 
         Assert.Null(PythonInterpreters.FindUninstallCommand(registry, interpreter));
