@@ -44,7 +44,7 @@ public class NetworkTargetsTests
 
         foreach (var line in lines)
         {
-            if (line.StartsWith("## Sicherheitsgrenzen", StringComparison.Ordinal))
+            if (line.StartsWith("## Security boundaries", StringComparison.Ordinal))
             {
                 inTable = true;
                 continue;
@@ -73,10 +73,14 @@ public class NetworkTargetsTests
     [Fact]
     public void The_code_table_and_the_design_doc_name_the_same_hosts()
     {
-        var docHosts = DesignDocHosts();
-        if (docHosts.Count == 0)
-            return; // the doc is a local reference file, not shipped with every checkout
+        // The doc is a local reference file, not shipped with every checkout.
+        if (!File.Exists(Path.Combine(RepoRoot(), "docs", "DESIGN.md")))
+            return;
 
+        var docHosts = DesignDocHosts();
+
+        // A renamed heading or table must fail here, not turn the comparison into a silent no-op.
+        Assert.NotEmpty(docHosts);
         Assert.Equal(docHosts, CodeTableHosts());
     }
 
