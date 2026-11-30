@@ -44,7 +44,9 @@ public class PersistedFieldPrivacyTests
                 offenders.Add($"{type.Name}.{prop.Name}");
 
             var propType = Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType;
-            if (propType.Namespace == "UltimateUpdater.Models" || propType == typeof(HistoryEntry))
+            // The nested settings types live in UltimateUpdater.Models.Settings, so match the namespace prefix.
+            if (propType.Namespace?.StartsWith("UltimateUpdater.Models", StringComparison.Ordinal) == true
+                || propType == typeof(HistoryEntry))
                 CollectOffenders(propType, offenders, seen);
         }
     }
