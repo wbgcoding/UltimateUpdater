@@ -51,6 +51,7 @@ public partial class MainViewModelTests
             // a second change notification must not apply again
             viewModel.IsInstalling = true;
             viewModel.IsInstalling = false;
+            Pump(Task.Delay(300));
             Assert.Single(applied);
         });
     }
