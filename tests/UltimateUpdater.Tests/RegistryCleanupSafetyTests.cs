@@ -482,6 +482,14 @@ public class RegistryBackupServiceTests
         finally
         {
             Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(subPath, throwOnMissingSubKey: false);
+            try
+            {
+                Microsoft.Win32.Registry.CurrentUser.DeleteSubKey(@"Software\UltimateUpdaterTests", throwOnMissingSubKey: false);
+            }
+            catch (InvalidOperationException)
+            {
+                // Another scratch key still sits below it.
+            }
         }
 
         Assert.False(RegistryCleanupScanner.KeyExists($@"HKCU\{subPath}"));

@@ -18,7 +18,23 @@ public class RegistryCleanupScannerDeleteRightsTests
 {
     private static SecurityIdentifier CurrentUserSid => WindowsIdentity.GetCurrent().User!;
 
-    private static string NewScratchPath() => $@"Software\UltimateUpdaterTests\DeleteRights-{Guid.NewGuid():N}";
+    private const string ScratchParent = @"Software\UltimateUpdaterTests";
+
+    private static string NewScratchPath() => $@"{ScratchParent}\DeleteRights-{Guid.NewGuid():N}";
+
+    /// <summary>Removes the scratch key and then its shared parent, so no run leaves an empty key behind.</summary>
+    private static void RemoveScratchTree(string relativePath)
+    {
+        Registry.CurrentUser.DeleteSubKeyTree(relativePath, throwOnMissingSubKey: false);
+        try
+        {
+            Registry.CurrentUser.DeleteSubKey(ScratchParent, throwOnMissingSubKey: false);
+        }
+        catch (InvalidOperationException)
+        {
+            // Another scratch key still sits below it.
+        }
+    }
 
     [Fact]
     public void A_key_with_a_deny_delete_ace_is_reported_as_not_deletable()
@@ -39,7 +55,7 @@ public class RegistryCleanupScannerDeleteRightsTests
         finally
         {
             RestoreOwnAccess(relativePath);
-            Registry.CurrentUser.DeleteSubKeyTree(relativePath, throwOnMissingSubKey: false);
+            RemoveScratchTree(relativePath);
         }
     }
 
@@ -59,7 +75,7 @@ public class RegistryCleanupScannerDeleteRightsTests
         }
         finally
         {
-            Registry.CurrentUser.DeleteSubKeyTree(relativePath, throwOnMissingSubKey: false);
+            RemoveScratchTree(relativePath);
         }
     }
 
@@ -84,7 +100,7 @@ public class RegistryCleanupScannerDeleteRightsTests
         finally
         {
             RestoreOwnAccess(childPath);
-            Registry.CurrentUser.DeleteSubKeyTree(relativePath, throwOnMissingSubKey: false);
+            RemoveScratchTree(relativePath);
         }
     }
 
@@ -106,7 +122,7 @@ public class RegistryCleanupScannerDeleteRightsTests
         }
         finally
         {
-            Registry.CurrentUser.DeleteSubKeyTree(relativePath, throwOnMissingSubKey: false);
+            RemoveScratchTree(relativePath);
         }
     }
 
