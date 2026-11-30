@@ -162,7 +162,10 @@ public class PythonCleanupDiscoveryTests : IDisposable
     public void The_only_interpreter_on_the_machine_is_never_offered_as_older()
     {
         var interpreterRoot = CreateInterpreter("Python313");
-        var registry = new FakeRegistry().AddTag(HkcuRoot, "3.13", Path.Combine(interpreterRoot, "python.exe"));
+        var registry = new FakeRegistry()
+            .AddTag(HkcuRoot, "3.13", Path.Combine(interpreterRoot, "python.exe"))
+            .AddUninstallEntry(HkcuUninstallRoot, "{python-3.13}", "Python 3.13.0 (64-bit)",
+                uninstallString: Path.Combine(interpreterRoot, "uninstall.exe"));
 
         var found = PythonCleanupDiscovery.DiscoverOldVersions(registry, _ => null);
 
