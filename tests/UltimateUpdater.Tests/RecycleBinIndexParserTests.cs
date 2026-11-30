@@ -115,6 +115,8 @@ public class RecycleBinIndexParserTests
     [InlineData(-5)]
     [InlineData(int.MaxValue)]
     [InlineData(99999)]
+    [InlineData(12)]
+    [InlineData(1000)]
     public void A_version_2_character_count_that_does_not_fit_the_file_is_refused(int charCount)
     {
         Assert.False(RecycleBinIndexParser.TryParse(
