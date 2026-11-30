@@ -107,6 +107,7 @@ public class RegistryBackupHandleVerificationTests
     /// this no longer depends on whether the test process happens to run elevated - reading HKCU needs no
     /// elevation either way.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task BackupBeforeWriteAsync_still_succeeds_for_a_plain_folder()
     {
