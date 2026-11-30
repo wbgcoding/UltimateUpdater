@@ -40,6 +40,7 @@ public class RecycleBinSkippedIndexTests : IDisposable
         File.WriteAllBytes(Path.Combine(_binFolder, "$IBAD0001.txt"), [1, 2, 3]);
 
         File.WriteAllBytes(Path.Combine(_binFolder, "$IORPH001.txt"), ValidIndex(@"C:\orphan.txt"));
+        File.WriteAllBytes(Path.Combine(_binFolder, "$IORPH002.txt"), ValidIndex(@"C:\orphan2.txt"));
 
         Assert.True(RecycleBinScanner.TryEnumerate(_root, _ownSid, CancellationToken.None, out var items, out var skipped));
 
