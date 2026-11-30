@@ -11,6 +11,7 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 public class RecycleBinScannerTests
 {
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_recycled_file_is_found_again_with_its_original_path_size_and_date()
     {
@@ -54,6 +55,7 @@ public class RecycleBinScannerTests
 
     /// <summary>A drive with no bin folder for this user is an empty result, not a failure, the caller
     /// only falls back to the shell's aggregate figure when enumeration itself broke.</summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_drive_without_a_bin_folder_of_ours_reports_success_and_nothing_found()
     {
