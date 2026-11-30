@@ -317,7 +317,8 @@ public class RegistryBackupExportFormatTests
             @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths");
 
         Assert.Contains(@"[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths]", text);
-        Assert.True(text.Length > 100, "a followed link's real target must contribute real content, not a header-only section");
+        // A followed link's real target must contribute a child section, not a header-only export.
+        Assert.Contains(@"[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths\", text);
     }
 
     /// <summary>Same decoy marker, planted on a CHILD instead of the root: since it is proven fake (opening
