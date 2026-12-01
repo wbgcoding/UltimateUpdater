@@ -143,7 +143,8 @@ public class ScanResultCacheTests
             cache.Save([MakeItem()]);
 
             Assert.True(File.Exists(path));
-            Assert.False(File.Exists(path + ".tmp"));
+            // AtomicFile stages the write in "<path>.<guid>.tmp", never a fixed name
+            Assert.Empty(Directory.EnumerateFiles(Path.GetDirectoryName(path)!, Path.GetFileName(path) + ".*.tmp"));
         }
         finally
         {
