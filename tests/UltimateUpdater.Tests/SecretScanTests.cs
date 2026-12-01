@@ -104,6 +104,7 @@ public class SecretScanTests
     /// Fixtures need such paths, so the account segment is compared against the placeholder names the
     /// tests already use, anything else is a real profile and fails.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void No_published_file_carries_a_real_user_profile_path()
     {
@@ -133,7 +134,6 @@ public class SecretScanTests
     // Joined into the path at run time, so this file itself carries no real-looking profile path.
     private const string RealLooking = "mmustermann";
 
-    [Trait("Layer", "Integration")]
     [Fact]
     public void A_real_looking_profile_path_is_still_caught()
     {
@@ -168,6 +168,7 @@ public class SecretScanTests
             WorkingDirectory = root,
             RedirectStandardOutput = true,
             UseShellExecute = false,
+            CreateNoWindow = true,
         });
 
         Assert.True(git is not null, "git is required to know which files this repository would publish");
