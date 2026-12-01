@@ -82,17 +82,21 @@ public class ScanProcessPriorityTests
     }
 
     [Fact]
+    [Trait("Layer", "Integration")]
     public async Task A_managed_child_started_inside_the_scope_runs_below_normal()
     {
         using var executable = new ResolvedExecutable(Cmd, null);
 
-        string inside;
-        using (ScanScope.Enter())
-            inside = await ClassOfChildAsync(executable, elevated: false);
-        var outside = await ClassOfChildAsync(executable, elevated: false);
+        await AtNormalHostPriorityAsync(async () =>
+        {
+            string inside;
+            using (ScanScope.Enter())
+                inside = await ClassOfChildAsync(executable, elevated: false);
+            var outside = await ClassOfChildAsync(executable, elevated: false);
 
-        Assert.Equal("BelowNormal", inside);
-        Assert.Equal(Process.GetCurrentProcess().PriorityClass.ToString(), outside);
+            Assert.Equal("BelowNormal", inside);
+            Assert.Equal("Normal", outside);
+        });
     }
 
     [Trait("Layer", "Integration")]
@@ -104,13 +108,34 @@ public class ScanProcessPriorityTests
         using var aliasStandIn = File.OpenHandle(Cmd);
         using var executable = new ResolvedExecutable(Cmd, null, targetPin, aliasStandIn);
 
-        string inside;
-        using (ScanScope.Enter())
-            inside = await ClassOfChildAsync(executable, elevated: true);
-        var outside = await ClassOfChildAsync(executable, elevated: true);
+        await AtNormalHostPriorityAsync(async () =>
+        {
+            string inside;
+            using (ScanScope.Enter())
+                inside = await ClassOfChildAsync(executable, elevated: true);
+            var outside = await ClassOfChildAsync(executable, elevated: true);
 
-        Assert.Equal("BelowNormal", inside);
-        Assert.Equal(Process.GetCurrentProcess().PriorityClass.ToString(), outside);
+            Assert.Equal("BelowNormal", inside);
+            Assert.Equal("Normal", outside);
+        });
+    }
+
+    /// <summary>Children inherit the priority class of the test host, and a gated run starts the host below
+    /// normal: both probes would then read BelowNormal even if the scope lowered nothing. The host is put on
+    /// Normal for the launches and restored afterwards.</summary>
+    private static async Task AtNormalHostPriorityAsync(Func<Task> body)
+    {
+        using var host = Process.GetCurrentProcess();
+        var original = host.PriorityClass;
+        host.PriorityClass = ProcessPriorityClass.Normal;
+        try
+        {
+            await body();
+        }
+        finally
+        {
+            host.PriorityClass = original;
+        }
     }
 
     private static async Task<string> ClassOfChildAsync(ResolvedExecutable executable, bool elevated)
