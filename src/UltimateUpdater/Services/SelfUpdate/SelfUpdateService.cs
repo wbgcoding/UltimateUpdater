@@ -763,7 +763,7 @@ public sealed partial class SelfUpdateService
             // file nobody looks at.
             try
             {
-                Process.Start(new ProcessStartInfo
+                _startSetup(new ProcessStartInfo
                 {
                     FileName = currentPath,
                     // The new copy waits for this process before it takes the single-instance lock.

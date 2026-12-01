@@ -351,11 +351,13 @@ public class SelfUpdateTests
     {
         var target = Path.Combine(Path.GetTempPath(), $"wu-selfupdate-test-{Guid.NewGuid():N}.exe");
         var channel = new PublicUpdateChannel(new LoggingService());
+        var handler = new RecordingHandler();
 
-        var accepted = await channel.DownloadAsync(new HttpClient(), url, target, 1024, CancellationToken.None);
+        var accepted = await channel.DownloadAsync(new HttpClient(handler), url, target, 1024, CancellationToken.None);
 
         Assert.False(accepted);
         Assert.False(File.Exists(target), "a refused download must not leave a file behind");
+        Assert.Equal(0, handler.Requests);
     }
 
     /// <summary>
@@ -395,6 +397,23 @@ public class SelfUpdateTests
 
     /// <summary>Answers every request successfully, but with RequestMessage pointing somewhere other than
     /// the request that was sent (the shape HttpClient leaves behind after following a redirect).</summary>
+    private sealed class RecordingHandler : HttpMessageHandler
+    {
+        private int _requests;
+
+        public int Requests => Volatile.Read(ref _requests);
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Interlocked.Increment(ref _requests);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new ByteArrayContent([1, 2, 3]),
+                RequestMessage = request,
+            });
+        }
+    }
+
     private sealed class RedirectingHandler(string finalUrl) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -605,8 +624,9 @@ public class SelfUpdateTests
         var currentPath = Path.Combine(directory, "UltimateUpdater.exe");
         var verifiedPath = Path.Combine(directory, "new.bin");
         File.WriteAllBytes(currentPath, [1]);
-        // A real, harmless Windows program: the swap starts the new copy and rolls back when it cannot.
-        File.Copy(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "hostname.exe"), verifiedPath);
+        // The swap starts the new copy through the start seam and rolls back when it cannot; the stub below
+        // keeps a real program (and its console window) from being launched by the test run.
+        File.WriteAllBytes(verifiedPath, [2, 3, 4]);
         var digest = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(verifiedPath)));
 
         try
@@ -614,11 +634,19 @@ public class SelfUpdateTests
             ElevationService.ResetElevationRefusalForTests();
             var logging = new LoggingService();
             ElevationService.LockSelfImage(logging, currentPath);
-            var service = new SelfUpdateService(new HttpClient(), logging, new PublicUpdateChannel(logging));
+            var started = new List<string>();
+            var service = new SelfUpdateService(
+                new HttpClient(), logging, new PublicUpdateChannel(logging),
+                startSetup: info =>
+                {
+                    started.Add(info.FileName);
+                    return null;
+                });
 
             var applied = service.ApplyPortable(verifiedPath, currentPath, digest);
 
             Assert.True(applied);
+            Assert.Equal(currentPath, Assert.Single(started));
             Assert.True(ElevationService.IsElevationRefused);
         }
         finally
