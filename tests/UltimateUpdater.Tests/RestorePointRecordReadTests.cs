@@ -14,7 +14,8 @@ public class RestorePointRecordReadTests
             var valid = Path.Combine(directory, "valid.json");
             File.WriteAllText(valid, """{"createdAt":"2026-09-01T08:00:00+00:00"}""");
             var huge = Path.Combine(directory, "huge.json");
-            File.WriteAllText(huge, new string(' ', 10 * 1024));
+            // a valid record padded past the cap, so only the size limit can make it unreadable
+            File.WriteAllText(huge, """{"createdAt":"2026-09-01T08:00:00+00:00"}""" + new string(' ', 10 * 1024));
 
             Assert.Equal(
                 new DateTimeOffset(2026, 9, 1, 8, 0, 0, TimeSpan.Zero),
