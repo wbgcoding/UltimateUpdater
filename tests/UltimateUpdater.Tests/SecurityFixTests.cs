@@ -195,6 +195,7 @@ public class SecurityFixTests
     /// the alias. An ordinary file there is readable and unsigned, and must be refused even though it
     /// sits exactly where the genuine winget alias lives.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void A_binary_planted_next_to_the_alias_is_still_refused()
     {
