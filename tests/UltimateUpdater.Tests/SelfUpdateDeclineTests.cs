@@ -193,13 +193,24 @@ public sealed class SelfUpdateDeclineTests
     [Fact]
     public async Task An_unverified_path_is_never_applied()
     {
-        var (service, path) = await VerifiedAsync(_ => null);
+        var starts = 0;
+        var (service, path) = await VerifiedAsync(_ =>
+        {
+            starts++;
+            return null;
+        });
+
+        // an existing setup-looking file that is not the verified one: only the refusal keeps it from starting
+        var other = Path.Combine(Path.GetDirectoryName(path)!, "other.exe");
+        File.WriteAllBytes(other, Content);
         try
         {
-            Assert.Equal(SelfUpdateApplyResult.Failed, service.Apply(path + ".other"));
+            Assert.Equal(SelfUpdateApplyResult.Failed, service.Apply(other));
+            Assert.Equal(0, starts);
         }
         finally
         {
+            File.Delete(other);
             service.DiscardVerified(path);
         }
     }
