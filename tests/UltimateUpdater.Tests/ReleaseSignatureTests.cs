@@ -161,11 +161,29 @@ public class ReleaseSignatureTests
             var served = (byte[])Content.Clone();
             served[0] ^= 1;
             var feed = Feed(served, Sign(key, Content), key);
+            string? staged = null;
+            var service = new SelfUpdateService(
+                new HttpClient(),
+                new LoggingService(),
+                new SelfUpdateOutcomeTests.ScriptedChannel
+                {
+                    Get = (url, _) => feed(url),
+                    Download = (path, _) =>
+                    {
+                        staged = path;
+                        File.WriteAllBytes(path, served);
+                        return Task.FromResult(true);
+                    },
+                },
+                publicKeyPem: pem);
 
-            var result = await Service(feed, pem, served).DownloadVerifiedAsync(Update(), CancellationToken.None);
+            var result = await service.DownloadVerifiedAsync(Update(), CancellationToken.None);
 
             Assert.Equal(SelfUpdateDownloadOutcome.SignatureInvalid, result.Outcome);
             Assert.Null(result.Path);
+            Assert.NotNull(staged);
+            Assert.False(File.Exists(staged));
+            Assert.False(Directory.Exists(Path.GetDirectoryName(staged)));
         }
     }
 
@@ -199,10 +217,19 @@ public class ReleaseSignatureTests
         var (_, key) = NewKey();
         using (key)
         {
-            var result = await Service(Feed(Content, Sign(key, Content), key), publicPem: null, Content)
+            // an empty key survives the null fallback to the shipped key, so the "no usable key" refusal is the
+            // one that fires; it comes before the first feed request
+            var feed = Feed(Content, Sign(key, Content), key);
+            var requests = 0;
+            var result = await Service(url =>
+                {
+                    requests++;
+                    return feed(url);
+                }, publicPem: "", Content)
                 .DownloadVerifiedAsync(Update(), CancellationToken.None);
 
             Assert.Equal(SelfUpdateDownloadOutcome.SignatureInvalid, result.Outcome);
+            Assert.Equal(0, requests);
         }
     }
 
