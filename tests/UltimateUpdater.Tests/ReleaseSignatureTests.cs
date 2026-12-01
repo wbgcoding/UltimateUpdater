@@ -368,6 +368,7 @@ public class ReleaseSignatureTests
         Assert.Equal(expected, SelfUpdateService.ExpectedAssetName(installed, version));
 
     [Fact]
+    [Trait("Layer", "Integration")]
     public void The_signing_tool_writes_signatures_the_verifier_accepts()
     {
         // Needs Python with the cryptography package, the same thing the build uses; a machine without it
@@ -410,6 +411,7 @@ public class ReleaseSignatureTests
     }
 
     [Fact]
+    [Trait("Layer", "Integration")]
     public void The_lock_mode_restricts_an_existing_key_file_to_the_current_user_and_prints_nothing()
     {
         if (!PythonWithCryptography())
