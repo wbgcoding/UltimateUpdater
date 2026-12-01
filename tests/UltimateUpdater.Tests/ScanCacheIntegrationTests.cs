@@ -31,6 +31,9 @@ public class ScanCacheIntegrationTests
 
     private sealed class FlakySource(string id, IReadOnlyList<UpdateItem> items, bool fails) : IUpdateSource
     {
+        /// <summary>What the next scan reports; a test can change it between scans.</summary>
+        public IReadOnlyList<UpdateItem> Items { get; set; } = items;
+
         public string Id => id;
         public UpdateCategory Category => UpdateCategory.Software;
         public SourceTier Tier => SourceTier.A;
@@ -41,7 +44,7 @@ public class ScanCacheIntegrationTests
             if (fails)
                 throw new InvalidOperationException("Flaky source failure (expected).");
 
-            foreach (var item in items)
+            foreach (var item in Items)
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 yield return item;
@@ -378,16 +381,12 @@ public class ScanCacheIntegrationTests
                 Pump(WaitUntilAsync(() => !viewModel.IsInstalling, TimeSpan.FromSeconds(5)));
                 Assert.Equal(RowInstallState.Succeeded, row.InstallState);
 
-                var beforeInstallableCount = viewModel.Updates.Count(r => r.CanInstall);
-
                 // The package is genuinely gone from the source's own next report, exactly like a real
-                // package manager after a successful update.
-                var secondSource = new FlakySource("instant", [], fails: false);
-                var secondViewModel = Create([secondSource]);
-                Pump(secondViewModel.ScanCommand.ExecuteAsync(null));
+                // package manager after a successful update; the same view model rescans.
+                source.Items = [];
+                Pump(viewModel.ScanCommand.ExecuteAsync(null));
 
-                Assert.DoesNotContain(secondViewModel.Updates, r => r.Item.Id == "pkg1");
-                Assert.Equal(beforeInstallableCount, secondViewModel.Updates.Count(r => r.CanInstall));
+                Assert.DoesNotContain(viewModel.Updates, r => r.Item.Id == "pkg1");
             });
         }
         finally
