@@ -177,6 +177,12 @@ public class ScanOrchestratorTests
         var found = 0;
         var orchestrator = new ScanOrchestrator(sources, new LoggingService());
         orchestrator.ItemFound += _ => Interlocked.Increment(ref found);
+        var sourceReported = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        orchestrator.ProviderStatusChanged += s =>
+        {
+            if (s.SourceId == "slow" && s.State is ProviderScanState.Done or ProviderScanState.Cancelled)
+                sourceReported.TrySetResult();
+        };
 
         var run = orchestrator.RunAsync(cts.Token);
         await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
@@ -184,6 +190,9 @@ public class ScanOrchestratorTests
 
         await run.WaitAsync(TimeSpan.FromSeconds(10));
 
+        // RunAsync returns on cancel without waiting for the source; the source only unwinds early (long
+        // before its 30 s delay) when the token really reached it.
+        await sourceReported.Task.WaitAsync(TimeSpan.FromSeconds(5));
         Assert.Equal(0, found);
     }
 
@@ -281,17 +290,32 @@ public class ScanOrchestratorTests
     [Fact]
     public async Task Omitting_the_cap_leaves_scanning_unbounded_as_before()
     {
-        var sources = Enumerable.Range(0, 8)
-            .Select(i => (IUpdateSource)new StubSource($"s{i}", items: [Item($"s{i}", "A")]))
+        const int totalSources = 8;
+        var starts = Enumerable.Range(0, totalSources)
+            .Select(_ => new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously))
+            .ToArray();
+        var gates = Enumerable.Range(0, totalSources)
+            .Select(_ => new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously))
+            .ToArray();
+        var sources = Enumerable.Range(0, totalSources)
+            .Select(i => (IUpdateSource)new GatedSource($"s{i}", starts[i], gates[i], Item($"s{i}", "A")))
             .ToArray();
 
         var found = new List<UpdateItem>();
         var orchestrator = new ScanOrchestrator(sources, new LoggingService());
         orchestrator.ItemFound += i => { lock (found) found.Add(i); };
 
-        await orchestrator.RunAsync(CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(10));
+        var run = orchestrator.RunAsync(CancellationToken.None);
 
-        Assert.Equal(8, found.Count);
+        // Unbounded means all eight are scanning at once, none released yet.
+        await Task.WhenAll(starts.Select(s => s.Task)).WaitAsync(TimeSpan.FromSeconds(5));
+
+        foreach (var gate in gates)
+            gate.TrySetResult();
+
+        await run.WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.Equal(totalSources, found.Count);
     }
 
     /// <summary>A cap of 1 is the extreme case the settings slider actually offers: every source still
@@ -351,8 +375,14 @@ public class ScanOrchestratorTests
         var source = new StubSource("slow", items: [Item("slow", "A")], delay: TimeSpan.FromSeconds(30), started: started);
 
         var statuses = new List<ProviderStatus>();
+        var finalState = new TaskCompletionSource<ProviderScanState>(TaskCreationOptions.RunContinuationsAsynchronously);
         var orchestrator = new ScanOrchestrator([source], new LoggingService());
-        orchestrator.ProviderStatusChanged += s => { lock (statuses) statuses.Add(s); };
+        orchestrator.ProviderStatusChanged += s =>
+        {
+            lock (statuses) statuses.Add(s);
+            if (s.SourceId == "slow" && s.State is ProviderScanState.Done or ProviderScanState.Cancelled)
+                finalState.TrySetResult(s.State);
+        };
 
         using var cts = new CancellationTokenSource();
         var run = orchestrator.RunAsync(cts.Token);
@@ -362,9 +392,8 @@ public class ScanOrchestratorTests
 
         // RunAsync itself returns as soon as it observes the cancellation (abandons the straggler),
         // the source's own Done/Cancelled report follows once ITS await actually unwinds, which the
-        // orchestrator does not wait for. Same shape as Cancelling_stops_a_running_scan above.
-        await Task.Delay(200);
-
+        // orchestrator does not wait for: wait for that final report instead of sleeping.
+        Assert.Equal(ProviderScanState.Done, await finalState.Task.WaitAsync(TimeSpan.FromSeconds(10)));
         Assert.DoesNotContain(statuses, s => s.State == ProviderScanState.Cancelled);
     }
 
