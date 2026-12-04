@@ -402,6 +402,26 @@ public partial class WindowLayoutTests
             TKey Widest<TOption, TKey>(IEnumerable<TOption> options, Func<TOption, string> display, Func<TOption, TKey> key) =>
                 key(options.OrderByDescending(o => MeasureTextWidth(display(o))).First());
 
+            // The language combo lists endonyms, so its widest entry does not depend on the UI language. Picking
+            // it switches the whole app to that language, so the language is put back to German right after
+            // and BEFORE the other options are picked and measured: they must be asserted in German, and the
+            // app-wide language must not stay switched for the tests that follow.
+            var languageTags = new (string Tag, string Text)[]
+            {
+                ("system", viewModel.Loc["LanguageOptionSystem"]), ("en", "English"), ("de", "Deutsch"),
+                ("es", "Español"), ("it", "Italiano"), ("pt", "Português"), ("pl", "Polski"),
+                ("zh-Hans", "中文（简体）"), ("ja", "日本語"), ("nl", "Nederlands"), ("tr", "Türkçe"), ("ro", "Română"), ("fr", "Français"),
+            };
+            viewModel.SelectedLanguage = languageTags.OrderByDescending(t => MeasureTextWidth(t.Text)).First().Tag;
+            LocalizationService.Instance.Apply("de");
+
+            // The option lists re-raise their text only on the view model's own language switch, which
+            // just ran for the other language: refresh them for German.
+            foreach (var option in viewModel.IntervalOptions) option.RefreshDisplay();
+            foreach (var option in viewModel.RetentionCountOptions) option.RefreshDisplay();
+            foreach (var option in viewModel.LogRetentionOptions) option.RefreshDisplay();
+            foreach (var option in viewModel.HistoryRetentionOptions) option.RefreshDisplay();
+
             // Select the widest German option on every combo, so its closed box actually measures
             // that text once rendered below - a ComboBox's closed box only ever measures its SELECTED
             // item (this file's style comment above), never its widest possible one.
@@ -412,14 +432,6 @@ public partial class WindowLayoutTests
 
             var themeTags = new[] { "system", "light", "dark", "hacker", "neon" };
             viewModel.SelectedTheme = Widest(themeTags, tag => viewModel.Loc[$"ThemeOption{Cap(tag)}"], tag => tag);
-
-            var languageTags = new (string Tag, string Text)[]
-            {
-                ("system", viewModel.Loc["LanguageOptionSystem"]), ("en", "English"), ("de", "Deutsch"),
-                ("es", "Español"), ("it", "Italiano"), ("pt", "Português"), ("pl", "Polski"),
-                ("zh-Hans", "中文（简体）"), ("ja", "日本語"), ("nl", "Nederlands"), ("tr", "Türkçe"), ("ro", "Română"), ("fr", "Français"),
-            };
-            viewModel.SelectedLanguage = languageTags.OrderByDescending(t => MeasureTextWidth(t.Text)).First().Tag;
 
             // Both collapsible cards opened, or the log-retention/history-retention/interval combos
             // downstream of them would sit inside collapsed content that is never realized (an unrelated
@@ -436,6 +448,10 @@ public partial class WindowLayoutTests
             AssertComboFitsSelection("AppearanceLanguageCombo", languageTags.First(t => t.Tag == viewModel.SelectedLanguage).Text);
 
             window.Close();
+
+            // The assertions above ran in German, and the app-wide language is still German afterwards.
+            Assert.Equal("de", LocalizationService.Instance.CurrentLanguage);
+            Assert.Equal("Sprache", viewModel.Loc["LanguageLabel"]);
 
             void AssertComboFitsSelection(string name, string selectedText)
             {
