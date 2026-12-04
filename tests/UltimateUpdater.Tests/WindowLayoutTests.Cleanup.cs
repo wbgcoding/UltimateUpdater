@@ -1308,6 +1308,7 @@ public partial class WindowLayoutTests
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
+            WpfHarness.WaitForCleanupCatalog(viewModel);
 
             long size = 96L * 1024 * 1024;
             var index = 0;
