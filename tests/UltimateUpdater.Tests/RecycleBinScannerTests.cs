@@ -24,16 +24,16 @@ public class RecycleBinScannerTests
         var expectedSize = new FileInfo(file).Length;
         var recycledAt = DateTimeOffset.Now;
 
-        Assert.True(RecycleBinDeleter.DeleteToRecycleBin(file, new LoggingService()));
-
-        var root = Path.GetPathRoot(Path.GetFullPath(file))!;
-        Assert.True(RecycleBinScanner.TryEnumerate(root, ownSid, CancellationToken.None, out var items));
-
-        var found = items.FirstOrDefault(i => string.Equals(i.OriginalPath, file, StringComparison.OrdinalIgnoreCase));
-        Assert.NotNull(found);
-
         try
         {
+            Assert.True(RecycleBinDeleter.DeleteToRecycleBin(file, new LoggingService()));
+
+            var root = Path.GetPathRoot(Path.GetFullPath(file))!;
+            Assert.True(RecycleBinScanner.TryEnumerate(root, ownSid, CancellationToken.None, out var items));
+
+            var found = items.FirstOrDefault(i => string.Equals(i.OriginalPath, file, StringComparison.OrdinalIgnoreCase));
+            Assert.NotNull(found);
+
             Assert.Equal(expectedSize, found.SizeBytes);
             Assert.True(found.DeletedAt >= recycledAt.AddMinutes(-5), $"deleted at {found.DeletedAt}");
             Assert.True(found.DeletedAt <= DateTimeOffset.Now.AddMinutes(5), $"deleted at {found.DeletedAt}");
@@ -47,10 +47,14 @@ public class RecycleBinScannerTests
         }
         finally
         {
-            // Only this test's own pair, the rest of the bin is left exactly as it was.
-            try { File.Delete(found.ContentPath); } catch (IOException) { }
-            try { File.Delete(found.IndexPath); } catch (IOException) { }
+            // Only this test's own pair, whatever failed above (even the lookup itself); the rest of the bin is left
+            // exactly as it was.
+            if (File.Exists(file))
+                File.Delete(file);
+            RecycledItemCleanup.Remove(file);
         }
+
+        Assert.Empty(RecycledItemCleanup.Find(file));
     }
 
     /// <summary>A drive with no bin folder for this user is an empty result, not a failure, the caller
