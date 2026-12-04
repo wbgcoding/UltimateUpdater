@@ -525,7 +525,9 @@ internal static class WpfHarness
         var dispatcher = System.Windows.Application.Current?.Dispatcher ?? Dispatcher.CurrentDispatcher;
         if (!dispatcher.CheckAccess())
         {
-            dispatcher.Invoke(() => { }, DispatcherPriority.Background);
+            if (!dispatcher.InvokeAsync(() => { }, DispatcherPriority.Background).Task.Wait(UiWaitTimeout))
+                throw new TimeoutException($"The WPF harness dispatcher did not drain within {UiWaitTimeout.TotalSeconds:0} seconds. {Diagnosis()}");
+
             return;
         }
 
