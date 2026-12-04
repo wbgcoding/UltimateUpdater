@@ -254,7 +254,10 @@ public partial class WindowLayoutTests
     internal static (MainViewModel ViewModel, ThemeService Theme, SettingsService Settings) CreateMainViewModel(string language)
     {
         var logging = new LoggingService();
-        var settings = new SettingsService(logging);
+        // Its own settings file inside the suite's throwaway folder: the real one would carry the table
+        // layout and filters an earlier test saved into the next test's view model.
+        var settings = new SettingsService(
+            logging, Path.Combine(AppPathsTestOverride.DataDirectory!, $"settings-{Guid.NewGuid():N}.json"));
         settings.Current.Ui.Language = language;
         settings.Current.Ui.WindowPlacement = null;
 
