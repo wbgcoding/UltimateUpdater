@@ -1697,7 +1697,9 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
-            var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
+            // Its own empty history: other tests in the run leave entries in the shared test data folder.
+            var history = new CleanupHistoryService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-cleanup-history-{Guid.NewGuid():N}.json"));
+            var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings, history: history);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
             var window = new CleanupHistoryWindow(viewModel);
@@ -1720,7 +1722,9 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
-            var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
+            // Its own empty history: other tests in the run leave entries in the shared test data folder.
+            var history = new CleanupHistoryService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-cleanup-history-{Guid.NewGuid():N}.json"));
+            var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings, history: history);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
             viewModel.History.Add(new CleanupHistoryRowViewModel(new CleanupHistoryEntry
