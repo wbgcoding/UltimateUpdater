@@ -21,7 +21,9 @@ public static class NpmChangelogLookup
 {
     private static readonly TimeSpan LookupTimeout = ExternalCallTimeouts.Default;
 
-    public readonly record struct NpmChangelogSource(string? RepositoryUrl, string? Homepage);
+    /// <summary><paramref name="Failed"/> is set when npm could not be asked (missing, timed out, offline, any
+    /// error but "no such package"): the empty result then says nothing about the package and must not be remembered.</summary>
+    public readonly record struct NpmChangelogSource(string? RepositoryUrl, string? Homepage, bool Failed = false);
 
     /// <summary>
     /// Runs `npm view &lt;package&gt; repository --json` and the same for `homepage`. Never throws: a
@@ -37,7 +39,8 @@ public static class NpmChangelogLookup
         var repository = ViewFieldAsync(packageName, "repository", logging, cancellationToken);
         var homepage = ViewFieldAsync(packageName, "homepage", logging, cancellationToken);
         await Task.WhenAll(repository, homepage);
-        return new NpmChangelogSource(repository.Result.RepositoryUrl, homepage.Result.Homepage);
+        return new NpmChangelogSource(
+            repository.Result.RepositoryUrl, homepage.Result.Homepage, repository.Result.Failed || homepage.Result.Failed);
     }
 
     private static async Task<NpmChangelogSource> ViewFieldAsync(
@@ -56,15 +59,29 @@ public static class NpmChangelogLookup
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException)
         {
             logging.Warn($"npm: changelog lookup for '{packageName}' failed: {ex.Message}");
-            return default;
+            return new NpmChangelogSource(null, null, Failed: true);
         }
 
-        // An unpublished/removed package makes `npm view` exit non-zero with an error object on stdout
-        // that ParseView would already read as "nothing found" (neither expected key is present); the
-        // exit code is still checked first so a genuine tool failure is never silently folded into that
-        // same "found nothing" answer.
-        if (result.TimedOut || result.ExitCode != 0)
-            return default;
+        return FromResult(result, field);
+    }
+
+    /// <summary>
+    /// One `npm view` run → what it found. An unpublished/removed package makes `npm view` exit non-zero
+    /// with an E404 error object on stdout: that is a real "nothing found". Every other failed run (a
+    /// timeout, offline, a broken npm) is flagged <see cref="NpmChangelogSource.Failed"/> so it is never
+    /// folded into that same "found nothing" answer and remembered as one.
+    /// </summary>
+    internal static NpmChangelogSource FromResult(ProcessResult result, string field)
+    {
+        if (result.TimedOut)
+            return new NpmChangelogSource(null, null, Failed: true);
+
+        if (result.ExitCode != 0)
+        {
+            return result.StandardOutput.Contains("E404", StringComparison.Ordinal)
+                ? default
+                : new NpmChangelogSource(null, null, Failed: true);
+        }
 
         return ParseView(result.StandardOutput, field);
     }

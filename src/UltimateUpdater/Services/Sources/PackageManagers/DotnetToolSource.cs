@@ -10,6 +10,7 @@ namespace UltimateUpdater.Services.Sources.PackageManagers;
 public sealed class DotnetToolSource(LoggingService logging, HttpClient httpClient) : CliUpdateSource(logging)
 {
     private const string FlatContainerFormat = "https://api.nuget.org/v3-flatcontainer/{0}/index.json";
+    private const string RegistrationLeafFormat = "https://api.nuget.org/v3/registration5-semver1/{0}/{1}.json";
 
     public override string Id => "dotnet-tool";
 
@@ -121,7 +122,7 @@ public sealed class DotnetToolSource(LoggingService logging, HttpClient httpClie
     {
         var checks = await BoundedFanOut.SelectAsync(installedTools, async (installed, token) =>
         {
-            var (latest, fetch) = await TryGetLatestStableAsync(installed.Id, token);
+            var (latest, fetch) = await TryGetLatestStableAsync(installed.Id, installed.Installed, token);
             var row = PackageManagerParsers.IsNewer(installed.Installed, latest)
                 ? CreateItem(installed.Id, installed.Name, installed.Installed, latest)
                 : null;
@@ -139,7 +140,17 @@ public sealed class DotnetToolSource(LoggingService logging, HttpClient httpClie
     protected override IReadOnlyList<string>? UninstallArguments(UpdateItem item) =>
         ["tool", "uninstall", "--global", item.Id];
 
-    private async Task<(string? Latest, RegistryFetch? Fetch)> TryGetLatestStableAsync(string packageId, CancellationToken cancellationToken)
+    /// <summary>How many unlisted versions in a row are skipped before the lookup gives up on offering one.</summary>
+    private const int MaxUnlistedSkipped = 5;
+
+    /// <summary>
+    /// The newest stable version that is listed on NuGet. The flat-container index also carries unlisted
+    /// versions, and `dotnet tool update` never installs one, so offering it would bring the row back after
+    /// every scan; the registration leaf says which are listed. Only a version newer than the installed one
+    /// is asked about. A leaf that cannot be read counts as listed: the answer then is what the index said.
+    /// </summary>
+    private async Task<(string? Latest, RegistryFetch? Fetch)> TryGetLatestStableAsync(
+        string packageId, string? installedVersion, CancellationToken cancellationToken)
     {
         var url = string.Format(FlatContainerFormat, Uri.EscapeDataString(packageId.ToLowerInvariant()));
 
@@ -147,6 +158,35 @@ public sealed class DotnetToolSource(LoggingService logging, HttpClient httpClie
         // rethrowing that would abort the whole provider and read as "checked, nothing found".
         var fetch = await RegistryEnrichment.FetchRawOutcomeAsync(httpClient, url, Logging, Id, packageId, cancellationToken);
 
-        return (fetch.Body is null ? null : PackageManagerParsers.ParseNuGetLatestStable(fetch.Body), fetch);
+        if (fetch.Body is null)
+            return (null, fetch);
+
+        var stable = PackageManagerParsers.ParseNuGetStableVersions(fetch.Body);
+        var skipped = 0;
+        for (var index = stable.Count - 1; index >= 0; index--)
+        {
+            var candidate = stable[index];
+            if (!PackageManagerParsers.IsNewer(installedVersion, candidate))
+                return (candidate, fetch);
+
+            if (await IsListedAsync(packageId, candidate, cancellationToken))
+                return (candidate, fetch);
+
+            Logging.Info($"{Id}: {packageId} {candidate} is unlisted on NuGet; not offered.");
+            if (++skipped >= MaxUnlistedSkipped)
+                break;
+        }
+
+        return (null, fetch);
+    }
+
+    private async Task<bool> IsListedAsync(string packageId, string version, CancellationToken cancellationToken)
+    {
+        var url = string.Format(RegistrationLeafFormat,
+            Uri.EscapeDataString(packageId.ToLowerInvariant()), Uri.EscapeDataString(version.ToLowerInvariant()));
+
+        var leaf = await RegistryEnrichment.FetchRawOutcomeAsync(httpClient, url, Logging, Id, packageId, cancellationToken);
+
+        return leaf.Body is null || PackageMetadataParsers.ParseNuGetListed(leaf.Body);
     }
 }

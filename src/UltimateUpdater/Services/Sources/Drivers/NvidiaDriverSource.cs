@@ -32,18 +32,28 @@ public sealed class NvidiaDriverSource : IUpdateSource
     private static readonly TimeSpan HttpTimeout = ExternalCallTimeouts.ScanDeadline;
     private static readonly TimeSpan InstallTimeout = TimeSpan.FromMinutes(30);
 
+    /// <summary>How long a download may go without a single new byte before it counts as stalled. The
+    /// clock restarts with every chunk, so a slow but steady line is never cut off by the file's size.</summary>
+    private static readonly TimeSpan DefaultDownloadStallTimeout = TimeSpan.FromMinutes(2);
+
     /// <summary>Where the download URL out of the lookup response is allowed to point.</summary>
     private static readonly string[] AllowedDownloadSuffixes = [".nvidia.com", ".geforce.com"];
 
     private readonly LoggingService _logging;
     private readonly HttpClient _httpClient;
     private readonly Func<IReadOnlyList<GpuInfo>> _detectGpus;
+    private readonly TimeSpan _downloadStallTimeout;
 
-    public NvidiaDriverSource(LoggingService logging, HttpClient httpClient, Func<IReadOnlyList<GpuInfo>>? detectGpus = null)
+    public NvidiaDriverSource(
+        LoggingService logging,
+        HttpClient httpClient,
+        Func<IReadOnlyList<GpuInfo>>? detectGpus = null,
+        TimeSpan? downloadStallTimeout = null)
     {
         _logging = logging;
         _httpClient = httpClient;
         _detectGpus = detectGpus ?? DriverDetection.DetectGpus;
+        _downloadStallTimeout = downloadStallTimeout ?? DefaultDownloadStallTimeout;
     }
 
     public string Id => "nvidia-driver";
@@ -260,11 +270,16 @@ public sealed class NvidiaDriverSource : IUpdateSource
         }
     }
 
-    private async Task DownloadAsync(string url, string target, IProgress<InstallProgress> progress, string name, CancellationToken cancellationToken)
+    /// <summary>
+    /// Downloads the installer. Waiting for the response headers gets the ordinary lookup deadline; the
+    /// body has no total deadline at all, only a stall deadline that restarts with every chunk, so an
+    /// ~800 MB driver on a slow but live line finishes instead of always hitting a fixed cut-off.
+    /// </summary>
+    internal async Task DownloadAsync(string url, string target, IProgress<InstallProgress> progress, string name, CancellationToken cancellationToken)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        timeoutCts.CancelAfter(HttpTimeout.Add(InstallTimeout));
+        timeoutCts.CancelAfter(HttpTimeout);
 
         using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeoutCts.Token);
         response.EnsureSuccessStatusCode();
@@ -287,9 +302,25 @@ public sealed class NvidiaDriverSource : IUpdateSource
 
         var buffer = new byte[81920];
         long received = 0;
-        int read;
-        while ((read = await source.ReadAsync(buffer, timeoutCts.Token)) > 0)
+        while (true)
         {
+            // The same token source, re-armed: from here only silence counts, never elapsed time.
+            timeoutCts.CancelAfter(_downloadStallTimeout);
+
+            int read;
+            try
+            {
+                read = await source.ReadAsync(buffer, timeoutCts.Token);
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                throw new TimeoutException(
+                    $"nvidia-driver: the download timed out; no data arrived for {_downloadStallTimeout.TotalMinutes:0.##} minutes.");
+            }
+
+            if (read <= 0)
+                break;
+
             received += read;
             if (received > MaxDriverBytes)
                 throw new InvalidOperationException("nvidia-driver: the installer exceeded the size limit mid-download; aborting.");
@@ -357,8 +388,8 @@ public sealed class NvidiaDriverSource : IUpdateSource
                 if (!await WaitForExitBoundedAsync(process, InstallTimeout))
                 {
                     throw new InvalidOperationException(
-                        "The NVIDIA installer is still running and no longer reports its progress; "
-                        + "its result will show in NVIDIA's own installer window.");
+                        "The NVIDIA installer is still running in the background and no longer reports its progress; "
+                        + "its result shows in the next scan.");
                 }
             }
 

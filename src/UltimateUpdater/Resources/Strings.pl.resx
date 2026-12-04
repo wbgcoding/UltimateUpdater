@@ -771,6 +771,9 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Otwiera klienta {0}. {0} aktualizuje się i swoje gry przy uruchomieniu; ta aplikacja nie może tego ani zobaczyć, ani uruchomić.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Otwiera aplikację {0}. {0} aktualizuje się przy uruchomieniu; ta aplikacja nie może tego ani zobaczyć, ani uruchomić.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>W Ultimate Updater wystąpił problem</value>
   </data>
@@ -1847,7 +1850,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Instalator NVIDIA nadal działał, gdy ta aplikacja przestała na niego czekać.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Sprawdź własne okno instalatora NVIDIA lub listę zainstalowanych aplikacji Windows, aby zobaczyć, czy instalacja została faktycznie ukończona.</value>
+    <value>Instalator nadal działa w tle i nie pokazuje okna. Uruchom skanowanie ponownie za kilka minut; pokaże ono, czy sterownik został zaktualizowany.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Narzędzie nie zakończyło pracy w czasie dozwolonym przez tę aplikację.</value>
@@ -2379,6 +2382,9 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>Zastąpiony wersją {0} ({1})</value>
+  </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>Zastąpiony wersją {0}</value>
   </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>Zastąpiony nowszą wersją</value>

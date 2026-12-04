@@ -771,6 +771,9 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>{0} istemcisini açar. {0}, başlangıçta kendisini ve oyunlarını günceller; bu uygulama bunu ne görebilir ne de tetikleyebilir.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>{0} uygulamasını açar. {0}, başlangıçta kendisini günceller; bu uygulama bunu ne görebilir ne de tetikleyebilir.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater bir sorunla karşılaştı</value>
   </data>
@@ -1847,7 +1850,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Bu uygulama beklemeyi bıraktığında NVIDIA yükleyicisi hâlâ çalışıyordu.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Gerçekten tamamlanıp tamamlanmadığını görmek için NVIDIA'nın kendi yükleyici penceresini veya Windows'un yüklü uygulamalar listesini kontrol edin.</value>
+    <value>Yükleyici arka planda çalışmaya devam ediyor ve pencere göstermiyor. Birkaç dakika sonra yeniden tarayın; sonraki tarama sürücünün güncellenip güncellenmediğini gösterir.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Araç, bu uygulamanın kendisine izin verdiği süre içinde tamamlanmadı.</value>
@@ -2379,6 +2382,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>{0} sürümüyle değiştirildi ({1})</value>
+  </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>{0} sürümüyle değiştirildi</value>
   </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>Daha yeni bir sürümle değiştirildi</value>

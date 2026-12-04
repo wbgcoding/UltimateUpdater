@@ -76,6 +76,10 @@ public sealed partial class DriverPackageCandidateViewModel : ObservableObject
             if (!string.IsNullOrWhiteSpace(candidate.NewerVersion) && candidate.NewerDate is { } newerDate)
                 return string.Format(loc["CleanupDriverReasonSuperseded"], candidate.NewerVersion, newerDate.ToString("d", CultureInfo.CurrentUICulture));
 
+            // a newer version with no known date still names the version
+            if (!string.IsNullOrWhiteSpace(candidate.NewerVersion))
+                return string.Format(loc["CleanupDriverReasonSupersededVersion"], candidate.NewerVersion);
+
             return loc["CleanupDriverReasonSupersededPlain"];
         }
     }

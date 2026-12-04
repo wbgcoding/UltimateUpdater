@@ -232,22 +232,34 @@ public partial class MainViewModel
 
             var cacheKey = EnrichmentCache.Key(row.Item.SourceId, row.Item.Id, row.Item.AvailableVersion);
 
-            // A cache hit needs no network and no concurrency slot.
-            if (_enrichmentCache.TryGet(cacheKey, out var cached))
+            // A cache hit needs no network and no concurrency slot, unless the entry is only what a changelog
+            // click left behind: that one is shown, then completed by the registry fetch below.
+            var hasCached = _enrichmentCache.TryGet(cacheKey, out var cached);
+            if (hasCached)
             {
                 await _dispatcher.InvokeAsync(
                     () => row.ApplyEnrichment(
                         cached.PublishDate, cached.DownloadSize, cached.ProjectUrl, cached.AvailableVersion,
                         cached.ChangelogBody, cached.ChangelogUrl, cached.Publisher),
                     DispatcherPriority.Background);
-                return;
+
+                if (!EnrichmentCache.IsChangelogOnly(cached))
+                    return;
             }
 
             await gate.WaitAsync(cancellationToken);
             try
             {
-                if (await EnrichAtScanPriorityAsync(source, row.Item, cancellationToken) is { } enrichment)
+                if (await EnrichAtScanPriorityAsync(source, row.Item, cancellationToken) is { } fetched)
                 {
+                    // what the click already found stays, unless the fetch brings its own
+                    var enrichment = hasCached
+                        ? fetched with
+                        {
+                            ChangelogBody = fetched.ChangelogBody ?? cached.ChangelogBody,
+                            ChangelogUrl = fetched.ChangelogUrl ?? cached.ChangelogUrl,
+                        }
+                        : fetched;
                     _enrichmentCache.Set(cacheKey, enrichment);
                     await _dispatcher.InvokeAsync(
                         () => row.ApplyEnrichment(

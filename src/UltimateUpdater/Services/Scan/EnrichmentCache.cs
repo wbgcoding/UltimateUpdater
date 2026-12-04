@@ -96,6 +96,15 @@ public sealed class EnrichmentCache
 
     public static string Key(string sourceId, string itemId, string? version) => $"{sourceId}:{itemId}:{version}";
 
+    /// <summary>
+    /// An entry that holds nothing but a changelog link or text: what a click on the changelog button
+    /// leaves behind for a row the scan has not enriched yet. It is not a finished entry, so the scan's own
+    /// enrichment must still fetch the date, size and project link and merge them in.
+    /// </summary>
+    internal static bool IsChangelogOnly(UpdateEnrichment enrichment) =>
+        enrichment is { PublishDate: null, DownloadSize: null, ProjectUrl: null, AvailableVersion: null, Publisher: null }
+        && (enrichment.ChangelogBody is not null || enrichment.ChangelogUrl is not null);
+
     public bool TryGet(string key, out UpdateEnrichment enrichment)
     {
         EnsureLoaded();

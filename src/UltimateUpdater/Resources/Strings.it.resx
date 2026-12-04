@@ -771,6 +771,9 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Apre il client {0}. {0} aggiorna sé stesso e i suoi giochi all'avvio; questa app non può né vedere né avviare tale aggiornamento.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Apre l'app {0}. {0} si aggiorna da sola all'avvio; questa app non può né vedere né avviare tale aggiornamento.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater ha riscontrato un problema</value>
   </data>
@@ -1847,7 +1850,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Il programma di installazione NVIDIA era ancora in esecuzione quando questa app ha smesso di attenderlo.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Controllare la finestra del programma di installazione NVIDIA oppure l'elenco delle app installate di Windows per verificare se è realmente terminato.</value>
+    <value>Il programma di installazione continua in background e non mostra alcuna finestra. Esegui una nuova ricerca tra qualche minuto; mostrerà se il driver è stato aggiornato.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Lo strumento non ha terminato entro il tempo consentito da questa app.</value>
@@ -2379,6 +2382,9 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>Sostituito dalla versione {0} ({1})</value>
+  </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>Sostituito dalla versione {0}</value>
   </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>Sostituito da una versione più recente</value>

@@ -231,6 +231,39 @@ public static class PackageMetadataParsers
     }
 
     /// <summary>
+    /// A NuGet registration leaf → false when the version is unlisted (withdrawn from the feed: `dotnet tool
+    /// update` does not install it), by the leaf's own `listed` flag or its 1900 publish sentinel. A leaf that
+    /// says nothing about it, or is not a leaf at all, counts as listed: only a clear "unlisted" hides a version.
+    /// </summary>
+    public static bool ParseNuGetListed(string json)
+    {
+        if (!JsonElementHelpers.TryParseJson(json, out var document) || document is null)
+            return true;
+
+        using (document)
+        {
+            var root = document.RootElement;
+            if (root.ValueKind != JsonValueKind.Object)
+                return true;
+
+            var scopes = root.TryGetProperty("catalogEntry", out var entry) && entry.ValueKind == JsonValueKind.Object
+                ? new[] { root, entry }
+                : new[] { root };
+
+            foreach (var scope in scopes)
+            {
+                if (scope.TryGetProperty("listed", out var listed) && listed.ValueKind == JsonValueKind.False)
+                    return false;
+
+                if (ReadDate(scope, "published") is { Year: <= 1901 })
+                    return false;
+            }
+
+            return true;
+        }
+    }
+
+    /// <summary>
     /// A NuGet registration leaf (`registration5-semver1/{id}/{version}.json`) → the package's publish
     /// date. NuGet marks an unlisted package with the sentinel year 1900, which is treated as "unknown".
     /// </summary>

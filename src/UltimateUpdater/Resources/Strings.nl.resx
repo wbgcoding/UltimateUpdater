@@ -771,6 +771,9 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Opent de {0}-client. {0} werkt zichzelf en de games bij het opstarten bij; deze app kan dat niet zien en niet starten.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Opent de app {0}. {0} werkt zichzelf bij het opstarten bij; deze app kan dat niet zien en niet starten.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater is op een probleem gestuit</value>
   </data>
@@ -1847,7 +1850,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Het NVIDIA-installatieprogramma draaide nog toen deze app stopte met wachten.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Controleer het eigen installatievenster van NVIDIA, of de lijst geïnstalleerde apps van Windows, om te zien of het daadwerkelijk is voltooid.</value>
+    <value>Het installatieprogramma blijft op de achtergrond draaien en toont geen venster. Zoek over een paar minuten opnieuw; de volgende scan toont of het stuurprogramma is bijgewerkt.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>De tool is niet binnen de tijd voltooid die deze app ervoor toestaat.</value>
@@ -2379,6 +2382,9 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>Vervangen door versie {0} ({1})</value>
+  </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>Vervangen door versie {0}</value>
   </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>Vervangen door een nieuwere versie</value>

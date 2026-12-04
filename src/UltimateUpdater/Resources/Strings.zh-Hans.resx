@@ -771,6 +771,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>打开 {0} 客户端。{0} 会在启动时自行更新自身及其游戏；此应用无法查看或触发该过程。</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>打开 {0} 应用。{0} 会在启动时自行更新；此应用无法查看或触发该过程。</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater 遇到问题</value>
   </data>
@@ -1847,7 +1850,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>此应用停止等待时，NVIDIA 安装程序仍在运行。</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>请查看 NVIDIA 自身的安装程序窗口，或 Windows 的已安装应用列表，以确认它是否实际已完成。</value>
+    <value>安装程序仍在后台运行，不会显示窗口。请几分钟后重新扫描；下一次扫描会显示驱动程序是否已更新。</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>该工具未能在此应用允许的时间内完成。</value>
@@ -2379,6 +2382,9 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>已被版本 {0} ({1}) 取代</value>
+  </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>已被版本 {0} 取代</value>
   </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>已被较新版本取代</value>
