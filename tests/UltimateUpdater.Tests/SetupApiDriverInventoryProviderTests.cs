@@ -55,6 +55,7 @@ public class SetupApiDriverInventoryProviderTests
         bool succeeded, int propertyType, int lastError, bool expected) =>
         Assert.Equal(expected, SetupApiDriverInventoryProvider.InfPathReadIsConclusive(succeeded, propertyType, lastError));
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public void GatherDevices_resolves_every_device_property_without_throwing()
     {
@@ -77,6 +78,7 @@ public class SetupApiDriverInventoryProviderTests
     /// <c>%windir%\INF\oem*.inf</c> actually holds right now: every one of those published files must come
     /// back, under its own published name (the only name pnputil accepts), never zero.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void GatherPackages_finds_every_published_oem_inf_file()
     {

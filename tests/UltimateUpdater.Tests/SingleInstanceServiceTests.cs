@@ -191,6 +191,7 @@ public class SingleInstanceServiceTests
         Assert.Equal(64, SingleInstanceService.MaxRequestChars);
     }
 
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task A_second_launch_reaches_the_listener_over_the_pipe_and_gets_an_answer()
     {

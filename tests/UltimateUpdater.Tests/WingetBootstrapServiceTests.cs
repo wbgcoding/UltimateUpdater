@@ -97,9 +97,9 @@ public class WingetBootstrapServiceTests
     [Fact]
     public async Task OfferAsync_is_a_harmless_no_op_once_winget_is_present()
     {
-        // winget IS present on the machine running this test, so NeedsOffer is false from the very start
+        // winget is reported present through the seam, so NeedsOffer is false from the very start
         // and OfferAsync must return immediately without touching the network or showing a dialog.
-        var service = new WingetBootstrapService(new HttpClient(), new LoggingService());
+        var service = new WingetBootstrapService(new HttpClient(), new LoggingService(), () => true);
 
         Assert.False(service.NeedsOffer);
         var outcome = await service.OfferAsync(null, CancellationToken.None);
