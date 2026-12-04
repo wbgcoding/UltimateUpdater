@@ -164,6 +164,13 @@ internal static class WpfHarness
                     ShowInTaskbar = false,
                     Width = 0,
                     Height = 0,
+                    // Off-screen and non-activating: Windows clamps a zero size to the minimum caption
+                    // window, and an on-screen, activating one flashes on the desktop and steals focus.
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -32000,
+                    Top = -32000,
+                    ShowActivated = false,
+                    WindowStyle = WindowStyle.None,
                     Style = new Style(typeof(Window)),
                 };
                 placeholderMainWindow.Show();
@@ -324,8 +331,11 @@ internal static class WpfHarness
     {
         ThemeService.RemoveHighContrastSurfaceOverrides();
 
-        ApplicationThemeManager.Apply(theme, WindowBackdropType.None, updateAccent: true);
-        ThemeService.ApplyAccentContrast(ApplicationAccentColorManager.SystemAccent);
+        // The fixed accent the app ships by default, never the Windows accent of the machine running the
+        // tests: accent first, then the theme without its own accent update, as ThemeService.ApplyCore does.
+        ApplicationAccentColorManager.Apply(ThemeService.DefaultAccent, theme);
+        ApplicationThemeManager.Apply(theme, WindowBackdropType.None, updateAccent: false);
+        ThemeService.ApplyAccentContrast(ThemeService.DefaultAccent);
 
         if (theme == ApplicationTheme.Dark)
             ThemeService.ApplyDarkPaletteOverrides();
@@ -515,7 +525,9 @@ internal static class WpfHarness
         var dispatcher = System.Windows.Application.Current?.Dispatcher ?? Dispatcher.CurrentDispatcher;
         if (!dispatcher.CheckAccess())
         {
-            dispatcher.Invoke(() => { }, DispatcherPriority.Background);
+            if (!dispatcher.InvokeAsync(() => { }, DispatcherPriority.Background).Task.Wait(UiWaitTimeout))
+                throw new TimeoutException($"The WPF harness dispatcher did not drain within {UiWaitTimeout.TotalSeconds:0} seconds. {Diagnosis()}");
+
             return;
         }
 
