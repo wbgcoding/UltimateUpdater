@@ -2185,8 +2185,8 @@ public partial class WindowLayoutTests
     }
 
     /// <summary>
-    /// Every sortable header shows a sort mark: the neutral up/down mark in the tertiary tone on the inactive
-    /// ones, the direction in the accent on the active one, and each carries a "sort by" tooltip.
+    /// Only the active sortable header shows a sort mark, its direction in the accent; the inactive ones show
+    /// no mark at all, and every header carries a "sort by" tooltip.
     /// </summary>
     [Fact]
     public void Every_sortable_header_shows_a_sort_mark_and_a_tooltip()
