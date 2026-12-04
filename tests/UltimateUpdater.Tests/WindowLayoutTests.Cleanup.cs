@@ -1555,38 +1555,42 @@ public partial class WindowLayoutTests
     {
         RenderResult? result = null;
 
-        WpfHarness.OnUiThread(() =>
+        try
         {
-            LocalizationService.Instance.Apply("de");
-            ApplyTheme("light");
+            WpfHarness.OnUiThread(() =>
+            {
+                LocalizationService.Instance.Apply("de");
+                ApplyTheme("light");
 
-            var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
-            var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
-            WpfHarness.WaitForCleanupCatalog(viewModel);
+                var logging = new LoggingService();
+                var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+                var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
+                WpfHarness.WaitForCleanupCatalog(viewModel);
 
-            foreach (var item in viewModel.Items)
-                item.IsScanning = false;
+                foreach (var item in viewModel.Items)
+                    item.IsScanning = false;
 
-            var target = viewModel.Items.First(i => i.Target.Kind == CleanupKind.Directories);
-            target.Bytes = 340L * 1024 * 1024;
-            target.Files = 812;
-            target.SetEntries(
-                [
-                    new CleanupEntry(@"C:\Temp\Spotify", "Spotify", 210L * 1024 * 1024, 640,
-                        new DateTimeOffset(2026, 5, 2, 0, 0, 0, TimeSpan.Zero),
-                        new DateTimeOffset(2026, 8, 6, 0, 0, 0, TimeSpan.Zero), CleanupEntryType.Cache),
-                ],
-                omittedCount: 27, omittedBytes: 40L * 1024 * 1024);
+                var target = viewModel.Items.First(i => i.Target.Kind == CleanupKind.Directories);
+                target.Bytes = 340L * 1024 * 1024;
+                target.Files = 812;
+                target.SetEntries(
+                    [
+                        new CleanupEntry(@"C:\Temp\Spotify", "Spotify", 210L * 1024 * 1024, 640,
+                            new DateTimeOffset(2026, 5, 2, 0, 0, 0, TimeSpan.Zero),
+                            new DateTimeOffset(2026, 8, 6, 0, 0, 0, TimeSpan.Zero), CleanupEntryType.Cache),
+                    ],
+                    omittedCount: 27, omittedBytes: 40L * 1024 * 1024);
 
-            var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
-            result = WpfHarness.RenderWindow(window, "cleanup-entries-light-de", (int)window.Width, (int)window.Height);
-        });
+                var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
+                result = WpfHarness.RenderWindow(window, "cleanup-entries-light-de", (int)window.Width, (int)window.Height);
+            });
 
-        AssertRendered(result);
-
-        // put the harness back so the remaining snapshots are not rendered half-light
-        WpfHarness.OnUiThread(() => ApplyTheme("dark"));
+            AssertRendered(result);
+        }
+        finally
+        {
+            WpfHarness.OnUiThread(() => ApplyTheme("dark"));
+        }
     }
 
     /// <summary>
@@ -1645,44 +1649,48 @@ public partial class WindowLayoutTests
     {
         RenderResult? result = null;
 
-        WpfHarness.OnUiThread(() =>
+        try
         {
-            LocalizationService.Instance.Apply("en");
-            ApplyTheme("light");
+            WpfHarness.OnUiThread(() =>
+            {
+                LocalizationService.Instance.Apply("en");
+                ApplyTheme("light");
 
-            var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
-            var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
-            WpfHarness.WaitForCleanupCatalog(viewModel);
+                var logging = new LoggingService();
+                var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+                var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
+                WpfHarness.WaitForCleanupCatalog(viewModel);
 
-            foreach (var item in viewModel.Items)
-                item.IsScanning = false;
+                foreach (var item in viewModel.Items)
+                    item.IsScanning = false;
 
-            var target = viewModel.Items.First(i => i.Target.Kind == CleanupKind.Directories);
-            target.Bytes = 220L * 1024 * 1024;
-            target.Files = 640;
-            target.SetEntries(
-                [
-                    new CleanupEntry(@"C:\Temp\Spotify", "Spotify", 180L * 1024 * 1024, 600,
-                        new DateTimeOffset(2026, 5, 2, 0, 0, 0, TimeSpan.Zero),
-                        new DateTimeOffset(2026, 8, 6, 0, 0, 0, TimeSpan.Zero), CleanupEntryType.Cache),
-                    new CleanupEntry(@"C:\Temp\CrashDumps", "CrashDumps", 30L * 1024 * 1024, 30,
-                        new DateTimeOffset(2026, 4, 1, 0, 0, 0, TimeSpan.Zero),
-                        new DateTimeOffset(2026, 8, 1, 0, 0, 0, TimeSpan.Zero), CleanupEntryType.CrashReports),
-                ]);
+                var target = viewModel.Items.First(i => i.Target.Kind == CleanupKind.Directories);
+                target.Bytes = 220L * 1024 * 1024;
+                target.Files = 640;
+                target.SetEntries(
+                    [
+                        new CleanupEntry(@"C:\Temp\Spotify", "Spotify", 180L * 1024 * 1024, 600,
+                            new DateTimeOffset(2026, 5, 2, 0, 0, 0, TimeSpan.Zero),
+                            new DateTimeOffset(2026, 8, 6, 0, 0, 0, TimeSpan.Zero), CleanupEntryType.Cache),
+                        new CleanupEntry(@"C:\Temp\CrashDumps", "CrashDumps", 30L * 1024 * 1024, 30,
+                            new DateTimeOffset(2026, 4, 1, 0, 0, 0, TimeSpan.Zero),
+                            new DateTimeOffset(2026, 8, 1, 0, 0, 0, TimeSpan.Zero), CleanupEntryType.CrashReports),
+                    ]);
 
-            var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
-            result = WpfHarness.RenderWindow(window, "cleanup-entries-mixed-risk-light-en", (int)window.Width, (int)window.Height);
-        });
+                var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
+                result = WpfHarness.RenderWindow(window, "cleanup-entries-mixed-risk-light-en", (int)window.Width, (int)window.Height);
+            });
 
-        AssertRendered(result);
-
-        // put the harness back so the remaining snapshots are not rendered half-light
-        WpfHarness.OnUiThread(() =>
+            AssertRendered(result);
+        }
+        finally
         {
-            ApplyTheme("dark");
-            LocalizationService.Instance.Apply("de");
-        });
+            WpfHarness.OnUiThread(() =>
+            {
+                ApplyTheme("dark");
+                LocalizationService.Instance.Apply("de");
+            });
+        }
     }
 
     /// <summary>Earlier cleanups, pulled out of the target list into their own window, empty
@@ -1955,31 +1963,36 @@ public partial class WindowLayoutTests
     {
         RenderResult? result = null;
 
-        WpfHarness.OnUiThread(() =>
+        try
         {
-            LocalizationService.Instance.Apply("de");
-            ApplyTheme("light");
-
-            var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
-            var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
-            WpfHarness.WaitForCleanupCatalog(viewModel);
-
-            viewModel.History.Add(new CleanupHistoryRowViewModel(new CleanupHistoryEntry
+            WpfHarness.OnUiThread(() =>
             {
-                Timestamp = new DateTimeOffset(2026, 8, 5, 9, 12, 0, TimeSpan.Zero),
-                FreedBytes = 40L * 1024 * 1024,
-                Stopped = true,
-                Areas = [new CleanupHistoryArea { Id = "windows-update-cache", TitleKey = "CleanupUpdateCache", FreedBytes = 40L * 1024 * 1024 }],
-            }));
+                LocalizationService.Instance.Apply("de");
+                ApplyTheme("light");
 
-            var window = new CleanupHistoryWindow(viewModel);
-            result = WpfHarness.RenderWindow(window, "cleanup-history-light-de", (int)window.Width, (int)window.MaxHeight);
-        });
+                var logging = new LoggingService();
+                var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+                var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
+                WpfHarness.WaitForCleanupCatalog(viewModel);
 
-        AssertRendered(result);
+                viewModel.History.Add(new CleanupHistoryRowViewModel(new CleanupHistoryEntry
+                {
+                    Timestamp = new DateTimeOffset(2026, 8, 5, 9, 12, 0, TimeSpan.Zero),
+                    FreedBytes = 40L * 1024 * 1024,
+                    Stopped = true,
+                    Areas = [new CleanupHistoryArea { Id = "windows-update-cache", TitleKey = "CleanupUpdateCache", FreedBytes = 40L * 1024 * 1024 }],
+                }));
 
-        WpfHarness.OnUiThread(() => ApplyTheme("dark"));
+                var window = new CleanupHistoryWindow(viewModel);
+                result = WpfHarness.RenderWindow(window, "cleanup-history-light-de", (int)window.Width, (int)window.MaxHeight);
+            });
+
+            AssertRendered(result);
+        }
+        finally
+        {
+            WpfHarness.OnUiThread(() => ApplyTheme("dark"));
+        }
     }
 
     /// <summary>A catalogue that failed to build says so in the caution colour (a recoverable state, not a
