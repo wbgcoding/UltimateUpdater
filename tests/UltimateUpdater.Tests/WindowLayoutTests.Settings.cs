@@ -442,9 +442,13 @@ public partial class WindowLayoutTests
                 var combo = (ComboBox)window.FindName(name)!;
                 var textWidth = MeasureTextWidth(selectedText);
 
-                Assert.True(combo.ActualWidth >= textWidth,
-                    $"'{name}' is {combo.ActualWidth:0.#}px wide, narrower than its selected text " +
-                    $"'{selectedText}' at {textWidth:0.#}px.");
+                // The selection's own text area, not the whole box: the box adds the template's side
+                // margins and border, so a box that still passes can hide a text area that clips.
+                var presenter = FindFirstDescendant<ContentPresenter>(combo);
+                Assert.NotNull(presenter);
+                Assert.True(presenter!.ActualWidth >= textWidth,
+                    $"'{name}' shows its selection in {presenter.ActualWidth:0.#}px (box {combo.ActualWidth:0.#}px), " +
+                    $"narrower than its selected text '{selectedText}' at {textWidth:0.#}px.");
             }
         });
     }
