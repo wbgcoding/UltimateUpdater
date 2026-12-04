@@ -331,8 +331,11 @@ internal static class WpfHarness
     {
         ThemeService.RemoveHighContrastSurfaceOverrides();
 
-        ApplicationThemeManager.Apply(theme, WindowBackdropType.None, updateAccent: true);
-        ThemeService.ApplyAccentContrast(ApplicationAccentColorManager.SystemAccent);
+        // The fixed accent the app ships by default, never the Windows accent of the machine running the
+        // tests: accent first, then the theme without its own accent update, as ThemeService.ApplyCore does.
+        ApplicationAccentColorManager.Apply(ThemeService.DefaultAccent, theme);
+        ApplicationThemeManager.Apply(theme, WindowBackdropType.None, updateAccent: false);
+        ThemeService.ApplyAccentContrast(ThemeService.DefaultAccent);
 
         if (theme == ApplicationTheme.Dark)
             ThemeService.ApplyDarkPaletteOverrides();

@@ -74,6 +74,29 @@ public class ThemeIsolationTests
         });
     }
 
+    [Fact]
+    public void Applying_a_theme_uses_the_fixed_default_accent_and_not_the_machines_accent()
+    {
+        // The accent the app ships is the fixed blue; the harness must not measure the accent of
+        // whichever machine runs the tests.
+        WpfHarness.OnUiThread(() =>
+        {
+            try
+            {
+                ApplicationAccentColorManager.Apply(Color.FromRgb(0xFF, 0x00, 0x00), ApplicationTheme.Light);
+
+                WpfHarness.ApplyTheme(ApplicationTheme.Light);
+
+                var accent = System.Windows.Application.Current!.Resources["SystemAccentColor"];
+                Assert.Equal(Color.FromRgb(0x00, 0x78, 0xD4), accent);
+            }
+            finally
+            {
+                WpfHarness.ApplyTheme(ApplicationTheme.Dark);
+            }
+        });
+    }
+
     /// <summary>
     /// High contrast and the dark palette share the page, card, control and text keys. The apply pass used
     /// to write the high-contrast brushes and then remove the dark palette afterwards, which deleted those
