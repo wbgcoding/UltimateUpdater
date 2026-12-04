@@ -2066,13 +2066,26 @@ public partial class WindowLayoutTests
         var runningLaneWidth = 0.0;
         string? doneWord = null;
         var doneWordVisible = false;
-        var idleLaneVisible = true;
+        var idleLaneCount = 0;
+        var idleLaneWidths = new List<double>();
 
         WpfHarness.OnUiThread(() =>
         {
             var (viewModel, theme, settings) = CreateMainViewModel("en");
             Populate(viewModel);
             viewModel.SearchQuery = "steam";
+
+            // Children are fixed when a row is built, so the Steam row is rebuilt here with a third game:
+            // two games are both given a state below, which would leave no idle child to check.
+            viewModel.Updates.Remove(viewModel.Updates.First(r => r.Item.Id == "steam"));
+            viewModel.Updates.Add(new UpdateRowViewModel(Item("steam", "Steam", "steam", UpdateCategory.Games, null, null,
+                open: "steam://open/downloads",
+                children:
+                [
+                    Item("730", "Counter-Strike 2", "steam", UpdateCategory.Games, "1.41.2.0", "1.41.3.0", open: "steam://open/downloads"),
+                    Item("440", "Team Fortress 2", "steam", UpdateCategory.Games, "12345", "12999", open: "steam://open/downloads"),
+                    Item("620", "Portal 2", "steam", UpdateCategory.Games, "100", "101", open: "steam://open/downloads"),
+                ])));
             var steam = viewModel.Updates.First(r => r.Item.Id == "steam");
             var running = steam.Children[0];
             var done = steam.Children[1];
@@ -2098,8 +2111,11 @@ public partial class WindowLayoutTests
             doneWordVisible = word is { Visibility: Visibility.Visible, ActualWidth: > 0 };
 
             // A child that never ran anything keeps both lanes collapsed.
-            idleLaneVisible = FindAllByName<FrameworkElement>(content, "ChildStateLane")
-                .Any(e => e.DataContext is UpdateRowViewModel r && r.InstallState == RowInstallState.Idle && e.ActualWidth > 0);
+            idleLaneWidths = FindAllByName<FrameworkElement>(content, "ChildStateLane")
+                .Where(e => e.DataContext is UpdateRowViewModel r && r.InstallState == RowInstallState.Idle)
+                .Select(e => e.ActualWidth)
+                .ToList();
+            idleLaneCount = idleLaneWidths.Count;
         });
 
         AssertRendered(result);
@@ -2107,7 +2123,8 @@ public partial class WindowLayoutTests
         Assert.True(runningLaneWidth > 0);
         Assert.Equal("Uninstalled", doneWord);
         Assert.True(doneWordVisible, "A finished uninstall should show its state word.");
-        Assert.False(idleLaneVisible, "An idle child should not reserve any state lane width.");
+        Assert.True(idleLaneCount > 0, "The Steam row should hold a child that never ran anything, or the idle check proves nothing.");
+        Assert.All(idleLaneWidths, width => Assert.True(width == 0, $"An idle child should not reserve any state lane width, its lane is {width:0.#} px wide."));
     }
 
     /// <summary>
