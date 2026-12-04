@@ -315,10 +315,16 @@ public static class PackageManagerParsers
     }
 
     /// <summary>NuGet flat-container index → newest STABLE version, ignoring pre-releases.</summary>
-    public static string? ParseNuGetLatestStable(string json)
+    public static string? ParseNuGetLatestStable(string json) => ParseNuGetStableVersions(json).LastOrDefault();
+
+    /// <summary>
+    /// NuGet flat-container index → every STABLE version, oldest first (the feed's own order). The index
+    /// also lists unlisted versions; whether one of them is listed is asked of the registration leaf.
+    /// </summary>
+    public static IReadOnlyList<string> ParseNuGetStableVersions(string json)
     {
         if (!JsonElementHelpers.TryParseJson(json, out var document) || document is null)
-            return null;
+            return [];
 
         using (document)
         {
@@ -326,10 +332,10 @@ public static class PackageManagerParsers
                 !document.RootElement.TryGetProperty("versions", out var versions) ||
                 versions.ValueKind != JsonValueKind.Array)
             {
-                return null;
+                return [];
             }
 
-            string? latest = null;
+            var stable = new List<string>();
             foreach (var element in versions.EnumerateArray())
             {
                 // GetString() throws on anything that is not a JSON string, and this parser's caller
@@ -341,11 +347,11 @@ public static class PackageManagerParsers
                 var value = element.GetString();
                 if (string.IsNullOrWhiteSpace(value) || value.Contains('-'))
                     continue;
-                latest = value;
+                stable.Add(value);
             }
 
             // the feed is ordered oldest→newest, so the last stable entry is the newest one
-            return latest;
+            return stable;
         }
     }
 
