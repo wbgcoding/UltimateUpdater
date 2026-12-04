@@ -325,12 +325,15 @@ public class UninstallCommandTests
     [Fact]
     public async Task A_non_numeric_steam_id_refuses_removal_outright()
     {
-        var source = new SteamSource(new LoggingService());
+        // Recording stand-in for the shell hand-off: a regressed id check must not reach the real shell.
+        var launched = new List<string>();
+        var source = new SteamSource(new LoggingService(), launched.Add);
         var game = SteamItem("440/../evil");
 
         Assert.False(source.CanUninstall(game));
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             source.UninstallAsync(game, new Progress<InstallProgress>(), CancellationToken.None));
+        Assert.Empty(launched);
     }
 
     /// <summary>
