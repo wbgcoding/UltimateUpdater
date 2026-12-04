@@ -2383,6 +2383,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>バージョン {0} ({1}) に置き換え済み</value>
   </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>バージョン {0} に置き換え済み</value>
+  </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>新しいバージョンに置き換え済み</value>
   </data>

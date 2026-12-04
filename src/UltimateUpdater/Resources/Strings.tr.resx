@@ -2383,6 +2383,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>{0} sürümüyle değiştirildi ({1})</value>
   </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>{0} sürümüyle değiştirildi</value>
+  </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>Daha yeni bir sürümle değiştirildi</value>
   </data>

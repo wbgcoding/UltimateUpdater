@@ -2383,6 +2383,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>Înlocuit de versiunea {0} ({1})</value>
   </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>Înlocuit de versiunea {0}</value>
+  </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>Înlocuit de o versiune mai nouă</value>
   </data>

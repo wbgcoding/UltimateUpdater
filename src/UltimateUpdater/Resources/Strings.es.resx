@@ -2383,6 +2383,9 @@ Esto no se puede deshacer.</value>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>Sustituido por la versión {0} ({1})</value>
   </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>Sustituido por la versión {0}</value>
+  </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>Sustituido por una versión más reciente</value>
   </data>

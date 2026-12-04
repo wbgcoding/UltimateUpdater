@@ -2383,6 +2383,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>已被版本 {0} ({1}) 取代</value>
   </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>已被版本 {0} 取代</value>
+  </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>已被较新版本取代</value>
   </data>

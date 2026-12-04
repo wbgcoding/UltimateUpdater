@@ -199,6 +199,17 @@ public class DriverCandidateViewModelTests
     }
 
     [Fact]
+    public void A_superseded_package_with_a_newer_version_but_no_date_still_names_the_version()
+    {
+        LocalizationService.Instance.Apply("en");
+        var vm = new DriverPackageCandidateViewModel(PackageDto(
+            newerVersion: "2.0", newerDate: null, isSuperseded: true));
+
+        Assert.Equal("Replaced by version 2.0", vm.ReasonText);
+        Assert.Contains("2.0", vm.ReasonText);
+    }
+
+    [Fact]
     public void A_superseded_package_without_newer_facts_gives_the_plain_reason()
     {
         LocalizationService.Instance.Apply("en");

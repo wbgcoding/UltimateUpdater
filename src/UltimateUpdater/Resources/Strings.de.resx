@@ -2383,6 +2383,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>Ersetzt durch Version {0} ({1})</value>
   </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>Ersetzt durch Version {0}</value>
+  </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>Durch eine neuere Version ersetzt</value>
   </data>

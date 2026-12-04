@@ -2383,6 +2383,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupDriverReasonSuperseded" xml:space="preserve">
     <value>Vervangen door versie {0} ({1})</value>
   </data>
+  <data name="CleanupDriverReasonSupersededVersion" xml:space="preserve">
+    <value>Vervangen door versie {0}</value>
+  </data>
   <data name="CleanupDriverReasonSupersededPlain" xml:space="preserve">
     <value>Vervangen door een nieuwere versie</value>
   </data>
