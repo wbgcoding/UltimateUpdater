@@ -2865,6 +2865,11 @@ public partial class WindowLayoutTests
                 .Single(g => g.DataContext is UpdateRowViewModel vm && vm.Name == snoozed.Name);
             var vm2 = (UpdateRowViewModel)row.DataContext;
             Assert.False(string.IsNullOrWhiteSpace(vm2.SnoozedBadgeLabel));
+
+            // The label text alone cannot fail on a broken render: the badge itself has to be on the row,
+            // bound to that text and laid out with a width.
+            var badge = FindAllDescendants<TextBlock>(row).Single(t => t.Text == vm2.SnoozedBadgeLabel);
+            Assert.True(badge.ActualWidth > 0, "the snoozed badge is on the row but has no width, so it is not shown");
         });
 
         AssertRendered(result);
