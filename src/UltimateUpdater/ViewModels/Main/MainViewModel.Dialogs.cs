@@ -358,7 +358,7 @@ public partial class MainViewModel
     }
 
     /// <summary>The npm lookup half. `npm view &lt;package&gt; homepage repository --json` names the repository and homepage; a GitHub repository becomes that repo's release-page URL and goes to the same release-link enrichment as above, so the notes come from one fetch path. A non-GitHub or absent repository falls back to the plain homepage link, without inventing text. Cached under the same EnrichmentCache key as <see cref="TryEnrichChangelogFromLinkAsync"/> (an empty, non-null cached ChangelogUrl means "tried this version, found nothing"), so a repeat click never shells out to npm again.</summary>
-    private async Task TryFetchNpmChangelogAsync(UpdateRowViewModel row)
+    internal async Task TryFetchNpmChangelogAsync(UpdateRowViewModel row)
     {
         await _enrichmentCache.LoadAsync();
         var cacheKey = EnrichmentCache.Key(row.Item.SourceId, row.Item.Id, row.Item.AvailableVersion);
@@ -371,6 +371,11 @@ public partial class MainViewModel
             var found = await _npmChangelogLookup(row.Item.Id, CancellationToken.None);
 
             url = NpmChangelogLookup.TryBuildGitHubReleasesUrl(found.RepositoryUrl) ?? UsableHomepage(found.Homepage);
+
+            // npm that could not be asked (offline, timeout, missing) is not "this package has no link":
+            // nothing is remembered, so the next click asks again.
+            if (found.Failed && url is null)
+                return;
 
             _enrichmentCache.Set(cacheKey, new UpdateEnrichment(
                 hasCached ? cached.PublishDate : null,

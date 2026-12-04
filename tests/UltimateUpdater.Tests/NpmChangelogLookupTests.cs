@@ -137,6 +137,43 @@ public class NpmChangelogLookupTests
         Assert.Null(url);
     }
 
+    [Fact]
+    public void A_timed_out_npm_run_is_a_failure_not_an_empty_answer()
+    {
+        var found = NpmChangelogLookup.FromResult(new ProcessResult(-1, "", "") { TimedOut = true }, "homepage");
+
+        Assert.True(found.Failed);
+        Assert.Null(found.Homepage);
+    }
+
+    [Fact]
+    public void An_offline_npm_run_is_a_failure_not_an_empty_answer()
+    {
+        var offline = new ProcessResult(1, """{"error":{"code":"ENOTFOUND","summary":"request failed"}}""", "");
+
+        Assert.True(NpmChangelogLookup.FromResult(offline, "repository").Failed);
+    }
+
+    [Fact]
+    public void A_package_npm_does_not_know_is_a_real_empty_answer()
+    {
+        var gone = new ProcessResult(1, """{"error":{"code":"E404","summary":"Not Found"}}""", "");
+
+        var found = NpmChangelogLookup.FromResult(gone, "homepage");
+
+        Assert.False(found.Failed);
+        Assert.Null(found.Homepage);
+    }
+
+    [Fact]
+    public void A_clean_npm_run_is_parsed_and_not_a_failure()
+    {
+        var found = NpmChangelogLookup.FromResult(new ProcessResult(0, "\"https://react.dev/\"", ""), "homepage");
+
+        Assert.False(found.Failed);
+        Assert.Equal("https://react.dev/", found.Homepage);
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("")]

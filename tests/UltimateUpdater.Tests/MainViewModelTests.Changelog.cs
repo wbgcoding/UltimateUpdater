@@ -223,6 +223,40 @@ public partial class MainViewModelTests
     }
 
     /// <summary>
+    /// npm that could not be asked (offline, timeout, missing) is not "this package has no link": the miss
+    /// must not be remembered, so the very next click asks npm again and can still find the link.
+    /// </summary>
+    [Fact]
+    public void A_failed_npm_lookup_is_asked_again_on_the_next_click()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            const string id = "npm-failed-then-found-package";
+            var calls = 0;
+            var viewModel = Create(
+                npmChangelogLookup: (_, _) => Task.FromResult(++calls == 1
+                    ? new NpmChangelogLookup.NpmChangelogSource(null, null, Failed: true)
+                    : new NpmChangelogLookup.NpmChangelogSource(null, "https://example.com/project")));
+            var row = new UpdateRowViewModel(Item(id, "Some npm tool", "npm"));
+
+            try
+            {
+                RunPumped(viewModel.TryFetchNpmChangelogAsync(row));
+                Assert.True(string.IsNullOrWhiteSpace(row.ChangelogUrl));
+
+                RunPumped(viewModel.TryFetchNpmChangelogAsync(row));
+
+                Assert.Equal(2, calls);
+                Assert.Equal("https://example.com/project", row.ChangelogUrl);
+            }
+            finally
+            {
+                RemovePersistedEnrichmentCacheEntry(EnrichmentCache.Key("npm", id, "2.0"));
+            }
+        });
+    }
+
+    /// <summary>
     /// Both the scanning rules and this fix's own acceptance require the npm changelog lookup to run
     /// ONLY on a deliberate click, never as part of a scan or the automatic post-scan enrichment pass
     /// that fires for every row. A full scan plus its enrichment pass over an npm row must complete
