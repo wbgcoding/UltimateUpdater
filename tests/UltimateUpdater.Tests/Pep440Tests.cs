@@ -95,6 +95,26 @@ public class Pep440Tests
         Assert.False(Pep440.Satisfies("not-a-version", ">=1.0"));
     }
 
+    [Theory]
+    [InlineData("2.0", ">=1.0,<=garbage", true)]
+    [InlineData("2.0", "^2.0", true)]
+    [InlineData("2.0", "==abc.*", true)]
+    [InlineData("2.0", ">=2.*", true)]
+    [InlineData("2.0", ">=3.0,~~1", false)]
+    [InlineData("2.0", "<1.0,nonsense", false)]
+    public void An_unparseable_clause_is_skipped_and_the_readable_ones_still_decide(string version, string specifier, bool expected) =>
+        Assert.Equal(expected, Pep440.Satisfies(version, specifier));
+
+    [Fact]
+    public void An_unparseable_clause_is_reported_once_per_clause()
+    {
+        var reported = new List<string>();
+
+        Assert.True(Pep440.Satisfies("2.0", ">=1.0, junk, ==x.*", reported.Add));
+
+        Assert.Equal(["junk", "==x.*"], reported);
+    }
+
     [Fact]
     public void An_epoch_outranks_the_release_and_must_match_for_equality()
     {

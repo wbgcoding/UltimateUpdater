@@ -187,17 +187,25 @@ public static class Pep440
     /// <summary>
     /// Whether <paramref name="version"/> satisfies every comma-separated clause of
     /// <paramref name="specifierSet"/> (PEP 440 §"Version specifiers": a comma is AND, never OR).
-    /// An unparseable version or an unparseable clause fails closed (does not satisfy) rather than
-    /// silently letting a candidate through a constraint nobody could actually check.
+    /// An unparseable version does not satisfy. A clause that cannot be parsed is skipped (reported to
+    /// <paramref name="onUnparsableClause"/>) rather than failing the whole set: a bound nobody can read must
+    /// not hide an update that every readable clause allows.
     /// </summary>
-    public static bool Satisfies(string version, string specifierSet)
+    public static bool Satisfies(string version, string specifierSet, Action<string>? onUnparsableClause = null)
     {
         if (!TryParse(version, out var parsedVersion))
             return false;
 
         foreach (var clause in specifierSet.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
-            if (!SatisfiesClause(parsedVersion, clause))
+            var verdict = SatisfiesClause(parsedVersion, clause);
+            if (verdict is null)
+            {
+                onUnparsableClause?.Invoke(clause);
+                continue;
+            }
+
+            if (verdict == false)
                 return false;
         }
 
@@ -207,11 +215,12 @@ public static class Pep440
     private static readonly Regex ClausePattern = new(
         @"^(?<op>==|!=|<=|>=|~=|<|>)\s*(?<value>[^\s]+)$", RegexOptions.Compiled);
 
-    private static bool SatisfiesClause(Version version, string clause)
+    /// <summary>Whether the version meets one clause; null when the clause itself cannot be read.</summary>
+    private static bool? SatisfiesClause(Version version, string clause)
     {
         var match = ClausePattern.Match(clause);
         if (!match.Success)
-            return false;
+            return null;
 
         var op = match.Groups["op"].Value;
         var value = match.Groups["value"].Value;
@@ -225,18 +234,21 @@ public static class Pep440
         if (value.EndsWith(".*", StringComparison.Ordinal))
         {
             var prefix = value[..^2];
-            var matchesPrefix = TryParse(prefix, out var prefixVersion) && HasReleasePrefix(version, prefixVersion);
+            if (!TryParse(prefix, out var prefixVersion))
+                return null;
+
+            var matchesPrefix = HasReleasePrefix(version, prefixVersion);
 
             return op switch
             {
                 "==" => matchesPrefix,
                 "!=" => !matchesPrefix,
-                _ => false,
+                _ => null,
             };
         }
 
         if (!TryParse(value, out var bound))
-            return false;
+            return null;
 
         var comparison = version.CompareTo(bound);
 
@@ -251,7 +263,7 @@ public static class Pep440
             // "~=X.Y" means ">=X.Y, ==X.*" (compatible release): at least the given version, but never a
             // different next-to-last segment.
             "~=" => comparison >= 0 && HasCompatiblePrefix(version, bound),
-            _ => false,
+            _ => null,
         };
     }
 

@@ -71,6 +71,16 @@ public class UvToolBoundTests
     }
 
     [Fact]
+    public async Task A_bound_that_cannot_be_read_does_not_hide_the_update()
+    {
+        var rows = await Check("5.4", new Dictionary<string, string> { ["cowsay"] = "<6, ^junk" });
+
+        Assert.Single(rows);
+        Assert.Single(await Check("5.4", new Dictionary<string, string> { ["cowsay"] = "junk" }));
+        Assert.Empty(await Check("6.1", new Dictionary<string, string> { ["cowsay"] = "<6, ^junk" }));
+    }
+
+    [Fact]
     public async Task A_tool_without_a_bound_is_offered_as_before()
     {
         Assert.Single(await Check("6.1", new Dictionary<string, string>()));

@@ -70,7 +70,8 @@ public sealed class UvToolSource(LoggingService logging, HttpClient httpClient) 
 
             if (offered && latest is not null
                 && specifiers is not null && specifiers.TryGetValue(Pep440.NormalizeName(tool.Id), out var bound)
-                && !Pep440.Satisfies(latest, bound))
+                && !Pep440.Satisfies(latest, bound, clause =>
+                    Logging.Info($"{Id}: the bound '{clause}' of {tool.Id} cannot be read and is ignored.")))
             {
                 Logging.Info($"{Id}: {tool.Id} {latest} is outside the installed bound '{bound}'; not offered.");
                 offered = false;
