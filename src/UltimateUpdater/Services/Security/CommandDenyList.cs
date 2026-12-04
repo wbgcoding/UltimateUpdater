@@ -57,9 +57,10 @@ public static class CommandDenyList
         if (isPowerShell || string.Equals(stem, "sc", StringComparison.OrdinalIgnoreCase))
         {
             if (DefenderDisableMarkers.Any(joinedArguments.Contains)
-                && (joinedArguments.Contains("disable") || joinedArguments.Contains("stop") || joinedArguments.Contains("config")))
+                && (joinedArguments.Contains("disable") || joinedArguments.Contains("stop")
+                    || joinedArguments.Contains("config") || joinedArguments.Contains("delete")))
             {
-                reason = "the command line would disable or stop Windows Defender.";
+                reason = "the command line would disable, stop or delete Windows Defender.";
                 return true;
             }
         }

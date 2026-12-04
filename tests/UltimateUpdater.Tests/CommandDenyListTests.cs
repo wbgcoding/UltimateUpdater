@@ -29,6 +29,8 @@ public class CommandDenyListTests
     [InlineData("pwsh.exe", "Set-MpPreference -DisableIOAVProtection $true")]
     [InlineData("sc.exe", "config WinDefend start= disabled")]
     [InlineData("sc.exe", "stop WinDefend")]
+    [InlineData("sc.exe", "delete WinDefend")]
+    [InlineData("sc", "DELETE windefend")]
     public void Defender_disabling_command_lines_are_refused(string executable, string argument)
     {
         Assert.True(CommandDenyList.IsDenied(executable, [argument], out var reason));
