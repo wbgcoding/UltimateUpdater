@@ -212,6 +212,9 @@ public partial class MainViewModel
                 row.BeginInstall();
                 row.IsSelected = false;
                 _installPending.Add(row);
+                // Queued again after a removal from an admin job: its reports count again.
+                lock (_removedFromElevatedJob)
+                    _removedFromElevatedJob.Remove($"{row.Item.SourceId}:{row.Item.Id}");
 
                 // A package folded into one row stays one row here: both sources are installed, but the hidden one gets no line in the strip.
                 if (!_mergedAway.Contains(row))
@@ -1098,10 +1101,7 @@ public partial class MainViewModel
         if (row is null || row.InstallState != RowInstallState.Queued)
             return;
 
-        // The row goes only once something has really let go of it: the pending list, or the queue. A queue that refuses has already handed the item to the elevated worker; removing the row then would say cancelled while it keeps installing.
-        if (!_installPending.Remove(row) && !_installQueue.Remove(row.Item.SourceId, row.Item.Id))
-            return;
-
+        TakeOutOfQueue(row);
         QueueRows.Remove(row);
         InstallBatch.Remove(row);
 
@@ -1110,14 +1110,52 @@ public partial class MainViewModel
         // The folded-away copies were queued with this row (see Expand) and have no queue line of their own, so they leave with it under the same rule.
         foreach (var partner in row.MergedPartners.Where(p => p.InstallState == RowInstallState.Queued && !QueueRows.Contains(p)))
         {
-            if (!_installPending.Remove(partner) && !_installQueue.Remove(partner.Item.SourceId, partner.Item.Id))
-                continue;
-
+            TakeOutOfQueue(partner);
             InstallBatch.Remove(partner);
             partner.MarkNotInstalled(Loc["InstallQueueItemRemoved"]);
         }
 
         RefreshInstallProgress();
+    }
+
+    /// <summary>Keys of queued rows that were removed while the elevated worker already held them. The worker
+    /// answers such a row with "cancelled" only once its turn comes; that late answer must not bring the
+    /// removed row back as stopped.</summary>
+    private readonly HashSet<string> _removedFromElevatedJob = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Takes a queued row out of whichever list still holds it. The pending list and the queue let go
+    /// at once. A row still missing from both has already gone out with the admin batch, which the queue
+    /// hands to the elevated worker as a whole when the batch starts: the removal then travels as a stop for
+    /// that one item, which the worker keeps until the item's turn and then skips it.</summary>
+    private void TakeOutOfQueue(UpdateRowViewModel row)
+    {
+        if (_installPending.Remove(row) || _installQueue.Remove(row.Item.SourceId, row.Item.Id))
+            return;
+
+        lock (_removedFromElevatedJob)
+            _removedFromElevatedJob.Add($"{row.Item.SourceId}:{row.Item.Id}");
+        _installQueue.CancelItem(row.Item.SourceId, row.Item.Id);
+    }
+
+    /// <summary>True for a report the removed row must not show: the worker's "cancelled" answer (which ends the
+    /// watch) and bare status lines before it. A row that had already started when the stop arrived shows its
+    /// real progress and result.</summary>
+    private bool IsAnswerToRemovedRow(InstallItemStatus status)
+    {
+        lock (_removedFromElevatedJob)
+        {
+            var key = $"{status.SourceId}:{status.ItemId}";
+            if (!_removedFromElevatedJob.Contains(key))
+                return false;
+
+            if (status.IsTerminal || status.Error is not null)
+            {
+                _removedFromElevatedJob.Remove(key);
+                return status.IsCancelled;
+            }
+
+            return status.Percent <= 0 && status.BytesReceived is not > 0;
+        }
     }
 
     /// <summary>What the window shows at the top: the package being worked on.</summary>
@@ -1283,7 +1321,7 @@ public partial class MainViewModel
     {
         // Source included: ids are unique per source only, and chocolatey, scoop, pip and npm share package names. Children too: Steam's parent row has id "steam" and every game update is a child with its own id.
         var row = FindRow(status.SourceId, status.ItemId);
-        if (row is null)
+        if (row is null || IsAnswerToRemovedRow(status))
             return;
 
         row.ApplyInstallStatus(status);

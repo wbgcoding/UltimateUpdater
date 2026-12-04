@@ -1,4 +1,5 @@
 using UltimateUpdater.Models;
+using UltimateUpdater.Services.Install;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -114,6 +115,40 @@ public partial class MainViewModelTests
             Assert.Equal(["a"], source.Installed);
             Assert.Equal(["busy"], pip.Installed);
             Assert.Equal(RowInstallState.Idle, hidden.InstallState);
+        });
+    }
+
+    /// <summary>An admin batch goes to the elevated worker as a whole when it starts, so a row still waiting
+    /// there is in neither the pending list nor the queue. Removing it must still take it off the queue (as a
+    /// stop forwarded to the worker), and the worker's later "cancelled" answer must not bring it back.</summary>
+    [Fact]
+    public void A_row_already_handed_to_the_admin_job_can_still_be_removed_from_the_queue()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var viewModel = Create(sources: []);
+            var row = new UpdateRowViewModel(Item("pkg", "Pkg", "winget"));
+            viewModel.Updates.Add(row);
+
+            // The state the queue leaves such a row in: queued and shown, but held only by the worker's job.
+            row.BeginInstall();
+            viewModel.InstallBatch.Add(row);
+            viewModel.QueueRows.Add(row);
+            Assert.Equal(RowInstallState.Queued, row.InstallState);
+
+            viewModel.RemoveFromQueueCommand.Execute(row);
+
+            Assert.DoesNotContain(row, viewModel.QueueRows);
+            Assert.DoesNotContain(row, viewModel.InstallBatch);
+            Assert.Equal(RowInstallState.Idle, row.InstallState);
+
+            viewModel.OnInstallStatusChanged(new InstallItemStatus("winget", "pkg", 0, "Waiting", null, null));
+            viewModel.OnInstallStatusChanged(new InstallItemStatus("winget", "pkg", 100, null, null, null) { IsCancelled = true });
+            Assert.Equal(RowInstallState.Idle, row.InstallState);
+
+            // The watch ends with that answer: a later real report for the row shows again.
+            viewModel.OnInstallStatusChanged(new InstallItemStatus("winget", "pkg", 100, null, true, null));
+            Assert.Equal(RowInstallState.Succeeded, row.InstallState);
         });
     }
 
