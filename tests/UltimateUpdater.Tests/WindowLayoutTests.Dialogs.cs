@@ -1094,11 +1094,20 @@ public partial class WindowLayoutTests
             var viewModel = new ErrorDetailViewModel(
                 longName, "winget", "1.92.0 → 1.93.1", "winget install failed (exit 1).", new LoggingService());
             var window = new ErrorDetailWindow(viewModel);
+
+            // Held on to: rendering detaches the content from the window.
+            var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, "error-detail-long-name-de", (int)window.Width, (int)window.MaxHeight);
 
             // The title bar's bound text is the SHORT fixed string, never the long combined WindowTitle,
             // structurally immune to the name's length now, not just visually fine at this one length.
             Assert.True(viewModel.Loc["ErrorDetailTitle"].Length < 30, "the title bar's own text must stay short regardless of the package name");
+
+            // And that string is what the title bar really shows: the resource length above says nothing
+            // about which text the bar binds.
+            var titleBar = FindFirstDescendant<Wpf.Ui.Controls.TitleBar>(content);
+            Assert.NotNull(titleBar);
+            Assert.Equal(viewModel.Loc["ErrorDetailTitle"], titleBar!.Title);
         });
 
         AssertRendered(result);
@@ -1119,9 +1128,16 @@ public partial class WindowLayoutTests
                 longName, "1.92.0 → 1.93.1", "- Fixed a crash on startup.\n- Improved performance.",
                 "https://example.invalid/releases/1.93.1", new LoggingService());
             var window = new ChangelogWindow(viewModel);
+
+            // Held on to: rendering detaches the content from the window.
+            var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, "changelog-long-name-de", (int)window.Width, (int)window.MaxHeight);
 
             Assert.True(viewModel.Loc["ChangelogTitle"].Length < 30, "the title bar's own text must stay short regardless of the package name");
+
+            var titleBar = FindFirstDescendant<Wpf.Ui.Controls.TitleBar>(content);
+            Assert.NotNull(titleBar);
+            Assert.Equal(viewModel.Loc["ChangelogTitle"], titleBar!.Title);
 
             // A WPF Window registers itself with Application.Current.Windows the moment it is constructed,
             // Shown or not, left open it would still count in a LATER test's own Application.Windows check
