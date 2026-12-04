@@ -292,19 +292,17 @@ public class CleanupSubsetRescanTests
 
         // A ContextMenu is not in the visual tree: it takes its DataContext from the element it opens on,
         // which is what the opening code does, so do the same here.
+        // Never opened: an open ContextMenu is a real popup that flashes on the screen of whoever runs the tests.
+        // Its bindings resolve from the placement target alone.
         menu.PlacementTarget = owner;
-        menu.IsOpen = true;
-        try
-        {
-            menu.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
-            var item = Assert.Single(menu.Items.OfType<MenuItem>());
-            Assert.Same(command, item.Command);
-            Assert.Same(parameterOwner, item.CommandParameter);
-            Assert.Equal(LocalizationService.Instance["CleanupRescanMenu"], item.Header);
-        }
-        finally
-        {
-            menu.IsOpen = false;
-        }
+        var popupOpened = false;
+        menu.Opened += (_, _) => popupOpened = true;
+        menu.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+
+        var item = Assert.Single(menu.Items.OfType<MenuItem>());
+        Assert.Same(command, item.Command);
+        Assert.Same(parameterOwner, item.CommandParameter);
+        Assert.Equal(LocalizationService.Instance["CleanupRescanMenu"], item.Header);
+        Assert.False(popupOpened, "The check must not open a real popup on the screen.");
     }
 }
