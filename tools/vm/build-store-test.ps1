@@ -156,11 +156,15 @@ Set-Content `$inner ("Add-AppxPackage -Path `$msix *> `$log; 'DONE' | Add-Conten
 `$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `$inner"
 `$p = New-ScheduledTaskPrincipal -UserId "`$env:COMPUTERNAME\`$env:USERNAME" -LogonType Interactive -RunLevel Limited
 Register-ScheduledTask -TaskName uuStoreInner -Action `$a -Principal `$p -Force | Out-Null
-Start-ScheduledTask uuStoreInner
-for (`$i = 0; `$i -lt 90; `$i++) { Start-Sleep 1; if ((Test-Path `$log) -and (Select-String -Path `$log -Pattern 'DONE' -Quiet)) { break } }
-Get-Content `$log
-Unregister-ScheduledTask uuStoreInner -Confirm:`$false
+try {
+  Start-ScheduledTask uuStoreInner
+  for (`$i = 0; `$i -lt 90; `$i++) { Start-Sleep 1; if ((Test-Path `$log) -and (Select-String -Path `$log -Pattern 'DONE' -Quiet)) { break } }
+  Get-Content `$log
+} finally {
+  Unregister-ScheduledTask uuStoreInner -Confirm:`$false -ErrorAction SilentlyContinue
+}
 Get-AppxPackage UUTest.StoreApp | ForEach-Object { 'installed ' + `$_.PackageFullName + ' at ' + `$_.InstallLocation }
+if (-not (Get-AppxPackage UUTest.StoreApp | Where-Object { `$_.Version -eq '$ver' })) { exit 1 }
 "@
     Set-Content -Path (Join-Path $OutDir "install-$ver.ps1") -Value $guest -Encoding Ascii
     "built $msix"

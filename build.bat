@@ -96,9 +96,11 @@ rem (ApplicationThemeManager.Apply loads a WPF-UI theme dictionary via a "pack:"
 rem the identical environmentally-flaky registration this project already treats as non-gating.
 rem The blame-hang flags kill a test that stops making progress after two minutes and name it. Dump
 rem collection is off: the name is the whole point, and a WPF test host dump is hundreds of megabytes.
+rem Display!=Shown leaves out every test that shows a real window (trait Display=Shown): it would flash on
+rem this screen and steal the focus, so those run on the VM only.
 rem --no-build: the solution build above already built the test project.
 setlocal disabledelayedexpansion
-dotnet test "%ROOT%tests\UltimateUpdater.Tests\UltimateUpdater.Tests.csproj" -c %CONFIG% --no-build --blame-hang --blame-hang-timeout 2min --blame-hang-dump-type none --filter "FullyQualifiedName!~WindowLayoutTests&FullyQualifiedName!~LiveButtonContrastTests&FullyQualifiedName!~PressedPixelTests"
+dotnet test "%ROOT%tests\UltimateUpdater.Tests\UltimateUpdater.Tests.csproj" -c %CONFIG% --no-build --blame-hang --blame-hang-timeout 2min --blame-hang-dump-type none --filter "FullyQualifiedName!~WindowLayoutTests&FullyQualifiedName!~LiveButtonContrastTests&FullyQualifiedName!~PressedPixelTests&Display!=Shown"
 endlocal
 if errorlevel 1 goto :error
 

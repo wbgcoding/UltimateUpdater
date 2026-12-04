@@ -16,6 +16,7 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 [Collection("wpf")]
 [Trait("Layer", "UI")]
+[Trait("Display", "Shown")]
 public class ColumnChooserTests
 {
     private static readonly IReadOnlyList<ColumnDescriptor> OneColumn =

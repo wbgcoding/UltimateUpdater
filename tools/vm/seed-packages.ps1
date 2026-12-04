@@ -53,6 +53,11 @@ if ($gitNow -notlike "$oldGit*") {
     winget install -e --id Git.Git --version $oldGit @wg 2>&1 | Select-Object -Last 2
     if ((winget list -e --id Git.Git --disable-interactivity 2>&1 | Out-String) -match [regex]::Escape($oldGit)) { break }
   }
+  # both tries failed: stop here with gitBefore still in the state file, so unseed can put the original back
+  if (-not ((winget list -e --id Git.Git --disable-interactivity 2>&1 | Out-String) -match [regex]::Escape($oldGit))) {
+    "seed failed: Git $oldGit not installed"
+    exit 1
+  }
 } else { 'Git already ' + $gitNow }
 Prop 'gitSeeded' $oldGit
 Save-State

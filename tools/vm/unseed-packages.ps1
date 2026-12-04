@@ -28,7 +28,13 @@ if ($st.installedPython311) {
 if ($st.gitSeeded) {
   winget uninstall -e --id Git.Git @wgRemove | Out-Null
   if ($st.gitBefore) { winget install -e --id Git.Git --version $st.gitBefore @wg | Out-Null } else { winget install -e --id Git.Git @wg | Out-Null }
-  'Git restored: ' + (winget list -e --id Git.Git --disable-interactivity 2>&1 | Select-Object -Last 1)
+  $gitList = winget list -e --id Git.Git --disable-interactivity 2>&1 | Out-String
+  $restored = if ($st.gitBefore) { $gitList -match [regex]::Escape($st.gitBefore) } else { $gitList -match 'Git\.Git' }
+  if (-not $restored) {
+    'unseed failed: Git ' + $st.gitBefore + ' is not installed, seed state kept so this can be run again'
+    exit 1
+  }
+  'Git restored: ' + ($gitList.Trim() -split "`r?`n" | Select-Object -Last 1)
 }
 Remove-Item -Recurse -Force $state
 Remove-Item -Recurse -Force (Join-Path $env:USERPROFILE 'uu-hang') -ErrorAction SilentlyContinue

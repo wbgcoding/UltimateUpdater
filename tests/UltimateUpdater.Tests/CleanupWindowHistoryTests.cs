@@ -11,6 +11,7 @@ public class CleanupWindowHistoryTests
     /// <summary>The history button and the report button open the same window: asking again, by either
     /// route, brings the open one forward rather than stacking a second copy on top of it.</summary>
     [Fact]
+    [Trait("Display", "Shown")]
     public void Asking_for_the_history_twice_opens_one_window()
     {
         WpfHarness.OnUiThread(() =>
