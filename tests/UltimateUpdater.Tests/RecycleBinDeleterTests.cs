@@ -33,7 +33,12 @@ public class RecycleBinDeleterTests
             // Best-effort: if the assertion above already failed and the folder is still there, clean it up.
             if (Directory.Exists(folder))
                 Directory.Delete(folder, recursive: true);
+
+            // The recycled copy would otherwise stay in the real bin for good.
+            RecycledItemCleanup.Remove(folder);
         }
+
+        Assert.Empty(RecycledItemCleanup.Find(folder));
     }
 
     [Fact]
@@ -97,7 +102,12 @@ public class RecycleBinDeleterSinkTests
         {
             if (File.Exists(file))
                 File.Delete(file);
+
+            // The recycled copy would otherwise stay in the real bin for good.
+            RecycledItemCleanup.Remove(file);
         }
+
+        Assert.Empty(RecycledItemCleanup.Find(file));
     }
 
     /// <summary>A shell call that never returns must not hold the caller for good: the move is reported as

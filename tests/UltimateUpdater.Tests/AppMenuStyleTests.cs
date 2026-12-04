@@ -75,7 +75,14 @@ public class AppMenuStyleTests
             menu.Items.Add(plain);
             menu.Items.Add(new Separator());
             menu.Items.Add(copy);
-            menu.IsOpen = true;
+
+            // Laid out without opening it: an open ContextMenu is a real popup that flashes on the screen of whoever
+            // runs the tests. The template and the items' parts exist after a measure pass alone.
+            var popupOpened = false;
+            menu.Opened += (_, _) => popupOpened = true;
+            menu.ApplyTemplate();
+            menu.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            menu.Arrange(new Rect(menu.DesiredSize));
             menu.UpdateLayout();
 
             Assert.Equal(Visibility.Collapsed, FindNamed<FrameworkElement>(plain, "Check")!.Visibility);
@@ -86,8 +93,7 @@ public class AppMenuStyleTests
 
             var separator = (Separator)menu.Items[1];
             Assert.Same(Application.Current.FindResource(MenuItem.SeparatorStyleKey), separator.Style);
-
-            menu.IsOpen = false;
+            Assert.False(popupOpened, "The check must not open a real popup on the screen.");
         });
     }
 

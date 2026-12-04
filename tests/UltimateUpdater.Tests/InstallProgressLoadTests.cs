@@ -97,7 +97,7 @@ public class InstallProgressLoadTests(Xunit.Abstractions.ITestOutputHelper outpu
     {
         var logging = new LoggingService();
         var settings = new SettingsService(logging, System.IO.Path.Combine(
-            System.IO.Directory.CreateTempSubdirectory("wu-progress-test-").FullName, "settings.json"));
+            TestTempRun.Create("wu-progress-test-"), "settings.json"));
         settings.Current.Ui.Language = "en";
 
         var sources = MockUpdateSource.CreateAll();

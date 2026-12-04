@@ -46,17 +46,22 @@ public class RegistryBackupCeilingTests : IDisposable
     [Fact]
     public async Task A_real_oversized_value_fails_the_backup_and_writes_no_backup_file()
     {
+        // The ceiling is lowered for the call instead of writing a 16 MB value into the real registry: the
+        // value is real and read through the real size query, only the limit it is held against is small.
+        const int ceiling = 1024;
         using (var key = Registry.CurrentUser.CreateSubKey(_relativeRoot))
         {
             key.SetValue("small", "fine");
-            key.SetValue("huge", new byte[RegistryBackupService.MaxValueBytes + 1], RegistryValueKind.Binary);
+            key.SetValue("huge", new byte[ceiling + 1], RegistryValueKind.Binary);
         }
 
-        var ex = Assert.Throws<IOException>(() => RegistryBackupService.ExportKeyTreeTextOrNull(RootPath));
+        var ex = Assert.Throws<IOException>(
+            () => RegistryBackupService.ExportKeyTreeTextOrNull(RootPath, maxValueBytes: ceiling));
         Assert.Contains(_relativeRoot, ex.Message);
+        Assert.Contains("huge", ex.Message);
 
         var result = await RegistryBackupService.BackupRootsBeforeWriteAsync(
-            [RootPath], _folder, 5, new LoggingService(), CancellationToken.None);
+            [RootPath], _folder, 5, new LoggingService(), CancellationToken.None, maxValueBytes: ceiling);
         Assert.Null(result);
         Assert.False(Directory.Exists(_folder) && Directory.EnumerateFiles(_folder).Any());
     }

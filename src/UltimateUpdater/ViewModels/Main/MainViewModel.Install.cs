@@ -830,13 +830,32 @@ public partial class MainViewModel
     /// <summary>Rows whose restart request was already announced. A takeover run keeps the previous batch's rows in <see cref="InstallBatch"/> until its side uninstall ends, so without this the next batch's end would announce the same package twice.</summary>
     private readonly HashSet<UpdateRowViewModel> _rebootReported = [];
 
+    /// <summary>Rows that asked for a restart while a batch still ran, held back for the dialog at its end so the request is not lost.</summary>
+    private readonly HashSet<UpdateRowViewModel> _rebootDeferred = [];
+
     /// <summary>Raises the restart banner for every row still waiting for a restart, and the dialog (or a balloon when the window is hidden) once for rows not announced before. Called when a batch or a solo activity (downgrade, uninstall, reinstall, retry) ends.</summary>
     private void ReportRebootsFor(IEnumerable<UpdateRowViewModel> rows)
     {
         // A row that started over no longer asks for a restart; if it asks again it is news again.
         _rebootReported.RemoveWhere(r => !r.NeedsReboot);
+        _rebootDeferred.RemoveWhere(r => !r.NeedsReboot);
 
         var rebooting = rows.Where(r => r.NeedsReboot).ToList();
+
+        // Another activity still owns the install machinery (a batch with a side uninstall or table-row removal ending beside it): "Restart now" would cut its installs off. The banner goes up, the dialog waits for the activity's own end, which reports these rows too.
+        if (_installActivityRunning)
+        {
+            foreach (var row in rebooting.Where(r => !_rebootReported.Contains(r)))
+                _rebootDeferred.Add(row);
+            if (_rebootDeferred.Count > 0)
+                ShowRebootNotice(_rebootReported.Count + _rebootDeferred.Count);
+            return;
+        }
+
+        foreach (var row in _rebootDeferred.Where(r => !rebooting.Contains(r)).ToList())
+            rebooting.Add(row);
+        _rebootDeferred.Clear();
+
         if (rebooting.Count == 0)
             return;
 

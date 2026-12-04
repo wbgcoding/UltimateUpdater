@@ -358,6 +358,59 @@ public class RebootDialogTests
         });
     }
 
+    /// <summary>A side uninstall ends while a batch still owns the install machinery: the restart dialog (whose
+    /// "Restart now" runs shutdown) must wait for the batch's end, and the request must not be lost.</summary>
+    [Fact]
+    public void A_side_uninstall_that_needs_a_restart_waits_for_the_running_batch_to_end()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var logging = new LoggingService();
+            var settings = new SettingsService(logging, Path.Combine(
+                ScratchFolder("wu-reboot-side-test-"), "settings.json"));
+            settings.Current.Ui.Language = "en";
+            var sources = new List<IUpdateSource> { new RebootingUninstallSource() };
+            var history = new HistoryService(logging);
+            var installQueue = new InstallQueue(sources, settings, history, logging);
+            var viewModel = new MainViewModel(
+                settings, logging, new ThemeService(), new ScanOrchestrator(sources, logging),
+                new IconCacheService(logging), installQueue, history,
+                new AutostartService(logging), new NotificationService(settings, logging),
+                new Services.SelfUpdate.SelfUpdateService(
+                    new System.Net.Http.HttpClient(), logging, new Services.SelfUpdate.PublicUpdateChannel(logging)),
+                sources)
+            {
+                MainWindowVisibleOverride = () => true,
+            };
+            var dialogCalls = new List<IReadOnlyList<string>>();
+            viewModel.RebootDialogOverride = names => { dialogCalls.Add(names); return false; };
+
+            Pump(viewModel.ScanCommand.ExecuteAsync(null));
+            var row = viewModel.Updates[0];
+
+            // A batch owns the shared machinery, so the uninstall runs beside it as a side run.
+            var activity = typeof(MainViewModel).GetField("_installActivityRunning",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+            activity.SetValue(viewModel, true);
+
+            var run = (Task)typeof(MainViewModel).GetMethod("RunSingleRowActionAsync",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+                .Invoke(viewModel, [row, InstallAction.Uninstall, null])!;
+            Pump(run);
+
+            Assert.True(row.NeedsReboot);
+            Assert.Empty(dialogCalls);
+            Assert.True(viewModel.RebootRequiredNotice);
+
+            // The batch ends: its own report now carries the held request.
+            activity.SetValue(viewModel, false);
+            Invoke(viewModel, "ReportRebootsFor", viewModel.InstallBatch);
+
+            Assert.Single(dialogCalls);
+            Assert.Equal([row.Name], dialogCalls[0]);
+        });
+    }
+
     /// <summary>One row whose uninstall ends asking for a restart.</summary>
     private sealed class RebootingUninstallSource : IUpdateSource
     {

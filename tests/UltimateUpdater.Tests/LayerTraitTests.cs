@@ -56,6 +56,28 @@ public class LayerTraitTests
         Assert.True(missing.Count == 0, "Classes that need the WPF harness must carry [Trait(\"Layer\", \"UI\")]: " + string.Join(", ", missing));
     }
 
+    /// <summary>These start real cmd scripts or tools (and one writes machine-wide registry values through the real
+    /// profile remover), so a Logic-only run must not run them.</summary>
+    [Fact]
+    public void Classes_that_start_real_scripts_or_tools_are_in_the_integration_group()
+    {
+        var missing = new[]
+            {
+                typeof(CleanupToolFailureTests), typeof(ChocolateyExitCodeTests),
+                typeof(CliUpdateSourceExecutableForTests), typeof(CliUpdateSourceIdleTimeoutTests),
+            }
+            .Where(t => !LayerValues(t).Contains("Integration"))
+            .Select(t => t.Name)
+            .ToList();
+
+        var ownRepairRun = typeof(CleanupAdversarialAuditTests).GetMethod(
+            nameof(CleanupAdversarialAuditTests.Stopping_between_repair_steps_lets_the_running_step_finish_but_never_starts_the_next_one))!;
+        if (!LayerValues(ownRepairRun).Contains("Integration") && !LayerValues(typeof(CleanupAdversarialAuditTests)).Contains("Integration"))
+            missing.Add(nameof(CleanupAdversarialAuditTests) + "." + ownRepairRun.Name);
+
+        Assert.True(missing.Count == 0, "Tests that start real processes must carry [Trait(\"Layer\", \"Integration\")]: " + string.Join(", ", missing));
+    }
+
     [Fact]
     public void No_class_is_marked_both_ui_and_integration()
     {
