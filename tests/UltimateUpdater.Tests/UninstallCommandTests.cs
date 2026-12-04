@@ -606,8 +606,9 @@ public class UninstallCommandTests
             Meta = new Dictionary<string, string> { ["voltaName"] = hostileName },
         };
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(
             () => source.InstallAsync(item, new NoOpProgress(), CancellationToken.None));
+        Assert.Contains("refusing", ex.Message);
     }
 
     [Theory]
@@ -626,7 +627,8 @@ public class UninstallCommandTests
             Meta = new Dictionary<string, string> { ["voltaName"] = hostileName },
         };
 
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(
             () => source.UninstallAsync(item, new NoOpProgress(), CancellationToken.None));
+        Assert.Contains("refusing", ex.Message);
     }
 }
