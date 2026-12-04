@@ -38,7 +38,7 @@ public class InstallQueueAttemptTests
     public async Task A_progress_callback_from_attempt_one_does_not_touch_attempt_two()
     {
         var logging = new LoggingService();
-        var temp = Directory.CreateTempSubdirectory("wu-attempt-test-").FullName;
+        var temp = TestTempRun.Create("wu-attempt-test-");
         var settings = new SettingsService(logging, Path.Combine(temp, "settings.json"));
         var history = new HistoryService(logging, Path.Combine(temp, "history.jsonl"));
         var source = new TwoAttemptSource("npm");

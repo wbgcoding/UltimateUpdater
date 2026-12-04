@@ -26,7 +26,7 @@ public class InstallQueueStopGapTests
     private static InstallQueue Create(ElevatedHost? elevated, params IUpdateSource[] sources)
     {
         var logging = new LoggingService();
-        var temp = Directory.CreateTempSubdirectory("wu-install-stopgap-").FullName;
+        var temp = TestTempRun.Create("wu-install-stopgap-");
         var settings = new SettingsService(logging, Path.Combine(temp, "settings.json"));
         settings.Current.Install.CreateRestorePoint = false;
         var history = new HistoryService(logging, Path.Combine(temp, "history.jsonl"));

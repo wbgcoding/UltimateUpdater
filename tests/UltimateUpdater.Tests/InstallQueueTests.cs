@@ -68,7 +68,7 @@ public class InstallQueueTests
     public async Task A_mock_session_never_elevates_an_elevation_needing_source_id()
     {
         var logging = new LoggingService();
-        var temp = Directory.CreateTempSubdirectory("wu-mock-session-test-").FullName;
+        var temp = TestTempRun.Create("wu-mock-session-test-");
         var settings = new SettingsService(logging, Path.Combine(temp, "settings.json"));
         var history = new HistoryService(logging, Path.Combine(temp, "history.jsonl"));
         var source = new StubSource("winget");
@@ -209,7 +209,7 @@ public class InstallQueueTests
     [Fact]
     public async Task The_download_finished_line_is_logged_before_the_install_succeeded_line()
     {
-        var temp = Directory.CreateTempSubdirectory("wu-install-log-test-").FullName;
+        var temp = TestTempRun.Create("wu-install-log-test-");
         var logging = new LoggingService(temp);
         var settings = new SettingsService(logging, Path.Combine(temp, "settings.json"));
         var history = new HistoryService(logging, Path.Combine(temp, "history.jsonl"));
@@ -1625,7 +1625,7 @@ public class InstallQueueTests
         Action<UltimateUpdater.Models.Settings.AppSettings>? configure, IUpdateSource[] sources)
     {
         var logging = new LoggingService();
-        var temp = Directory.CreateTempSubdirectory("wu-install-test-").FullName;
+        var temp = TestTempRun.Create("wu-install-test-");
         var settings = new SettingsService(logging, Path.Combine(temp, "settings.json"));
         configure?.Invoke(settings.Current);
 

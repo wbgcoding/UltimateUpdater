@@ -616,7 +616,7 @@ public class InstallPreflightTests
         Services.Install.InstallBlockers installBlockers)
     {
         var path = System.IO.Path.Combine(
-            System.IO.Directory.CreateTempSubdirectory("wu-preflight-history-").FullName, "history.jsonl");
+            TestTempRun.Create("wu-preflight-history-"), "history.jsonl");
         var history = new HistoryService(new LoggingService(), path);
         return (Create(installBlockers: installBlockers, history: history), history);
     }
@@ -629,7 +629,7 @@ public class InstallPreflightTests
     {
         var logging = new LoggingService();
         var settings = new SettingsService(logging, System.IO.Path.Combine(
-            System.IO.Directory.CreateTempSubdirectory("wu-preflight-test-").FullName, "settings.json"));
+            TestTempRun.Create("wu-preflight-test-"), "settings.json"));
         settings.Current.Ui.Language = "en";
         settings.Current.Install.CreateRestorePoint = createRestorePoint;
 
@@ -674,7 +674,7 @@ public class InstallPreflightTests
         Dialogs.SuppressInteractiveDialogs = true;
 
         // A copy outside the Windows folder: ping from System32 itself is exempt from closing.
-        var folder = Directory.CreateTempSubdirectory("uu-ping-test-").FullName;
+        var folder = TestTempRun.Create("uu-ping-test-");
         var ping = Path.Combine(folder, "ping.exe");
         File.Copy(Path.Combine(Environment.SystemDirectory, "ping.exe"), ping);
         using var child = StartPing(ping);
@@ -728,8 +728,8 @@ public class InstallPreflightTests
     {
         Dialogs.SuppressInteractiveDialogs = true;
 
-        var package = Directory.CreateTempSubdirectory("uu-package-test-").FullName;
-        var elsewhere = Directory.CreateTempSubdirectory("uu-elsewhere-test-").FullName;
+        var package = TestTempRun.Create("uu-package-test-");
+        var elsewhere = TestTempRun.Create("uu-elsewhere-test-");
         var ping = Path.Combine(insidePackage ? package : elsewhere, "ping.exe");
         File.Copy(Path.Combine(Environment.SystemDirectory, "ping.exe"), ping);
         using var child = StartPing(ping);

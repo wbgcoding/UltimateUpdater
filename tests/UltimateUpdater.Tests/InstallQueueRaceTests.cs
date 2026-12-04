@@ -29,7 +29,7 @@ public class InstallQueueRaceTests
     private static InstallQueue Create(ElevatedHost? elevated, out HistoryService history, params IUpdateSource[] sources)
     {
         var logging = new LoggingService();
-        var temp = Directory.CreateTempSubdirectory("wu-install-race-").FullName;
+        var temp = TestTempRun.Create("wu-install-race-");
         var settings = new SettingsService(logging, Path.Combine(temp, "settings.json"));
         settings.Current.Install.CreateRestorePoint = false;
         history = new HistoryService(logging, Path.Combine(temp, "history.jsonl"));
