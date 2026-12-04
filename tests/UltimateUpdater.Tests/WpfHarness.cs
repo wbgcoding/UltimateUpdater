@@ -164,6 +164,13 @@ internal static class WpfHarness
                     ShowInTaskbar = false,
                     Width = 0,
                     Height = 0,
+                    // Off-screen and non-activating: Windows clamps a zero size to the minimum caption
+                    // window, and an on-screen, activating one flashes on the desktop and steals focus.
+                    WindowStartupLocation = WindowStartupLocation.Manual,
+                    Left = -32000,
+                    Top = -32000,
+                    ShowActivated = false,
+                    WindowStyle = WindowStyle.None,
                     Style = new Style(typeof(Window)),
                 };
                 placeholderMainWindow.Show();
