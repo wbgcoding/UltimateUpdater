@@ -66,7 +66,7 @@ public static partial class RegistryBackupService
     /// </summary>
     internal static async Task<RegistryBackupResult?> BackupRootsBeforeWriteAsync(
         IReadOnlyList<string> rootKeys, string backupFolder, int retentionCount, LoggingService logging,
-        CancellationToken cancellationToken, string? allowedRoot = null)
+        CancellationToken cancellationToken, string? allowedRoot = null, int maxValueBytes = MaxValueBytes)
     {
         if (rootKeys.Count == 0)
             return null;
@@ -137,7 +137,7 @@ public static partial class RegistryBackupService
             // backup stays a plain, importable .reg file.
             try
             {
-                var section = ExportKeyTreeTextOrNull(rootKey, logging, cancellationToken);
+                var section = ExportKeyTreeTextOrNull(rootKey, logging, cancellationToken, maxValueBytes: maxValueBytes);
                 if (section is null)
                 {
                     // A link (or a key gone since the check): nothing was read, so nothing under it may be
@@ -287,7 +287,7 @@ public static partial class RegistryBackupService
     /// one on the last segment).</summary>
     internal static string? ExportKeyTreeTextOrNull(
         string rootKey, LoggingService? logging = null, CancellationToken cancellationToken = default,
-        long maxExportBytes = MaxExportBytes)
+        long maxExportBytes = MaxExportBytes, int maxValueBytes = MaxValueBytes)
     {
         var sb = new StringBuilder(RegHeader).Append("\r\n").Append("\r\n");
 
@@ -318,7 +318,7 @@ public static partial class RegistryBackupService
             return null;
 
         using (key)
-            ExportKeyRecursive(key, rootKey, sb, depth: 0, logging, cancellationToken, maxExportBytes);
+            ExportKeyRecursive(key, rootKey, sb, depth: 0, logging, cancellationToken, maxExportBytes, maxValueBytes);
 
         return sb.ToString();
     }
@@ -345,10 +345,10 @@ public static partial class RegistryBackupService
     /// <summary>The size on disk of <paramref name="chars"/> characters: the backup is written as UTF-16.</summary>
     private static long BytesOnDisk(long chars) => 2L * chars;
 
-    internal static void EnsureValueFits(long size, string valueName, string? keyPath)
+    internal static void EnsureValueFits(long size, string valueName, string? keyPath, int maxValueBytes = MaxValueBytes)
     {
-        if (size > MaxValueBytes)
-            throw new IOException($"registry value '{valueName}' under '{keyPath}' is {size} bytes, over the {MaxValueBytes} byte backup limit; refusing to back it up.");
+        if (size > maxValueBytes)
+            throw new IOException($"registry value '{valueName}' under '{keyPath}' is {size} bytes, over the {maxValueBytes} byte backup limit; refusing to back it up.");
     }
 
     internal static void EnsureExportFits(long total, string keyPath, long maxExportBytes)
@@ -368,7 +368,7 @@ public static partial class RegistryBackupService
 
     private static void ExportKeyRecursive(
         RegistryKey key, string keyPath, StringBuilder sb, int depth, LoggingService? logging, CancellationToken cancellationToken,
-        long maxExportBytes)
+        long maxExportBytes, int maxValueBytes)
     {
         // Per key, not per root: one root can hold a very large tree, and Stop must not wait for all of it.
         // Cancelling abandons the export, so the caller deletes nothing.
@@ -378,7 +378,7 @@ public static partial class RegistryBackupService
 
         foreach (var valueName in key.GetValueNames())
         {
-            AppendValueLine(sb, key, valueName, keyPath);
+            AppendValueLine(sb, key, valueName, keyPath, maxValueBytes);
             EnsureExportFits(BytesOnDisk(sb.Length), keyPath, maxExportBytes);
         }
 
@@ -404,7 +404,7 @@ public static partial class RegistryBackupService
             if (child is null)
                 continue; // vanished, or a confirmed real link (already logged by OpenKeyForExport)
 
-            ExportKeyRecursive(child, childPath, sb, depth + 1, logging, cancellationToken, maxExportBytes);
+            ExportKeyRecursive(child, childPath, sb, depth + 1, logging, cancellationToken, maxExportBytes, maxValueBytes);
         }
     }
 
@@ -416,7 +416,7 @@ public static partial class RegistryBackupService
     /// cleanup on such a value). Reading raw type and bytes keeps the emitted tag matching the value's
     /// ACTUAL byte length.
     /// </summary>
-    private static void AppendValueLine(StringBuilder sb, RegistryKey key, string valueName, string keyPath)
+    private static void AppendValueLine(StringBuilder sb, RegistryKey key, string valueName, string keyPath, int maxValueBytes)
     {
         // RegQueryValueExW's lpValueName is marshaled as a null-terminated string; a
         // name with an EMBEDDED NUL would silently query a DIFFERENT, shorter value than the one just
@@ -436,7 +436,7 @@ public static partial class RegistryBackupService
         // value vanished between GetValueNames and this read) writes NOTHING for it, not even the name.
         // The old `hex(0):` placeholder for ANY read failure meant a restore could recreate a value that
         // never existed, or paper over a real read error as if the value were simply empty.
-        if (!TryReadRawValueWithRetry(key.Handle, valueName, out var regType, out var raw, keyPath))
+        if (!TryReadRawValueWithRetry(key.Handle, valueName, out var regType, out var raw, keyPath, maxValueBytes))
             return;
 
         sb.Append(valueName.Length == 0 ? "@" : $"\"{EscapeRegText(valueName)}\"").Append('=');
@@ -623,8 +623,9 @@ public static partial class RegistryBackupService
     /// whole backup closed.
     /// </summary>
     private static bool TryReadRawValueWithRetry(
-        SafeRegistryHandle handle, string valueName, out uint regType, out byte[] raw, string? keyPath = null) =>
-        TryReadRawValueWithRetryCore(MaxSizeRetries, valueName, _ => OneRawReadAttempt(handle, valueName, keyPath), out regType, out raw);
+        SafeRegistryHandle handle, string valueName, out uint regType, out byte[] raw, string? keyPath = null,
+        int maxValueBytes = MaxValueBytes) =>
+        TryReadRawValueWithRetryCore(MaxSizeRetries, valueName, _ => OneRawReadAttempt(handle, valueName, keyPath, maxValueBytes), out regType, out raw);
 
     /// <summary>Outcome of one size-query-then-read attempt, the unit <see cref="TryReadRawValueWithRetryCore"/> retries.</summary>
     internal enum RawReadOutcome { Success, MoreData, NotFound }
@@ -637,7 +638,7 @@ public static partial class RegistryBackupService
     /// can be driven by a fake attempt delegate in tests, deterministically, with no real thread racing a
     /// real registry key.
     /// </summary>
-    private static RawReadAttempt OneRawReadAttempt(SafeRegistryHandle handle, string valueName, string? keyPath)
+    private static RawReadAttempt OneRawReadAttempt(SafeRegistryHandle handle, string valueName, string? keyPath, int maxValueBytes)
     {
         uint size = 0;
         var sizeResult = RegQueryValueExSize(handle, valueName, IntPtr.Zero, out var regType, IntPtr.Zero, ref size);
@@ -650,7 +651,7 @@ public static partial class RegistryBackupService
             return new RawReadAttempt(RawReadOutcome.Success, regType, []);
 
         // Before the allocation: the size is whatever a user-writable value reports.
-        EnsureValueFits(size, valueName, keyPath);
+        EnsureValueFits(size, valueName, keyPath, maxValueBytes);
 
         var buffer = new byte[size];
         var dataResult = RegQueryValueExData(handle, valueName, IntPtr.Zero, out regType, buffer, ref size);
