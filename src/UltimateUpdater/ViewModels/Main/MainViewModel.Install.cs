@@ -1173,7 +1173,13 @@ public partial class MainViewModel
                 return status.IsCancelled;
             }
 
-            return status.Percent <= 0 && status.BytesReceived is not > 0;
+            if (status.Percent <= 0 && status.BytesReceived is not > 0)
+                return true;
+
+            // It had already started when the stop arrived: its progress shows from here on, so its answer to the
+            // stop has to show too, or the row would stay running for good.
+            _removedFromElevatedJob.Remove(key);
+            return false;
         }
     }
 

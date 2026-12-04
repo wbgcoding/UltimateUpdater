@@ -152,6 +152,34 @@ public partial class MainViewModelTests
         });
     }
 
+    /// <summary>A removed row whose install had already started shows its progress again; the answer to the stop
+    /// that follows must then show as well, or the row would read "running" for good.</summary>
+    [Fact]
+    public void A_removed_row_that_had_already_started_shows_its_answer_to_the_stop()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var viewModel = Create(sources: []);
+            var row = new UpdateRowViewModel(Item("pkg", "Pkg", "winget"));
+            viewModel.Updates.Add(row);
+
+            row.BeginInstall();
+            viewModel.InstallBatch.Add(row);
+            viewModel.QueueRows.Add(row);
+            viewModel.RemoveFromQueueCommand.Execute(row);
+
+            viewModel.OnInstallStatusChanged(new InstallItemStatus("winget", "pkg", 40, "Installing", null, null));
+            var frame = new System.Windows.Threading.DispatcherFrame();
+            _ = Task.Delay(MainViewModel.InstallProgressFlushInterval * 3).ContinueWith(
+                _ => frame.Continue = false, TaskScheduler.Default);
+            System.Windows.Threading.Dispatcher.PushFrame(frame);
+            Assert.Equal(RowInstallState.Running, row.InstallState);
+
+            viewModel.OnInstallStatusChanged(new InstallItemStatus("winget", "pkg", 100, null, null, null) { IsCancelled = true });
+            Assert.NotEqual(RowInstallState.Running, row.InstallState);
+        });
+    }
+
     [Fact]
     public void Reordering_the_queue_panel_reorders_rows_that_are_still_pending()
     {
