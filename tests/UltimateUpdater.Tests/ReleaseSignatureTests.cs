@@ -474,6 +474,18 @@ public class ReleaseSignatureTests
             Assert.NotEqual(0, unreadable.ExitCode);
             Assert.Empty(Directory.GetFiles(dist, "*.sig"));
 
+            // release build, a well-formed key of a curve the library cannot load: a plain refusal, no traceback
+            var exoticPath = Path.Combine(work, "exotic.pem");
+            File.WriteAllText(exoticPath,
+                "-----BEGIN PUBLIC KEY-----\n" +
+                "MFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEwmk3ZsL+m8Pg4a44Js28kMda3uHbl3OqxmGiFgAPb8YFcgYpuA/5PDsJhr/rhLJyHpDUHyxGjGv6fVGxlX2pBQ==\n" +
+                "-----END PUBLIC KEY-----\n");
+            var exotic = RunPythonCapture(true, script, dist, "--key", keyPath, "--public-key", exoticPath);
+            Assert.NotEqual(0, exotic.ExitCode);
+            Assert.DoesNotContain("Traceback", exotic.Error);
+            Assert.Contains("Nothing was signed", exotic.Error);
+            Assert.Empty(Directory.GetFiles(dist, "*.sig"));
+
             // release build, the matching key: signed
             var matching = RunPythonCapture(true, script, dist, "--key", keyPath, "--public-key", publicPath);
             Assert.Equal(0, matching.ExitCode);

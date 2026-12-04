@@ -24,6 +24,7 @@ import re
 import subprocess
 import sys
 
+from cryptography.exceptions import UnsupportedAlgorithm
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
@@ -104,7 +105,9 @@ def embedded_public_key_der(pem_path=None):
                 return None
             pem = "".join(re.findall(r'"([^"]*)"', declaration.group(1))).replace("\\n", "\n").encode("ascii")
         public = serialization.load_pem_public_key(pem)
-    except (OSError, ValueError, UnicodeError):
+    except (OSError, ValueError, UnicodeError, UnsupportedAlgorithm):
+        # UnsupportedAlgorithm: a well-formed key of a kind the library cannot load (an unusual curve).
+        # Unreadable either way; the caller reports it in plain words.
         return None
     if not isinstance(public, ec.EllipticCurvePublicKey) or public.curve.name != "secp256r1":
         return None
