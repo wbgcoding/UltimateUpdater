@@ -182,10 +182,17 @@ public class SettingsViewModelTests
     [Fact]
     public void Reloading_settings_does_not_pin_the_flag_on_its_own()
     {
-        var viewModel = Create();
+        var (viewModel, settings) = CreateWithSettings();
+        var installs = viewModel.MaxParallelInstalls == 2 ? 3 : 2;
+        var sources = viewModel.MaxParallelSources == 2 ? 3 : 2;
+        settings.Current.Install.MaxParallelInstalls = installs;
+        settings.Current.Scan.MaxParallelSources = sources;
 
         viewModel.ReloadFromSettings();
 
+        Assert.Equal(installs, viewModel.MaxParallelInstalls);
+        Assert.Equal(sources, viewModel.MaxParallelSources);
+        Assert.False(settings.Current.ParallelismChosenByUser);
         Assert.False(viewModel.ParallelismChosenByUser);
     }
 
