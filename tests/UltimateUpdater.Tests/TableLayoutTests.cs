@@ -121,7 +121,7 @@ public partial class TableLayoutTests
         viewModel.SetMainColumnHidden("publisher", false);
 
         var reopened = BuildMainViewModel(settings);
-        reopened.Updates.Add(FullRow("Vendor.App"));
+        reopened.Updates.Add(BareRow("eslint"));
         Assert.False(reopened.IsMainColumnHidden("publisher"));
 
         var hidden = CreateSettings();
