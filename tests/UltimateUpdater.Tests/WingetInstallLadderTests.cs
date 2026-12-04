@@ -206,6 +206,7 @@ public class WingetInstallLadderTests : IDisposable
     [Fact]
     public void A_plain_negative_exit_code_is_not_reported_as_a_crash()
     {
+        LocalizationService.Instance.Apply("en");
         var result = new ProcessResult(-1, "installer said no", "");
 
         var detail = WingetSource.FailureDetail("install", "Some.Package", result);
