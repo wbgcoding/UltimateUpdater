@@ -1,4 +1,5 @@
 using System.IO;
+using System.Text.RegularExpressions;
 
 namespace UltimateUpdater.Services.Security;
 
@@ -98,22 +99,33 @@ public static class CommandDenyList
             : name;
     }
 
+    /// <summary>The short delete verbs (and aliases), matched only as whole words so "-rm" or "form" never count.</summary>
+    private static readonly Regex ShortDeleteVerb = new(
+        @"(?<![\w-])(?:rm|ri|del|erase|rd)(?![\w-])",
+        RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    /// <summary>Spellings of the Windows folder that are not its literal expanded path.</summary>
+    private static readonly string[] WindowsFolderSpellings =
+        [@"c:\windows", "$env:windir", "$env:systemroot", "%windir%", "%systemroot%"];
+
     /// <summary>
-    /// "remove-item"/"del"/"rd" (or their common aliases) together with a path that resolves under
-    /// %WINDIR%. Both halves have to be present. "remove-item" alone matches any ordinary cleanup
+    /// "remove-item"/"del"/"rd"/"rm"/"ri"/"erase" (or the long forms) together with a path that resolves
+    /// under %WINDIR%, in backslash or forward-slash spelling or through the windir/systemroot variables.
+    /// Both halves have to be present. "remove-item" alone matches any ordinary cleanup
     /// command this app legitimately never issues anyway, so this only fires on the combination.
     /// </summary>
     private static bool LooksLikeSystemDirectoryDeletion(string joinedArgumentsLower)
     {
         var hasDeleteVerb = joinedArgumentsLower.Contains("remove-item")
-            || joinedArgumentsLower.Contains(" del ") || joinedArgumentsLower.Contains(" rd ")
-            || joinedArgumentsLower.Contains("remove-container") || joinedArgumentsLower.Contains("rmdir");
+            || joinedArgumentsLower.Contains("remove-container") || joinedArgumentsLower.Contains("rmdir")
+            || ShortDeleteVerb.IsMatch(joinedArgumentsLower);
 
         if (!hasDeleteVerb)
             return false;
 
+        var normalized = joinedArgumentsLower.Replace('/', '\\');
         var windir = Environment.GetFolderPath(Environment.SpecialFolder.Windows).ToLowerInvariant();
-        return joinedArgumentsLower.Contains(windir) || joinedArgumentsLower.Contains(@"c:\windows");
+        return normalized.Contains(windir) || WindowsFolderSpellings.Any(normalized.Contains);
     }
 
     private static string SafeFileName(string path)
