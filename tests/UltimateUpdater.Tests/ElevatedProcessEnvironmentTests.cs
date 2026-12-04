@@ -143,6 +143,42 @@ public class ElevatedProcessEnvironmentTests
     }
 
     [Fact]
+    public void An_elevated_child_gets_the_fixed_windows_default_powershell_module_path()
+    {
+        using var tool = Pinned(Path.Combine(System32, "cmd.exe"));
+        var planted = new Dictionary<string, string> { ["PSModulePath"] = @"C:\Planted\Modules" };
+        var expected =
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "WindowsPowerShell", "Modules")
+            + ";" + Path.Combine(Windows, "system32", "WindowsPowerShell", "v1.0", "Modules");
+
+        var elevated = Build(tool, elevated: true, environment: planted);
+        var unelevated = Build(tool, elevated: false, environment: planted);
+
+        Assert.Equal(expected, elevated.Environment["PSModulePath"], ignoreCase: true);
+        Assert.Equal(@"C:\Planted\Modules", unelevated.Environment["PSModulePath"]);
+    }
+
+    [Fact]
+    public void An_elevated_childs_powershell_module_path_ignores_the_users_own_variable()
+    {
+        const string name = "PSModulePath";
+        var before = Environment.GetEnvironmentVariable(name);
+        Environment.SetEnvironmentVariable(name, @"C:\Planted\Modules");
+        try
+        {
+            using var tool = Pinned(Path.Combine(System32, "cmd.exe"));
+
+            var elevated = Build(tool, elevated: true);
+
+            Assert.DoesNotContain("Planted", elevated.Environment[name], StringComparison.OrdinalIgnoreCase);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable(name, before);
+        }
+    }
+
+    [Fact]
     public void An_unelevated_launch_keeps_the_inherited_directory_and_path()
     {
         using var tool = Pinned(Path.Combine(System32, "cmd.exe"));

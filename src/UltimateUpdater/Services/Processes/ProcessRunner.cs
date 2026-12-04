@@ -419,6 +419,11 @@ public static class ProcessRunner
             }
 
             startInfo.Environment["ComSpec"] = Path.Combine(Environment.SystemDirectory, "cmd.exe");
+
+            // PowerShell loads modules from PSModulePath, which also comes from HKCU\Environment: a planted
+            // module of a well-known name would run as administrator. Fixed to the Windows default: the
+            // all-users module folder and the one inside the Windows PowerShell folder.
+            startInfo.Environment["PSModulePath"] = BuildSystemPowerShellModulePath();
         }
 
         if (elevated)
@@ -431,6 +436,17 @@ public static class ProcessRunner
         }
 
         return startInfo;
+    }
+
+    /// <summary>The Windows default PSModulePath, expanded from the known folders:
+    /// <c>%ProgramFiles%\WindowsPowerShell\Modules;%SystemRoot%\system32\WindowsPowerShell\v1.0\Modules</c>.</summary>
+    internal static string BuildSystemPowerShellModulePath()
+    {
+        var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+        var systemModules = Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "Modules");
+        return programFiles.Length > 0
+            ? Path.Combine(programFiles, "WindowsPowerShell", "Modules") + ";" + systemModules
+            : systemModules;
     }
 
     /// <summary>
