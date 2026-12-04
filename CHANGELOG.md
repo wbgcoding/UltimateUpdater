@@ -53,6 +53,22 @@ versioning: [SemVer](https://semver.org).
   folder (the newest five are kept), so a failed update can be traced.
 - The licence texts of the bundled components are included: THIRD-PARTY-NOTICES.txt sits beside the
   portable program and in the install folder.
+- Removing an update from the queue works again for updates that need administrator rights, also while
+  the batch is already running; the row leaves the queue at once and is skipped.
+- A restart prompt no longer appears while a batch or an uninstall is still running; it waits until the
+  work ends.
+- The NVIDIA driver download no longer gives up after a fixed time on a slow connection; it stops only when
+  no data arrives for a while. The note shown while its installer is still working now says that it runs
+  in the background.
+- .NET tools no longer offer a NuGet version that was withdrawn, and uv tools only versions their pinned
+  range allows, so these rows no longer come back after every scan.
+- A failed npm lookup for a changelog is asked again on the next click instead of being remembered for a
+  week. The driver cleanup names the newer version when it has no date.
+- The settings describe Docker Desktop, JetBrains Toolbox and Unity Hub with their own texts instead of
+  calling them game launchers.
+- Elevated helpers get a fixed system module path for PowerShell, programs started with administrator
+  rights are refused when a library beside them can be changed by a normal user, and more ways of deleting
+  the Windows folder or removing Defender are refused.
 
 ## [1.2.0] - 2026-11-15
 
