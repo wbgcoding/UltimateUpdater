@@ -1907,6 +1907,18 @@ public partial class WindowLayoutTests
         {
             var (viewModel, theme, settings) = CreateMainViewModel(language);
             Populate(viewModel);
+
+            // The install strip is collapsed until a batch runs, so without one the strip checks below
+            // would pass on a zero-height element. Render the batch state: the strip is what must fit.
+            var rows = viewModel.Updates.Where(r => r.Item.CanInstall).Take(3).ToList();
+            foreach (var row in rows)
+            {
+                row.BeginInstall();
+                viewModel.InstallBatch.Add(row);
+            }
+
+            viewModel.IsInstalling = true;
+
             var window = new MainWindow(viewModel, theme, settings);
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, $"main-1366x768-{language}", 860, 640);
@@ -1917,7 +1929,8 @@ public partial class WindowLayoutTests
 
             var strip = FindByName<FrameworkElement>(content, "InstallStrip");
             Assert.NotNull(strip);
-            stripBottom = strip!.TransformToAncestor(content).Transform(new Point(0, 0)).Y + strip.ActualHeight;
+            Assert.True(strip!.ActualHeight > 0, "the install strip was never laid out, so its fit proves nothing");
+            stripBottom = strip.TransformToAncestor(content).Transform(new Point(0, 0)).Y + strip.ActualHeight;
 
             var scroll = FindByName<ScrollViewer>(content, "ResultsScrollViewer");
             Assert.NotNull(scroll);
