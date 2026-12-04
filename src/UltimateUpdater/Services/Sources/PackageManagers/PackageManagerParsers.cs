@@ -974,6 +974,36 @@ public static class PackageManagerParsers
         return results;
     }
 
+    private static readonly System.Text.RegularExpressions.Regex UvRequiredSpecifier = new(
+        @"\[required:\s*(?<spec>[^\]]{1,200})\]", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    /// <summary>
+    /// `uv tool list --show-version-specifiers` → the version bound each tool was installed with, keyed by
+    /// the normalized tool name: "cowsay v5.0 [required: &lt;6]" gives cowsay → "&lt;6". A tool installed
+    /// without a bound has no "[required: ...]" part and is simply absent from the result.
+    /// </summary>
+    public static IReadOnlyDictionary<string, string> ParseUvToolSpecifiers(string output)
+    {
+        var results = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        foreach (var raw in SplitLines(output))
+        {
+            var line = raw.Trim();
+            if (line.Length == 0 || line[0] == '-')
+                continue;
+
+            var fields = line.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (fields.Length < 2 || fields[1].Length < 2 || fields[1][0] != 'v' || !char.IsDigit(fields[1][1]))
+                continue;
+
+            var match = UvRequiredSpecifier.Match(line);
+            if (match.Success)
+                results[Pep440.NormalizeName(fields[0])] = match.Groups["spec"].Value.Trim();
+        }
+
+        return results;
+    }
+
     /// <summary>
     /// The first version-shaped token in a tool's own version output. `--version` has no agreed format;
     /// "1.3.14", "deno 2.9.4 (stable, …)", "uv 0.9.7 (abc1234 2026-01-01)" are all real; but they all put a

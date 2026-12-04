@@ -37,24 +37,46 @@ public sealed class UvToolSource(LoggingService logging, HttpClient httpClient) 
 
     protected override async Task<IReadOnlyList<UpdateItem>> ScanCoreAsync(CancellationToken cancellationToken)
     {
-        var result = EnsureScanCompleted(await RunAsync(["tool", "list"], cancellationToken));
+        // The bounds ride along in the same listing. A uv too old to know the flag fails that run; the plain
+        // listing then still works, just without the bounds.
+        var listed = await RunAsync(["tool", "list", "--show-version-specifiers"], cancellationToken);
+        if (listed.ExitCode != 0 && !listed.TimedOut)
+            listed = await RunAsync(["tool", "list"], cancellationToken);
 
-        return await CheckAgainstPyPiAsync(PackageManagerParsers.ParseUvToolList(result.StandardOutput), cancellationToken);
+        var result = EnsureScanCompleted(listed);
+
+        return await CheckAgainstPyPiAsync(
+            PackageManagerParsers.ParseUvToolList(result.StandardOutput),
+            cancellationToken,
+            PackageManagerParsers.ParseUvToolSpecifiers(result.StandardOutput));
     }
 
     /// <summary>The PyPI half of the scan, split out so a test can hand in the installed list and a fake
     /// client. Together rather than one after another: a machine with a dozen tools is otherwise a dozen
     /// sequential round-trips (the same reasoning as DotnetToolSource). Every lookup failing is a failed
     /// source (see <see cref="RegistryFetch.ThrowIfAllFailed"/>).</summary>
+    /// <param name="specifiers">The version bound each tool was installed with (see
+    /// <see cref="PackageManagerParsers.ParseUvToolSpecifiers"/>). `uv tool upgrade` keeps to it and calls
+    /// anything beyond it "nothing to upgrade" with exit 0, so a PyPI version outside the bound is not an
+    /// update that can be installed and gets no row; otherwise it would come back after every scan.</param>
     internal async Task<IReadOnlyList<UpdateItem>> CheckAgainstPyPiAsync(
-        IReadOnlyList<OutdatedPackage> installed, CancellationToken cancellationToken)
+        IReadOnlyList<OutdatedPackage> installed, CancellationToken cancellationToken,
+        IReadOnlyDictionary<string, string>? specifiers = null)
     {
         var checks = await BoundedFanOut.SelectAsync(installed, async (tool, token) =>
         {
             var (latest, fetch) = await PipSource.LatestOnPyPiAsync(httpClient, Logging, Id, tool.Id, token);
-            var row = Pep440.IsNewer(tool.Installed, latest)
-                ? CreateItem(tool.Id, tool.Name, tool.Installed, latest)
-                : null;
+            var offered = Pep440.IsNewer(tool.Installed, latest);
+
+            if (offered && latest is not null
+                && specifiers is not null && specifiers.TryGetValue(Pep440.NormalizeName(tool.Id), out var bound)
+                && !Pep440.Satisfies(latest, bound))
+            {
+                Logging.Info($"{Id}: {tool.Id} {latest} is outside the installed bound '{bound}'; not offered.");
+                offered = false;
+            }
+
+            var row = offered ? CreateItem(tool.Id, tool.Name, tool.Installed, latest) : null;
             return (Row: row, Fetch: fetch);
         }, cancellationToken);
 
