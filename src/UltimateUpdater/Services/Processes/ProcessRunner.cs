@@ -420,9 +420,10 @@ public static class ProcessRunner
 
             startInfo.Environment["ComSpec"] = Path.Combine(Environment.SystemDirectory, "cmd.exe");
 
-            // PowerShell loads modules from PSModulePath, which also comes from HKCU\Environment: a planted
-            // module of a well-known name would run as administrator. Fixed to the Windows default: the
-            // all-users module folder and the one inside the Windows PowerShell folder.
+            // PSModulePath also comes from HKCU\Environment, so it is pinned to the Windows default (the
+            // all-users module folder and the one inside the Windows PowerShell folder). This is only a
+            // partial pin: Windows PowerShell 5.1 still appends the user's Documents\WindowsPowerShell\Modules
+            // folder itself, so a script that runs elevated must set $env:PSModulePath as its first statement.
             startInfo.Environment["PSModulePath"] = BuildSystemPowerShellModulePath();
         }
 
