@@ -7,6 +7,7 @@ namespace UltimateUpdater.Tests;
 /// A cleanup tool that fails, never starts or runs out of time must not read as a finished target: the
 /// outcome says so and the row shows why. Real tiny batch files stand in for the tools.
 /// </summary>
+[Trait("Layer", "Integration")]
 public class CleanupToolFailureTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "wu-tool-failure-" + Guid.NewGuid());

@@ -4,6 +4,7 @@ using UltimateUpdater.Services.Sources.PackageManagers;
 
 namespace UltimateUpdater.Tests;
 
+[Trait("Layer", "Integration")]
 public class ChocolateyExitCodeTests
 {
     [Theory]

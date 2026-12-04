@@ -867,6 +867,7 @@ public class CleanupAdversarialAuditTests : IDisposable
     /// (<c>CancellationToken.None</c> for the running step, checked only BETWEEN steps), not a mock's idea
     /// of it.
     /// </summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public async Task Stopping_between_repair_steps_lets_the_running_step_finish_but_never_starts_the_next_one()
     {

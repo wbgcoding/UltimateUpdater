@@ -8,6 +8,7 @@ namespace UltimateUpdater.Tests;
 /// A source that overrides <see cref="CliUpdateSource.ExecutableFor"/> must get that executable for every
 /// command it runs for an item, not only for the install.
 /// </summary>
+[Trait("Layer", "Integration")]
 public class CliUpdateSourceExecutableForTests
 {
     private static readonly UpdateItem Item = new()

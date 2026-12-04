@@ -11,6 +11,7 @@ namespace UltimateUpdater.Tests;
 /// <see cref="CliUpdateSource.ScanIdleTimeout"/>), same shape as <c>TestCliSource</c> in
 /// <c>SecurityRelevanceTests</c>.
 /// </summary>
+[Trait("Layer", "Integration")]
 public class CliUpdateSourceIdleTimeoutTests
 {
     /// <summary>`ping -n 5 127.0.0.1` prints nothing at all until it finishes, about four seconds later;
