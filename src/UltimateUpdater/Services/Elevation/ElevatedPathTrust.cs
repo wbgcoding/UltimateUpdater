@@ -132,22 +132,61 @@ internal static class ElevatedPathTrust
         }
     }
 
+    /// <summary>Files a process loads or reads its configuration from, beside the tool: libraries, ActiveX
+    /// controls, control panel applets, side-by-side manifests and the .NET <c>app.exe.config</c>.</summary>
+    private static bool IsSiblingCodeFile(string path) =>
+        path.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)
+        || path.EndsWith(".ocx", StringComparison.OrdinalIgnoreCase)
+        || path.EndsWith(".cpl", StringComparison.OrdinalIgnoreCase)
+        || path.EndsWith(".manifest", StringComparison.OrdinalIgnoreCase)
+        || path.EndsWith(".exe.config", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Folders whose siblings were all judged safe. Only a folder that is itself writable by
+    /// administrators alone is kept (users can neither add nor re-ACL a file there), and an unsafe verdict is
+    /// never kept. Enumerating System32 costs about 1.8 s, which every elevated launch from there would pay.</summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> SafeSiblingFolders =
+        new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>
-    /// Rule (d), every DLL beside the tool. A sibling can carry its OWN explicit entry (for instance Users:
-    /// Modify) that the directory's ACL says nothing about, and the elevated child would load it from its own
-    /// folder. Each one is judged like the tool itself (owner and ACL against <see cref="FileForbidden"/>),
-    /// read from a handle that is opened without following a link; a link, a file that cannot be opened or an
-    /// unreadable ACL refuses the whole folder. <paramref name="readSecurity"/> is the test seam.
+    /// Rule (d), every library, control, applet, manifest and exe config beside the tool. A sibling can carry
+    /// its OWN explicit entry (for instance Users: Modify) that the directory's ACL says nothing about, and the
+    /// elevated child would load it from its own folder. Each one is judged like the tool itself (owner and ACL
+    /// against <see cref="FileForbidden"/>), read from a handle that is opened without following a link; a
+    /// link, a file that cannot be opened or an unreadable ACL refuses the whole folder. A safe verdict of a
+    /// folder that passes <see cref="IsTrustedDirectory"/> is remembered for the process lifetime.
+    /// <paramref name="readSecurity"/>, <paramref name="enumerateFiles"/> and <paramref name="isTrustedDirectory"/>
+    /// are the test seams.
     /// </summary>
-    internal static bool AreSiblingLibrariesSafe(string directory, Func<string, FileSystemSecurity?>? readSecurity = null)
+    internal static bool AreSiblingLibrariesSafe(
+        string directory,
+        Func<string, FileSystemSecurity?>? readSecurity = null,
+        Func<string, IEnumerable<string>>? enumerateFiles = null,
+        Func<string, bool>? isTrustedDirectory = null)
     {
-        var read = readSecurity ?? ReadFileSecurityPinned;
-        foreach (var library in Directory.EnumerateFiles(directory, "*.dll"))
+        var trusted = isTrustedDirectory ?? IsTrustedDirectory;
+        var key = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
+
+        if (SafeSiblingFolders.ContainsKey(key))
         {
-            var security = read(library);
+            if (trusted(directory))
+                return true;
+
+            SafeSiblingFolders.TryRemove(key, out _);
+        }
+
+        var read = readSecurity ?? ReadFileSecurityPinned;
+        foreach (var file in (enumerateFiles ?? (dir => Directory.EnumerateFiles(dir)))(directory))
+        {
+            if (!IsSiblingCodeFile(file))
+                continue;
+
+            var security = read(file);
             if (security is null || !IsSafeFile(security))
                 return false;
         }
+
+        if (trusted(directory))
+            SafeSiblingFolders[key] = true;
 
         return true;
     }

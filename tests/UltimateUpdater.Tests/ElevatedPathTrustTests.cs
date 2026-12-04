@@ -253,6 +253,90 @@ public class ElevatedPathTrustTests
     }
 
     [Theory]
+    [InlineData("a.ocx")]
+    [InlineData("a.cpl")]
+    [InlineData("a.exe.manifest")]
+    [InlineData("tool.exe.config")]
+    [InlineData("A.DLL")]
+    public void Rule_d_judges_controls_applets_manifests_and_exe_configs_too(string name)
+    {
+        var folder = Directory.CreateTempSubdirectory("wu-sibling-").FullName;
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, name), "x");
+
+            FileSystemSecurity? Read(string path) => Fil(Admins, [.. StockTrusted, (Users, FileSystemRights.Modify)]);
+
+            Assert.False(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void Rule_d_keeps_a_safe_verdict_of_a_trusted_folder_and_enumerates_it_only_once()
+    {
+        var folder = Directory.CreateTempSubdirectory("wu-sibling-").FullName;
+        try
+        {
+            var files = new List<string> { Path.Combine(folder, "good.dll") };
+            var enumerations = 0;
+            IEnumerable<string> Enumerate(string dir)
+            {
+                enumerations++;
+                return files;
+            }
+
+            FileSystemSecurity? Read(string path) => Fil(Admins, StockTrusted);
+
+            Assert.True(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read, Enumerate, _ => true));
+            Assert.True(ElevatedPathTrust.AreSiblingLibrariesSafe(folder + Path.DirectorySeparatorChar, Read, Enumerate, _ => true));
+            Assert.Equal(1, enumerations);
+
+            // the folder stopped being administrator-only: the verdict is dropped and the files are judged again
+            Assert.True(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read, Enumerate, _ => false));
+            Assert.Equal(2, enumerations);
+            Assert.True(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read, Enumerate, _ => true));
+            Assert.Equal(3, enumerations);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void Rule_d_never_keeps_an_unsafe_verdict_nor_one_of_an_untrusted_folder()
+    {
+        var folder = Directory.CreateTempSubdirectory("wu-sibling-").FullName;
+        try
+        {
+            var enumerations = 0;
+            IEnumerable<string> Enumerate(string dir)
+            {
+                enumerations++;
+                return [Path.Combine(dir, "x.dll")];
+            }
+
+            var planted = true;
+            FileSystemSecurity? Read(string path) =>
+                Fil(Admins, planted ? [.. StockTrusted, (Users, FileSystemRights.Modify)] : StockTrusted);
+
+            Assert.False(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read, Enumerate, _ => true));
+            planted = false;
+            Assert.True(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read, Enumerate, _ => false));
+            Assert.True(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read, Enumerate, _ => false));
+            Assert.Equal(3, enumerations);
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [Theory]
     [InlineData("owner")]
     [InlineData("unreadable")]
     public void Rule_d_refuses_a_sibling_dll_with_an_untrusted_owner_or_an_unreadable_acl(string defect)
