@@ -92,7 +92,7 @@ public class UpdateFilterTests
     public void A_query_matching_only_the_publisher_finds_the_row()
     {
         Assert.True(UpdateFilter.MatchesQuery(
-            "mozilla", "Firefox", "Mozilla.Firefox", source: "winget", publisher: "Mozilla"));
+            "mozilla", "Firefox", "Firefox", source: "winget", publisher: "Mozilla"));
     }
 
     [Fact]
