@@ -31,6 +31,7 @@ public class AppMenuStyleTests
         VisualTreeHelper.GetChildrenCount(menu) > 0 ? VisualTreeHelper.GetChild(menu, 0) as Border : null;
 
     [Fact]
+    [Trait("Display", "Shown")]
     public void A_code_built_checkbox_menu_opens_as_an_app_card_with_visible_check_marks()
     {
         WpfHarness.OnUiThread(() =>

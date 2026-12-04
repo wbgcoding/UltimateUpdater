@@ -103,6 +103,7 @@ public class AccessibilityWalkTests
     /// sites to switch to.
     /// </summary>
     [Theory]
+    [Trait("Display", "Shown")]
     [InlineData("message")]
     [InlineData("preflight")]
     public void Closing_a_modal_dialog_returns_focus_to_the_opener(string kind)

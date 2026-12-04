@@ -12,6 +12,7 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 [Collection("wpf")]
 [Trait("Layer", "UI")]
+[Trait("Display", "Shown")]
 public class ContinuousMotionTests : IDisposable
 {
     public void Dispose() => MotionPreference.AnimationsEnabledForTest = null;
