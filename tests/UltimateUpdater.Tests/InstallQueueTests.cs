@@ -1110,6 +1110,42 @@ public class InstallQueueTests
         Assert.Equal(1, throttle.CurrentCount);
     }
 
+    /// <summary>A user-scope group of the same package manager holds the lane and still needs a slot, while the
+    /// budget is a single slot: the retry must queue behind the lane without holding the slot, in the batch path's
+    /// order (lane, then slot). Taking the slot first left both waiting for ever.</summary>
+    [Fact]
+    public async Task A_user_scope_retry_takes_the_lane_before_the_slot_so_a_single_slot_budget_cannot_deadlock()
+    {
+        var source = new StubSource("npm");
+        var (queue, _, _) = Create(source);
+
+        var runStateType = typeof(InstallQueue).GetNestedType("RunState", BindingFlags.NonPublic)!;
+        var run = Activator.CreateInstance(runStateType, nonPublic: true)!;
+        var retry = typeof(InstallQueue)
+            .GetMethod("RetryUserScopeInProcessAsync", BindingFlags.NonPublic | BindingFlags.Instance)!;
+        var lanes = (System.Collections.Concurrent.ConcurrentDictionary<string, SemaphoreSlim>)typeof(InstallQueue)
+            .GetField("_laneGates", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(queue)!;
+        var lane = lanes.GetOrAdd("npm", _ => new SemaphoreSlim(1, 1));
+        using var throttle = new SemaphoreSlim(1, 1);
+
+        await lane.WaitAsync();
+        var task = (Task)retry.Invoke(queue,
+            [new List<UpdateItem> { Item("eslint", "npm") }, InstallAction.Install,
+             new HashSet<string>(StringComparer.OrdinalIgnoreCase), throttle, run, CancellationToken.None])!;
+        await Task.Delay(300);
+
+        // The group's next step: its slot. Held by the waiting retry, it would never come.
+        var slotTaken = await throttle.WaitAsync(TimeSpan.FromSeconds(5));
+        if (slotTaken)
+            throttle.Release();
+        lane.Release();
+
+        Assert.True(slotTaken, "The waiting retry holds the slot the lane's owner needs.");
+        await task.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.Equal(1, source.AttemptCount);
+        Assert.Equal(1, throttle.CurrentCount);
+    }
+
     /// <summary>
     /// The elevated pipe's own reader thread runs <c>HandleWorkerLine</c>, which adds to the SAME
     /// <c>reported</c> set the in-process half writes to (under <c>_reportLock</c>) while both halves run

@@ -59,39 +59,62 @@ public sealed partial class InstallQueue
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            // An in-process install like any other, so it takes a slot of the same budget the user-scope groups
-            // share. The slot first, then the item (same order as the source groups): taken out of the list before
-            // waiting, a row stopped during the wait would be in neither the list nor ItemCancellations.
-            await throttle.WaitAsync(cancellationToken);
+            // Peeked, not taken: a row stopped while it waits must still be in the list, where CancelItem finds it.
+            string laneKey;
+            lock (_queueLock)
+            {
+                if (userScopeRetries.Count == 0)
+                {
+                    if (ReferenceEquals(run.UserScopeRetries, userScopeRetries))
+                        run.UserScopeRetries = null;
+                    return;
+                }
+
+                laneKey = LaneKey(userScopeRetries[0]);
+            }
+
+            // An in-process install like any other, so it takes the lane and a slot of the same budget the user-scope
+            // groups share, in the same order as they do (InstallLaneSequentiallyAsync): the lane, then the slot.
+            // The slot first would deadlock with a group that holds this lane and waits for a slot when
+            // MaxParallelInstalls is 1. Rechecked while waiting, so a row stopped meanwhile ends the wait.
+            var lane = _laneGates.GetOrAdd(laneKey, _ => new SemaphoreSlim(1, 1));
+            if (!await lane.WaitAsync(LaneRecheckInterval, cancellationToken))
+                continue;
+
             UpdateItem item;
             try
             {
-                // Taken one at a time under the lock CancelItem uses, so a row stopped while it waited is gone.
-                CancellationTokenSource itemCts;
-                lock (_queueLock)
+                await throttle.WaitAsync(cancellationToken);
+                try
                 {
-                    if (userScopeRetries.Count == 0)
+                    // Taken one at a time under the lock CancelItem uses, so a row stopped while it waited is gone.
+                    CancellationTokenSource itemCts;
+                    lock (_queueLock)
                     {
-                        if (ReferenceEquals(run.UserScopeRetries, userScopeRetries))
-                            run.UserScopeRetries = null;
-                        return;
+                        var index = userScopeRetries.FindIndex(i => string.Equals(LaneKey(i), laneKey, StringComparison.OrdinalIgnoreCase));
+                        if (index < 0)
+                            continue;
+
+                        item = userScopeRetries[index];
+                        userScopeRetries.RemoveAt(index);
+                        itemCts = RegisterItemCancellation(run, item, cancellationToken);
                     }
 
-                    item = userScopeRetries[0];
-                    userScopeRetries.RemoveAt(0);
-                    itemCts = RegisterItemCancellation(run, item, cancellationToken);
+                    AfterItemTakenForTest?.Invoke(item);
+                    _logging.Info($"Retrying '{item.Id}' ({action}) without administrator rights.");
+
+                    // Flagged as a retry round: this is already the second attempt, so a failure is final and must not
+                    // enrol the item in the automatic retry pass again.
+                    await InstallInProcessAsync(item, action, run, cancellationToken, isRetryRound: true, laneHeld: true, registeredCts: itemCts);
                 }
-
-                AfterItemTakenForTest?.Invoke(item);
-                _logging.Info($"Retrying '{item.Id}' ({action}) without administrator rights.");
-
-                // Flagged as a retry round: this is already the second attempt, so a failure is final and must not
-                // enrol the item in the automatic retry pass again.
-                await InstallInProcessAsync(item, action, run, cancellationToken, isRetryRound: true, registeredCts: itemCts);
+                finally
+                {
+                    throttle.Release();
+                }
             }
             finally
             {
-                throttle.Release();
+                lane.Release();
             }
 
             lock (_reportLock)
