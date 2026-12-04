@@ -771,6 +771,9 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Opent de {0}-client. {0} werkt zichzelf en de games bij het opstarten bij; deze app kan dat niet zien en niet starten.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Opent de app {0}. {0} werkt zichzelf bij het opstarten bij; deze app kan dat niet zien en niet starten.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater is op een probleem gestuit</value>
   </data>

@@ -136,6 +136,14 @@ internal static class SourceNames
         ["github-release"] = "SourceDescGitHubRelease",
     };
 
+    /// <summary>Dev-tool clients detected like a launcher but with no games: they get a text that does not mention games.</summary>
+    private static readonly HashSet<string> ToolClientIds = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "jetbrains-toolbox",
+        "docker-desktop",
+        "unity-hub",
+    };
+
     /// <summary>
     /// One sentence for the Settings hover tooltip: what the source is, how it works, where it comes
     /// from. Every game-launcher-detection source (there are more of those than everything else put
@@ -146,8 +154,10 @@ internal static class SourceNames
         if (string.IsNullOrWhiteSpace(sourceId))
             return string.Empty;
 
-        return DescriptionKeys.TryGetValue(sourceId, out var key)
-            ? LocalizationService.Instance[key]
-            : string.Format(LocalizationService.Instance["SourceDescLauncher"], Display(sourceId));
+        if (DescriptionKeys.TryGetValue(sourceId, out var key))
+            return LocalizationService.Instance[key];
+
+        var template = ToolClientIds.Contains(sourceId) ? "SourceDescLauncherTool" : "SourceDescLauncher";
+        return string.Format(LocalizationService.Instance[template], Display(sourceId));
     }
 }

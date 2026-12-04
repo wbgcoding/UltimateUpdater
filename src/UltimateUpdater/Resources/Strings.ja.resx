@@ -771,6 +771,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>{0} クライアントを開きます。{0} は起動時に自身とゲームを更新しますが、このアプリはそれを確認したり実行したりできません。</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>{0} アプリを開きます。{0} は起動時に自身を更新しますが、このアプリはそれを確認したり実行したりできません。</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater に問題が発生しました</value>
   </data>

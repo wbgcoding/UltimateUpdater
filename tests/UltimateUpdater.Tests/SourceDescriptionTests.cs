@@ -54,6 +54,35 @@ public class SourceDescriptionTests
         Assert.StartsWith("Opens the Epic Games client.", text);
     }
 
+    [Theory]
+    [InlineData("jetbrains-toolbox", "JetBrains Toolbox")]
+    [InlineData("docker-desktop", "Docker Desktop")]
+    [InlineData("unity-hub", "Unity Hub")]
+    public void A_dev_tool_client_gets_a_text_that_does_not_mention_games(string id, string name)
+    {
+        try
+        {
+            foreach (var language in new[] { "en", "de", "fr" })
+            {
+                LocalizationService.Instance.Apply(language);
+
+                var text = SourceNames.Description(id);
+
+                Assert.Contains(name, text);
+                Assert.DoesNotContain("SourceDesc", text);
+                Assert.NotEqual(
+                    string.Format(LocalizationService.Instance["SourceDescLauncher"], name), text);
+            }
+
+            LocalizationService.Instance.Apply("en");
+            Assert.DoesNotContain("games", SourceNames.Description(id), StringComparison.OrdinalIgnoreCase);
+        }
+        finally
+        {
+            LocalizationService.Instance.Apply("en");
+        }
+    }
+
     [Fact]
     public void An_unknown_id_falls_back_to_the_launcher_template_with_the_raw_id()
     {

@@ -771,6 +771,9 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Öffnet den {0}-Client. {0} aktualisiert sich und seine Spiele beim Start selbst; diese App sieht das nicht und kann es nicht auslösen.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Öffnet die App {0}. {0} aktualisiert sich beim Start selbst; diese App sieht das nicht und kann es nicht auslösen.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater hat ein Problem</value>
   </data>

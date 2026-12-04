@@ -771,6 +771,9 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Deschide clientul {0}. {0} se actualizează pe sine și jocurile la pornire; această aplicație nu poate nici vedea, nici declanșa acest lucru.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Deschide aplicația {0}. {0} se actualizează singură la pornire; această aplicație nu poate nici vedea, nici declanșa acest lucru.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater a întâmpinat o problemă</value>
   </data>

@@ -771,6 +771,9 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Ouvre le client {0}. {0} se met à jour ainsi que ses jeux au démarrage ; cette application ne peut ni le voir ni le déclencher.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Ouvre l'application {0}. {0} se met à jour au démarrage ; cette application ne peut ni le voir ni le déclencher.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater a rencontré un problème</value>
   </data>

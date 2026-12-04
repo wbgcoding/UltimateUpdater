@@ -771,6 +771,9 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Otwiera klienta {0}. {0} aktualizuje się i swoje gry przy uruchomieniu; ta aplikacja nie może tego ani zobaczyć, ani uruchomić.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Otwiera aplikację {0}. {0} aktualizuje się przy uruchomieniu; ta aplikacja nie może tego ani zobaczyć, ani uruchomić.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>W Ultimate Updater wystąpił problem</value>
   </data>

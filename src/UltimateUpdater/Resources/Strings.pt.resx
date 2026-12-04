@@ -771,6 +771,9 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Abre o cliente {0}. {0} atualiza a si mesmo e seus jogos ao iniciar; este aplicativo não consegue ver nem acionar isso.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Abre o aplicativo {0}. {0} atualiza a si mesmo ao iniciar; este aplicativo não consegue ver nem acionar isso.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>O Ultimate Updater encontrou um problema</value>
   </data>

@@ -771,6 +771,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>打开 {0} 客户端。{0} 会在启动时自行更新自身及其游戏；此应用无法查看或触发该过程。</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>打开 {0} 应用。{0} 会在启动时自行更新；此应用无法查看或触发该过程。</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater 遇到问题</value>
   </data>

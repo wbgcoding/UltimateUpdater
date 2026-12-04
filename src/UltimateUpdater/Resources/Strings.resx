@@ -771,6 +771,9 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Opens the {0} client. {0} updates itself and its games on start; this app can neither see nor trigger that.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Opens the {0} app. {0} updates itself on start; this app can neither see nor trigger that.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater ran into a problem</value>
   </data>

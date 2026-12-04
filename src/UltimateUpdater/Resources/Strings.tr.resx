@@ -771,6 +771,9 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>{0} istemcisini açar. {0}, başlangıçta kendisini ve oyunlarını günceller; bu uygulama bunu ne görebilir ne de tetikleyebilir.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>{0} uygulamasını açar. {0}, başlangıçta kendisini günceller; bu uygulama bunu ne görebilir ne de tetikleyebilir.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater bir sorunla karşılaştı</value>
   </data>

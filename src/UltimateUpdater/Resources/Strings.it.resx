@@ -771,6 +771,9 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="SourceDescLauncher" xml:space="preserve">
     <value>Apre il client {0}. {0} aggiorna sé stesso e i suoi giochi all'avvio; questa app non può né vedere né avviare tale aggiornamento.</value>
   </data>
+  <data name="SourceDescLauncherTool" xml:space="preserve">
+    <value>Apre l'app {0}. {0} si aggiorna da sola all'avvio; questa app non può né vedere né avviare tale aggiornamento.</value>
+  </data>
   <data name="FatalErrorHeadline" xml:space="preserve">
     <value>Ultimate Updater ha riscontrato un problema</value>
   </data>
