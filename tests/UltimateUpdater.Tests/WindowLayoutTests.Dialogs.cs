@@ -91,6 +91,7 @@ public partial class WindowLayoutTests
     /// (and a screen reader) could not walk the list. Real keyboard focus needs a shown window.
     /// </summary>
     [Fact]
+    [Trait("Display", "Shown")]
     public void History_entries_can_be_walked_with_the_arrow_keys_and_are_named_for_screen_readers()
     {
         var firstFocused = false;

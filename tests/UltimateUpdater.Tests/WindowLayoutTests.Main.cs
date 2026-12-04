@@ -1299,6 +1299,7 @@ public partial class WindowLayoutTests
     /// shown window, so the content is re-hosted in a plain one.
     /// </summary>
     [Fact]
+    [Trait("Display", "Shown")]
     public void Queue_row_remove_button_stays_visible_while_it_holds_keyboard_focus()
     {
         var cardFocused = false;
