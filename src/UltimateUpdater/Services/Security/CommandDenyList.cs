@@ -65,7 +65,12 @@ public static class CommandDenyList
             }
         }
 
-        if (isPowerShell && LooksLikeSystemDirectoryDeletion(joinedArguments))
+        // cmd.exe: rd, rmdir, del and erase are its own verbs (no PowerShell host involved), so a command
+        // line handed to "cmd /c" is judged the same way.
+        var isCmd = string.Equals(stem, "cmd", StringComparison.OrdinalIgnoreCase);
+
+        if ((isPowerShell && LooksLikeSystemDirectoryDeletion(joinedArguments))
+            || (isCmd && LooksLikeSystemDirectoryDeletion(NormalizeCmdLine(joinedArguments))))
         {
             reason = "the command line deletes inside the Windows system directory.";
             return true;
@@ -100,6 +105,15 @@ public static class CommandDenyList
             : name;
     }
 
+    /// <summary>"cmd /cdel x" is valid (the switch needs no space before the command) and cmd drops a caret
+    /// before any character, so "d^el" is "del": both are undone so the verb is seen as a whole word.</summary>
+    private static string NormalizeCmdLine(string joinedArgumentsLower) =>
+        CmdSwitchGluedToCommand.Replace(joinedArgumentsLower.Replace("^", string.Empty), "/$1 ");
+
+    private static readonly Regex CmdSwitchGluedToCommand = new(
+        @"(?<![^\s/])/([ck])(?=[^\s])",
+        RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
     /// <summary>The short delete verbs (and aliases), matched only as whole words so "-rm" or "form" never count.</summary>
     private static readonly Regex ShortDeleteVerb = new(
         @"(?<![\w-])(?:rm|ri|del|erase|rd)(?![\w-])",
@@ -107,7 +121,7 @@ public static class CommandDenyList
 
     /// <summary>Spellings of the Windows folder that are not its literal expanded path.</summary>
     private static readonly string[] WindowsFolderSpellings =
-        [@"c:\windows", "$env:windir", "$env:systemroot", "${env:windir}", "${env:systemroot}", "%windir%", "%systemroot%"];
+        [@"c:\windows", "$env:windir", "$env:systemroot", "${env:windir}", "${env:systemroot}", "%windir%", "%systemroot%", @"%systemdrive%\windows"];
 
     /// <summary>
     /// "remove-item"/"del"/"rd"/"rm"/"ri"/"erase" (or the long forms) together with a path that resolves

@@ -68,6 +68,41 @@ public class CommandDenyListTests
     }
 
     [Theory]
+    [InlineData(@"/c rd /s /q C:\Windows\System32")]
+    [InlineData(@"/c rmdir /s /q C:\Windows\Temp\x")]
+    [InlineData(@"/c del /f /q C:\Windows\System32\kernel32.dll")]
+    [InlineData(@"/c erase C:\Windows\System32\drivers\etc\hosts")]
+    [InlineData(@"/c del C:/Windows/System32/kernel32.dll")]
+    [InlineData(@"/c rd /s /q %windir%\System32")]
+    [InlineData(@"/c del %SystemRoot%\System32\drivers\etc\hosts")]
+    [InlineData(@"/c rd /s /q %SystemDrive%\Windows\System32")]
+    [InlineData(@"/c ""rd /s /q C:\Windows\System32""")]
+    [InlineData(@"/cdel C:\Windows\System32\kernel32.dll")]
+    [InlineData(@"/c d^el C:\Windows\System32\kernel32.dll")]
+    [InlineData(@"/k echo hi & del C:\Windows\notepad.exe")]
+    public void Deleting_inside_the_windows_directory_via_cmd_is_refused(string argumentLine)
+    {
+        Assert.True(CommandDenyList.IsDenied("cmd.exe", [argumentLine], out var reason));
+        Assert.Contains("system directory", reason, StringComparison.OrdinalIgnoreCase);
+        Assert.True(CommandDenyList.IsDenied("cmd", argumentLine.Split(' '), out _));
+        Assert.True(CommandDenyList.IsDenied(@"C:\Windows\System32\CMD.EXE", [argumentLine], out _));
+    }
+
+    [Theory]
+    [InlineData(@"/c del C:\Users\Someone\AppData\Local\Temp\update.tmp")]
+    [InlineData(@"/c rd /s /q C:\Users\Someone\AppData\Local\Temp\wu-stage")]
+    [InlineData(@"/c echo %windir%")]
+    [InlineData(@"/c dir C:\Windows\System32")]
+    [InlineData(@"/c npm update -g eslint")]
+    [InlineData(@"/c winget upgrade --id Mozilla.Firefox --silent")]
+    [InlineData(@"/d /c ""C:\Program Files\nodejs\npm.cmd"" install")]
+    public void Ordinary_cmd_command_lines_are_not_denied(string argumentLine)
+    {
+        Assert.False(CommandDenyList.IsDenied("cmd.exe", [argumentLine], out _));
+        Assert.False(CommandDenyList.IsDenied("cmd", argumentLine.Split(' '), out _));
+    }
+
+    [Theory]
     [InlineData(@"rm C:\Users\Someone\AppData\Local\Temp\update.tmp")]
     [InlineData(@"del C:/Users/Someone/Temp/update.tmp")]
     [InlineData(@"Get-ChildItem $env:TEMP -Filter *-rm-*")]
