@@ -72,6 +72,7 @@ public class TrustedBinaryCatalogLoopTests
 
     /// <summary>The real enumeration walked past the first catalog of a system file: the previous context goes
     /// back to the API as a pointer to it, so the walk ends cleanly instead of reading the context as a handle.</summary>
+    [Trait("Layer", "Integration")]
     [Fact]
     public void The_real_enumeration_walks_every_catalog_of_a_system_file()
     {
