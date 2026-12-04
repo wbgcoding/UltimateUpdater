@@ -57,6 +57,8 @@ public class CommandDenyListTests
     [InlineData(@"rm -r $env:windir/System32")]
     [InlineData(@"del %windir%\System32\drivers\etc\hosts")]
     [InlineData(@"rd /s /q %SystemRoot%\System32")]
+    [InlineData(@"rm -r ${env:windir}\System32")]
+    [InlineData(@"Remove-Item -Recurse ${env:SystemRoot}/System32")]
     public void Short_delete_verbs_and_other_windows_folder_spellings_are_refused(string argumentLine)
     {
         // One joined argument line, as -Command carries it: the verb may open the line.

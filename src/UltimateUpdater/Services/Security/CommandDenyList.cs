@@ -107,7 +107,7 @@ public static class CommandDenyList
 
     /// <summary>Spellings of the Windows folder that are not its literal expanded path.</summary>
     private static readonly string[] WindowsFolderSpellings =
-        [@"c:\windows", "$env:windir", "$env:systemroot", "%windir%", "%systemroot%"];
+        [@"c:\windows", "$env:windir", "$env:systemroot", "${env:windir}", "${env:systemroot}", "%windir%", "%systemroot%"];
 
     /// <summary>
     /// "remove-item"/"del"/"rd"/"rm"/"ri"/"erase" (or the long forms) together with a path that resolves
