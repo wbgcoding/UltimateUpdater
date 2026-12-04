@@ -29,6 +29,8 @@ public class CommandDenyListTests
     [InlineData("pwsh.exe", "Set-MpPreference -DisableIOAVProtection $true")]
     [InlineData("sc.exe", "config WinDefend start= disabled")]
     [InlineData("sc.exe", "stop WinDefend")]
+    [InlineData("sc.exe", "delete WinDefend")]
+    [InlineData("sc", "DELETE windefend")]
     public void Defender_disabling_command_lines_are_refused(string executable, string argument)
     {
         Assert.True(CommandDenyList.IsDenied(executable, [argument], out var reason));
@@ -42,6 +44,35 @@ public class CommandDenyListTests
         Assert.True(CommandDenyList.IsDenied(
             "powershell.exe", [$"Remove-Item -Recurse -Force {windir}\\System32"], out var reason));
         Assert.Contains("system directory", reason, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [InlineData(@"rm -Recurse -Force C:\Windows\System32")]
+    [InlineData(@"ri -Force C:\Windows\System32\drivers")]
+    [InlineData(@"erase C:\Windows\System32\kernel32.dll")]
+    [InlineData(@"del C:\Windows\System32\kernel32.dll")]
+    [InlineData(@"Remove-Item -Recurse c:/windows/system32")]
+    [InlineData(@"rm -r C:/Windows/System32")]
+    [InlineData(@"Remove-Item -Recurse $env:windir\System32")]
+    [InlineData(@"rm -r $env:windir/System32")]
+    [InlineData(@"del %windir%\System32\drivers\etc\hosts")]
+    [InlineData(@"rd /s /q %SystemRoot%\System32")]
+    public void Short_delete_verbs_and_other_windows_folder_spellings_are_refused(string argumentLine)
+    {
+        // One joined argument line, as -Command carries it: the verb may open the line.
+        Assert.True(CommandDenyList.IsDenied("powershell.exe", [argumentLine], out var reason));
+        Assert.Contains("system directory", reason, StringComparison.OrdinalIgnoreCase);
+        Assert.True(CommandDenyList.IsDenied("pwsh.exe", ["-Command", argumentLine], out _));
+    }
+
+    [Theory]
+    [InlineData(@"rm C:\Users\Someone\AppData\Local\Temp\update.tmp")]
+    [InlineData(@"del C:/Users/Someone/Temp/update.tmp")]
+    [InlineData(@"Get-ChildItem $env:TEMP -Filter *-rm-*")]
+    [InlineData(@"Write-Output $env:windir")]
+    public void Short_delete_verbs_outside_the_windows_folder_are_not_denied(string argumentLine)
+    {
+        Assert.False(CommandDenyList.IsDenied("powershell.exe", [argumentLine], out _));
     }
 
     [Theory]

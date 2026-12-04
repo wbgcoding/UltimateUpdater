@@ -437,6 +437,69 @@ public class ReleaseSignatureTests
         }
     }
 
+    /// <summary>A release signed with a key other than the one built into the app can never be installed by
+    /// the self-update; the signing step must notice before it reports success.</summary>
+    [Fact]
+    [Trait("Layer", "Integration")]
+    public void The_signing_tool_checks_the_key_against_the_one_built_into_the_app()
+    {
+        if (!PythonWithCryptography())
+            return;
+
+        var script = Path.Combine(RepoRoot(), "tools", "sign-release.py");
+        var work = Path.Combine(Path.GetTempPath(), "uu-signcheck-" + Guid.NewGuid().ToString("N"));
+        var dist = Path.Combine(work, "dist");
+        Directory.CreateDirectory(dist);
+        try
+        {
+            var keyPath = Path.Combine(work, "key.pem");
+            var otherKeyPath = Path.Combine(work, "other.pem");
+            var keyPublic = RunPython(script, "--generate", "--key", keyPath);
+            RunPython(script, "--generate", "--key", otherKeyPath);
+            var publicPath = Path.Combine(work, "public.pem");
+            File.WriteAllText(publicPath, keyPublic);
+            var garbagePath = Path.Combine(work, "garbage.pem");
+            File.WriteAllText(garbagePath, "not a key");
+
+            File.WriteAllBytes(Path.Combine(dist, ExeName), Content);
+            File.WriteAllText(Path.Combine(dist, "SHA256SUMS.txt"), "sums");
+
+            // release build, foreign key: refused, nothing signed
+            var foreign = RunPythonCapture(true, script, dist, "--key", otherKeyPath, "--public-key", publicPath);
+            Assert.NotEqual(0, foreign.ExitCode);
+            Assert.Empty(Directory.GetFiles(dist, "*.sig"));
+
+            // release build, built-in key unreadable: refused as well (fail closed)
+            var unreadable = RunPythonCapture(true, script, dist, "--key", keyPath, "--public-key", garbagePath);
+            Assert.NotEqual(0, unreadable.ExitCode);
+            Assert.Empty(Directory.GetFiles(dist, "*.sig"));
+
+            // release build, the matching key: signed
+            var matching = RunPythonCapture(true, script, dist, "--key", keyPath, "--public-key", publicPath);
+            Assert.Equal(0, matching.ExitCode);
+            Assert.Equal(2, Directory.GetFiles(dist, "*.sig").Length);
+            foreach (var signature in Directory.GetFiles(dist, "*.sig"))
+                File.Delete(signature);
+
+            // trial build, foreign key: still signs, with a warning
+            var trial = RunPythonCapture(false, script, dist, "--key", otherKeyPath, "--public-key", publicPath);
+            Assert.Equal(0, trial.ExitCode);
+            Assert.Contains("WARNING", trial.Error);
+            Assert.Equal(2, Directory.GetFiles(dist, "*.sig").Length);
+
+            // without --public-key the key comes from the app source: a throwaway key never matches it
+            foreach (var signature in Directory.GetFiles(dist, "*.sig"))
+                File.Delete(signature);
+            var builtIn = RunPythonCapture(true, script, dist, "--key", keyPath);
+            Assert.NotEqual(0, builtIn.ExitCode);
+            Assert.Empty(Directory.GetFiles(dist, "*.sig"));
+        }
+        finally
+        {
+            Directory.Delete(work, recursive: true);
+        }
+    }
+
     [Fact]
     [Trait("Layer", "Integration")]
     public void The_lock_mode_restricts_an_existing_key_file_to_the_current_user_and_prints_nothing()
@@ -511,6 +574,17 @@ public class ReleaseSignatureTests
 
     private static string RunPython(params string[] arguments)
     {
+        var (exitCode, output, error) = RunPythonCapture(releaseBuild: false, arguments);
+        if (exitCode != 0)
+            throw new InvalidOperationException($"python exited {exitCode}: {error}");
+
+        return output;
+    }
+
+    /// <summary>Runs the tool and reports its exit code instead of throwing. WU_RELEASE is set to 1 only when
+    /// asked and removed otherwise, so the outer build's setting never leaks into a test.</summary>
+    private static (int ExitCode, string Output, string Error) RunPythonCapture(bool releaseBuild, params string[] arguments)
+    {
         var info = new ProcessStartInfo("py")
         {
             RedirectStandardOutput = true,
@@ -522,14 +596,16 @@ public class ReleaseSignatureTests
         foreach (var argument in arguments)
             info.ArgumentList.Add(argument);
 
+        if (releaseBuild)
+            info.Environment["WU_RELEASE"] = "1";
+        else
+            info.Environment.Remove("WU_RELEASE");
+
         using var process = Process.Start(info)!;
         var output = process.StandardOutput.ReadToEnd();
         var error = process.StandardError.ReadToEnd();
         process.WaitForExit();
-        if (process.ExitCode != 0)
-            throw new InvalidOperationException($"python exited {process.ExitCode}: {error}");
-
-        return output;
+        return (process.ExitCode, output, error);
     }
 
     private static string RepoRoot()
