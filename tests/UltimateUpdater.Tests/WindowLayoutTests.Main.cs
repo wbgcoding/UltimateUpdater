@@ -1299,6 +1299,7 @@ public partial class WindowLayoutTests
     /// shown window, so the content is re-hosted in a plain one.
     /// </summary>
     [Fact]
+    [Trait("Display", "Shown")]
     public void Queue_row_remove_button_stays_visible_while_it_holds_keyboard_focus()
     {
         var cardFocused = false;
@@ -1906,6 +1907,18 @@ public partial class WindowLayoutTests
         {
             var (viewModel, theme, settings) = CreateMainViewModel(language);
             Populate(viewModel);
+
+            // The install strip is collapsed until a batch runs, so without one the strip checks below
+            // would pass on a zero-height element. Render the batch state: the strip is what must fit.
+            var rows = viewModel.Updates.Where(r => r.Item.CanInstall).Take(3).ToList();
+            foreach (var row in rows)
+            {
+                row.BeginInstall();
+                viewModel.InstallBatch.Add(row);
+            }
+
+            viewModel.IsInstalling = true;
+
             var window = new MainWindow(viewModel, theme, settings);
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, $"main-1366x768-{language}", 860, 640);
@@ -1916,7 +1929,8 @@ public partial class WindowLayoutTests
 
             var strip = FindByName<FrameworkElement>(content, "InstallStrip");
             Assert.NotNull(strip);
-            stripBottom = strip!.TransformToAncestor(content).Transform(new Point(0, 0)).Y + strip.ActualHeight;
+            Assert.True(strip!.ActualHeight > 0, "the install strip was never laid out, so its fit proves nothing");
+            stripBottom = strip.TransformToAncestor(content).Transform(new Point(0, 0)).Y + strip.ActualHeight;
 
             var scroll = FindByName<ScrollViewer>(content, "ResultsScrollViewer");
             Assert.NotNull(scroll);
@@ -2052,13 +2066,26 @@ public partial class WindowLayoutTests
         var runningLaneWidth = 0.0;
         string? doneWord = null;
         var doneWordVisible = false;
-        var idleLaneVisible = true;
+        var idleLaneCount = 0;
+        var idleLaneWidths = new List<double>();
 
         WpfHarness.OnUiThread(() =>
         {
             var (viewModel, theme, settings) = CreateMainViewModel("en");
             Populate(viewModel);
             viewModel.SearchQuery = "steam";
+
+            // Children are fixed when a row is built, so the Steam row is rebuilt here with a third game:
+            // two games are both given a state below, which would leave no idle child to check.
+            viewModel.Updates.Remove(viewModel.Updates.First(r => r.Item.Id == "steam"));
+            viewModel.Updates.Add(new UpdateRowViewModel(Item("steam", "Steam", "steam", UpdateCategory.Games, null, null,
+                open: "steam://open/downloads",
+                children:
+                [
+                    Item("730", "Counter-Strike 2", "steam", UpdateCategory.Games, "1.41.2.0", "1.41.3.0", open: "steam://open/downloads"),
+                    Item("440", "Team Fortress 2", "steam", UpdateCategory.Games, "12345", "12999", open: "steam://open/downloads"),
+                    Item("620", "Portal 2", "steam", UpdateCategory.Games, "100", "101", open: "steam://open/downloads"),
+                ])));
             var steam = viewModel.Updates.First(r => r.Item.Id == "steam");
             var running = steam.Children[0];
             var done = steam.Children[1];
@@ -2084,8 +2111,11 @@ public partial class WindowLayoutTests
             doneWordVisible = word is { Visibility: Visibility.Visible, ActualWidth: > 0 };
 
             // A child that never ran anything keeps both lanes collapsed.
-            idleLaneVisible = FindAllByName<FrameworkElement>(content, "ChildStateLane")
-                .Any(e => e.DataContext is UpdateRowViewModel r && r.InstallState == RowInstallState.Idle && e.ActualWidth > 0);
+            idleLaneWidths = FindAllByName<FrameworkElement>(content, "ChildStateLane")
+                .Where(e => e.DataContext is UpdateRowViewModel r && r.InstallState == RowInstallState.Idle)
+                .Select(e => e.ActualWidth)
+                .ToList();
+            idleLaneCount = idleLaneWidths.Count;
         });
 
         AssertRendered(result);
@@ -2093,7 +2123,8 @@ public partial class WindowLayoutTests
         Assert.True(runningLaneWidth > 0);
         Assert.Equal("Uninstalled", doneWord);
         Assert.True(doneWordVisible, "A finished uninstall should show its state word.");
-        Assert.False(idleLaneVisible, "An idle child should not reserve any state lane width.");
+        Assert.True(idleLaneCount > 0, "The Steam row should hold a child that never ran anything, or the idle check proves nothing.");
+        Assert.All(idleLaneWidths, width => Assert.True(width == 0, $"An idle child should not reserve any state lane width, its lane is {width:0.#} px wide."));
     }
 
     /// <summary>
@@ -2154,8 +2185,8 @@ public partial class WindowLayoutTests
     }
 
     /// <summary>
-    /// Every sortable header shows a sort mark: the neutral up/down mark in the tertiary tone on the inactive
-    /// ones, the direction in the accent on the active one, and each carries a "sort by" tooltip.
+    /// Only the active sortable header shows a sort mark, its direction in the accent; the inactive ones show
+    /// no mark at all, and every header carries a "sort by" tooltip.
     /// </summary>
     [Fact]
     public void Every_sortable_header_shows_a_sort_mark_and_a_tooltip()
@@ -2834,6 +2865,11 @@ public partial class WindowLayoutTests
                 .Single(g => g.DataContext is UpdateRowViewModel vm && vm.Name == snoozed.Name);
             var vm2 = (UpdateRowViewModel)row.DataContext;
             Assert.False(string.IsNullOrWhiteSpace(vm2.SnoozedBadgeLabel));
+
+            // The label text alone cannot fail on a broken render: the badge itself has to be on the row,
+            // bound to that text and laid out with a width.
+            var badge = FindAllDescendants<TextBlock>(row).Single(t => t.Text == vm2.SnoozedBadgeLabel);
+            Assert.True(badge.ActualWidth > 0, "the snoozed badge is on the row but has no width, so it is not shown");
         });
 
         AssertRendered(result);
