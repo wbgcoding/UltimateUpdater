@@ -73,13 +73,8 @@ public class InstallQueueTests
         var history = new HistoryService(logging, Path.Combine(temp, "history.jsonl"));
         var source = new StubSource("winget");
         var queue = new InstallQueue([source], settings, history, logging, isMockSession: true);
-        var statusesLock = new object();
-        var statuses = new List<InstallItemStatus>();
-        queue.StatusChanged += s =>
-        {
-            lock (statusesLock)
-                statuses.Add(s);
-        };
+        var statuses = new StatusLog();
+        queue.StatusChanged += statuses.Add;
 
         var finished = await Task.WhenAny(
             queue.RunAsync([Item("git", "winget")], CancellationToken.None), Task.Delay(TimeSpan.FromSeconds(10)));
@@ -722,7 +717,7 @@ public class InstallQueueTests
     public void A_retryable_failure_from_the_helper_is_not_reported_as_final_before_the_retry_round()
     {
         var (queue, history, _) = Create();
-        var statuses = new List<InstallItemStatus>();
+        var statuses = new StatusLog();
         queue.StatusChanged += statuses.Add;
 
         var runStateType = typeof(InstallQueue).GetNestedType("RunState", BindingFlags.NonPublic)!;
@@ -1011,7 +1006,7 @@ public class InstallQueueTests
     public void A_user_scope_refusal_from_the_helper_is_not_reported_as_a_failure_before_the_retry()
     {
         var (queue, _, _) = Create();
-        var statuses = new List<InstallItemStatus>();
+        var statuses = new StatusLog();
         queue.StatusChanged += statuses.Add;
 
         var runStateType = typeof(InstallQueue).GetNestedType("RunState", BindingFlags.NonPublic)!;
@@ -1601,10 +1596,32 @@ public class InstallQueueTests
         Assert.Equal(0, await worker.WaitAsync(TimeSpan.FromSeconds(20)));
     }
 
-    private static (InstallQueue Queue, HistoryService History, List<InstallItemStatus> Statuses) Create(
+    /// <summary>A late progress report can still add to the status list while a test reads it. Reading must never
+    /// throw "Collection was modified" nor lose a status.</summary>
+    [Fact]
+    public async Task Reading_the_status_list_while_reports_still_arrive_neither_throws_nor_loses_one()
+    {
+        var (queue, _, statuses) = Create();
+        var report = typeof(InstallQueue).GetMethod("Report", BindingFlags.NonPublic | BindingFlags.Instance)!;
+        const int reports = 20000;
+
+        var writer = Task.Run(() =>
+        {
+            for (var i = 0; i < reports; i++)
+                report.Invoke(queue, [new InstallItemStatus("npm", "pkg" + i, 10, "downloading", null, null)]);
+        });
+
+        while (!writer.IsCompleted)
+            _ = statuses.Count(s => s.Success == true);
+
+        await writer;
+        Assert.Equal(reports, statuses.Count);
+    }
+
+    private static (InstallQueue Queue, HistoryService History, StatusLog Statuses) Create(
         params IUpdateSource[] sources) => CreateWith(null, sources);
 
-    private static (InstallQueue Queue, HistoryService History, List<InstallItemStatus> Statuses) CreateWith(
+    private static (InstallQueue Queue, HistoryService History, StatusLog Statuses) CreateWith(
         Action<UltimateUpdater.Models.Settings.AppSettings>? configure, IUpdateSource[] sources)
     {
         var logging = new LoggingService();
@@ -1623,25 +1640,55 @@ public class InstallQueueTests
             VersionRecheckInterval = TimeSpan.Zero,
         };
 
-        // Reproduced under load: InstallQueue.StatusChanged fires from whichever thread finishes an item,
-        // and several can run at once by design (different source ids run concurrently, and a Progress<T>
-        // built with no captured SynchronizationContext delivers its callback on a ThreadPool thread, not
-        // on the caller's own async continuation, so a stray progress tick can land on a different thread
-        // than the item's own terminal report). The real subscriber, MainViewModel.OnInstallStatusChanged,
-        // already takes its own lock before touching shared state; this fake one used a bare List<T>, whose
-        // Add is not thread-safe under concurrent callers and silently lost entries under real contention.
-        // That is what made CancelItem_stops_only_the_named_row_while_the_rest_of_the_batch_keeps_running
-        // and Reordering_mid_batch_changes_which_item_installs_next fail once each in a full run and pass
-        // every time alone: only a loaded run has enough genuinely overlapping threads to hit it.
-        var statusesLock = new object();
-        var statuses = new List<InstallItemStatus>();
-        queue.StatusChanged += s =>
-        {
-            lock (statusesLock)
-                statuses.Add(s);
-        };
+        // Reproduced under load: InstallQueue.StatusChanged fires from whichever thread finishes an item, and
+        // several can run at once by design (a Progress<T> built with no captured SynchronizationContext delivers
+        // its callback on a ThreadPool thread, so a late progress tick can land while a test is already reading).
+        // The log takes its own lock for writes AND reads, so a test never enumerates a list another thread is
+        // adding to ("Collection was modified") and no entry is lost to a racing Add.
+        var statuses = new StatusLog();
+        queue.StatusChanged += statuses.Add;
 
         return (queue, history, statuses);
+    }
+
+    /// <summary>The statuses a queue reported, safe to read while late progress callbacks still add to it: every
+    /// read works on a snapshot taken under the same lock the writers use.</summary>
+    internal sealed class StatusLog : IReadOnlyList<InstallItemStatus>
+    {
+        private readonly object _lock = new();
+        private readonly List<InstallItemStatus> _items = [];
+
+        public void Add(InstallItemStatus status)
+        {
+            lock (_lock)
+                _items.Add(status);
+        }
+
+        public int Count
+        {
+            get
+            {
+                lock (_lock)
+                    return _items.Count;
+            }
+        }
+
+        public InstallItemStatus this[int index]
+        {
+            get
+            {
+                lock (_lock)
+                    return _items[index];
+            }
+        }
+
+        public IEnumerator<InstallItemStatus> GetEnumerator()
+        {
+            lock (_lock)
+                return _items.ToList().GetEnumerator();
+        }
+
+        System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
     }
 
     private static UpdateItem Item(string id, string sourceId) => new()
