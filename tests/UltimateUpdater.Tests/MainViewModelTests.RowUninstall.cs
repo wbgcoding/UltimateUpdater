@@ -232,4 +232,75 @@ public partial class MainViewModelTests
             Assert.NotEqual(RowInstallState.Succeeded, row.InstallState);
         });
     }
+
+    private static void ReportReboots(MainViewModel viewModel, UpdateRowViewModel row) =>
+        typeof(MainViewModel).GetMethod("ReportRebootsFor", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+            .Invoke(viewModel, [new[] { row }]);
+
+    private static void WaitForStarted(UninstallerViewModelTests.FakeBackend backend)
+    {
+        for (var i = 0; i < 200 && backend.Started.Count == 0; i++)
+            Pump(Task.Delay(20));
+
+        Assert.NotEmpty(backend.Started);
+    }
+
+    /// <summary>A table-row removal is running work: another activity's restart dialog waits for its end, or "Restart now" would cut the removal off.</summary>
+    [Fact]
+    public void A_restart_dialog_stays_deferred_while_a_mapped_row_removal_runs()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (viewModel, backend) = CreateMapped(null, UninstallerViewModelTests.Listing("Fancy Tool"));
+            var gate = new TaskCompletionSource();
+            backend.Handler = async (_, _) =>
+            {
+                await gate.Task;
+                return new UninstallExecutionResult(0);
+            };
+            var dialogs = new List<IReadOnlyList<string>>();
+            viewModel.MainWindowVisibleOverride = () => true;
+            viewModel.RebootDialogOverride = names => { dialogs.Add(names); return false; };
+            var row = AddRow(viewModel, GitHubItem("Fancy Tool"));
+            var other = AddRow(viewModel, GitHubItem("Other Tool"));
+            RunPumped(viewModel.LoadUninstallMappingAsync(row));
+
+            var removal = viewModel.UninstallRowAsync(row);
+            WaitForStarted(backend);
+
+            // An install batch ends beside the removal and reports its own restart request.
+            other.ApplyInstallStatus(new InstallItemStatus(other.SourceId, other.Item.Id, 100, null, true, null) { RebootRequired = true });
+            ReportReboots(viewModel, other);
+
+            Assert.True(viewModel.IsInstalling);
+            Assert.Empty(dialogs);
+            Assert.True(viewModel.RebootRequiredNotice);
+
+            gate.SetResult();
+            RunPumped(removal);
+
+            Assert.False(viewModel.IsInstalling);
+            Assert.Equal([[other.Name]], dialogs.Select(d => d.ToArray()).ToArray());
+        });
+    }
+
+    [Fact]
+    public void A_mapped_row_removal_beside_a_running_batch_leaves_the_activity_to_its_owner()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (viewModel, backend) = CreateMapped(null, UninstallerViewModelTests.Listing("Fancy Tool"));
+            var activity = typeof(MainViewModel).GetField("_installActivityRunning", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+            activity.SetValue(viewModel, true);
+            var row = AddRow(viewModel, GitHubItem("Fancy Tool"));
+            RunPumped(viewModel.LoadUninstallMappingAsync(row));
+
+            RunPumped(viewModel.UninstallRowAsync(row));
+
+            Assert.Equal(["Fancy Tool"], backend.Started);
+            Assert.Equal(RowInstallState.Succeeded, row.InstallState);
+            Assert.True((bool)activity.GetValue(viewModel)!);
+            Assert.Contains(row, viewModel.InstallBatch);
+        });
+    }
 }

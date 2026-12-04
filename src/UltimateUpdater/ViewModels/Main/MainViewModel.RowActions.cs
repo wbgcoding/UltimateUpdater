@@ -618,28 +618,7 @@ public partial class MainViewModel
     private async Task RunSingleRowActionAsync(UpdateRowViewModel row, InstallAction action, UpdateItem? runItem = null)
     {
         var uninstall = action == InstallAction.Uninstall;
-        var side = _installActivityRunning;
-        CancellationTokenSource? sideCts = null;
-        CancellationToken token;
-        if (side)
-        {
-            sideCts = new CancellationTokenSource();
-            _sideUninstallCts.Add(sideCts);
-            _sideUninstalls++;
-            token = sideCts.Token;
-
-            if (!InstallBatch.Contains(row))
-                InstallBatch.Add(row);
-            row.BeginInstall();
-            row.IsSelected = false;
-            // So the finished row reads "Uninstalled" in red rather than a green "done".
-            row.WasUninstalled = uninstall;
-            RefreshInstallProgress();
-        }
-        else
-        {
-            token = BeginSoloActivity(row, r => r.WasUninstalled = uninstall);
-        }
+        var (token, sideCts) = BeginUninstallActivity(row, uninstall);
 
         var key = PackageKey(row.Item);
         if (uninstall)
@@ -664,15 +643,40 @@ public partial class MainViewModel
         {
             if (uninstall)
                 _uninstallingKeys.Remove(key);
-            if (sideCts is not null)
-            {
-                EndSideUninstall(sideCts);
-                ReportRebootsFor([row]);
-            }
-            else
-            {
-                EndSoloActivity(row);
-            }
+            EndUninstallActivity(row, sideCts);
+        }
+    }
+
+    /// <summary>Joins the shared install machinery for one row run. While another activity owns it, the run is a side run (its own token, counted in <see cref="_sideUninstalls"/>, the row added to the batch); otherwise it takes the machinery over as a solo activity. Either way <see cref="_installActivityRunning"/> stays true until <see cref="EndUninstallActivity"/>, so a reboot dialog of another activity waits and "Restart now" cannot cut this run off. <paramref name="removed"/> makes the finished row read "Uninstalled" in red rather than a green "done".</summary>
+    private (CancellationToken Token, CancellationTokenSource? SideCts) BeginUninstallActivity(UpdateRowViewModel row, bool removed)
+    {
+        if (!_installActivityRunning)
+            return (BeginSoloActivity(row, r => r.WasUninstalled = removed), null);
+
+        var sideCts = new CancellationTokenSource();
+        _sideUninstallCts.Add(sideCts);
+        _sideUninstalls++;
+
+        if (!InstallBatch.Contains(row))
+            InstallBatch.Add(row);
+        row.BeginInstall();
+        row.IsSelected = false;
+        row.WasUninstalled = removed;
+        RefreshInstallProgress();
+        return (sideCts.Token, sideCts);
+    }
+
+    /// <summary>The finish of <see cref="BeginUninstallActivity"/>: a side run releases its share and reports a needed reboot, a solo run ends the activity (<see cref="EndSoloActivity"/>).</summary>
+    private void EndUninstallActivity(UpdateRowViewModel row, CancellationTokenSource? sideCts)
+    {
+        if (sideCts is not null)
+        {
+            EndSideUninstall(sideCts);
+            ReportRebootsFor([row]);
+        }
+        else
+        {
+            EndSoloActivity(row);
         }
     }
 

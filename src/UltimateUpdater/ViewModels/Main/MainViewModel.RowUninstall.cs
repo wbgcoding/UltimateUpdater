@@ -93,15 +93,15 @@ public partial class MainViewModel
         if (RefusedWhileSelfUpdateApplies("Uninstall"))
             return;
 
-        using var cts = new CancellationTokenSource();
+        var backend = RowUninstallEntries.Backend;
+        // Like the plain row uninstall: part of the shared install activity while it lasts, so a batch ending
+        // meanwhile cannot open the restart dialog and "Restart now" cut this removal off.
+        var (activityToken, sideCts) = BeginUninstallActivity(row, removed: true);
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(activityToken);
         var key = PackageKey(row.Item);
         _mappedUninstalls[row] = cts;
         _uninstallingKeys.Add(key);
-        row.BeginInstall();
-        row.IsSelected = false;
-        row.WasUninstalled = true;
         row.ApplyInstallStatus(new InstallItemStatus(row.SourceId, row.Item.Id, 0, null, null, null));
-        var backend = RowUninstallEntries.Backend;
         try
         {
             var step = await UninstallRestorePointStep.RunAsync(
@@ -137,9 +137,9 @@ public partial class MainViewModel
         finally
         {
             _mappedUninstalls.Remove(row);
-            ApplyWaitingSelfUpdateWhenIdle();
             _uninstallingKeys.Remove(key);
-            ReportRebootsFor([row]);
+            EndUninstallActivity(row, sideCts);
+            ApplyWaitingSelfUpdateWhenIdle();
         }
     }
 
