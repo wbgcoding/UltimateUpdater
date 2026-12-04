@@ -112,9 +112,23 @@ public class SteamSourceChangelogTests
     [Fact]
     public async Task EnrichAsync_ignores_the_parent_Steam_row_whose_id_is_not_numeric()
     {
-        var source = new SteamSource(new LoggingService(), httpClient: new HttpClient());
+        var handler = new RecordingHandler();
+        var source = new SteamSource(new LoggingService(), httpClient: new HttpClient(handler));
         var item = new UpdateItem { Id = "steam", SourceId = "steam", Category = UpdateCategory.Games, Name = "Steam" };
 
         Assert.Null(await source.EnrichAsync(item, CancellationToken.None));
+        Assert.Equal(0, handler.Calls);
+    }
+
+    /// <summary>Counts the requests it sees and answers none of them over the network.</summary>
+    private sealed class RecordingHandler : HttpMessageHandler
+    {
+        public int Calls { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Calls++;
+            throw new HttpRequestException("offline");
+        }
     }
 }
