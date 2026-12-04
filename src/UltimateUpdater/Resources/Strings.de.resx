@@ -1850,7 +1850,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Der NVIDIA-Installer lief noch, als diese App aufgehört hat, auf ihn zu warten.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Im eigenen Fenster des NVIDIA-Installers oder in der Windows-Liste der installierten Apps nachsehen, ob er tatsächlich fertig wurde.</value>
+    <value>Der Installer läuft im Hintergrund weiter und zeigt kein Fenster. Suche in einigen Minuten erneut; der nächste Suchlauf zeigt, ob der Treiber aktualisiert wurde.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Das Tool ist innerhalb der von dieser App vorgesehenen Zeit nicht fertig geworden.</value>

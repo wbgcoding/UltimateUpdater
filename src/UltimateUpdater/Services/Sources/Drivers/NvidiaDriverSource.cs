@@ -388,8 +388,8 @@ public sealed class NvidiaDriverSource : IUpdateSource
                 if (!await WaitForExitBoundedAsync(process, InstallTimeout))
                 {
                     throw new InvalidOperationException(
-                        "The NVIDIA installer is still running and no longer reports its progress; "
-                        + "its result will show in NVIDIA's own installer window.");
+                        "The NVIDIA installer is still running in the background and no longer reports its progress; "
+                        + "its result shows in the next scan.");
                 }
             }
 

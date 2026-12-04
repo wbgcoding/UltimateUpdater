@@ -1850,7 +1850,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>このアプリが待機を終了した時点で、NVIDIA インストーラーはまだ実行中でした。</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>NVIDIA 自体のインストーラーウィンドウ、または Windows のインストール済みアプリ一覧を確認して、実際に完了したかどうかを確認してください。</value>
+    <value>インストーラーはウィンドウを表示せずバックグラウンドで実行を続けています。数分後にもう一度スキャンすると、ドライバーが更新されたかどうかが分かります。</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>このツールはこのアプリが許容する時間内に完了しませんでした。</value>

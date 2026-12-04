@@ -1850,7 +1850,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Programul de instalare NVIDIA încă rula când această aplicație a încetat să mai aștepte.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Verificați propria fereastră a programului de instalare NVIDIA, sau lista de aplicații instalate a Windows, pentru a vedea dacă s-a terminat cu adevărat.</value>
+    <value>Programul de instalare continuă să ruleze în fundal și nu afișează nicio fereastră. Căutați din nou peste câteva minute; următoarea căutare va arăta dacă driverul a fost actualizat.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Instrumentul nu s-a terminat în timpul pe care i-l permite această aplicație.</value>

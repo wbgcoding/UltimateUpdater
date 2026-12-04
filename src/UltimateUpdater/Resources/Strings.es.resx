@@ -1850,7 +1850,7 @@ Esto no se puede deshacer.</value>
     <value>El instalador NVIDIA seguía en ejecución cuando esta aplicación dejó de esperarlo.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Consulta la propia ventana del instalador NVIDIA o la lista de aplicaciones instaladas de Windows para comprobar si realmente terminó.</value>
+    <value>El instalador sigue ejecutándose en segundo plano y no muestra ninguna ventana. Busca de nuevo en unos minutos; la próxima búsqueda mostrará si el controlador se actualizó.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>La herramienta no terminó dentro del tiempo que esta aplicación le permite.</value>

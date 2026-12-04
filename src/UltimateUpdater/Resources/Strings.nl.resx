@@ -1850,7 +1850,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Het NVIDIA-installatieprogramma draaide nog toen deze app stopte met wachten.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Controleer het eigen installatievenster van NVIDIA, of de lijst geïnstalleerde apps van Windows, om te zien of het daadwerkelijk is voltooid.</value>
+    <value>Het installatieprogramma blijft op de achtergrond draaien en toont geen venster. Zoek over een paar minuten opnieuw; de volgende scan toont of het stuurprogramma is bijgewerkt.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>De tool is niet binnen de tijd voltooid die deze app ervoor toestaat.</value>

@@ -1850,7 +1850,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Il programma di installazione NVIDIA era ancora in esecuzione quando questa app ha smesso di attenderlo.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Controllare la finestra del programma di installazione NVIDIA oppure l'elenco delle app installate di Windows per verificare se è realmente terminato.</value>
+    <value>Il programma di installazione continua in background e non mostra alcuna finestra. Esegui una nuova ricerca tra qualche minuto; mostrerà se il driver è stato aggiornato.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Lo strumento non ha terminato entro il tempo consentito da questa app.</value>

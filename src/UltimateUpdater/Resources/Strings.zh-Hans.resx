@@ -1850,7 +1850,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>此应用停止等待时，NVIDIA 安装程序仍在运行。</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>请查看 NVIDIA 自身的安装程序窗口，或 Windows 的已安装应用列表，以确认它是否实际已完成。</value>
+    <value>安装程序仍在后台运行，不会显示窗口。请几分钟后重新扫描；下一次扫描会显示驱动程序是否已更新。</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>该工具未能在此应用允许的时间内完成。</value>
