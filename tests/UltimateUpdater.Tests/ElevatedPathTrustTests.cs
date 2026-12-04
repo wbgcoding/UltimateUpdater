@@ -222,6 +222,78 @@ public class ElevatedPathTrustTests
         Assert.True(ElevatedPathTrust.IsTrustedDirectory(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles)));
     }
 
+    /// <summary>Rule (d): a DLL beside the tool may carry its own explicit entry that the directory's ACL does not
+    /// show, so every sibling is judged on its own.</summary>
+    [Fact]
+    public void Rule_d_refuses_a_folder_when_one_sibling_dll_has_its_own_user_writable_acl()
+    {
+        var folder = Directory.CreateTempSubdirectory("wu-sibling-").FullName;
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, "good.dll"), "x");
+            File.WriteAllText(Path.Combine(folder, "planted.dll"), "x");
+            File.WriteAllText(Path.Combine(folder, "notes.txt"), "x");
+
+            FileSystemSecurity? Read(string path) => Path.GetFileName(path) switch
+            {
+                "good.dll" => Fil(Admins, StockTrusted),
+                "planted.dll" => Fil(Admins, [.. StockTrusted, (Users, FileSystemRights.Modify)]),
+                _ => Fil(Admins, [.. StockTrusted, (Users, FileSystemRights.Modify)]), // a non-dll is never read
+            };
+
+            Assert.False(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read));
+
+            File.Delete(Path.Combine(folder, "planted.dll"));
+            Assert.True(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    [Theory]
+    [InlineData("owner")]
+    [InlineData("unreadable")]
+    public void Rule_d_refuses_a_sibling_dll_with_an_untrusted_owner_or_an_unreadable_acl(string defect)
+    {
+        var folder = Directory.CreateTempSubdirectory("wu-sibling-").FullName;
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, "a.dll"), "x");
+
+            FileSystemSecurity? Read(string path) =>
+                defect == "owner" ? Fil(CurrentUser, StockTrusted) : null;
+
+            Assert.False(ElevatedPathTrust.AreSiblingLibrariesSafe(folder, Read));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    /// <summary>The real reader: a user-owned DLL fails on its owner, and System32 (thousands of DLLs, all
+    /// administrator-owned) passes, which also keeps the per-launch cost in view.</summary>
+    [Fact]
+    public void Rule_d_with_the_real_acl_reader_refuses_a_user_dll_and_accepts_system32()
+    {
+        var folder = Directory.CreateTempSubdirectory("wu-sibling-").FullName;
+        try
+        {
+            File.WriteAllText(Path.Combine(folder, "mine.dll"), "x");
+            Assert.False(ElevatedPathTrust.AreSiblingLibrariesSafe(folder));
+        }
+        finally
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+
+        var watch = Stopwatch.StartNew();
+        Assert.True(ElevatedPathTrust.AreSiblingLibrariesSafe(Environment.SystemDirectory));
+        Assert.True(watch.Elapsed < TimeSpan.FromSeconds(20), $"took {watch.Elapsed}");
+    }
+
     [Fact]
     public void A_temp_folder_granting_users_modify_is_refused_and_so_is_its_signed_content()
     {

@@ -121,7 +121,8 @@ internal static class ElevatedPathTrust
             if (!IsSafeFile(pin.GetAccessControl()))
                 return false;
 
-            return Path.GetDirectoryName(finalPath) is { } directory && IsTrustedDirectory(directory);
+            return Path.GetDirectoryName(finalPath) is { } directory
+                && IsTrustedDirectory(directory) && AreSiblingLibrariesSafe(directory);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException
                                        or NotSupportedException or SecurityException or InvalidOperationException
@@ -129,6 +130,26 @@ internal static class ElevatedPathTrust
         {
             return false;
         }
+    }
+
+    /// <summary>
+    /// Rule (d), every DLL beside the tool. A sibling can carry its OWN explicit entry (for instance Users:
+    /// Modify) that the directory's ACL says nothing about, and the elevated child would load it from its own
+    /// folder. Each one is judged like the tool itself (owner and ACL against <see cref="FileForbidden"/>),
+    /// read from a handle that is opened without following a link; a link, a file that cannot be opened or an
+    /// unreadable ACL refuses the whole folder. <paramref name="readSecurity"/> is the test seam.
+    /// </summary>
+    internal static bool AreSiblingLibrariesSafe(string directory, Func<string, FileSystemSecurity?>? readSecurity = null)
+    {
+        var read = readSecurity ?? ReadFileSecurityPinned;
+        foreach (var library in Directory.EnumerateFiles(directory, "*.dll"))
+        {
+            var security = read(library);
+            if (security is null || !IsSafeFile(security))
+                return false;
+        }
+
+        return true;
     }
 
     private const string MachineEnvironmentKey = @"SYSTEM\CurrentControlSet\Control\Session Manager\Environment";
@@ -286,15 +307,38 @@ internal static class ElevatedPathTrust
 
     private static DirectorySecurity? ReadOwnerAndAccess(SafeFileHandle handle)
     {
+        if (ReadDescriptor(handle) is not { } descriptor)
+            return null;
+
+        var security = new DirectorySecurity();
+        security.SetSecurityDescriptorBinaryForm(descriptor);
+        return security;
+    }
+
+    private static byte[]? ReadDescriptor(SafeFileHandle handle)
+    {
         GetKernelObjectSecurity(handle, OwnerAndDacl, null, 0, out var needed);
         if (needed == 0 || needed > 64 * 1024)
             return null;
 
         var descriptor = new byte[needed];
-        if (!GetKernelObjectSecurity(handle, OwnerAndDacl, descriptor, needed, out _))
+        return GetKernelObjectSecurity(handle, OwnerAndDacl, descriptor, needed, out _) ? descriptor : null;
+    }
+
+    /// <summary>A file's owner and ACL from a handle opened WITHOUT following a link; null for a link, a file
+    /// that cannot be opened or an unreadable descriptor.</summary>
+    private static FileSecurity? ReadFileSecurityPinned(string path)
+    {
+        using var handle = CleanupNative.CreateFileW(
+            path, ReadControl | FileReadAttributes, ShareAll, IntPtr.Zero, OpenExisting,
+            OpenReparsePoint, IntPtr.Zero);
+        if (handle.IsInvalid
+            || !CleanupNative.GetFileInformationByHandle(handle, out var info)
+            || (info.FileAttributes & ReparsePointAttribute) != 0
+            || ReadDescriptor(handle) is not { } descriptor)
             return null;
 
-        var security = new DirectorySecurity();
+        var security = new FileSecurity();
         security.SetSecurityDescriptorBinaryForm(descriptor);
         return security;
     }
