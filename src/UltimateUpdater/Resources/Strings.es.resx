@@ -2908,4 +2908,34 @@ Esto no se puede deshacer.</value>
   <data name="UninstallConfirmManyHeadline" xml:space="preserve">
     <value>¿Desinstalar {0} programas?</value>
   </data>
+  <data name="UninstallProgressTitle" xml:space="preserve">
+    <value>Desinstalación</value>
+  </data>
+  <data name="UninstallProgressPreparing" xml:space="preserve">
+    <value>Preparando…</value>
+  </data>
+  <data name="UninstallProgressRunning" xml:space="preserve">
+    <value>Desinstalando {0} ({1}/{2})</value>
+  </data>
+  <data name="UninstallProgressStopping" xml:space="preserve">
+    <value>Deteniendo tras la desinstalación en curso…</value>
+  </data>
+  <data name="UninstallProgressNothing" xml:space="preserve">
+    <value>No se quitó nada.</value>
+  </data>
+  <data name="UninstallProgressDone" xml:space="preserve">
+    <value>Listo: {0} quitados, {1} con error</value>
+  </data>
+  <data name="UninstallProgressStopped" xml:space="preserve">
+    <value>Detenido: {0} quitados, {1} con error, {2} sin empezar</value>
+  </data>
+  <data name="UninstallProgressNeedsRestart" xml:space="preserve">
+    <value>Reinicio necesario: {0}</value>
+  </data>
+  <data name="UninstallProgressDetails" xml:space="preserve">
+    <value>Detalles</value>
+  </data>
+  <data name="UninstallerShowProgress" xml:space="preserve">
+    <value>Mostrar progreso</value>
+  </data>
 </root>

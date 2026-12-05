@@ -325,6 +325,55 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
+    /// <summary>The progress window after a run: every row state, a failure with its detail, the notes and the buttons, at the default and the minimum size.</summary>
+    [Theory]
+    [InlineData("de", "dark", false)]
+    [InlineData("de", "light", true)]
+    [InlineData("en", "dark", true)]
+    [InlineData("en", "light", false)]
+    public void Uninstall_progress_window_renders_and_keeps_its_parts_inside(string language, string theme, bool narrow)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme(theme);
+
+            var owner = CreateUninstallerViewModel();
+            var rows = owner.AllRows.Where(row => row.Selectable && !row.IsRisky).Take(5).ToList();
+            rows[0].State = UninstallRowState.Removed;
+            rows[1].State = UninstallRowState.Failed;
+            rows[1].Reason = "Das Programm hat den Fehlercode 1603 gemeldet.";
+            rows[1].ResultDetail = "Error 1603: a fatal error occurred during installation.";
+            rows[2].State = UninstallRowState.NeedsRestart;
+            rows[3].State = UninstallRowState.NotStarted;
+            rows[4].State = UninstallRowState.Waiting;
+            owner.RestorePointText = "Restore point created.";
+            var progress = new UninstallProgressViewModel(owner, rows);
+
+            var window = new UninstallProgressWindow(progress);
+            var content = (FrameworkElement)window.Content;
+            var width = narrow ? (int)window.MinWidth : (int)window.Width;
+            var height = narrow ? (int)window.MinHeight : (int)window.Height;
+            result = WpfHarness.RenderWindow(window, $"uninstall-progress-{theme}-{language}{(narrow ? "-narrow" : string.Empty)}", width, height);
+
+            foreach (var name in new[] { "HeaderLine", "ListCard", "NeedsRestartLine", "ButtonRow", "CloseButton" })
+            {
+                var element = FindByName<FrameworkElement>(content, name);
+                Assert.NotNull(element);
+                Assert.True(element!.ActualWidth > 0 && element.ActualHeight > 0, $"{name} was not laid out");
+                var origin = element.TransformToAncestor(content).Transform(new Point(0, 0));
+                Assert.True(origin.X >= 0 && origin.X + element.ActualWidth <= content.ActualWidth + 0.5, $"{name} leaves the window horizontally");
+                Assert.True(origin.Y + element.ActualHeight <= content.ActualHeight + 0.5, $"{name} leaves the window vertically");
+            }
+
+            progress.Dispose();
+        });
+
+        AssertRendered(result);
+    }
+
     private static UninstallRowViewModel UninstallConfirmRow(string name, CleanupRiskLevel level, UninstallRiskReason reason, long? size, bool interactive = false)
     {
         var listing = UninstallerViewModelTests.Listing(name, level, reason, size: size);

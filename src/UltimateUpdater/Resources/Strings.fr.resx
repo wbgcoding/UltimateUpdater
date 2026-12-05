@@ -2908,4 +2908,34 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallConfirmManyHeadline" xml:space="preserve">
     <value>Désinstaller {0} programmes ?</value>
   </data>
+  <data name="UninstallProgressTitle" xml:space="preserve">
+    <value>Désinstallation</value>
+  </data>
+  <data name="UninstallProgressPreparing" xml:space="preserve">
+    <value>Préparation…</value>
+  </data>
+  <data name="UninstallProgressRunning" xml:space="preserve">
+    <value>Désinstallation de {0} ({1}/{2})</value>
+  </data>
+  <data name="UninstallProgressStopping" xml:space="preserve">
+    <value>Arrêt après la suppression en cours…</value>
+  </data>
+  <data name="UninstallProgressNothing" xml:space="preserve">
+    <value>Rien n'a été supprimé.</value>
+  </data>
+  <data name="UninstallProgressDone" xml:space="preserve">
+    <value>Terminé : {0} supprimé(s), {1} en échec</value>
+  </data>
+  <data name="UninstallProgressStopped" xml:space="preserve">
+    <value>Arrêté : {0} supprimé(s), {1} en échec, {2} non lancé(s)</value>
+  </data>
+  <data name="UninstallProgressNeedsRestart" xml:space="preserve">
+    <value>Redémarrage nécessaire : {0}</value>
+  </data>
+  <data name="UninstallProgressDetails" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="UninstallerShowProgress" xml:space="preserve">
+    <value>Afficher la progression</value>
+  </data>
 </root>

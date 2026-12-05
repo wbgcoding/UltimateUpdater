@@ -150,13 +150,45 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     public string SortName => Name;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StateText), nameof(ShowsState), nameof(IsDone), nameof(Selectable), nameof(UnavailableReason), nameof(InfoText), nameof(HasInfo), nameof(RowTooltip))]
+    [NotifyPropertyChangedFor(nameof(StateText), nameof(StateShortText), nameof(StateSymbol), nameof(ShowsState), nameof(IsDone), nameof(Selectable), nameof(UnavailableReason), nameof(InfoText), nameof(HasInfo), nameof(RowTooltip))]
     private UninstallRowState state;
 
     /// <summary>Why a failed row failed, in the user's words.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StateText))]
+    [NotifyPropertyChangedFor(nameof(StateText), nameof(HasReason))]
     private string? reason;
+
+    public bool HasReason => !string.IsNullOrWhiteSpace(Reason);
+
+    /// <summary>The tool's own words about a failed removal (condensed output, exit code): shown behind "Details" in the progress window, never on the row.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasResultDetail))]
+    private string? resultDetail;
+
+    public bool HasResultDetail => !string.IsNullOrWhiteSpace(ResultDetail);
+
+    /// <summary>The icon of the row's state in the progress window; none while the row is not part of a run.</summary>
+    public Wpf.Ui.Controls.SymbolRegular StateSymbol => State switch
+    {
+        UninstallRowState.Waiting => Wpf.Ui.Controls.SymbolRegular.Clock24,
+        UninstallRowState.Removed => Wpf.Ui.Controls.SymbolRegular.CheckmarkCircle24,
+        UninstallRowState.Failed => Wpf.Ui.Controls.SymbolRegular.ErrorCircle24,
+        UninstallRowState.NeedsRestart => Wpf.Ui.Controls.SymbolRegular.ArrowClockwise24,
+        UninstallRowState.NotStarted => Wpf.Ui.Controls.SymbolRegular.Prohibited24,
+        _ => Wpf.Ui.Controls.SymbolRegular.Empty,
+    };
+
+    /// <summary>The state in one or two words, without the reason (<see cref="StateText"/> appends it for a failed row).</summary>
+    public string StateShortText => State switch
+    {
+        UninstallRowState.Waiting => LocalizationService.Instance["UninstallerStateWaiting"],
+        UninstallRowState.Running => LocalizationService.Instance["UninstallerStateRunning"],
+        UninstallRowState.Removed => LocalizationService.Instance["UninstallerStateRemoved"],
+        UninstallRowState.NeedsRestart => LocalizationService.Instance["UninstallerStateNeedsRestart"],
+        UninstallRowState.NotStarted => LocalizationService.Instance["UninstallerStateNotStarted"],
+        UninstallRowState.Failed => LocalizationService.Instance["UninstallerStateFailed"],
+        _ => string.Empty,
+    };
 
     public bool ShowsState => State != UninstallRowState.Idle;
 
@@ -244,6 +276,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         OnPropertyChanged(nameof(InfoText));
         OnPropertyChanged(nameof(RowTooltip));
         OnPropertyChanged(nameof(StateText));
+        OnPropertyChanged(nameof(StateShortText));
         OnPropertyChanged(nameof(SizeText));
         OnPropertyChanged(nameof(InstalledText));
     }

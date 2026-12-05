@@ -77,8 +77,66 @@ internal static partial class ReviewCatalog
             runnable: index % 25 != 0, level: index % 11 == 0 ? CleanupRiskLevel.Considered : CleanupRiskLevel.Safe)),
     ];
 
+    /// <summary>The progress window of a run over five programs of the inventory; <paramref name="arrange"/> puts the rows and the uninstaller in the state to show.</summary>
+    private static UninstallProgressWindow ProgressWindow(ReviewSession session, Action<UninstallerViewModel, IReadOnlyList<UninstallRowViewModel>> arrange)
+    {
+        var viewModel = session.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: false);
+        string[] names =
+        [
+            "7-Zip", "Discord", "Old Setup Suite",
+            "Visual Studio Build Tools 2022 with a very long display name that cannot fit", "Microsoft.WindowsCalculator",
+        ];
+        var rows = names.Select(name => viewModel.AllRows.Single(row => row.Name == name)).ToList();
+        arrange(viewModel, rows);
+        viewModel.Progress = new UninstallProgressViewModel(viewModel, rows);
+        return new UninstallProgressWindow(viewModel.Progress);
+    }
+
     private static void AddUninstaller(List<ReviewSurface> list)
     {
+        Add(list, "uninstaller.progress-preparing", UninstallerArea, "Uninstall progress while the restore point is made: every program waiting, a bar without a figure", s =>
+        {
+            var window = ProgressWindow(s, (viewModel, rows) =>
+            {
+                foreach (var row in rows)
+                    row.State = UninstallRowState.Waiting;
+
+                viewModel.IsRunning = true;
+                viewModel.RestorePointText = viewModel.Loc["InstallRestorePointStep"];
+            });
+            return Task.FromResult(new ReviewScene { Window = window });
+        });
+
+        Add(list, "uninstaller.progress-running", UninstallerArea, "Uninstall progress mid-run: one program removed, one being removed, three waiting, an earlier restore point reused", s =>
+        {
+            var window = ProgressWindow(s, (viewModel, rows) =>
+            {
+                rows[0].State = UninstallRowState.Removed;
+                rows[1].State = UninstallRowState.Running;
+                foreach (var row in rows.Skip(2))
+                    row.State = UninstallRowState.Waiting;
+
+                viewModel.IsRunning = true;
+                viewModel.RestorePointText = string.Format(viewModel.Loc["UninstallerRestorePointReused"], "14.03.2026 09:12");
+            });
+            return Task.FromResult(new ReviewScene { Window = window });
+        });
+
+        Add(list, "uninstaller.progress-done", UninstallerArea, "Uninstall progress after a run stopped halfway: removed, failed with its reason and Details, restart needed, not started", s =>
+        {
+            var window = ProgressWindow(s, (_, rows) =>
+            {
+                rows[0].State = UninstallRowState.Removed;
+                rows[1].Reason = "The uninstaller returned an error (code 1603).";
+                rows[1].ResultDetail = "Error 1603: A fatal error occurred during installation.\r\nThe feature could not be removed because a file is in use.";
+                rows[1].State = UninstallRowState.Failed;
+                rows[2].State = UninstallRowState.NeedsRestart;
+                rows[3].State = UninstallRowState.NotStarted;
+                rows[4].State = UninstallRowState.NotStarted;
+            });
+            return Task.FromResult(new ReviewScene { Window = window });
+        });
+
         Add(list, "uninstaller.lookalike", UninstallerArea, "Uninstaller with two same-named games from different launchers and a Steam game with an empty folder", s =>
         {
             var viewModel = s.NewUninstallerViewModel(UninstallerLookalikes(), showUnavailable: false);

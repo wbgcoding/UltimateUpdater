@@ -76,6 +76,7 @@ public sealed partial class UninstallerViewModel
     {
         OnPropertyChanged(nameof(HasLeftovers));
         OnPropertyChanged(nameof(ShowsLeftovers));
+        OnPropertyChanged(nameof(HasPendingProgress));
         OnLeftoverSelectionChanged();
     }
 

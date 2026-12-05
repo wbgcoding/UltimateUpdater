@@ -2908,4 +2908,34 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallConfirmManyHeadline" xml:space="preserve">
     <value>{0} program kaldırılsın mı?</value>
   </data>
+  <data name="UninstallProgressTitle" xml:space="preserve">
+    <value>Kaldırma</value>
+  </data>
+  <data name="UninstallProgressPreparing" xml:space="preserve">
+    <value>Hazırlanıyor…</value>
+  </data>
+  <data name="UninstallProgressRunning" xml:space="preserve">
+    <value>{0} kaldırılıyor ({1}/{2})</value>
+  </data>
+  <data name="UninstallProgressStopping" xml:space="preserve">
+    <value>Mevcut kaldırma bittikten sonra durduruluyor…</value>
+  </data>
+  <data name="UninstallProgressNothing" xml:space="preserve">
+    <value>Hiçbir şey kaldırılmadı.</value>
+  </data>
+  <data name="UninstallProgressDone" xml:space="preserve">
+    <value>Bitti: {0} kaldırıldı, {1} başarısız</value>
+  </data>
+  <data name="UninstallProgressStopped" xml:space="preserve">
+    <value>Durduruldu: {0} kaldırıldı, {1} başarısız, {2} başlamadı</value>
+  </data>
+  <data name="UninstallProgressNeedsRestart" xml:space="preserve">
+    <value>Yeniden başlatma gerekli: {0}</value>
+  </data>
+  <data name="UninstallProgressDetails" xml:space="preserve">
+    <value>Ayrıntılar</value>
+  </data>
+  <data name="UninstallerShowProgress" xml:space="preserve">
+    <value>İlerlemeyi göster</value>
+  </data>
 </root>

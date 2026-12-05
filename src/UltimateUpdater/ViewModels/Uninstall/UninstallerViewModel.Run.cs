@@ -55,6 +55,7 @@ public sealed partial class UninstallerViewModel
     private void OnBusyChanged()
     {
         OnPropertyChanged(nameof(IsBusy));
+        OnPropertyChanged(nameof(HasPendingProgress));
         OnPropertyChanged(nameof(CanRemoveLeftovers));
         UpdateSelectionState();
         RemoveLeftoversCommand.NotifyCanExecuteChanged();
@@ -69,6 +70,44 @@ public sealed partial class UninstallerViewModel
 
     /// <summary>The task of the current run, so a test (or a closing app) can await it.</summary>
     public Task? RunTask { get; private set; }
+
+    /// <summary>The current or last run as the progress window shows it; null until a run was confirmed. A new run replaces it.</summary>
+    [ObservableProperty]
+    private UninstallProgressViewModel? progress;
+
+    /// <summary>Asked to show the progress window of a run that just started. Set by whoever owns windows (the main view model); tests leave it empty.</summary>
+    public Action<UninstallProgressViewModel>? ProgressRequested { get; set; }
+
+    /// <summary>True while the progress window still has something to say or ask: a run, its wrap-up or a leftover step. The list window then offers "Show progress" in place of the Uninstall button.</summary>
+    public bool HasPendingProgress => Progress is not null && IsBusy;
+
+    partial void OnProgressChanged(UninstallProgressViewModel? oldValue, UninstallProgressViewModel? newValue)
+    {
+        oldValue?.Dispose();
+        OnPropertyChanged(nameof(HasPendingProgress));
+    }
+
+    private void StartProgress(IReadOnlyList<UninstallRowViewModel> rows)
+    {
+        var started = Progress = new UninstallProgressViewModel(this, rows);
+        try
+        {
+            ProgressRequested?.Invoke(started);
+        }
+        catch (Exception ex)
+        {
+            // The run does not depend on its window.
+            _logging.Warn($"Uninstall progress window could not open: {ex.Message}");
+        }
+    }
+
+    /// <summary>Brings the progress window of the run back (it was closed or sits behind other windows).</summary>
+    [RelayCommand]
+    private void ShowProgress()
+    {
+        if (Progress is { } current)
+            ProgressRequested?.Invoke(current);
+    }
 
     /// <summary>The confirmation window's content for these rows: the list, the freed size, the restore point line, the acknowledge sentence.</summary>
     internal UninstallConfirmViewModel BuildConfirmation(IReadOnlyList<UninstallRowViewModel> rows) =>
@@ -104,11 +143,14 @@ public sealed partial class UninstallerViewModel
         foreach (var row in _all.Where(row => !row.IsDone))
         {
             row.Reason = null;
+            row.ResultDetail = null;
             row.State = UninstallRowState.Idle;
         }
 
         foreach (var row in rows)
             row.State = UninstallRowState.Waiting;
+
+        StartProgress(rows);
 
         var byEntry = rows.ToDictionary(row => row.Entry);
         var runner = _runner = _backend.CreateRunner(entry => byEntry[entry].Listing.Plan);
@@ -291,6 +333,7 @@ public sealed partial class UninstallerViewModel
     private static void ApplyResult(UninstallRowViewModel row, UninstallEntryResult result)
     {
         row.Reason = result.Outcome == UninstallOutcome.Failed ? result.Reason : null;
+        row.ResultDetail = result.Outcome == UninstallOutcome.Failed ? result.Detail : null;
         row.State = result.Outcome switch
         {
             UninstallOutcome.Removed => UninstallRowState.Removed,

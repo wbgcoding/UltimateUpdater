@@ -2908,4 +2908,34 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallConfirmManyHeadline" xml:space="preserve">
     <value>要卸载 {0} 个程序吗?</value>
   </data>
+  <data name="UninstallProgressTitle" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="UninstallProgressPreparing" xml:space="preserve">
+    <value>正在准备…</value>
+  </data>
+  <data name="UninstallProgressRunning" xml:space="preserve">
+    <value>正在卸载 {0} ({1}/{2})</value>
+  </data>
+  <data name="UninstallProgressStopping" xml:space="preserve">
+    <value>当前卸载完成后停止…</value>
+  </data>
+  <data name="UninstallProgressNothing" xml:space="preserve">
+    <value>未卸载任何内容。</value>
+  </data>
+  <data name="UninstallProgressDone" xml:space="preserve">
+    <value>完成：已卸载 {0} 个，失败 {1} 个</value>
+  </data>
+  <data name="UninstallProgressStopped" xml:space="preserve">
+    <value>已停止：已卸载 {0} 个，失败 {1} 个，未开始 {2} 个</value>
+  </data>
+  <data name="UninstallProgressNeedsRestart" xml:space="preserve">
+    <value>需要重启：{0}</value>
+  </data>
+  <data name="UninstallProgressDetails" xml:space="preserve">
+    <value>详细信息</value>
+  </data>
+  <data name="UninstallerShowProgress" xml:space="preserve">
+    <value>显示进度</value>
+  </data>
 </root>

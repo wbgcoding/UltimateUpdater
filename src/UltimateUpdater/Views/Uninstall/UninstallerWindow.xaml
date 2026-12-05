@@ -693,8 +693,13 @@
                            Content="{Binding Loc[UninstallerStop]}"
                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
                            IsEnabled="{Binding IsStopping, Converter={StaticResource InverseBool}}"/>
+                <!-- While a run or its leftover step is pending the progress window is the place to go; the button brings it back. -->
+                <ui:Button x:Name="ShowProgressButton" Command="{Binding ShowProgressCommand}" Appearance="Secondary" MinWidth="168"
+                           Content="{Binding Loc[UninstallerShowProgress]}"
+                           Visibility="{Binding HasPendingProgress, Converter={StaticResource BoolToVisibility}}"/>
                 <ui:Button x:Name="UninstallButton" Command="{Binding UninstallSelectedCommand}" Style="{StaticResource DangerOutlineButton}" MinWidth="168"
                            ToolTip="{Binding UninstallButtonText}"
+                           Visibility="{Binding HasPendingProgress, Converter={StaticResource InverseBoolToVisibility}}"
                            AutomationProperties.Name="{Binding UninstallButtonText}">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <ui:SymbolIcon Symbol="Delete24" Style="{StaticResource DangerOutlineButtonIcon}" Margin="0,0,8,0" VerticalAlignment="Center"/>

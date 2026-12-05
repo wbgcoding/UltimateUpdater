@@ -2908,4 +2908,34 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallConfirmManyHeadline" xml:space="preserve">
     <value>{0} 個のプログラムをアンインストールしますか?</value>
   </data>
+  <data name="UninstallProgressTitle" xml:space="preserve">
+    <value>アンインストール</value>
+  </data>
+  <data name="UninstallProgressPreparing" xml:space="preserve">
+    <value>準備しています…</value>
+  </data>
+  <data name="UninstallProgressRunning" xml:space="preserve">
+    <value>{0} をアンインストール中 ({1}/{2})</value>
+  </data>
+  <data name="UninstallProgressStopping" xml:space="preserve">
+    <value>実行中の削除が終わったら停止します…</value>
+  </data>
+  <data name="UninstallProgressNothing" xml:space="preserve">
+    <value>何も削除されませんでした。</value>
+  </data>
+  <data name="UninstallProgressDone" xml:space="preserve">
+    <value>完了: {0} 件削除、{1} 件失敗</value>
+  </data>
+  <data name="UninstallProgressStopped" xml:space="preserve">
+    <value>停止しました: {0} 件削除、{1} 件失敗、{2} 件未実行</value>
+  </data>
+  <data name="UninstallProgressNeedsRestart" xml:space="preserve">
+    <value>再起動が必要: {0}</value>
+  </data>
+  <data name="UninstallProgressDetails" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="UninstallerShowProgress" xml:space="preserve">
+    <value>進行状況を表示</value>
+  </data>
 </root>

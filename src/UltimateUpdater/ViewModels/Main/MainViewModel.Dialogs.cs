@@ -95,6 +95,13 @@ public partial class MainViewModel
     [RelayCommand]
     private void ShowUninstaller()
     {
+        // A run (or its leftover step) is waiting: the toolbar goes to its progress window, the list is disabled meanwhile anyway.
+        if (_uninstallerViewModel is { HasPendingProgress: true } pending)
+        {
+            pending.ShowProgressCommand.Execute(null);
+            return;
+        }
+
         if (IsOpen<UninstallerWindow>())
             return;
 
@@ -115,9 +122,21 @@ public partial class MainViewModel
                 UsageReader = UninstallerBackendOverride is null ? ProgramUsageReader.Read : null,
             };
             _uninstallerViewModel.PropertyChanged += OnUninstallerPropertyChanged;
+            _uninstallerViewModel.ProgressRequested = ShowUninstallProgress;
         }
 
         ShowOwned(new UninstallerWindow(_uninstallerViewModel), openStarted: openStarted, independent: true);
+    }
+
+    /// <summary>The progress window of an uninstall run: opened when a run starts and by "Show progress", raised when it is already up. A window left over from another uninstaller object is replaced.</summary>
+    private void ShowUninstallProgress(UninstallProgressViewModel progress)
+    {
+        var existing = Application.Current?.Windows.OfType<UninstallProgressWindow>().FirstOrDefault(open => open.IsLoaded);
+        if (existing is not null && !ReferenceEquals(existing.Source, progress.Owner))
+            existing.Close();
+
+        // The window starts hidden and shows with its first frame, not with a flash of an empty one.
+        ShowOwned(new UninstallProgressWindow(progress), independent: true);
     }
 
     private UninstallerViewModel? _uninstallerViewModel;

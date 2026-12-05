@@ -2908,4 +2908,34 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallConfirmManyHeadline" xml:space="preserve">
     <value>{0} programma's verwijderen?</value>
   </data>
+  <data name="UninstallProgressTitle" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="UninstallProgressPreparing" xml:space="preserve">
+    <value>Voorbereiden…</value>
+  </data>
+  <data name="UninstallProgressRunning" xml:space="preserve">
+    <value>{0} verwijderen ({1}/{2})</value>
+  </data>
+  <data name="UninstallProgressStopping" xml:space="preserve">
+    <value>Stoppen na de lopende verwijdering…</value>
+  </data>
+  <data name="UninstallProgressNothing" xml:space="preserve">
+    <value>Er is niets verwijderd.</value>
+  </data>
+  <data name="UninstallProgressDone" xml:space="preserve">
+    <value>Klaar: {0} verwijderd, {1} mislukt</value>
+  </data>
+  <data name="UninstallProgressStopped" xml:space="preserve">
+    <value>Gestopt: {0} verwijderd, {1} mislukt, {2} niet gestart</value>
+  </data>
+  <data name="UninstallProgressNeedsRestart" xml:space="preserve">
+    <value>Opnieuw opstarten nodig: {0}</value>
+  </data>
+  <data name="UninstallProgressDetails" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="UninstallerShowProgress" xml:space="preserve">
+    <value>Voortgang tonen</value>
+  </data>
 </root>

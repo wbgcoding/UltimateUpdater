@@ -2908,4 +2908,34 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallConfirmManyHeadline" xml:space="preserve">
     <value>Dezinstalezi {0} programe?</value>
   </data>
+  <data name="UninstallProgressTitle" xml:space="preserve">
+    <value>Dezinstalare</value>
+  </data>
+  <data name="UninstallProgressPreparing" xml:space="preserve">
+    <value>Se pregătește…</value>
+  </data>
+  <data name="UninstallProgressRunning" xml:space="preserve">
+    <value>Se dezinstalează {0} ({1}/{2})</value>
+  </data>
+  <data name="UninstallProgressStopping" xml:space="preserve">
+    <value>Se oprește după eliminarea curentă…</value>
+  </data>
+  <data name="UninstallProgressNothing" xml:space="preserve">
+    <value>Nu s-a eliminat nimic.</value>
+  </data>
+  <data name="UninstallProgressDone" xml:space="preserve">
+    <value>Gata: {0} eliminate, {1} eșuate</value>
+  </data>
+  <data name="UninstallProgressStopped" xml:space="preserve">
+    <value>Oprit: {0} eliminate, {1} eșuate, {2} neîncepute</value>
+  </data>
+  <data name="UninstallProgressNeedsRestart" xml:space="preserve">
+    <value>Repornire necesară: {0}</value>
+  </data>
+  <data name="UninstallProgressDetails" xml:space="preserve">
+    <value>Detalii</value>
+  </data>
+  <data name="UninstallerShowProgress" xml:space="preserve">
+    <value>Afișează progresul</value>
+  </data>
 </root>

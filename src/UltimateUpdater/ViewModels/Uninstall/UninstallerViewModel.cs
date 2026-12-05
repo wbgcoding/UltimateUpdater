@@ -615,6 +615,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         UpdateSelectionState();
         RefreshSuggestionText();
         RefreshLeftoverText();
+        Progress?.RefreshText();
     }
 
     /// <summary>Cancels a list read in flight and a run still going; the window closed for good.</summary>
