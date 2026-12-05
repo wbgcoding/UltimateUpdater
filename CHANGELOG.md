@@ -68,7 +68,8 @@ versioning: [SemVer](https://semver.org).
   calling them game launchers.
 - Elevated helpers get a fixed system module path for PowerShell, programs started with administrator
   rights are refused when a library beside them can be changed by a normal user, and more ways of deleting
-  the Windows folder or removing Defender are refused.
+  the Windows folder or removing Defender are refused. A PowerShell command with an encoded script is
+  never started with administrator rights.
 
 ## [1.2.0] - 2026-11-15
 
