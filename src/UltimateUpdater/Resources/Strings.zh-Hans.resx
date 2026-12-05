@@ -2869,4 +2869,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>隐藏 {0} 的建议</value>
   </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>至少 {0}</value>
+  </data>
 </root>

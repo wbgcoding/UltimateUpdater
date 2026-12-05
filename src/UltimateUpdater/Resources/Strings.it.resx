@@ -2869,4 +2869,7 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Nascondi il suggerimento per {0}</value>
   </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>almeno {0}</value>
+  </data>
 </root>

@@ -2869,4 +2869,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Ascunde sugestia pentru {0}</value>
   </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>cel puțin {0}</value>
+  </data>
 </root>

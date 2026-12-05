@@ -14,6 +14,13 @@ public static class ByteSize
 
     public static string Format(long bytes) => Format(bytes, CultureInfo.CurrentUICulture);
 
+    /// <summary>The size as <see cref="Format(long)"/> shows it, or, when the walk that measured it stopped at a
+    /// limit (<paramref name="isLowerBound"/>), as "at least 45.2 MB" in the chosen language.</summary>
+    public static string Format(long bytes, bool isLowerBound) =>
+        isLowerBound
+            ? string.Format(CultureInfo.CurrentUICulture, Resources.Strings.Get("SizeAtLeast"), Format(bytes))
+            : Format(bytes);
+
     public static string FormatInvariant(long bytes) => Format(bytes, CultureInfo.InvariantCulture);
 
     private static string Format(long bytes, CultureInfo culture)

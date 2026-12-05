@@ -2869,4 +2869,7 @@ Continue with admin rights?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Dismiss the suggestion for {0}</value>
   </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>at least {0}</value>
+  </data>
 </root>

@@ -2869,4 +2869,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>{0} önerisini gizle</value>
   </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>en az {0}</value>
+  </data>
 </root>

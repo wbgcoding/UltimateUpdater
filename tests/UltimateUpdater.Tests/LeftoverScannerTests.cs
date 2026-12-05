@@ -427,4 +427,28 @@ public sealed class LeftoverScannerTests
         Assert.True(items[0].Preselected);
         Assert.False(items[^1].Preselected);
     }
+
+    [Fact]
+    public void A_folder_deeper_than_the_size_walk_reaches_is_marked_as_a_lower_bound()
+    {
+        using var tree = new LeftoverTree();
+        var deep = Path.Combine(tree.AppData, "Contoso Notes", "1", "2", "3", "4", "5", "6", "7", "8", "9");
+        Directory.CreateDirectory(deep);
+        File.WriteAllBytes(Path.Combine(deep, "big.bin"), new byte[100]);
+        File.WriteAllBytes(Path.Combine(tree.AppData, "Contoso Notes", "top.bin"), new byte[10]);
+
+        var item = Assert.Single(Scan(tree, Notes));
+
+        Assert.True(item.IsLowerBound);
+        Assert.Equal(10, item.SizeBytes);
+    }
+
+    [Fact]
+    public void A_small_folder_is_not_marked_as_a_lower_bound()
+    {
+        using var tree = new LeftoverTree();
+        tree.Folder("AppData", "Roaming", "Contoso Notes");
+
+        Assert.False(Assert.Single(Scan(tree, Notes)).IsLowerBound);
+    }
 }

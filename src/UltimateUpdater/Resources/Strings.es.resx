@@ -2869,4 +2869,7 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Ocultar la sugerencia de {0}</value>
   </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>al menos {0}</value>
+  </data>
 </root>

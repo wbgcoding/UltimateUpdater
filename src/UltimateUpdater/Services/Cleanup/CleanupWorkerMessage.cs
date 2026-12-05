@@ -24,6 +24,9 @@ public sealed class CleanupWorkerMessage
 
     public long Freed { get; set; }
 
+    /// <summary>True when <see cref="Freed"/> is a lower bound (a leftover folder was too big to measure in full).</summary>
+    public bool FreedIsLowerBound { get; set; }
+
     public int Skipped { get; set; }
 
     public long SkippedBytes { get; set; }

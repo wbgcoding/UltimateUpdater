@@ -2869,4 +2869,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Vorschlag für {0} ausblenden</value>
   </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>mindestens {0}</value>
+  </data>
 </root>

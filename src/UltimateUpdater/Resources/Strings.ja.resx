@@ -2869,4 +2869,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>{0}の提案を非表示にする</value>
   </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>{0} 以上</value>
+  </data>
 </root>

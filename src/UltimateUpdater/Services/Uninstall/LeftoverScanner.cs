@@ -164,9 +164,12 @@ internal sealed class LeftoverScanner
     private bool AcceptFolder(string folder, LeftoverClaims claims) =>
         LeftoverTargetSafety.IsSafeFolder(folder, _roots, out _) && !claims.ClaimsFolder(folder, _roots);
 
-    private LeftoverItem FolderItem(string folder, bool preselected, CancellationToken cancellationToken) =>
-        new(LeftoverKind.Folder, _roots.LaneOfFolder(folder), folder, Path.GetFileName(folder), preselected,
-            DirectorySizeWalker.Measure(folder, MeasureDepth, MeasureFiles, cancellationToken));
+    private LeftoverItem FolderItem(string folder, bool preselected, CancellationToken cancellationToken)
+    {
+        var (bytes, lowerBound) = DirectorySizeWalker.MeasureWithLimit(folder, MeasureDepth, MeasureFiles, cancellationToken);
+        return new LeftoverItem(
+            LeftoverKind.Folder, _roots.LaneOfFolder(folder), folder, Path.GetFileName(folder), preselected, bytes, lowerBound);
+    }
 
     private void AddRegistryKeys(
         string name, IReadOnlyList<string> publisherForms, Action<LeftoverItem> add, CancellationToken cancellationToken)

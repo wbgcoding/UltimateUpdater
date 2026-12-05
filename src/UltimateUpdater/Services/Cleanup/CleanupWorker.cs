@@ -284,6 +284,7 @@ public static class CleanupWorker
             Id = LeftoversId,
             QuarantineFolder = quarantine is { HasItems: true } ? quarantine.FolderName : null,
             Freed = removal.FreedBytes,
+            FreedIsLowerBound = removal.FreedIsLowerBound,
             Files = removal.Removed,
             Skipped = removal.Skipped,
         };

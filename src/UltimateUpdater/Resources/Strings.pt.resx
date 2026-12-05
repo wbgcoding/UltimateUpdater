@@ -2869,4 +2869,7 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Ocultar a sugestão para {0}</value>
   </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>pelo menos {0}</value>
+  </data>
 </root>
