@@ -464,52 +464,6 @@ public class UninstallerViewModelTests
     }
 
     [Fact]
-    public async Task The_confirmation_of_ordinary_rows_has_no_acknowledge_text()
-    {
-        var (vm, _) = await LoadedAsync(Listing("A"), Listing("B"));
-        vm.SelectAllCommand.Execute(null);
-
-        var (headline, body, acknowledge) = vm.ConfirmationTexts(vm.SelectedRows);
-
-        Assert.Equal("Uninstall 2 items? Programs without a silent mode show their own window.", headline);
-        Assert.Equal(string.Empty, body);
-        Assert.Null(acknowledge);
-    }
-
-    [Fact]
-    public async Task The_confirmation_with_a_risky_row_lists_it_with_its_reason_and_asks_for_the_acknowledge_text()
-    {
-        var (vm, _) = await LoadedAsync(Listing("Chip Driver", CleanupRiskLevel.Risky, UninstallRiskReason.Driver), Listing("A"));
-        Row(vm, "Chip Driver").IsSelected = true;
-        Row(vm, "A").IsSelected = true;
-
-        var (_, body, acknowledge) = vm.ConfirmationTexts(vm.SelectedRows);
-
-        Assert.Contains("Chip Driver: " + LocalizationService.Instance["UninstallRiskDriver"], body);
-        Assert.DoesNotContain("A:", body.Replace("Chip Driver:", string.Empty));
-        Assert.Equal("I understand these can affect Windows or other programs.", acknowledge);
-    }
-
-    [Fact]
-    public async Task The_acknowledge_text_is_the_german_wording_in_german()
-    {
-        var (vm, _) = await LoadedAsync(Listing("X", CleanupRiskLevel.Risky, UninstallRiskReason.Driver));
-        LocalizationService.Instance.Apply("de");
-        try
-        {
-            Row(vm, "X").IsSelected = true;
-
-            var (_, _, acknowledge) = vm.ConfirmationTexts(vm.SelectedRows);
-
-            Assert.Equal("Mir ist klar, dass diese Einträge Windows oder andere Programme beeinträchtigen können.", acknowledge);
-        }
-        finally
-        {
-            LocalizationService.Instance.Apply("en");
-        }
-    }
-
-    [Fact]
     public async Task Search_matches_name_and_publisher_and_a_search_without_hits_shows_the_no_match_text()
     {
         var (vm, _) = await LoadedAsync(Listing("Notepad Plus", publisher: "Don"), Listing("Browser", publisher: "Acme"));
@@ -574,7 +528,7 @@ public class UninstallerViewModelTests
     {
         var (vm, backend) = await LoadedAsync(Listing("A"));
         Row(vm, "A").IsSelected = true;
-        vm.Confirm = (_, _, _) => false;
+        vm.Confirm = _ => false;
 
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
 
@@ -584,20 +538,23 @@ public class UninstallerViewModelTests
     }
 
     [Fact]
-    public async Task A_run_passes_the_acknowledge_text_to_the_confirmation_for_a_risky_row()
+    public async Task A_run_hands_the_ticked_rows_to_the_confirmation_and_the_window_asks_for_the_acknowledge_text_for_a_risky_one()
     {
-        var (vm, _) = await LoadedAsync(Listing("R", CleanupRiskLevel.Risky, UninstallRiskReason.Driver));
+        var (vm, _) = await LoadedAsync(Listing("R", CleanupRiskLevel.Risky, UninstallRiskReason.Driver), Listing("Other"));
         Row(vm, "R").IsSelected = true;
-        string? seen = "unset";
-        vm.Confirm = (_, _, acknowledge) =>
+        IReadOnlyList<UninstallRowViewModel>? seen = null;
+        string? acknowledge = "unset";
+        vm.Confirm = rows =>
         {
-            seen = acknowledge;
+            seen = rows;
+            acknowledge = vm.BuildConfirmation(rows).AcknowledgeText;
             return false;
         };
 
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
 
-        Assert.Equal("I understand these can affect Windows or other programs.", seen);
+        Assert.Equal(["R"], seen!.Select(row => row.Name));
+        Assert.Equal("I understand these can affect Windows or other programs.", acknowledge);
     }
 
     [Fact]
@@ -612,7 +569,7 @@ public class UninstallerViewModelTests
         });
         backend.Gone = entry => entry.Name != "Bad";
         vm.SelectAllCommand.Execute(null);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
 
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
 
@@ -638,7 +595,7 @@ public class UninstallerViewModelTests
         var vm = new UninstallerViewModel(backend, new LoggingService(lines.Add));
         await vm.LoadAsync();
         vm.SelectAllCommand.Execute(null);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
 
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
 
@@ -661,7 +618,7 @@ public class UninstallerViewModelTests
             return new UninstallExecutionResult(0);
         };
         vm.SelectAllCommand.Execute(null);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
 
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await started.Task.WaitAsync(Patience);
@@ -689,7 +646,7 @@ public class UninstallerViewModelTests
             return new UninstallExecutionResult(0);
         };
         Row(vm, "A").IsSelected = true;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
 
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await started.Task.WaitAsync(Patience);

@@ -2665,9 +2665,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerSelectedCountSize" xml:space="preserve">
     <value>{0} selectate · {1}</value>
   </data>
-  <data name="UninstallerConfirm" xml:space="preserve">
-    <value>Dezinstalezi {0} elemente? Programele fără mod silențios afișează propria fereastră.</value>
-  </data>
   <data name="UninstallerAcknowledge" xml:space="preserve">
     <value>Înțeleg că acestea pot afecta Windows sau alte programe.</value>
   </data>
@@ -2883,5 +2880,26 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="UninstallerShowGames" xml:space="preserve">
     <value>Afișează jocurile</value>
+  </data>
+  <data name="UninstallConfirmHeadlineOne" xml:space="preserve">
+    <value>Dezinstalezi acest program?</value>
+  </data>
+  <data name="UninstallConfirmFrees" xml:space="preserve">
+    <value>Eliberează aproximativ {0}</value>
+  </data>
+  <data name="UninstallConfirmUnknownSize" xml:space="preserve">
+    <value>{0} fără dimensiune cunoscută</value>
+  </data>
+  <data name="UninstallConfirmMore" xml:space="preserve">
+    <value>Afișează încă {0}</value>
+  </data>
+  <data name="UninstallConfirmRestorePoint" xml:space="preserve">
+    <value>Se creează un punct de restaurare sau se folosește unul de azi.</value>
+  </data>
+  <data name="UninstallConfirmOwnWindow" xml:space="preserve">
+    <value>Programele fără mod silențios afișează propria fereastră.</value>
+  </data>
+  <data name="UninstallConfirmManyHeadline" xml:space="preserve">
+    <value>Dezinstalezi {0} programe?</value>
   </data>
 </root>

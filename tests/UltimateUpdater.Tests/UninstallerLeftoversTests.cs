@@ -21,7 +21,7 @@ public class UninstallerLeftoversTests
     private static async Task RunAsync(UninstallerViewModel vm)
     {
         vm.SelectAllCommand.Execute(null);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
     }
 
@@ -132,7 +132,7 @@ public class UninstallerLeftoversTests
         };
         backend.Leftovers = TwoItemsFor("First", "Second");
         vm.SelectAllCommand.Execute(null);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
 
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await started.Task.WaitAsync(Patience);
@@ -293,7 +293,7 @@ public class UninstallerLeftoversTests
             return new UninstallLeftoverResult(1, 0, 0);
         };
         vm.AllRows.Single(row => row.Name == "A").IsSelected = true;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
         vm.AllRows.Single(row => row.Name == "B").IsSelected = true;
 
@@ -323,7 +323,7 @@ public class UninstallerLeftoversTests
             return new UninstallExecutionResult(0);
         };
         vm.AllRows.Single().IsSelected = true;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
 
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await started.Task.WaitAsync(Patience);
@@ -343,7 +343,7 @@ public class UninstallerLeftoversTests
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"), UninstallerViewModelTests.Listing("B"));
         backend.Leftovers = TwoItemsFor("A");
         vm.AllRows.Single(row => row.Name == "A").IsSelected = true;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
         Assert.True(vm.HasLeftovers);
 

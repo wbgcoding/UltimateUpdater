@@ -2665,9 +2665,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerSelectedCountSize" xml:space="preserve">
     <value>{0} selezionati · {1}</value>
   </data>
-  <data name="UninstallerConfirm" xml:space="preserve">
-    <value>Disinstallare {0} elementi? I programmi senza modalità silenziosa mostrano una finestra propria.</value>
-  </data>
   <data name="UninstallerAcknowledge" xml:space="preserve">
     <value>So che questi elementi possono influire su Windows o su altri programmi.</value>
   </data>
@@ -2883,5 +2880,26 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="UninstallerShowGames" xml:space="preserve">
     <value>Mostra i giochi</value>
+  </data>
+  <data name="UninstallConfirmHeadlineOne" xml:space="preserve">
+    <value>Disinstallare questo programma?</value>
+  </data>
+  <data name="UninstallConfirmFrees" xml:space="preserve">
+    <value>Libera circa {0}</value>
+  </data>
+  <data name="UninstallConfirmUnknownSize" xml:space="preserve">
+    <value>{0} senza dimensione nota</value>
+  </data>
+  <data name="UninstallConfirmMore" xml:space="preserve">
+    <value>Mostra altri {0}</value>
+  </data>
+  <data name="UninstallConfirmRestorePoint" xml:space="preserve">
+    <value>Viene creato un punto di ripristino oppure ne viene usato uno di oggi.</value>
+  </data>
+  <data name="UninstallConfirmOwnWindow" xml:space="preserve">
+    <value>I programmi senza modalità silenziosa mostrano una finestra propria.</value>
+  </data>
+  <data name="UninstallConfirmManyHeadline" xml:space="preserve">
+    <value>Disinstallare {0} programmi?</value>
   </data>
 </root>

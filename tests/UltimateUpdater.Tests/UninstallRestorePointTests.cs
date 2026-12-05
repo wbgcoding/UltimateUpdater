@@ -140,7 +140,7 @@ public class UninstallRestorePointTests
     {
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(NonElevatedListing("Mine"), UninstallerViewModelTests.Listing("System wide"));
         backend.BackupMode = UninstallBackupMode.Automatic;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         vm.AllRows.Single(row => row.Name == "Mine").IsSelected = true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
         Assert.Equal(0, backend.RestorePointCalls);
@@ -159,7 +159,7 @@ public class UninstallRestorePointTests
     {
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(NonElevatedListing("Risky one", CleanupRiskLevel.Risky));
         backend.BackupMode = UninstallBackupMode.Automatic;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         vm.AllRows.Single().IsSelected = true;
 
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
@@ -171,7 +171,7 @@ public class UninstallRestorePointTests
     public async Task Always_makes_a_restore_point_even_without_an_elevated_row_and_off_never()
     {
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(NonElevatedListing("Mine"));
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         backend.BackupMode = UninstallBackupMode.Always;
         vm.AllRows.Single().IsSelected = true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
@@ -190,7 +190,7 @@ public class UninstallRestorePointTests
         backend.BackupMode = UninstallBackupMode.Always;
         var at = new DateTimeOffset(2026, 3, 2, 14, 30, 0, TimeSpan.Zero);
         backend.RestorePoint = () => new UninstallRestorePointResult(UninstallRestorePointOutcome.Reused, at);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         vm.SelectAllCommand.Execute(null);
 
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
@@ -206,7 +206,7 @@ public class UninstallRestorePointTests
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("Prog"));
         backend.BackupMode = UninstallBackupMode.Always;
         backend.RestorePoint = () => new UninstallRestorePointResult(UninstallRestorePointOutcome.Failed);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         vm.ConfirmWithoutRestorePoint = () => false;
         vm.SelectAllCommand.Execute(null);
 
@@ -225,7 +225,7 @@ public class UninstallRestorePointTests
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("Prog"));
         backend.BackupMode = UninstallBackupMode.Always;
         backend.RestorePoint = () => new UninstallRestorePointResult(UninstallRestorePointOutcome.Failed);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         vm.ConfirmWithoutRestorePoint = () => true;
         vm.SelectAllCommand.Execute(null);
 
@@ -243,7 +243,7 @@ public class UninstallRestorePointTests
             UninstallerViewModelTests.Listing("Good"), UninstallerViewModelTests.Listing("Bad"));
         backend.Handler = (entry, _) => Task.FromResult(new UninstallExecutionResult(entry.Name == "Bad" ? 1603 : 0));
         backend.Gone = entry => entry.Name != "Bad";
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         vm.SelectAllCommand.Execute(null);
 
         await vm.UninstallSelectedCommand.ExecuteAsync(null);

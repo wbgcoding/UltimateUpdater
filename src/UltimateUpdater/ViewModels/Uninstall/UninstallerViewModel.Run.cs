@@ -14,10 +14,14 @@ public sealed partial class UninstallerViewModel
     /// <summary>True once the runner was started: from then on Stop goes to it. Before (the restore point step), Stop cancels the run token instead.</summary>
     private bool _removalsStarted;
 
-    /// <summary>Asks the user before a run: headline, body, the sentence to tick (null: none). Replaced by tests; the default is the themed confirm dialog.</summary>
-    public Func<string, string, string?, bool> Confirm { get; set; } = (headline, body, acknowledge) =>
-        Dialogs.Confirm(
-            headline, body, LocalizationService.Instance["UninstallButton"], destructive: true, acknowledgeText: acknowledge);
+    /// <summary>Asks the user before a run, with the rows about to go. Replaced by tests; the default is the confirmation window.</summary>
+    public Func<IReadOnlyList<UninstallRowViewModel>, bool> Confirm
+    {
+        get => _confirm ??= rows => Dialogs.ConfirmUninstall(BuildConfirmation(rows));
+        set => _confirm = value;
+    }
+
+    private Func<IReadOnlyList<UninstallRowViewModel>, bool>? _confirm;
 
     /// <summary>Asks whether to remove anyway when no restore point could be created. Replaced by tests; the default is the themed confirm dialog.</summary>
     public Func<bool> ConfirmWithoutRestorePoint { get; set; } = () =>
@@ -66,18 +70,12 @@ public sealed partial class UninstallerViewModel
     /// <summary>The task of the current run, so a test (or a closing app) can await it.</summary>
     public Task? RunTask { get; private set; }
 
-    /// <summary>The text of the confirmation: the item count, and with a Risky row among them each one with its reason.</summary>
-    internal (string Headline, string Body, string? Acknowledge) ConfirmationTexts(IReadOnlyList<UninstallRowViewModel> rows)
-    {
-        var headline = string.Format(Loc["UninstallerConfirm"], rows.Count);
-        var risky = rows.Where(row => row.IsRisky).ToList();
-        if (risky.Count == 0)
-            return (headline, string.Empty, null);
-
-        var body = string.Join(
-            Environment.NewLine, risky.Select(row => LabelValue.Join(row.Name, row.ReasonText)));
-        return (headline, body, Loc["UninstallerAcknowledge"]);
-    }
+    /// <summary>The confirmation window's content for these rows: the list, the freed size, the restore point line, the acknowledge sentence.</summary>
+    internal UninstallConfirmViewModel BuildConfirmation(IReadOnlyList<UninstallRowViewModel> rows) =>
+        new(rows, UninstallRestorePointPolicy.Wanted(
+            _backend.BackupMode,
+            rows.Any(row => row.Listing.Plan is { IsRunnable: true, Elevated: true }),
+            rows.Any(row => row.IsRisky)));
 
     [RelayCommand(CanExecute = nameof(CanUninstall))]
     private Task UninstallSelected()
@@ -89,8 +87,7 @@ public sealed partial class UninstallerViewModel
         if (rows.Count == 0)
             return Task.CompletedTask;
 
-        var (headline, body, acknowledge) = ConfirmationTexts(rows);
-        if (!Confirm(headline, body, acknowledge))
+        if (!Confirm(rows))
             return Task.CompletedTask;
 
         return RunTask = RunAsync(rows);

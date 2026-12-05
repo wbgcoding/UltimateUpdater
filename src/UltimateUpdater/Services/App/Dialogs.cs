@@ -134,6 +134,44 @@ public static class Dialogs
             : ShowThreeWayCore(vm);
     }
 
+    /// <summary>
+    /// The confirmation before an uninstall run (the list of programs with size and risk). True only on the Uninstall
+    /// button; headless callers and a window that cannot be shown get false, so nothing is removed unasked.
+    /// </summary>
+    public static bool ConfirmUninstall(UninstallConfirmViewModel viewModel)
+    {
+        if (SuppressInteractiveDialogs)
+            return false;
+
+        var dispatcher = Application.Current?.Dispatcher;
+        return dispatcher is not null && !dispatcher.CheckAccess()
+            ? dispatcher.Invoke(() => ShowUninstallConfirm(viewModel))
+            : ShowUninstallConfirm(viewModel);
+    }
+
+    private static bool ShowUninstallConfirm(UninstallConfirmViewModel viewModel)
+    {
+        try
+        {
+            var window = new UninstallConfirmWindow(viewModel);
+
+            // Owned by the uninstaller window the question came from, so it stays on top of it and closes with it.
+            var owner = Application.Current?.Windows.OfType<UninstallerWindow>().FirstOrDefault(w => w.IsVisible)
+                        ?? Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive)
+                        ?? Application.Current?.MainWindow;
+
+            if (owner is not null && owner.IsVisible && !ReferenceEquals(owner, window))
+                window.Owner = owner;
+
+            return DialogKeyboard.ShowModal(window) == true;
+        }
+        catch
+        {
+            // Unlike a notice there is no system box to fall back to that lists the programs: not asking means not removing.
+            return false;
+        }
+    }
+
     private static ThreeWayChoice ShowThreeWayCore(MessageDialogViewModel viewModel)
     {
         try

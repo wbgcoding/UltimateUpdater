@@ -2665,9 +2665,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerSelectedCountSize" xml:space="preserve">
     <value>Zaznaczono: {0} · {1}</value>
   </data>
-  <data name="UninstallerConfirm" xml:space="preserve">
-    <value>Odinstalować {0} pozycji? Programy bez trybu cichego pokazują własne okno.</value>
-  </data>
   <data name="UninstallerAcknowledge" xml:space="preserve">
     <value>Rozumiem, że mogą one wpłynąć na system Windows lub inne programy.</value>
   </data>
@@ -2883,5 +2880,26 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="UninstallerShowGames" xml:space="preserve">
     <value>Pokaż gry</value>
+  </data>
+  <data name="UninstallConfirmHeadlineOne" xml:space="preserve">
+    <value>Odinstalować ten program?</value>
+  </data>
+  <data name="UninstallConfirmFrees" xml:space="preserve">
+    <value>Zwolni około {0}</value>
+  </data>
+  <data name="UninstallConfirmUnknownSize" xml:space="preserve">
+    <value>{0} bez znanego rozmiaru</value>
+  </data>
+  <data name="UninstallConfirmMore" xml:space="preserve">
+    <value>Pokaż jeszcze {0}</value>
+  </data>
+  <data name="UninstallConfirmRestorePoint" xml:space="preserve">
+    <value>Zostanie utworzony punkt przywracania albo użyty dzisiejszy.</value>
+  </data>
+  <data name="UninstallConfirmOwnWindow" xml:space="preserve">
+    <value>Programy bez trybu cichego pokazują własne okno.</value>
+  </data>
+  <data name="UninstallConfirmManyHeadline" xml:space="preserve">
+    <value>Odinstalować programy: {0}?</value>
   </data>
 </root>

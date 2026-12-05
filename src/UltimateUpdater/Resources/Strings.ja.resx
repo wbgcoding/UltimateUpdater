@@ -2665,9 +2665,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerSelectedCountSize" xml:space="preserve">
     <value>{0} 件を選択 · {1}</value>
   </data>
-  <data name="UninstallerConfirm" xml:space="preserve">
-    <value>{0} 件をアンインストールしますか? サイレントモードのないプログラムは独自のウィンドウを表示します。</value>
-  </data>
   <data name="UninstallerAcknowledge" xml:space="preserve">
     <value>これらが Windows や他のプログラムに影響する可能性があることを理解しています。</value>
   </data>
@@ -2883,5 +2880,26 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="UninstallerShowGames" xml:space="preserve">
     <value>ゲームを表示</value>
+  </data>
+  <data name="UninstallConfirmHeadlineOne" xml:space="preserve">
+    <value>このプログラムをアンインストールしますか?</value>
+  </data>
+  <data name="UninstallConfirmFrees" xml:space="preserve">
+    <value>約 {0} を解放します</value>
+  </data>
+  <data name="UninstallConfirmUnknownSize" xml:space="preserve">
+    <value>{0} 件はサイズ不明</value>
+  </data>
+  <data name="UninstallConfirmMore" xml:space="preserve">
+    <value>さらに {0} 件を表示</value>
+  </data>
+  <data name="UninstallConfirmRestorePoint" xml:space="preserve">
+    <value>復元ポイントを作成するか、今日作成済みのものを使用します。</value>
+  </data>
+  <data name="UninstallConfirmOwnWindow" xml:space="preserve">
+    <value>サイレントモードのないプログラムは独自のウィンドウを表示します。</value>
+  </data>
+  <data name="UninstallConfirmManyHeadline" xml:space="preserve">
+    <value>{0} 個のプログラムをアンインストールしますか?</value>
   </data>
 </root>

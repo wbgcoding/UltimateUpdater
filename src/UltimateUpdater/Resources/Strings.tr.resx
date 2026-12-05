@@ -2665,9 +2665,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerSelectedCountSize" xml:space="preserve">
     <value>{0} seçili · {1}</value>
   </data>
-  <data name="UninstallerConfirm" xml:space="preserve">
-    <value>{0} öğe kaldırılsın mı? Sessiz modu olmayan programlar kendi pencerelerini gösterir.</value>
-  </data>
   <data name="UninstallerAcknowledge" xml:space="preserve">
     <value>Bunların Windows'u veya diğer programları etkileyebileceğini anlıyorum.</value>
   </data>
@@ -2883,5 +2880,26 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="UninstallerShowGames" xml:space="preserve">
     <value>Oyunları göster</value>
+  </data>
+  <data name="UninstallConfirmHeadlineOne" xml:space="preserve">
+    <value>Bu program kaldırılsın mı?</value>
+  </data>
+  <data name="UninstallConfirmFrees" xml:space="preserve">
+    <value>Yaklaşık {0} yer açar</value>
+  </data>
+  <data name="UninstallConfirmUnknownSize" xml:space="preserve">
+    <value>{0} tanesinin boyutu bilinmiyor</value>
+  </data>
+  <data name="UninstallConfirmMore" xml:space="preserve">
+    <value>{0} tane daha göster</value>
+  </data>
+  <data name="UninstallConfirmRestorePoint" xml:space="preserve">
+    <value>Bir geri yükleme noktası oluşturulur veya bugünkü kullanılır.</value>
+  </data>
+  <data name="UninstallConfirmOwnWindow" xml:space="preserve">
+    <value>Sessiz modu olmayan programlar kendi pencerelerini gösterir.</value>
+  </data>
+  <data name="UninstallConfirmManyHeadline" xml:space="preserve">
+    <value>{0} program kaldırılsın mı?</value>
   </data>
 </root>

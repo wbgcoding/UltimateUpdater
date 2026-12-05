@@ -19,7 +19,7 @@ public class UninstallerRunFlowTests
     {
         var (vm, backend) = await LoadedAsync(Listing("Gone"), Listing("Stays"));
         backend.Gone = entry => entry.Name == "Gone";
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         Row(vm, "Gone").IsSelected = true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
         Assert.Equal(UninstallRowState.Removed, Row(vm, "Gone").State);
@@ -45,7 +45,7 @@ public class UninstallerRunFlowTests
         var (vm, backend) = await LoadedAsync(Listing("Reboot"), Listing("Other"));
         backend.Handler = (entry, _) => Task.FromResult(new UninstallExecutionResult(entry.Name == "Reboot" ? 3010 : 0));
         backend.Gone = entry => entry.Name != "Other";
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         Row(vm, "Reboot").IsSelected = true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
         Assert.Equal(UninstallRowState.NeedsRestart, Row(vm, "Reboot").State);
@@ -71,7 +71,7 @@ public class UninstallerRunFlowTests
             busyAtScan.Add(vm.IsBusy);
             return [];
         };
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         Row(vm, "A").IsSelected = true;
 
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
@@ -103,7 +103,7 @@ public class UninstallerRunFlowTests
             await Task.Delay(Timeout.InfiniteTimeSpan, token).ContinueWith(_ => { });
             return new UninstallExecutionResult(1);
         };
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         Row(vm, "Slow").IsSelected = true;
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await started.Task.WaitAsync(Patience);
@@ -128,7 +128,7 @@ public class UninstallerRunFlowTests
             await release.Task;
             return new UninstallExecutionResult(0);
         };
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         Row(vm, "Stuck").IsSelected = true;
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await started.Task.WaitAsync(Patience);
@@ -155,7 +155,7 @@ public class UninstallerRunFlowTests
             await release.Task;
             return new UninstallExecutionResult(0);
         };
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         Row(vm, "Gone").IsSelected = true;
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await started.Task.WaitAsync(Patience);
@@ -210,7 +210,7 @@ public class UninstallerRunFlowTests
             return Task.FromResult(new UninstallLeftoverResult(1, 0, 10));
         };
         backend.Gone = entry => entry.Name == "Gone";
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         Row(vm, "Gone").IsSelected = true;
 
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
@@ -235,7 +235,7 @@ public class UninstallerRunFlowTests
             await Task.Delay(Timeout.InfiniteTimeSpan, token);
             return new UninstallRestorePointResult(UninstallRestorePointOutcome.Created);
         };
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         vm.SelectAllCommand.Execute(null);
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await making.Task.WaitAsync(Patience);

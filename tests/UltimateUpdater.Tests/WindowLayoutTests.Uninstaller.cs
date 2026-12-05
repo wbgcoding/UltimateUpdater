@@ -241,7 +241,7 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
-    /// <summary>The confirmation of a Risky selection:the acknowledge checkbox shows and the confirm button waits for it.</summary>
+    /// <summary>The confirmation of a Risky selection: the acknowledge checkbox shows and the confirm button waits for it.</summary>
     [Fact]
     public void Confirmation_with_an_acknowledge_checkbox_renders_and_keeps_its_buttons_inside()
     {
@@ -252,16 +252,18 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
             ApplyTheme("dark");
 
-            var loc = LocalizationService.Instance;
-            var viewModel = new MessageDialogViewModel(
-                DialogKind.Warning, loc["AppTitle"], string.Format(loc["UninstallerConfirm"], 3),
-                "Chipset Device Software: " + loc["UninstallRiskHardware"] + Environment.NewLine + "NVIDIA Graphics Driver: " + loc["UninstallRiskDriver"],
-                loc["UninstallerButton"], loc["DialogCancel"], destructive: true, acknowledgeText: loc["UninstallerAcknowledge"]);
-            var window = new MessageDialogWindow(viewModel);
+            var viewModel = new UninstallConfirmViewModel(
+                [
+                    UninstallConfirmRow("Chipset Device Software", CleanupRiskLevel.Risky, UninstallRiskReason.Hardware, 12L * 1024 * 1024),
+                    UninstallConfirmRow("NVIDIA Graphics Driver 581.29", CleanupRiskLevel.Risky, UninstallRiskReason.Driver, null),
+                    UninstallConfirmRow("Mozilla Firefox (x64 de)", CleanupRiskLevel.Safe, UninstallRiskReason.Ordinary, 280L * 1024 * 1024),
+                ],
+                restorePointWanted: true);
+            var window = new UninstallConfirmWindow(viewModel);
             var content = (FrameworkElement)window.Content;
-            result = WpfHarness.RenderWindow(window, "uninstaller-confirm-de", 520, 400);
+            result = WpfHarness.RenderWindow(window, "uninstaller-confirm-de", 540, 500);
 
-            Assert.False(window.PrimaryButton.IsEnabled);
+            Assert.False(window.ConfirmButton.IsEnabled);
             viewModel.Acknowledged = true;
             Assert.True(viewModel.CanConfirm);
             var row = window.ButtonRow;
@@ -270,5 +272,65 @@ public partial class WindowLayoutTests
         });
 
         AssertRendered(result);
+    }
+
+    /// <summary>The confirmation in both languages and themes: few rows, and many rows folded behind the expander; nothing leaves the window.</summary>
+    [Theory]
+    [InlineData("de", "dark", 3)]
+    [InlineData("de", "light", 3)]
+    [InlineData("en", "dark", 3)]
+    [InlineData("en", "light", 3)]
+    [InlineData("de", "dark", 10)]
+    [InlineData("de", "light", 10)]
+    [InlineData("en", "dark", 10)]
+    [InlineData("en", "light", 10)]
+    public void Uninstall_confirmation_renders_and_fits_its_content(string language, string theme, int rowCount)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme(theme);
+
+            var rows = new List<UninstallRowViewModel>
+            {
+                UninstallConfirmRow("Mozilla Firefox (x64 de)", CleanupRiskLevel.Safe, UninstallRiskReason.Ordinary, 280L * 1024 * 1024),
+                UninstallConfirmRow("Microsoft Visual Studio Community 2022 with every workload installed", CleanupRiskLevel.Safe, UninstallRiskReason.Ordinary, 9L * 1024 * 1024 * 1024),
+                UninstallConfirmRow("Some Setup With Its Own Window", CleanupRiskLevel.Considered, UninstallRiskReason.Interactive, null, interactive: true),
+            };
+            for (var index = rows.Count; index < rowCount; index++)
+                rows.Add(UninstallConfirmRow($"Program number {index + 1}", CleanupRiskLevel.Safe, UninstallRiskReason.Ordinary, (index + 1) * 10L * 1024 * 1024));
+
+            var viewModel = new UninstallConfirmViewModel(rows, restorePointWanted: true);
+            var window = new UninstallConfirmWindow(viewModel);
+            var content = (FrameworkElement)window.Content;
+            result = WpfHarness.RenderWindow(window, $"uninstaller-confirm-{rowCount}-{language}-{theme}", 540, 560);
+
+            Assert.Equal(rowCount > UninstallConfirmViewModel.CollapsedRowCount, viewModel.HasMore);
+            foreach (var name in new[] { "ListCard", "ButtonRow", "ConfirmButton", "CancelButton", "SummaryLine", "RestorePointLine" })
+            {
+                var element = FindByName<FrameworkElement>(content, name);
+                Assert.NotNull(element);
+                Assert.True(element!.ActualWidth > 0 && element.ActualHeight > 0, $"{name} was not laid out");
+                var origin = element.TransformToAncestor(content).Transform(new Point(0, 0));
+                Assert.True(origin.X >= 0 && origin.X + element.ActualWidth <= content.ActualWidth + 0.5, $"{name} leaves the window horizontally");
+                Assert.True(origin.Y + element.ActualHeight <= content.ActualHeight + 0.5, $"{name} leaves the window vertically");
+            }
+
+            // Collapsed, the folded rows are not part of the picture.
+            Assert.False(window.MoreExpander.IsExpanded);
+        });
+
+        AssertRendered(result);
+    }
+
+    private static UninstallRowViewModel UninstallConfirmRow(string name, CleanupRiskLevel level, UninstallRiskReason reason, long? size, bool interactive = false)
+    {
+        var listing = UninstallerViewModelTests.Listing(name, level, reason, size: size);
+        if (interactive)
+            listing = listing with { Plan = new UninstallPlan { Method = UninstallMethod.Interactive, Executable = @"C:\Program Files\X\setup.exe", Elevated = true } };
+
+        return new UninstallRowViewModel(listing);
     }
 }

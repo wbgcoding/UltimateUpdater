@@ -65,7 +65,7 @@ public class UninstallDriverRowTests
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(
             DriverListing("oem3.inf", null), UninstallerViewModelTests.Listing("Program"));
         vm.SelectAllCommand.Execute(null);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         IReadOnlyList<InstalledProgramEntry>? scanned = null;
         backend.Leftovers = removed =>
         {

@@ -161,6 +161,24 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
+        Add(list, "uninstaller.confirm-few", UninstallerArea, "Uninstall confirmation with three programs, one of them Risky (acknowledge box) and one with its own window", s =>
+        {
+            var inventory = UninstallerInventory();
+            var rows = new[] { "7-Zip", "NVIDIA Graphics Driver 560.94", "Old Setup Suite" }
+                .Select(name => new UninstallRowViewModel(inventory.Single(listing => listing.Entry.Name == name)))
+                .ToList();
+            return Task.FromResult(new ReviewScene { Window = new UninstallConfirmWindow(new UninstallConfirmViewModel(rows, restorePointWanted: true)) });
+        });
+
+        Add(list, "uninstaller.confirm-many", UninstallerArea, "Uninstall confirmation with ten programs: six shown, the rest folded behind the expander, sizes partly unknown", s =>
+        {
+            var rows = UninstallerManyPrograms().Where(listing => listing.Risk.Selectable && listing.Plan.IsRunnable)
+                .Take(10)
+                .Select(listing => new UninstallRowViewModel(listing))
+                .ToList();
+            return Task.FromResult(new ReviewScene { Window = new UninstallConfirmWindow(new UninstallConfirmViewModel(rows, restorePointWanted: false)) });
+        });
+
         Add(list, "uninstaller.empty", UninstallerArea, "Uninstaller with nothing installed", s =>
         {
             var viewModel = s.NewUninstallerViewModel([], showUnavailable: false);
