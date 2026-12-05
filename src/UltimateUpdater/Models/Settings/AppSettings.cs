@@ -75,6 +75,9 @@ public sealed class AppSettings
     /// without any way to remove it). On by default; the window's filter switch sets it.</summary>
     public bool UninstallerHideUnavailable { get; set; } = true;
 
+    /// <summary>The uninstaller hides games (<see cref="UltimateUpdater.Services.Uninstall.InstalledProgramEntry.IsGame"/>). Off by default; the window's second filter switch sets it.</summary>
+    public bool UninstallerHideGames { get; set; }
+
     /// <summary>How many days may pass since the last cleanup (or since the app was set up, if
     /// none ever ran) before the main window's quiet reminder banner offers one.</summary>
     public int CleanupReminderDays { get; set; } = 90;

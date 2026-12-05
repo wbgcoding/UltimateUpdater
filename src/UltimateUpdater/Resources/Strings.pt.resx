@@ -2875,4 +2875,7 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Jogo: remover apaga os ficheiros instalados; os jogos guardados costumam ficar na nuvem ou na pasta do utilizador.</value>
   </data>
+  <data name="UninstallerHideGames" xml:space="preserve">
+    <value>Ocultar jogos ({0})</value>
+  </data>
 </root>

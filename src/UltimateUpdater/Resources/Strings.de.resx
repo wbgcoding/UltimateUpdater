@@ -2875,4 +2875,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Spiel: Entfernen löscht die installierten Dateien; Spielstände liegen meist in der Cloud oder im Benutzerordner.</value>
   </data>
+  <data name="UninstallerHideGames" xml:space="preserve">
+    <value>Spiele ausblenden ({0})</value>
+  </data>
 </root>

@@ -105,6 +105,12 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
+        Add(list, "uninstaller.hide-games", UninstallerArea, "Uninstaller with the games filter on: the game rows are gone, the chip counts them", s =>
+        {
+            var viewModel = s.NewUninstallerViewModel(UninstallerLookalikes(), showUnavailable: false, hideGames: true);
+            return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
+        });
+
         Add(list, "uninstaller.unavailable", UninstallerArea, "Uninstaller with the filter off: locked rows with their reason", s =>
         {
             var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: true);

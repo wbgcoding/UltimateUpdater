@@ -49,6 +49,8 @@ public partial class WindowLayoutTests
             UninstallerViewModelTests.Listing("NVIDIA Graphics Driver 581.29", CleanupRiskLevel.Risky, UninstallRiskReason.Driver, kind: UninstallEntryKind.Driver, publisher: "NVIDIA"),
             UninstallerViewModelTests.Listing("KB5063878", CleanupRiskLevel.Risky, UninstallRiskReason.Update, kind: UninstallEntryKind.WindowsUpdate),
         };
+        var game = UninstallerViewModelTests.Listing("Apex Legends", CleanupRiskLevel.Safe, UninstallRiskReason.Game, size: 61L * 1024 * 1024 * 1024, publisher: "Electronic Arts");
+        listings.Add(game with { Entry = game.Entry with { IsGame = true } });
 
         var viewModel = new UninstallerViewModel(new StaticUninstallerBackend(listings), new LoggingService());
         viewModel.LoadAsync().GetAwaiter().GetResult();
@@ -59,7 +61,7 @@ public partial class WindowLayoutTests
 
     private static void AssertUninstallerLaidOut(FrameworkElement content, UninstallerWindow window)
     {
-        foreach (var name in new[] { "UninstallButton", "SearchBox" })
+        foreach (var name in new[] { "UninstallButton", "SearchBox", "HideUnavailableBox", "HideGamesBox", "RefreshButton" })
         {
             var element = FindByName<FrameworkElement>(content, name);
             Assert.NotNull(element);
@@ -68,6 +70,14 @@ public partial class WindowLayoutTests
             Assert.True(origin.X >= 0 && origin.X + element.ActualWidth <= content.ActualWidth + 0.5, $"{name} leaves the window horizontally");
             Assert.True(origin.Y >= 0 && origin.Y + element.ActualHeight <= content.ActualHeight + 0.5, $"{name} leaves the window vertically");
         }
+
+        // The toolbar's two filter chips and the reload button sit side by side without touching.
+        var chips = new[] { "SearchBox", "HideUnavailableBox", "HideGamesBox", "RefreshButton" }
+            .Select(name => FindByName<FrameworkElement>(content, name)!)
+            .Select(element => (Left: element.TransformToAncestor(content).Transform(new Point(0, 0)).X, Right: element.TransformToAncestor(content).Transform(new Point(0, 0)).X + element.ActualWidth))
+            .ToList();
+        for (var i = 1; i < chips.Count; i++)
+            Assert.True(chips[i - 1].Right <= chips[i].Left + 0.5, $"toolbar item {i} overlaps the one before it");
     }
 
     [Theory]

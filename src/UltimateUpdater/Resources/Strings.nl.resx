@@ -2875,4 +2875,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Spel: bij verwijderen worden de geïnstalleerde bestanden gewist; opgeslagen spellen staan meestal in de cloud of in je gebruikersmap.</value>
   </data>
+  <data name="UninstallerHideGames" xml:space="preserve">
+    <value>Spellen verbergen ({0})</value>
+  </data>
 </root>

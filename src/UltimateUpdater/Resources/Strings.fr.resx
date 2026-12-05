@@ -2875,4 +2875,7 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Jeu : la désinstallation supprime les fichiers installés ; les sauvegardes restent en général dans le cloud ou dans votre dossier utilisateur.</value>
   </data>
+  <data name="UninstallerHideGames" xml:space="preserve">
+    <value>Masquer les jeux ({0})</value>
+  </data>
 </root>

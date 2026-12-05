@@ -2875,4 +2875,7 @@ Esto no se puede deshacer.</value>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Juego: al quitarlo se borran los archivos instalados; las partidas guardadas suelen quedar en la nube o en tu carpeta de usuario.</value>
   </data>
+  <data name="UninstallerHideGames" xml:space="preserve">
+    <value>Ocultar juegos ({0})</value>
+  </data>
 </root>

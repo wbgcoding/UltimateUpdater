@@ -105,10 +105,12 @@ internal sealed class ReviewSession : IDisposable
         IReadOnlyList<UninstallListing> listings,
         bool showUnavailable,
         Func<IReadOnlyList<InstalledProgramEntry>, CancellationToken, IReadOnlyDictionary<string, DateTime>>? usageReader = null,
-        UninstallSection tab = UninstallSection.Programs)
+        UninstallSection tab = UninstallSection.Programs,
+        bool hideGames = false)
     {
         var viewModel = new UninstallerViewModel(new ReviewUninstallerBackend(listings), Logging) { UsageReader = usageReader };
         viewModel.HideUnavailable = !showUnavailable;
+        viewModel.HideGames = hideGames;
         ReviewPump.Wait(viewModel.LoadAsync());
         ReviewPump.Wait(viewModel.SuggestionsReady);
         if (viewModel.Sections.FirstOrDefault(section => section.Kind == tab && section.IsVisible) is { } picked)

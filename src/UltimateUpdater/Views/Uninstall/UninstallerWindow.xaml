@@ -308,6 +308,7 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <ui:TextBox x:Name="SearchBox" Grid.Column="0" MinWidth="260"
                         PlaceholderText="{Binding Loc[UninstallerSearchPlaceholder]}"
@@ -317,7 +318,10 @@
             <CheckBox x:Name="HideUnavailableBox" Grid.Column="2" VerticalAlignment="Center" Margin="16,0,0,0"
                       IsChecked="{Binding HideUnavailable}" Content="{Binding HideUnavailableText}"
                       AutomationProperties.Name="{Binding HideUnavailableText}"/>
-            <ui:Button x:Name="RefreshButton" Grid.Column="3" Command="{Binding ReloadCommand}" Appearance="Secondary" Margin="16,0,0,0"
+            <CheckBox x:Name="HideGamesBox" Grid.Column="3" VerticalAlignment="Center" Margin="16,0,0,0"
+                      IsChecked="{Binding HideGames}" Content="{Binding HideGamesText}"
+                      AutomationProperties.Name="{Binding HideGamesText}"/>
+            <ui:Button x:Name="RefreshButton" Grid.Column="4" Command="{Binding ReloadCommand}" Appearance="Secondary" Margin="16,0,0,0"
                        Icon="{ui:SymbolIcon ArrowClockwise24}" Content="{Binding Loc[UninstallerRefresh]}"
                        ToolTip="{Binding Loc[UninstallerRefreshTip]}" AutomationProperties.Name="{Binding Loc[UninstallerRefresh]}"/>
         </Grid>

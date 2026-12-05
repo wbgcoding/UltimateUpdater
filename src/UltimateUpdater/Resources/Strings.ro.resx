@@ -2875,4 +2875,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Joc: eliminarea șterge fișierele instalate; salvările rămân de obicei în cloud sau în folderul utilizatorului.</value>
   </data>
+  <data name="UninstallerHideGames" xml:space="preserve">
+    <value>Ascunde jocurile ({0})</value>
+  </data>
 </root>

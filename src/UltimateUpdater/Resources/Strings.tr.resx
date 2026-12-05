@@ -2875,4 +2875,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Oyun: Kaldırmak yüklü dosyaları siler; kayıtlar genellikle bulutta veya kullanıcı klasörünüzde kalır.</value>
   </data>
+  <data name="UninstallerHideGames" xml:space="preserve">
+    <value>Oyunları gizle ({0})</value>
+  </data>
 </root>

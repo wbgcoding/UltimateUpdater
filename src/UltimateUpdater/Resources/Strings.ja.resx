@@ -2875,4 +2875,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>ゲーム: 削除するとインストールされたファイルが消えます。セーブデータは通常、クラウドまたはユーザー フォルダーに残ります。</value>
   </data>
+  <data name="UninstallerHideGames" xml:space="preserve">
+    <value>ゲームを非表示 ({0})</value>
+  </data>
 </root>

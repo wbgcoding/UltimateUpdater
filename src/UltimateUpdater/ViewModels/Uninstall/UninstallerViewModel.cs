@@ -128,6 +128,41 @@ public sealed partial class UninstallerViewModel : ObservableObject
         }
     }
 
+    private bool _hideGamesLocal;
+
+    /// <summary>
+    /// Hides the games (launcher entries and Store games). Off by default; kept in the settings. A game that is ticked or part
+    /// of a run stays visible either way.
+    /// </summary>
+    public bool HideGames
+    {
+        get => Settings?.Current.UninstallerHideGames ?? _hideGamesLocal;
+        set
+        {
+            if (HideGames == value)
+                return;
+
+            if (Settings is { } settings)
+            {
+                settings.Current.UninstallerHideGames = value;
+                settings.SaveDeferred();
+            }
+            else
+            {
+                _hideGamesLocal = value;
+            }
+
+            OnPropertyChanged();
+            Refresh();
+        }
+    }
+
+    /// <summary>The games filter's label, with the number of games of the active tab that match the search.</summary>
+    public string HideGamesText => string.Format(Loc["UninstallerHideGames"], GamesInActiveTab);
+
+    /// <summary>Games of the active tab that match the search, shown or not.</summary>
+    private int GamesInActiveTab { get; set; }
+
     /// <summary>How many rows of the active tab match the search but stay hidden because they cannot be removed.</summary>
     public int HiddenUnavailableCount { get; private set; }
 
@@ -415,9 +450,10 @@ public sealed partial class UninstallerViewModel : ObservableObject
         _ => UninstallSection.Programs,
     };
 
-    /// <summary>Whether the filter keeps the row out: it cannot be removed and is not part of a run.</summary>
+    /// <summary>Whether a filter keeps the row out: it cannot be removed (and is not part of a run), or it is a game that is neither ticked nor part of a run.</summary>
     private bool FilteredOut(UninstallRowViewModel row) =>
-        HideUnavailable && !row.Selectable && row.State == UninstallRowState.Idle;
+        (HideUnavailable && !row.Selectable && row.State == UninstallRowState.Idle)
+        || (HideGames && row.Entry.IsGame && !row.IsSelected && row.State == UninstallRowState.Idle);
 
     /// <summary>Applies the search, the filter and the sort to every tab, and moves off a tab that no longer has entries.</summary>
     internal void Refresh()
@@ -445,7 +481,8 @@ public sealed partial class UninstallerViewModel : ObservableObject
     {
         var inTab = _matching.Where(row => SectionOf(row) == ActiveSection.Kind).ToList();
         UnavailableInActiveTab = inTab.Count(row => !row.Selectable && row.State == UninstallRowState.Idle);
-        HiddenUnavailableCount = inTab.Count(FilteredOut);
+        GamesInActiveTab = inTab.Count(row => row.Entry.IsGame);
+        HiddenUnavailableCount = HideUnavailable ? UnavailableInActiveTab : 0;
     }
 
     private void RaiseTableState()
@@ -461,6 +498,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         OnPropertyChanged(nameof(HasOtherMatches));
         OnPropertyChanged(nameof(HiddenUnavailableCount));
         OnPropertyChanged(nameof(HideUnavailableText));
+        OnPropertyChanged(nameof(HideGamesText));
         OnPropertyChanged(nameof(HeaderCheckState));
         OnPropertyChanged(nameof(ShowsSuggestions));
     }
