@@ -175,6 +175,7 @@ internal static class ProgramUninstallWorker
         // A driver package is not a registry entry: it takes its own checks (fresh inventory, export, pnputil).
         if (job?.Method == nameof(UninstallMethod.Driver))
         {
+            logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallAccepted(UninstallEntryKind.Driver, job.Key ?? string.Empty, job.Method));
             await RunDriverAsync(job, writer, jobId, logging, driverInventory, cancellationToken);
             return;
         }
@@ -182,6 +183,7 @@ internal static class ProgramUninstallWorker
         // A Windows update is a DISM package, not a registry entry: the removal is checked and planned by the worker itself.
         if (job?.Method == nameof(UninstallMethod.WindowsUpdate))
         {
+            logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallAccepted(UninstallEntryKind.WindowsUpdate, job.Key ?? string.Empty, job.Method));
             await RunUpdateAsync(job, writer, jobId, logging, cancellationToken);
             return;
         }
@@ -201,7 +203,7 @@ internal static class ProgramUninstallWorker
         }
 
         // Names the program next to the generic "job accepted" line: the log otherwise says an uninstall ran, not which.
-        logging.Info($"Elevated uninstall start {plan.Method}: {decision.Name}");
+        logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallAccepted(UninstallEntryKind.Program, decision.Name ?? string.Empty, plan.Method.ToString()));
         Send(writer, jobId, new InstallProgressMessage
         {
             Type = "progress", SourceId = "program", ItemId = job!.Key, Status = plan.Method.ToString(),

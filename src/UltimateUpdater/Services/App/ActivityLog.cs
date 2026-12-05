@@ -49,6 +49,10 @@ public static class ActivityLog
     public static string UninstallStarted(UninstallEntryKind kind, string name, bool elevated) =>
         $"start {kind.ToString().ToLowerInvariant()}:{Clean(name)}{(elevated ? " admin" : string.Empty)}";
 
+    /// <summary>The elevated worker's side of a start: the same kind and name, and the method it planned.</summary>
+    public static string UninstallAccepted(UninstallEntryKind kind, string name, string? method) =>
+        $"accepted {kind.ToString().ToLowerInvariant()}:{Clean(name)}{Suffix(method)}";
+
     public static string UninstallSucceeded(string name, TimeSpan? duration) =>
         $"ok {Clean(name)}{Took(duration)}";
 

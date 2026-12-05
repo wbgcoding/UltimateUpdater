@@ -1,4 +1,7 @@
 using System.IO;
+using System.Text;
+using System.Text.Json;
+using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Tests;
@@ -252,6 +255,35 @@ public class ProgramUninstallWorkerTests
 
         Assert.Null(decision.Plan);
         Assert.NotNull(decision.Refusal);
+    }
+
+    private sealed class NoDrivers : IDriverInventoryProvider
+    {
+        public IReadOnlyList<DriverDeviceInfo> GatherDevices(CancellationToken cancellationToken) => [];
+
+        public IReadOnlyList<DriverPackageInfo> GatherPackages(CancellationToken cancellationToken, Func<string, bool>? measure = null) => [];
+    }
+
+    [Fact]
+    public async Task The_worker_names_the_program_and_its_kind_in_the_uninstall_log_category()
+    {
+        var lines = new List<string>();
+        using var stream = new MemoryStream();
+        using var writer = new StreamWriter(stream, new UTF8Encoding(false), 1024, leaveOpen: true) { AutoFlush = true };
+        var job = new UninstallProgramJob { Key = "oem42.inf", Method = nameof(UninstallMethod.Driver) };
+        var payload = JsonSerializer.SerializeToElement(job, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+
+        await ProgramUninstallWorker.RunJobAsync(payload, writer, "job1", new LoggingService(lines.Add), CancellationToken.None, driverInventory: new NoDrivers());
+
+        var line = Assert.Single(lines, text => text.Contains("accepted"));
+        Assert.Contains("uninst", line);
+        Assert.Contains("accepted driver:oem42.inf", line);
+    }
+
+    [Fact]
+    public void The_accepted_line_carries_kind_name_and_method()
+    {
+        Assert.Equal("accepted program:Acme Tool QuietString", UltimateUpdater.Services.App.ActivityLog.UninstallAccepted(UninstallEntryKind.Program, "Acme Tool", "QuietString"));
     }
 
     [Fact]
