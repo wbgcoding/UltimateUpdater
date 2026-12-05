@@ -185,4 +185,40 @@ public class UninstallerRunFlowTests
 
         Assert.Contains(nameof(UninstallerViewModel.SummaryText), raised);
     }
+
+    [Fact]
+    public async Task Ticking_changes_nothing_while_the_leftover_scan_or_removal_is_working()
+    {
+        var (vm, backend) = await LoadedAsync(Listing("Gone"), Listing("Other"));
+        var scanTicked = new List<bool>();
+        var removeTicked = new List<bool>();
+        backend.Leftovers = removed =>
+        {
+            Assert.True(vm.IsScanningLeftovers);
+            vm.ClickRow(Row(vm, "Other"), vm.ActiveSection.Rows, extendRange: false);
+            vm.SelectAllCommand.Execute(null);
+            scanTicked.Add(Row(vm, "Other").IsSelected);
+            return [new UninstallLeftoverGroup(removed[0], [new LeftoverItem(
+                LeftoverKind.Folder, LeftoverLane.User, @"C:\x\Gone", "Gone", true, 10)])];
+        };
+        backend.RemoveLeftovers = groups =>
+        {
+            Assert.True(vm.IsRemovingLeftovers);
+            vm.ClickRow(Row(vm, "Other"), vm.ActiveSection.Rows, extendRange: false);
+            removeTicked.Add(Row(vm, "Other").IsSelected);
+            return Task.FromResult(new UninstallLeftoverResult(1, 0, 10));
+        };
+        backend.Gone = entry => entry.Name == "Gone";
+        vm.Confirm = (_, _, _) => true;
+        Row(vm, "Gone").IsSelected = true;
+
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+        await vm.RemoveLeftoversCommand.ExecuteAsync(null);
+
+        Assert.Equal([false], scanTicked);
+        Assert.Equal([false], removeTicked);
+
+        vm.ClickRow(Row(vm, "Other"), vm.ActiveSection.Rows, extendRange: false);
+        Assert.True(Row(vm, "Other").IsSelected);
+    }
 }

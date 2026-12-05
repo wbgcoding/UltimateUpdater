@@ -67,7 +67,7 @@ public sealed partial class UninstallerViewModel
     }
 
     /// <summary>Whether the header box can do anything: the tab shows a row a bulk tick may take, or a ticked one.</summary>
-    public bool CanUseHeaderCheck => !IsRunning && ActiveSection.Rows.Any(row => row.IsSelected || (row.Selectable && !row.IsRisky));
+    public bool CanUseHeaderCheck => !IsBusy && ActiveSection.Rows.Any(row => row.IsSelected || (row.Selectable && !row.IsRisky));
 
     private void OnRowSelectionChanged(UninstallRowViewModel row)
     {
@@ -118,7 +118,7 @@ public sealed partial class UninstallerViewModel
     [RelayCommand]
     private void SelectAll()
     {
-        if (IsRunning)
+        if (IsBusy)
             return;
 
         SelectionNote = string.Empty;
@@ -134,7 +134,7 @@ public sealed partial class UninstallerViewModel
     [RelayCommand]
     private void ClearSelection()
     {
-        if (IsRunning)
+        if (IsBusy)
             return;
 
         SelectionNote = string.Empty;
@@ -144,7 +144,7 @@ public sealed partial class UninstallerViewModel
     /// <summary>Shift+click: ticks the non-Risky, selectable rows from <paramref name="anchor"/> to <paramref name="target"/> in the order <paramref name="shown"/> lists them.</summary>
     public void SelectRange(IReadOnlyList<UninstallRowViewModel> shown, UninstallRowViewModel anchor, UninstallRowViewModel target)
     {
-        if (IsRunning)
+        if (IsBusy)
             return;
 
         var list = shown.ToList();
@@ -160,7 +160,7 @@ public sealed partial class UninstallerViewModel
     /// <summary>Space on the focused row: toggles it like its own click (a Risky row included).</summary>
     public void ToggleRows(IReadOnlyList<UninstallRowViewModel> rows)
     {
-        if (IsRunning || rows.Count == 0)
+        if (IsBusy || rows.Count == 0)
             return;
 
         SelectionNote = string.Empty;
@@ -187,7 +187,7 @@ public sealed partial class UninstallerViewModel
     /// </summary>
     public void ClickRow(UninstallRowViewModel row, IReadOnlyList<UninstallRowViewModel> shown, bool extendRange)
     {
-        if (IsRunning || !row.Selectable)
+        if (IsBusy || !row.Selectable)
             return;
 
         SelectionNote = string.Empty;
