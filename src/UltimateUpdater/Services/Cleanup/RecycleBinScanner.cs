@@ -74,11 +74,29 @@ public static class RecycleBinScanner
             if (!Directory.Exists(folder))
                 return true;
 
-            foreach (var indexPath in Directory.EnumerateFiles(folder, "$I*", SearchOption.TopDirectoryOnly))
+            // One listing of the whole folder tells every index file's size and which content twins exist: a
+            // stat per index file and per twin is what made a bin of a few hundred thousand items take minutes.
+            var indexFiles = new List<(string Name, long Length)>();
+            var contentNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (name, length, isDirectory) in ListEntries(folder))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (name[1] is 'I' or 'i')
+                {
+                    if (!isDirectory)
+                        indexFiles.Add((name, length));
+                }
+                else
+                {
+                    contentNames.Add(name[2..]);
+                }
+            }
+
+            foreach (var (name, length) in indexFiles)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
-                switch (TryReadItem(indexPath, out var item))
+                switch (TryReadItem(Path.Combine(folder, name), length, contentNames.Contains(name[2..]), out var item))
                 {
                     case IndexRead.Read:
                         found.Add(item!);
@@ -110,27 +128,40 @@ public static class RecycleBinScanner
         Unreadable,
     }
 
-    private static IndexRead TryReadItem(string indexPath, out RecycleBinItem? item)
+    /// <summary>The <c>$I…</c> and <c>$R…</c> entries of the bin folder with the size and kind the directory
+    /// listing already carries, hidden and system entries included (the bin's own are both).</summary>
+    private static IEnumerable<(string Name, long Length, bool IsDirectory)> ListEntries(string folder) =>
+        new System.IO.Enumeration.FileSystemEnumerable<(string Name, long Length, bool IsDirectory)>(
+            folder,
+            (ref System.IO.Enumeration.FileSystemEntry entry) => (entry.FileName.ToString(), entry.Length, entry.IsDirectory),
+            new EnumerationOptions { AttributesToSkip = 0, IgnoreInaccessible = false, RecurseSubdirectories = false })
+        {
+            ShouldIncludePredicate = (ref System.IO.Enumeration.FileSystemEntry entry) =>
+                entry.FileName.Length >= 2 && entry.FileName[0] == '$' && entry.FileName[1] is 'I' or 'i' or 'R' or 'r',
+        };
+
+    private static IndexRead TryReadItem(string indexPath, long length, bool hasContent, out RecycleBinItem? item)
     {
         item = null;
         try
         {
-            var info = new FileInfo(indexPath);
-            if (!info.Exists)
-                return IndexRead.Orphan;
-
-            if (info.Length is 0 or > MaxIndexFileBytes)
+            if (length is 0 or > MaxIndexFileBytes)
                 return IndexRead.Unreadable;
 
             if (!RecycleBinIndexParser.TryParse(File.ReadAllBytes(indexPath), out var parsed) || parsed is null)
                 return IndexRead.Unreadable;
 
             var contentPath = ContentPathFor(indexPath);
-            if (contentPath is null || !(File.Exists(contentPath) || Directory.Exists(contentPath)))
+            if (contentPath is null || !hasContent)
                 return IndexRead.Orphan;
 
             item = new RecycleBinItem(contentPath, indexPath, parsed.OriginalPath, parsed.SizeBytes, parsed.DeletedAt);
             return IndexRead.Read;
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            // Gone since it was listed: nothing real is hidden behind it.
+            return IndexRead.Orphan;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
         {
