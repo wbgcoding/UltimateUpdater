@@ -28,11 +28,9 @@ public class RecycleBinScannerTests
         {
             Assert.True(RecycleBinDeleter.DeleteToRecycleBin(file, new LoggingService()));
 
-            var root = Path.GetPathRoot(Path.GetFullPath(file))!;
-            Assert.True(RecycleBinScanner.TryEnumerate(root, ownSid, CancellationToken.None, out var items));
-
-            var found = items.FirstOrDefault(i => string.Equals(i.OriginalPath, file, StringComparison.OrdinalIgnoreCase));
-            Assert.NotNull(found);
+            // Only the recently written index files of the real bin are read (the bin may hold tens of thousands);
+            // the whole-folder enumeration is proven on fake bins in RecycleBinSkippedIndexTests.
+            var found = Assert.Single(RecycledItemCleanup.Find(file));
 
             Assert.Equal(expectedSize, found.SizeBytes);
             Assert.True(found.DeletedAt >= recycledAt.AddMinutes(-5), $"deleted at {found.DeletedAt}");

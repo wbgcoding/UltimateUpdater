@@ -918,7 +918,17 @@ public class CleanupServiceTests : IDisposable
             "recycle-bin", "x", "y", CleanupKind.RecycleBin, DefaultEnabled: false,
             RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "x");
 
-        var result = await new CleanupService(_logging).ScanAsync(target, CancellationToken.None);
+        // The one live run: the real drives for this scan only, the empty default back right after it.
+        CleanupScanResult result;
+        CleanupService.RecycleBinDriveRootsOverride = null;
+        try
+        {
+            result = await new CleanupService(_logging).ScanAsync(target, CancellationToken.None);
+        }
+        finally
+        {
+            CleanupService.RecycleBinDriveRootsOverride = RecycleBinIsolation.NoDrives;
+        }
 
         Assert.True(result.Bytes >= 0);
         Assert.True(result.Files >= 0);
@@ -996,7 +1006,7 @@ public class CleanupServiceTests : IDisposable
             }
             finally
             {
-                CleanupService.RecycleBinDriveRootsOverride = null;
+                CleanupService.RecycleBinDriveRootsOverride = RecycleBinIsolation.NoDrives;
             }
         }
         finally
@@ -1043,7 +1053,7 @@ public class CleanupServiceTests : IDisposable
             }
             finally
             {
-                CleanupService.RecycleBinDriveRootsOverride = null;
+                CleanupService.RecycleBinDriveRootsOverride = RecycleBinIsolation.NoDrives;
             }
         }
         finally
@@ -1075,7 +1085,7 @@ public class CleanupServiceTests : IDisposable
         }
         finally
         {
-            CleanupService.RecycleBinDriveRootsOverride = null;
+            CleanupService.RecycleBinDriveRootsOverride = RecycleBinIsolation.NoDrives;
         }
     }
 

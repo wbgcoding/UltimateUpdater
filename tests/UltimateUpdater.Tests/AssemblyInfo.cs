@@ -94,3 +94,19 @@ internal static class ElevationGuardInitializer
         ElevationService.BlockRealLaunchForTests = true;
     }
 }
+
+/// <summary>
+/// No test reads the host's real recycle bin by accident: the bin's drive list is empty by default, so a view
+/// model or catalog scan built in a test finds no bin instead of walking tens of thousands of real index files
+/// in the background (several of those side by side stalled the suite for minutes). It also keeps every
+/// test away from emptying the real bin, which refuses while the override is set. A test that points the
+/// scan at a fake root sets its own list and puts <see cref="NoDrives"/> back afterwards; the one allowlisted
+/// live run clears it for its own scan only.
+/// </summary>
+internal static class RecycleBinIsolation
+{
+    internal static readonly IReadOnlyList<(string Root, string Label)> NoDrives = [];
+
+    [System.Runtime.CompilerServices.ModuleInitializer]
+    internal static void Register() => UltimateUpdater.Services.Cleanup.CleanupService.RecycleBinDriveRootsOverride = NoDrives;
+}

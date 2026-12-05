@@ -12,20 +12,52 @@ internal static class RecycledItemCleanup
 {
     private const string OwnNamePrefix = "wu-recyclebin-";
 
-    /// <summary>The bin entries standing for exactly <paramref name="originalPath"/>.</summary>
+    /// <summary>How far back an index file may have been written to belong to a test of this run.</summary>
+    private static readonly TimeSpan RecentWindow = TimeSpan.FromHours(1);
+
+    /// <summary>
+    /// The bin entries standing for exactly <paramref name="originalPath"/>. Only index files written within the
+    /// last hour are read: a test's own item was recycled seconds ago, and reading every index of a real bin with
+    /// tens of thousands of items took minutes under load and stalled the suite.
+    /// </summary>
     public static IReadOnlyList<RecycleBinItem> Find(string originalPath)
     {
         var sid = RecycleBinScanner.TryGetOwnSid();
         var root = Path.GetPathRoot(Path.GetFullPath(originalPath));
-        if (sid is null || string.IsNullOrEmpty(root)
-            || !RecycleBinScanner.TryEnumerate(root, sid, CancellationToken.None, out var items))
-        {
+        if (sid is null || string.IsNullOrEmpty(root))
             return [];
+
+        var folder = new DirectoryInfo(RecycleBinScanner.OwnBinFolder(root, sid));
+        if (!folder.Exists)
+            return [];
+
+        var since = DateTime.UtcNow - RecentWindow;
+        var options = new EnumerationOptions { AttributesToSkip = 0, IgnoreInaccessible = true };
+        var found = new List<RecycleBinItem>();
+        foreach (var index in folder.EnumerateFiles("$I*", options))
+        {
+            if (index.LastWriteTimeUtc < since)
+                continue;
+
+            try
+            {
+                if (!RecycleBinIndexParser.TryParse(File.ReadAllBytes(index.FullName), out var entry) || entry is null
+                    || !string.Equals(entry.OriginalPath, originalPath, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                var content = RecycleBinScanner.ContentPathFor(index.FullName);
+                if (content is not null && (File.Exists(content) || Directory.Exists(content)))
+                    found.Add(new RecycleBinItem(content, index.FullName, entry.OriginalPath, entry.SizeBytes, entry.DeletedAt));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Gone or locked since the listing: not one of ours to find.
+            }
         }
 
-        return items
-            .Where(i => string.Equals(i.OriginalPath, originalPath, StringComparison.OrdinalIgnoreCase))
-            .ToList();
+        return found;
     }
 
     /// <summary>Deletes the content and index of every bin entry for <paramref name="originalPath"/>, nothing else.</summary>
