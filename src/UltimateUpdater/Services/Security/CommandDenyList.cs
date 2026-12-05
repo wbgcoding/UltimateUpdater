@@ -80,6 +80,68 @@ public static class CommandDenyList
         return false;
     }
 
+    /// <summary>
+    /// The extra check for a command an elevated process is about to start: a PowerShell host handed an
+    /// encoded command (-EncodedCommand or any prefix PowerShell accepts for it, also behind "cmd /c") is
+    /// refused, because its base64 body hides the script from <see cref="IsDenied"/>. The app itself never
+    /// passes one; only a third-party uninstall string could, and that one then fails with this reason.
+    /// </summary>
+    public static bool IsDeniedWhenElevated(string fileName, IReadOnlyList<string> arguments, out string reason)
+    {
+        var tokens = new List<string> { fileName };
+        foreach (var argument in arguments)
+            tokens.AddRange(argument.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
+        var afterPowerShell = false;
+        foreach (var token in tokens)
+        {
+            if (!afterPowerShell)
+            {
+                afterPowerShell = IsPowerShellHost(NormalizedStem(token.Replace("^", string.Empty)));
+                continue;
+            }
+
+            var name = SwitchName(token);
+            if (name is null)
+                continue;
+
+            if (name == "ec" || "encodedcommand".StartsWith(name, StringComparison.Ordinal))
+            {
+                reason = "an elevated PowerShell command with an encoded script is refused.";
+                return true;
+            }
+
+            // Everything after -Command / -File belongs to the script, whose own parameters (Select-String -e)
+            // are not the host's.
+            if ("command".StartsWith(name, StringComparison.Ordinal) || "file".StartsWith(name, StringComparison.Ordinal)
+                || name is "cwa" or "commandwithargs")
+                afterPowerShell = false;
+        }
+
+        reason = string.Empty;
+        return false;
+    }
+
+    /// <summary>A host parameter's name, lower case, without its "-", "--" or "/" and a value glued on with
+    /// ":"; null for a token that is no parameter. PowerShell binds any unambiguous prefix ("-e" alone
+    /// already means -EncodedCommand, "-ec" is its alias), so the caller matches prefixes.</summary>
+    private static string? SwitchName(string token)
+    {
+        var name = token.Trim('"', '\'').Replace("^", string.Empty);
+        if (name.StartsWith("--", StringComparison.Ordinal))
+            name = name[2..];
+        else if (name.StartsWith('-') || name.StartsWith('/'))
+            name = name[1..];
+        else
+            return null;
+
+        var colon = name.IndexOf(':');
+        if (colon >= 0)
+            name = name[..colon];
+
+        return name.Length == 0 ? null : name.ToLowerInvariant();
+    }
+
     private static bool IsPowerShellHost(string stem) =>
         PowerShellHosts.Contains(stem, StringComparer.OrdinalIgnoreCase);
 

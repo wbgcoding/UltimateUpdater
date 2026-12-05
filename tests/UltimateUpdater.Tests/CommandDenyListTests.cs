@@ -169,4 +169,33 @@ public class CommandDenyListTests
     {
         Assert.False(CommandDenyList.IsDenied(executable, argumentLine.Split(' '), out _));
     }
+
+    [Theory]
+    [InlineData("powershell.exe", "-NoProfile -EncodedCommand SQBFAFgA")]
+    [InlineData("pwsh", "-enc SQBFAFgA")]
+    [InlineData("powershell", "-e SQBFAFgA")]
+    [InlineData("powershell", "-ec SQBFAFgA")]
+    [InlineData("powershell", "/Enc SQBFAFgA")]
+    [InlineData("pwsh.exe", "--encodedcommand SQBFAFgA")]
+    [InlineData("powershell", "-encodedcommand:SQBFAFgA")]
+    [InlineData(@"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe", "-noni -EnCo SQBFAFgA")]
+    [InlineData("cmd.exe", "/c powershell -enc SQBFAFgA")]
+    [InlineData("cmd.exe", "/c \"pow^ershell.exe\" -e^nc SQBFAFgA")]
+    public void An_elevated_powershell_with_an_encoded_script_is_refused(string executable, string argumentLine)
+    {
+        Assert.True(CommandDenyList.IsDeniedWhenElevated(executable, [argumentLine], out var reason));
+        Assert.Contains("encoded", reason, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Theory]
+    [InlineData("powershell.exe", "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command Get-Package")]
+    [InlineData("powershell", "-ep Bypass -ex Bypass -File C:\\x.ps1")]
+    [InlineData("powershell", "-Command Select-String -e foo -Encoding utf8")]
+    [InlineData("powershell", "-File script.ps1 -enc whatever")]
+    [InlineData("winget.exe", "upgrade --id Some.App -e")]
+    [InlineData("cmd.exe", "/c echo -enc")]
+    public void Ordinary_elevated_commands_are_not_refused(string executable, string argumentLine)
+    {
+        Assert.False(CommandDenyList.IsDeniedWhenElevated(executable, [argumentLine], out _));
+    }
 }

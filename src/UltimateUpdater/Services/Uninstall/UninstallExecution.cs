@@ -55,6 +55,9 @@ internal static class UninstallExecution
         if (CommandDenyList.IsDenied(plan.Executable, plan.Arguments, out var reason))
             throw new DeniedCommandException(reason);
 
+        if (elevated && CommandDenyList.IsDeniedWhenElevated(plan.Executable, plan.Arguments, out var elevatedReason))
+            throw new DeniedCommandException(elevatedReason);
+
         using var executable = ProcessRunner.ResolveUninstaller(plan.Executable, elevated);
         var result = await RunCommandAsync(
             executable, plan.Arguments, timeout, elevated, environment, onOutput, cancellationToken, stopWhenIdle,

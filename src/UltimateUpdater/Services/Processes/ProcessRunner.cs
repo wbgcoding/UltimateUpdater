@@ -146,6 +146,8 @@ public static class ProcessRunner
 
         // The untrusted-binary gate below keys off IsElevatedWorkerProcess, never IsElevated.
         var elevated = ElevationService.IsElevatedWorkerProcess;
+        if (elevated && Security.CommandDenyList.IsDeniedWhenElevated(fileName, arguments, out var elevatedReason))
+            throw new Security.DeniedCommandException(elevatedReason);
 
         // Any elevated process builds its environment from places the unelevated user can write, so the
         // child scrub applies to an app started with "Run as administrator" as well, not only to the worker.
