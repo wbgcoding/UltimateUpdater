@@ -204,9 +204,9 @@ public sealed class UninstallRunner
         {
             return new UninstallEntryResult(entry, UninstallOutcome.Failed, _lookup("UninstallCancelled"));
         }
-        catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException
-                                       or System.ComponentModel.Win32Exception or TimeoutException)
+        catch (Exception ex)
         {
+            // Any other exception ends this entry only: it must not fault Task.WhenAll and strand the rest of the lane.
             return new UninstallEntryResult(entry, UninstallOutcome.Failed, _lookup("UninstallCouldNotStart"), ex.Message);
         }
 
@@ -224,8 +224,9 @@ public sealed class UninstallRunner
         {
             gone = await _isGone(entry, hardToken);
         }
-        catch (OperationCanceledException)
+        catch (Exception)
         {
+            // A cancel, or a check that failed: the entry is not known to be gone.
             gone = false;
         }
 
@@ -256,8 +257,9 @@ public sealed class UninstallRunner
                     return true;
             }
         }
-        catch (OperationCanceledException)
+        catch (Exception)
         {
+            // A cancel or an unreadable list: the wait ends as "not gone".
         }
 
         return false;

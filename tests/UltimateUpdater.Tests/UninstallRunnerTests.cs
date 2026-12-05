@@ -133,6 +133,26 @@ public class UninstallRunnerTests
     }
 
     [Fact]
+    public async Task An_unexpected_exception_ends_only_its_own_entry()
+    {
+        var h = new Harness();
+        foreach (var n in new[] { "A", "B", "C" })
+            h.Add(n, MachinePlan());
+        h.Machine.Handler = (entry, _) => entry.Name == "A"
+            ? throw new FormatException("bad value")
+            : Task.FromResult(new UninstallExecutionResult(0));
+
+        var results = await h.RunAsync(null, default, "A", "B", "C");
+
+        Assert.Equal(["A", "B", "C"], h.Machine.Started);
+        Assert.Equal(3, results.Count);
+        Assert.Equal(UninstallOutcome.Failed, results[0].Outcome);
+        Assert.Equal("bad value", results[0].Detail);
+        Assert.Equal(UninstallOutcome.Removed, results[1].Outcome);
+        Assert.Equal(UninstallOutcome.Removed, results[2].Outcome);
+    }
+
+    [Fact]
     public async Task User_setups_run_one_after_the_other()
     {
         var h = new Harness();
