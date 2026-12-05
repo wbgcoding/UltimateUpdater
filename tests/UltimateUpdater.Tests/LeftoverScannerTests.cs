@@ -152,6 +152,42 @@ public sealed class LeftoverScannerTests
     }
 
     [Fact]
+    public void An_install_folder_named_like_the_program_outside_the_usual_places_is_listed_unticked()
+    {
+        using var tree = new LeftoverTree();
+        var install = tree.Folder("Games", "Contoso Notes");
+
+        var item = Assert.Single(Scan(tree, Notes with { InstallLocation = install }));
+
+        Assert.Equal(install, item.Path);
+        Assert.False(item.Preselected);
+    }
+
+    [Fact]
+    public void An_install_folder_named_like_the_program_below_program_files_is_ticked()
+    {
+        using var tree = new LeftoverTree();
+        var install = tree.Folder("Program Files", "Contoso Notes");
+
+        var item = Assert.Single(Scan(tree, Notes with { InstallLocation = install }));
+
+        Assert.Equal(install, item.Path);
+        Assert.True(item.Preselected);
+    }
+
+    [Fact]
+    public void A_game_folder_in_a_launcher_library_is_ticked_and_a_deeper_one_is_not()
+    {
+        using var tree = new LeftoverTree();
+        var game = tree.Folder("Games", "SteamLibrary", "steamapps", "common", "Notes Tool");
+        var deeper = tree.Folder("Games", "SteamLibrary", "steamapps", "common", "Notes Tool", "bin");
+
+        Assert.Single(Scan(tree, Notes with { InstallLocation = game }), i => i.Preselected);
+        Assert.False(LeftoverRoots.IsInLauncherLibrary(deeper));
+        Assert.False(LeftoverRoots.IsInLauncherLibrary(Path.GetDirectoryName(game)!));
+    }
+
+    [Fact]
     public void A_shared_publisher_folder_of_a_still_installed_program_is_not_offered()
     {
         using var tree = new LeftoverTree();

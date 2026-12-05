@@ -27,6 +27,45 @@ internal sealed record LeftoverRoots(
     internal IReadOnlyList<string> InstallRoots =>
         [.. UserFolderRoots, .. MachineFolderRoots];
 
+    /// <summary>The roots a program's own install folder normally sits in: both Program Files and
+    /// <c>%LOCALAPPDATA%\Programs</c>. Narrower than <see cref="InstallRoots"/>, which also lists the data roots.</summary>
+    internal IReadOnlyList<string> ProgramInstallRoots =>
+        Existing([.. ProgramFiles, LocalAppData is null ? null : Path.Combine(LocalAppData, "Programs")]);
+
+    /// <summary>Folder names under which a game launcher keeps one folder per game (the library roots).</summary>
+    private static readonly string[][] LauncherLibraryPaths =
+    [
+        ["steamapps", "common"],
+        ["epic games"],
+        ["gog games"],
+        ["gog galaxy", "games"],
+        ["ubisoft game launcher", "games"],
+        ["ea games"],
+    ];
+
+    /// <summary>True when <paramref name="folder"/> is the folder of one game directly inside a launcher's library
+    /// root (a Steam <c>steamapps\common</c>, an Epic or GOG games folder), on any drive.</summary>
+    internal static bool IsInLauncherLibrary(string folder)
+    {
+        var full = Full(folder);
+        if (full is null)
+            return false;
+
+        var parts = full.Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries);
+        foreach (var library in LauncherLibraryPaths)
+        {
+            // The game folder is the last entry, right after the library path.
+            var start = parts.Length - 1 - library.Length;
+            if (start >= 0
+                && library.Select((segment, i) => string.Equals(parts[start + i], segment, StringComparison.OrdinalIgnoreCase)).All(same => same))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     internal LeftoverLane LaneOfFolder(string fullPath) =>
         MachineFolderRoots.Any(root => IsBelow(fullPath, root)) ? LeftoverLane.Machine : LeftoverLane.User;
 
