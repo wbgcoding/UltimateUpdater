@@ -2872,4 +2872,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SizeAtLeast" xml:space="preserve">
     <value>{0} 以上</value>
   </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update がこの更新プログラムを見失いました。</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>もう一度検索してから、インストールしてください。</value>
+  </data>
 </root>

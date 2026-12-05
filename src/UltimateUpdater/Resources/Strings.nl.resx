@@ -2872,4 +2872,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="SizeAtLeast" xml:space="preserve">
     <value>minstens {0}</value>
   </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update is deze update kwijtgeraakt.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Zoek opnieuw en installeer hem daarna.</value>
+  </data>
 </root>

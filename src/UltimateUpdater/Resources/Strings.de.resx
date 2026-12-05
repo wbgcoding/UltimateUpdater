@@ -2872,4 +2872,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="SizeAtLeast" xml:space="preserve">
     <value>mindestens {0}</value>
   </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update hat dieses Update aus den Augen verloren.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Erneut suchen und dann installieren.</value>
+  </data>
 </root>

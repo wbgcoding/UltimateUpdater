@@ -2872,4 +2872,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="SizeAtLeast" xml:space="preserve">
     <value>cel puțin {0}</value>
   </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update a pierdut urma acestei actualizări.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Caută din nou, apoi instalează-o.</value>
+  </data>
 </root>

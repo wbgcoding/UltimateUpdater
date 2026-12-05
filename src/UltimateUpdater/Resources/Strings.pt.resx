@@ -2872,4 +2872,10 @@ Continuar com direitos de administrador?</value>
   <data name="SizeAtLeast" xml:space="preserve">
     <value>pelo menos {0}</value>
   </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>O Windows Update perdeu o rastro desta atualização.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Pesquise novamente e depois instale.</value>
+  </data>
 </root>

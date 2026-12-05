@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+using System.Reflection;
 using UltimateUpdater.Models;
 
 namespace UltimateUpdater.Tests;
@@ -175,5 +177,50 @@ public class WindowsUpdateInstallTests
 
         Assert.Empty(dropped);
         Assert.Same(offered, kept);
+    }
+
+    [Fact]
+    public void A_wrapped_E_POINTER_from_the_download_reads_as_the_explained_lost_track_text()
+    {
+        var api = new FakeWindowsUpdateApi();
+        api.Offer(Offer, (Guid1, 1));
+        api.OnDownload = (_, _) => throw new TargetInvocationException(
+            new NullReferenceException("Ungültiger Zeiger (0x80004003 (E_POINTER))"));
+
+        var error = Assert.Throws<COMException>(() =>
+            SourceOver(api).Install(Row(Guid1), new RecordingProgress(), CancellationToken.None));
+
+        Assert.Equal(WindowsUpdateSource.PointerError, error.HResult);
+        var explanation = InstallErrorExplainer.Explain("windowsupdate", error.Message);
+        Assert.NotNull(explanation);
+        Assert.Equal("InstallErrorWuLostTrackWhat", explanation!.WhatHappenedKey);
+        Assert.Equal("InstallErrorWuLostTrackNow", explanation.WhatNowKey);
+        Assert.True(explanation.UseAsRowText);
+        Assert.DoesNotContain("target of an invocation", error.Message);
+    }
+
+    [Fact]
+    public void A_late_bound_call_that_fails_with_a_pointer_error_surfaces_as_a_COM_error()
+    {
+        var error = Assert.Throws<COMException>(() => WindowsUpdateSource.Invoke(new PointerFailure(), "Begin"));
+
+        Assert.Equal(WindowsUpdateSource.PointerError, error.HResult);
+        Assert.Contains("0x80004003", error.Message);
+    }
+
+    [Fact]
+    public void A_late_bound_call_that_fails_otherwise_surfaces_the_inner_error_not_the_wrapper()
+    {
+        Assert.Throws<InvalidOperationException>(() => WindowsUpdateSource.Invoke(new OtherFailure(), "Begin"));
+    }
+
+    private sealed class PointerFailure
+    {
+        public object Begin() => throw new NullReferenceException();
+    }
+
+    private sealed class OtherFailure
+    {
+        public object Begin() => throw new InvalidOperationException("boom");
     }
 }

@@ -463,6 +463,10 @@ public static class InstallErrorExplainer
         [unchecked((int)0x800704C7)] = WuCancelledExplanation,
         // WU_E_SERVICE_STOP: the update service or Windows was shutting down mid-run; same cause, same advice.
         [unchecked((int)0x8024001E)] = WuCancelledExplanation,
+        // E_POINTER from a Windows Update call: the update object the search handed out is no longer valid.
+        [unchecked((int)0x80004003)] = new(
+            "InstallErrorWuLostTrackWhat", [], "InstallErrorWuLostTrackNow", [], InstallErrorClassification.Recoverable,
+            UseAsRowText: true),
     };
 
     private static readonly InstallErrorExplanation WuInternalFailureExplanation = new(

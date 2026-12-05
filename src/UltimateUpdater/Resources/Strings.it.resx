@@ -2872,4 +2872,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="SizeAtLeast" xml:space="preserve">
     <value>almeno {0}</value>
   </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update ha perso traccia di questo aggiornamento.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Cerca di nuovo, poi installalo.</value>
+  </data>
 </root>

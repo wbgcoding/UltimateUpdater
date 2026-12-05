@@ -2872,4 +2872,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="SizeAtLeast" xml:space="preserve">
     <value>en az {0}</value>
   </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update bu güncellemeyi gözden kaçırdı.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Yeniden arayın, sonra yükleyin.</value>
+  </data>
 </root>

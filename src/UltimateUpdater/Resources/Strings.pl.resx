@@ -2872,4 +2872,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="SizeAtLeast" xml:space="preserve">
     <value>co najmniej {0}</value>
   </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Usługa Windows Update utraciła ślad tej aktualizacji.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Wyszukaj ponownie, a potem zainstaluj ją.</value>
+  </data>
 </root>

@@ -434,6 +434,11 @@ public sealed class WindowsUpdateSource : IUpdateSource, IScanNoteSource
         {
             InstallLocked(item, progress, cancellationToken);
         }
+        catch (Exception ex) when (ex is TargetInvocationException or NullReferenceException)
+        {
+            // A late-bound call that failed inside Windows Update: the caller sees the COM error, not the wrapper.
+            throw AsComError(ex);
+        }
         catch (WuOperationStillRunningException)
         {
             // The agent still works on the update the cached search handed out. The next install of the batch
@@ -734,11 +739,35 @@ public sealed class WindowsUpdateSource : IUpdateSource, IScanNoteSource
         {
             return lateBoundCall();
         }
-        catch (TargetInvocationException ex) when (ex.InnerException is COMException inner)
+        catch (TargetInvocationException ex) when (ex.InnerException is not null)
         {
-            ExceptionDispatchInfo.Capture(inner).Throw();
-            throw;
+            var inner = AsComError(ex.InnerException);
+            if (ReferenceEquals(inner, ex.InnerException))
+                ExceptionDispatchInfo.Capture(inner).Throw();
+
+            throw inner;
         }
+    }
+
+    /// <summary>E_POINTER, which the runtime hands to the caller as a <see cref="NullReferenceException"/>.</summary>
+    internal const int PointerError = unchecked((int)0x80004003);
+
+    /// <summary>
+    /// The error of a late-bound call that a callee reported: unwrapped from its <see cref="TargetInvocationException"/>
+    /// and, for the runtime's <see cref="NullReferenceException"/> for E_POINTER, turned back into the
+    /// <see cref="COMException"/> it was, so every catch written for a COM error sees it and the error text
+    /// carries the code the explainer looks up. Anything else comes back unchanged.
+    /// </summary>
+    internal static Exception AsComError(Exception error)
+    {
+        var inner = error is TargetInvocationException { InnerException: { } wrapped } ? wrapped : error;
+        if (inner is not NullReferenceException)
+            return inner;
+
+        var text = inner.Message.Contains("0x80004003", StringComparison.OrdinalIgnoreCase)
+            ? inner.Message
+            : $"{inner.Message} (0x80004003 (E_POINTER))";
+        return new COMException(text, PointerError);
     }
 
     private static void Release(object? comObject)
