@@ -2980,6 +2980,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Non resta più nulla da rimuovere.</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>I residui trovati restano dove sono.</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater verrà chiuso ora e avvierà il proprio programma di disinstallazione.</value>
   </data>

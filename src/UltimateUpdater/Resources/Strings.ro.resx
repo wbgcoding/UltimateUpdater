@@ -2980,6 +2980,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Nu a mai rămas nimic de eliminat.</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>Resturile găsite rămân unde sunt.</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater se va închide acum și va porni dezinstalatorul propriu.</value>
   </data>

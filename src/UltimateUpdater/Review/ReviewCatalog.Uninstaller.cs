@@ -169,7 +169,7 @@ internal static partial class ReviewCatalog
             var window = ProgressWindow(s, (viewModel, rows) =>
             {
                 viewModel.IsLeftoverSearch = true;
-                var entry = new InstalledProgramEntry { Key = "leftover-search", Name = "Folders of programs no longer installed" };
+                var entry = new InstalledProgramEntry { Key = "leftover-search", Name = viewModel.Loc["UninstallerSearchGroup"] };
                 viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(entry,
                 [
                     new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,

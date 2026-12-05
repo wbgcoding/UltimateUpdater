@@ -23,7 +23,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Grid Grid.Column="0" Width="22" Height="22" HorizontalAlignment="Left" VerticalAlignment="Top">
-                    <ui:ProgressRing IsIndeterminate="True" Width="18" Height="18" Visibility="Collapsed">
+                    <ui:ProgressRing IsIndeterminate="True" Width="18" Height="18">
                         <ui:ProgressRing.Style>
                             <Style TargetType="ui:ProgressRing">
                                 <Setter Property="Visibility" Value="Collapsed"/>

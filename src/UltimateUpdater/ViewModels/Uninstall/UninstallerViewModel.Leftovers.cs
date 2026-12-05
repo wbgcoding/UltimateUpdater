@@ -29,6 +29,10 @@ public sealed partial class UninstallerViewModel
     [NotifyPropertyChangedFor(nameof(SummaryText))]
     private int leftoversRemoved;
 
+    /// <summary>True once the person chose to keep the leftovers that were found: a search then says so instead of "nothing found".</summary>
+    [ObservableProperty]
+    private bool leftoversKept;
+
     /// <summary>True once this run's leftover removal moved something into the quarantine: the line that says so is shown.</summary>
     [ObservableProperty]
     private bool leftoversRestorable;
@@ -112,6 +116,10 @@ public sealed partial class UninstallerViewModel
 
     private void SetLeftoverTicks(bool ticked)
     {
+        // The ticks of a removal that is going on stay as they were when it started.
+        if (IsBusy)
+            return;
+
         foreach (var item in LeftoverGroups.SelectMany(group => group.Items))
             item.IsSelected = ticked;
     }
@@ -123,6 +131,7 @@ public sealed partial class UninstallerViewModel
         if (IsBusy)
             return;
 
+        LeftoversKept = LeftoverGroups.Count > 0;
         LeftoverGroups.Clear();
         UpdateLeftoverState();
     }
@@ -141,6 +150,7 @@ public sealed partial class UninstallerViewModel
     {
         LeftoverGroups.Clear();
         LeftoversRemoved = 0;
+        LeftoversKept = false;
         LeftoversFreedBytes = 0;
         LeftoversFreedIsLowerBound = false;
         LeftoversRestorable = false;

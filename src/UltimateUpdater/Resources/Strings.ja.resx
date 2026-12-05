@@ -2980,6 +2980,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>削除するものは残っていません。</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>見つかった残りはそのまま残ります。</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater を終了して、アンインストーラーを起動します。</value>
   </data>

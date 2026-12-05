@@ -2980,6 +2980,9 @@ Esto no se puede deshacer.</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>No queda nada por quitar.</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>Los restos encontrados se quedan donde están.</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater se cerrará ahora e iniciará su desinstalador.</value>
   </data>

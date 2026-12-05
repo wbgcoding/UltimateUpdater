@@ -75,7 +75,8 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
     /// <summary>A search that found nothing says so inside the card instead of showing an empty list.</summary>
     public bool ShowsSearchEmpty => IsSearch && !Owner.ShowsLeftovers;
 
-    public string SearchEmptyText => Loc[Owner.LeftoversRemoved > 0 ? "UninstallSearchAllGone" : "UninstallSearchNothing"];
+    public string SearchEmptyText => Loc[Owner.LeftoversKept ? "UninstallSearchKept"
+        : Owner.LeftoversRemoved > 0 ? "UninstallSearchAllGone" : "UninstallSearchNothing"];
 
     /// <summary>How long the search runs or ran, "m:ss"; shown while it runs.</summary>
     public string ElapsedText
@@ -113,9 +114,10 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
                 if (found > 0)
                     return string.Format(Loc["UninstallSearchFound"], found);
 
-                return Owner.LeftoversRemoved > 0
-                    ? string.Format(Loc["UninstallSearchDone"], Owner.LeftoversRemoved)
-                    : Loc["UninstallSearchNothing"];
+                if (Owner.LeftoversRemoved > 0)
+                    return string.Format(Loc["UninstallSearchDone"], Owner.LeftoversRemoved);
+
+                return Owner.LeftoversKept ? Loc["UninstallSearchKept"] : Loc["UninstallSearchNothing"];
             }
 
             if (IsRunning)
@@ -163,7 +165,7 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
         if (e.PropertyName is nameof(UninstallerViewModel.IsRunning) or nameof(UninstallerViewModel.IsStopping)
             or nameof(UninstallerViewModel.IsLeftoverSearch) or nameof(UninstallerViewModel.IsScanningLeftovers)
             or nameof(UninstallerViewModel.HasLeftovers) or nameof(UninstallerViewModel.ShowsLeftovers)
-            or nameof(UninstallerViewModel.LeftoversRemoved))
+            or nameof(UninstallerViewModel.LeftoversRemoved) or nameof(UninstallerViewModel.LeftoversKept))
         {
             Refresh();
         }

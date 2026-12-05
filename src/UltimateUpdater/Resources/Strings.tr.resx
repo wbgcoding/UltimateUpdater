@@ -2980,6 +2980,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Kaldırılacak bir şey kalmadı.</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>Bulunan kalıntılar oldukları yerde kalır.</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater şimdi kapanacak ve kaldırıcısını başlatacak.</value>
   </data>

@@ -2980,6 +2980,9 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Nie zostało nic do usunięcia.</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>Znalezione pozostałości zostają na miejscu.</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater zostanie teraz zamknięty i uruchomi swój program odinstalowujący.</value>
   </data>

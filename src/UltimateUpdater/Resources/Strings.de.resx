@@ -2980,6 +2980,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Es ist nichts mehr zu entfernen.</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>Die gefundenen Reste bleiben, wo sie sind.</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater wird jetzt geschlossen und sein Deinstaller gestartet.</value>
   </data>

@@ -2980,6 +2980,9 @@ Continue with admin rights?</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Nothing is left to remove.</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>The found leftovers stay where they are.</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater will now close and start its uninstaller.</value>
   </data>

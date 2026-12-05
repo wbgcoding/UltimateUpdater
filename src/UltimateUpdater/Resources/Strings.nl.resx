@@ -2980,6 +2980,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Er is niets meer te verwijderen.</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>De gevonden resten blijven waar ze zijn.</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater wordt nu gesloten en start zijn verwijderprogramma.</value>
   </data>

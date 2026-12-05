@@ -2980,6 +2980,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>没有可删除的内容了。</value>
   </data>
+  <data name="UninstallSearchKept" xml:space="preserve">
+    <value>找到的残留保持原样。</value>
+  </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
     <value>Ultimate Updater 现在将关闭并启动其卸载程序。</value>
   </data>
