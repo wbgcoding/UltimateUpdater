@@ -59,6 +59,7 @@ public sealed partial class UninstallerViewModel
         OnPropertyChanged(nameof(CanRemoveLeftovers));
         UpdateSelectionState();
         RemoveLeftoversCommand.NotifyCanExecuteChanged();
+        SearchLeftoversCommand.NotifyCanExecuteChanged();
 
         if (!IsBusy && _pendingMerge is { } pending)
             MergeListings(pending);

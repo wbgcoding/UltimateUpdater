@@ -49,6 +49,13 @@ public interface IUninstallerBackend
     Task<UninstallLeftoverResult> RemoveLeftoversAsync(
         IReadOnlyList<UninstallLeftoverGroup> groups, CancellationToken cancellationToken);
 
+    /// <summary>
+    /// Removes the old program folders the leftover search found and the user ticked (to the recycle bin, each one
+    /// judged again right before). The default removes nothing and counts every path as skipped.
+    /// </summary>
+    Task<UninstallLeftoverResult> RemoveOldProgramFoldersAsync(IReadOnlyList<string> paths, CancellationToken cancellationToken) =>
+        Task.FromResult(new UninstallLeftoverResult(0, paths.Count, 0));
+
     /// <summary>The setting that decides when a run gets a restore point.</summary>
     UninstallBackupMode BackupMode { get; }
 
@@ -100,6 +107,13 @@ public sealed class UninstallerBackend(
     public Task<IReadOnlyList<UninstallLeftoverGroup>> FindLeftoversAsync(
         IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken) =>
         _leftovers.FindAsync(removed, cancellationToken);
+
+    public async Task<UninstallLeftoverResult> RemoveOldProgramFoldersAsync(IReadOnlyList<string> paths, CancellationToken cancellationToken)
+    {
+        var target = CleanupCatalog.Build().First(candidate => candidate.Id == "leftover-programs");
+        var outcome = await new CleanupService(logging).CleanAsync(target, null, cancellationToken, selectedLeftoverPaths: paths);
+        return new UninstallLeftoverResult(outcome.DeletedFiles, outcome.SkippedFiles, outcome.FreedBytes);
+    }
 
     public async Task<UninstallLeftoverResult> RemoveLeftoversAsync(
         IReadOnlyList<UninstallLeftoverGroup> groups, CancellationToken cancellationToken)

@@ -2956,4 +2956,28 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerLeftoversFreed" xml:space="preserve">
     <value>已释放：{0}</value>
   </data>
+  <data name="UninstallerSearchLeftovers" xml:space="preserve">
+    <value>查找旧程序的残留</value>
+  </data>
+  <data name="UninstallerSearchLeftoversTip" xml:space="preserve">
+    <value>查找已不再安装的程序的文件夹。未经你选择不会删除任何内容。</value>
+  </data>
+  <data name="UninstallerSearchGroup" xml:space="preserve">
+    <value>已不再安装的程序的文件夹</value>
+  </data>
+  <data name="UninstallSearchRunning" xml:space="preserve">
+    <value>正在查找旧程序的残留…</value>
+  </data>
+  <data name="UninstallSearchFound" xml:space="preserve">
+    <value>找到 {0} 项</value>
+  </data>
+  <data name="UninstallSearchDone" xml:space="preserve">
+    <value>完成：已删除 {0} 项</value>
+  </data>
+  <data name="UninstallSearchNothing" xml:space="preserve">
+    <value>未找到旧程序的残留。</value>
+  </data>
+  <data name="UninstallSearchAllGone" xml:space="preserve">
+    <value>没有可删除的内容了。</value>
+  </data>
 </root>

@@ -109,7 +109,7 @@
         <Border x:Name="ListCard" Grid.Row="2" Margin="24,14,24,0" CornerRadius="8" BorderThickness="1"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 Background="{DynamicResource ControlFillColorDefaultBrush}"
-                Visibility="{Binding Owner.ShowsLeftovers, Converter={StaticResource InverseBoolToVisibility}}">
+                Visibility="{Binding ShowsRows, Converter={StaticResource BoolToVisibility}}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <ItemsControl x:Name="RowList" ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource ProgressRow}"
                               Margin="14,4,14,4" Focusable="False" IsTabStop="False"/>
@@ -120,7 +120,7 @@
         <Border x:Name="LeftoversCard" Grid.Row="2" Margin="24,14,24,0" CornerRadius="8" BorderThickness="1"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 Background="{DynamicResource ControlFillColorDefaultBrush}"
-                Visibility="{Binding Owner.ShowsLeftovers, Converter={StaticResource BoolToVisibility}}">
+                Visibility="{Binding ShowsLeftoverCard, Converter={StaticResource BoolToVisibility}}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -128,12 +128,16 @@
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0" Margin="16,10,8,6">
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="LeftoversHeading" Grid.Column="0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                    <ui:ProgressRing x:Name="LeftoversRing" Grid.Column="0" IsIndeterminate="True" Width="16" Height="16" Margin="0,0,10,0"
+                                     Visibility="{Binding Owner.IsScanningLeftovers, Converter={StaticResource BoolToVisibility}}"/>
+                    <TextBlock x:Name="LeftoversHeading" Grid.Column="1" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
                                TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
@@ -146,19 +150,26 @@
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>
-                    <TextBlock x:Name="LeftoversFreesLine" Grid.Column="1" Text="{Binding Owner.LeftoversFreesText}" FontSize="12"
+                    <TextBlock x:Name="ElapsedLine" Grid.Column="2" Text="{Binding ElapsedText}" FontSize="12" VerticalAlignment="Center" Margin="12,0,6,0"
+                               Style="{StaticResource TabularNumberText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Visibility="{Binding ShowsElapsed, Converter={StaticResource BoolToVisibility}}"/>
+                    <TextBlock x:Name="LeftoversFreesLine" Grid.Column="3" Text="{Binding Owner.LeftoversFreesText}" FontSize="12"
                                VerticalAlignment="Center" Margin="12,0,6,0" Style="{StaticResource TabularNumberText}"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                Visibility="{Binding Owner.HasLeftoversFrees, Converter={StaticResource BoolToVisibility}}"/>
-                    <ui:Button x:Name="LeftoversAllButton" Grid.Column="2" Appearance="Transparent" Padding="8,4" VerticalAlignment="Center"
+                    <ui:Button x:Name="LeftoversAllButton" Grid.Column="4" Appearance="Transparent" Padding="8,4" VerticalAlignment="Center"
                                Command="{Binding Owner.SelectAllLeftoversCommand}" Content="{Binding Loc[UninstallerLeftoversAll]}"
                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                                Visibility="{Binding Owner.HasLeftovers, Converter={StaticResource BoolToVisibility}}"/>
-                    <ui:Button x:Name="LeftoversNoneButton" Grid.Column="3" Appearance="Transparent" Padding="8,4" VerticalAlignment="Center"
+                    <ui:Button x:Name="LeftoversNoneButton" Grid.Column="5" Appearance="Transparent" Padding="8,4" VerticalAlignment="Center"
                                Command="{Binding Owner.SelectNoLeftoversCommand}" Content="{Binding Loc[UninstallerLeftoversNone]}"
                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                                Visibility="{Binding Owner.HasLeftovers, Converter={StaticResource BoolToVisibility}}"/>
                 </Grid>
+                <TextBlock x:Name="LeftoversEmptyLine" Grid.Row="1" Text="{Binding SearchEmptyText}" FontSize="13" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16,0,16,24"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           Visibility="{Binding ShowsSearchEmpty, Converter={StaticResource BoolToVisibility}}"/>
                 <ScrollViewer Grid.Row="1" Style="{x:Null}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                               behaviors:RoundedClip.Radius="7">
                     <ItemsControl x:Name="LeftoverList" ItemsSource="{Binding Owner.LeftoverGroups}" IsTabStop="False" Focusable="False">

@@ -2956,4 +2956,28 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerLeftoversFreed" xml:space="preserve">
     <value>Vrijgemaakt: {0}</value>
   </data>
+  <data name="UninstallerSearchLeftovers" xml:space="preserve">
+    <value>Oude programmarestanten zoeken</value>
+  </data>
+  <data name="UninstallerSearchLeftoversTip" xml:space="preserve">
+    <value>Zoekt mappen van programma's die niet meer geïnstalleerd zijn. Zonder jouw keuze wordt niets verwijderd.</value>
+  </data>
+  <data name="UninstallerSearchGroup" xml:space="preserve">
+    <value>Mappen van niet meer geïnstalleerde programma's</value>
+  </data>
+  <data name="UninstallSearchRunning" xml:space="preserve">
+    <value>Zoeken naar oude programmarestanten…</value>
+  </data>
+  <data name="UninstallSearchFound" xml:space="preserve">
+    <value>{0} gevonden</value>
+  </data>
+  <data name="UninstallSearchDone" xml:space="preserve">
+    <value>Klaar: {0} verwijderd</value>
+  </data>
+  <data name="UninstallSearchNothing" xml:space="preserve">
+    <value>Geen oude programmarestanten gevonden.</value>
+  </data>
+  <data name="UninstallSearchAllGone" xml:space="preserve">
+    <value>Er is niets meer te verwijderen.</value>
+  </data>
 </root>

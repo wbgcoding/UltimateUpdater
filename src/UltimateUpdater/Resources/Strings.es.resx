@@ -2956,4 +2956,28 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerLeftoversFreed" xml:space="preserve">
     <value>Liberado: {0}</value>
   </data>
+  <data name="UninstallerSearchLeftovers" xml:space="preserve">
+    <value>Buscar restos de programas antiguos</value>
+  </data>
+  <data name="UninstallerSearchLeftoversTip" xml:space="preserve">
+    <value>Busca carpetas de programas que ya no están instalados. No se quita nada sin que lo elijas.</value>
+  </data>
+  <data name="UninstallerSearchGroup" xml:space="preserve">
+    <value>Carpetas de programas ya no instalados</value>
+  </data>
+  <data name="UninstallSearchRunning" xml:space="preserve">
+    <value>Buscando restos de programas antiguos…</value>
+  </data>
+  <data name="UninstallSearchFound" xml:space="preserve">
+    <value>{0} encontrados</value>
+  </data>
+  <data name="UninstallSearchDone" xml:space="preserve">
+    <value>Listo: {0} quitados</value>
+  </data>
+  <data name="UninstallSearchNothing" xml:space="preserve">
+    <value>No se encontraron restos de programas antiguos.</value>
+  </data>
+  <data name="UninstallSearchAllGone" xml:space="preserve">
+    <value>No queda nada por quitar.</value>
+  </data>
 </root>

@@ -164,6 +164,24 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = window });
         });
 
+        Add(list, "uninstaller.progress-search", UninstallerArea, "Uninstall progress as the old program leftover search: found folders, nothing ticked, the headline and the select buttons", s =>
+        {
+            var window = ProgressWindow(s, (viewModel, rows) =>
+            {
+                viewModel.IsLeftoverSearch = true;
+                var entry = new InstalledProgramEntry { Key = "leftover-search", Name = "Folders of programs no longer installed" };
+                viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(entry,
+                [
+                    new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
+                        @"C:\Example\AppData\Roaming\A-Program-With-A-Rather-Long-Folder-Name\cache\temporary", "A-Program-With-A-Rather-Long-Folder-Name", false, 420L * 1024 * 1024), false, null),
+                    new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
+                        @"C:\Example\AppData\Local\OldTool", "OldTool", false, 12L * 1024 * 1024), false, null),
+                ]));
+                viewModel.UpdateLeftoverState();
+            });
+            return Task.FromResult(new ReviewScene { Window = window });
+        });
+
         Add(list, "uninstaller.lookalike", UninstallerArea, "Uninstaller with two same-named games from different launchers and a Steam game with an empty folder", s =>
         {
             var viewModel = s.NewUninstallerViewModel(UninstallerLookalikes(), showUnavailable: false);

@@ -2956,4 +2956,28 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerLeftoversFreed" xml:space="preserve">
     <value>Eliberat: {0}</value>
   </data>
+  <data name="UninstallerSearchLeftovers" xml:space="preserve">
+    <value>Caută resturi de programe vechi</value>
+  </data>
+  <data name="UninstallerSearchLeftoversTip" xml:space="preserve">
+    <value>Caută dosare ale programelor care nu mai sunt instalate. Nu se șterge nimic fără alegerea ta.</value>
+  </data>
+  <data name="UninstallerSearchGroup" xml:space="preserve">
+    <value>Dosare ale programelor care nu mai sunt instalate</value>
+  </data>
+  <data name="UninstallSearchRunning" xml:space="preserve">
+    <value>Se caută resturi de programe vechi…</value>
+  </data>
+  <data name="UninstallSearchFound" xml:space="preserve">
+    <value>{0} găsite</value>
+  </data>
+  <data name="UninstallSearchDone" xml:space="preserve">
+    <value>Gata: {0} eliminate</value>
+  </data>
+  <data name="UninstallSearchNothing" xml:space="preserve">
+    <value>Nu s-au găsit resturi de programe vechi.</value>
+  </data>
+  <data name="UninstallSearchAllGone" xml:space="preserve">
+    <value>Nu a mai rămas nimic de eliminat.</value>
+  </data>
 </root>

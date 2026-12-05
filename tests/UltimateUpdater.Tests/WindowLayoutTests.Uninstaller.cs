@@ -61,7 +61,7 @@ public partial class WindowLayoutTests
 
     private static void AssertUninstallerLaidOut(FrameworkElement content, UninstallerWindow window)
     {
-        foreach (var name in new[] { "UninstallButton", "SearchBox", "HideUnavailableBox", "HideGamesBox", "RefreshButton" })
+        foreach (var name in new[] { "UninstallButton", "SearchBox", "HideUnavailableBox", "HideGamesBox", "SearchLeftoversButton", "RefreshButton" })
         {
             var element = FindByName<FrameworkElement>(content, name);
             Assert.NotNull(element);
@@ -72,7 +72,7 @@ public partial class WindowLayoutTests
         }
 
         // The toolbar's two filter chips and the reload button sit side by side without touching.
-        var chips = new[] { "SearchBox", "HideUnavailableBox", "HideGamesBox", "RefreshButton" }
+        var chips = new[] { "SearchBox", "HideUnavailableBox", "HideGamesBox", "SearchLeftoversButton", "RefreshButton" }
             .Select(name => FindByName<FrameworkElement>(content, name)!)
             .Select(element => (Left: element.TransformToAncestor(content).Transform(new Point(0, 0)).X, Right: element.TransformToAncestor(content).Transform(new Point(0, 0)).X + element.ActualWidth))
             .ToList();
@@ -490,7 +490,66 @@ public partial class WindowLayoutTests
                 Assert.True(origin.Y + element.ActualHeight <= content.ActualHeight + 0.5, $"{name} leaves the window vertically");
             }
 
-            Assert.False(FindByName<FrameworkElement>(content, "ListCard")!.IsVisible, "the program list must give way to the leftover step");
+            Assert.NotEqual(Visibility.Visible, FindByName<FrameworkElement>(content, "ListCard")!.Visibility);
+            progress.Dispose();
+        });
+
+        AssertRendered(result);
+    }
+
+    /// <summary>The leftover search in the progress window: running (spinner, elapsed time), with found folders and found nothing.</summary>
+    [Theory]
+    [InlineData("de", "dark", false, "running")]
+    [InlineData("de", "light", true, "found")]
+    [InlineData("en", "dark", true, "empty")]
+    [InlineData("en", "light", false, "found")]
+    public void Uninstall_progress_window_shows_the_leftover_search(string language, string theme, bool narrow, string phase)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme(theme);
+
+            var owner = CreateUninstallerViewModel();
+            owner.IsLeftoverSearch = true;
+            owner.IsScanningLeftovers = phase == "running";
+            if (phase == "found")
+            {
+                var entry = new InstalledProgramEntry { Key = "leftover-search", Name = "Folders of programs no longer installed" };
+                owner.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(entry,
+                [
+                    new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
+                        @"C:\Users\someone\AppData\Roaming\A-Program-With-A-Rather-Long-Folder-Name\cache\temporary", "A-Program-With-A-Rather-Long-Folder-Name", false, 420L * 1024 * 1024), false, null),
+                    new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
+                        @"C:\Users\someone\AppData\Local\OldTool", "OldTool", false, 12L * 1024 * 1024), false, null),
+                ]));
+            }
+
+            owner.UpdateLeftoverState();
+            var progress = new UninstallProgressViewModel(owner, []);
+
+            var window = new UninstallProgressWindow(progress);
+            var content = (FrameworkElement)window.Content;
+            var width = narrow ? (int)window.MinWidth : (int)window.Width;
+            var height = narrow ? (int)window.MinHeight : (int)window.Height;
+            result = WpfHarness.RenderWindow(window, $"uninstall-progress-search-{phase}-{theme}-{language}{(narrow ? "-narrow" : string.Empty)}", width, height);
+
+            Assert.Equal(Visibility.Visible, FindByName<FrameworkElement>(content, "LeftoversCard")!.Visibility);
+            Assert.NotEqual(Visibility.Visible, FindByName<FrameworkElement>(content, "ListCard")!.Visibility);
+            Assert.Equal(phase == "running", FindByName<FrameworkElement>(content, "ElapsedLine")!.Visibility == Visibility.Visible);
+            Assert.Equal(phase == "empty", FindByName<FrameworkElement>(content, "LeftoversEmptyLine")!.Visibility == Visibility.Visible);
+            if (phase == "found")
+                Assert.True(AssertCheckBoxesUnclipped(content) >= 1, "no leftover checkbox was rendered, so nothing was measured");
+
+            foreach (var name in new[] { "LeftoversCard", "LeftoversHeading" })
+            {
+                var element = FindByName<FrameworkElement>(content, name)!;
+                var origin = element.TransformToAncestor(content).Transform(new Point(0, 0));
+                Assert.True(origin.X >= 0 && origin.X + element.ActualWidth <= content.ActualWidth + 0.5, $"{name} leaves the window horizontally");
+            }
+
             progress.Dispose();
         });
 

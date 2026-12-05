@@ -64,11 +64,60 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
     /// <summary>The bar is a bar once removals can be counted, a spinner while the restore point is made.</summary>
     public bool IsIndeterminate => IsRunning && Finished == 0 && CurrentName.Length == 0;
 
+    /// <summary>True when this is the window of a leftover search: no program rows, only the found folders.</summary>
+    public bool IsSearch => Owner.IsLeftoverSearch;
+
+    /// <summary>The leftover list takes the place of the program rows: after a run once leftovers are found, and always for a search.</summary>
+    public bool ShowsLeftoverCard => IsSearch || Owner.ShowsLeftovers;
+
+    public bool ShowsRows => !ShowsLeftoverCard;
+
+    /// <summary>A search that found nothing says so inside the card instead of showing an empty list.</summary>
+    public bool ShowsSearchEmpty => IsSearch && !Owner.ShowsLeftovers;
+
+    public string SearchEmptyText => Loc[Owner.LeftoversRemoved > 0 ? "UninstallSearchAllGone" : "UninstallSearchNothing"];
+
+    /// <summary>How long the search runs or ran, "m:ss"; shown while it runs.</summary>
+    public string ElapsedText
+    {
+        get
+        {
+            if (Owner.SearchStartedAt is not { } started)
+                return string.Empty;
+
+            var elapsed = (Owner.SearchEndedAt ?? DateTime.UtcNow) - started;
+            return $"{(int)elapsed.TotalMinutes}:{elapsed.Seconds:00}";
+        }
+    }
+
+    public bool ShowsElapsed => IsSearch && Owner.IsScanningLeftovers;
+
+    /// <summary>Re-reads the elapsed time; the window's clock calls it every second.</summary>
+    public void TickElapsed()
+    {
+        if (ShowsElapsed)
+            OnPropertyChanged(nameof(ElapsedText));
+    }
+
     /// <summary>The headline: what is removed right now while the run goes, the result once it ended.</summary>
     public string HeaderText
     {
         get
         {
+            if (IsSearch)
+            {
+                if (Owner.IsScanningLeftovers)
+                    return Loc["UninstallSearchRunning"];
+
+                var found = Owner.LeftoverGroups.Sum(group => group.Items.Count);
+                if (found > 0)
+                    return string.Format(Loc["UninstallSearchFound"], found);
+
+                return Owner.LeftoversRemoved > 0
+                    ? string.Format(Loc["UninstallSearchDone"], Owner.LeftoversRemoved)
+                    : Loc["UninstallSearchNothing"];
+            }
+
             if (IsRunning)
             {
                 if (IsStopping)
@@ -99,6 +148,8 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
     [
         nameof(Finished), nameof(Percent), nameof(RemovedCount), nameof(FailedCount), nameof(NotStartedCount), nameof(NeedsRestart),
         nameof(NeedsRestartText), nameof(CurrentName), nameof(IsRunning), nameof(IsStopping), nameof(IsIndeterminate), nameof(HeaderText),
+        nameof(IsSearch), nameof(ShowsLeftoverCard), nameof(ShowsRows), nameof(ShowsSearchEmpty), nameof(SearchEmptyText), nameof(ElapsedText),
+        nameof(ShowsElapsed),
     ];
 
     private void OnRowChanged(object? sender, PropertyChangedEventArgs e)
@@ -109,8 +160,13 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
 
     private void OnOwnerChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(UninstallerViewModel.IsRunning) or nameof(UninstallerViewModel.IsStopping))
+        if (e.PropertyName is nameof(UninstallerViewModel.IsRunning) or nameof(UninstallerViewModel.IsStopping)
+            or nameof(UninstallerViewModel.IsLeftoverSearch) or nameof(UninstallerViewModel.IsScanningLeftovers)
+            or nameof(UninstallerViewModel.HasLeftovers) or nameof(UninstallerViewModel.ShowsLeftovers)
+            or nameof(UninstallerViewModel.LeftoversRemoved))
+        {
             Refresh();
+        }
     }
 
     /// <summary>Re-reads every localized text after a language change.</summary>

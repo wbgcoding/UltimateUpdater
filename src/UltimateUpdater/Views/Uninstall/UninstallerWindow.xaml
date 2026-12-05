@@ -6,7 +6,7 @@
         xmlns:cleanup="clr-namespace:UltimateUpdater.Views.Cleanup"
         xmlns:uninstall="clr-namespace:UltimateUpdater.Views.Uninstall"
         Title="{Binding Loc[UninstallerTitle]}"
-        Width="1080" Height="760" MinWidth="1000" MinHeight="520"
+        Width="1140" Height="760" MinWidth="1100" MinHeight="520"
         WindowStartupLocation="CenterScreen"
         ExtendsContentIntoTitleBar="True"
         Background="{DynamicResource ApplicationBackgroundBrush}">
@@ -276,8 +276,9 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <ui:TextBox x:Name="SearchBox" Grid.Column="0" MinWidth="260"
+            <ui:TextBox x:Name="SearchBox" Grid.Column="0" MinWidth="170"
                         PlaceholderText="{Binding Loc[UninstallerSearchPlaceholder]}"
                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                         AutomationProperties.Name="{Binding Loc[UninstallerSearchPlaceholder]}"
@@ -288,7 +289,10 @@
             <CheckBox x:Name="HideGamesBox" Grid.Column="3" VerticalAlignment="Center" Margin="16,0,0,0"
                       IsChecked="{Binding HideGames}" Content="{Binding HideGamesText}"
                       AutomationProperties.Name="{Binding HideGamesText}"/>
-            <ui:Button x:Name="RefreshButton" Grid.Column="4" Command="{Binding ReloadCommand}" Appearance="Secondary" Margin="16,0,0,0"
+            <ui:Button x:Name="SearchLeftoversButton" Grid.Column="4" Command="{Binding SearchLeftoversCommand}" Appearance="Secondary" Margin="16,0,0,0"
+                       Icon="{ui:SymbolIcon FolderSearch24}" Content="{Binding Loc[UninstallerSearchLeftovers]}"
+                       ToolTip="{Binding Loc[UninstallerSearchLeftoversTip]}" AutomationProperties.Name="{Binding Loc[UninstallerSearchLeftovers]}"/>
+            <ui:Button x:Name="RefreshButton" Grid.Column="5" Command="{Binding ReloadCommand}" Appearance="Secondary" Margin="16,0,0,0"
                        Icon="{ui:SymbolIcon ArrowClockwise24}" Content="{Binding Loc[UninstallerRefresh]}"
                        ToolTip="{Binding Loc[UninstallerRefreshTip]}" AutomationProperties.Name="{Binding Loc[UninstallerRefresh]}"/>
         </Grid>

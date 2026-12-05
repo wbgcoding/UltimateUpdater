@@ -132,6 +132,8 @@ public sealed partial class UninstallerViewModel
         OnPropertyChanged(nameof(HasLeftovers));
         OnPropertyChanged(nameof(ShowsLeftovers));
         OnPropertyChanged(nameof(HasPendingProgress));
+        OnPropertyChanged(nameof(CanSearchLeftovers));
+        SearchLeftoversCommand.NotifyCanExecuteChanged();
         OnLeftoverSelectionChanged();
     }
 
@@ -144,6 +146,7 @@ public sealed partial class UninstallerViewModel
         LeftoversRestorable = false;
         LeftoversFailed = false;
         RunFinished = false;
+        IsLeftoverSearch = false;
         UpdateLeftoverState();
     }
 
@@ -217,7 +220,9 @@ public sealed partial class UninstallerViewModel
         OnLeftoverSelectionChanged();
         try
         {
-            var result = await _backend.RemoveLeftoversAsync(picks, CancellationToken.None);
+            var result = IsLeftoverSearch
+                ? await _backend.RemoveOldProgramFoldersAsync([.. picks.SelectMany(group => group.Items).Select(item => item.Path)], CancellationToken.None)
+                : await _backend.RemoveLeftoversAsync(picks, CancellationToken.None);
             LeftoversRemoved += result.Removed;
             LeftoversFreedBytes += result.FreedBytes;
             LeftoversFreedIsLowerBound |= result.FreedIsLowerBound;
@@ -232,7 +237,7 @@ public sealed partial class UninstallerViewModel
             // Whatever is still there (kept, failed, unticked) is shown again; what is gone drops out.
             try
             {
-                var rest = await _backend.FindLeftoversAsync(entries, CancellationToken.None);
+                var rest = IsLeftoverSearch ? await DiscoverOldProgramFoldersAsync() : await _backend.FindLeftoversAsync(entries, CancellationToken.None);
                 SetLeftovers(rest, unticked);
             }
             catch (Exception ex)

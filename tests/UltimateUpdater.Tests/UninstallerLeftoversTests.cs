@@ -197,6 +197,89 @@ public class UninstallerLeftoversTests
 
     /// <summary>The second step's header: the total of what the ticked items free (at least, when one size is a floor), All/None, the freed line after a removal, and Keep.</summary>
     [Fact]
+    public async Task The_leftover_search_lists_old_folders_unticked_removes_the_chosen_ones_and_looks_again()
+    {
+        var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
+        var present = new List<LeftoverCandidate>
+        {
+            new(@"C:\Users\x\AppData\Roaming\Old", "Old", 2048, DateTimeOffset.UtcNow.AddYears(-2)),
+            new(@"C:\Users\x\AppData\Roaming\Big", "Big", 9000, DateTimeOffset.UtcNow.AddYears(-3)),
+        };
+        var asked = 0;
+        vm.LeftoverDiscovery = (_, _) =>
+        {
+            asked++;
+            return [.. present];
+        };
+
+        Assert.True(vm.SearchLeftoversCommand.CanExecute(null));
+        await vm.SearchLeftoversCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsLeftoverSearch);
+        Assert.True(vm.ShowsLeftovers);
+        Assert.Equal(1, asked);
+        var items = vm.LeftoverGroups.Single().Items;
+        Assert.Equal(["Big", "Old"], items.Select(item => item.Item.DisplayName));
+        Assert.Equal(0, vm.SelectedLeftoverCount);
+        Assert.False(vm.RemoveLeftoversCommand.CanExecute(null));
+        Assert.False(vm.SearchLeftoversCommand.CanExecute(null));
+
+        items[1].IsSelected = true;
+        present.RemoveAll(candidate => candidate.DisplayName == "Old");
+        await vm.RemoveLeftoversCommand.ExecuteAsync(null);
+
+        Assert.Equal([@"C:\Users\x\AppData\Roaming\Old"], backend.RemovedFolders.Single());
+        Assert.Empty(backend.RemovedGroups);
+        Assert.Equal(2, asked);
+        Assert.Equal(1, vm.LeftoversRemoved);
+        Assert.Equal(["Big"], vm.LeftoverGroups.Single().Items.Select(item => item.Item.DisplayName));
+
+        vm.KeepLeftoversCommand.Execute(null);
+        Assert.False(vm.ShowsLeftovers);
+        Assert.True(vm.SearchLeftoversCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task A_leftover_search_that_finds_nothing_ends_with_an_empty_step_and_a_failing_one_is_not_an_error_state()
+    {
+        var (vm, _) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
+        vm.LeftoverDiscovery = (_, _) => [];
+        await vm.SearchLeftoversCommand.ExecuteAsync(null);
+
+        var progress = new UninstallProgressViewModel(vm, []);
+        Assert.True(progress.IsSearch);
+        Assert.False(vm.ShowsLeftovers);
+        Assert.True(progress.ShowsSearchEmpty);
+        Assert.Equal("No old program leftovers found.", progress.HeaderText);
+        Assert.False(vm.IsScanningLeftovers);
+
+        vm.LeftoverDiscovery = (_, _) => throw new IOException("disk gone");
+        vm.KeepLeftoversCommand.Execute(null);
+        await vm.SearchLeftoversCommand.ExecuteAsync(null);
+        Assert.False(vm.IsScanningLeftovers);
+        Assert.False(vm.ShowsLeftovers);
+    }
+
+    [Fact]
+    public async Task The_leftover_search_is_refused_while_a_run_is_busy()
+    {
+        var (vm, _) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
+        var gate = new TaskCompletionSource();
+        vm.LeftoverDiscovery = (_, _) =>
+        {
+            gate.Task.GetAwaiter().GetResult();
+            return [];
+        };
+
+        var search = vm.SearchLeftoversCommand.ExecuteAsync(null);
+        Assert.True(vm.IsScanningLeftovers);
+        Assert.False(vm.SearchLeftoversCommand.CanExecute(null));
+        gate.SetResult();
+        await search;
+        Assert.False(vm.IsScanningLeftovers);
+    }
+
+    [Fact]
     public async Task The_leftover_step_totals_the_ticked_sizes_flips_all_and_none_reports_what_was_freed_and_can_be_kept()
     {
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));

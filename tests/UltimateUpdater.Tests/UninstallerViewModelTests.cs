@@ -54,6 +54,15 @@ public class UninstallerViewModelTests
 
         public List<IReadOnlyList<UninstallLeftoverGroup>> RemovedGroups { get; } = [];
 
+        /// <summary>The paths the leftover search's removal was asked to delete, one list per call.</summary>
+        public List<IReadOnlyList<string>> RemovedFolders { get; } = [];
+
+        public Task<UninstallLeftoverResult> RemoveOldProgramFoldersAsync(IReadOnlyList<string> paths, CancellationToken cancellationToken)
+        {
+            RemovedFolders.Add(paths);
+            return Task.FromResult(new UninstallLeftoverResult(paths.Count, 0, paths.Count * 1024L));
+        }
+
         public int ScanCalls { get; private set; }
 
         /// <summary>Off by default so the older tests see no restore point step.</summary>

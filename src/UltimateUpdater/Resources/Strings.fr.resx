@@ -2956,4 +2956,28 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerLeftoversFreed" xml:space="preserve">
     <value>Libéré : {0}</value>
   </data>
+  <data name="UninstallerSearchLeftovers" xml:space="preserve">
+    <value>Chercher les résidus d'anciens programmes</value>
+  </data>
+  <data name="UninstallerSearchLeftoversTip" xml:space="preserve">
+    <value>Cherche les dossiers de programmes qui ne sont plus installés. Rien n'est supprimé sans ton choix.</value>
+  </data>
+  <data name="UninstallerSearchGroup" xml:space="preserve">
+    <value>Dossiers de programmes qui ne sont plus installés</value>
+  </data>
+  <data name="UninstallSearchRunning" xml:space="preserve">
+    <value>Recherche de résidus d'anciens programmes…</value>
+  </data>
+  <data name="UninstallSearchFound" xml:space="preserve">
+    <value>{0} trouvé(s)</value>
+  </data>
+  <data name="UninstallSearchDone" xml:space="preserve">
+    <value>Terminé : {0} supprimé(s)</value>
+  </data>
+  <data name="UninstallSearchNothing" xml:space="preserve">
+    <value>Aucun résidu d'ancien programme trouvé.</value>
+  </data>
+  <data name="UninstallSearchAllGone" xml:space="preserve">
+    <value>Il ne reste rien à supprimer.</value>
+  </data>
 </root>
