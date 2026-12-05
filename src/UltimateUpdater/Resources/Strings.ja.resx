@@ -989,10 +989,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>実行を継続</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>更新またはクリーンアップがまだ実行中です</value>
+    <value>更新、クリーンアップ、またはアンインストールがまだ実行中です</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>今終了すると途中で停止します。パッケージが中途半端にインストールされたり、クリーンアップが未完了になったりする可能性があります。ウィンドウを閉じるだけなら処理は続行されます。</value>
+    <value>今終了すると途中で停止します。パッケージが中途半端にインストールされたり、プログラムが中途半端に削除されたり、クリーンアップが未完了になったりする可能性があります。ウィンドウを閉じるだけなら処理は続行されます。</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>過去のクリーンアップ</value>
@@ -2662,9 +2662,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerSelectedCountSize" xml:space="preserve">
     <value>{0} 件を選択 · {1}</value>
   </data>
-  <data name="UninstallerConfirm" xml:space="preserve">
-    <value>{0} 件をアンインストールしますか? サイレントモードのないプログラムは独自のウィンドウを表示します。</value>
-  </data>
   <data name="UninstallerAcknowledge" xml:space="preserve">
     <value>これらが Windows や他のプログラムに影響する可能性があることを理解しています。</value>
   </data>
@@ -2883,5 +2880,32 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
     <value>もう一度検索してから、インストールしてください。</value>
+  </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>ここにはゲームしかなく、非表示になっています。</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>ゲームを表示</value>
+  </data>
+  <data name="UninstallConfirmHeadlineOne" xml:space="preserve">
+    <value>このプログラムをアンインストールしますか?</value>
+  </data>
+  <data name="UninstallConfirmFrees" xml:space="preserve">
+    <value>約 {0} を解放します</value>
+  </data>
+  <data name="UninstallConfirmUnknownSize" xml:space="preserve">
+    <value>{0} 件はサイズ不明</value>
+  </data>
+  <data name="UninstallConfirmMore" xml:space="preserve">
+    <value>さらに {0} 件を表示</value>
+  </data>
+  <data name="UninstallConfirmRestorePoint" xml:space="preserve">
+    <value>復元ポイントを作成するか、今日作成済みのものを使用します。</value>
+  </data>
+  <data name="UninstallConfirmOwnWindow" xml:space="preserve">
+    <value>サイレントモードのないプログラムは独自のウィンドウを表示します。</value>
+  </data>
+  <data name="UninstallConfirmManyHeadline" xml:space="preserve">
+    <value>{0} 個のプログラムをアンインストールしますか?</value>
   </data>
 </root>

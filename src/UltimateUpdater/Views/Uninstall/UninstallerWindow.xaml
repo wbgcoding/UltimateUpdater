@@ -163,7 +163,7 @@
                         <ui:SymbolIcon Grid.Column="0" Symbol="LockClosed16" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="7,0,0,0"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                        AutomationProperties.Name="{Binding UnavailableReason}"
-                                       Visibility="{Binding Selectable, Converter={StaticResource InverseBoolToVisibility}}"/>
+                                       Visibility="{Binding IsLocked, Converter={StaticResource BoolToVisibility}}"/>
 
                         <!-- The name cell: a 24 px icon (the app's own once resolved off the UI thread, else a symbol for the kind of entry) and the text lines. -->
                         <Grid Grid.Column="1" Margin="0,0,12,0">
@@ -240,42 +240,9 @@
                         <TextBlock Grid.Column="3" Text="{Binding InstalledText}" FontSize="13" VerticalAlignment="Center" Margin="0,0,10,0"
                                    Style="{StaticResource TabularNumberText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
-                        <!-- The risk pill: a tinted capsule with the cleanup window's dot (green, amber, red) and the level's word; the hover names the reason. -->
-                        <Border Grid.Column="4" HorizontalAlignment="Left" VerticalAlignment="Center" Padding="8,3,10,3" CornerRadius="11"
-                                ToolTip="{Binding RiskTooltip}" AutomationProperties.Name="{Binding RiskTooltip}">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding RiskLevel}" Value="Considered">
-                                            <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}"/>
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding RiskLevel}" Value="Risky">
-                                            <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center">
-                                    <Border.Style>
-                                        <Style TargetType="Border">
-                                            <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBrush}"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding RiskLevel}" Value="Considered">
-                                                    <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}"/>
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding RiskLevel}" Value="Risky">
-                                                    <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Border.Style>
-                                </Border>
-                                <TextBlock Text="{Binding RiskLevelText}" FontSize="12" Margin="6,0,0,0" TextTrimming="CharacterEllipsis"
-                                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                            </StackPanel>
-                        </Border>
+                        <!-- The risk pill (shared template, also used by the confirmation window). -->
+                        <ContentControl Grid.Column="4" Content="{Binding}" ContentTemplate="{StaticResource UninstallRiskBadge}"
+                                        HorizontalAlignment="Left" VerticalAlignment="Center" Focusable="False" IsTabStop="False"/>
                     </Grid>
                 </Grid>
             </DataTemplate>
@@ -594,6 +561,9 @@
                     <ui:Button Appearance="Secondary" Margin="0,12,0,0" HorizontalAlignment="Center" Command="{Binding ShowUnavailableCommand}"
                                Content="{Binding Loc[UninstallerShowUnavailable]}"
                                Visibility="{Binding EmptyBecauseFiltered, Converter={StaticResource BoolToVisibility}}"/>
+                    <ui:Button Appearance="Secondary" Margin="0,12,0,0" HorizontalAlignment="Center" Command="{Binding ShowGamesCommand}"
+                               Content="{Binding Loc[UninstallerShowGames]}"
+                               Visibility="{Binding EmptyBecauseGamesHidden, Converter={StaticResource BoolToVisibility}}"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -723,12 +693,12 @@
                            Content="{Binding Loc[UninstallerStop]}"
                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
                            IsEnabled="{Binding IsStopping, Converter={StaticResource InverseBool}}"/>
-                <ui:Button x:Name="UninstallButton" Command="{Binding UninstallSelectedCommand}" Style="{StaticResource DangerButton}" MinWidth="168"
+                <ui:Button x:Name="UninstallButton" Command="{Binding UninstallSelectedCommand}" Style="{StaticResource DangerOutlineButton}" MinWidth="168"
                            ToolTip="{Binding UninstallButtonText}"
                            AutomationProperties.Name="{Binding UninstallButtonText}">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <ui:SymbolIcon Symbol="Delete24" Style="{StaticResource DangerButtonIcon}" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="UninstallButtonLabel" Style="{StaticResource DangerButtonLabel}" Text="{Binding UninstallButtonText}" VerticalAlignment="Center"/>
+                        <ui:SymbolIcon Symbol="Delete24" Style="{StaticResource DangerOutlineButtonIcon}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="UninstallButtonLabel" Style="{StaticResource DangerOutlineButtonLabel}" Text="{Binding UninstallButtonText}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </ui:Button>
             </StackPanel>

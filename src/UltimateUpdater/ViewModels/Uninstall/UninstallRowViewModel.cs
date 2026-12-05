@@ -73,8 +73,16 @@ public sealed partial class UninstallRowViewModel : ObservableObject
 
     public CleanupRiskLevel RiskLevel => Listing.Risk.Level;
 
-    /// <summary>False for the entries the window shows with a lock instead of a checkbox (this app itself, entries with no safe way to remove).</summary>
-    public bool Selectable => Listing.Risk.Selectable && Listing.Plan.IsRunnable;
+    /// <summary>False for the entries the window shows with a lock (this app itself, entries with no safe way to remove): they never can be removed.</summary>
+    public bool Removable => Listing.Risk.Selectable && Listing.Plan.IsRunnable;
+
+    public bool IsLocked => !Removable;
+
+    /// <summary>True once the run took the entry away (a pending restart counts): it is not ticked again.</summary>
+    public bool IsDone => State is UninstallRowState.Removed or UninstallRowState.NeedsRestart;
+
+    /// <summary>Whether a tick may sit on the row: it can be removed and a run has not already removed it.</summary>
+    public bool Selectable => Removable && !IsDone;
 
     public bool IsRisky => RiskLevel == CleanupRiskLevel.Risky;
 
@@ -95,7 +103,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     public string UnavailableReason => UninstallRowText.Unavailable(this);
 
     /// <summary>The small line under the details: why a locked row cannot be removed, else the plan's note (a Windows update that may be refused, an empty game folder).</summary>
-    public string InfoText => Selectable ? NoteText : UnavailableReason;
+    public string InfoText => IsDone ? string.Empty : Selectable ? NoteText : UnavailableReason;
 
     public bool HasInfo => InfoText.Length > 0;
 
@@ -125,7 +133,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     public bool ShowsMethodTag => Listing.Plan.Method == UninstallMethod.Interactive;
 
     /// <summary>The hover on the row: why it cannot be ticked, otherwise how it is removed.</summary>
-    public string RowTooltip => Selectable ? MethodText : UnavailableReason;
+    public string RowTooltip => IsDone ? string.Empty : Selectable ? MethodText : UnavailableReason;
 
     internal void SetSharesNameWithVisibleRow(bool shares)
     {
@@ -142,7 +150,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     public string SortName => Name;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StateText), nameof(ShowsState))]
+    [NotifyPropertyChangedFor(nameof(StateText), nameof(ShowsState), nameof(IsDone), nameof(Selectable), nameof(UnavailableReason), nameof(InfoText), nameof(HasInfo), nameof(RowTooltip))]
     private UninstallRowState state;
 
     /// <summary>Why a failed row failed, in the user's words.</summary>
@@ -218,7 +226,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     private static readonly string[] DerivedProperties =
     [
         nameof(Listing), nameof(Entry), nameof(Name), nameof(KindSymbol), nameof(Publisher), nameof(Version), nameof(SizeBytes), nameof(InstallDate),
-        nameof(SizeText), nameof(InstalledText), nameof(RiskLevel), nameof(Selectable), nameof(IsRisky), nameof(RiskLevelText),
+        nameof(SizeText), nameof(InstalledText), nameof(RiskLevel), nameof(Removable), nameof(IsLocked), nameof(Selectable), nameof(IsRisky), nameof(RiskLevelText),
         nameof(ReasonText), nameof(RiskTooltip), nameof(MethodText), nameof(NoteText), nameof(HasNote), nameof(UnavailableReason), nameof(SortName),
         nameof(SourceLabel), nameof(FolderText), nameof(FolderPath), nameof(OriginText), nameof(HasOrigin),
         nameof(DetailText), nameof(HasDetail), nameof(ShowsMethodTag), nameof(RowTooltip), nameof(InfoText), nameof(HasInfo),
@@ -270,7 +278,7 @@ internal static class UninstallRowText
     /// there is simply no way to remove it. Empty when the row is selectable.</summary>
     internal static string Unavailable(UninstallRowViewModel row)
     {
-        if (row.Selectable)
+        if (row.Selectable || row.IsDone)
             return string.Empty;
 
         var loc = LocalizationService.Instance;

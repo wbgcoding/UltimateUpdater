@@ -989,10 +989,10 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Laisser continuer</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Des mises à jour ou un nettoyage sont encore en cours</value>
+    <value>Des mises à jour, un nettoyage ou une désinstallation sont encore en cours</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Quitter maintenant les arrête à mi-chemin : un paquet peut rester à moitié installé et un nettoyage inachevé. Fermer la fenêtre à la place les laisse continuer.</value>
+    <value>Quitter maintenant les arrête à mi-chemin : un paquet peut rester à moitié installé, un programme à moitié supprimé et un nettoyage inachevé. Fermer la fenêtre à la place les laisse continuer.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Nettoyages précédents</value>
@@ -2662,9 +2662,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerSelectedCountSize" xml:space="preserve">
     <value>{0} sélectionnés · {1}</value>
   </data>
-  <data name="UninstallerConfirm" xml:space="preserve">
-    <value>Désinstaller {0} éléments ? Les programmes sans mode silencieux affichent leur propre fenêtre.</value>
-  </data>
   <data name="UninstallerAcknowledge" xml:space="preserve">
     <value>Je comprends que cela peut affecter Windows ou d'autres programmes.</value>
   </data>
@@ -2883,5 +2880,32 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
     <value>Relancez la recherche, puis installez-la.</value>
+  </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Il n'y a ici que des jeux, et ils sont masqués.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Afficher les jeux</value>
+  </data>
+  <data name="UninstallConfirmHeadlineOne" xml:space="preserve">
+    <value>Désinstaller ce programme ?</value>
+  </data>
+  <data name="UninstallConfirmFrees" xml:space="preserve">
+    <value>Libère environ {0}</value>
+  </data>
+  <data name="UninstallConfirmUnknownSize" xml:space="preserve">
+    <value>{0} sans taille connue</value>
+  </data>
+  <data name="UninstallConfirmMore" xml:space="preserve">
+    <value>Afficher {0} de plus</value>
+  </data>
+  <data name="UninstallConfirmRestorePoint" xml:space="preserve">
+    <value>Un point de restauration est créé, ou celui d'aujourd'hui est utilisé.</value>
+  </data>
+  <data name="UninstallConfirmOwnWindow" xml:space="preserve">
+    <value>Les programmes sans mode silencieux affichent leur propre fenêtre.</value>
+  </data>
+  <data name="UninstallConfirmManyHeadline" xml:space="preserve">
+    <value>Désinstaller {0} programmes ?</value>
   </data>
 </root>

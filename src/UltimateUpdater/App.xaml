@@ -309,6 +309,83 @@
                 </Style.Triggers>
             </Style>
 
+            <!-- The quiet form of the destructive button: the secondary button's own fill, with the label, the icon and a 1 px border in the critical colour. It stands for an action that only OPENS the confirmation (the uninstaller's footer button); the confirmation itself keeps the solid DangerButton. The critical brush is #C42B1C in light (5.7:1 on the secondary fill) and #FF99A4 in dark; DangerOutlineButtonLabel and DangerOutlineButtonIcon carry it on the content, because the button's own Foreground is overwritten by WPF-UI's pressed and hover triggers. Disabled reads as every disabled button. Under Windows high contrast the system colours take over, like DangerButton. -->
+            <Style x:Key="DangerOutlineButton" TargetType="{x:Type ui:Button}" BasedOn="{StaticResource PressedForegroundFix}">
+                <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="MouseOverBorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                <Setter Property="PressedBorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}"/>
+                    </Trigger>
+                    <DataTrigger Binding="{Binding Path=(SystemParameters.HighContrast), Mode=OneWay}" Value="True">
+                        <Setter Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                        <Setter Property="MouseOverBorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="DangerOutlineButtonLabel" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=ui:Button}}" Value="False">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Path=(SystemParameters.HighContrast), Mode=OneWay}" Value="True">
+                        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="DangerOutlineButtonIcon" TargetType="ui:SymbolIcon">
+                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource AncestorType=ui:Button}}" Value="False">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorDisabledBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Path=(SystemParameters.HighContrast), Mode=OneWay}" Value="True">
+                        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <!-- The risk pill of the uninstaller list and of its confirmation: a tinted capsule with the cleanup window's dot (green, amber, red) and the level's word; the hover names the reason. Content is an UninstallRowViewModel. -->
+            <DataTemplate x:Key="UninstallRiskBadge">
+                <Border Padding="8,3,10,3" CornerRadius="11"
+                        ToolTip="{Binding RiskTooltip}" AutomationProperties.Name="{Binding RiskTooltip}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding RiskLevel}" Value="Considered">
+                                    <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBackgroundBrush}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding RiskLevel}" Value="Risky">
+                                    <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBackgroundBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding RiskLevel}" Value="Considered">
+                                            <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding RiskLevel}" Value="Risky">
+                                            <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                        </Border>
+                        <TextBlock Text="{Binding RiskLevelText}" FontSize="12" Margin="6,0,0,0" TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+
             <!-- The window buttons' hover state is added in code (App.AddTitleBarHover): WPF-UI keys no base style for TitleBarButton, so XAML cannot derive from it without the self-reference trap above. -->
 
             <!-- App-wide scrollbar: a solid, opaque 14 px gutter so content ends to its left and never draws under icons in the last column. Rounded thumb, no up/down buttons. Implicit by type so every ScrollViewer picks it up. -->

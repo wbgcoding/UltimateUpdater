@@ -989,10 +989,10 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Weiterlaufen lassen</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Updates oder eine Bereinigung laufen noch</value>
+    <value>Updates, eine Bereinigung oder eine Deinstallation laufen noch</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Wenn du jetzt beendest, werden sie mittendrin abgebrochen: Ein Paket kann halb installiert, eine Bereinigung unfertig bleiben. Schließt du stattdessen nur das Fenster, laufen sie weiter.</value>
+    <value>Wenn du jetzt beendest, werden sie mittendrin abgebrochen: Ein Paket kann halb installiert, ein Programm halb entfernt und eine Bereinigung unfertig bleiben. Schließt du stattdessen nur das Fenster, laufen sie weiter.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Frühere Bereinigungen</value>
@@ -2662,9 +2662,6 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerSelectedCountSize" xml:space="preserve">
     <value>{0} ausgewählt · {1}</value>
   </data>
-  <data name="UninstallerConfirm" xml:space="preserve">
-    <value>{0} Einträge deinstallieren? Programme ohne stillen Modus zeigen ihr eigenes Fenster.</value>
-  </data>
   <data name="UninstallerAcknowledge" xml:space="preserve">
     <value>Mir ist klar, dass diese Einträge Windows oder andere Programme beeinträchtigen können.</value>
   </data>
@@ -2883,5 +2880,32 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
     <value>Erneut suchen und dann installieren.</value>
+  </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Hier sind nur Spiele, und die sind ausgeblendet.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Spiele einblenden</value>
+  </data>
+  <data name="UninstallConfirmHeadlineOne" xml:space="preserve">
+    <value>Dieses Programm deinstallieren?</value>
+  </data>
+  <data name="UninstallConfirmFrees" xml:space="preserve">
+    <value>Gibt etwa {0} frei</value>
+  </data>
+  <data name="UninstallConfirmUnknownSize" xml:space="preserve">
+    <value>{0} ohne bekannte Größe</value>
+  </data>
+  <data name="UninstallConfirmMore" xml:space="preserve">
+    <value>{0} weitere anzeigen</value>
+  </data>
+  <data name="UninstallConfirmRestorePoint" xml:space="preserve">
+    <value>Ein Wiederherstellungspunkt wird erstellt oder ein heutiger genutzt.</value>
+  </data>
+  <data name="UninstallConfirmOwnWindow" xml:space="preserve">
+    <value>Programme ohne stillen Modus zeigen ihr eigenes Fenster.</value>
+  </data>
+  <data name="UninstallConfirmManyHeadline" xml:space="preserve">
+    <value>{0} Programme deinstallieren?</value>
   </data>
 </root>

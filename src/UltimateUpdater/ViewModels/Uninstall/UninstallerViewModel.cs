@@ -190,15 +190,21 @@ public sealed partial class UninstallerViewModel : ObservableObject
     public bool EmptyBecauseFiltered => _all.Count > 0 && ActiveSection.Rows.Count == 0 && HiddenUnavailableCount > 0
                                         && SearchText.Trim().Length == 0;
 
+    /// <summary>True when the active tab is empty only because "Hide games" hides its rows (everything the search leaves in the tab is a hidden game).</summary>
+    public bool EmptyBecauseGamesHidden => _all.Count > 0 && ActiveSection.Rows.Count == 0 && OnlyHiddenGamesInActiveTab;
+
+    private bool OnlyHiddenGamesInActiveTab { get; set; }
+
     public string EmptyText => Loc[
         _all.Count == 0 ? (_loadFailed ? "UninstallerLoadFailed" : "UninstallerEmpty")
+        : EmptyBecauseGamesHidden ? "UninstallerOnlyGamesHidden"
         : EmptyBecauseFiltered ? "UninstallerAllUnavailable"
         : "UninstallerNoMatch"];
 
     /// <summary>The short explanation under the empty line: what would fill the table, or how to get the rows back; none after a failed read (that line already says to reload).</summary>
     public string EmptyHint => _all.Count == 0
         ? (_loadFailed ? string.Empty : Loc["UninstallerEmptyHint"])
-        : EmptyBecauseFiltered ? string.Empty
+        : EmptyBecauseFiltered || EmptyBecauseGamesHidden ? string.Empty
         : OtherMatches.Count > 0 ? Loc["UninstallerNoMatchOtherTabs"] : Loc["UninstallerNoMatchHint"];
 
     public bool HasEmptyHint => EmptyHint.Length > 0;
@@ -231,6 +237,10 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// <summary>The empty table's button when the filter hides every row of the tab.</summary>
     [RelayCommand]
     private void ShowUnavailable() => HideUnavailable = false;
+
+    /// <summary>The empty table's button when "Hide games" hides every row of the tab.</summary>
+    [RelayCommand]
+    private void ShowGames() => HideGames = false;
 
     /// <summary>Reads the machine's installed entries on a background thread and brings the table to them. A second call replaces the first.</summary>
     public async Task LoadAsync()
@@ -363,16 +373,19 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// Brings the table to a fresh full read without replacing it: a row whose key is still there keeps its object
     /// (tick, place in the list) and takes the new data, a new key adds a row, a key that vanished removes its row.
     /// A ticked row that vanished or can no longer be removed loses its tick, and the note under the table names it.
-    /// Skipped while a run or a leftover step is working, whose rows (including the removed ones the summary counts)
-    /// must stay as they are.
+    /// Not done while a run or a leftover step is working, whose rows (including the removed ones the summary counts)
+    /// must stay as they are: the read is kept and merged when the work ends.
     /// </summary>
     internal void MergeListings(IReadOnlyList<UninstallListing> listings)
     {
         if (IsBusy)
         {
-            _logging.Info("uninstaller: fresh read not merged, a run is in progress");
+            _logging.Info("uninstaller: fresh read waits for the end of the run");
+            _pendingMerge = listings;
             return;
         }
+
+        _pendingMerge = null;
 
         var ticked = _all.Where(row => row.IsSelected).ToList();
         var existing = new Dictionary<string, UninstallRowViewModel>(StringComparer.OrdinalIgnoreCase);
@@ -404,7 +417,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
         UpdateSelectionState();
         ResolveIcons();
         RefreshSuggestions();
+        OnPropertyChanged(nameof(SummaryText));
     }
+
+    /// <summary>The newest fresh read that arrived while the window was busy; merged when the work ends.</summary>
+    private IReadOnlyList<UninstallListing>? _pendingMerge;
 
     /// <summary>Names the entries a read took out of the selection; nothing to name leaves an earlier note alone.</summary>
     private void NoteDroppedTicks(IReadOnlyList<UninstallRowViewModel> dropped)
@@ -455,6 +472,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
         (HideUnavailable && !row.Selectable && row.State == UninstallRowState.Idle)
         || (HideGames && row.Entry.IsGame && !row.IsSelected && row.State == UninstallRowState.Idle);
 
+    /// <summary>A game that only the games filter keeps out: showing games would bring it back.</summary>
+    private bool IsHiddenByGamesFilterOnly(UninstallRowViewModel row) =>
+        HideGames && row.Entry.IsGame && !row.IsSelected && row.State == UninstallRowState.Idle
+        && !(HideUnavailable && !row.Selectable);
+
     /// <summary>Applies the search, the filter and the sort to every tab, and moves off a tab that no longer has entries.</summary>
     internal void Refresh()
     {
@@ -483,6 +505,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         UnavailableInActiveTab = inTab.Count(row => !row.Selectable && row.State == UninstallRowState.Idle);
         GamesInActiveTab = inTab.Count(row => row.Entry.IsGame);
         HiddenUnavailableCount = HideUnavailable ? UnavailableInActiveTab : 0;
+        OnlyHiddenGamesInActiveTab = HideGames && inTab.Count > 0 && inTab.All(IsHiddenByGamesFilterOnly);
     }
 
     private void RaiseTableState()
@@ -491,6 +514,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsLoadingText));
         OnPropertyChanged(nameof(ShowsEmptyText));
         OnPropertyChanged(nameof(EmptyBecauseFiltered));
+        OnPropertyChanged(nameof(EmptyBecauseGamesHidden));
         OnPropertyChanged(nameof(EmptyText));
         OnPropertyChanged(nameof(EmptyHint));
         OnPropertyChanged(nameof(HasEmptyHint));
@@ -593,10 +617,26 @@ public sealed partial class UninstallerViewModel : ObservableObject
         RefreshLeftoverText();
     }
 
-    /// <summary>Cancels a list read in flight; the window closed for good.</summary>
+    /// <summary>Cancels a list read in flight and a run still going; the window closed for good.</summary>
     public void Discard()
     {
         _loadCts?.Cancel();
         _highlightCts?.Cancel();
+        try
+        {
+            _runCts?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+            // the run ended in the same moment
+        }
+    }
+
+    /// <summary>The app is closing: cancels the run and waits for it to wind down, but never longer than <paramref name="cap"/>.</summary>
+    public async Task EndRunAsync(TimeSpan cap)
+    {
+        Discard();
+        if (RunTask is { IsCompleted: false } run)
+            await Task.WhenAny(run, Task.Delay(cap));
     }
 }

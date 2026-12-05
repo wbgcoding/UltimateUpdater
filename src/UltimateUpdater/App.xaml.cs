@@ -661,7 +661,27 @@ public partial class App : Application
             return;
 
         _isExiting = true;
+        WaitForUninstallRunToEnd();
         Shutdown();
+    }
+
+    /// <summary>The longest a quit waits for a cancelled uninstall run to wind down.</summary>
+    private static readonly TimeSpan UninstallEndCap = TimeSpan.FromSeconds(10);
+
+    /// <summary>
+    /// A running uninstall is cancelled and given a moment to end, so no removal tool is left running unattended.
+    /// Waits by pumping the dispatcher: the run posts its updates to the UI thread, a blocking wait would deadlock.
+    /// </summary>
+    private void WaitForUninstallRunToEnd()
+    {
+        if (_mainViewModel is not { UninstallIsBusy: true } main)
+            return;
+
+        var frame = new System.Windows.Threading.DispatcherFrame();
+        var dispatcher = System.Windows.Threading.Dispatcher.CurrentDispatcher;
+        _ = main.EndUninstallRunAsync(UninstallEndCap).ContinueWith(
+            _ => dispatcher.BeginInvoke(() => frame.Continue = false), TaskScheduler.Default);
+        System.Windows.Threading.Dispatcher.PushFrame(frame);
     }
 
     private static bool ConfirmQuitDuringRunningWork()

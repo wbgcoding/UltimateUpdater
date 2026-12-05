@@ -45,8 +45,8 @@ public sealed partial class UninstallerViewModel
     [NotifyPropertyChangedFor(nameof(HasSummary), nameof(SummaryText))]
     private bool runFinished;
 
-    /// <summary>Anything is going on that the window must not be rebuilt over: the removals, or the leftover scan or removal after them.</summary>
-    public bool IsBusy => IsRunning || IsScanningLeftovers || IsRemovingLeftovers;
+    /// <summary>Anything is going on that the window must not be rebuilt over: the removals, the wrap-up after them, or the leftover scan or removal.</summary>
+    public bool IsBusy => IsRunning || IsFinishing || IsScanningLeftovers || IsRemovingLeftovers;
 
     public bool HasLeftovers => LeftoverGroups.Count > 0;
 
@@ -161,14 +161,26 @@ public sealed partial class UninstallerViewModel
         {
             var result = await _backend.RemoveLeftoversAsync(picks, CancellationToken.None);
             LeftoversRemoved += result.Removed;
+            _logging.Event(
+                ActivityLog.Uninstall,
+                ActivityLog.UninstallLeftovers(picks.Select(group => group.Entry.Name), result.Removed, result.FreedBytes));
             if (result.QuarantinedOrEmpty.Count > 0)
                 LeftoversRestorable = true;
             if (result.Skipped > 0)
                 _logging.Warn($"Uninstaller: {result.Skipped} leftover(s) could not be removed and stay listed.");
 
             // Whatever is still there (kept, failed, unticked) is shown again; what is gone drops out.
-            var rest = await _backend.FindLeftoversAsync(entries, CancellationToken.None);
-            SetLeftovers(rest, unticked);
+            try
+            {
+                var rest = await _backend.FindLeftoversAsync(entries, CancellationToken.None);
+                SetLeftovers(rest, unticked);
+            }
+            catch (Exception ex)
+            {
+                // The removal itself worked: a failed look afterwards must not turn it into "failed" nor bring the removed items back.
+                _logging.Warn($"Leftover rescan after the removal failed: {ex.Message}");
+                DropRemovedLeftovers(picks, result);
+            }
         }
         catch (Exception ex)
         {
@@ -180,6 +192,28 @@ public sealed partial class UninstallerViewModel
             IsRemovingLeftovers = false;
             OnLeftoverSelectionChanged();
         }
+    }
+
+    /// <summary>
+    /// Without a rescan the removed items leave the list by what is known: all ticked ones when every one went away,
+    /// none when some stayed (which ones is not known, so they all stay listed).
+    /// </summary>
+    private void DropRemovedLeftovers(IReadOnlyList<UninstallLeftoverGroup> picks, UninstallLeftoverResult result)
+    {
+        if (result.Skipped > 0)
+            return;
+
+        var gone = picks.SelectMany(group => group.Items).ToHashSet();
+        foreach (var group in LeftoverGroups.ToList())
+        {
+            foreach (var item in group.Items.Where(item => gone.Contains(item.Item)).ToList())
+                group.Items.Remove(item);
+
+            if (group.Items.Count == 0)
+                LeftoverGroups.Remove(group);
+        }
+
+        UpdateLeftoverState();
     }
 
     private void RefreshLeftoverText()

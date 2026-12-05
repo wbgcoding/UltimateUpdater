@@ -14,14 +14,14 @@ public class UninstallerLeftoversTests
     private static LeftoverItem Item(string path, bool preselected = true, LeftoverKind kind = LeftoverKind.Folder, LeftoverLane lane = LeftoverLane.User) =>
         new(kind, lane, path, Path.GetFileName(path), preselected, 1024);
 
-    private static Func<IReadOnlyList<InstalledProgramEntry>, IReadOnlyList<UninstallLeftoverGroup>> TwoItemsFor(params string[] names) =>
+    internal static Func<IReadOnlyList<InstalledProgramEntry>, IReadOnlyList<UninstallLeftoverGroup>> TwoItemsFor(params string[] names) =>
         removed => [.. removed.Where(entry => names.Contains(entry.Name)).Select(entry => new UninstallLeftoverGroup(
             entry, [Item($@"C:\Users\x\AppData\Roaming\{entry.Name}"), Item($@"HKCU\Software\{entry.Name}", preselected: false, LeftoverKind.RegistryKey)]))];
 
     private static async Task RunAsync(UninstallerViewModel vm)
     {
         vm.SelectAllCommand.Execute(null);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
     }
 
@@ -132,7 +132,7 @@ public class UninstallerLeftoversTests
         };
         backend.Leftovers = TwoItemsFor("First", "Second");
         vm.SelectAllCommand.Execute(null);
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
 
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await started.Task.WaitAsync(Patience);
@@ -216,6 +216,39 @@ public class UninstallerLeftoversTests
     }
 
     [Fact]
+    public async Task A_rescan_that_throws_after_a_good_removal_shows_the_result_and_drops_the_removed_items()
+    {
+        var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
+        var twoItems = TwoItemsFor("A");
+        backend.Leftovers = removed => backend.ScanCalls > 1 ? throw new IOException("scan failed") : twoItems(removed);
+        await RunAsync(vm);
+        Assert.Equal(2, vm.LeftoverGroups.Single().Items.Count);
+
+        await vm.RemoveLeftoversCommand.ExecuteAsync(null);
+
+        Assert.False(vm.LeftoversFailed);
+        Assert.Equal(1, vm.LeftoversRemoved);
+        var rest = Assert.Single(vm.LeftoverGroups).Items.Single();
+        Assert.EndsWith(@"Software\A", rest.Item.Path);
+        Assert.False(vm.IsRemovingLeftovers);
+    }
+
+    [Fact]
+    public async Task A_rescan_that_throws_after_a_partial_removal_keeps_everything_listed()
+    {
+        var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
+        var twoItems = TwoItemsFor("A");
+        backend.Leftovers = removed => backend.ScanCalls > 1 ? throw new IOException("scan failed") : twoItems(removed);
+        backend.RemoveLeftovers = _ => Task.FromResult(new UninstallLeftoverResult(0, 1, 0));
+        await RunAsync(vm);
+
+        await vm.RemoveLeftoversCommand.ExecuteAsync(null);
+
+        Assert.False(vm.LeftoversFailed);
+        Assert.Equal(2, vm.LeftoverGroups.Single().Items.Count);
+    }
+
+    [Fact]
     public async Task A_rescan_keeps_an_item_the_user_unticked_unticked()
     {
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
@@ -260,7 +293,7 @@ public class UninstallerLeftoversTests
             return new UninstallLeftoverResult(1, 0, 0);
         };
         vm.AllRows.Single(row => row.Name == "A").IsSelected = true;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
         vm.AllRows.Single(row => row.Name == "B").IsSelected = true;
 
@@ -290,7 +323,7 @@ public class UninstallerLeftoversTests
             return new UninstallExecutionResult(0);
         };
         vm.AllRows.Single().IsSelected = true;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
 
         var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
         await started.Task.WaitAsync(Patience);
@@ -310,7 +343,7 @@ public class UninstallerLeftoversTests
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"), UninstallerViewModelTests.Listing("B"));
         backend.Leftovers = TwoItemsFor("A");
         vm.AllRows.Single(row => row.Name == "A").IsSelected = true;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
         Assert.True(vm.HasLeftovers);
 
@@ -319,7 +352,9 @@ public class UninstallerLeftoversTests
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
 
         Assert.False(vm.HasLeftovers);
-        Assert.Equal("1 removed, 0 failed, 0 leftovers removed", vm.SummaryText);
+
+        // The first program stays in the list as removed, so the summary counts it with the second one.
+        Assert.Equal("2 removed, 0 failed, 0 leftovers removed", vm.SummaryText);
     }
 
     [Fact]

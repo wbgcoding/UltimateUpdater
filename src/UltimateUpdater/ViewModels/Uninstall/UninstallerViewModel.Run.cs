@@ -11,10 +11,17 @@ public sealed partial class UninstallerViewModel
     private CancellationTokenSource? _runCts;
     private SynchronizationContext? _uiContext;
 
-    /// <summary>Asks the user before a run: headline, body, the sentence to tick (null: none). Replaced by tests; the default is the themed confirm dialog.</summary>
-    public Func<string, string, string?, bool> Confirm { get; set; } = (headline, body, acknowledge) =>
-        Dialogs.Confirm(
-            headline, body, LocalizationService.Instance["UninstallButton"], destructive: true, acknowledgeText: acknowledge);
+    /// <summary>True once the runner was started: from then on Stop goes to it. Before (the restore point step), Stop cancels the run token instead.</summary>
+    private bool _removalsStarted;
+
+    /// <summary>Asks the user before a run, with the rows about to go. Replaced by tests; the default is the confirmation window.</summary>
+    public Func<IReadOnlyList<UninstallRowViewModel>, bool> Confirm
+    {
+        get => _confirm ??= rows => Dialogs.ConfirmUninstall(BuildConfirmation(rows));
+        set => _confirm = value;
+    }
+
+    private Func<IReadOnlyList<UninstallRowViewModel>, bool>? _confirm;
 
     /// <summary>Asks whether to remove anyway when no restore point could be created. Replaced by tests; the default is the themed confirm dialog.</summary>
     public Func<bool> ConfirmWithoutRestorePoint { get; set; } = () =>
@@ -34,6 +41,12 @@ public sealed partial class UninstallerViewModel
 
     partial void OnIsRunningChanged(bool value) => OnBusyChanged();
 
+    /// <summary>True from the end of the removals until the cache is saved and the leftover scan is over: the window is still busy then, so it is never rebuilt over the run's result.</summary>
+    [ObservableProperty]
+    private bool isFinishing;
+
+    partial void OnIsFinishingChanged(bool value) => OnBusyChanged();
+
     partial void OnIsScanningLeftoversChanged(bool value) => OnBusyChanged();
 
     partial void OnIsRemovingLeftoversChanged(bool value) => OnBusyChanged();
@@ -45,6 +58,9 @@ public sealed partial class UninstallerViewModel
         OnPropertyChanged(nameof(CanRemoveLeftovers));
         UpdateSelectionState();
         RemoveLeftoversCommand.NotifyCanExecuteChanged();
+
+        if (!IsBusy && _pendingMerge is { } pending)
+            MergeListings(pending);
     }
 
     /// <summary>True from the moment Stop was pressed until the run ends: the running removals finish, no further one starts.</summary>
@@ -54,18 +70,12 @@ public sealed partial class UninstallerViewModel
     /// <summary>The task of the current run, so a test (or a closing app) can await it.</summary>
     public Task? RunTask { get; private set; }
 
-    /// <summary>The text of the confirmation: the item count, and with a Risky row among them each one with its reason.</summary>
-    internal (string Headline, string Body, string? Acknowledge) ConfirmationTexts(IReadOnlyList<UninstallRowViewModel> rows)
-    {
-        var headline = string.Format(Loc["UninstallerConfirm"], rows.Count);
-        var risky = rows.Where(row => row.IsRisky).ToList();
-        if (risky.Count == 0)
-            return (headline, string.Empty, null);
-
-        var body = string.Join(
-            Environment.NewLine, risky.Select(row => LabelValue.Join(row.Name, row.ReasonText)));
-        return (headline, body, Loc["UninstallerAcknowledge"]);
-    }
+    /// <summary>The confirmation window's content for these rows: the list, the freed size, the restore point line, the acknowledge sentence.</summary>
+    internal UninstallConfirmViewModel BuildConfirmation(IReadOnlyList<UninstallRowViewModel> rows) =>
+        new(rows, UninstallRestorePointPolicy.Wanted(
+            _backend.BackupMode,
+            rows.Any(row => row.Listing.Plan is { IsRunnable: true, Elevated: true }),
+            rows.Any(row => row.IsRisky)));
 
     [RelayCommand(CanExecute = nameof(CanUninstall))]
     private Task UninstallSelected()
@@ -77,8 +87,7 @@ public sealed partial class UninstallerViewModel
         if (rows.Count == 0)
             return Task.CompletedTask;
 
-        var (headline, body, acknowledge) = ConfirmationTexts(rows);
-        if (!Confirm(headline, body, acknowledge))
+        if (!Confirm(rows))
             return Task.CompletedTask;
 
         return RunTask = RunAsync(rows);
@@ -89,8 +98,10 @@ public sealed partial class UninstallerViewModel
         _uiContext = SynchronizationContext.Current;
         IsRunning = true;
         IsStopping = false;
+        _removalsStarted = false;
         ClearLeftovers();
-        foreach (var row in _all)
+        // A row an earlier run removed keeps its state: it is gone, it is never reset to something that can be ticked again.
+        foreach (var row in _all.Where(row => !row.IsDone))
         {
             row.Reason = null;
             row.State = UninstallRowState.Idle;
@@ -115,10 +126,19 @@ public sealed partial class UninstallerViewModel
             return;
         }
 
+        _removalsStarted = true;
+        var startedAt = new System.Collections.Concurrent.ConcurrentDictionary<InstalledProgramEntry, long>();
         try
         {
             var results = await Task.Run(
-                () => runner.RunAsync(rows.Select(row => row.Entry).ToList(), update => Post(() => ApplyUpdate(byEntry, update)), cts.Token));
+                () => runner.RunAsync(
+                    rows.Select(row => row.Entry).ToList(),
+                    update =>
+                    {
+                        LogUpdate(byEntry, startedAt, update);
+                        Post(() => ApplyUpdate(byEntry, update));
+                    },
+                    cts.Token));
 
             // The row shows only the short reason; the tool's own words and the exit code go to the log.
             foreach (var failed in results.Where(result => result.Outcome == UninstallOutcome.Failed))
@@ -154,17 +174,27 @@ public sealed partial class UninstallerViewModel
             _runner = null;
             _runCts = null;
             IsStopping = false;
+
+            // Finishing is raised before the run flag drops, so the window is busy without a gap until the leftover scan is over.
+            IsFinishing = true;
             IsRunning = false;
             RunFinished = true;
         }
 
-        // The next start's head start: what is still installed after this run, not the rows the run just removed.
-        await SaveCacheAsync(
-            _all.Where(row => row.State is not (UninstallRowState.Removed or UninstallRowState.NeedsRestart)).Select(row => row.Listing));
+        try
+        {
+            // The next start's head start: what is still installed after this run, not the rows the run just removed.
+            await SaveCacheAsync(
+                _all.Where(row => row.State is not (UninstallRowState.Removed or UninstallRowState.NeedsRestart)).Select(row => row.Listing));
 
-        // A driver package or a Windows update leaves no program folders or keys to look for.
-        await ScanLeftoversAsync([.. rows.Where(row => row.State == UninstallRowState.Removed
-            && row.Entry.Kind is not (UninstallEntryKind.Driver or UninstallEntryKind.WindowsUpdate))]);
+            // A driver package or a Windows update leaves no program folders or keys to look for.
+            await ScanLeftoversAsync([.. rows.Where(row => row.State == UninstallRowState.Removed
+                && row.Entry.Kind is not (UninstallEntryKind.Driver or UninstallEntryKind.WindowsUpdate))]);
+        }
+        finally
+        {
+            IsFinishing = false;
+        }
     }
 
     /// <summary>
@@ -209,6 +239,44 @@ public sealed partial class UninstallerViewModel
         return done.Task;
     }
 
+    /// <summary>
+    /// The activity log's account of one removal: the start, then how it ended. Runs on the runner's thread, in the order the
+    /// updates arrive, so the file reads like the run; a removal that never started (stopped before its turn) says nothing.
+    /// </summary>
+    private void LogUpdate(
+        Dictionary<InstalledProgramEntry, UninstallRowViewModel> byEntry,
+        System.Collections.Concurrent.ConcurrentDictionary<InstalledProgramEntry, long> startedAt,
+        UninstallEntryUpdate update)
+    {
+        if (!byEntry.TryGetValue(update.Entry, out var row))
+            return;
+
+        var entry = update.Entry;
+        if (update.State == UninstallEntryState.Running)
+        {
+            startedAt[entry] = System.Diagnostics.Stopwatch.GetTimestamp();
+            _logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallStarted(entry.Kind, entry.Name, row.Listing.Plan.Elevated));
+            return;
+        }
+
+        if (update.State != UninstallEntryState.Done || update.Result is not { } result)
+            return;
+
+        TimeSpan? took = startedAt.TryRemove(entry, out var begun) ? System.Diagnostics.Stopwatch.GetElapsedTime(begun) : null;
+        switch (result.Outcome)
+        {
+            case UninstallOutcome.Removed:
+                _logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallSucceeded(entry.Name, took));
+                break;
+            case UninstallOutcome.NeedsRestart:
+                _logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallNeedsRestart(entry.Name));
+                break;
+            case UninstallOutcome.Failed:
+                _logging.EventFailed(ActivityLog.Uninstall, ActivityLog.UninstallFailed(entry.Name, result.Reason, result.ExitCode));
+                break;
+        }
+    }
+
     private static void ApplyUpdate(Dictionary<InstalledProgramEntry, UninstallRowViewModel> byEntry, UninstallEntryUpdate update)
     {
         if (!byEntry.TryGetValue(update.Entry, out var row))
@@ -232,7 +300,7 @@ public sealed partial class UninstallerViewModel
         };
     }
 
-    /// <summary>Stops the run: the removals already going finish, no further one starts.</summary>
+    /// <summary>Stops the run: the removals already going finish, no further one starts. Before the first removal (the restore point is being made) the run ends without removing anything.</summary>
     [RelayCommand]
     private void Stop()
     {
@@ -240,6 +308,9 @@ public sealed partial class UninstallerViewModel
             return;
 
         IsStopping = true;
-        _runner.Stop();
+        if (_removalsStarted)
+            _runner.Stop();
+        else
+            _runCts?.Cancel();
     }
 }

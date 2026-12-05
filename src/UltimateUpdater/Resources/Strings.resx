@@ -989,10 +989,10 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Keep it running</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Updates or a cleanup are still running</value>
+    <value>Updates, a cleanup or an uninstall are still running</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Quitting now stops them halfway: a package can be left half-installed and a cleanup unfinished. Closing the window instead keeps them running.</value>
+    <value>Quitting now stops them halfway: a package can be left half-installed, a program half-removed and a cleanup unfinished. Closing the window instead keeps them running.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Earlier cleanups</value>
@@ -2662,9 +2662,6 @@ Continue with admin rights?</value>
   <data name="UninstallerSelectedCountSize" xml:space="preserve">
     <value>{0} selected · {1}</value>
   </data>
-  <data name="UninstallerConfirm" xml:space="preserve">
-    <value>Uninstall {0} items? Programs without a silent mode show their own window.</value>
-  </data>
   <data name="UninstallerAcknowledge" xml:space="preserve">
     <value>I understand these can affect Windows or other programs.</value>
   </data>
@@ -2883,5 +2880,32 @@ Continue with admin rights?</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
     <value>Search again, then install it.</value>
+  </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Only games are here, and they are hidden.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Show games</value>
+  </data>
+  <data name="UninstallConfirmHeadlineOne" xml:space="preserve">
+    <value>Uninstall this program?</value>
+  </data>
+  <data name="UninstallConfirmFrees" xml:space="preserve">
+    <value>Frees about {0}</value>
+  </data>
+  <data name="UninstallConfirmUnknownSize" xml:space="preserve">
+    <value>{0} without a known size</value>
+  </data>
+  <data name="UninstallConfirmMore" xml:space="preserve">
+    <value>Show {0} more</value>
+  </data>
+  <data name="UninstallConfirmRestorePoint" xml:space="preserve">
+    <value>A restore point is created, or one from today is used.</value>
+  </data>
+  <data name="UninstallConfirmOwnWindow" xml:space="preserve">
+    <value>Programs without a silent mode show their own window.</value>
+  </data>
+  <data name="UninstallConfirmManyHeadline" xml:space="preserve">
+    <value>Uninstall {0} programs?</value>
   </data>
 </root>

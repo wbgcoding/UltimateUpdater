@@ -112,4 +112,48 @@ public class UninstallerHideGamesTests
             Directory.Delete(Path.GetDirectoryName(path)!, recursive: true);
         }
     }
+
+    [Fact]
+    public async Task A_tab_with_only_hidden_games_says_so_and_the_button_brings_them_back()
+    {
+        var vm = await LoadedAsync(Game("Apex Legends"), Game("Skate"));
+        Assert.False(vm.EmptyBecauseGamesHidden);
+
+        vm.HideGames = true;
+
+        Assert.True(vm.ShowsEmptyText);
+        Assert.True(vm.EmptyBecauseGamesHidden);
+        Assert.False(vm.EmptyBecauseFiltered);
+        Assert.Equal("Only games are here, and they are hidden.", vm.EmptyText);
+        Assert.False(vm.HasEmptyHint);
+
+        vm.ShowGamesCommand.Execute(null);
+
+        Assert.False(vm.HideGames);
+        Assert.False(vm.EmptyBecauseGamesHidden);
+        Assert.Equal(2, vm.ActiveSection.Rows.Count);
+    }
+
+    [Fact]
+    public async Task A_search_that_matches_nothing_is_not_blamed_on_the_games_filter()
+    {
+        var vm = await LoadedAsync(Listing("Editor"), Game("Apex Legends"));
+        vm.HideGames = true;
+        vm.SearchText = "nothing like this";
+
+        Assert.True(vm.ShowsEmptyText);
+        Assert.False(vm.EmptyBecauseGamesHidden);
+        Assert.Equal("No program matches the search.", vm.EmptyText);
+    }
+
+    [Fact]
+    public async Task A_tab_that_still_has_a_normal_row_shows_no_empty_text()
+    {
+        var vm = await LoadedAsync(Listing("Editor"), Game("Apex Legends"));
+
+        vm.HideGames = true;
+
+        Assert.False(vm.ShowsEmptyText);
+        Assert.False(vm.EmptyBecauseGamesHidden);
+    }
 }

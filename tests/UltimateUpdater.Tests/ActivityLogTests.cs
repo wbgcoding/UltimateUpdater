@@ -1,4 +1,5 @@
 using UltimateUpdater.Models;
+using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Tests;
 
@@ -158,5 +159,21 @@ public class ActivityLogTests
         Assert.Equal("verified 0.2.0", ActivityLog.SelfUpdateVerified("0.2.0"));
         Assert.Equal("applied 0.2.0 portable", ActivityLog.SelfUpdateApplied("0.2.0", portable: true));
         Assert.Equal("applied 0.2.0 installer", ActivityLog.SelfUpdateApplied("0.2.0", portable: false));
+    }
+
+    [Fact]
+    public void An_uninstall_says_what_was_removed_how_it_ended_and_what_the_leftovers_gave_back()
+    {
+        Assert.Equal("start program:7-Zip admin", ActivityLog.UninstallStarted(UninstallEntryKind.Program, "7-Zip", elevated: true));
+        Assert.Equal("start driver:Chip Driver", ActivityLog.UninstallStarted(UninstallEntryKind.Driver, "Chip Driver", elevated: false));
+        Assert.Equal("ok 7-Zip 1.2s", ActivityLog.UninstallSucceeded("7-Zip", TimeSpan.FromSeconds(1.2)));
+        Assert.Equal("ok 7-Zip", ActivityLog.UninstallSucceeded("7-Zip", null));
+        Assert.Equal("fail 7-Zip Setup reported an error (exit code 1603)", ActivityLog.UninstallFailed("7-Zip", "Setup reported an error", 1603));
+        Assert.Equal("fail 7-Zip (exit code none)", ActivityLog.UninstallFailed("7-Zip", null, null));
+        Assert.Equal("restart 7-Zip", ActivityLog.UninstallNeedsRestart("7-Zip"));
+        Assert.Equal(
+            "leftovers A, B removed 3 freed 2.0 MB",
+            ActivityLog.UninstallLeftovers(["A", "B"], 3, 2L * 1024 * 1024));
+        Assert.Equal("restart Two Lines", ActivityLog.UninstallNeedsRestart("Two\nLines"));
     }
 }

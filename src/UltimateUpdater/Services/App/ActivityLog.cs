@@ -1,4 +1,5 @@
 using UltimateUpdater.Models;
+using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Services.App;
 
@@ -13,6 +14,7 @@ public static class ActivityLog
     public const string App = "app";
     public const string Scan = "scan";
     public const string Install = "inst";
+    public const string Uninstall = "uninst";
     public const string Download = "dl";
     public const string Cleanup = "clean";
     public const string SelfUpdate = "self";
@@ -42,6 +44,25 @@ public static class ActivityLog
 
     public static string InstallStuck(UpdateItem item, string? detail) =>
         $"stuck {Item(item)}{Suffix(detail)}";
+
+    /// <summary>The kind and the name together, like <see cref="Item(string, string)"/>: "program:7-Zip".</summary>
+    public static string UninstallStarted(UninstallEntryKind kind, string name, bool elevated) =>
+        $"start {kind.ToString().ToLowerInvariant()}:{Clean(name)}{(elevated ? " admin" : string.Empty)}";
+
+    public static string UninstallSucceeded(string name, TimeSpan? duration) =>
+        $"ok {Clean(name)}{Took(duration)}";
+
+    /// <summary>The short reason and the exit code; the tool's own words stay in the app log line beside it.</summary>
+    public static string UninstallFailed(string name, string? reason, int? exitCode) =>
+        $"fail {Clean(name)}{Suffix(reason)} (exit code {exitCode?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "none"})";
+
+    public static string UninstallNeedsRestart(string name) => $"restart {Clean(name)}";
+
+    /// <summary>What the leftover removal of one or more programs did: items removed and the room they gave back.</summary>
+    public static string UninstallLeftovers(IEnumerable<string> names, int removed, long freedBytes) =>
+        $"leftovers {string.Join(", ", names.Select(Clean))} removed {removed} freed {ByteSize.FormatInvariant(freedBytes)}";
+
+    private static string Clean(string name) => name.ReplaceLineEndings(" ").Trim();
 
     public static string BatchStarted(int items, bool elevated) =>
         $"batch {items} item{(items == 1 ? string.Empty : "s")}{(elevated ? " admin" : string.Empty)}";

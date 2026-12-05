@@ -103,7 +103,7 @@ public class UninstallUpdatesViewModelTests
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync([.. UpdateListings()]);
 
         vm.AllRows.Single(row => row.Entry.Key.Contains("KB5031234", StringComparison.Ordinal)).IsSelected = true;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
 
         Assert.Equal(0, backend.ScanCalls);

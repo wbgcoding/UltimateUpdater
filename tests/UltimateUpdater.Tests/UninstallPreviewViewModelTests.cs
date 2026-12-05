@@ -300,7 +300,7 @@ public class UninstallPreviewViewModelTests
     {
         var (vm, backend) = await LoadedAsync(Listing("A"), Listing("B"));
         Row(vm, "A").IsSelected = true;
-        vm.Confirm = (_, _, _) => true;
+        vm.Confirm = _ => true;
 
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
 
