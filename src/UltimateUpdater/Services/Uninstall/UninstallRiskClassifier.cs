@@ -105,9 +105,10 @@ public static class UninstallRiskClassifier
 
     private static UninstallRisk Rate(UninstallRiskInput input)
     {
-        // 1. This app's own entry (the installer's key, machine or user hive).
+        // 1. This app's own entry (the installer's key, machine or user hive): it can be ticked, it removes itself last. A plan
+        // that found no uninstaller beside the exe is Refused, which makes the row unselectable in Classify.
         if (IsOwnEntry(input.UninstallKeyName))
-            return new UninstallRisk(CleanupRiskLevel.Considered, UninstallRiskReason.Own, false);
+            return new UninstallRisk(CleanupRiskLevel.Considered, UninstallRiskReason.Own, true);
 
         // 2 and 3.
         if (input.Kind == UninstallEntryKind.Driver)

@@ -2501,7 +2501,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>開始していません。</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>このアプリ自体です。Windows の設定からアンインストールしてください。</value>
+    <value>このアプリ自体：終了して、専用のアンインストーラーを起動します。</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>ドライバー: 削除するとデバイスが使えなくなる場合があります。</value>
@@ -2979,5 +2979,20 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>削除するものは残っていません。</value>
+  </data>
+  <data name="UninstallSelfConfirm" xml:space="preserve">
+    <value>Ultimate Updater を終了して、アンインストーラーを起動します。</value>
+  </data>
+  <data name="UninstallSelfBusyWork" xml:space="preserve">
+    <value>更新または削除がまだ実行中です。終わるまで待ってから、もう一度お試しください。</value>
+  </data>
+  <data name="UninstallSelfBusyCleanup" xml:space="preserve">
+    <value>ディスクのクリーンアップがまだ実行中です。終わるまで待ってから、もう一度お試しください。</value>
+  </data>
+  <data name="UninstallSelfBusyOptimize" xml:space="preserve">
+    <value>ドライブの最適化がまだ実行中です。終わるまで待ってから、もう一度お試しください。</value>
+  </data>
+  <data name="UninstallSelfFailed" xml:space="preserve">
+    <value>Ultimate Updater のアンインストーラーを起動できませんでした。</value>
   </data>
 </root>

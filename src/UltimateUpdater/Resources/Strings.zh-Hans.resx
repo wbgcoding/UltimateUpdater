@@ -2501,7 +2501,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>未开始。</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>此应用本身；请在 Windows 设置中卸载。</value>
+    <value>此应用本身：它会关闭并启动自己的卸载程序。</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>驱动程序：卸载可能导致设备无法使用。</value>
@@ -2979,5 +2979,20 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>没有可删除的内容了。</value>
+  </data>
+  <data name="UninstallSelfConfirm" xml:space="preserve">
+    <value>Ultimate Updater 现在将关闭并启动其卸载程序。</value>
+  </data>
+  <data name="UninstallSelfBusyWork" xml:space="preserve">
+    <value>更新或删除仍在进行。请等待完成后再试。</value>
+  </data>
+  <data name="UninstallSelfBusyCleanup" xml:space="preserve">
+    <value>磁盘清理仍在进行。请等待完成后再试。</value>
+  </data>
+  <data name="UninstallSelfBusyOptimize" xml:space="preserve">
+    <value>驱动器优化仍在进行。请等待完成后再试。</value>
+  </data>
+  <data name="UninstallSelfFailed" xml:space="preserve">
+    <value>无法启动 Ultimate Updater 的卸载程序。</value>
   </data>
 </root>

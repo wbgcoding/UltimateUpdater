@@ -122,7 +122,8 @@ public sealed class UninstallRunner
         {
             Report(i, UninstallEntryState.Waiting);
             plans[i] = _plan(entries[i]);
-            if (!plans[i].IsRunnable)
+            // The app's own removal ends the app: the uninstaller window starts it after the run, never through here.
+            if (!plans[i].IsRunnable || plans[i].Method == UninstallMethod.SelfUninstall)
             {
                 Finish(i, new UninstallEntryResult(entries[i], UninstallOutcome.Failed, RefusalReason(plans[i].Refusal)));
                 continue;

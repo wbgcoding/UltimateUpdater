@@ -2501,7 +2501,7 @@ Continuar com direitos de administrador?</value>
     <value>Não iniciado.</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>Este aplicativo; desinstale-o nas Configurações do Windows.</value>
+    <value>Este aplicativo: ele se fecha e inicia o seu próprio desinstalador.</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>Driver: removê-lo pode desativar um dispositivo.</value>
@@ -2979,5 +2979,20 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Não resta nada para remover.</value>
+  </data>
+  <data name="UninstallSelfConfirm" xml:space="preserve">
+    <value>O Ultimate Updater será fechado agora e iniciará o seu desinstalador.</value>
+  </data>
+  <data name="UninstallSelfBusyWork" xml:space="preserve">
+    <value>Ainda há atualizações ou remoções em andamento. Aguarde o fim delas e tente novamente.</value>
+  </data>
+  <data name="UninstallSelfBusyCleanup" xml:space="preserve">
+    <value>Ainda há uma limpeza de disco em andamento. Aguarde o fim dela e tente novamente.</value>
+  </data>
+  <data name="UninstallSelfBusyOptimize" xml:space="preserve">
+    <value>Ainda há uma otimização de unidade em andamento. Aguarde o fim dela e tente novamente.</value>
+  </data>
+  <data name="UninstallSelfFailed" xml:space="preserve">
+    <value>Não foi possível iniciar o desinstalador do Ultimate Updater.</value>
   </data>
 </root>

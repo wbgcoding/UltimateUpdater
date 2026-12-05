@@ -86,6 +86,9 @@ public sealed partial class UninstallRowViewModel : ObservableObject
 
     public bool IsRisky => RiskLevel == CleanupRiskLevel.Risky;
 
+    /// <summary>This app's own entry: ticking it is allowed, a bulk tick never takes it, and it runs last by closing the app.</summary>
+    public bool IsOwn => Listing.Plan.Method == UninstallMethod.SelfUninstall;
+
     public string RiskLevelText => LocalizationService.Instance[UninstallRowText.RiskLevelKey(RiskLevel)];
 
     public string ReasonText => LocalizationService.Instance[Listing.Risk.ReasonKey];
@@ -323,7 +326,7 @@ internal static class UninstallRowText
 
     internal static string MethodKey(UninstallPlan plan) => plan.Method switch
     {
-        UninstallMethod.Interactive => "UninstallerMethodOwnWindow",
+        UninstallMethod.Interactive or UninstallMethod.SelfUninstall => "UninstallerMethodOwnWindow",
         UninstallMethod.Refused => "UninstallerMethodCannot",
         _ => plan.IsRunnable ? "UninstallerMethodSilent" : "UninstallerMethodCannot",
     };

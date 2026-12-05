@@ -129,6 +129,7 @@ public partial class MainViewModel
             };
             _uninstallerViewModel.PropertyChanged += OnUninstallerPropertyChanged;
             _uninstallerViewModel.ProgressRequested = ShowUninstallProgress;
+            _uninstallerViewModel.SelfUninstallBlocker = SelfUninstallBlockText;
             WatchUninstallProgress();
             SyncUninstallRun();
         }
@@ -148,6 +149,20 @@ public partial class MainViewModel
     }
 
     private UninstallerViewModel? _uninstallerViewModel;
+
+    /// <summary>What still works besides the uninstaller's own run, said for the person; null when the app may remove itself.</summary>
+    private string? SelfUninstallBlockText()
+    {
+        if (IsCleanupRunning)
+            return Loc["UninstallSelfBusyCleanup"];
+
+        if (Services.Cleanup.DefragRunState.IsRunning)
+            return Loc["UninstallSelfBusyOptimize"];
+
+        return IsInstalling || _installActivityRunning || _installPending.Count > 0 || _installPreflightsOpen > 0 || _mappedUninstalls.Count > 0
+            ? Loc["UninstallSelfBusyWork"]
+            : null;
+    }
 
     /// <summary>True while an uninstall run, its wrap-up or its leftover work is going on, whether or not the window is open.</summary>
     internal bool UninstallIsBusy => _uninstallerViewModel?.IsBusy == true;

@@ -2501,7 +2501,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Başlatılmadı.</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>Bu uygulama; Windows Ayarları'ndan kaldırın.</value>
+    <value>Bu uygulama: kendini kapatır ve kendi kaldırıcısını başlatır.</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>Sürücü: kaldırmak bir aygıtı devre dışı bırakabilir.</value>
@@ -2979,5 +2979,20 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Kaldırılacak bir şey kalmadı.</value>
+  </data>
+  <data name="UninstallSelfConfirm" xml:space="preserve">
+    <value>Ultimate Updater şimdi kapanacak ve kaldırıcısını başlatacak.</value>
+  </data>
+  <data name="UninstallSelfBusyWork" xml:space="preserve">
+    <value>Güncellemeler veya kaldırmalar hâlâ sürüyor. Bitmelerini bekleyin, sonra yeniden deneyin.</value>
+  </data>
+  <data name="UninstallSelfBusyCleanup" xml:space="preserve">
+    <value>Bir disk temizliği hâlâ sürüyor. Bitmesini bekleyin, sonra yeniden deneyin.</value>
+  </data>
+  <data name="UninstallSelfBusyOptimize" xml:space="preserve">
+    <value>Bir sürücü iyileştirmesi hâlâ sürüyor. Bitmesini bekleyin, sonra yeniden deneyin.</value>
+  </data>
+  <data name="UninstallSelfFailed" xml:space="preserve">
+    <value>Ultimate Updater kaldırıcısı başlatılamadı.</value>
   </data>
 </root>

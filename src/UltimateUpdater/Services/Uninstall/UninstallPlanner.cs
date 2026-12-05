@@ -33,6 +33,9 @@ public enum UninstallMethod
     /// <summary>`dism /online /remove-package` for an installed Windows update that Windows lets people remove.</summary>
     WindowsUpdate,
 
+    /// <summary>This app's own entry: the app closes and starts its own uninstaller (<c>unins000.exe</c> beside the exe). Never run by the uninstall runner.</summary>
+    SelfUninstall,
+
     /// <summary>No safe way: the row shows that it cannot be removed automatically.</summary>
     Refused,
 }
@@ -119,7 +122,8 @@ public static partial class UninstallPlanner
 
     private const int NsisProbeBytes = 1024 * 1024;
 
-    public static UninstallPlan Plan(InstalledProgramEntry entry, IUninstallFileProbe probe)
+    /// <param name="ownDirectory">Where this app's own setup files sit; null means the folder of the running exe. Only the app's own entry uses it.</param>
+    public static UninstallPlan Plan(InstalledProgramEntry entry, IUninstallFileProbe probe, string? ownDirectory = null)
     {
         if (entry.Kind == UninstallEntryKind.StoreApp)
             return PlanStoreApp(entry);
@@ -134,7 +138,7 @@ public static partial class UninstallPlanner
             return Refuse(UninstallRefusal.NoCommand);
 
         if (UninstallRiskClassifier.IsOwnEntry(entry.Key))
-            return Refuse(UninstallRefusal.OwnEntry);
+            return PlanSelfUninstall(probe, ownDirectory ?? AppContext.BaseDirectory);
 
         var elevated = entry.Scope == UninstallScope.Machine;
 
@@ -171,6 +175,19 @@ public static partial class UninstallPlanner
         return silent is null
             ? PlanCommand(UninstallMethod.Interactive, entry.UninstallString, extraArguments: [], elevated, interactive: true, probe)
             : PlanCommand(UninstallMethod.SilentSwitch, entry.UninstallString, silent, elevated, interactive: false, probe);
+    }
+
+    /// <summary>
+    /// The app's own removal: its own setup's uninstaller in its own folder, only when that file and its data file are there.
+    /// Never the registry's string and never a name looked up on the path, so no other program can stand in for it.
+    /// </summary>
+    private static UninstallPlan PlanSelfUninstall(IUninstallFileProbe probe, string directory)
+    {
+        var uninstaller = Path.Combine(directory, "unins000.exe");
+        if (!probe.FileExists(uninstaller) || !probe.FileExists(Path.ChangeExtension(uninstaller, ".dat")))
+            return Refuse(UninstallRefusal.OwnEntry);
+
+        return new UninstallPlan { Method = UninstallMethod.SelfUninstall, Executable = uninstaller, Elevated = false };
     }
 
     private static UninstallPlan PlanMsi(string productCode, bool elevated) => new()

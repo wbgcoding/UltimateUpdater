@@ -88,7 +88,7 @@ internal static class ProgramUninstallWorker
             return Refuse("the entry key is not a machine uninstall key");
 
         if (!Enum.TryParse(job.Method, ignoreCase: false, out UninstallMethod method) || !Enum.IsDefined(method)
-            || method is UninstallMethod.Refused or UninstallMethod.StoreApp or UninstallMethod.Driver or UninstallMethod.WindowsUpdate)
+            || method is UninstallMethod.Refused or UninstallMethod.SelfUninstall or UninstallMethod.StoreApp or UninstallMethod.Driver or UninstallMethod.WindowsUpdate)
             return Refuse("the method is not one the worker runs");
 
         var root = job.Key![..^(leaf.Length + 1)];

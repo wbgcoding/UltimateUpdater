@@ -421,4 +421,51 @@ public class UninstallPlannerTests
             Assert.Equal(UninstallRefusal.OwnEntry, Plan(entry).Refusal);
         }
     }
+
+    private const string OwnDirectory = @"C:\Program Files\Ultimate Updater";
+    private static readonly string OwnUninstaller = Path.Combine(OwnDirectory, "unins000.exe");
+
+    private static UninstallPlan PlanOwn(FakeProbe probe)
+    {
+        var entry = Entry() with { Key = $@"HKLM\Uninstall\{UninstallRiskClassifier.OwnUninstallKeyName}" };
+        return UninstallPlanner.Plan(entry, probe, OwnDirectory);
+    }
+
+    [Fact]
+    public void The_own_entry_starts_the_uninstaller_beside_the_exe_when_it_and_its_data_file_exist()
+    {
+        var plan = PlanOwn(new FakeProbe().With(OwnUninstaller, Path.ChangeExtension(OwnUninstaller, ".dat")));
+
+        Assert.Equal(UninstallMethod.SelfUninstall, plan.Method);
+        Assert.Equal(OwnUninstaller, plan.Executable);
+        Assert.False(plan.Elevated);
+        Assert.True(plan.IsRunnable);
+    }
+
+    [Fact]
+    public void The_own_entry_is_refused_when_the_uninstaller_is_missing()
+    {
+        var plan = PlanOwn(new FakeProbe().With(Path.ChangeExtension(OwnUninstaller, ".dat")));
+
+        Assert.Equal(UninstallRefusal.OwnEntry, plan.Refusal);
+        Assert.False(plan.IsRunnable);
+    }
+
+    [Fact]
+    public void The_own_entry_is_refused_when_the_data_file_is_missing()
+    {
+        var plan = PlanOwn(new FakeProbe().With(OwnUninstaller));
+
+        Assert.Equal(UninstallRefusal.OwnEntry, plan.Refusal);
+        Assert.False(plan.IsRunnable);
+    }
+
+    [Fact]
+    public void The_own_entry_never_uses_the_path_the_registry_names()
+    {
+        var elsewhere = @"C:\Elsewhere\other.exe";
+        var plan = PlanOwn(new FakeProbe().With(elsewhere, Path.ChangeExtension(elsewhere, ".dat")));
+
+        Assert.Equal(UninstallRefusal.OwnEntry, plan.Refusal);
+    }
 }

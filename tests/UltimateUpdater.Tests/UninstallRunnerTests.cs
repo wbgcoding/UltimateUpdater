@@ -495,6 +495,18 @@ public class UninstallRunnerTests
     }
 
     [Fact]
+    public async Task A_self_uninstall_plan_that_reaches_the_runner_fails_and_never_reaches_an_executor()
+    {
+        var h = new Harness().Add("Own", new UninstallPlan { Method = UninstallMethod.SelfUninstall, Executable = "unins000.exe" }, gone: false);
+
+        var result = Assert.Single(await h.RunAsync(null, default, "Own"));
+
+        Assert.Equal(UninstallOutcome.Failed, result.Outcome);
+        Assert.Empty(h.Machine.Started);
+        Assert.Empty(h.User.Started);
+    }
+
+    [Fact]
     public async Task A_machine_plan_goes_to_the_machine_executor_and_every_other_plan_to_the_user_executor()
     {
         var h = new Harness().Add("M", MachinePlan()).Add("U", UserPlan()).Add("S", StorePlan())

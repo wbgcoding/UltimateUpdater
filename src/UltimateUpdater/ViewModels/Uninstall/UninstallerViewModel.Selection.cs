@@ -67,7 +67,7 @@ public sealed partial class UninstallerViewModel
     }
 
     /// <summary>Whether the header box can do anything: the tab shows a row a bulk tick may take, or a ticked one.</summary>
-    public bool CanUseHeaderCheck => !IsBusy && ActiveSection.Rows.Any(row => row.IsSelected || (row.Selectable && !row.IsRisky));
+    public bool CanUseHeaderCheck => !IsBusy && ActiveSection.Rows.Any(row => row.IsSelected || (row.Selectable && !row.IsRisky && !row.IsOwn));
 
     private void OnRowSelectionChanged(UninstallRowViewModel row)
     {
@@ -106,9 +106,9 @@ public sealed partial class UninstallerViewModel
         UpdateSelectionState();
     }
 
-    /// <summary>The rows a bulk tick may take: selectable and not Risky.</summary>
+    /// <summary>The rows a bulk tick may take: selectable, not Risky and not this app itself (that one is only ever ticked by its own click).</summary>
     private static List<UninstallRowViewModel> Bulk(IEnumerable<UninstallRowViewModel> rows) =>
-        rows.Where(row => row.Selectable && !row.IsRisky).ToList();
+        rows.Where(row => row.Selectable && !row.IsRisky && !row.IsOwn).ToList();
 
     /// <summary>
     /// The header box and Ctrl+A: ticks every row of the active tab on show that a bulk tick may take; with all of those

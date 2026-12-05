@@ -481,13 +481,13 @@ public class UninstallRiskClassifierTests
     [InlineData(@"{8c4f2a91-3b7d-4e5a-9c21-6d8e4f1b2a73}_IS1")]
     [InlineData(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{8C4F2A91-3B7D-4E5A-9C21-6D8E4F1B2A73}_is1")]
     [InlineData(@"  {8C4F2A91-3B7D-4E5A-9C21-6D8E4F1B2A73}_is1  ")]
-    public void The_own_entry_is_considered_and_cannot_be_ticked(string keyName)
+    public void The_own_entry_is_considered_and_can_be_ticked(string keyName)
     {
         foreach (var scope in new[] { UninstallScope.Machine, UninstallScope.User })
         {
             var risk = UninstallRiskClassifier.Classify(ProgramInput("Ultimate Updater", "BGCoding", scope) with { UninstallKeyName = keyName });
 
-            Assert.Equal(new UninstallRisk(CleanupRiskLevel.Considered, UninstallRiskReason.Own, false), risk);
+            Assert.Equal(new UninstallRisk(CleanupRiskLevel.Considered, UninstallRiskReason.Own, true), risk);
         }
     }
 
@@ -512,6 +512,21 @@ public class UninstallRiskClassifierTests
             Kind = UninstallEntryKind.Driver,
             DisplayName = "Bitdefender",
             UninstallKeyName = UninstallRiskClassifier.OwnUninstallKeyName,
+        });
+
+        Assert.Equal(UninstallRiskReason.Own, risk.Reason);
+        Assert.Equal(CleanupRiskLevel.Considered, risk.Level);
+    }
+
+    [Fact]
+    public void The_own_entry_stays_unselectable_when_its_plan_is_refused()
+    {
+        var risk = UninstallRiskClassifier.Classify(new UninstallRiskInput
+        {
+            Kind = UninstallEntryKind.Program,
+            DisplayName = "Ultimate Updater",
+            UninstallKeyName = UninstallRiskClassifier.OwnUninstallKeyName,
+            Method = UninstallMethod.Refused,
         });
 
         Assert.Equal(UninstallRiskReason.Own, risk.Reason);
@@ -777,9 +792,6 @@ public class UninstallRiskClassifierTests
             var risk = UninstallRiskClassifier.Classify(input);
 
             if (input.Method == UninstallMethod.Refused)
-                Assert.False(risk.Selectable);
-
-            if (risk.Reason == UninstallRiskReason.Own)
                 Assert.False(risk.Selectable);
 
             if (risk.Level == CleanupRiskLevel.Safe)

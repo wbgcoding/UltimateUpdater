@@ -2501,7 +2501,7 @@ Continue with admin rights?</value>
     <value>Not started.</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>This app; uninstall it from Windows Settings.</value>
+    <value>This app: it closes and starts its own uninstaller.</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>Driver: removing it can disable a device.</value>
@@ -2979,5 +2979,20 @@ Continue with admin rights?</value>
   </data>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Nothing is left to remove.</value>
+  </data>
+  <data name="UninstallSelfConfirm" xml:space="preserve">
+    <value>Ultimate Updater will now close and start its uninstaller.</value>
+  </data>
+  <data name="UninstallSelfBusyWork" xml:space="preserve">
+    <value>Updates or removals are still running. Wait until they are done, then try again.</value>
+  </data>
+  <data name="UninstallSelfBusyCleanup" xml:space="preserve">
+    <value>A disk cleanup is still running. Wait until it is done, then try again.</value>
+  </data>
+  <data name="UninstallSelfBusyOptimize" xml:space="preserve">
+    <value>A drive optimization is still running. Wait until it is done, then try again.</value>
+  </data>
+  <data name="UninstallSelfFailed" xml:space="preserve">
+    <value>The uninstaller of Ultimate Updater could not be started.</value>
   </data>
 </root>

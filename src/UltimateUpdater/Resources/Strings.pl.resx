@@ -2501,7 +2501,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Nie rozpoczęto.</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>Ta aplikacja; odinstaluj ją w Ustawieniach systemu Windows.</value>
+    <value>Ta aplikacja: zamyka się i uruchamia własny program odinstalowujący.</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>Sterownik: jego usunięcie może wyłączyć urządzenie.</value>
@@ -2979,5 +2979,20 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Nie zostało nic do usunięcia.</value>
+  </data>
+  <data name="UninstallSelfConfirm" xml:space="preserve">
+    <value>Ultimate Updater zostanie teraz zamknięty i uruchomi swój program odinstalowujący.</value>
+  </data>
+  <data name="UninstallSelfBusyWork" xml:space="preserve">
+    <value>Nadal trwają aktualizacje lub usuwanie. Poczekaj, aż się zakończą, i spróbuj ponownie.</value>
+  </data>
+  <data name="UninstallSelfBusyCleanup" xml:space="preserve">
+    <value>Nadal trwa czyszczenie dysku. Poczekaj, aż się zakończy, i spróbuj ponownie.</value>
+  </data>
+  <data name="UninstallSelfBusyOptimize" xml:space="preserve">
+    <value>Nadal trwa optymalizacja dysku. Poczekaj, aż się zakończy, i spróbuj ponownie.</value>
+  </data>
+  <data name="UninstallSelfFailed" xml:space="preserve">
+    <value>Nie udało się uruchomić programu odinstalowującego Ultimate Updater.</value>
   </data>
 </root>

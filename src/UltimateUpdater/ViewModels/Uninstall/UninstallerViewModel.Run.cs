@@ -123,17 +123,20 @@ public sealed partial class UninstallerViewModel
         if (IsBusy || !IsListConfirmed)
             return Task.CompletedTask;
 
-        var rows = SelectedRows;
-        if (rows.Count == 0)
+        var selected = SelectedRows;
+        if (selected.Count == 0)
             return Task.CompletedTask;
 
-        if (!Confirm(rows))
+        // This app's own row is never part of the run: it starts its own uninstaller after the others are done.
+        var own = selected.FirstOrDefault(row => row.IsOwn);
+        var rows = own is null ? selected : [.. selected.Where(row => !row.IsOwn)];
+        if (rows.Count > 0 && !Confirm(rows))
             return Task.CompletedTask;
 
-        return RunTask = RunAsync(rows);
+        return RunTask = rows.Count > 0 ? RunAsync(rows, own) : SelfUninstallOnlyAsync(own!);
     }
 
-    private async Task RunAsync(IReadOnlyList<UninstallRowViewModel> rows)
+    private async Task RunAsync(IReadOnlyList<UninstallRowViewModel> rows, UninstallRowViewModel? own = null)
     {
         _uiContext = SynchronizationContext.Current;
         IsRunning = true;
@@ -229,6 +232,13 @@ public sealed partial class UninstallerViewModel
             // The next start's head start: what is still installed after this run, not the rows the run just removed.
             await SaveCacheAsync(
                 _all.Where(row => row.State is not (UninstallRowState.Removed or UninstallRowState.NeedsRestart)).Select(row => row.Listing));
+
+            // The app's own removal comes last; once it starts the app closes, so there is no leftover step.
+            if (own is not null && rows.All(row => row.State is UninstallRowState.Removed or UninstallRowState.NeedsRestart or UninstallRowState.Failed)
+                && await SelfUninstallAsync(own))
+            {
+                return;
+            }
 
             // A driver package or a Windows update leaves no program folders or keys to look for.
             await ScanLeftoversAsync([.. rows.Where(row => row.State == UninstallRowState.Removed

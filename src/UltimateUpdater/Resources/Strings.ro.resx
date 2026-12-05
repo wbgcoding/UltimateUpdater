@@ -2501,7 +2501,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Neînceput.</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>Această aplicație; dezinstaleaz-o din Setările Windows.</value>
+    <value>Această aplicație: se închide și pornește propriul dezinstalator.</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>Driver: eliminarea lui poate dezactiva un dispozitiv.</value>
@@ -2979,5 +2979,20 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="UninstallSearchAllGone" xml:space="preserve">
     <value>Nu a mai rămas nimic de eliminat.</value>
+  </data>
+  <data name="UninstallSelfConfirm" xml:space="preserve">
+    <value>Ultimate Updater se va închide acum și va porni dezinstalatorul propriu.</value>
+  </data>
+  <data name="UninstallSelfBusyWork" xml:space="preserve">
+    <value>Încă rulează actualizări sau eliminări. Așteaptă să se termine, apoi încearcă din nou.</value>
+  </data>
+  <data name="UninstallSelfBusyCleanup" xml:space="preserve">
+    <value>Încă rulează o curățare de disc. Așteaptă să se termine, apoi încearcă din nou.</value>
+  </data>
+  <data name="UninstallSelfBusyOptimize" xml:space="preserve">
+    <value>Încă rulează o optimizare de unitate. Așteaptă să se termine, apoi încearcă din nou.</value>
+  </data>
+  <data name="UninstallSelfFailed" xml:space="preserve">
+    <value>Dezinstalatorul Ultimate Updater nu a putut fi pornit.</value>
   </data>
 </root>
