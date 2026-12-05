@@ -1877,10 +1877,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yine de dene</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>Zorla kapatılsın mı?</value>
+    <value>{0} zorla kapatılsın mı?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>Kaydedilmemiş çalışma kaybolur.</value>
+    <value>{0} kendiliğinden kapanmadı, bu yüzden güncellemesi henüz başlayamıyor. Zorla kapatmak {0} içindeki kaydedilmemiş çalışmayı kaybettirir.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} hâlâ çalışıyor, bu yüzden otomatik olarak atlandı (gözetimsiz).</value>

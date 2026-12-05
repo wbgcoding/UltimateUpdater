@@ -1877,10 +1877,10 @@ Continuar com direitos de administrador?</value>
     <value>Tentar mesmo assim</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>Forçar fechamento?</value>
+    <value>Forçar o fecho de {0}?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>O trabalho não guardado será perdido.</value>
+    <value>{0} não fechou sozinho, por isso a atualização ainda não pode começar. Forçar o fecho perde o trabalho não guardado em {0}.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} ainda está em execução, por isso isto foi ignorado automaticamente (sem supervisão).</value>

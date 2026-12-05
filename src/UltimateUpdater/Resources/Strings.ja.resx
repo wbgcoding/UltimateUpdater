@@ -1877,10 +1877,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>それでも試す</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>強制終了しますか？</value>
+    <value>{0} を強制終了しますか？</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>保存されていない作業内容は失われます。</value>
+    <value>{0} が自動で終了しなかったため、更新をまだ開始できません。強制終了すると、{0} の保存されていない作業内容は失われます。</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} はまだ実行中のため、自動的にスキップされました（無人モード）。</value>

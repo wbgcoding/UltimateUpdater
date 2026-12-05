@@ -344,7 +344,7 @@ public partial class MainViewModel
                 case ThreeWayChoice.Primary: // "Programm schließen und fortfahren"
                     // Rows are queued only once the blocking program is really gone; a declined force-kill or a survivor leaves them out, like "skip blocked".
                     if (await (CloseBlockingProcessesOverride
-                                 ?? (names => CloseBlockingProcessesAsync(names, onlyInsideFolder: line.BlockedOnlyInsideFolder)))(line.BlockedProcessNames!))
+                                 ?? (names => CloseBlockingProcessesAsync(names, onlyInsideFolder: line.BlockedOnlyInsideFolder, programName: line.BlockedProgramName)))(line.BlockedProcessNames!))
                         accepted.AddRange(line.BlockedRows!);
                     else
                     {
@@ -460,14 +460,15 @@ public partial class MainViewModel
         IReadOnlyList<string> processNames,
         Func<string, IReadOnlyList<System.Diagnostics.Process>>? processLookup = null,
         TimeSpan? gracePeriod = null,
-        string? onlyInsideFolder = null)
+        string? onlyInsideFolder = null,
+        string? programName = null)
     {
         var stillRunning = new List<System.Diagnostics.Process>();
         try
         {
             return await CloseBlockingProcessesCoreAsync(
                 processNames, stillRunning, processLookup ?? SafeProcessesByName, gracePeriod ?? TimeSpan.FromSeconds(10),
-                onlyInsideFolder);
+                onlyInsideFolder, programName);
         }
         finally
         {
@@ -512,7 +513,8 @@ public partial class MainViewModel
         List<System.Diagnostics.Process> stillRunning,
         Func<string, IReadOnlyList<System.Diagnostics.Process>> processLookup,
         TimeSpan gracePeriod,
-        string? onlyInsideFolder)
+        string? onlyInsideFolder,
+        string? programName)
     {
         var exempt = new List<System.Diagnostics.Process>();
         foreach (var name in processNames)
@@ -568,9 +570,11 @@ public partial class MainViewModel
         if (survivors.Count == 0)
             return true;
 
+        // The question names the program: it comes seconds after the pre-flight window closed, so without the name it is unclear what would be killed.
+        var shownName = ForceKillDisplayName(programName, survivors);
         var forced = Dialogs.Confirm(
-            LocalizationService.Instance["InstallBlockerForceKillHeadline"],
-            LocalizationService.Instance["InstallBlockerForceKillBody"],
+            string.Format(LocalizationService.Instance["InstallBlockerForceKillHeadline"], shownName),
+            string.Format(LocalizationService.Instance["InstallBlockerForceKillBody"], shownName),
             destructive: true);
         if (!forced)
             return false;
@@ -593,6 +597,28 @@ public partial class MainViewModel
             await Task.Delay(100);
 
         return survivors.All(SafeHasExited);
+    }
+
+    /// <summary>The program the force-kill question names: the row's program name, else the surviving processes' names ("TeamViewer, TeamViewer_Service").</summary>
+    internal static string ForceKillDisplayName(string? programName, IReadOnlyList<System.Diagnostics.Process> survivors)
+    {
+        if (!string.IsNullOrWhiteSpace(programName))
+            return programName.Trim();
+
+        var names = survivors.Select(SafeProcessName).Where(name => name.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        return names.Count > 0 ? string.Join(", ", names) : "?";
+    }
+
+    private static string SafeProcessName(System.Diagnostics.Process process)
+    {
+        try
+        {
+            return process.ProcessName;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            return string.Empty;
+        }
     }
 
     private static bool IsThisProcess(System.Diagnostics.Process process)

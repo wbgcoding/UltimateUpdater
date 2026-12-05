@@ -1877,10 +1877,10 @@ Continuare con privilegi di amministratore?</value>
     <value>Prova comunque</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>Forzare la chiusura?</value>
+    <value>Forzare la chiusura di {0}?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>Il lavoro non salvato andrà perso.</value>
+    <value>{0} non si è chiuso da solo, quindi il suo aggiornamento non può ancora iniziare. Forzando la chiusura si perde il lavoro non salvato in {0}.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} è ancora in esecuzione, quindi è stato ignorato automaticamente (senza supervisione).</value>

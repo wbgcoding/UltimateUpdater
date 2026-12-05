@@ -1877,10 +1877,10 @@ Continuer avec les droits administrateur ?</value>
     <value>Réessayer quand même</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>Forcer la fermeture ?</value>
+    <value>Forcer la fermeture de {0} ?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>Le travail non enregistré sera perdu.</value>
+    <value>{0} ne s'est pas fermé de lui-même, sa mise à jour ne peut donc pas encore démarrer. Forcer la fermeture fait perdre le travail non enregistré dans {0}.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} est toujours en cours d'exécution ; cette étape a donc été ignorée automatiquement (sans surveillance).</value>

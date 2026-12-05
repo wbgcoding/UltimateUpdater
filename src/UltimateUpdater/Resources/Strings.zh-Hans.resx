@@ -1877,10 +1877,10 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>仍然尝试</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>强制关闭？</value>
+    <value>强制关闭 {0}？</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>未保存的工作将会丢失。</value>
+    <value>{0} 没有自行关闭，因此其更新还无法开始。强制关闭会丢失 {0} 中未保存的工作。</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} 仍在运行，因此此项已自动跳过（无人值守模式）。</value>

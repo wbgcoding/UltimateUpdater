@@ -1877,10 +1877,10 @@ Continuați cu drepturi de administrator?</value>
     <value>Încearcă oricum</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>Închidere forțată?</value>
+    <value>Închideți forțat {0}?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>Munca nesalvată se va pierde.</value>
+    <value>{0} nu s-a închis singur, așa că actualizarea nu poate începe încă. Închiderea forțată pierde munca nesalvată din {0}.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} încă rulează, așa că acesta a fost omis automat (nesupravegheat).</value>

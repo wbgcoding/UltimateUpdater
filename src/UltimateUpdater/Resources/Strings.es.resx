@@ -1877,10 +1877,10 @@ Esto no se puede deshacer.</value>
     <value>Intentar de todos modos</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>¿Forzar el cierre?</value>
+    <value>¿Forzar el cierre de {0}?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>Se perderá el trabajo no guardado.</value>
+    <value>{0} no se cerró por sí solo, así que su actualización aún no puede empezar. Si se fuerza el cierre, se pierde el trabajo no guardado en {0}.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} sigue en ejecución, por lo que se omitió automáticamente (sin supervisión).</value>

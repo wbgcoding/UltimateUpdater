@@ -1877,10 +1877,10 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Trotzdem versuchen</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>Beenden erzwingen?</value>
+    <value>{0} zwangsweise beenden?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>Ungespeicherte Arbeit geht verloren.</value>
+    <value>{0} hat sich nicht von selbst geschlossen, deshalb kann sein Update noch nicht starten. Beim zwangsweisen Beenden geht ungespeicherte Arbeit in {0} verloren.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} läuft noch und wurde deshalb automatisch übersprungen (unbeaufsichtigt).</value>

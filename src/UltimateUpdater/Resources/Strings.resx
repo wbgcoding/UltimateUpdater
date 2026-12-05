@@ -1877,10 +1877,10 @@ Continue with admin rights?</value>
     <value>Try anyway</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>Force close?</value>
+    <value>Force {0} to close?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>Unsaved work will be lost.</value>
+    <value>{0} did not close on its own, so its update cannot start yet. Forcing it to close loses any unsaved work in {0}.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} is still running, so this was skipped automatically (unattended).</value>

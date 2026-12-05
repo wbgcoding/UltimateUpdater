@@ -770,6 +770,17 @@ public class InstallPreflightTests
         Assert.True(cleared);
     }
 
+    /// <summary>The force-kill question names the program it would kill: the row's program name first, else the surviving processes.</summary>
+    [Fact]
+    public void Force_kill_question_names_the_program()
+    {
+        using var self = System.Diagnostics.Process.GetCurrentProcess();
+
+        Assert.Equal("TeamViewer", MainViewModel.ForceKillDisplayName(" TeamViewer ", [self]));
+        Assert.Equal(self.ProcessName, MainViewModel.ForceKillDisplayName(null, [self, self]));
+        Assert.Equal("?", MainViewModel.ForceKillDisplayName("", []));
+    }
+
     private static void FeedScanResult(MainViewModel viewModel, UpdateItem item)
     {
         typeof(MainViewModel).GetMethod("OnItemFound", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!

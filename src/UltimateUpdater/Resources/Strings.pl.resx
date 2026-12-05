@@ -1877,10 +1877,10 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Spróbuj mimo to</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>Wymusić zamknięcie?</value>
+    <value>Wymusić zamknięcie {0}?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>Niezapisana praca zostanie utracona.</value>
+    <value>{0} nie zamknął się sam, więc jego aktualizacja nie może jeszcze się rozpocząć. Wymuszenie zamknięcia spowoduje utratę niezapisanej pracy w {0}.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} nadal działa, więc zostało automatycznie pominięte (bez nadzoru).</value>

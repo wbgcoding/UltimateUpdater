@@ -1877,10 +1877,10 @@ Doorgaan met beheerdersrechten?</value>
     <value>Toch proberen</value>
   </data>
   <data name="InstallBlockerForceKillHeadline" xml:space="preserve">
-    <value>Geforceerd afsluiten?</value>
+    <value>{0} geforceerd afsluiten?</value>
   </data>
   <data name="InstallBlockerForceKillBody" xml:space="preserve">
-    <value>Niet-opgeslagen werk gaat verloren.</value>
+    <value>{0} is niet vanzelf afgesloten, daarom kan de update nog niet starten. Geforceerd afsluiten laat niet-opgeslagen werk in {0} verloren gaan.</value>
   </data>
   <data name="InstallBlockerAutoSkipped" xml:space="preserve">
     <value>{0} draait nog, dus dit is automatisch overgeslagen (onbeheerd).</value>
