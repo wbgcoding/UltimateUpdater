@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls"
+        xmlns:behaviors="clr-namespace:UltimateUpdater.Views.Behaviors"
         xmlns:converters="clr-namespace:UltimateUpdater.Views.Converters"
         Title="{Binding Loc[UninstallProgressTitle]}"
         Width="540" Height="520" MinWidth="440" MinHeight="360"
@@ -107,11 +108,97 @@
 
         <Border x:Name="ListCard" Grid.Row="2" Margin="24,14,24,0" CornerRadius="8" BorderThickness="1"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
-                Background="{DynamicResource ControlFillColorDefaultBrush}">
+                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                Visibility="{Binding Owner.ShowsLeftovers, Converter={StaticResource InverseBoolToVisibility}}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <ItemsControl x:Name="RowList" ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource ProgressRow}"
                               Margin="14,4,14,4" Focusable="False" IsTabStop="False"/>
             </ScrollViewer>
+        </Border>
+
+        <!-- Step 2: what the removed programs left behind, per program, to tick off. -->
+        <Border x:Name="LeftoversCard" Grid.Row="2" Margin="24,14,24,0" CornerRadius="8" BorderThickness="1"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                Visibility="{Binding Owner.ShowsLeftovers, Converter={StaticResource BoolToVisibility}}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="16,10,8,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="LeftoversHeading" Grid.Column="0" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="{Binding Loc[UninstallerLeftoversHeading]}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Owner.IsScanningLeftovers}" Value="True">
+                                        <Setter Property="Text" Value="{Binding Loc[UninstallerLeftoversScanning]}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock x:Name="LeftoversFreesLine" Grid.Column="1" Text="{Binding Owner.LeftoversFreesText}" FontSize="12"
+                               VerticalAlignment="Center" Margin="12,0,6,0" Style="{StaticResource TabularNumberText}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Visibility="{Binding Owner.HasLeftoversFrees, Converter={StaticResource BoolToVisibility}}"/>
+                    <ui:Button x:Name="LeftoversAllButton" Grid.Column="2" Appearance="Transparent" Padding="8,4" VerticalAlignment="Center"
+                               Command="{Binding Owner.SelectAllLeftoversCommand}" Content="{Binding Loc[UninstallerLeftoversAll]}"
+                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                               Visibility="{Binding Owner.HasLeftovers, Converter={StaticResource BoolToVisibility}}"/>
+                    <ui:Button x:Name="LeftoversNoneButton" Grid.Column="3" Appearance="Transparent" Padding="8,4" VerticalAlignment="Center"
+                               Command="{Binding Owner.SelectNoLeftoversCommand}" Content="{Binding Loc[UninstallerLeftoversNone]}"
+                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                               Visibility="{Binding Owner.HasLeftovers, Converter={StaticResource BoolToVisibility}}"/>
+                </Grid>
+                <ScrollViewer Grid.Row="1" Style="{x:Null}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              behaviors:RoundedClip.Radius="7">
+                    <ItemsControl x:Name="LeftoverList" ItemsSource="{Binding Owner.LeftoverGroups}" IsTabStop="False" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="16,0,16,8">
+                                    <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,2"
+                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                    <ItemsControl ItemsSource="{Binding Items}" IsTabStop="False" Focusable="False">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid MinHeight="26">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="104"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto" MinWidth="64"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" MinWidth="0"
+                                                              HorizontalAlignment="Left" AutomationProperties.Name="{Binding Path}"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding KindText}" FontSize="12" VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding KindText}" Margin="0,0,8,0"
+                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                    <TextBlock Grid.Column="2" Text="{Binding Path}" FontSize="12" VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" Margin="0,0,10,0"
+                                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                    <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontSize="12" VerticalAlignment="Center"
+                                                               HorizontalAlignment="Right" Style="{StaticResource TabularNumberText}"
+                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
         </Border>
 
         <StackPanel Grid.Row="3" Margin="24,12,24,0">
@@ -122,6 +209,17 @@
             <TextBlock x:Name="NeedsRestartLine" Text="{Binding NeedsRestartText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
                        Visibility="{Binding NeedsRestart, Converter={StaticResource BoolToVisibility}}"/>
+            <TextBlock x:Name="LeftoversFreedLine" Text="{Binding Owner.LeftoversFreedText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                       Visibility="{Binding Owner.HasLeftoversFreed, Converter={StaticResource BoolToVisibility}}"/>
+            <!-- Said once leftovers went into the quarantine: they can be brought back from the history. -->
+            <TextBlock x:Name="RestorableLine" Text="{Binding Owner.RestorableText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       Visibility="{Binding Owner.LeftoversRestorable, Converter={StaticResource BoolToVisibility}}"/>
+            <!-- Said when the removal of leftovers threw, so the unchanged list is not read as a removal that ran. -->
+            <TextBlock x:Name="LeftoversFailedLine" Text="{Binding Owner.LeftoversFailedText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                       Visibility="{Binding Owner.LeftoversFailed, Converter={StaticResource BoolToVisibility}}"/>
         </StackPanel>
 
         <StackPanel x:Name="ButtonRow" Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,16,24,20">
@@ -129,7 +227,14 @@
                        Content="{Binding Loc[UninstallerStop]}"
                        Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
                        IsEnabled="{Binding IsStopping, Converter={StaticResource InverseBool}}"/>
-            <ui:Button x:Name="CloseButton" Click="OnClose" MinWidth="96" Content="{Binding Loc[InstallProgressClose]}"/>
+            <ui:Button x:Name="RemoveLeftoversButton" Command="{Binding Owner.RemoveLeftoversCommand}" Appearance="Primary" MinWidth="96" Margin="0,0,10,0"
+                       Content="{Binding Loc[UninstallerRemoveLeftovers]}"
+                       Visibility="{Binding Owner.HasLeftovers, Converter={StaticResource BoolToVisibility}}"/>
+            <ui:Button x:Name="KeepLeftoversButton" Command="{Binding Owner.KeepLeftoversCommand}" Appearance="Secondary" MinWidth="96"
+                       Content="{Binding Loc[UninstallerLeftoversKeep]}"
+                       Visibility="{Binding Owner.HasLeftovers, Converter={StaticResource BoolToVisibility}}"/>
+            <ui:Button x:Name="CloseButton" Click="OnClose" MinWidth="96" Content="{Binding Loc[InstallProgressClose]}"
+                       Visibility="{Binding Owner.HasLeftovers, Converter={StaticResource InverseBoolToVisibility}}"/>
         </StackPanel>
     </Grid>
 </ui:FluentWindow>

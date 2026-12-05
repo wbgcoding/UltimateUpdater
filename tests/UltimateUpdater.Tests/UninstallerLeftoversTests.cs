@@ -1,5 +1,6 @@
 using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Formatting;
 using UltimateUpdater.Services.Uninstall;
 using UltimateUpdater.ViewModels.Uninstall;
 
@@ -192,6 +193,49 @@ public class UninstallerLeftoversTests
         Assert.Equal(LeftoverKind.RegistryKey, Assert.Single(rest).Item.Kind);
         Assert.False(rest[0].IsSelected);
         Assert.False(vm.CanRemoveLeftovers);
+    }
+
+    /// <summary>The second step's header: the total of what the ticked items free (at least, when one size is a floor), All/None, the freed line after a removal, and Keep.</summary>
+    [Fact]
+    public async Task The_leftover_step_totals_the_ticked_sizes_flips_all_and_none_reports_what_was_freed_and_can_be_kept()
+    {
+        var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
+        backend.Leftovers = removed => [.. removed.Select(entry => new UninstallLeftoverGroup(entry,
+        [
+            new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User, @"C:\Data\A", "A", true, 4096, true),
+            new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User, @"C:\Data\B", "B", true, 1024),
+            new LeftoverItem(LeftoverKind.RegistryKey, LeftoverLane.User, @"HKCU\Software\A", "A", false, 0),
+        ]))];
+        backend.RemoveLeftovers = groups => Task.FromResult(new UninstallLeftoverResult(2, 0, 5120, FreedIsLowerBound: true));
+        await RunAsync(vm);
+
+        var items = vm.LeftoverGroups.Single().Items;
+        Assert.Contains("at least", items[0].SizeText);
+        Assert.DoesNotContain("at least", items[1].SizeText);
+        Assert.Equal(string.Empty, items[2].SizeText);
+        Assert.True(vm.HasLeftoversFrees);
+        Assert.Equal($"Frees {ByteSize.Format(5120, true)}", vm.LeftoversFreesText);
+
+        vm.SelectNoLeftoversCommand.Execute(null);
+        Assert.Equal(0, vm.SelectedLeftoverCount);
+        Assert.False(vm.HasLeftoversFrees);
+        vm.SelectAllLeftoversCommand.Execute(null);
+        Assert.Equal(3, vm.SelectedLeftoverCount);
+
+        items[0].IsSelected = false;
+        Assert.Equal($"Frees {ByteSize.Format(1024, false)}", vm.LeftoversFreesText);
+        items[0].IsSelected = true;
+
+        Assert.False(vm.HasLeftoversFreed);
+        await vm.RemoveLeftoversCommand.ExecuteAsync(null);
+        Assert.True(vm.HasLeftoversFreed);
+        Assert.Equal($"Freed: {ByteSize.Format(5120, true)}", vm.LeftoversFreedText);
+
+        vm.KeepLeftoversCommand.Execute(null);
+        Assert.False(vm.HasLeftovers);
+        Assert.False(vm.ShowsLeftovers);
+        Assert.Equal(2, vm.LeftoversRemoved);
+        Assert.True(vm.HasLeftoversFreed);
     }
 
     [Fact]

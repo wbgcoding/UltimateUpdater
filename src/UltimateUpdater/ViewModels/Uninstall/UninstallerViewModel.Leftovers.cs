@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using UltimateUpdater.Services.Formatting;
 using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.ViewModels.Uninstall;
@@ -40,6 +41,19 @@ public sealed partial class UninstallerViewModel
 
     public string LeftoversFailedText => Loc["UninstallerLeftoversFailed"];
 
+    /// <summary>What this run's leftover removals freed so far, in bytes; the "at least" form is used when a removed folder was too big to measure in full.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasLeftoversFreed), nameof(LeftoversFreedText))]
+    private long leftoversFreedBytes;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LeftoversFreedText))]
+    private bool leftoversFreedIsLowerBound;
+
+    public bool HasLeftoversFreed => LeftoversFreedBytes > 0;
+
+    public string LeftoversFreedText => string.Format(Loc["UninstallerLeftoversFreed"], ByteSize.Format(LeftoversFreedBytes, LeftoversFreedIsLowerBound));
+
     /// <summary>True from the end of a run on: the summary line is shown.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSummary), nameof(SummaryText))]
@@ -58,6 +72,22 @@ public sealed partial class UninstallerViewModel
 
     public bool CanRemoveLeftovers => SelectedLeftoverCount > 0 && !IsBusy;
 
+    private IEnumerable<LeftoverItem> SelectedLeftoverItems =>
+        LeftoverGroups.SelectMany(group => group.Items).Where(item => item.IsSelected).Select(item => item.Item);
+
+    /// <summary>What removing the ticked leftovers frees, from the sizes the scan measured; empty when none of them has one.</summary>
+    public bool HasLeftoversFrees => SelectedLeftoverItems.Any(item => item.SizeBytes > 0);
+
+    public string LeftoversFreesText
+    {
+        get
+        {
+            var sized = SelectedLeftoverItems.Where(item => item.SizeBytes > 0).ToList();
+            return string.Format(
+                Loc["UninstallerLeftoversFrees"], ByteSize.Format(sized.Sum(item => item.SizeBytes), sized.Any(item => item.IsLowerBound)));
+        }
+    }
+
     /// <summary>"3 removed, 1 failed, 2 leftovers removed": entries gone (a pending restart counts as gone), entries that failed, leftovers taken away since.</summary>
     public string SummaryText => string.Format(
         Loc["UninstallerSummary"],
@@ -69,7 +99,32 @@ public sealed partial class UninstallerViewModel
     {
         OnPropertyChanged(nameof(SelectedLeftoverCount));
         OnPropertyChanged(nameof(CanRemoveLeftovers));
+        OnPropertyChanged(nameof(HasLeftoversFrees));
+        OnPropertyChanged(nameof(LeftoversFreesText));
         RemoveLeftoversCommand.NotifyCanExecuteChanged();
+    }
+
+    [RelayCommand]
+    private void SelectAllLeftovers() => SetLeftoverTicks(true);
+
+    [RelayCommand]
+    private void SelectNoLeftovers() => SetLeftoverTicks(false);
+
+    private void SetLeftoverTicks(bool ticked)
+    {
+        foreach (var item in LeftoverGroups.SelectMany(group => group.Items))
+            item.IsSelected = ticked;
+    }
+
+    /// <summary>"Behalten": the user leaves what was found where it is. The list closes; the summary of the run stays.</summary>
+    [RelayCommand]
+    private void KeepLeftovers()
+    {
+        if (IsBusy)
+            return;
+
+        LeftoverGroups.Clear();
+        UpdateLeftoverState();
     }
 
     internal void UpdateLeftoverState()
@@ -84,6 +139,8 @@ public sealed partial class UninstallerViewModel
     {
         LeftoverGroups.Clear();
         LeftoversRemoved = 0;
+        LeftoversFreedBytes = 0;
+        LeftoversFreedIsLowerBound = false;
         LeftoversRestorable = false;
         LeftoversFailed = false;
         RunFinished = false;
@@ -162,6 +219,8 @@ public sealed partial class UninstallerViewModel
         {
             var result = await _backend.RemoveLeftoversAsync(picks, CancellationToken.None);
             LeftoversRemoved += result.Removed;
+            LeftoversFreedBytes += result.FreedBytes;
+            LeftoversFreedIsLowerBound |= result.FreedIsLowerBound;
             _logging.Event(
                 ActivityLog.Uninstall,
                 ActivityLog.UninstallLeftovers(picks.Select(group => group.Entry.Name), result.Removed, result.FreedBytes));
@@ -225,5 +284,7 @@ public sealed partial class UninstallerViewModel
         OnPropertyChanged(nameof(SummaryText));
         OnPropertyChanged(nameof(RestorableText));
         OnPropertyChanged(nameof(LeftoversFailedText));
+        OnPropertyChanged(nameof(LeftoversFreesText));
+        OnPropertyChanged(nameof(LeftoversFreedText));
     }
 }

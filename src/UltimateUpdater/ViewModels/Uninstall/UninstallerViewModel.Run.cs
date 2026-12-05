@@ -79,7 +79,7 @@ public sealed partial class UninstallerViewModel
     public Action<UninstallProgressViewModel>? ProgressRequested { get; set; }
 
     /// <summary>True while the progress window still has something to say or ask: a run, its wrap-up or a leftover step. The list window then offers "Show progress" in place of the Uninstall button.</summary>
-    public bool HasPendingProgress => Progress is not null && IsBusy;
+    public bool HasPendingProgress => Progress is not null && (IsBusy || HasLeftovers);
 
     partial void OnProgressChanged(UninstallProgressViewModel? oldValue, UninstallProgressViewModel? newValue)
     {

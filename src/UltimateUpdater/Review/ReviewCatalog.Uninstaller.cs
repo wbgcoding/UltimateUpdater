@@ -137,6 +137,33 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = window });
         });
 
+        Add(list, "uninstaller.progress-leftovers", UninstallerArea, "Uninstall progress step 2: leftovers per program with a long path, a registry key, a lower-bound size, the total and the select buttons", s =>
+        {
+            var window = ProgressWindow(s, (viewModel, rows) =>
+            {
+                rows[0].State = UninstallRowState.Removed;
+                rows[1].State = UninstallRowState.Removed;
+                viewModel.RunFinished = true;
+                viewModel.LeftoversRemoved = 2;
+                viewModel.LeftoversFreedBytes = 3L * 1024 * 1024;
+                viewModel.LeftoversRestorable = true;
+                viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[0].Entry,
+                [
+                    new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
+                        @"C:\Example\AppData\Roaming\Example\Profiles\a-long-profile-folder-name.default-release\storage\permanent", "profile", true, 48L * 1024 * 1024, true), true, null),
+                    new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.RegistryKey, LeftoverLane.User,
+                        @"HKCU\Software\Example\App", "App", false, 0), false, null),
+                ]));
+                viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[1].Entry,
+                [
+                    new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Shortcut, LeftoverLane.Machine,
+                        @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Another Program.lnk", "Another", true, 2048), true, null),
+                ]));
+                viewModel.UpdateLeftoverState();
+            });
+            return Task.FromResult(new ReviewScene { Window = window });
+        });
+
         Add(list, "uninstaller.lookalike", UninstallerArea, "Uninstaller with two same-named games from different launchers and a Steam game with an empty folder", s =>
         {
             var viewModel = s.NewUninstallerViewModel(UninstallerLookalikes(), showUnavailable: false);

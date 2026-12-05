@@ -186,14 +186,14 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
-    /// <summary>After a run: the summary line and the leftovers card with a long path, a registry key and an unticked item, at the default and the minimum size.</summary>
+    /// <summary>After a run: the summary line, at the default and the minimum size.</summary>
     [Theory]
     [InlineData("de", "dark", false)]
     [InlineData("de", "light", false)]
     [InlineData("en", "dark", false)]
     [InlineData("de", "dark", true)]
     [InlineData("en", "light", true)]
-    public void Uninstaller_window_after_a_run_shows_the_summary_and_the_leftovers(string language, string theme, bool narrow)
+    public void Uninstaller_window_after_a_run_shows_the_summary(string language, string theme, bool narrow)
     {
         RenderResult? result = null;
 
@@ -210,16 +210,6 @@ public partial class WindowLayoutTests
             rows[2].State = UninstallRowState.NeedsRestart;
             viewModel.LeftoversRemoved = 2;
             viewModel.RunFinished = true;
-            viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[0].Entry,
-            [
-                new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
-                    @"C:\Users\someone\AppData\Roaming\Mozilla\Firefox\Profiles\a-very-long-profile-folder-name.default-release\storage\permanent", "profile", true, 48L * 1024 * 1024), true, null),
-                new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.RegistryKey, LeftoverLane.User,
-                    @"HKCU\Software\Mozilla\Firefox", "Firefox", false, 0), false, null),
-                new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Shortcut, LeftoverLane.Machine,
-                    @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Mozilla Firefox.lnk", "Firefox", true, 2048), true, null),
-            ]));
-            viewModel.UpdateLeftoverState();
 
             var window = new UninstallerWindow(viewModel);
             var content = (FrameworkElement)window.Content;
@@ -227,7 +217,7 @@ public partial class WindowLayoutTests
             var height = narrow ? (int)window.MinHeight : (int)window.Height;
             result = WpfHarness.RenderWindow(window, $"uninstaller-finished-{theme}-{language}{(narrow ? "-narrow" : string.Empty)}", width, height);
             AssertUninstallerLaidOut(content, window);
-            foreach (var name in new[] { "SummaryLine", "LeftoversCard", "RemoveLeftoversButton" })
+            foreach (var name in new[] { "SummaryLine" })
             {
                 var element = FindByName<FrameworkElement>(content, name);
                 Assert.NotNull(element);
@@ -325,6 +315,72 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
+    /// <summary>The square a checkbox draws its tick in: the first template border of box size.</summary>
+    private static FrameworkElement? FirstBoxBorder(DependencyObject box)
+    {
+        for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(box); i++)
+        {
+            var child = System.Windows.Media.VisualTreeHelper.GetChild(box, i);
+            if (child is Border { ActualWidth: >= 14 } border)
+                return border;
+
+            if (FirstBoxBorder(child) is { } found)
+                return found;
+        }
+
+        return null;
+    }
+
+    /// <summary>Every checkbox of a leftover list lies fully inside the visible, clipped area of its scroll viewer, corners included.</summary>
+    private static int AssertCheckBoxesUnclipped(DependencyObject root)
+    {
+        var boxes = new List<CheckBox>();
+        void Collect(DependencyObject parent)
+        {
+            for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                var child = System.Windows.Media.VisualTreeHelper.GetChild(parent, i);
+                if (child is CheckBox box && box.ActualWidth > 0 && box.DataContext is UninstallLeftoverItemViewModel)
+                    boxes.Add(box);
+                Collect(child);
+            }
+        }
+
+        Collect(root);
+        var checkedCount = 0;
+        foreach (var box in boxes)
+        {
+            DependencyObject? up = box;
+            ScrollViewer? scroll = null;
+            while (up is not null && scroll is null)
+            {
+                up = System.Windows.Media.VisualTreeHelper.GetParent(up);
+                scroll = up as ScrollViewer;
+            }
+
+            Assert.NotNull(scroll);
+            var visible = new Rect(0, 0, scroll!.ActualWidth, scroll.ActualHeight);
+            var glyph = FirstBoxBorder(box);
+            Assert.NotNull(glyph);
+            var inner = new Rect(0, 0, glyph!.ActualWidth, glyph.ActualHeight);
+            var own = glyph.TransformToAncestor(box).TransformBounds(inner);
+            Assert.True(own.Left >= -0.5 && own.Right <= box.ActualWidth + 0.5, $"the checkbox draws at {own} outside its own {box.ActualWidth} px cell");
+            var shape = glyph.TransformToAncestor(scroll).TransformBounds(inner);
+            if (shape.Bottom <= 0 || shape.Top >= visible.Height)
+                continue;
+
+            checkedCount++;
+            Assert.True(shape.Left >= 0 && shape.Right <= visible.Width, $"a checkbox at {shape} leaves the visible area {visible}");
+            if (scroll.Clip is { } clip)
+            {
+                foreach (var corner in new[] { shape.TopLeft, shape.TopRight, shape.BottomLeft, shape.BottomRight })
+                    Assert.True(clip.FillContains(corner), $"the clip cuts the checkbox corner {corner}");
+            }
+        }
+
+        return checkedCount;
+    }
+
     /// <summary>The progress window after a run: every row state, a failure with its detail, the notes and the buttons, at the default and the minimum size.</summary>
     [Theory]
     [InlineData("de", "dark", false)]
@@ -368,6 +424,73 @@ public partial class WindowLayoutTests
                 Assert.True(origin.Y + element.ActualHeight <= content.ActualHeight + 0.5, $"{name} leaves the window vertically");
             }
 
+            progress.Dispose();
+        });
+
+        AssertRendered(result);
+    }
+
+    /// <summary>
+    /// Step 2 of the progress window: the leftovers per program with a long path, a registry key, an unticked item and a
+    /// lower-bound size, the total, the select buttons and the two action buttons. The checkboxes must sit inside their
+    /// cell and inside the list's rounded clip; the test fails when none was rendered.
+    /// </summary>
+    [Theory]
+    [InlineData("de", "dark", false)]
+    [InlineData("de", "light", true)]
+    [InlineData("en", "dark", true)]
+    [InlineData("en", "light", false)]
+    public void Uninstall_progress_window_shows_the_leftover_step_with_unclipped_checkboxes(string language, string theme, bool narrow)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme(theme);
+
+            var owner = CreateUninstallerViewModel();
+            var rows = owner.AllRows.Where(row => row.Selectable && !row.IsRisky).Take(2).ToList();
+            rows[0].State = UninstallRowState.Removed;
+            rows[1].State = UninstallRowState.Removed;
+            owner.RunFinished = true;
+            owner.LeftoversRemoved = 2;
+            owner.LeftoversFreedBytes = 3L * 1024 * 1024;
+            owner.LeftoversRestorable = true;
+            owner.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[0].Entry,
+            [
+                new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
+                    @"C:\Users\someone\AppData\Roaming\Mozilla\Firefox\Profiles\a-very-long-profile-folder-name.default-release\storage\permanent", "profile", true, 48L * 1024 * 1024, true), true, null),
+                new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.RegistryKey, LeftoverLane.User,
+                    @"HKCU\Software\Mozilla\Firefox", "Firefox", false, 0), false, null),
+            ]));
+            owner.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[1].Entry,
+            [
+                new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Shortcut, LeftoverLane.Machine,
+                    @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Another Program.lnk", "Another", true, 2048), true, null),
+            ]));
+            owner.UpdateLeftoverState();
+            var progress = new UninstallProgressViewModel(owner, rows);
+
+            var window = new UninstallProgressWindow(progress);
+            var content = (FrameworkElement)window.Content;
+            var width = narrow ? (int)window.MinWidth : (int)window.Width;
+            var height = narrow ? (int)window.MinHeight : (int)window.Height;
+            result = WpfHarness.RenderWindow(window, $"uninstall-progress-leftovers-{theme}-{language}{(narrow ? "-narrow" : string.Empty)}", width, height);
+
+            Assert.True(AssertCheckBoxesUnclipped(content) >= 1, "no leftover checkbox was rendered, so nothing was measured");
+            foreach (var name in new[] { "HeaderLine", "LeftoversCard", "LeftoversHeading", "LeftoversFreesLine", "LeftoversAllButton", "LeftoversNoneButton",
+                "LeftoversFreedLine", "RestorableLine", "ButtonRow", "RemoveLeftoversButton", "KeepLeftoversButton" })
+            {
+                var element = FindByName<FrameworkElement>(content, name);
+                Assert.NotNull(element);
+                Assert.True(element!.ActualWidth > 0 && element.ActualHeight > 0, $"{name} was not laid out");
+                var origin = element.TransformToAncestor(content).Transform(new Point(0, 0));
+                Assert.True(origin.X >= 0 && origin.X + element.ActualWidth <= content.ActualWidth + 0.5, $"{name} leaves the window horizontally");
+                Assert.True(origin.Y + element.ActualHeight <= content.ActualHeight + 0.5, $"{name} leaves the window vertically");
+            }
+
+            Assert.False(FindByName<FrameworkElement>(content, "ListCard")!.IsVisible, "the program list must give way to the leftover step");
             progress.Dispose();
         });
 

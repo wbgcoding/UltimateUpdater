@@ -2941,4 +2941,19 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ToolbarUninstallRunning" xml:space="preserve">
     <value>Deinstallation {0} %</value>
   </data>
+  <data name="UninstallerLeftoversAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="UninstallerLeftoversNone" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="UninstallerLeftoversKeep" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="UninstallerLeftoversFrees" xml:space="preserve">
+    <value>Gibt {0} frei</value>
+  </data>
+  <data name="UninstallerLeftoversFreed" xml:space="preserve">
+    <value>Freigegeben: {0}</value>
+  </data>
 </root>

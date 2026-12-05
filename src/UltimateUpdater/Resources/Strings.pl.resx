@@ -2941,4 +2941,19 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ToolbarUninstallRunning" xml:space="preserve">
     <value>Odinstalowywanie {0} %</value>
   </data>
+  <data name="UninstallerLeftoversAll" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="UninstallerLeftoversNone" xml:space="preserve">
+    <value>Żadne</value>
+  </data>
+  <data name="UninstallerLeftoversKeep" xml:space="preserve">
+    <value>Zachowaj</value>
+  </data>
+  <data name="UninstallerLeftoversFrees" xml:space="preserve">
+    <value>Zwolni {0}</value>
+  </data>
+  <data name="UninstallerLeftoversFreed" xml:space="preserve">
+    <value>Zwolniono: {0}</value>
+  </data>
 </root>

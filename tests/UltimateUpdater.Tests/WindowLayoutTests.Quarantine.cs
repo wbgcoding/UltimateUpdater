@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using UltimateUpdater.ViewModels.Uninstall;
 using UltimateUpdater.Views.History;
 using UltimateUpdater.Views.Uninstall;
 
@@ -68,11 +69,11 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
-    /// <summary>The uninstaller window's note that removed leftovers can be restored, laid out in both languages.</summary>
+    /// <summary>The progress window's note that removed leftovers can be restored, laid out in both languages.</summary>
     [Theory]
     [InlineData("de")]
     [InlineData("en")]
-    public void Uninstaller_window_shows_the_restorable_leftovers_line(string language)
+    public void Uninstall_progress_window_shows_the_restorable_leftovers_line(string language)
     {
         RenderResult? result = null;
 
@@ -83,13 +84,15 @@ public partial class WindowLayoutTests
 
             var viewModel = CreateUninstallerViewModel();
             viewModel.LeftoversRestorable = true;
-            var window = new UninstallerWindow(viewModel);
+            var progress = new UninstallProgressViewModel(viewModel, [.. viewModel.AllRows.Where(row => row.Selectable).Take(2)]);
+            var window = new UninstallProgressWindow(progress);
             var content = (FrameworkElement)window.Content;
-            result = WpfHarness.RenderWindow(window, $"uninstaller-restorable-{language}", (int)window.MinWidth, (int)window.MinHeight);
+            result = WpfHarness.RenderWindow(window, $"uninstall-progress-restorable-{language}", (int)window.MinWidth, (int)window.MinHeight);
 
             var line = FindByName<FrameworkElement>(content, "RestorableLine");
             Assert.NotNull(line);
             Assert.True(line!.ActualWidth > 0 && line.ActualHeight > 0, "the restorable line was not laid out");
+            progress.Dispose();
         });
 
         AssertRendered(result);

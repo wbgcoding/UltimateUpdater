@@ -2941,4 +2941,19 @@ Continuer avec les droits administrateur ?</value>
   <data name="ToolbarUninstallRunning" xml:space="preserve">
     <value>Désinstallation {0} %</value>
   </data>
+  <data name="UninstallerLeftoversAll" xml:space="preserve">
+    <value>Tous</value>
+  </data>
+  <data name="UninstallerLeftoversNone" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="UninstallerLeftoversKeep" xml:space="preserve">
+    <value>Conserver</value>
+  </data>
+  <data name="UninstallerLeftoversFrees" xml:space="preserve">
+    <value>Libère {0}</value>
+  </data>
+  <data name="UninstallerLeftoversFreed" xml:space="preserve">
+    <value>Libéré : {0}</value>
+  </data>
 </root>

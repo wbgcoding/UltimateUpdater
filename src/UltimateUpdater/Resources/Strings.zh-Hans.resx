@@ -2941,4 +2941,19 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ToolbarUninstallRunning" xml:space="preserve">
     <value>卸载中 {0}%</value>
   </data>
+  <data name="UninstallerLeftoversAll" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="UninstallerLeftoversNone" xml:space="preserve">
+    <value>全不选</value>
+  </data>
+  <data name="UninstallerLeftoversKeep" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="UninstallerLeftoversFrees" xml:space="preserve">
+    <value>释放 {0}</value>
+  </data>
+  <data name="UninstallerLeftoversFreed" xml:space="preserve">
+    <value>已释放：{0}</value>
+  </data>
 </root>

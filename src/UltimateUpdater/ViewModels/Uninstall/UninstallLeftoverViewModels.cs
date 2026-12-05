@@ -15,7 +15,7 @@ public sealed partial class UninstallLeftoverItemViewModel(LeftoverItem item, bo
 
     public string Path => Item.Path;
 
-    public string SizeText => Item.SizeBytes > 0 ? ByteSize.Format(Item.SizeBytes) : string.Empty;
+    public string SizeText => Item.SizeBytes > 0 ? ByteSize.Format(Item.SizeBytes, Item.IsLowerBound) : string.Empty;
 
     public string KindText => LocalizationService.Instance[Item.Kind switch
     {

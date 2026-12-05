@@ -2941,4 +2941,19 @@ Continuați cu drepturi de administrator?</value>
   <data name="ToolbarUninstallRunning" xml:space="preserve">
     <value>Dezinstalare {0} %</value>
   </data>
+  <data name="UninstallerLeftoversAll" xml:space="preserve">
+    <value>Toate</value>
+  </data>
+  <data name="UninstallerLeftoversNone" xml:space="preserve">
+    <value>Niciunul</value>
+  </data>
+  <data name="UninstallerLeftoversKeep" xml:space="preserve">
+    <value>Păstrează</value>
+  </data>
+  <data name="UninstallerLeftoversFrees" xml:space="preserve">
+    <value>Eliberează {0}</value>
+  </data>
+  <data name="UninstallerLeftoversFreed" xml:space="preserve">
+    <value>Eliberat: {0}</value>
+  </data>
 </root>
