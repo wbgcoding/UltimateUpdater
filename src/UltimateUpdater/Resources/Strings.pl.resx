@@ -684,9 +684,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Tworzenie punktu przywracania…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Pominięto punkt przywracania, dzisiejszy już istnieje.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Tworzenie punktu przywracania, długie kroki już trwają</value>
   </data>

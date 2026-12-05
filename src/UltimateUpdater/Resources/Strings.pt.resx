@@ -684,9 +684,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Criando um ponto de restauração…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Ponto de restauração ignorado, já existe um de hoje.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Criando o ponto de restauração, as etapas longas já estão em execução</value>
   </data>

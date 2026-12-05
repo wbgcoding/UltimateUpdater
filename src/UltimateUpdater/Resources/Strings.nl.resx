@@ -684,9 +684,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Herstelpunt wordt gemaakt…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Herstelpunt overgeslagen, er bestaat al één van vandaag.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Het herstelpunt wordt gemaakt, de lange stappen lopen al</value>
   </data>

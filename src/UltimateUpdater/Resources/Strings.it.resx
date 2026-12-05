@@ -684,9 +684,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Creazione di un punto di ripristino…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Punto di ripristino saltato, ne esiste già uno di oggi.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Creazione del punto di ripristino, i passaggi lunghi sono già in corso</value>
   </data>

@@ -61,6 +61,9 @@ public static class DriveMediaTypeReader
     /// per drive instead of failing silently.</summary>
     internal static Action<string> Log { get; set; } = _ => { };
 
+    /// <summary>The letter as callers pass it may already carry its colon ("C:"); the log line adds its own.</summary>
+    private static string DriveLabel(string driveLetter) => driveLetter.TrimEnd(':');
+
     /// <summary>The WMI query itself, swappable so a test can make it throw any exception kind
     /// without a real WMI call. Returns the raw, unmapped <c>MediaType</c> value, or null when no physical
     /// disk could be resolved for the drive letter at all. Default is the real query.</summary>
@@ -88,12 +91,12 @@ public static class DriveMediaTypeReader
             var rawMediaType = QueryRawMediaType(driveLetter);
             if (rawMediaType is null)
             {
-                Log($"drive {driveLetter}: no physical disk could be resolved, media type unreadable");
+                Log($"drive {DriveLabel(driveLetter)}: no physical disk could be resolved, media type unreadable");
                 return DriveMediaType.Unknown;
             }
 
             var mediaType = FromWmiMediaType(rawMediaType.Value);
-            Log($"drive {driveLetter}: WMI reported MediaType {rawMediaType.Value} ({mediaType})");
+            Log($"drive {DriveLabel(driveLetter)}: WMI reported MediaType {rawMediaType.Value} ({mediaType})");
             return mediaType;
         }
         catch (Exception ex) when (ex is ManagementException or System.Runtime.InteropServices.COMException
@@ -101,7 +104,7 @@ public static class DriveMediaTypeReader
                                        or DllNotFoundException or TypeInitializationException
                                        or PlatformNotSupportedException)
         {
-            Log($"drive {driveLetter}: media type unreadable, {ex.GetType().Name}: {ex.Message}");
+            Log($"drive {DriveLabel(driveLetter)}: media type unreadable, {ex.GetType().Name}: {ex.Message}");
             return DriveMediaType.Unknown;
         }
     }
@@ -150,7 +153,7 @@ public static class DriveMediaTypeReader
                                        or DllNotFoundException or TypeInitializationException
                                        or PlatformNotSupportedException)
         {
-            Log($"drive {driveLetter}: bus type unreadable, {ex.GetType().Name}: {ex.Message}");
+            Log($"drive {DriveLabel(driveLetter)}: bus type unreadable, {ex.GetType().Name}: {ex.Message}");
             return null;
         }
     }

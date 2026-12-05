@@ -684,9 +684,6 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Creating a restore point…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Restore point skipped, one from today already exists.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Creating the restore point, the long steps are already running</value>
   </data>

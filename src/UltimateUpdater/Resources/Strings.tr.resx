@@ -684,9 +684,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Geri yükleme noktası oluşturuluyor…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Geri yükleme noktası atlandı, bugünden zaten bir tane var.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Geri yükleme noktası oluşturulurken uzun adımlar zaten çalışıyor</value>
   </data>

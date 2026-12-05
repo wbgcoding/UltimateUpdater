@@ -46,6 +46,14 @@ public static class ActivityLog
     public static string BatchStarted(int items, bool elevated) =>
         $"batch {items} item{(items == 1 ? string.Empty : "s")}{(elevated ? " admin" : string.Empty)}";
 
+    /// <summary>Rows handed to a lane (one enqueue, not one batch run); <paramref name="waiting"/> is what still
+    /// stands in the queue behind them.</summary>
+    public static string QueueAdded(int items, bool elevated, int waiting) =>
+        $"queue +{items} {(elevated ? "admin" : "user")} ({waiting} waiting)";
+
+    /// <summary>One English line for a batch that goes without a new restore point (the log is not localized).</summary>
+    public const string RestorePointSkipped = "restore point skipped, one from the last 24 hours exists";
+
     /// <summary>The run's own duration: per-item timing does not answer how long a batch of several items
     /// took.</summary>
     public static string BatchFinished(int items, TimeSpan duration) =>

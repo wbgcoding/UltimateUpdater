@@ -25,11 +25,13 @@ public sealed partial class InstallQueue
         // The handle is registered in the same step that takes the rows out of Pending: until the job is out,
         // a stop on one of them can only be remembered by this handle and replayed once it is.
         var jobHandle = new ElevatedJobHandle();
+        var waiting = 0;
         lock (_queueLock)
         {
             var adminKeys = new HashSet<string>(items.Select(Key), StringComparer.OrdinalIgnoreCase);
             items = run.Pending.Where(i => adminKeys.Contains(Key(i))).ToList();
             run.Pending.RemoveAll(i => adminKeys.Contains(Key(i)));
+            waiting = run.Pending.Count;
             if (items.Count > 0)
                 run.ElevatedHandle = jobHandle;
         }
@@ -43,7 +45,7 @@ public sealed partial class InstallQueue
         foreach (var item in items)
             ResetTransfer(item);
 
-        _logging.Event(ActivityLog.Install, ActivityLog.BatchStarted(items.Count, elevated: true));
+        _logging.Event(ActivityLog.Install, ActivityLog.QueueAdded(items.Count, elevated: true, waiting));
 
         // The decision is made here, before the job goes out, and travels as a plain flag; the worker obeys it
         // and never reads the timestamp file itself (it does no file I/O). "Toggle on, but one was already made
@@ -58,8 +60,7 @@ public sealed partial class InstallQueue
         var shouldCreateRestorePoint = restorePointLease is not null;
         if (wantsRestorePoint && !shouldCreateRestorePoint)
         {
-            _logging.Info("Restore point skipped: one was already created within the last 24 hours.");
-            _logging.Event(ActivityLog.Install, LocalizationService.Instance["ActivityRestorePointSkipped"]);
+            _logging.Event(ActivityLog.Install, ActivityLog.RestorePointSkipped);
         }
 
         var job = new InstallJob

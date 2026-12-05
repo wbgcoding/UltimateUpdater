@@ -684,9 +684,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Wiederherstellungspunkt wird angelegt…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Wiederherstellungspunkt übersprungen, es gibt schon einen von heute.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Wiederherstellungspunkt wird angelegt, die langen Schritte laufen schon</value>
   </data>
