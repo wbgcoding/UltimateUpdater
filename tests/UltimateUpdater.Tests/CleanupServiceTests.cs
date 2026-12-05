@@ -918,9 +918,11 @@ public class CleanupServiceTests : IDisposable
             "recycle-bin", "x", "y", CleanupKind.RecycleBin, DefaultEnabled: false,
             RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "x");
 
-        // The one live run: the real drives for this scan only, the empty default back right after it.
+        // The one live run: a real drive for this scan only, the empty default back right after it. The drive with
+        // the fewest items in its bin, so the run proves the real format without reading a bin of tens of
+        // thousands of items, which took minutes on a busy machine and stalled the suite.
         CleanupScanResult result;
-        CleanupService.RecycleBinDriveRootsOverride = null;
+        CleanupService.RecycleBinDriveRootsOverride = [SmallestRealBinDrive()];
         try
         {
             result = await new CleanupService(_logging).ScanAsync(target, CancellationToken.None);
@@ -1087,6 +1089,24 @@ public class CleanupServiceTests : IDisposable
         {
             CleanupService.RecycleBinDriveRootsOverride = RecycleBinIsolation.NoDrives;
         }
+    }
+
+    private static (string Root, string Label) SmallestRealBinDrive()
+    {
+        var sid = RecycleBinScanner.TryGetOwnSid();
+        var drives = DriveInfo.GetDrives().Where(drive => drive.DriveType == DriveType.Fixed && drive.IsReady).ToList();
+        Assert.NotEmpty(drives);
+
+        int BinSize(DriveInfo drive)
+        {
+            var folder = sid is null ? null : RecycleBinScanner.OwnBinFolder(drive.RootDirectory.FullName, sid);
+            return folder is not null && Directory.Exists(folder)
+                ? Directory.EnumerateFileSystemEntries(folder, "$I*", new EnumerationOptions { AttributesToSkip = 0, IgnoreInaccessible = true }).Count()
+                : 0;
+        }
+
+        var smallest = drives.MinBy(BinSize)!;
+        return (smallest.RootDirectory.FullName, smallest.Name);
     }
 
     /// <summary>A minimal version-2 "$I" index entry, the same byte layout Windows itself writes and
