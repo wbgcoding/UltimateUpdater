@@ -69,6 +69,10 @@ public static class RecycleBinScanner
         var found = new List<RecycleBinItem>();
         var skipped = 0;
 
+        // One reader per bin folder at a time: a prescan and a scan (or several callers) that read the same tens of
+        // thousands of index files side by side thrash the disk and each take many times longer than in turn.
+        var gate = FolderGates.GetOrAdd(folder, _ => new SemaphoreSlim(1, 1));
+        gate.Wait(cancellationToken);
         try
         {
             if (!Directory.Exists(folder))
@@ -111,11 +115,18 @@ public static class RecycleBinScanner
         {
             return false;
         }
+        finally
+        {
+            gate.Release();
+        }
 
         items = found;
         skippedIndexCount = skipped;
         return true;
     }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, SemaphoreSlim> FolderGates =
+        new(StringComparer.OrdinalIgnoreCase);
 
     private enum IndexRead
     {

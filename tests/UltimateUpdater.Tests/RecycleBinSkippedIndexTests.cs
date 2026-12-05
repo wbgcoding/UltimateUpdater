@@ -74,4 +74,29 @@ public class RecycleBinSkippedIndexTests : IDisposable
         Assert.False(plan.UseShellEmpty);
         Assert.Equal(entries.Select(e => e.Path), plan.Entries.Select(e => e.Path));
     }
+
+    [Fact]
+    public async Task Readers_of_the_same_bin_at_once_each_get_the_whole_list()
+    {
+        for (var i = 0; i < 40; i++)
+        {
+            File.WriteAllText(Path.Combine(_binFolder, $"$RITEM{i:000}.txt"), "x");
+            File.WriteAllBytes(Path.Combine(_binFolder, $"$IITEM{i:000}.txt"), ValidIndex($@"C:\item{i}.txt"));
+        }
+
+        var counts = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => Task.Run(() =>
+            RecycleBinScanner.TryEnumerate(_root, _ownSid, CancellationToken.None, out var items) ? items.Count : -1)));
+
+        Assert.All(counts, count => Assert.Equal(40, count));
+    }
+
+    [Fact]
+    public void A_cancelled_scan_stops_before_it_reads_the_bin()
+    {
+        File.WriteAllText(Path.Combine(_binFolder, "$RGOOD01.txt"), "x");
+        File.WriteAllBytes(Path.Combine(_binFolder, "$IGOOD01.txt"), ValidIndex(@"C:\a.txt"));
+
+        Assert.ThrowsAny<OperationCanceledException>(() =>
+            RecycleBinScanner.TryEnumerate(_root, _ownSid, new CancellationToken(canceled: true), out _));
+    }
 }
