@@ -90,7 +90,7 @@ public static class UninstallEntryOrigin
     private static bool InFolder(string lowerPath, string folderName) =>
         lowerPath.Replace('/', '\\').Split('\\', StringSplitOptions.RemoveEmptyEntries).Any(part => part == folderName);
 
-    private static string KeyLeaf(string key)
+    internal static string KeyLeaf(string key)
     {
         var at = key.LastIndexOf('\\');
         return at < 0 ? key : key[(at + 1)..];

@@ -29,6 +29,7 @@ public sealed class UninstallCacheTests : IDisposable
         WingetId = "Acme." + name,
         PackageFullName = null,
         WindowsAllowsRemoval = false,
+        IsGame = true,
     };
 
     [Fact]
@@ -55,12 +56,13 @@ public sealed class UninstallCacheTests : IDisposable
     [Theory]
     [InlineData("")]
     [InlineData("not json")]
-    [InlineData("{\"version\":1")]
-    [InlineData("{\"version\":2,\"entries\":[]}")]
-    [InlineData("{\"version\":1}")]
-    [InlineData("{\"version\":1,\"entries\":[{\"name\":\"NoKey\"}]}")]
-    [InlineData("{\"version\":1,\"entries\":[{\"key\":\"  \",\"name\":\"Blank\"}]}")]
-    [InlineData("{\"version\":1,\"entries\":[null]}")]
+    [InlineData("{\"version\":1,\"entries\":[]}")]
+    [InlineData("{\"version\":2")]
+    [InlineData("{\"version\":3,\"entries\":[]}")]
+    [InlineData("{\"version\":2}")]
+    [InlineData("{\"version\":2,\"entries\":[{\"name\":\"NoKey\"}]}")]
+    [InlineData("{\"version\":2,\"entries\":[{\"key\":\"  \",\"name\":\"Blank\"}]}")]
+    [InlineData("{\"version\":2,\"entries\":[null]}")]
     public void A_damaged_or_foreign_file_is_ignored(string content)
     {
         File.WriteAllText(FilePath, content);

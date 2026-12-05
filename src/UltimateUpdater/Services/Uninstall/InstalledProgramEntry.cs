@@ -60,4 +60,8 @@ public sealed record InstalledProgramEntry
     /// <summary>Steam entries only: the install folder exists but holds no file, so the game is most likely not installed any more.
     /// Set by the read (<see cref="UninstallEntryOrigin.MarkEmptyFolders"/>); false for every other entry.</summary>
     public bool InstallFolderEmpty { get; init; }
+
+    /// <summary>True when the entry is a game: a launcher marker or a Store game manifest (<see cref="GameDetector"/>).
+    /// Set by the read over the merged list; false for every other entry.</summary>
+    public bool IsGame { get; init; }
 }

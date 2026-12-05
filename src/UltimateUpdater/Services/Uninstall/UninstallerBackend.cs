@@ -197,13 +197,16 @@ public sealed class UninstallerBackend(
                 .. UpdateEntries(WindowsRegistryView.Instance, await fixes, key => LocalizationService.Instance[key]),
             ];
 
+            // One pass over the merged list: classic programs and Store apps (the Store ones come from their own reader).
+            entries = GameDetector.Mark(entries, File.Exists);
+
             var rateStarted = timer.ElapsedMilliseconds;
             var listings = Rate(entries, new FileSystemUninstallProbe(), WindowsDirectory);
             Note("rate", timer.ElapsedMilliseconds - rateStarted);
             logging.Info(
                 $"uninstaller read: {listings.Count} rows in {timer.ElapsedMilliseconds} ms ("
                 + string.Join(", ", phases.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => $"{pair.Key} {pair.Value}"))
-                + ")");
+                + $"), games {entries.Count(entry => entry.IsGame)}");
             return listings;
         },
         cancellationToken);

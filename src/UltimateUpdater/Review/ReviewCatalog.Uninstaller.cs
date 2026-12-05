@@ -23,7 +23,8 @@ internal static partial class ReviewCatalog
         string? key = null,
         string location = "",
         bool folderEmpty = false,
-        bool interactive = false) =>
+        bool interactive = false,
+        bool isGame = false) =>
         new(
             new InstalledProgramEntry
             {
@@ -32,6 +33,7 @@ internal static partial class ReviewCatalog
                     : $@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{name}"),
                 InstallLocation = location,
                 InstallFolderEmpty = folderEmpty,
+                IsGame = isGame,
                 Kind = kind,
                 Name = name,
                 Publisher = publisher,
@@ -60,9 +62,9 @@ internal static partial class ReviewCatalog
 
     private static IReadOnlyList<UninstallListing> UninstallerLookalikes() =>
     [
-        Listing("Apex Legends", size: 72_000_000_000, key: @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 1172470", location: @"D:\Steam\steamapps\common\Apex Legends", publisher: "Respawn"),
-        Listing("Apex Legends", size: 104_000_000_000, key: @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{D7FBF176-1111-2222-3333-444455556666}", location: @"D:\EA Games\Apex", publisher: "Electronic Arts"),
-        Listing("skate.", size: 0, key: @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 1222670", location: @"D:\Steam\steamapps\common\skate", folderEmpty: true, publisher: "Electronic Arts"),
+        Listing("Apex Legends", size: 72_000_000_000, key: @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 1172470", location: @"D:\Steam\steamapps\common\Apex Legends", publisher: "Respawn", isGame: true),
+        Listing("Apex Legends", size: 104_000_000_000, key: @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{D7FBF176-1111-2222-3333-444455556666}", location: @"D:\EA Games\Apex", publisher: "Electronic Arts", isGame: true),
+        Listing("skate.", size: 0, key: @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Steam App 1222670", location: @"D:\Steam\steamapps\common\skate", folderEmpty: true, publisher: "Electronic Arts", isGame: true),
         Listing("7-Zip", size: 5_600_000, version: "24.09", publisher: "Igor Pavlov"),
     ];
 
