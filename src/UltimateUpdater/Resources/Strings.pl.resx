@@ -2938,4 +2938,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerShowProgress" xml:space="preserve">
     <value>Pokaż postęp</value>
   </data>
+  <data name="ToolbarUninstallRunning" xml:space="preserve">
+    <value>Odinstalowywanie {0} %</value>
+  </data>
 </root>

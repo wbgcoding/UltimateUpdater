@@ -2938,4 +2938,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerShowProgress" xml:space="preserve">
     <value>İlerlemeyi göster</value>
   </data>
+  <data name="ToolbarUninstallRunning" xml:space="preserve">
+    <value>Kaldırılıyor %{0}</value>
+  </data>
 </root>

@@ -95,7 +95,7 @@ public partial class MainViewModelTests
         var dialogs = File.ReadAllText(Path.Combine(source, "ViewModels", "Main", "MainViewModel.Dialogs.cs"));
 
         Assert.DoesNotContain("DismissOnDeactivate.Attach", window);
-        Assert.Contains("new UninstallerWindow(_uninstallerViewModel), openStarted: openStarted, independent: true", dialogs);
+        Assert.Contains("new UninstallerWindow(EnsureUninstallerViewModel()), openStarted: openStarted, independent: true", dialogs);
         Assert.Contains("!_uninstallerViewModel.IsBusy", dialogs);
     }
 }

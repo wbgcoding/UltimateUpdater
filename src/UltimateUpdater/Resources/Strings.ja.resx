@@ -2938,4 +2938,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerShowProgress" xml:space="preserve">
     <value>進行状況を表示</value>
   </data>
+  <data name="ToolbarUninstallRunning" xml:space="preserve">
+    <value>アンインストール中 {0}%</value>
+  </data>
 </root>

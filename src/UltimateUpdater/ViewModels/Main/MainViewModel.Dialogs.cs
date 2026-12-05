@@ -106,6 +106,12 @@ public partial class MainViewModel
             return;
 
         var openStarted = System.Diagnostics.Stopwatch.GetTimestamp();
+        ShowOwned(new UninstallerWindow(EnsureUninstallerViewModel()), openStarted: openStarted, independent: true);
+    }
+
+    /// <summary>The view model the window opens on: the running one while it is busy, else a fresh one so the list never opens stale.</summary>
+    internal UninstallerViewModel EnsureUninstallerViewModel()
+    {
         if (_uninstallerViewModel is null || !_uninstallerViewModel.IsBusy)
         {
             if (_uninstallerViewModel is not null)
@@ -123,9 +129,11 @@ public partial class MainViewModel
             };
             _uninstallerViewModel.PropertyChanged += OnUninstallerPropertyChanged;
             _uninstallerViewModel.ProgressRequested = ShowUninstallProgress;
+            WatchUninstallProgress();
+            SyncUninstallRun();
         }
 
-        ShowOwned(new UninstallerWindow(_uninstallerViewModel), openStarted: openStarted, independent: true);
+        return _uninstallerViewModel;
     }
 
     /// <summary>The progress window of an uninstall run: opened when a run starts and by "Show progress", raised when it is already up. A window left over from another uninstaller object is replaced.</summary>
@@ -144,12 +152,79 @@ public partial class MainViewModel
     /// <summary>True while an uninstall run, its wrap-up or its leftover work is going on, whether or not the window is open.</summary>
     internal bool UninstallIsBusy => _uninstallerViewModel?.IsBusy == true;
 
-    /// <summary>A waiting self-update re-checks once the uninstaller's work has ended.</summary>
+    /// <summary>A waiting self-update re-checks once the uninstaller's work has ended; the toolbar follows the run.</summary>
     private void OnUninstallerPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(UninstallerViewModel.IsBusy))
             ApplyWaitingSelfUpdateWhenIdle();
+
+        if (e.PropertyName is nameof(UninstallerViewModel.Progress))
+            WatchUninstallProgress();
+
+        if (e.PropertyName is nameof(UninstallerViewModel.IsRunning) or nameof(UninstallerViewModel.IsFinishing)
+            or nameof(UninstallerViewModel.Progress) or nameof(UninstallerViewModel.IsBusy))
+        {
+            SyncUninstallRun();
+        }
     }
+
+    private UninstallProgressViewModel? _watchedUninstallProgress;
+
+    /// <summary>The toolbar's percent comes from the run's progress object, which a new run replaces.</summary>
+    private void WatchUninstallProgress()
+    {
+        if (_watchedUninstallProgress is not null)
+            _watchedUninstallProgress.PropertyChanged -= OnUninstallProgressChanged;
+
+        _watchedUninstallProgress = _uninstallerViewModel?.Progress;
+        if (_watchedUninstallProgress is not null)
+            _watchedUninstallProgress.PropertyChanged += OnUninstallProgressChanged;
+    }
+
+    private void OnUninstallProgressChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(UninstallProgressViewModel.Percent))
+            SyncUninstallRun();
+    }
+
+    private void SyncUninstallRun()
+    {
+        var running = _uninstallerViewModel is { IsRunning: true } or { IsFinishing: true };
+        UninstallRunPercent = running ? _uninstallerViewModel?.Progress?.Percent ?? 0 : 0;
+        IsUninstallRunning = running;
+    }
+
+    /// <summary>True while an uninstall run (or its wrap-up) goes on, whether or not a window is open.</summary>
+    [ObservableProperty]
+    private bool isUninstallRunning;
+
+    partial void OnIsUninstallRunningChanged(bool value)
+    {
+        InstallSelfUpdateCommand.NotifyCanExecuteChanged();
+        ApplyWaitingSelfUpdateWhenIdle();
+        OnPropertyChanged(nameof(ToolbarUninstallerText));
+    }
+
+    private int _uninstallRunPercent;
+
+    /// <summary>The uninstall run's progress in whole percent, the figure of the progress window's bar.</summary>
+    internal int UninstallRunPercent
+    {
+        get => _uninstallRunPercent;
+        set
+        {
+            if (!SetProperty(ref _uninstallRunPercent, value))
+                return;
+
+            if (IsUninstallRunning)
+                OnPropertyChanged(nameof(ToolbarUninstallerText));
+        }
+    }
+
+    /// <summary>The toolbar button's word: "Deinstallieren" at rest, "Deinstallation 47 %" while a run goes, also with every window closed.</summary>
+    public string ToolbarUninstallerText => IsUninstallRunning
+        ? string.Format(Loc["ToolbarUninstallRunning"], UninstallRunPercent)
+        : Loc["ToolbarUninstallerLabel"];
 
     /// <summary>The app is quitting: cancels a running uninstall and waits up to <paramref name="cap"/> for it to wind down.</summary>
     internal Task EndUninstallRunAsync(TimeSpan cap) => _uninstallerViewModel?.EndRunAsync(cap) ?? Task.CompletedTask;

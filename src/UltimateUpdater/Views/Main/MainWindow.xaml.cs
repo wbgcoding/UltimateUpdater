@@ -208,6 +208,12 @@ public partial class MainWindow : FluentWindow
 
         if (e.PropertyName is nameof(MainViewModel.IsCleanupRunning) or "")
             UpdateCleanupIconSweep();
+
+        if (e.PropertyName is nameof(MainViewModel.IsUninstallRunning) or nameof(MainViewModel.ToolbarUninstallerText) or "")
+        {
+            UpdateToolbarUninstallerLabel();
+            UpdateUninstallerIconPulse();
+        }
     }
 
     /// <summary>Narrowest window width that shows the uninstaller button's text; below it the button keeps its icon and tooltip, so the filter chips stay on the search row.</summary>
@@ -222,10 +228,37 @@ public partial class MainWindow : FluentWindow
             return;
         }
 
-        var label = ActualWidth >= UninstallerLabelMinWidth ? LocalizationService.Instance["ToolbarUninstallerLabel"] : null;
+        var label = ActualWidth >= UninstallerLabelMinWidth ? _viewModel.ToolbarUninstallerText : null;
         if (!Equals(Toolbar.ToolbarUninstallerButton.Content, label))
             Toolbar.ToolbarUninstallerButton.Content = label;
     }
+
+    /// <summary>The uninstaller button's icon breathes while a run goes on, so it is visible with every window closed. Off with the system's animations setting; a plain animation on the icon's own opacity.</summary>
+    private void UpdateUninstallerIconPulse()
+    {
+        var icon = Toolbar.ToolbarUninstallerIcon;
+        if (_viewModel.IsUninstallRunning && MotionPreference.AnimationsEnabled)
+        {
+            if (_uninstallerPulseOn)
+                return;
+
+            _uninstallerPulseOn = true;
+            var pulse = new DoubleAnimation(1, 0.45, TimeSpan.FromSeconds(1.2))
+            {
+                AutoReverse = true,
+                RepeatBehavior = RepeatBehavior.Forever,
+            };
+            Timeline.SetDesiredFrameRate(pulse, 30);
+            icon.BeginAnimation(OpacityProperty, pulse);
+        }
+        else if (_uninstallerPulseOn)
+        {
+            _uninstallerPulseOn = false;
+            icon.BeginAnimation(OpacityProperty, null);
+        }
+    }
+
+    private bool _uninstallerPulseOn;
 
     private bool _chipLabelUpdateQueued;
 

@@ -2938,4 +2938,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerShowProgress" xml:space="preserve">
     <value>Afișează progresul</value>
   </data>
+  <data name="ToolbarUninstallRunning" xml:space="preserve">
+    <value>Dezinstalare {0} %</value>
+  </data>
 </root>

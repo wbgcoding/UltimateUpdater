@@ -600,7 +600,8 @@ public partial class App : Application
         // The timer alone can show the signal half a second late, so the two flags every install and cleanup run raises first are followed at once.
         mainViewModel.PropertyChanged += (_, e) =>
         {
-            if (e.PropertyName is nameof(MainViewModel.IsInstalling) or nameof(MainViewModel.IsCleanupRunning))
+            if (e.PropertyName is nameof(MainViewModel.IsInstalling) or nameof(MainViewModel.IsCleanupRunning)
+                or nameof(MainViewModel.IsUninstallRunning))
                 _busySignal?.Set(mainViewModel.WorkIsRunning);
         };
 

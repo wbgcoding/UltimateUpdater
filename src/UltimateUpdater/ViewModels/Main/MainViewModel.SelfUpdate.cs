@@ -136,7 +136,7 @@ public partial class MainViewModel
     }
 
     /// <summary>Applying ends the process, so the command waits until no install batch or cleanup run is in flight.</summary>
-    private bool CanInstallSelfUpdate => !IsInstalling && !IsCleanupRunning && !SelfUpdateInProgress;
+    private bool CanInstallSelfUpdate => !IsInstalling && !IsCleanupRunning && !IsUninstallRunning && !SelfUpdateInProgress;
 
     private Services.SelfUpdate.AvailableUpdate? _pendingSelfUpdate;
 

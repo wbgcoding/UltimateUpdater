@@ -98,6 +98,15 @@ internal static partial class ReviewCatalog
                 OpenToolTip(scene, "tip-cleanup", window.Toolbar.ToolbarCleanupButton);
                 OpenToolTip(scene, "tip-uninstaller", window.Toolbar.ToolbarUninstallerButton);
             }));
+
+        Add(list, "main.uninstall-running", MainArea, "Toolbar while an uninstall run goes on with every window closed: the button names the percent", s =>
+            MainScene(s, MockUpdateSource.CreateAll(), async (vm, window, scene) =>
+            {
+                await ScanAsync(vm);
+                vm.UninstallRunPercent = 40;
+                vm.IsUninstallRunning = true;
+                await Task.Delay(300);
+            }));
     }
 
     private static async Task ScanAsync(MainViewModel vm)

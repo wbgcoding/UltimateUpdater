@@ -2938,4 +2938,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerShowProgress" xml:space="preserve">
     <value>显示进度</value>
   </data>
+  <data name="ToolbarUninstallRunning" xml:space="preserve">
+    <value>卸载中 {0}%</value>
+  </data>
 </root>
