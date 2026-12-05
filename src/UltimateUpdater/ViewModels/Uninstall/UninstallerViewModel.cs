@@ -593,10 +593,26 @@ public sealed partial class UninstallerViewModel : ObservableObject
         RefreshLeftoverText();
     }
 
-    /// <summary>Cancels a list read in flight; the window closed for good.</summary>
+    /// <summary>Cancels a list read in flight and a run still going; the window closed for good.</summary>
     public void Discard()
     {
         _loadCts?.Cancel();
         _highlightCts?.Cancel();
+        try
+        {
+            _runCts?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+            // the run ended in the same moment
+        }
+    }
+
+    /// <summary>The app is closing: cancels the run and waits for it to wind down, but never longer than <paramref name="cap"/>.</summary>
+    public async Task EndRunAsync(TimeSpan cap)
+    {
+        Discard();
+        if (RunTask is { IsCompleted: false } run)
+            await Task.WhenAny(run, Task.Delay(cap));
     }
 }

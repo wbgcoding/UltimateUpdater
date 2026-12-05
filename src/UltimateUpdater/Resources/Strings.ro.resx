@@ -992,10 +992,10 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Lasă să continue</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Actualizări sau o curățare încă rulează</value>
+    <value>Actualizări, o curățare sau o dezinstalare încă rulează</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Ieșirea acum le oprește la jumătate: un pachet poate rămâne instalat pe jumătate, iar o curățare neterminată. Dacă închizi doar fereastra, ele continuă.</value>
+    <value>Ieșirea acum le oprește la jumătate: un pachet poate rămâne instalat pe jumătate, un program eliminat pe jumătate, iar o curățare neterminată. Dacă închizi doar fereastra, ele continuă.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Curățări anterioare</value>

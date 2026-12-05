@@ -101,7 +101,12 @@ public partial class MainViewModel
         var openStarted = System.Diagnostics.Stopwatch.GetTimestamp();
         if (_uninstallerViewModel is null || !_uninstallerViewModel.IsBusy)
         {
-            _uninstallerViewModel?.Discard();
+            if (_uninstallerViewModel is not null)
+            {
+                _uninstallerViewModel.PropertyChanged -= OnUninstallerPropertyChanged;
+                _uninstallerViewModel.Discard();
+            }
+
             _uninstallerViewModel = new UninstallerViewModel(
                 UninstallerBackendOverride?.Invoke() ?? new UninstallerBackend(_logging, _elevated, _settings, _history, UninstallPrefetch, _iconCache),
                 _logging)
@@ -109,12 +114,26 @@ public partial class MainViewModel
                 Settings = _settings,
                 UsageReader = UninstallerBackendOverride is null ? ProgramUsageReader.Read : null,
             };
+            _uninstallerViewModel.PropertyChanged += OnUninstallerPropertyChanged;
         }
 
         ShowOwned(new UninstallerWindow(_uninstallerViewModel), openStarted: openStarted, independent: true);
     }
 
     private UninstallerViewModel? _uninstallerViewModel;
+
+    /// <summary>True while an uninstall run, its wrap-up or its leftover work is going on, whether or not the window is open.</summary>
+    internal bool UninstallIsBusy => _uninstallerViewModel?.IsBusy == true;
+
+    /// <summary>A waiting self-update re-checks once the uninstaller's work has ended.</summary>
+    private void OnUninstallerPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(UninstallerViewModel.IsBusy))
+            ApplyWaitingSelfUpdateWhenIdle();
+    }
+
+    /// <summary>The app is quitting: cancels a running uninstall and waits up to <paramref name="cap"/> for it to wind down.</summary>
+    internal Task EndUninstallRunAsync(TimeSpan cap) => _uninstallerViewModel?.EndRunAsync(cap) ?? Task.CompletedTask;
 
     /// <summary>Lets a test open the window on a fake machine.</summary>
     internal Func<IUninstallerBackend>? UninstallerBackendOverride { get; set; }

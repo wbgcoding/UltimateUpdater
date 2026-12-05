@@ -992,10 +992,10 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Çalışmaya devam etsin</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Güncellemeler veya bir temizlik hâlâ çalışıyor</value>
+    <value>Güncellemeler, bir temizlik veya bir kaldırma işlemi hâlâ çalışıyor</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Şimdi çıkmak bunları yarıda keser: bir paket yarım kurulmuş, bir temizlik tamamlanmamış kalabilir. Yalnızca pencereyi kapatırsanız çalışmaya devam ederler.</value>
+    <value>Şimdi çıkmak bunları yarıda keser: bir paket yarım kurulmuş, bir program yarım kaldırılmış, bir temizlik tamamlanmamış kalabilir. Yalnızca pencereyi kapatırsanız çalışmaya devam ederler.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Önceki temizlikler</value>

@@ -992,10 +992,10 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Weiterlaufen lassen</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Updates oder eine Bereinigung laufen noch</value>
+    <value>Updates, eine Bereinigung oder eine Deinstallation laufen noch</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Wenn du jetzt beendest, werden sie mittendrin abgebrochen: Ein Paket kann halb installiert, eine Bereinigung unfertig bleiben. Schließt du stattdessen nur das Fenster, laufen sie weiter.</value>
+    <value>Wenn du jetzt beendest, werden sie mittendrin abgebrochen: Ein Paket kann halb installiert, ein Programm halb entfernt und eine Bereinigung unfertig bleiben. Schließt du stattdessen nur das Fenster, laufen sie weiter.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Frühere Bereinigungen</value>

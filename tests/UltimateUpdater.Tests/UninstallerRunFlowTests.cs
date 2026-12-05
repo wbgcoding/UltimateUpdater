@@ -88,4 +88,56 @@ public class UninstallerRunFlowTests
         Assert.False(vm.IsBusy);
         Assert.False(vm.IsFinishing);
     }
+
+    [Fact]
+    public async Task Discarding_the_view_model_during_a_run_cancels_the_run_token()
+    {
+        var (vm, backend) = await LoadedAsync(Listing("Slow"));
+        var started = new TaskCompletionSource();
+        CancellationToken seen = default;
+        backend.Handler = async (_, token) =>
+        {
+            seen = token;
+            started.TrySetResult();
+            await Task.Delay(Timeout.InfiniteTimeSpan, token).ContinueWith(_ => { });
+            return new UninstallExecutionResult(1);
+        };
+        vm.Confirm = (_, _, _) => true;
+        Row(vm, "Slow").IsSelected = true;
+        var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
+        await started.Task.WaitAsync(Patience);
+        Assert.False(seen.IsCancellationRequested);
+
+        vm.Discard();
+
+        Assert.True(seen.IsCancellationRequested);
+        await run.WaitAsync(Patience);
+        Assert.False(vm.IsBusy);
+    }
+
+    [Fact]
+    public async Task Ending_the_run_waits_for_it_but_never_longer_than_the_cap()
+    {
+        var (vm, backend) = await LoadedAsync(Listing("Stuck"));
+        var started = new TaskCompletionSource();
+        var release = new TaskCompletionSource();
+        backend.Handler = async (_, _) =>
+        {
+            started.TrySetResult();
+            await release.Task;
+            return new UninstallExecutionResult(0);
+        };
+        vm.Confirm = (_, _, _) => true;
+        Row(vm, "Stuck").IsSelected = true;
+        var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
+        await started.Task.WaitAsync(Patience);
+
+        // A tool that ignores the cancel: the wait ends at the cap, the run is still going.
+        await vm.EndRunAsync(TimeSpan.FromMilliseconds(100)).WaitAsync(Patience);
+
+        Assert.False(run.IsCompleted);
+        Assert.True(vm.IsBusy);
+        release.SetResult();
+        await run.WaitAsync(Patience);
+    }
 }

@@ -992,10 +992,10 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Laisser continuer</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Des mises à jour ou un nettoyage sont encore en cours</value>
+    <value>Des mises à jour, un nettoyage ou une désinstallation sont encore en cours</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Quitter maintenant les arrête à mi-chemin : un paquet peut rester à moitié installé et un nettoyage inachevé. Fermer la fenêtre à la place les laisse continuer.</value>
+    <value>Quitter maintenant les arrête à mi-chemin : un paquet peut rester à moitié installé, un programme à moitié supprimé et un nettoyage inachevé. Fermer la fenêtre à la place les laisse continuer.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Nettoyages précédents</value>

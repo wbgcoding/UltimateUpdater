@@ -992,10 +992,10 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Laten doorlopen</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Er lopen nog updates of een opschoonactie</value>
+    <value>Er lopen nog updates, een opschoonactie of een verwijdering</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Nu afsluiten stopt ze halverwege: een pakket kan half geïnstalleerd blijven en een opschoonactie onvoltooid. Sluit u alleen het venster, dan lopen ze door.</value>
+    <value>Nu afsluiten stopt ze halverwege: een pakket kan half geïnstalleerd blijven, een programma half verwijderd en een opschoonactie onvoltooid. Sluit u alleen het venster, dan lopen ze door.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Eerdere opschoningen</value>

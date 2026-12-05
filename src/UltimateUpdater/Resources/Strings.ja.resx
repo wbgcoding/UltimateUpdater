@@ -992,10 +992,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>実行を継続</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>更新またはクリーンアップがまだ実行中です</value>
+    <value>更新、クリーンアップ、またはアンインストールがまだ実行中です</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>今終了すると途中で停止します。パッケージが中途半端にインストールされたり、クリーンアップが未完了になったりする可能性があります。ウィンドウを閉じるだけなら処理は続行されます。</value>
+    <value>今終了すると途中で停止します。パッケージが中途半端にインストールされたり、プログラムが中途半端に削除されたり、クリーンアップが未完了になったりする可能性があります。ウィンドウを閉じるだけなら処理は続行されます。</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>過去のクリーンアップ</value>

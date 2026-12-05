@@ -992,10 +992,10 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Dejarla en curso</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Todavía hay actualizaciones o una limpieza en curso</value>
+    <value>Todavía hay actualizaciones, una limpieza o una desinstalación en curso</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Salir ahora las detiene a medias: un paquete puede quedar instalado a medias y una limpieza sin terminar. Si solo cierras la ventana, siguen en marcha.</value>
+    <value>Salir ahora las detiene a medias: un paquete puede quedar instalado a medias, un programa desinstalado a medias y una limpieza sin terminar. Si solo cierras la ventana, siguen en marcha.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Limpiezas anteriores</value>

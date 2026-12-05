@@ -992,10 +992,10 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Keep it running</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Updates or a cleanup are still running</value>
+    <value>Updates, a cleanup or an uninstall are still running</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Quitting now stops them halfway: a package can be left half-installed and a cleanup unfinished. Closing the window instead keeps them running.</value>
+    <value>Quitting now stops them halfway: a package can be left half-installed, a program half-removed and a cleanup unfinished. Closing the window instead keeps them running.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Earlier cleanups</value>

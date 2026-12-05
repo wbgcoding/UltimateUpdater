@@ -992,10 +992,10 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>继续运行</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>更新或清理仍在运行</value>
+    <value>更新、清理或卸载仍在运行</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>现在退出会中途停止它们：软件包可能只安装了一半，清理也可能未完成。只关闭窗口则它们会继续运行。</value>
+    <value>现在退出会中途停止它们：软件包可能只安装了一半，程序可能只卸载了一半，清理也可能未完成。只关闭窗口则它们会继续运行。</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>以往的清理</value>

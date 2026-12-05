@@ -992,10 +992,10 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Zostaw działające</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Aktualizacje lub czyszczenie wciąż trwają</value>
+    <value>Aktualizacje, czyszczenie lub odinstalowywanie wciąż trwają</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Zamknięcie teraz przerwie je w połowie: pakiet może zostać zainstalowany tylko częściowo, a czyszczenie niedokończone. Samo zamknięcie okna pozwala im działać dalej.</value>
+    <value>Zamknięcie teraz przerwie je w połowie: pakiet może zostać zainstalowany tylko częściowo, program usunięty częściowo, a czyszczenie niedokończone. Samo zamknięcie okna pozwala im działać dalej.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Wcześniejsze czyszczenia</value>

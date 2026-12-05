@@ -992,10 +992,10 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Lasciala in corso</value>
   </data>
   <data name="WorkQuitWarningTitle" xml:space="preserve">
-    <value>Aggiornamenti o una pulizia sono ancora in corso</value>
+    <value>Aggiornamenti, una pulizia o una disinstallazione sono ancora in corso</value>
   </data>
   <data name="WorkQuitWarningBody" xml:space="preserve">
-    <value>Uscire ora li interrompe a metà: un pacchetto può restare installato a metà e una pulizia incompleta. Chiudendo solo la finestra continuano.</value>
+    <value>Uscire ora li interrompe a metà: un pacchetto può restare installato a metà, un programma rimosso a metà e una pulizia incompleta. Chiudendo solo la finestra continuano.</value>
   </data>
   <data name="CleanupHistoryTitle" xml:space="preserve">
     <value>Pulizie precedenti</value>
