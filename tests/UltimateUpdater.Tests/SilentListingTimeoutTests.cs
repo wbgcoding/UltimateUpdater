@@ -25,6 +25,13 @@ public class SilentListingTimeoutTests
     }
 
     [Fact]
+    public void The_android_cli_listing_is_cut_off_well_before_the_jvm_allowance()
+    {
+        Assert.True(AndroidSdkSource.AndroidCliScanLimit < AndroidSdkSource.ListingSilenceLimit);
+        Assert.True(AndroidSdkSource.AndroidCliScanLimit <= TimeSpan.FromMinutes(2));
+    }
+
+    [Fact]
     public void Both_limits_stay_inside_the_overall_source_deadline()
     {
         Assert.True(PipSource.OutdatedListLimit < ExternalCallTimeouts.ScanDeadline);

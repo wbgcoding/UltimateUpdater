@@ -56,14 +56,20 @@ public static class AppDataLeftoverDiscovery
     internal sealed record Verdict(string Path, string? Reason, DateTimeOffset NewestWriteTime);
 
     /// <summary>The folders to offer. Empty when any evidence could not be read.</summary>
-    public static IReadOnlyList<LeftoverCandidate> DiscoverCandidates(DateTimeOffset now, CancellationToken cancellationToken = default)
+    public static IReadOnlyList<LeftoverCandidate> DiscoverCandidates(DateTimeOffset now, CancellationToken cancellationToken = default) =>
+        Discover(now, cancellationToken, timing: null);
+
+    /// <summary><see cref="DiscoverCandidates"/> with the time of each phase collected into <paramref name="timing"/>.</summary>
+    internal static IReadOnlyList<LeftoverCandidate> Discover(
+        DateTimeOffset now, CancellationToken cancellationToken, ScanPhaseTimes? timing)
     {
         var roots = LeftoverRoots.Current();
-        var evidence = LeftoverEvidenceReader.Read(roots, cancellationToken);
+        var evidence = LeftoverEvidenceReader.Read(roots, cancellationToken, timing);
         if (evidence is null)
             return [];
 
-        return Offers(Judge(roots, evidence, now, cancellationToken), cancellationToken);
+        var verdicts = Judge(roots, evidence, now, cancellationToken, timing);
+        return ScanPhaseTimes.Run(timing, "sizes of the offers", () => Offers(verdicts, cancellationToken));
     }
 
     /// <summary>The offers of a judged list, each with its size.</summary>
@@ -76,7 +82,8 @@ public static class AppDataLeftoverDiscovery
     /// <summary>Every direct child of the scanned roots with its verdict. The seam a test or a read-only
     /// comparison run drives with a hand-built machine.</summary>
     internal static IReadOnlyList<Verdict> Judge(
-        LeftoverRoots roots, LeftoverEvidence evidence, DateTimeOffset now, CancellationToken cancellationToken)
+        LeftoverRoots roots, LeftoverEvidence evidence, DateTimeOffset now, CancellationToken cancellationToken,
+        ScanPhaseTimes? timing = null)
     {
         var verdicts = new List<Verdict>();
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -94,7 +101,7 @@ public static class AppDataLeftoverDiscovery
                 if (full is null || !seen.Add(full))
                     continue;
 
-                verdicts.Add(JudgeFolder(full, roots, evidence, now, cancellationToken));
+                verdicts.Add(JudgeFolder(full, roots, evidence, now, cancellationToken, timing));
             }
         }
 
@@ -102,7 +109,8 @@ public static class AppDataLeftoverDiscovery
     }
 
     private static Verdict JudgeFolder(
-        string full, LeftoverRoots roots, LeftoverEvidence evidence, DateTimeOffset now, CancellationToken cancellationToken)
+        string full, LeftoverRoots roots, LeftoverEvidence evidence, DateTimeOffset now, CancellationToken cancellationToken,
+        ScanPhaseTimes? timing = null)
     {
         Verdict No(string reason, DateTimeOffset? newest = null) => new(full, reason, newest ?? DateTimeOffset.MaxValue);
 
@@ -125,15 +133,15 @@ public static class AppDataLeftoverDiscovery
         if (IsSystemOrOffline(full))
             return No("system or offline folder");
 
-        var explanation = evidence.Explain(full, roots);
+        var explanation = ScanPhaseTimes.Run(timing, "judge: evidence match", () => evidence.Explain(full, roots));
         if (explanation is not null)
             return No("explained by " + explanation);
 
-        var newest = NewestWriteTime(full, cancellationToken);
+        var newest = ScanPhaseTimes.Run(timing, "judge: newest write time walk", () => NewestWriteTime(full, cancellationToken, now - MinimumAge));
         if (now - newest < MinimumAge)
             return No("touched within the minimum age", newest);
 
-        switch (UseOf(full, now, cancellationToken))
+        switch (ScanPhaseTimes.Run(timing, "judge: recent use walk", () => UseOf(full, now, cancellationToken)))
         {
             case FolderUse.Recent:
                 return No("a file in it was created, written or opened recently", newest);
@@ -245,7 +253,13 @@ public static class AppDataLeftoverDiscovery
     /// <summary>The most recent write time of anything found within the scan bound, the folder's own
     /// timestamp counts too, so an empty folder is judged by when it was last touched, not treated as
     /// infinitely old.</summary>
-    internal static DateTimeOffset NewestWriteTime(string directory, CancellationToken cancellationToken)
+    internal static DateTimeOffset NewestWriteTime(string directory, CancellationToken cancellationToken) =>
+        NewestWriteTime(directory, cancellationToken, stopAfter: null);
+
+    /// <summary>As above, and the walk ends at the first write time later than <paramref name="stopAfter"/>: the
+    /// caller only asks whether anything is that recent, so the rest of a folder in use is never read. The
+    /// value returned then is that write time, not the newest one.</summary>
+    internal static DateTimeOffset NewestWriteTime(string directory, CancellationToken cancellationToken, DateTimeOffset? stopAfter)
     {
         // Anything that stops the walk from seeing a folder in full means "recent" (MaxValue), so the
         // folder is never offered: a partial listing could hide the file that proves it is in use.
@@ -262,8 +276,12 @@ public static class AppDataLeftoverDiscovery
             return DateTimeOffset.MaxValue;
         }
 
+        if (stopAfter is { } early && newest > early)
+            return newest;
+
         var scanned = 0;
         var listingFailed = false;
+        var found = false;
         // Hitting the file cap or the depth limit is a partial view too: the newest file may be exactly the
         // part that was not looked at, so it counts like a failed listing.
         var truncated = false;
@@ -271,6 +289,9 @@ public static class AppDataLeftoverDiscovery
 
         void Walk(string dir, int depth)
         {
+            if (found)
+                return;
+
             if (depth > MaxScanDepth || scanned >= MaxFilesScannedPerCandidate)
             {
                 truncated = true;
@@ -292,6 +313,12 @@ public static class AppDataLeftoverDiscovery
                     var written = File.GetLastWriteTimeUtc(file);
                     if (written > newest.UtcDateTime)
                         newest = new DateTimeOffset(written, TimeSpan.Zero);
+
+                    if (stopAfter is { } limit && newest > limit)
+                    {
+                        found = true;
+                        return;
+                    }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
@@ -308,11 +335,13 @@ public static class AppDataLeftoverDiscovery
                 }
 
                 Walk(sub, depth + 1);
+                if (found)
+                    return;
             }
         }
 
         Walk(directory, 0);
-        return listingFailed || truncated ? DateTimeOffset.MaxValue : newest;
+        return found ? newest : listingFailed || truncated ? DateTimeOffset.MaxValue : newest;
     }
 
     internal enum FolderUse

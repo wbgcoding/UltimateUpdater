@@ -684,9 +684,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Se creează un punct de restaurare…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Punct de restaurare omis, unul de azi există deja.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Se creează punctul de restaurare, pașii lungi rulează deja</value>
   </data>
@@ -2877,5 +2874,14 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Ascunde jocurile ({0})</value>
+  </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>cel puțin {0}</value>
+  </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update a pierdut urma acestei actualizări.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Caută din nou, apoi instalează-o.</value>
   </data>
 </root>

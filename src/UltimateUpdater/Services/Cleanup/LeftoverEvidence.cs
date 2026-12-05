@@ -155,14 +155,15 @@ internal sealed class LeftoverEvidence
             }
         }
 
-        foreach (var path in _paths)
-        {
-            if (roots.InstallRoots.Concat(roots.ProtectedFolders).Any(root => LeftoverRoots.SamePath(path, root)))
-                continue;
+        var folder = LeftoverRoots.Full(folderFull);
+        if (folder is null)
+            return null;
 
-            if (string.Equals(path, folderFull, StringComparison.OrdinalIgnoreCase)
-                || LeftoverRoots.IsBelow(path, folderFull)
-                || LeftoverRoots.IsBelow(folderFull, path))
+        foreach (var path in PathsOutsideRoots(roots))
+        {
+            if (string.Equals(path, folder, StringComparison.OrdinalIgnoreCase)
+                || IsBelowFull(path, folder)
+                || IsBelowFull(folder, path))
             {
                 return "folder " + path;
             }
@@ -170,4 +171,32 @@ internal sealed class LeftoverEvidence
 
         return null;
     }
+
+    private LeftoverRoots? _outsideFor;
+    private int _outsideCount = -1;
+    private IReadOnlyList<string> _outside = [];
+
+    /// <summary>The claimed folders that are not one of the scanned or protected roots themselves (a root such as
+    /// Program Files explains nothing), each once. Worked out once per set of roots and claims: the folder test
+    /// runs for every folder of a scan against every claimed path, which made the full path normalisation of
+    /// each pair the most expensive step of the whole scan.</summary>
+    private IReadOnlyList<string> PathsOutsideRoots(LeftoverRoots roots)
+    {
+        if (ReferenceEquals(_outsideFor, roots) && _outsideCount == _paths.Count)
+            return _outside;
+
+        var rootPaths = roots.InstallRoots.Concat(roots.ProtectedFolders)
+            .Select(LeftoverRoots.Full).OfType<string>().ToHashSet(StringComparer.OrdinalIgnoreCase);
+        _outside = [.. _paths.Where(path => !rootPaths.Contains(path)).Distinct(StringComparer.OrdinalIgnoreCase)];
+        _outsideFor = roots;
+        _outsideCount = _paths.Count;
+        return _outside;
+    }
+
+    /// <summary>True when the full, trimmed <paramref name="path"/> lies strictly below the full, trimmed
+    /// <paramref name="root"/>: <see cref="LeftoverRoots.IsBelow"/> without normalising both again.</summary>
+    private static bool IsBelowFull(string path, string root) =>
+        path.Length > root.Length
+        && path[root.Length] == Path.DirectorySeparatorChar
+        && path.StartsWith(root, StringComparison.OrdinalIgnoreCase);
 }

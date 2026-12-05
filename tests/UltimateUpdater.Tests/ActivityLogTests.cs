@@ -116,6 +116,14 @@ public class ActivityLogTests
         Assert.Equal("batch done 1 item 1m05s", ActivityLog.BatchFinished(1, TimeSpan.FromSeconds(65)));
     }
 
+    [Fact]
+    public void An_enqueue_line_and_the_restore_point_skip_are_plain_english_lines()
+    {
+        Assert.Equal("queue +1 admin (0 waiting)", ActivityLog.QueueAdded(1, elevated: true, waiting: 0));
+        Assert.Equal("queue +4 user (2 waiting)", ActivityLog.QueueAdded(4, elevated: false, waiting: 2));
+        Assert.DoesNotContain("Wiederherstellungspunkt", ActivityLog.RestorePointSkipped);
+    }
+
     /// <summary>The three startup/runtime timing lines, each a pure function of two fixed
     /// timestamps (or a byte count) so the wiring around the real process start needs no test of its own.</summary>
     [Fact]

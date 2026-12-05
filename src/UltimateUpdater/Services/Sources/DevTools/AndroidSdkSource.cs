@@ -95,8 +95,19 @@ public sealed class AndroidSdkSource(LoggingService logging, HttpClient httpClie
     /// </summary>
     internal static readonly TimeSpan ListingSilenceLimit = TimeSpan.FromMinutes(4);
 
-    protected override TimeSpan ScanTimeout => TimeSpan.FromMinutes(6);
+    /// <summary>
+    /// The longest a scan through `android.exe` may take. It is a native tool with no JVM start: on a fast disk
+    /// its whole listing takes about two seconds, and it ends with a crash exit code every time. The same
+    /// command has taken 36 and 100 seconds on a slow disk, which only held the scan table back; past this the
+    /// scan ends with zero rows and one log line instead of waiting out the JVM allowance below.
+    /// </summary>
+    internal static readonly TimeSpan AndroidCliScanLimit = TimeSpan.FromSeconds(60);
 
+    protected override TimeSpan ScanTimeout =>
+        Resolved.Value.UseAndroidCli ? AndroidCliScanLimit : TimeSpan.FromMinutes(6);
+
+    // The overall limit above ends an android.exe scan first, as a timed-out result this source answers itself;
+    // the silence limit stays the one the JVM path needs.
     protected override TimeSpan ScanIdleTimeout => ListingSilenceLimit;
 
     /// <summary>
@@ -149,6 +160,14 @@ public sealed class AndroidSdkSource(LoggingService logging, HttpClient httpClie
         }
 
         var result = await RunAsync(BuildScanArguments(useAndroidCli, sdkRoot), cancellationToken, ProcessEnvironment);
+        if (useAndroidCli && result.TimedOut)
+        {
+            // A cut-off listing is never read: its rows would be a partial scan. No rows is the honest answer.
+            Logging.Warn(
+                $"{Id}: '{Executable}' did not finish its listing within {AndroidCliScanLimit.TotalSeconds:0} seconds; the scan reports no rows.");
+            return [];
+        }
+
         return BuildScanResult(result);
     }
 

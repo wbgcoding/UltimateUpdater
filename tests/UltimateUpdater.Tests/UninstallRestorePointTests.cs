@@ -303,6 +303,22 @@ public class UninstallRestorePointTests
     }
 
     [Fact]
+    public async Task A_log_line_queued_during_the_job_reaches_the_app_before_done()
+    {
+        List<string> types = [];
+        await ElevatedWorker.RunWithJobLogAsync(async () =>
+            types = await RunWorkerJobAsync(
+                new UninstallProgramJob { CreateRestorePoint = true, StopIfRestorePointFails = true },
+                (_, _) =>
+                {
+                    ElevatedWorker.CollectLog("worker said something");
+                    return true;
+                }));
+
+        Assert.Equal(["restorePointCreated", "log", "done"], types);
+    }
+
+    [Fact]
     public async Task The_worker_stops_before_touching_the_entry_when_the_restore_point_fails()
     {
         var types = await RunWorkerJobAsync(

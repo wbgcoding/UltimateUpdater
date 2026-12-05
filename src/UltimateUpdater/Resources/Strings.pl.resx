@@ -684,9 +684,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Tworzenie punktu przywracania…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Pominięto punkt przywracania, dzisiejszy już istnieje.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Tworzenie punktu przywracania, długie kroki już trwają</value>
   </data>
@@ -2877,5 +2874,14 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Ukryj gry ({0})</value>
+  </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>co najmniej {0}</value>
+  </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Usługa Windows Update utraciła ślad tej aktualizacji.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Wyszukaj ponownie, a potem zainstaluj ją.</value>
   </data>
 </root>

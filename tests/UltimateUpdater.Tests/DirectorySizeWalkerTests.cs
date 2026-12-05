@@ -94,4 +94,41 @@ public class DirectorySizeWalkerTests : IDisposable
     {
         Assert.Equal(0, DirectorySizeWalker.Measure(Path.Combine(_root, "nope"), 3, 100));
     }
+
+    [Fact]
+    public void A_walk_inside_its_limits_is_exact_and_not_a_lower_bound()
+    {
+        WriteFile(Path.Combine(_root, "a.bin"), 10);
+        WriteFile(Path.Combine(_root, "sub", "b.bin"), 5);
+
+        var (bytes, lowerBound) = DirectorySizeWalker.MeasureWithLimit(_root, 8, 100);
+
+        Assert.Equal(15, bytes);
+        Assert.False(lowerBound);
+    }
+
+    [Fact]
+    public void A_walk_that_hits_the_file_limit_is_a_lower_bound()
+    {
+        for (var i = 0; i < 5; i++)
+            WriteFile(Path.Combine(_root, $"f{i}.bin"), 10);
+
+        var (bytes, lowerBound) = DirectorySizeWalker.MeasureWithLimit(_root, 8, 3);
+
+        Assert.Equal(30, bytes);
+        Assert.True(lowerBound);
+    }
+
+    [Fact]
+    public void A_walk_that_stops_at_the_depth_limit_with_folders_below_is_a_lower_bound()
+    {
+        WriteFile(Path.Combine(_root, "a.bin"), 10);
+        WriteFile(Path.Combine(_root, "one", "b.bin"), 5);
+        WriteFile(Path.Combine(_root, "one", "two", "c.bin"), 7);
+
+        var (bytes, lowerBound) = DirectorySizeWalker.MeasureWithLimit(_root, 1, 100);
+
+        Assert.Equal(15, bytes);
+        Assert.True(lowerBound);
+    }
 }

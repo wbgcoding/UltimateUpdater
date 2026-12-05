@@ -85,7 +85,7 @@ internal sealed class LeftoverScanner
 
         var installFolder = LeftoverRoots.Full(subject.InstallLocation);
         if (installFolder is not null)
-            AddInstallFolder(subject, installFolder, name, claims, Add, cancellationToken);
+            AddInstallFolder(installFolder, claims, Add, cancellationToken);
 
         if (nameUsable)
         {
@@ -104,18 +104,18 @@ internal sealed class LeftoverScanner
     }
 
     private void AddInstallFolder(
-        LeftoverSubject subject, string installFolder, string name, LeftoverClaims claims,
+        string installFolder, LeftoverClaims claims,
         Action<LeftoverItem> add, CancellationToken cancellationToken)
     {
         if (!AcceptFolder(installFolder, claims))
             return;
 
         // Certain only where an install folder normally is: directly or one level (publisher\program)
-        // below a program root, or named like the program. Any other place the registry names (a whole games
-        // drive folder) is shown but never ticked.
-        var certain = _roots.InstallRoots.Any(root => LeftoverRoots.DepthBelow(installFolder, root) is 1 or 2)
-            || (LeftoverNames.IsUsable(name)
-                && string.Equals(LeftoverNames.Normalize(Path.GetFileName(installFolder)), name, StringComparison.Ordinal));
+        // below Program Files or %LOCALAPPDATA%\Programs, or one game folder in a launcher's library. A folder that
+        // merely carries the program's name elsewhere (D:\Games\<Name>) and any other place the registry names is
+        // shown but never ticked.
+        var certain = _roots.ProgramInstallRoots.Any(root => LeftoverRoots.DepthBelow(installFolder, root) is 1 or 2)
+            || LeftoverRoots.IsInLauncherLibrary(installFolder);
 
         add(FolderItem(installFolder, certain, cancellationToken));
     }
@@ -164,9 +164,12 @@ internal sealed class LeftoverScanner
     private bool AcceptFolder(string folder, LeftoverClaims claims) =>
         LeftoverTargetSafety.IsSafeFolder(folder, _roots, out _) && !claims.ClaimsFolder(folder, _roots);
 
-    private LeftoverItem FolderItem(string folder, bool preselected, CancellationToken cancellationToken) =>
-        new(LeftoverKind.Folder, _roots.LaneOfFolder(folder), folder, Path.GetFileName(folder), preselected,
-            DirectorySizeWalker.Measure(folder, MeasureDepth, MeasureFiles, cancellationToken));
+    private LeftoverItem FolderItem(string folder, bool preselected, CancellationToken cancellationToken)
+    {
+        var (bytes, lowerBound) = DirectorySizeWalker.MeasureWithLimit(folder, MeasureDepth, MeasureFiles, cancellationToken);
+        return new LeftoverItem(
+            LeftoverKind.Folder, _roots.LaneOfFolder(folder), folder, Path.GetFileName(folder), preselected, bytes, lowerBound);
+    }
 
     private void AddRegistryKeys(
         string name, IReadOnlyList<string> publisherForms, Action<LeftoverItem> add, CancellationToken cancellationToken)

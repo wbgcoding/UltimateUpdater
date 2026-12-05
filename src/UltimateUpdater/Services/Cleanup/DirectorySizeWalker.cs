@@ -20,6 +20,14 @@ internal static class DirectorySizeWalker
     /// many files were looked at, so a size shown next to a checkbox stays a hint, not an audited total.
     /// </summary>
     internal static long Measure(
+        string root, int maxDepth, int maxFiles, CancellationToken cancellationToken = default) =>
+        MeasureWithLimit(root, maxDepth, maxFiles, cancellationToken).Bytes;
+
+    /// <summary>
+    /// <see cref="Measure"/> that also says whether a limit ended the walk early (files left unlooked at, or
+    /// folders below the depth limit), so the size is then a lower bound and must be shown as one.
+    /// </summary>
+    internal static (long Bytes, bool IsLowerBound) MeasureWithLimit(
         string root, int maxDepth, int maxFiles, CancellationToken cancellationToken = default)
     {
         // The root is never entered when it is itself a link: the sub-folder rule below only covers what is
@@ -27,15 +35,16 @@ internal static class DirectorySizeWalker
         try
         {
             if ((File.GetAttributes(root) & FileAttributes.ReparsePoint) != 0)
-                return 0;
+                return (0, false);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return 0;
+            return (0, false);
         }
 
         long total = 0;
         var scanned = 0;
+        var limited = false;
         var pending = new Stack<(string Directory, int Depth)>();
         pending.Push((root, 0));
 
@@ -49,18 +58,22 @@ internal static class DirectorySizeWalker
             foreach (var length in SafeEnumerate.FileLengths(directory))
             {
                 if (scanned++ >= maxFiles)
-                    return total;
+                    return (total, true);
 
                 total += length;
             }
 
             if (depth >= maxDepth)
+            {
+                limited |= SafeEnumerate.Directories(directory).Any();
                 continue;
+            }
 
             foreach (var sub in SafeEnumerate.Directories(directory))
                 pending.Push((sub, depth + 1));
         }
 
-        return total;
+        // The file limit reached with folders still waiting means they were never looked at.
+        return (total, limited || pending.Count > 0);
     }
 }

@@ -684,9 +684,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Creazione di un punto di ripristino…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Punto di ripristino saltato, ne esiste già uno di oggi.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Creazione del punto di ripristino, i passaggi lunghi sono già in corso</value>
   </data>
@@ -2877,5 +2874,14 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Nascondi i giochi ({0})</value>
+  </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>almeno {0}</value>
+  </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update ha perso traccia di questo aggiornamento.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Cerca di nuovo, poi installalo.</value>
   </data>
 </root>

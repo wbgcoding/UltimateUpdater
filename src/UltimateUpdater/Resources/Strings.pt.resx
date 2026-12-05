@@ -684,9 +684,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Criando um ponto de restauração…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Ponto de restauração ignorado, já existe um de hoje.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Criando o ponto de restauração, as etapas longas já estão em execução</value>
   </data>
@@ -2877,5 +2874,14 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Ocultar jogos ({0})</value>
+  </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>pelo menos {0}</value>
+  </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>O Windows Update perdeu o rastro desta atualização.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Pesquise novamente e depois instale.</value>
   </data>
 </root>

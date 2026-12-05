@@ -14,7 +14,7 @@ public sealed class LeftoverSelectionDto
 }
 
 /// <summary>What one removal run did.</summary>
-internal sealed record LeftoverRemoval(int Removed, int Skipped, long FreedBytes);
+internal sealed record LeftoverRemoval(int Removed, int Skipped, long FreedBytes, bool FreedIsLowerBound = false);
 
 /// <summary>
 /// Removes the leftovers the user ticked, nothing else. A selection is only a pointer: the scan runs again
@@ -71,6 +71,7 @@ internal sealed class LeftoverRemover
 
         var removed = 0;
         long freed = 0;
+        var lowerBound = false;
 
         foreach (var item in chosen.Where(i => i.Kind != LeftoverKind.RegistryKey))
         {
@@ -90,6 +91,7 @@ internal sealed class LeftoverRemover
             {
                 removed++;
                 freed += item.SizeBytes;
+                lowerBound |= item.IsLowerBound;
                 continue;
             }
 
@@ -100,6 +102,7 @@ internal sealed class LeftoverRemover
             {
                 removed++;
                 freed += item.SizeBytes;
+                lowerBound |= item.IsLowerBound;
             }
             else
             {
@@ -143,7 +146,7 @@ internal sealed class LeftoverRemover
             skipped += kept;
         }
 
-        return new LeftoverRemoval(removed, skipped, freed);
+        return new LeftoverRemoval(removed, skipped, freed, lowerBound);
     }
 
     private async Task<(int Removed, int Kept)> RemoveKeysAsync(

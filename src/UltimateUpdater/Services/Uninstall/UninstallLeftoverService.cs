@@ -9,9 +9,11 @@ namespace UltimateUpdater.Services.Uninstall;
 public sealed record UninstallLeftoverGroup(InstalledProgramEntry Entry, IReadOnlyList<LeftoverItem> Items);
 
 /// <summary>What one leftover removal did: items removed, items kept (failed or no longer found) and bytes freed.
-/// <see cref="Quarantined"/> names, per program, the quarantine folders the removed items can be restored from.</summary>
+/// <see cref="Quarantined"/> names, per program, the quarantine folders the removed items can be restored from.
+/// <see cref="FreedIsLowerBound"/> is true when a removed folder was too big to measure in full: more was freed than <see cref="FreedBytes"/> says.</summary>
 public sealed record UninstallLeftoverResult(
-    int Removed, int Skipped, long FreedBytes, IReadOnlyList<QuarantinedLeftovers>? Quarantined = null)
+    int Removed, int Skipped, long FreedBytes, IReadOnlyList<QuarantinedLeftovers>? Quarantined = null,
+    bool FreedIsLowerBound = false)
 {
     /// <summary>The quarantine folders of this removal; empty when nothing was moved into one.</summary>
     public IReadOnlyList<QuarantinedLeftovers> QuarantinedOrEmpty => Quarantined ?? [];
@@ -64,6 +66,7 @@ internal sealed class UninstallLeftoverService(
             var remover = new LeftoverRemover(LeftoverScanner.ForThisMachine(), roots, logging);
             int removed = 0, skipped = 0;
             long freed = 0;
+            var lowerBound = false;
             var quarantined = new List<QuarantinedLeftovers>();
 
             // The user folders of last time's removals past their 14 days go first; the machine ones go with the
@@ -88,6 +91,7 @@ internal sealed class UninstallLeftoverService(
                         removed += result.Removed;
                         skipped += result.Skipped;
                         freed += result.FreedBytes;
+                        lowerBound |= result.FreedIsLowerBound;
                         if (quarantine is { HasItems: true })
                             userFolder = quarantine.FolderName;
                     }
@@ -106,6 +110,7 @@ internal sealed class UninstallLeftoverService(
                     removed += machine.Removed;
                     skipped += machine.Skipped;
                     freed += machine.FreedBytes;
+                    lowerBound |= machine.FreedIsLowerBound;
                     machineFolder = machine.QuarantinedOrEmpty.FirstOrDefault()?.MachineFolder;
                 }
 
@@ -113,7 +118,7 @@ internal sealed class UninstallLeftoverService(
                     quarantined.Add(new QuarantinedLeftovers(group.Entry.Name, userFolder, machineFolder));
             }
 
-            return new UninstallLeftoverResult(removed, skipped, freed, quarantined);
+            return new UninstallLeftoverResult(removed, skipped, freed, quarantined, lowerBound);
         },
         cancellationToken);
 
@@ -193,6 +198,7 @@ internal sealed class UninstallLeftoverService(
         var machineFolder = QuarantineStore.IsFolderName(result.QuarantineFolder) ? result.QuarantineFolder : null;
         return new UninstallLeftoverResult(
             result.Files, result.Skipped, result.Freed,
-            machineFolder is null ? null : [new QuarantinedLeftovers(subject.Name, null, machineFolder)]);
+            machineFolder is null ? null : [new QuarantinedLeftovers(subject.Name, null, machineFolder)],
+            result.FreedIsLowerBound);
     }
 }

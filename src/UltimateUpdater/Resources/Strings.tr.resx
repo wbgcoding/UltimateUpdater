@@ -684,9 +684,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Geri yükleme noktası oluşturuluyor…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Geri yükleme noktası atlandı, bugünden zaten bir tane var.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Geri yükleme noktası oluşturulurken uzun adımlar zaten çalışıyor</value>
   </data>
@@ -2877,5 +2874,14 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Oyunları gizle ({0})</value>
+  </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>en az {0}</value>
+  </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update bu güncellemeyi gözden kaçırdı.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Yeniden arayın, sonra yükleyin.</value>
   </data>
 </root>

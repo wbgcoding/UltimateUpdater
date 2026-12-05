@@ -70,4 +70,22 @@ public class ByteSizeTests
         Assert.Equal("1.0 GB", ByteSize.Format(1024L * 1024 * 1024));
         Assert.Equal("1.0 TB", ByteSize.Format(1024L * 1024 * 1024 * 1024));
     }
+
+    [Fact]
+    public void A_lower_bound_size_reads_as_at_least_in_the_chosen_language()
+    {
+        try
+        {
+            LocalizationService.Instance.Apply("en");
+            Assert.Equal("at least 1.5 KB", ByteSize.Format(1536, isLowerBound: true));
+            Assert.Equal("1.5 KB", ByteSize.Format(1536, isLowerBound: false));
+
+            LocalizationService.Instance.Apply("de");
+            Assert.Equal("mindestens 1,5 KB", ByteSize.Format(1536, isLowerBound: true));
+        }
+        finally
+        {
+            LocalizationService.Instance.Apply("en");
+        }
+    }
 }

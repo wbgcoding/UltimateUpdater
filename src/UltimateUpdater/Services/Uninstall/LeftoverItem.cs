@@ -27,6 +27,7 @@ public enum LeftoverLane
 /// One thing a removed program left behind. <see cref="Preselected"/> is true only for a certain match (the
 /// install folder, an exact publisher plus name folder or key, a shortcut into the install folder); every other
 /// hit is listed unticked. A leftover is a snapshot: whoever removes it judges it again first.
+/// <see cref="IsLowerBound"/> is true when the size walk hit its depth or file limit: the real size is larger.
 /// </summary>
 public sealed record LeftoverItem(
     LeftoverKind Kind,
@@ -34,7 +35,8 @@ public sealed record LeftoverItem(
     string Path,
     string DisplayName,
     bool Preselected,
-    long SizeBytes);
+    long SizeBytes,
+    bool IsLowerBound = false);
 
 /// <summary>The removed program the scan looks for traces of. Name and publisher come from the program's
 /// registry entry and are untrusted text; they only ever select what to look at, never what to run.</summary>

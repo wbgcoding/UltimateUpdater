@@ -684,9 +684,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>Wiederherstellungspunkt wird angelegt…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>Wiederherstellungspunkt übersprungen, es gibt schon einen von heute.</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>Wiederherstellungspunkt wird angelegt, die langen Schritte laufen schon</value>
   </data>
@@ -2877,5 +2874,14 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Spiele ausblenden ({0})</value>
+  </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>mindestens {0}</value>
+  </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows Update hat dieses Update aus den Augen verloren.</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>Erneut suchen und dann installieren.</value>
   </data>
 </root>

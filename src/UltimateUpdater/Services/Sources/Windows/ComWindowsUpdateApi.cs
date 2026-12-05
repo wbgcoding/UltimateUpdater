@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Runtime.InteropServices;
 using static UltimateUpdater.Services.Sources.Windows.WindowsUpdateSource;
 
@@ -163,7 +164,8 @@ internal sealed class ComWindowsUpdateApi(LoggingService logging) : IWindowsUpda
                 if (Invoke(operation, beginMethod, args) is { } job)
                     return job;
             }
-            catch (Exception ex) when (ex is COMException or ArgumentException or MissingMethodException or NotSupportedException)
+            catch (Exception ex) when (ex is COMException or ArgumentException or MissingMethodException or NotSupportedException
+                or NullReferenceException or TargetInvocationException)
             {
                 logging.Info($"windowsupdate: {beginMethod} refused a call form ({ex.GetType().Name} 0x{ex.HResult:X8}).");
             }

@@ -684,9 +684,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="InstallRestorePointStep" xml:space="preserve">
     <value>正在创建还原点…</value>
   </data>
-  <data name="ActivityRestorePointSkipped" xml:space="preserve">
-    <value>已跳过创建还原点，今天已有一个。</value>
-  </data>
   <data name="CleanupRestorePointParallel" xml:space="preserve">
     <value>正在创建还原点，其他耗时步骤已在运行</value>
   </data>
@@ -2877,5 +2874,14 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>隐藏游戏 ({0})</value>
+  </data>
+  <data name="SizeAtLeast" xml:space="preserve">
+    <value>至少 {0}</value>
+  </data>
+  <data name="InstallErrorWuLostTrackWhat" xml:space="preserve">
+    <value>Windows 更新丢失了对此更新的跟踪。</value>
+  </data>
+  <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
+    <value>请重新搜索，然后再安装。</value>
   </data>
 </root>

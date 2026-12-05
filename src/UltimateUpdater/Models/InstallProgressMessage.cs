@@ -58,6 +58,10 @@ public sealed class InstallProgressMessage
     /// on every other message (a copy that does not know it reads no code).</summary>
     public int? ExitCode { get; set; }
 
+    /// <summary>On the "result" of an uninstall-program job: the removal did not finish in time and was left running;
+    /// the app reads it like the in-process timeout (no exit code). False in a copy that does not know it.</summary>
+    public bool TimedOut { get; set; }
+
     /// <summary>On the "result" of an uninstall-restore job: how many quarantined items were put back.</summary>
     public int RestoredCount { get; set; }
 

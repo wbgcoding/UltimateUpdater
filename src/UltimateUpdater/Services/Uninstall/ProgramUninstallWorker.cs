@@ -51,7 +51,7 @@ internal static class ProgramUninstallWorker
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     /// <summary>The plan the worker would run, or the reason it will not.</summary>
-    internal sealed record Decision(UninstallPlan? Plan, string? Refusal);
+    internal sealed record Decision(UninstallPlan? Plan, string? Refusal, string? Name = null);
 
     /// <summary>The leaf of <paramref name="key"/> when it is a key directly under a machine Uninstall root, else null.</summary>
     internal static string? MachineLeaf(string? key)
@@ -130,7 +130,7 @@ internal static class ProgramUninstallWorker
         if (!plan.Elevated)
             return Refuse("a machine entry must plan as elevated");
 
-        return new Decision(plan, null);
+        return new Decision(plan, null, entry.Name);
     }
 
     private static Decision Refuse(string reason) => new(null, reason);
@@ -160,14 +160,14 @@ internal static class ProgramUninstallWorker
             if (!created && job.StopIfRestorePointFails)
             {
                 Send(writer, jobId, new InstallProgressMessage { Type = "restorePointFailed" });
-                Send(writer, jobId, new InstallProgressMessage { Type = "done" });
+                SendDone(writer, jobId);
                 return;
             }
 
             // A restore point job without an entry ends here; it has nothing to refuse or run.
             if (string.IsNullOrEmpty(job.Key))
             {
-                Send(writer, jobId, new InstallProgressMessage { Type = "done" });
+                SendDone(writer, jobId);
                 return;
             }
         }
@@ -200,6 +200,8 @@ internal static class ProgramUninstallWorker
             return;
         }
 
+        // Names the program next to the generic "job accepted" line: the log otherwise says an uninstall ran, not which.
+        logging.Info($"Elevated uninstall start {plan.Method}: {decision.Name}");
         Send(writer, jobId, new InstallProgressMessage
         {
             Type = "progress", SourceId = "program", ItemId = job!.Key, Status = plan.Method.ToString(),
@@ -226,7 +228,7 @@ internal static class ProgramUninstallWorker
             var result = await UninstallExecution.RunAsync(plan, OnOutput, cancellationToken, logging, stopWhenIdle);
             var summary = ToolOutput.Summarize(result.StandardOutput, result.StandardError, result.ExitCode);
             logging.Info($"Elevated uninstall of an entry finished with exit code {result.ExitCode}.");
-            Finish(writer, jobId, job.Key, result.ExitCode is 0 or 3010 or 1641, result.ExitCode, error: null, detail: summary,
+            Finish(writer, jobId, job.Key, !result.TimedOut && result.ExitCode is 0 or 3010 or 1641, result.ExitCode, error: null, detail: summary,
                 result.TimedOut);
         }
         catch (OperationCanceledException)
@@ -341,14 +343,29 @@ internal static class ProgramUninstallWorker
             SourceId = "program",
             ItemId = key,
             Success = success,
-            ExitCode = exitCode,
-            RebootRequired = exitCode is 3010 or 1641,
+            // A timed-out run has no exit code of its own: the app reads the flag, never a code the setup did not give.
+            ExitCode = timedOut ? null : exitCode,
+            RebootRequired = !timedOut && exitCode is 3010 or 1641,
+            TimedOut = timedOut,
             Error = timedOut ? "timed out" : error,
             Detail = detail,
         });
+        SendDone(writer, jobId);
+    }
+
+    /// <summary>The worker's own log lines go out first: the app writes the file, and nothing it receives after
+    /// "done" is read, like the install and cleanup workers.</summary>
+    private static void SendDone(StreamWriter writer, string jobId)
+    {
+        while (ElevatedWorker.TryDequeueLog(out var line))
+        {
+            if (!Send(writer, jobId, new InstallProgressMessage { Type = "log", Status = line }))
+                return;
+        }
+
         Send(writer, jobId, new InstallProgressMessage { Type = "done" });
     }
 
-    private static void Send(StreamWriter writer, string jobId, InstallProgressMessage message) =>
+    private static bool Send(StreamWriter writer, string jobId, InstallProgressMessage message) =>
         ElevatedWorker.Send(writer, jobId, message);
 }

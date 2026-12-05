@@ -152,6 +152,42 @@ public sealed class LeftoverScannerTests
     }
 
     [Fact]
+    public void An_install_folder_named_like_the_program_outside_the_usual_places_is_listed_unticked()
+    {
+        using var tree = new LeftoverTree();
+        var install = tree.Folder("Games", "Contoso Notes");
+
+        var item = Assert.Single(Scan(tree, Notes with { InstallLocation = install }));
+
+        Assert.Equal(install, item.Path);
+        Assert.False(item.Preselected);
+    }
+
+    [Fact]
+    public void An_install_folder_named_like_the_program_below_program_files_is_ticked()
+    {
+        using var tree = new LeftoverTree();
+        var install = tree.Folder("Program Files", "Contoso Notes");
+
+        var item = Assert.Single(Scan(tree, Notes with { InstallLocation = install }));
+
+        Assert.Equal(install, item.Path);
+        Assert.True(item.Preselected);
+    }
+
+    [Fact]
+    public void A_game_folder_in_a_launcher_library_is_ticked_and_a_deeper_one_is_not()
+    {
+        using var tree = new LeftoverTree();
+        var game = tree.Folder("Games", "SteamLibrary", "steamapps", "common", "Notes Tool");
+        var deeper = tree.Folder("Games", "SteamLibrary", "steamapps", "common", "Notes Tool", "bin");
+
+        Assert.Single(Scan(tree, Notes with { InstallLocation = game }), i => i.Preselected);
+        Assert.False(LeftoverRoots.IsInLauncherLibrary(deeper));
+        Assert.False(LeftoverRoots.IsInLauncherLibrary(Path.GetDirectoryName(game)!));
+    }
+
+    [Fact]
     public void A_shared_publisher_folder_of_a_still_installed_program_is_not_offered()
     {
         using var tree = new LeftoverTree();
@@ -390,5 +426,29 @@ public sealed class LeftoverScannerTests
 
         Assert.True(items[0].Preselected);
         Assert.False(items[^1].Preselected);
+    }
+
+    [Fact]
+    public void A_folder_deeper_than_the_size_walk_reaches_is_marked_as_a_lower_bound()
+    {
+        using var tree = new LeftoverTree();
+        var deep = Path.Combine(tree.AppData, "Contoso Notes", "1", "2", "3", "4", "5", "6", "7", "8", "9");
+        Directory.CreateDirectory(deep);
+        File.WriteAllBytes(Path.Combine(deep, "big.bin"), new byte[100]);
+        File.WriteAllBytes(Path.Combine(tree.AppData, "Contoso Notes", "top.bin"), new byte[10]);
+
+        var item = Assert.Single(Scan(tree, Notes));
+
+        Assert.True(item.IsLowerBound);
+        Assert.Equal(10, item.SizeBytes);
+    }
+
+    [Fact]
+    public void A_small_folder_is_not_marked_as_a_lower_bound()
+    {
+        using var tree = new LeftoverTree();
+        tree.Folder("AppData", "Roaming", "Contoso Notes");
+
+        Assert.False(Assert.Single(Scan(tree, Notes)).IsLowerBound);
     }
 }

@@ -30,25 +30,26 @@ internal static partial class LeftoverEvidenceReader
         @"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\Repository\Packages";
 
     /// <summary>The evidence of this machine, or null when a source could not be read in full.</summary>
-    internal static LeftoverEvidence? Read(LeftoverRoots roots, CancellationToken cancellationToken)
+    internal static LeftoverEvidence? Read(
+        LeftoverRoots roots, CancellationToken cancellationToken, ScanPhaseTimes? timing = null)
     {
         var evidence = new LeftoverEvidence();
         try
         {
-            ReadInstalledPrograms(evidence);
+            ScanPhaseTimes.Run(timing, "evidence: installed programs", () => ReadInstalledPrograms(evidence));
             cancellationToken.ThrowIfCancellationRequested();
-            ReadStorePackages(evidence);
-            ReadServices(evidence);
-            ReadStartup(evidence);
-            ReadAppPaths(evidence);
-            ReadProcesses(evidence);
-            ReadEnvironmentPath(evidence);
+            ScanPhaseTimes.Run(timing, "evidence: store packages", () => ReadStorePackages(evidence));
+            ScanPhaseTimes.Run(timing, "evidence: services", () => ReadServices(evidence));
+            ScanPhaseTimes.Run(timing, "evidence: startup", () => ReadStartup(evidence));
+            ScanPhaseTimes.Run(timing, "evidence: app paths", () => ReadAppPaths(evidence));
+            ScanPhaseTimes.Run(timing, "evidence: processes", () => ReadProcesses(evidence));
+            ScanPhaseTimes.Run(timing, "evidence: PATH", () => ReadEnvironmentPath(evidence));
             cancellationToken.ThrowIfCancellationRequested();
-            ReadShortcuts(evidence, roots, cancellationToken);
-            if (!ReadScheduledTasks(evidence, cancellationToken))
+            ScanPhaseTimes.Run(timing, "evidence: shortcuts", () => ReadShortcuts(evidence, roots, cancellationToken, timing));
+            if (!ScanPhaseTimes.Run(timing, "evidence: scheduled tasks", () => ReadScheduledTasks(evidence, cancellationToken)))
                 return null;
 
-            ReadExecutableNames(evidence, cancellationToken);
+            ScanPhaseTimes.Run(timing, "evidence: executable names", () => ReadExecutableNames(evidence, cancellationToken));
             return evidence;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
@@ -175,7 +176,8 @@ internal static partial class LeftoverEvidenceReader
         }
     }
 
-    private static void ReadShortcuts(LeftoverEvidence evidence, LeftoverRoots roots, CancellationToken cancellationToken)
+    private static void ReadShortcuts(
+        LeftoverEvidence evidence, LeftoverRoots roots, CancellationToken cancellationToken, ScanPhaseTimes? timing)
     {
         var files = new List<string>();
         foreach (var root in roots.UserShortcutFolders.Concat(roots.MachineShortcutFolders))
@@ -183,8 +185,11 @@ internal static partial class LeftoverEvidenceReader
             if (!Directory.Exists(root))
                 continue;
 
-            foreach (var file in EnumerateShortcuts(root, cancellationToken))
-                files.Add(file);
+            ScanPhaseTimes.Run(timing, "evidence: shortcut listing", () =>
+            {
+                foreach (var file in EnumerateShortcuts(root, cancellationToken))
+                    files.Add(file);
+            });
         }
 
         foreach (var file in files)
@@ -194,7 +199,8 @@ internal static partial class LeftoverEvidenceReader
                 evidence.AddName(Path.GetFileName(folder));
         }
 
-        foreach (var (_, target) in LeftoverScanner.ReadShortcutTargets(files))
+        var targets = ScanPhaseTimes.Run(timing, "evidence: shortcut targets", () => LeftoverScanner.ReadShortcutTargets(files));
+        foreach (var (_, target) in targets)
             evidence.AddPath(target);
     }
 
