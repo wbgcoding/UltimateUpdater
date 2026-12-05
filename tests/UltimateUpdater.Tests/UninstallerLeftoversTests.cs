@@ -216,6 +216,39 @@ public class UninstallerLeftoversTests
     }
 
     [Fact]
+    public async Task A_rescan_that_throws_after_a_good_removal_shows_the_result_and_drops_the_removed_items()
+    {
+        var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
+        var twoItems = TwoItemsFor("A");
+        backend.Leftovers = removed => backend.ScanCalls > 1 ? throw new IOException("scan failed") : twoItems(removed);
+        await RunAsync(vm);
+        Assert.Equal(2, vm.LeftoverGroups.Single().Items.Count);
+
+        await vm.RemoveLeftoversCommand.ExecuteAsync(null);
+
+        Assert.False(vm.LeftoversFailed);
+        Assert.Equal(1, vm.LeftoversRemoved);
+        var rest = Assert.Single(vm.LeftoverGroups).Items.Single();
+        Assert.EndsWith(@"Software\A", rest.Item.Path);
+        Assert.False(vm.IsRemovingLeftovers);
+    }
+
+    [Fact]
+    public async Task A_rescan_that_throws_after_a_partial_removal_keeps_everything_listed()
+    {
+        var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
+        var twoItems = TwoItemsFor("A");
+        backend.Leftovers = removed => backend.ScanCalls > 1 ? throw new IOException("scan failed") : twoItems(removed);
+        backend.RemoveLeftovers = _ => Task.FromResult(new UninstallLeftoverResult(0, 1, 0));
+        await RunAsync(vm);
+
+        await vm.RemoveLeftoversCommand.ExecuteAsync(null);
+
+        Assert.False(vm.LeftoversFailed);
+        Assert.Equal(2, vm.LeftoverGroups.Single().Items.Count);
+    }
+
+    [Fact]
     public async Task A_rescan_keeps_an_item_the_user_unticked_unticked()
     {
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("A"));
@@ -319,7 +352,9 @@ public class UninstallerLeftoversTests
         await vm.UninstallSelectedCommand.ExecuteAsync(null);
 
         Assert.False(vm.HasLeftovers);
-        Assert.Equal("1 removed, 0 failed, 0 leftovers removed", vm.SummaryText);
+
+        // The first program stays in the list as removed, so the summary counts it with the second one.
+        Assert.Equal("2 removed, 0 failed, 0 leftovers removed", vm.SummaryText);
     }
 
     [Fact]
