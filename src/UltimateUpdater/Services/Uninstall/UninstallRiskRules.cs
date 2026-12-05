@@ -676,6 +676,10 @@ internal static class UninstallRiskRules
 
     private static readonly Group MicrosoftPublisher = new("p:Microsoft");
 
+    /// <summary>True when the entry is a launcher or an anti-cheat service (the GamePlatform table): such an entry keeps its own
+    /// rule even when it sits in a game folder.</summary>
+    internal static bool IsGamePlatform(Subject subject) => GamePlatform.Matches(subject);
+
     private static UninstallRisk? RateMicrosoft(Subject subject)
     {
         if (subject.Kind == UninstallEntryKind.StoreApp)

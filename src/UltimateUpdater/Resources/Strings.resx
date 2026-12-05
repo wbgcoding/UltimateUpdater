@@ -2872,4 +2872,7 @@ Continue with admin rights?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Dismiss the suggestion for {0}</value>
   </data>
+  <data name="UninstallRiskGame" xml:space="preserve">
+    <value>Game: removing it deletes the installed files; saves usually stay in the cloud or your user folder.</value>
+  </data>
 </root>

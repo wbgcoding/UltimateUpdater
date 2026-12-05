@@ -2872,4 +2872,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Ukryj sugestię dla {0}</value>
   </data>
+  <data name="UninstallRiskGame" xml:space="preserve">
+    <value>Gra: usunięcie kasuje zainstalowane pliki; zapisy gry zwykle zostają w chmurze lub w folderze użytkownika.</value>
+  </data>
 </root>

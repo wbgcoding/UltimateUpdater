@@ -2872,4 +2872,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>隐藏 {0} 的建议</value>
   </data>
+  <data name="UninstallRiskGame" xml:space="preserve">
+    <value>游戏：卸载会删除已安装的文件；存档通常保存在云端或你的用户文件夹中。</value>
+  </data>
 </root>

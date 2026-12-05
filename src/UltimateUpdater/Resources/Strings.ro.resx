@@ -2872,4 +2872,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Ascunde sugestia pentru {0}</value>
   </data>
+  <data name="UninstallRiskGame" xml:space="preserve">
+    <value>Joc: eliminarea șterge fișierele instalate; salvările rămân de obicei în cloud sau în folderul utilizatorului.</value>
+  </data>
 </root>

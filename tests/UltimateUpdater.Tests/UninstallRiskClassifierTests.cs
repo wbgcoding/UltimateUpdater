@@ -865,9 +865,9 @@ public class UninstallRiskClassifierTests
     }
 
     [Fact]
-    public void The_reasons_are_the_twenty_four_of_the_specification()
+    public void The_reasons_are_the_twenty_five_of_the_specification()
     {
-        Assert.Equal(24, Enum.GetValues<UninstallRiskReason>().Length);
+        Assert.Equal(25, Enum.GetValues<UninstallRiskReason>().Length);
     }
 
     private static string FindResourcesDirectory()

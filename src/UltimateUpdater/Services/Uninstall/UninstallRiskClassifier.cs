@@ -30,6 +30,7 @@ public enum UninstallRiskReason
     Interactive,
     Unknown,
     Incomplete,
+    Game,
     Ordinary,
 }
 
@@ -68,6 +69,9 @@ public sealed record UninstallRiskInput
 
     /// <summary>Packages only: true, false, or null when the manager cannot tell.</summary>
     public bool? RequiredByOthers { get; init; }
+
+    /// <summary>True when the entry is a game (<see cref="GameDetector"/>); false when unknown.</summary>
+    public bool IsGame { get; init; }
 }
 
 /// <summary>The rating of one entry: how much care it deserves, why, and whether "select all" may tick it.</summary>
@@ -112,11 +116,16 @@ public static class UninstallRiskClassifier
         if (input.Kind == UninstallEntryKind.WindowsUpdate)
             return Risky(UninstallRiskReason.Update);
 
+        var subject = Subject.From(input);
+
+        // 3a. A game: removing it deletes its files, nothing else depends on it. A launcher or anti-cheat service in a
+        // game folder keeps its GamePlatform rule (step 17).
+        if (input.IsGame && !UninstallRiskRules.IsGamePlatform(subject))
+            return new UninstallRisk(CleanupRiskLevel.Safe, UninstallRiskReason.Game, true);
+
         // 4. The package id table.
         if (input.Kind == UninstallEntryKind.Package && UninstallRiskRules.RatePackage(input.SourceId, input.PackageId) is { } byPackage)
             return byPackage;
-
-        var subject = Subject.From(input);
 
         // 5 to 21, first match wins.
         foreach (var step in UninstallRiskRules.Steps)

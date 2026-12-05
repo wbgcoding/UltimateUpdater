@@ -262,6 +262,7 @@ public sealed class UninstallerBackend(
             UninstallKeyName = KeyName(entry.Key),
             InstallLocation = entry.InstallLocation,
             WindowsDirectory = windowsDirectory,
+            IsGame = entry.IsGame,
         });
         return new UninstallListing(entry, plan, risk);
     }

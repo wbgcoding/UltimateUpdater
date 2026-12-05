@@ -2872,4 +2872,7 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>Nascondi il suggerimento per {0}</value>
   </data>
+  <data name="UninstallRiskGame" xml:space="preserve">
+    <value>Gioco: la rimozione elimina i file installati; i salvataggi di solito restano nel cloud o nella cartella utente.</value>
+  </data>
 </root>

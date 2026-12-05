@@ -2872,4 +2872,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerSuggestDismissFor" xml:space="preserve">
     <value>{0}の提案を非表示にする</value>
   </data>
+  <data name="UninstallRiskGame" xml:space="preserve">
+    <value>ゲーム: 削除するとインストールされたファイルが消えます。セーブデータは通常、クラウドまたはユーザー フォルダーに残ります。</value>
+  </data>
 </root>
