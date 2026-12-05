@@ -70,6 +70,7 @@ public static class RowUninstallMapper
             found = listing;
         }
 
-        return found is { Plan.IsRunnable: true, Risk.Selectable: true } ? found : null;
+        // The app's own entry is removed only from the uninstaller window, where it closes the app last.
+        return found is { Plan.IsRunnable: true, Risk.Selectable: true } && found.Plan.Method != UninstallMethod.SelfUninstall ? found : null;
     }
 }

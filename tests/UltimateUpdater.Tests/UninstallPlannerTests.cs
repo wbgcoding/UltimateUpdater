@@ -425,10 +425,25 @@ public class UninstallPlannerTests
     private const string OwnDirectory = @"C:\Program Files\Ultimate Updater";
     private static readonly string OwnUninstaller = Path.Combine(OwnDirectory, "unins000.exe");
 
-    private static UninstallPlan PlanOwn(FakeProbe probe)
+    private static UninstallPlan PlanOwn(FakeProbe probe, string installLocation = OwnDirectory + @"\")
     {
-        var entry = Entry() with { Key = $@"HKLM\Uninstall\{UninstallRiskClassifier.OwnUninstallKeyName}" };
+        var entry = Entry() with
+        {
+            Key = $@"HKLM\Uninstall\{UninstallRiskClassifier.OwnUninstallKeyName}",
+            InstallLocation = installLocation,
+        };
         return UninstallPlanner.Plan(entry, probe, OwnDirectory);
+    }
+
+    [Theory]
+    [InlineData(@"C:\Users\someone\AppData\Local\Programs\Ultimate Updater\")]
+    [InlineData("")]
+    public void The_own_entry_of_another_copy_is_refused_even_with_the_running_copys_uninstaller_present(string otherLocation)
+    {
+        var plan = PlanOwn(new FakeProbe().With(OwnUninstaller, Path.ChangeExtension(OwnUninstaller, ".dat")), otherLocation);
+
+        Assert.Equal(UninstallRefusal.OwnEntry, plan.Refusal);
+        Assert.False(plan.IsRunnable);
     }
 
     [Fact]

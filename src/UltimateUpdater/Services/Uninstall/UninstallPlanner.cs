@@ -138,7 +138,7 @@ public static partial class UninstallPlanner
             return Refuse(UninstallRefusal.NoCommand);
 
         if (UninstallRiskClassifier.IsOwnEntry(entry.Key))
-            return PlanSelfUninstall(probe, ownDirectory ?? AppContext.BaseDirectory);
+            return PlanSelfUninstall(entry, probe, ownDirectory ?? AppContext.BaseDirectory);
 
         var elevated = entry.Scope == UninstallScope.Machine;
 
@@ -181,13 +181,34 @@ public static partial class UninstallPlanner
     /// The app's own removal: its own setup's uninstaller in its own folder, only when that file and its data file are there.
     /// Never the registry's string and never a name looked up on the path, so no other program can stand in for it.
     /// </summary>
-    private static UninstallPlan PlanSelfUninstall(IUninstallFileProbe probe, string directory)
+    private static UninstallPlan PlanSelfUninstall(InstalledProgramEntry entry, IUninstallFileProbe probe, string directory)
     {
+        // A per-user and a per-machine copy can sit side by side under the same key name: only the entry of the copy
+        // that is running may start this folder's uninstaller, the other one stays refused.
+        if (!SameDirectory(entry.InstallLocation, directory))
+            return Refuse(UninstallRefusal.OwnEntry);
+
         var uninstaller = Path.Combine(directory, "unins000.exe");
         if (!probe.FileExists(uninstaller) || !probe.FileExists(Path.ChangeExtension(uninstaller, ".dat")))
             return Refuse(UninstallRefusal.OwnEntry);
 
         return new UninstallPlan { Method = UninstallMethod.SelfUninstall, Executable = uninstaller, Elevated = false };
+    }
+
+    private static bool SameDirectory(string? a, string b)
+    {
+        if (string.IsNullOrWhiteSpace(a))
+            return false;
+
+        try
+        {
+            static string Normal(string path) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path.Trim().Trim('"')));
+            return string.Equals(Normal(a), Normal(b), StringComparison.OrdinalIgnoreCase);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return false;
+        }
     }
 
     private static UninstallPlan PlanMsi(string productCode, bool elevated) => new()
