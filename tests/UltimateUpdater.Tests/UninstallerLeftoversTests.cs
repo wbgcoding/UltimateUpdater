@@ -14,7 +14,7 @@ public class UninstallerLeftoversTests
     private static LeftoverItem Item(string path, bool preselected = true, LeftoverKind kind = LeftoverKind.Folder, LeftoverLane lane = LeftoverLane.User) =>
         new(kind, lane, path, Path.GetFileName(path), preselected, 1024);
 
-    private static Func<IReadOnlyList<InstalledProgramEntry>, IReadOnlyList<UninstallLeftoverGroup>> TwoItemsFor(params string[] names) =>
+    internal static Func<IReadOnlyList<InstalledProgramEntry>, IReadOnlyList<UninstallLeftoverGroup>> TwoItemsFor(params string[] names) =>
         removed => [.. removed.Where(entry => names.Contains(entry.Name)).Select(entry => new UninstallLeftoverGroup(
             entry, [Item($@"C:\Users\x\AppData\Roaming\{entry.Name}"), Item($@"HKCU\Software\{entry.Name}", preselected: false, LeftoverKind.RegistryKey)]))];
 

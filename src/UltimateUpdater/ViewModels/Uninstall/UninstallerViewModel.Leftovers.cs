@@ -161,6 +161,9 @@ public sealed partial class UninstallerViewModel
         {
             var result = await _backend.RemoveLeftoversAsync(picks, CancellationToken.None);
             LeftoversRemoved += result.Removed;
+            _logging.Event(
+                ActivityLog.Uninstall,
+                ActivityLog.UninstallLeftovers(picks.Select(group => group.Entry.Name), result.Removed, result.FreedBytes));
             if (result.QuarantinedOrEmpty.Count > 0)
                 LeftoversRestorable = true;
             if (result.Skipped > 0)

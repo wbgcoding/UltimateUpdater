@@ -127,10 +127,18 @@ public sealed partial class UninstallerViewModel
         }
 
         _removalsStarted = true;
+        var startedAt = new System.Collections.Concurrent.ConcurrentDictionary<InstalledProgramEntry, long>();
         try
         {
             var results = await Task.Run(
-                () => runner.RunAsync(rows.Select(row => row.Entry).ToList(), update => Post(() => ApplyUpdate(byEntry, update)), cts.Token));
+                () => runner.RunAsync(
+                    rows.Select(row => row.Entry).ToList(),
+                    update =>
+                    {
+                        LogUpdate(byEntry, startedAt, update);
+                        Post(() => ApplyUpdate(byEntry, update));
+                    },
+                    cts.Token));
 
             // The row shows only the short reason; the tool's own words and the exit code go to the log.
             foreach (var failed in results.Where(result => result.Outcome == UninstallOutcome.Failed))
@@ -229,6 +237,44 @@ public sealed partial class UninstallerViewModel
         var done = new TaskCompletionSource();
         _uiContext.Post(_ => done.TrySetResult(), null);
         return done.Task;
+    }
+
+    /// <summary>
+    /// The activity log's account of one removal: the start, then how it ended. Runs on the runner's thread, in the order the
+    /// updates arrive, so the file reads like the run; a removal that never started (stopped before its turn) says nothing.
+    /// </summary>
+    private void LogUpdate(
+        Dictionary<InstalledProgramEntry, UninstallRowViewModel> byEntry,
+        System.Collections.Concurrent.ConcurrentDictionary<InstalledProgramEntry, long> startedAt,
+        UninstallEntryUpdate update)
+    {
+        if (!byEntry.TryGetValue(update.Entry, out var row))
+            return;
+
+        var entry = update.Entry;
+        if (update.State == UninstallEntryState.Running)
+        {
+            startedAt[entry] = System.Diagnostics.Stopwatch.GetTimestamp();
+            _logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallStarted(entry.Kind, entry.Name, row.Listing.Plan.Elevated));
+            return;
+        }
+
+        if (update.State != UninstallEntryState.Done || update.Result is not { } result)
+            return;
+
+        TimeSpan? took = startedAt.TryRemove(entry, out var begun) ? System.Diagnostics.Stopwatch.GetElapsedTime(begun) : null;
+        switch (result.Outcome)
+        {
+            case UninstallOutcome.Removed:
+                _logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallSucceeded(entry.Name, took));
+                break;
+            case UninstallOutcome.NeedsRestart:
+                _logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallNeedsRestart(entry.Name));
+                break;
+            case UninstallOutcome.Failed:
+                _logging.EventFailed(ActivityLog.Uninstall, ActivityLog.UninstallFailed(entry.Name, result.Reason, result.ExitCode));
+                break;
+        }
     }
 
     private static void ApplyUpdate(Dictionary<InstalledProgramEntry, UninstallRowViewModel> byEntry, UninstallEntryUpdate update)
