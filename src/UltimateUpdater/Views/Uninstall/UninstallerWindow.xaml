@@ -158,7 +158,7 @@
                              A row that cannot be removed shows a lock instead; the line under its name says why. -->
                         <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" MinWidth="0" Margin="5,0,0,0" Padding="0"
                                   IsHitTestVisible="False" IsTabStop="False" Focusable="False"
-                                  AutomationProperties.Name="{Binding Name}"
+                                  AutomationProperties.AutomationId="RowCheck" AutomationProperties.Name="{Binding Name}"
                                   Visibility="{Binding Selectable, Converter={StaticResource BoolToHiddenVisibility}}"/>
                         <ui:SymbolIcon Grid.Column="0" Symbol="LockClosed16" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="7,0,0,0"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
@@ -271,7 +271,7 @@
 
         <Grid Grid.Row="1" Margin="24,6,24,0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" MaxWidth="440"/>
+                <ColumnDefinition Width="*" MinWidth="170" MaxWidth="440"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>

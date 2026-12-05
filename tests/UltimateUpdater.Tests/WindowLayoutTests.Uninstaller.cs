@@ -71,6 +71,12 @@ public partial class WindowLayoutTests
             Assert.True(origin.Y >= 0 && origin.Y + element.ActualHeight <= content.ActualHeight + 0.5, $"{name} leaves the window vertically");
         }
 
+        // The search box gets at least its own MinWidth; a crowded toolbar squeezed it until the placeholder was cut off.
+        // MinWidth alone keeps ActualWidth up while the grid column clips the box, so the column's width is what counts.
+        var search = FindByName<FrameworkElement>(content, "SearchBox")!;
+        var column = ((System.Windows.Controls.Grid)search.Parent).ColumnDefinitions[System.Windows.Controls.Grid.GetColumn(search)].ActualWidth;
+        Assert.True(column >= search.MinWidth - 0.5, $"SearchBox gets {column:0} of its {search.MinWidth:0} px");
+
         // The toolbar's two filter chips and the reload button sit side by side without touching.
         var chips = new[] { "SearchBox", "HideUnavailableBox", "HideGamesBox", "SearchLeftoversButton", "RefreshButton" }
             .Select(name => FindByName<FrameworkElement>(content, name)!)
