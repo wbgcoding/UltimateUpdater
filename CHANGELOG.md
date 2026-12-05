@@ -70,6 +70,21 @@ versioning: [SemVer](https://semver.org).
   rights are refused when a library beside them can be changed by a normal user, and more ways of deleting
   the Windows folder or removing Defender are refused. A PowerShell command with an encoded script is
   never started with administrator rights.
+- The question to force a program closed before its update names that program.
+- The uninstaller recognises games (Steam, Epic, Battle.net, GOG, Store games) and rates them Safe instead
+  of Risky; a switch hides them from the list.
+- The Uninstall button in the uninstaller is quieter, and its confirmation lists the programs (folded when
+  long) with the space they free.
+- A small progress window shows the running uninstall: the current program, problems and errors, and the
+  progress. Closing it keeps the run going; the Uninstall button in the main window shows the percentage
+  and brings the window back.
+- Found leftovers are the next step in the progress window, with the space they free. A new button searches
+  for leftovers of programs removed earlier.
+- Ultimate Updater can be removed from its own uninstaller: it starts its setup's uninstaller and closes.
+- One failed uninstall no longer stops the rest of the run, the elevated part of a run is logged again,
+  and Stop also ends a run that is still making its restore point.
+- The recycle bin and leftover scans in the cleanup window are much faster, the Android SDK listing gives up
+  after 60 seconds, and a Windows Update download that fails with a pointer error tries the next way.
 
 ## [1.2.0] - 2026-11-15
 
