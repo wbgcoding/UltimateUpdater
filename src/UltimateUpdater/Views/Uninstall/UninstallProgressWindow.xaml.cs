@@ -29,10 +29,14 @@ public partial class UninstallProgressWindow
         // The search's clock: the elapsed time moves once a second while it runs.
         var clock = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         clock.Tick += (_, _) => (DataContext as UninstallProgressViewModel)?.TickElapsed();
-        clock.Start();
 
-        Source.PropertyChanged += OnSourceChanged;
-        LocalizationService.Instance.PropertyChanged += OnLanguageChanged;
+        // Hooked up only once the window shows, so an instance that is built but never shown holds nothing.
+        Loaded += (_, _) =>
+        {
+            clock.Start();
+            Source.PropertyChanged += OnSourceChanged;
+            LocalizationService.Instance.PropertyChanged += OnLanguageChanged;
+        };
         Closed += (_, _) =>
         {
             clock.Stop();

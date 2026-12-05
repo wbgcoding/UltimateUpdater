@@ -173,6 +173,7 @@ public sealed partial class UninstallerViewModel
         }
 
         _removalsStarted = true;
+        var stopped = false;
         var startedAt = new System.Collections.Concurrent.ConcurrentDictionary<InstalledProgramEntry, long>();
         try
         {
@@ -219,6 +220,7 @@ public sealed partial class UninstallerViewModel
             SetTicked(_all.Where(row => row.IsSelected), false);
             _runner = null;
             _runCts = null;
+            stopped = IsStopping;
             IsStopping = false;
 
             // Finishing is raised before the run flag drops, so the window is busy without a gap until the leftover scan is over.
@@ -234,7 +236,8 @@ public sealed partial class UninstallerViewModel
                 _all.Where(row => row.State is not (UninstallRowState.Removed or UninstallRowState.NeedsRestart)).Select(row => row.Listing));
 
             // The app's own removal comes last; once it starts the app closes, so there is no leftover step.
-            if (own is not null && rows.All(row => row.State is UninstallRowState.Removed or UninstallRowState.NeedsRestart or UninstallRowState.Failed)
+            // A run the person stopped never goes on to close the app, even when Stop came during the last removal.
+            if (own is not null && !stopped && rows.All(row => row.State is UninstallRowState.Removed or UninstallRowState.NeedsRestart or UninstallRowState.Failed)
                 && await SelfUninstallAsync(own))
             {
                 return;

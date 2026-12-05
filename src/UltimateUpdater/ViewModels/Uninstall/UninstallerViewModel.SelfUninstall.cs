@@ -51,6 +51,13 @@ public sealed partial class UninstallerViewModel
         if (plan.Method != UninstallMethod.SelfUninstall || !ConfirmSelfUninstall())
             return Task.FromResult(false);
 
+        // The question can stay open for a while: work that started meanwhile still keeps the app from closing.
+        if (SelfUninstallBlocker() is { Length: > 0 } startedMeanwhile)
+        {
+            NotifySelfUninstall(startedMeanwhile);
+            return Task.FromResult(false);
+        }
+
         _logging.Event(ActivityLog.Uninstall, ActivityLog.UninstallStarted(own.Entry.Kind, own.Entry.Name, elevated: false));
         if (LaunchSelfUninstaller(plan.Executable))
             return Task.FromResult(true);
@@ -78,7 +85,10 @@ public sealed partial class UninstallerViewModel
             return false;
         }
 
-        Application.Current?.Shutdown();
+        if (Application.Current is App app)
+            app.ExitForOwnUninstaller();
+        else
+            Application.Current?.Shutdown();
         return true;
     }
 }

@@ -141,8 +141,17 @@ public partial class MainViewModel
     private void ShowUninstallProgress(UninstallProgressViewModel progress)
     {
         var existing = Application.Current?.Windows.OfType<UninstallProgressWindow>().FirstOrDefault(open => open.IsLoaded);
-        if (existing is not null && !ReferenceEquals(existing.Source, progress.Owner))
-            existing.Close();
+        if (existing is not null && ReferenceEquals(existing.Source, progress.Owner))
+        {
+            // Raised, not rebuilt: a second window object that never shows would keep its clock and subscriptions.
+            existing.DataContext = progress;
+            if (existing.WindowState == WindowState.Minimized)
+                existing.WindowState = WindowState.Normal;
+            existing.Activate();
+            return;
+        }
+
+        existing?.Close();
 
         // The window starts hidden and shows with its first frame, not with a flash of an empty one.
         ShowOwned(new UninstallProgressWindow(progress), independent: true);
@@ -159,7 +168,7 @@ public partial class MainViewModel
         if (Services.Cleanup.DefragRunState.IsRunning)
             return Loc["UninstallSelfBusyOptimize"];
 
-        return IsInstalling || _installActivityRunning || _installPending.Count > 0 || _installPreflightsOpen > 0 || _mappedUninstalls.Count > 0
+        return IsInstalling || SelfUpdateInProgress || _installActivityRunning || _installPending.Count > 0 || _installPreflightsOpen > 0 || _mappedUninstalls.Count > 0
             ? Loc["UninstallSelfBusyWork"]
             : null;
     }

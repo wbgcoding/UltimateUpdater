@@ -204,4 +204,38 @@ public class UninstallerSelfUninstallTests
 
         Assert.Equal([LocalizationService.Instance["UninstallSelfFailed"]], hooks.Notices);
     }
+
+    [Fact]
+    public async Task Work_that_starts_while_the_question_is_open_still_stops_the_own_removal()
+    {
+        var (vm, _, hooks) = await SetUpAsync(OwnListing());
+        vm.SelfUninstallBlocker = () => hooks.Confirms > 0 ? "An install started." : null;
+        Row(vm, "Ultimate Updater").IsSelected = true;
+
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, hooks.Confirms);
+        Assert.Empty(hooks.Launched);
+        Assert.Equal(["An install started."], hooks.Notices);
+    }
+
+    [Fact]
+    public async Task Stop_during_the_last_removal_never_goes_on_to_the_own_removal()
+    {
+        var (vm, backend, hooks) = await SetUpAsync(UninstallerViewModelTests.Listing("A"), OwnListing());
+        backend.Handler = (entry, _) =>
+        {
+            hooks.Order.Add(entry.Name);
+            vm.StopCommand.Execute(null);
+            return Task.FromResult(new UninstallExecutionResult(0));
+        };
+        vm.SelectAllCommand.Execute(null);
+        Row(vm, "Ultimate Updater").IsSelected = true;
+
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+
+        Assert.Equal(["A"], hooks.Order);
+        Assert.Equal(0, hooks.Confirms);
+        Assert.Empty(hooks.Launched);
+    }
 }

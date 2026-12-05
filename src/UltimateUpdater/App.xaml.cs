@@ -650,6 +650,15 @@ public partial class App : Application
         Shutdown();
     }
 
+    /// <summary>The app's own uninstaller was started and needs the files: the app ends at once instead of hiding to the tray.
+    /// Only reached when nothing else was working (the uninstaller checks that first).</summary>
+    internal void ExitForOwnUninstaller()
+    {
+        _logging?.Info("The own uninstaller was started: exiting");
+        _isExiting = true;
+        Shutdown();
+    }
+
     /// <summary>Real exit, as opposed to close-to-tray.</summary>
     internal void ExitApplication()
     {
