@@ -90,7 +90,8 @@ public sealed partial class UninstallerViewModel
         IsRunning = true;
         IsStopping = false;
         ClearLeftovers();
-        foreach (var row in _all)
+        // A row an earlier run removed keeps its state: it is gone, it is never reset to something that can be ticked again.
+        foreach (var row in _all.Where(row => !row.IsDone))
         {
             row.Reason = null;
             row.State = UninstallRowState.Idle;

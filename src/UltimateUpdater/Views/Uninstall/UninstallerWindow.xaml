@@ -163,7 +163,7 @@
                         <ui:SymbolIcon Grid.Column="0" Symbol="LockClosed16" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="7,0,0,0"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                        AutomationProperties.Name="{Binding UnavailableReason}"
-                                       Visibility="{Binding Selectable, Converter={StaticResource InverseBoolToVisibility}}"/>
+                                       Visibility="{Binding IsLocked, Converter={StaticResource BoolToVisibility}}"/>
 
                         <!-- The name cell: a 24 px icon (the app's own once resolved off the UI thread, else a symbol for the kind of entry) and the text lines. -->
                         <Grid Grid.Column="1" Margin="0,0,12,0">

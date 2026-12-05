@@ -1,0 +1,57 @@
+using UltimateUpdater.Services.Uninstall;
+using UltimateUpdater.ViewModels.Uninstall;
+using static UltimateUpdater.Tests.UninstallerViewModelTests;
+
+namespace UltimateUpdater.Tests;
+
+/// <summary>The flow around an uninstall run: what stays tickable afterwards, when the window counts as busy, how a closing app or Stop ends the run.</summary>
+[Collection("UiLanguage")]
+public class UninstallerRunFlowTests
+{
+    private static readonly TimeSpan Patience = TimeSpan.FromSeconds(10);
+
+    private static UninstallRowViewModel Row(UninstallerViewModel viewModel, string name) =>
+        viewModel.AllRows.Single(row => row.Name == name);
+
+    [Fact]
+    public async Task A_removed_row_cannot_be_ticked_again_by_a_click_nor_reset_by_the_next_run()
+    {
+        var (vm, backend) = await LoadedAsync(Listing("Gone"), Listing("Stays"));
+        backend.Gone = entry => entry.Name == "Gone";
+        vm.Confirm = (_, _, _) => true;
+        Row(vm, "Gone").IsSelected = true;
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+        Assert.Equal(UninstallRowState.Removed, Row(vm, "Gone").State);
+
+        vm.ClickRow(Row(vm, "Gone"), vm.ActiveSection.Rows, extendRange: false);
+
+        Assert.False(Row(vm, "Gone").IsSelected);
+        Assert.False(Row(vm, "Gone").Selectable);
+        Assert.Equal(string.Empty, Row(vm, "Gone").InfoText);
+        Assert.Equal(string.Empty, Row(vm, "Gone").RowTooltip);
+        Assert.False(Row(vm, "Gone").IsLocked);
+
+        Row(vm, "Stays").IsSelected = true;
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+
+        Assert.Equal(UninstallRowState.Removed, Row(vm, "Gone").State);
+        Assert.Equal(["Gone", "Stays"], backend.Started.Order());
+    }
+
+    [Fact]
+    public async Task A_row_that_needs_a_restart_is_not_tickable_either_and_select_all_skips_removed_rows()
+    {
+        var (vm, backend) = await LoadedAsync(Listing("Reboot"), Listing("Other"));
+        backend.Handler = (entry, _) => Task.FromResult(new UninstallExecutionResult(entry.Name == "Reboot" ? 3010 : 0));
+        backend.Gone = entry => entry.Name != "Other";
+        vm.Confirm = (_, _, _) => true;
+        Row(vm, "Reboot").IsSelected = true;
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+        Assert.Equal(UninstallRowState.NeedsRestart, Row(vm, "Reboot").State);
+
+        vm.SelectAllCommand.Execute(null);
+
+        Assert.False(Row(vm, "Reboot").IsSelected);
+        Assert.True(Row(vm, "Other").IsSelected);
+    }
+}
