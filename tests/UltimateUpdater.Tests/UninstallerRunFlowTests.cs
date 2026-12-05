@@ -140,4 +140,49 @@ public class UninstallerRunFlowTests
         release.SetResult();
         await run.WaitAsync(Patience);
     }
+
+    [Fact]
+    public async Task A_listing_that_arrives_during_a_run_is_merged_after_it_and_the_summary_follows()
+    {
+        var (vm, backend) = await LoadedAsync(Listing("Gone"), Listing("Stays"));
+        var started = new TaskCompletionSource();
+        var release = new TaskCompletionSource();
+        backend.Gone = entry => entry.Name == "Gone";
+        backend.Handler = async (_, _) =>
+        {
+            started.TrySetResult();
+            await release.Task;
+            return new UninstallExecutionResult(0);
+        };
+        vm.Confirm = (_, _, _) => true;
+        Row(vm, "Gone").IsSelected = true;
+        var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
+        await started.Task.WaitAsync(Patience);
+
+        // The fresh read no longer lists the removed program and brings a new one.
+        vm.MergeListings([Listing("Stays"), Listing("Newcomer")]);
+        Assert.DoesNotContain(vm.AllRows, row => row.Name == "Newcomer");
+
+        var summaryRaised = new List<string?>();
+        vm.PropertyChanged += (_, e) => summaryRaised.Add(e.PropertyName);
+        release.SetResult();
+        await run.WaitAsync(Patience);
+
+        Assert.Contains(vm.AllRows, row => row.Name == "Newcomer");
+        Assert.DoesNotContain(vm.AllRows, row => row.Name == "Gone");
+        Assert.Contains(nameof(UninstallerViewModel.SummaryText), summaryRaised);
+        Assert.Equal("0 removed, 0 failed, 0 leftovers removed", vm.SummaryText);
+    }
+
+    [Fact]
+    public async Task A_merge_outside_a_run_raises_the_summary()
+    {
+        var (vm, _) = await LoadedAsync(Listing("A"));
+        var raised = new List<string?>();
+        vm.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+        vm.MergeListings([Listing("A"), Listing("B")]);
+
+        Assert.Contains(nameof(UninstallerViewModel.SummaryText), raised);
+    }
 }

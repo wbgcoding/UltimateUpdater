@@ -51,6 +51,9 @@ public sealed partial class UninstallerViewModel
         OnPropertyChanged(nameof(CanRemoveLeftovers));
         UpdateSelectionState();
         RemoveLeftoversCommand.NotifyCanExecuteChanged();
+
+        if (!IsBusy && _pendingMerge is { } pending)
+            MergeListings(pending);
     }
 
     /// <summary>True from the moment Stop was pressed until the run ends: the running removals finish, no further one starts.</summary>

@@ -363,16 +363,19 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// Brings the table to a fresh full read without replacing it: a row whose key is still there keeps its object
     /// (tick, place in the list) and takes the new data, a new key adds a row, a key that vanished removes its row.
     /// A ticked row that vanished or can no longer be removed loses its tick, and the note under the table names it.
-    /// Skipped while a run or a leftover step is working, whose rows (including the removed ones the summary counts)
-    /// must stay as they are.
+    /// Not done while a run or a leftover step is working, whose rows (including the removed ones the summary counts)
+    /// must stay as they are: the read is kept and merged when the work ends.
     /// </summary>
     internal void MergeListings(IReadOnlyList<UninstallListing> listings)
     {
         if (IsBusy)
         {
-            _logging.Info("uninstaller: fresh read not merged, a run is in progress");
+            _logging.Info("uninstaller: fresh read waits for the end of the run");
+            _pendingMerge = listings;
             return;
         }
+
+        _pendingMerge = null;
 
         var ticked = _all.Where(row => row.IsSelected).ToList();
         var existing = new Dictionary<string, UninstallRowViewModel>(StringComparer.OrdinalIgnoreCase);
@@ -404,7 +407,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
         UpdateSelectionState();
         ResolveIcons();
         RefreshSuggestions();
+        OnPropertyChanged(nameof(SummaryText));
     }
+
+    /// <summary>The newest fresh read that arrived while the window was busy; merged when the work ends.</summary>
+    private IReadOnlyList<UninstallListing>? _pendingMerge;
 
     /// <summary>Names the entries a read took out of the selection; nothing to name leaves an earlier note alone.</summary>
     private void NoteDroppedTicks(IReadOnlyList<UninstallRowViewModel> dropped)
