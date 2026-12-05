@@ -228,7 +228,7 @@ internal static class ProgramUninstallWorker
             var result = await UninstallExecution.RunAsync(plan, OnOutput, cancellationToken, logging, stopWhenIdle);
             var summary = ToolOutput.Summarize(result.StandardOutput, result.StandardError, result.ExitCode);
             logging.Info($"Elevated uninstall of an entry finished with exit code {result.ExitCode}.");
-            Finish(writer, jobId, job.Key, result.ExitCode is 0 or 3010 or 1641, result.ExitCode, error: null, detail: summary,
+            Finish(writer, jobId, job.Key, !result.TimedOut && result.ExitCode is 0 or 3010 or 1641, result.ExitCode, error: null, detail: summary,
                 result.TimedOut);
         }
         catch (OperationCanceledException)
@@ -343,8 +343,10 @@ internal static class ProgramUninstallWorker
             SourceId = "program",
             ItemId = key,
             Success = success,
-            ExitCode = exitCode,
-            RebootRequired = exitCode is 3010 or 1641,
+            // A timed-out run has no exit code of its own: the app reads the flag, never a code the setup did not give.
+            ExitCode = timedOut ? null : exitCode,
+            RebootRequired = !timedOut && exitCode is 3010 or 1641,
+            TimedOut = timedOut,
             Error = timedOut ? "timed out" : error,
             Detail = detail,
         });

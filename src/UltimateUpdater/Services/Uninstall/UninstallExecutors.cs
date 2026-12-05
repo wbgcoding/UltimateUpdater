@@ -31,9 +31,7 @@ public sealed class ElevatedUninstallExecutor(ElevatedHost host, LoggingService 
             WingetId = plan.Method == UninstallMethod.Winget ? entry.WingetId : null,
         };
 
-        int? exitCode = null;
-        string? detail = null;
-        string? error = null;
+        InstallProgressMessage? result = null;
         var reachedDone = false;
 
         bool OnLine(string line)
@@ -57,9 +55,7 @@ public sealed class ElevatedUninstallExecutor(ElevatedHost host, LoggingService 
                     logging.Info($"worker: {message.Status}");
                     break;
                 case "result":
-                    exitCode = message.ExitCode;
-                    detail = message.Detail;
-                    error = message.Error;
+                    result = message;
                     break;
             }
 
@@ -68,16 +64,32 @@ public sealed class ElevatedUninstallExecutor(ElevatedHost host, LoggingService 
 
         var ok = await host.RunAsync("uninstall-program", job, OnLine, cancellationToken, stopWhenIdle: stopWhenIdle);
         if (cancellationToken.IsCancellationRequested)
-            return new UninstallExecutionResult(exitCode, detail, Cancelled: true);
+            return new UninstallExecutionResult(result?.ExitCode, result?.Detail, Cancelled: true);
 
         // The worker ended a removal that sat still; it says so in the error's own words (data, only picks a message).
-        if (ReportsStall(error))
-            return new UninstallExecutionResult(null, error, Stalled: true);
+        if (result is not null && ReportsStall(result.Error))
+            return ToExecutionResult(result);
 
         if (!ok || !reachedDone)
             return new UninstallExecutionResult(null, "The elevated helper is not available.");
 
-        return new UninstallExecutionResult(exitCode, detail ?? error);
+        return result is null ? new UninstallExecutionResult(null) : ToExecutionResult(result);
+    }
+
+    /// <summary>The text of a removal that ran out of time; the in-process path says the same.</summary>
+    internal const string TimedOutDetail = "The uninstaller did not finish in time.";
+
+    /// <summary>What a worker's "result" line means to the run. A timeout is the explicit flag, read exactly like
+    /// the in-process path reads one (no exit code, the timeout reason); a stall is told by the error's words.</summary>
+    internal static UninstallExecutionResult ToExecutionResult(InstallProgressMessage result)
+    {
+        if (result.TimedOut)
+            return new UninstallExecutionResult(null, TimedOutDetail);
+
+        if (ReportsStall(result.Error))
+            return new UninstallExecutionResult(null, result.Error, Stalled: true);
+
+        return new UninstallExecutionResult(result.ExitCode, result.Detail ?? result.Error);
     }
 }
 
@@ -97,7 +109,7 @@ public sealed class InProcessUninstallExecutor(LoggingService logging) : IUninst
             var result = await UninstallExecution.RunAsync(
                 plan, line => logging.Info($"uninstall: {line}"), cancellationToken, logging, stopWhenIdle);
             return result.TimedOut
-                ? new UninstallExecutionResult(null, "The uninstaller did not finish in time.")
+                ? new UninstallExecutionResult(null, ElevatedUninstallExecutor.TimedOutDetail)
                 : new UninstallExecutionResult(
                     result.ExitCode, ToolOutput.Summarize(result.StandardOutput, result.StandardError, result.ExitCode));
         }
@@ -167,6 +179,18 @@ public sealed class UninstallGoneCheck(
 
         var parent = entry.Key[..split];
         var leaf = entry.Key[(split + 1)..];
-        return !registry.SubKeyNames(parent).Contains(leaf, StringComparer.OrdinalIgnoreCase);
+
+        // An unreadable parent is not an absent entry: only a list that was really read can say "gone".
+        IReadOnlyList<string>? siblings;
+        try
+        {
+            siblings = registry.TrySubKeyNames(parent);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            siblings = null;
+        }
+
+        return siblings is not null && !siblings.Contains(leaf, StringComparer.OrdinalIgnoreCase);
     }
 }

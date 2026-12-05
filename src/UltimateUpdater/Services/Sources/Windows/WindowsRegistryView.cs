@@ -23,6 +23,19 @@ public sealed class WindowsRegistryView : IRegistryView
         }
     }
 
+    public IReadOnlyList<string>? TrySubKeyNames(string keyPath)
+    {
+        try
+        {
+            using var key = Open(keyPath);
+            return key?.GetSubKeyNames() ?? [];
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            return null;
+        }
+    }
+
     public string? Value(string keyPath, string valueName)
     {
         try

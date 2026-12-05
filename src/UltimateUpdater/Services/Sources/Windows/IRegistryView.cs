@@ -10,6 +10,10 @@ public interface IRegistryView
     /// <summary>Names of the subkeys under a key; empty when the key does not exist.</summary>
     IReadOnlyList<string> SubKeyNames(string keyPath);
 
+    /// <summary>Like <see cref="SubKeyNames"/>, but null when the key could not be read (access denied, I/O error),
+    /// so a caller that must tell "absent" from "unreadable" can. Table-backed views never fail to read.</summary>
+    IReadOnlyList<string>? TrySubKeyNames(string keyPath) => SubKeyNames(keyPath);
+
     /// <summary>A string value, or null when key or value is missing. An empty name reads the default value.</summary>
     string? Value(string keyPath, string valueName);
 
