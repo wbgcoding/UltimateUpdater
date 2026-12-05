@@ -11,6 +11,9 @@ public sealed partial class UninstallerViewModel
     private CancellationTokenSource? _runCts;
     private SynchronizationContext? _uiContext;
 
+    /// <summary>True once the runner was started: from then on Stop goes to it. Before (the restore point step), Stop cancels the run token instead.</summary>
+    private bool _removalsStarted;
+
     /// <summary>Asks the user before a run: headline, body, the sentence to tick (null: none). Replaced by tests; the default is the themed confirm dialog.</summary>
     public Func<string, string, string?, bool> Confirm { get; set; } = (headline, body, acknowledge) =>
         Dialogs.Confirm(
@@ -98,6 +101,7 @@ public sealed partial class UninstallerViewModel
         _uiContext = SynchronizationContext.Current;
         IsRunning = true;
         IsStopping = false;
+        _removalsStarted = false;
         ClearLeftovers();
         // A row an earlier run removed keeps its state: it is gone, it is never reset to something that can be ticked again.
         foreach (var row in _all.Where(row => !row.IsDone))
@@ -125,6 +129,7 @@ public sealed partial class UninstallerViewModel
             return;
         }
 
+        _removalsStarted = true;
         try
         {
             var results = await Task.Run(
@@ -252,7 +257,7 @@ public sealed partial class UninstallerViewModel
         };
     }
 
-    /// <summary>Stops the run: the removals already going finish, no further one starts.</summary>
+    /// <summary>Stops the run: the removals already going finish, no further one starts. Before the first removal (the restore point is being made) the run ends without removing anything.</summary>
     [RelayCommand]
     private void Stop()
     {
@@ -260,6 +265,9 @@ public sealed partial class UninstallerViewModel
             return;
 
         IsStopping = true;
-        _runner.Stop();
+        if (_removalsStarted)
+            _runner.Stop();
+        else
+            _runCts?.Cancel();
     }
 }

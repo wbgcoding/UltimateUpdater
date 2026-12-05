@@ -69,11 +69,14 @@ public class UninstallerViewModelTests
 
         public List<InstalledProgramEntry> Recorded { get; } = [];
 
+        /// <summary>When set, the restore point is made by this (it may wait for the token); replaces <see cref="RestorePoint"/>.</summary>
+        public Func<CancellationToken, Task<UninstallRestorePointResult>>? RestorePointAsync { get; set; }
+
         public Task<UninstallRestorePointResult> CreateRestorePointAsync(CancellationToken cancellationToken)
         {
             RestorePointCalls++;
             DuringRestorePoint?.Invoke();
-            return Task.FromResult(RestorePoint());
+            return RestorePointAsync?.Invoke(cancellationToken) ?? Task.FromResult(RestorePoint());
         }
 
         public void RecordRemoved(InstalledProgramEntry entry) => Recorded.Add(entry);

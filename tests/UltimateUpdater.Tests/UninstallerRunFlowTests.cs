@@ -1,3 +1,4 @@
+using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Uninstall;
 using UltimateUpdater.ViewModels.Uninstall;
 using static UltimateUpdater.Tests.UninstallerViewModelTests;
@@ -220,5 +221,33 @@ public class UninstallerRunFlowTests
 
         vm.ClickRow(Row(vm, "Other"), vm.ActiveSection.Rows, extendRange: false);
         Assert.True(Row(vm, "Other").IsSelected);
+    }
+
+    [Fact]
+    public async Task Stop_during_the_restore_point_ends_the_run_and_removes_nothing()
+    {
+        var (vm, backend) = await LoadedAsync(Listing("A"), Listing("B"));
+        var making = new TaskCompletionSource();
+        backend.BackupMode = UninstallBackupMode.Always;
+        backend.RestorePointAsync = async token =>
+        {
+            making.TrySetResult();
+            await Task.Delay(Timeout.InfiniteTimeSpan, token);
+            return new UninstallRestorePointResult(UninstallRestorePointOutcome.Created);
+        };
+        vm.Confirm = (_, _, _) => true;
+        vm.SelectAllCommand.Execute(null);
+        var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
+        await making.Task.WaitAsync(Patience);
+        Assert.True(vm.IsRunning);
+
+        vm.StopCommand.Execute(null);
+        await run.WaitAsync(Patience);
+
+        Assert.Empty(backend.Started);
+        Assert.False(vm.IsRunning);
+        Assert.False(vm.IsStopping);
+        Assert.All(vm.AllRows, row => Assert.Equal(UninstallRowState.Idle, row.State));
+        Assert.False(vm.HasSummary);
     }
 }
