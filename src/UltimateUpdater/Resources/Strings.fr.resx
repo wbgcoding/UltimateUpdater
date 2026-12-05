@@ -2878,4 +2878,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Masquer les jeux ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Il n'y a ici que des jeux, et ils sont masqués.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Afficher les jeux</value>
+  </data>
 </root>

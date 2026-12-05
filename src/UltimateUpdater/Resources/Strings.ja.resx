@@ -2878,4 +2878,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>ゲームを非表示 ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>ここにはゲームしかなく、非表示になっています。</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>ゲームを表示</value>
+  </data>
 </root>

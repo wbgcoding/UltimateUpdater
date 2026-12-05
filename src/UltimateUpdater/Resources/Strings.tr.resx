@@ -2878,4 +2878,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Oyunları gizle ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Burada yalnızca oyunlar var ve gizlendiler.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Oyunları göster</value>
+  </data>
 </root>

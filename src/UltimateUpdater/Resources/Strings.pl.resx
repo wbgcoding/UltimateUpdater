@@ -2878,4 +2878,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Ukryj gry ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Są tu tylko gry, a są ukryte.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Pokaż gry</value>
+  </data>
 </root>

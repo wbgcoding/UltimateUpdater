@@ -2878,4 +2878,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Nascondi i giochi ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Qui ci sono solo giochi, e sono nascosti.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Mostra i giochi</value>
+  </data>
 </root>

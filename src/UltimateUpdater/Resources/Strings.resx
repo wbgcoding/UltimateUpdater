@@ -2878,4 +2878,10 @@ Continue with admin rights?</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Hide games ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Only games are here, and they are hidden.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Show games</value>
+  </data>
 </root>

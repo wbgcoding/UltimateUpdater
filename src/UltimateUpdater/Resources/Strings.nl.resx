@@ -2878,4 +2878,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Spellen verbergen ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Hier staan alleen games, en die zijn verborgen.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Games tonen</value>
+  </data>
 </root>

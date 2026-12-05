@@ -190,15 +190,21 @@ public sealed partial class UninstallerViewModel : ObservableObject
     public bool EmptyBecauseFiltered => _all.Count > 0 && ActiveSection.Rows.Count == 0 && HiddenUnavailableCount > 0
                                         && SearchText.Trim().Length == 0;
 
+    /// <summary>True when the active tab is empty only because "Hide games" hides its rows (everything the search leaves in the tab is a hidden game).</summary>
+    public bool EmptyBecauseGamesHidden => _all.Count > 0 && ActiveSection.Rows.Count == 0 && OnlyHiddenGamesInActiveTab;
+
+    private bool OnlyHiddenGamesInActiveTab { get; set; }
+
     public string EmptyText => Loc[
         _all.Count == 0 ? (_loadFailed ? "UninstallerLoadFailed" : "UninstallerEmpty")
+        : EmptyBecauseGamesHidden ? "UninstallerOnlyGamesHidden"
         : EmptyBecauseFiltered ? "UninstallerAllUnavailable"
         : "UninstallerNoMatch"];
 
     /// <summary>The short explanation under the empty line: what would fill the table, or how to get the rows back; none after a failed read (that line already says to reload).</summary>
     public string EmptyHint => _all.Count == 0
         ? (_loadFailed ? string.Empty : Loc["UninstallerEmptyHint"])
-        : EmptyBecauseFiltered ? string.Empty
+        : EmptyBecauseFiltered || EmptyBecauseGamesHidden ? string.Empty
         : OtherMatches.Count > 0 ? Loc["UninstallerNoMatchOtherTabs"] : Loc["UninstallerNoMatchHint"];
 
     public bool HasEmptyHint => EmptyHint.Length > 0;
@@ -231,6 +237,10 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// <summary>The empty table's button when the filter hides every row of the tab.</summary>
     [RelayCommand]
     private void ShowUnavailable() => HideUnavailable = false;
+
+    /// <summary>The empty table's button when "Hide games" hides every row of the tab.</summary>
+    [RelayCommand]
+    private void ShowGames() => HideGames = false;
 
     /// <summary>Reads the machine's installed entries on a background thread and brings the table to them. A second call replaces the first.</summary>
     public async Task LoadAsync()
@@ -462,6 +472,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
         (HideUnavailable && !row.Selectable && row.State == UninstallRowState.Idle)
         || (HideGames && row.Entry.IsGame && !row.IsSelected && row.State == UninstallRowState.Idle);
 
+    /// <summary>A game that only the games filter keeps out: showing games would bring it back.</summary>
+    private bool IsHiddenByGamesFilterOnly(UninstallRowViewModel row) =>
+        HideGames && row.Entry.IsGame && !row.IsSelected && row.State == UninstallRowState.Idle
+        && !(HideUnavailable && !row.Selectable);
+
     /// <summary>Applies the search, the filter and the sort to every tab, and moves off a tab that no longer has entries.</summary>
     internal void Refresh()
     {
@@ -490,6 +505,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         UnavailableInActiveTab = inTab.Count(row => !row.Selectable && row.State == UninstallRowState.Idle);
         GamesInActiveTab = inTab.Count(row => row.Entry.IsGame);
         HiddenUnavailableCount = HideUnavailable ? UnavailableInActiveTab : 0;
+        OnlyHiddenGamesInActiveTab = HideGames && inTab.Count > 0 && inTab.All(IsHiddenByGamesFilterOnly);
     }
 
     private void RaiseTableState()
@@ -498,6 +514,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsLoadingText));
         OnPropertyChanged(nameof(ShowsEmptyText));
         OnPropertyChanged(nameof(EmptyBecauseFiltered));
+        OnPropertyChanged(nameof(EmptyBecauseGamesHidden));
         OnPropertyChanged(nameof(EmptyText));
         OnPropertyChanged(nameof(EmptyHint));
         OnPropertyChanged(nameof(HasEmptyHint));

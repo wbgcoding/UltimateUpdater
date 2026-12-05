@@ -2878,4 +2878,10 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Ocultar jogos ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Aqui só há jogos, e eles estão ocultos.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Mostrar jogos</value>
+  </data>
 </root>

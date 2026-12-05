@@ -2878,4 +2878,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>隐藏游戏 ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>这里只有游戏，而它们已被隐藏。</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>显示游戏</value>
+  </data>
 </root>

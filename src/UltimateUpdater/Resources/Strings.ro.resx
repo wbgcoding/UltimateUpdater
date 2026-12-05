@@ -2878,4 +2878,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerHideGames" xml:space="preserve">
     <value>Ascunde jocurile ({0})</value>
   </data>
+  <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
+    <value>Aici sunt doar jocuri, iar ele sunt ascunse.</value>
+  </data>
+  <data name="UninstallerShowGames" xml:space="preserve">
+    <value>Afișează jocurile</value>
+  </data>
 </root>
