@@ -149,12 +149,20 @@ public class UninstallerViewModelTests
             return Recheck(cached);
         }
 
-        public Task SaveCacheAsync(IReadOnlyList<InstalledProgramEntry> entries)
+        /// <summary>Runs as a save starts (after it is recorded), for tests that look at the window between the run and the leftover scan.</summary>
+        public Action? OnSave { get; set; }
+
+        /// <summary>When set, a save waits for it.</summary>
+        public Task? SaveGate { get; set; }
+
+        public async Task SaveCacheAsync(IReadOnlyList<InstalledProgramEntry> entries)
         {
             lock (Saved)
                 Saved.Add(entries);
 
-            return Task.CompletedTask;
+            OnSave?.Invoke();
+            if (SaveGate is { } gate)
+                await gate;
         }
 
         public UninstallRunner CreateRunner(Func<InstalledProgramEntry, UninstallPlan> plan)

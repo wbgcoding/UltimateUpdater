@@ -54,4 +54,38 @@ public class UninstallerRunFlowTests
         Assert.False(Row(vm, "Reboot").IsSelected);
         Assert.True(Row(vm, "Other").IsSelected);
     }
+
+    [Fact]
+    public async Task The_window_stays_busy_from_the_end_of_the_removals_until_the_leftover_scan_is_over()
+    {
+        var (vm, backend) = await LoadedAsync(Listing("A"));
+        var gate = new TaskCompletionSource();
+        var saving = new TaskCompletionSource();
+        var busyAtScan = new List<bool>();
+        var baseline = backend.Saved.Count;
+        backend.OnSave = () => saving.TrySetResult();
+        backend.SaveGate = gate.Task;
+        backend.Leftovers = _ =>
+        {
+            busyAtScan.Add(vm.IsBusy);
+            return [];
+        };
+        vm.Confirm = (_, _, _) => true;
+        Row(vm, "A").IsSelected = true;
+
+        var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
+        await saving.Task.WaitAsync(Patience);
+
+        // The removals are over and the cache is being saved: the run flag is down, the window is still busy.
+        Assert.False(vm.IsRunning);
+        Assert.True(vm.IsBusy);
+        Assert.Equal(baseline + 1, backend.Saved.Count);
+
+        gate.SetResult();
+        await run.WaitAsync(Patience);
+
+        Assert.Equal([true], busyAtScan);
+        Assert.False(vm.IsBusy);
+        Assert.False(vm.IsFinishing);
+    }
 }

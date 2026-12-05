@@ -34,6 +34,12 @@ public sealed partial class UninstallerViewModel
 
     partial void OnIsRunningChanged(bool value) => OnBusyChanged();
 
+    /// <summary>True from the end of the removals until the cache is saved and the leftover scan is over: the window is still busy then, so it is never rebuilt over the run's result.</summary>
+    [ObservableProperty]
+    private bool isFinishing;
+
+    partial void OnIsFinishingChanged(bool value) => OnBusyChanged();
+
     partial void OnIsScanningLeftoversChanged(bool value) => OnBusyChanged();
 
     partial void OnIsRemovingLeftoversChanged(bool value) => OnBusyChanged();
@@ -155,17 +161,27 @@ public sealed partial class UninstallerViewModel
             _runner = null;
             _runCts = null;
             IsStopping = false;
+
+            // Finishing is raised before the run flag drops, so the window is busy without a gap until the leftover scan is over.
+            IsFinishing = true;
             IsRunning = false;
             RunFinished = true;
         }
 
-        // The next start's head start: what is still installed after this run, not the rows the run just removed.
-        await SaveCacheAsync(
-            _all.Where(row => row.State is not (UninstallRowState.Removed or UninstallRowState.NeedsRestart)).Select(row => row.Listing));
+        try
+        {
+            // The next start's head start: what is still installed after this run, not the rows the run just removed.
+            await SaveCacheAsync(
+                _all.Where(row => row.State is not (UninstallRowState.Removed or UninstallRowState.NeedsRestart)).Select(row => row.Listing));
 
-        // A driver package or a Windows update leaves no program folders or keys to look for.
-        await ScanLeftoversAsync([.. rows.Where(row => row.State == UninstallRowState.Removed
-            && row.Entry.Kind is not (UninstallEntryKind.Driver or UninstallEntryKind.WindowsUpdate))]);
+            // A driver package or a Windows update leaves no program folders or keys to look for.
+            await ScanLeftoversAsync([.. rows.Where(row => row.State == UninstallRowState.Removed
+                && row.Entry.Kind is not (UninstallEntryKind.Driver or UninstallEntryKind.WindowsUpdate))]);
+        }
+        finally
+        {
+            IsFinishing = false;
+        }
     }
 
     /// <summary>
