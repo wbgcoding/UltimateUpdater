@@ -13,6 +13,9 @@ public partial class CleanupViewModel : ObservableObject
     private readonly LoggingService _logging;
     private readonly SettingsService _settings;
 
+    /// <summary>For the window, which remembers its size and place there.</summary>
+    internal SettingsService Settings => _settings;
+
     /// <summary>For the window's code-behind, which hands paths to <see cref="UriLauncher"/> and needs somewhere to record a refusal.</summary>
     internal LoggingService Logging => _logging;
     private CancellationTokenSource? _scanCts;

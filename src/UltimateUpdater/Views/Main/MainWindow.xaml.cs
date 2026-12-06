@@ -455,7 +455,7 @@ public partial class MainWindow : FluentWindow
     internal readonly record struct MonitorArea(Rect Bounds, Rect WorkArea);
 
     /// <summary>The monitor the OS picks for a rect in DIPs: the one it overlaps most, the nearest when none. The scale is the primary display's, which <see cref="SystemParameters"/> and all saved coordinates use.</summary>
-    private static MonitorArea MonitorFor(Rect dips)
+    internal static MonitorArea MonitorFor(Rect dips)
     {
         var pixelsPerDip = System.Windows.Forms.SystemInformation.PrimaryMonitorSize.Width / SystemParameters.PrimaryScreenWidth;
 
@@ -469,7 +469,7 @@ public partial class MainWindow : FluentWindow
         return new MonitorArea(ToDips(monitor.Bounds), ToDips(monitor.WorkingArea));
     }
 
-    private static MonitorArea PrimaryMonitorArea() =>
+    internal static MonitorArea PrimaryMonitorArea() =>
         new(new Rect(0, 0, SystemParameters.PrimaryScreenWidth, SystemParameters.PrimaryScreenHeight), SystemParameters.WorkArea);
 
     /// <summary>Where the window opens. A saved rect that overlaps its monitor (<paramref name="monitorForSaved"/>) is fitted to that monitor's work area, not the bounding box of all monitors, which has dead corners and ignores a secondary taskbar. Nothing saved, or a rect that overlaps no monitor, centres the default size on the primary work area. <c>OnMonitor</c> is true only for the first case.</summary>

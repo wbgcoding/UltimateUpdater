@@ -485,6 +485,9 @@ public sealed class SettingsService
                 || uninstaller.Width <= 0 || uninstaller.Height <= 0))
             settings.Ui.UninstallerWindowPlacement = null;
 
+        if (settings.Ui.CleanupWindowPlacement is { } cleanup && !WindowPlacementRestore.IsUsable(cleanup))
+            settings.Ui.CleanupWindowPlacement = null;
+
         // The table layouts are read in MainViewModel's constructor: a null here ("tables": null, "main": null or
         // "hiddenColumns": null) would fail every launch with an error no UI could repair.
         settings.Ui.Tables ??= defaults.Ui.Tables;

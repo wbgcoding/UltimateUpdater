@@ -6,7 +6,7 @@
         xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls"
         xmlns:cleanup="clr-namespace:UltimateUpdater.Views.Cleanup"
         Title="{Binding Loc[CleanupTitle]}"
-        Width="980" Height="880" MinWidth="860" MinHeight="580"
+        Width="1180" Height="960" MinWidth="860" MinHeight="580"
         WindowStartupLocation="CenterScreen"
         ExtendsContentIntoTitleBar="True"
         Background="{DynamicResource ApplicationBackgroundBrush}">

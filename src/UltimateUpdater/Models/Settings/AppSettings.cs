@@ -192,6 +192,7 @@ public sealed class UiSettings
     public string Language { get; set; } = "system";
     public WindowPlacement? WindowPlacement { get; set; }
     public WindowPlacement? UninstallerWindowPlacement { get; set; }
+    public WindowPlacement? CleanupWindowPlacement { get; set; }
     /// <summary>
     /// Off by default: with it on, closing the window leaves the app running invisibly, so the next launch seems to
     /// do nothing.
