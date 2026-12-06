@@ -2992,4 +2992,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Der Deinstaller von Ultimate Updater konnte nicht gestartet werden.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Gründlich</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Meine Auswahl</value>
+  </data>
 </root>

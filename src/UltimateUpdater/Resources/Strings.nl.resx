@@ -2992,4 +2992,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Het verwijderprogramma van Ultimate Updater kon niet worden gestart.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Grondig</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Mijn selectie</value>
+  </data>
 </root>

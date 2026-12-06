@@ -2992,4 +2992,13 @@ Esto no se puede deshacer.</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>No se pudo iniciar el desinstalador de Ultimate Updater.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Exhaustivo</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Mi selección</value>
+  </data>
 </root>

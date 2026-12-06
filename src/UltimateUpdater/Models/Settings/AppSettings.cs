@@ -41,6 +41,18 @@ public sealed class AppSettings
     /// never come back pre-checked.</summary>
     public Dictionary<string, bool> CleanupSelection { get; set; } = new();
 
+    /// <summary>The user's own cleanup profiles (named sets of ticked areas). The two built-in profiles are
+    /// rules over the catalogue and are never stored here.</summary>
+    public List<UltimateUpdater.Services.Cleanup.CleanupProfile> CleanupProfiles { get; set; } = [];
+
+    /// <summary>Id of the profile used last: a built-in id or a user profile's id. Falls back to Standard when it
+    /// names a profile that no longer exists.</summary>
+    public string CleanupLastProfileId { get; set; } = UltimateUpdater.Services.Cleanup.CleanupProfileIds.Standard;
+
+    /// <summary>One-shot marker: the selection saved by older versions (<see cref="CleanupSelection"/>) was turned
+    /// into a profile once, so it is never turned into a second one.</summary>
+    public bool CleanupSelectionMigrated { get; set; }
+
     /// <summary>One-shot marker: the saved choice of the two system repair targets was reset once when they became
     /// default-off. True on a fresh install and afterwards, so a tick the user sets later is kept.</summary>
     public bool CleanupRepairDefaultsApplied { get; set; }

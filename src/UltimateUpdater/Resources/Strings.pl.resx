@@ -2992,4 +2992,13 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Nie udało się uruchomić programu odinstalowującego Ultimate Updater.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Standardowy</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Dokładny</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Mój wybór</value>
+  </data>
 </root>

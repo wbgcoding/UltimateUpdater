@@ -2992,4 +2992,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>无法启动 Ultimate Updater 的卸载程序。</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>彻底</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>我的选择</value>
+  </data>
 </root>

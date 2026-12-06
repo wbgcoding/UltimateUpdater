@@ -2992,4 +2992,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Dezinstalatorul Ultimate Updater nu a putut fi pornit.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Amănunțit</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Selecția mea</value>
+  </data>
 </root>

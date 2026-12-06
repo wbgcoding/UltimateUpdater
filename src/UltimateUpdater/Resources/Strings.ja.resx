@@ -2992,4 +2992,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Ultimate Updater のアンインストーラーを起動できませんでした。</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>徹底</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>自分の選択</value>
+  </data>
 </root>
