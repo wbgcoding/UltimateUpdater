@@ -3025,4 +3025,25 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Non pulita automaticamente: quest'area richiede che tu la controlli prima.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Scegli un percorso completo della cartella, ad esempio D:\Archivio.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Sono consentite solo cartelle su un’unità di questo PC, non cartelle di rete.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Questo percorso passa attraverso un collegamento. Scegli la cartella reale.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Questa cartella appartiene a Windows o contiene programmi o account utente. Nessuna attività può pulirla.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Per pulire questa cartella servono diritti di amministratore. Attiva i diritti di amministratore per questa attività oppure scegli una tua cartella.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>La cartella di destinazione non può trovarsi nella cartella da pulire, né viceversa.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Questa cartella non esiste.</value>
+  </data>
 </root>

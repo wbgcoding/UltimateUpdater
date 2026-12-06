@@ -1,0 +1,140 @@
+using System.IO;
+using System.Runtime.InteropServices;
+using Microsoft.Win32;
+using Microsoft.Win32.SafeHandles;
+using UltimateUpdater.Services.App;
+using UltimateUpdater.Services.Uninstall;
+
+namespace UltimateUpdater.Services.Cleanup.CustomTasks;
+
+internal interface ICustomPathProbe
+{
+    FileAttributes? ReadAttributes(string path);
+    DriveType DriveType(string root);
+    string? LongPath(string path);
+    bool HasLink(string path);
+    bool CanListAndDelete(string path);
+    bool CanCreateDirectory(string path);
+    bool IsOwnPath(string path);
+    string? GetFolder(CustomProtectedFolder folder);
+    IReadOnlyList<string>? ReadProfileRoots(string windows);
+}
+
+internal enum CustomProtectedFolder
+{
+    Windows, ProgramFiles, ProgramFilesX86, ProgramW6432, CommonProgramFilesX86, ProgramData,
+    UserProfiles, Profile, LocalAppData, RoamingAppData, LocalAppDataLow,
+    Desktop, Documents, Pictures, Music, Videos, Downloads, OneDrive,
+    Install, AppData, AppLocalData, UserQuarantine, MachineQuarantine
+}
+
+internal sealed class CustomPathProbe : ICustomPathProbe
+{
+    private const uint ListDirectory = 0x00000001;
+    private const uint AddSubdirectory = 0x00000004;
+    private const uint DeleteChild = 0x00000040;
+    private const uint ShareAll = 7;
+    private const uint OpenExisting = 3;
+    private const uint OpenDirectoryWithoutFollowingLink = 0x02200000;
+
+    public FileAttributes? ReadAttributes(string path)
+    {
+        try { return File.GetAttributes(path); }
+        catch (FileNotFoundException) { return null; }
+        catch (DirectoryNotFoundException) { return null; }
+    }
+
+    public DriveType DriveType(string root) => new DriveInfo(root).DriveType;
+    public string? LongPath(string path) => CleanupSafety.LongPathOf(path);
+    public bool HasLink(string path)
+    {
+        if (!CleanupSafety.IsLocalPathWithoutLinks(path))
+            return true;
+
+        try
+        {
+            for (string? current = path; current is not null; current = Path.GetDirectoryName(current))
+                if (ReadAttributes(current) is not { } attributes || (attributes & FileAttributes.ReparsePoint) != 0)
+                    return true;
+            return false;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return true;
+        }
+    }
+
+    public bool IsOwnPath(string path) => CleanupSafety.IsOwnPath(path) || CleanupSafety.ContainsOwnPath(path);
+
+    public bool CanListAndDelete(string path)
+    {
+        using var handle = CreateFileW(path, ListDirectory | DeleteChild, ShareAll, IntPtr.Zero,
+            OpenExisting, OpenDirectoryWithoutFollowingLink, IntPtr.Zero);
+        return !handle.IsInvalid;
+    }
+
+    public bool CanCreateDirectory(string path)
+    {
+        using var handle = CreateFileW(path, AddSubdirectory, ShareAll, IntPtr.Zero,
+            OpenExisting, OpenDirectoryWithoutFollowingLink, IntPtr.Zero);
+        return !handle.IsInvalid;
+    }
+
+    public string? GetFolder(CustomProtectedFolder folder) => folder switch
+    {
+        CustomProtectedFolder.Windows => KnownFolderPaths.Windows(),
+        CustomProtectedFolder.ProgramFiles => KnownFolderPaths.ProgramFiles(),
+        CustomProtectedFolder.ProgramFilesX86 => KnownFolderPaths.ProgramFilesX86(),
+        CustomProtectedFolder.ProgramW6432 => Environment.GetEnvironmentVariable("ProgramW6432"),
+        CustomProtectedFolder.CommonProgramFilesX86 => Environment.GetEnvironmentVariable("CommonProgramFiles(x86)"),
+        CustomProtectedFolder.ProgramData => KnownFolderPaths.ProgramData(),
+        CustomProtectedFolder.UserProfiles => KnownFolderPaths.UserProfiles(),
+        CustomProtectedFolder.Profile => KnownFolderPaths.Profile(),
+        CustomProtectedFolder.LocalAppData => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        CustomProtectedFolder.RoamingAppData => Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        CustomProtectedFolder.LocalAppDataLow => KnownFolderPaths.LocalAppDataLow(),
+        CustomProtectedFolder.Desktop => KnownFolderPaths.Desktop(),
+        CustomProtectedFolder.Documents => KnownFolderPaths.Documents(),
+        CustomProtectedFolder.Pictures => KnownFolderPaths.Pictures(),
+        CustomProtectedFolder.Music => KnownFolderPaths.Music(),
+        CustomProtectedFolder.Videos => KnownFolderPaths.Videos(),
+        CustomProtectedFolder.Downloads => KnownFolderPaths.Downloads(),
+        CustomProtectedFolder.OneDrive => KnownFolderPaths.OneDrive(),
+        CustomProtectedFolder.Install => AppContext.BaseDirectory,
+        CustomProtectedFolder.AppData => AppPaths.DataDirectory,
+        CustomProtectedFolder.AppLocalData => AppPaths.LocalDirectory,
+        CustomProtectedFolder.UserQuarantine => QuarantineStore.UserRoot(),
+        CustomProtectedFolder.MachineQuarantine => QuarantineStore.MachineRoot(),
+        _ => throw new ArgumentOutOfRangeException(nameof(folder))
+    };
+
+    public IReadOnlyList<string>? ReadProfileRoots(string windows)
+    {
+        var systemDrive = Path.GetPathRoot(windows)?.TrimEnd('\\');
+        using var list = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList");
+        if (list is null || string.IsNullOrEmpty(systemDrive))
+            return null;
+
+        var roots = new List<string>();
+        foreach (var name in list.GetSubKeyNames())
+        {
+            using var key = list.OpenSubKey(name);
+            if (key is null)
+                return null;
+            if (key.GetValue("ProfileImagePath", null, RegistryValueOptions.DoNotExpandEnvironmentNames)
+                is not string value || string.IsNullOrWhiteSpace(value))
+                continue;
+
+            var path = value.Replace("%SystemDrive%", systemDrive, StringComparison.OrdinalIgnoreCase)
+                .Replace("%SystemRoot%", windows, StringComparison.OrdinalIgnoreCase);
+            if (!Path.IsPathFullyQualified(path))
+                return null;
+            roots.Add(path);
+        }
+        return roots;
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern SafeFileHandle CreateFileW(string path, uint access, uint share, IntPtr security,
+        uint disposition, uint flags, IntPtr template);
+}

@@ -3025,4 +3025,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Niet automatisch opgeruimd: dit onderdeel moet je eerst zelf bekijken.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Kies een volledig mappad, bijvoorbeeld D:\Archief.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Alleen mappen op een station van deze pc zijn toegestaan, geen netwerkmappen.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Dit pad loopt via een koppeling. Kies de echte map.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Deze map hoort bij Windows of bevat programma’s of gebruikersaccounts. Een taak mag deze nooit opschonen.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Voor deze map zijn administratorrechten nodig. Schakel administratorrechten in voor deze taak of kies een eigen map.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>De doelmap mag niet in de op te schonen map liggen, of andersom.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Deze map bestaat niet.</value>
+  </data>
 </root>

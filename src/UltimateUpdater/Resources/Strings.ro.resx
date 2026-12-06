@@ -3025,4 +3025,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Nu a fost curățat automat: această zonă trebuie verificată mai întâi de tine.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Alege o cale completă către un folder, de exemplu D:\Arhivă.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Sunt permise doar foldere de pe o unitate a acestui PC, nu foldere de rețea.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Această cale trece printr-o legătură sau joncțiune. Alege folderul real.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Acest folder aparține Windows sau conține programe ori conturi de utilizator. O sarcină nu îl poate curăța.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Acest folder poate fi curățat numai cu drepturi de administrator. Activează drepturile de administrator pentru sarcină sau alege un folder propriu.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>Folderul destinație nu poate fi în folderul curățat și nici invers.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Acest folder nu există.</value>
+  </data>
 </root>

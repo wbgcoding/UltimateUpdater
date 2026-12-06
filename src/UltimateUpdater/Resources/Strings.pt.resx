@@ -3025,4 +3025,25 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Não foi limpo automaticamente: esta área precisa que você a veja antes.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Escolha um caminho de pasta completo, como D:\Arquivo.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>São permitidas apenas pastas numa unidade deste PC, não pastas de rede.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Este caminho passa por uma ligação ou junção. Escolha a pasta real.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Esta pasta pertence ao Windows ou contém programas ou contas de utilizador. Uma tarefa nunca a pode limpar.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Esta pasta só pode ser limpa com direitos de administrador. Ative os direitos de administrador para esta tarefa ou escolha uma pasta sua.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>A pasta de destino não pode estar dentro da pasta a limpar, nem o contrário.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Esta pasta não existe.</value>
+  </data>
 </root>

@@ -3025,4 +3025,25 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Non nettoyé automatiquement : cette zone demande que tu la regardes d'abord.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Choisissez un chemin de dossier complet, par exemple D:\Archive.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Seuls les dossiers sur un lecteur de ce PC sont autorisés, pas les dossiers réseau.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Ce chemin passe par un lien ou une jonction. Choisissez le dossier réel.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Ce dossier appartient à Windows ou contient des programmes ou des comptes utilisateur. Une tâche ne peut jamais le nettoyer.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Ce dossier nécessite des droits administrateur. Activez les droits administrateur pour cette tâche ou choisissez un dossier personnel.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>Le dossier cible ne doit pas se trouver dans le dossier à nettoyer, ni inversement.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Ce dossier n’existe pas.</value>
+  </data>
 </root>

@@ -3025,4 +3025,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Nicht automatisch bereinigt: Diesen Bereich solltest du dir vorher ansehen.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Wähle einen vollständigen Ordnerpfad, zum Beispiel D:\Archiv.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Erlaubt sind nur Ordner auf einem Laufwerk dieses PCs, keine Netzwerkordner.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Dieser Pfad führt über eine Verknüpfung. Wähle stattdessen den echten Ordner.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Dieser Ordner gehört zu Windows oder enthält Programme oder Benutzerkonten. Eine Aufgabe darf ihn nie bereinigen.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Diesen Ordner kannst du nur mit Admin-Rechten bereinigen. Schalte für diese Aufgabe „Mit Admin-Rechten ausführen“ ein oder wähle einen eigenen Ordner.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>Der Zielordner darf nicht im bereinigten Ordner liegen und umgekehrt.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Diesen Ordner gibt es nicht.</value>
+  </data>
 </root>

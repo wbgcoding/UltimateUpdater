@@ -3025,4 +3025,25 @@ Continue with admin rights?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Not cleaned automatically: this area needs you to look at it first.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Choose a full folder path, such as D:\Archive.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Only folders on a drive in this PC are allowed, not network folders.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>This path runs through a link or junction. Choose the real folder instead.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>This folder belongs to Windows or holds programs or user accounts, so it can never be cleaned by a task.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>You can only clean this folder with admin rights. Turn on Run with admin rights for this task, or choose a folder of your own.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>The target folder must not lie inside the folder being cleaned, or the other way round.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>This folder does not exist.</value>
+  </data>
 </root>
