@@ -70,7 +70,7 @@ public class PanelSurfaceStyleTests
     [Fact]
     public void Main_window_section_card_derives_from_the_shared_panel_surface_style()
     {
-        var style = LoadXaml("Views/Main/UpdatesTable.xaml").Descendants(Presentation + "Style")
+        var style = ViewSources.ControlElements(ViewSources.FindViewsDirectory(), "UpdatesTable").Where(e => e.Name == Presentation + "Style")
             .FirstOrDefault(s => Key(s) == "SectionCard");
 
         Assert.NotNull(style);
@@ -91,8 +91,8 @@ public class PanelSurfaceStyleTests
     public void Cleanup_window_category_is_a_flat_section_of_the_card_that_carries_the_glass_highlight()
     {
         var xaml = LoadXaml("Views/Cleanup/CleanupWindow.xaml");
-        var templates = LoadXaml("Views/Cleanup/CleanupTemplates.xaml");
-        var style = templates.Descendants(Presentation + "Style").FirstOrDefault(s => Key(s) == "CleanupGroupCard");
+        var style = ViewSources.ControlElements(ViewSources.FindViewsDirectory(), ViewSources.CleanupTemplateStems)
+            .Where(e => e.Name == Presentation + "Style").FirstOrDefault(s => Key(s) == "CleanupGroupCard");
 
         Assert.NotNull(style);
         var border = style!.Descendants(Presentation + "Border").FirstOrDefault();

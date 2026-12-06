@@ -83,18 +83,7 @@ public class ButtonStyleTests
     [Fact]
     public void The_row_update_button_is_secondary_not_accent_filled()
     {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        string? xamlPath = null;
-        while (directory is not null && xamlPath is null)
-        {
-            var candidate = Path.Combine(directory.FullName, "src", "UltimateUpdater", "Views", "Main", "UpdatesTable.xaml");
-            if (File.Exists(candidate))
-                xamlPath = candidate;
-            directory = directory.Parent;
-        }
-
-        Assert.NotNull(xamlPath);
-        var rowButton = XDocument.Load(xamlPath!).Descendants()
+        var rowButton = ViewSources.ControlElements(ViewSources.FindViewsDirectory(), "UpdatesTable")
             .Single(e => e.Name.LocalName == "Button"
                          && (string?)e.Attribute("Command") == "{Binding InstallCommand}");
 
