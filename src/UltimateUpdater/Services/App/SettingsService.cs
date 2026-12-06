@@ -114,6 +114,8 @@ public sealed class SettingsService
             Current.Install = defaults.Install;
             // A factory reset does not replay the introduction.
             defaults.Ui.TutorialDone = Current.Ui.TutorialDone;
+            // Nor does it replay "updated to x.y.z".
+            defaults.Ui.LastSeenVersion = Current.Ui.LastSeenVersion;
             Current.Ui = defaults.Ui;
             Current.Autostart = defaults.Autostart;
             Current.SelfUpdate = defaults.SelfUpdate;

@@ -3163,4 +3163,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="SelfUpdateOfferNo" xml:space="preserve">
     <value>Nu, mulțumesc</value>
   </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Actualizat la {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater a fost actualizat de la {0} la {1}.</value>
+  </data>
 </root>

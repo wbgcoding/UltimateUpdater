@@ -3163,4 +3163,10 @@ Esto no se puede deshacer.</value>
   <data name="SelfUpdateOfferNo" xml:space="preserve">
     <value>No, gracias</value>
   </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Actualizado a {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater se ha actualizado de {0} a {1}.</value>
+  </data>
 </root>

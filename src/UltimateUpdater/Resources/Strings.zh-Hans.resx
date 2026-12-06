@@ -3163,4 +3163,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SelfUpdateOfferNo" xml:space="preserve">
     <value>不用了</value>
   </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>已更新到 {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater 已从 {0} 更新到 {1}。</value>
+  </data>
 </root>

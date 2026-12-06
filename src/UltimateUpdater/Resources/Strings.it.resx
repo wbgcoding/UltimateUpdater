@@ -3163,4 +3163,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="SelfUpdateOfferNo" xml:space="preserve">
     <value>No, grazie</value>
   </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Aggiornato a {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater è stato aggiornato dalla versione {0} alla {1}.</value>
+  </data>
 </root>

@@ -3163,4 +3163,10 @@ Continue with admin rights?</value>
   <data name="SelfUpdateOfferNo" xml:space="preserve">
     <value>No, thanks</value>
   </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Updated to {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater was updated from {0} to {1}.</value>
+  </data>
 </root>

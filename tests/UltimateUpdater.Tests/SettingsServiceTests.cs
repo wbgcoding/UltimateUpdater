@@ -643,14 +643,16 @@ public partial class SettingsServiceTests : IDisposable
     {
         var service = new SettingsService(_logging, SettingsPath);
         MutateAllProperties(service.Current);
+        var lastSeenVersion = service.Current.Ui.LastSeenVersion;
 
         service.Reset();
 
         var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
         var actual = JsonSerializer.Serialize(service.Current, options);
-        // A factory reset keeps the first-start tour dismissed (see SettingsService.Reset).
+        // A factory reset keeps the first-start tour dismissed and the last seen version (see SettingsService.Reset).
         var fresh = new AppSettings();
         fresh.Ui.TutorialDone = true;
+        fresh.Ui.LastSeenVersion = lastSeenVersion;
         var expected = JsonSerializer.Serialize(fresh, options);
 
         Assert.Equal(expected, actual);

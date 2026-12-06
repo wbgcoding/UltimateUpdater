@@ -187,6 +187,9 @@ public sealed class UiSettings
 {
     public bool TutorialDone { get; set; }
 
+    /// <summary>The newest app version this install has started as ("1.2.0"); null until the first start. A higher running version opens the "Updated" window once.</summary>
+    public string? LastSeenVersion { get; set; }
+
     public string Theme { get; set; } = "system";
 
     /// <summary>Off: the app's own blue (#0078D4). On: the accent colour from the Windows settings.</summary>

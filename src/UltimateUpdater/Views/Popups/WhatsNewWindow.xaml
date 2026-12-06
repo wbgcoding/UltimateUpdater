@@ -1,0 +1,47 @@
+<ui:FluentWindow x:Class="UltimateUpdater.Views.Popups.WhatsNewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="{Binding Title}"
+        Width="460" MinHeight="0" SizeToContent="Height"
+        ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        ExtendsContentIntoTitleBar="True"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        FocusManager.FocusedElement="{Binding ElementName=ShowChangesButton}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- title bar -->
+            <RowDefinition Height="Auto"/>   <!-- icon + headline + body -->
+            <RowDefinition Height="Auto"/>   <!-- buttons -->
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="{Binding Title}" FontSize="16" FontWeight="SemiBold">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Style="{StaticResource TitleBarAppIcon}" Source="pack://application:,,,/UltimateUpdater;component/Assets/icon.png"/>
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <Grid Grid.Row="1" Margin="24,10,24,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon Grid.Column="0" Symbol="CheckmarkCircle24" FontSize="28" VerticalAlignment="Top"
+                           Margin="0,2,16,0" Foreground="{DynamicResource SystemFillColorSuccessBrush}"/>
+            <StackPanel Grid.Column="1">
+                <TextBlock x:Name="WhatsNewHeadline" Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                <TextBlock x:Name="WhatsNewBodyText" Text="{Binding Body}" FontSize="13" Margin="0,8,0,0" TextWrapping="Wrap" LineHeight="19"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel x:Name="ButtonRow" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,20,24,24">
+            <ui:Button Click="OnCloseClicked" Margin="0,0,10,0" MinWidth="96"
+                       Content="{Binding Loc[InstallProgressClose]}"/>
+            <ui:Button x:Name="ShowChangesButton" Command="{Binding ShowChangesCommand}" Appearance="Primary" IsDefault="True" MinWidth="96"
+                       Content="{Binding Loc[SelfUpdateWhatsNew]}"/>
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>
