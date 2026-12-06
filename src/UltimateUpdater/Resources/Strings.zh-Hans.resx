@@ -3073,4 +3073,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>帮助 (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>简短的报告已复制到剪贴板。请将其粘贴到问题中。</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>无法复制报告。请在问题中用你自己的话描述该问题。</value>
+  </data>
 </root>

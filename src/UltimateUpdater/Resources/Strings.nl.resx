@@ -3073,4 +3073,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Help (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Een kort rapport staat op het klembord. Plak het in de melding.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Het rapport kon niet worden gekopieerd. Beschrijf het probleem in je eigen woorden in de melding.</value>
+  </data>
 </root>

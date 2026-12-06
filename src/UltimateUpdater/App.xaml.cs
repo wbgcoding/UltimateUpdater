@@ -287,6 +287,7 @@ public partial class App : Application
         themeService.SetUseSystemAccent(settings.Current.Ui.UseSystemAccent);
         var iconCache = new IconCacheService(logging);
         var history = new HistoryService(logging);
+        ProblemReport.Configure(settings, history, logging);
 
         // Fire-and-forget off the UI thread; HistoryService's own lock serialises it against a concurrent Append.
         _ = Background.Run(

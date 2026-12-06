@@ -3073,4 +3073,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Ajutor (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Un raport scurt se află în clipboard. Lipește-l în raportul de problemă.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Raportul nu a putut fi copiat. Descrie problema cu propriile cuvinte în raportul de problemă.</value>
+  </data>
 </root>

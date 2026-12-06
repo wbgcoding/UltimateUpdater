@@ -3073,4 +3073,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Pomoc (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Krótki raport jest w schowku. Wklej go do zgłoszenia.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Nie udało się skopiować raportu. Opisz problem własnymi słowami w zgłoszeniu.</value>
+  </data>
 </root>

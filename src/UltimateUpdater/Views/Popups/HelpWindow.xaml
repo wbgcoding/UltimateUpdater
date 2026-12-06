@@ -113,12 +113,17 @@
                 <TextBlock Text="{Binding ProblemBody}" Style="{StaticResource HelpBody}"/>
                 <WrapPanel Margin="0,12,0,0">
                     <ui:Button x:Name="ReportProblemButton" Content="{Binding ReportProblemText}" Appearance="Primary"
+                               Command="{Binding ReportProblemCommand}"
                                Margin="0,0,8,8" Visibility="{Binding ReportProblemAvailable, Converter={StaticResource BoolToVisibility}}"/>
                     <ui:Button x:Name="SaveDiagnosticsButton" Content="{Binding SaveDiagnosticsText}"
                                Margin="0,0,8,8" Visibility="{Binding SaveDiagnosticsAvailable, Converter={StaticResource BoolToVisibility}}"/>
                     <ui:Button x:Name="OpenManualButton" Content="{Binding OpenManualText}" Command="{Binding OpenManualCommand}"
                                Margin="0,0,8,8"/>
                 </WrapPanel>
+                <TextBlock x:Name="ReportProblemCopiedText" Text="{Binding Loc[ReportProblemCopied]}" Style="{StaticResource HelpBody}"
+                           Visibility="{Binding ReportCopied, Converter={StaticResource BoolToVisibility}}"/>
+                <TextBlock x:Name="ReportProblemFailedText" Text="{Binding Loc[ReportProblemCopyFailed]}" Style="{StaticResource HelpBody}"
+                           Visibility="{Binding ReportCopyFailed, Converter={StaticResource BoolToVisibility}}"/>
             </StackPanel>
         </ScrollViewer>
     </Grid>

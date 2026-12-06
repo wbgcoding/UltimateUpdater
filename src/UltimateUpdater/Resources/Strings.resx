@@ -3073,4 +3073,10 @@ Continue with admin rights?</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Help (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>A short report is on the clipboard. Paste it into the issue.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Could not copy the report. Describe the problem in the issue in your own words.</value>
+  </data>
 </root>

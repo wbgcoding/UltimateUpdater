@@ -3073,4 +3073,10 @@ Continuar com direitos de administrador?</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Ajuda (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Um relatório curto está na área de transferência. Cole-o na ocorrência.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Não foi possível copiar o relatório. Descreva o problema com suas próprias palavras na ocorrência.</value>
+  </data>
 </root>

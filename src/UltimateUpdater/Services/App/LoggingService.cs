@@ -147,6 +147,34 @@ public sealed class LoggingService
     }
 
     /// <summary>
+    /// The newest <paramref name="count"/> warning and error lines of the last <paramref name="days"/> days, oldest
+    /// first, each led by its date (the file name carries it, the line does not). Pending lines are written out
+    /// first. Read-only; a missing or unreadable file is skipped.
+    /// </summary>
+    public IReadOnlyList<string> ReadRecentProblems(int count, int days = 3)
+    {
+        if (_sink is not null)
+            return [];
+
+        Flush();
+
+        var found = new List<string>();
+        var today = DateTime.Now.Date;
+        for (var day = today.AddDays(1 - days); day <= today; day = day.AddDays(1))
+        {
+            var prefix = day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            foreach (var line in ReadDayLines(day))
+            {
+                // "HH:mm:ss W text": the level letter sits right after the time.
+                if (TryParseTimestamp(line, day, out _) && line.Length > 10 && line[8] == ' ' && line[9] is 'W' or 'E' && line[10] == ' ')
+                    found.Add($"{prefix} {line}");
+            }
+        }
+
+        return found.Count > count ? found[^count..] : found;
+    }
+
+    /// <summary>
     /// Every line written on <paramref name="day"/>, oldest first: the archives that day's file was rotated
     /// into (a size rollover, or the daily sweep that zips every earlier day), then the plain file itself.
     /// </summary>

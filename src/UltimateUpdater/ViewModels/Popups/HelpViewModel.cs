@@ -73,8 +73,22 @@ public sealed partial class HelpViewModel : ObservableObject, IDisposable
 
     public string SaveDiagnosticsText => Loc["HelpSaveDiagnostics"];
 
-    /// <summary>The "report a problem" button: shown once the report exists.</summary>
-    public bool ReportProblemAvailable => false;
+    /// <summary>The "report a problem" button.</summary>
+    public bool ReportProblemAvailable => true;
+
+    /// <summary>Where the report text goes; replaced in tests, the real clipboard otherwise.</summary>
+    internal Action<string> ClipboardWriter { get; set; } = System.Windows.Clipboard.SetText;
+
+    /// <summary>Opens the new-issue page; replaced in tests, the default browser otherwise.</summary>
+    internal Action<string>? UrlOpener { get; set; }
+
+    /// <summary>True once the short report is on the clipboard: the line under the buttons asks to paste it into the issue.</summary>
+    [ObservableProperty]
+    private bool reportCopied;
+
+    /// <summary>True when the clipboard was held open by another process and the report could not be copied.</summary>
+    [ObservableProperty]
+    private bool reportCopyFailed;
 
     /// <summary>The "save diagnostics" button: shown once the diagnostics file exists.</summary>
     public bool SaveDiagnosticsAvailable => false;
@@ -87,6 +101,14 @@ public sealed partial class HelpViewModel : ObservableObject, IDisposable
     {
         foreach (var section in ShortcutSections)
             section.IsExpanded = section.Topic == topic;
+    }
+
+    [RelayCommand]
+    private void ReportProblem()
+    {
+        var outcome = ProblemReport.Report(ClipboardWriter, UrlOpener ?? (url => UriLauncher.LaunchDetached(url, _logging)));
+        ReportCopied = outcome == ProblemReportOutcome.Copied;
+        ReportCopyFailed = outcome == ProblemReportOutcome.CopyFailed;
     }
 
     [RelayCommand]

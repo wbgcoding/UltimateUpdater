@@ -3073,4 +3073,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Hilfe (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Ein kurzer Bericht liegt in der Zwischenablage. Füge ihn in die Meldung ein.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Der Bericht konnte nicht kopiert werden. Beschreibe das Problem in der Meldung mit eigenen Worten.</value>
+  </data>
 </root>

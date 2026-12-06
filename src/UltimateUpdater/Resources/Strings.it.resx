@@ -3073,4 +3073,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Guida (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Un breve rapporto è negli appunti. Incollalo nella segnalazione.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Impossibile copiare il rapporto. Descrivi il problema con parole tue nella segnalazione.</value>
+  </data>
 </root>

@@ -3073,4 +3073,10 @@ Esto no se puede deshacer.</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Ayuda (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Hay un informe breve en el portapapeles. Pégalo en la incidencia.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>No se pudo copiar el informe. Describe el problema con tus propias palabras en la incidencia.</value>
+  </data>
 </root>

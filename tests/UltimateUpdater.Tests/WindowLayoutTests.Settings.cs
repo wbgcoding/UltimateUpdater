@@ -12,6 +12,47 @@ namespace UltimateUpdater.Tests;
 
 public partial class WindowLayoutTests
 {
+    /// <summary>The About card carries the "report a problem" button beside the repository button, with its label in the app language, and no result line until it was used.</summary>
+    [Theory]
+    [InlineData("en")]
+    [InlineData("de")]
+    public void About_card_offers_the_problem_report_button(string language)
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var logging = new LoggingService();
+            var settings = new SettingsService(logging);
+            LocalizationService.Instance.Apply(language);
+
+            var viewModel = new SettingsViewModel(
+                settings, logging, new ThemeService(), new AutostartService(logging), ["winget"]);
+            var window = new SettingsWindow(viewModel);
+            ((Expander)window.FindName("AboutExpander")!).IsExpanded = true;
+
+            var root = (FrameworkElement)window.Content;
+            root.Measure(new Size(window.Width, window.Height));
+            root.Arrange(new Rect(0, 0, window.Width, window.Height));
+            root.UpdateLayout();
+
+            var button = window.FindName("AboutReportProblemButton") as FrameworkElement;
+            Assert.NotNull(button);
+            Assert.True(button!.ActualWidth > 0 && button.ActualHeight > 0, "the report button was never laid out");
+            Assert.Equal(LocalizationService.Instance["HelpReportProblem"], ((Wpf.Ui.Controls.Button)button).Content);
+            Assert.Equal(Visibility.Collapsed, ((FrameworkElement)window.FindName("AboutReportCopiedText")!).Visibility);
+
+            var bounds = button.TransformToAncestor(root).TransformBounds(new Rect(0, 0, button.ActualWidth, button.ActualHeight));
+            Assert.True(bounds.Right <= root.ActualWidth + 0.5, $"the report button reaches past the window: {bounds.Right} of {root.ActualWidth}");
+
+            viewModel.ReportCopied = true;
+            root.UpdateLayout();
+            Assert.Equal(Visibility.Visible, ((FrameworkElement)window.FindName("AboutReportCopiedText")!).Visibility);
+            Assert.Equal(LocalizationService.Instance["ReportProblemCopied"], ((TextBlock)window.FindName("AboutReportCopiedText")!).Text);
+
+            window.Close();
+            LocalizationService.Instance.Apply("de");
+        });
+    }
+
     /// <summary>
     /// The portable-mode note in the About card (AppPaths.IsPortable): every test process runs from a plain
     /// build output folder with no installer marker file, so this is the one mode actually renderable here;

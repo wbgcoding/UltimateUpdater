@@ -3073,4 +3073,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Yardım (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Kısa bir rapor panoda. Bunu bildirime yapıştır.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Rapor kopyalanamadı. Sorunu bildirimde kendi sözlerinle anlat.</value>
+  </data>
 </root>

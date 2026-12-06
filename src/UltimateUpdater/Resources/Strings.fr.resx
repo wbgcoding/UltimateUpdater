@@ -3073,4 +3073,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Aide (F1)</value>
   </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Un court rapport est dans le presse-papiers. Collez-le dans le ticket.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Impossible de copier le rapport. Décrivez le problème avec vos propres mots dans le ticket.</value>
+  </data>
 </root>
