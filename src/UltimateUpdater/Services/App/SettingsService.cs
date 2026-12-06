@@ -31,6 +31,7 @@ public sealed class SettingsService
     private readonly LoggingService _logging;
 
     public AppSettings Current { get; }
+    internal object CustomCleanupTasksLock { get; } = new();
 
     public SettingsService(LoggingService logging)
         : this(logging, Path.Combine(AppPaths.DataDirectory, "settings.json"))
@@ -135,7 +136,11 @@ public sealed class SettingsService
             Current.Snoozed.Clear();
             Current.PersistentFailures.Clear();
             Current.CleanupSelection.Clear();
-            Current.CleanupProfiles.Clear();
+            lock (CustomCleanupTasksLock)
+            {
+                Current.CleanupProfiles.Clear();
+                Current.CustomCleanupTasks.Clear();
+            }
             Current.CleanupLastProfileId = defaults.CleanupLastProfileId;
             Current.CleanupSelectionMigrated = defaults.CleanupSelectionMigrated;
             Current.CleanupPermanentlyExcludedPaths.Clear();
@@ -220,8 +225,12 @@ public sealed class SettingsService
     /// </summary>
     private (string Json, long Sequence) SerializeCurrentOnOwningThread()
     {
-        // The sequence number is taken with the snapshot, so it orders snapshots exactly.
-        (string, long) Snapshot() => (JsonSerializer.Serialize(Current, JsonOptions), Interlocked.Increment(ref _serializeSequence));
+        (string, long) Snapshot()
+        {
+            // Task deletion updates both the task list and profile selections in one snapshot.
+            lock (CustomCleanupTasksLock)
+                return (JsonSerializer.Serialize(Current, JsonOptions), Interlocked.Increment(ref _serializeSequence));
+        }
 
         var dispatcher = System.Windows.Application.Current?.Dispatcher;
         if (dispatcher is null || dispatcher.CheckAccess() || dispatcher.HasShutdownStarted)
@@ -370,9 +379,7 @@ public sealed class SettingsService
                 }
 
                 using var stream = File.OpenRead(_settingsPath);
-                var settings = Normalize(JsonSerializer.Deserialize<AppSettings>(stream, JsonOptions), _logging.Info);
-                DropUnknownSourceKeys(settings);
-                return settings;
+                return ReadSettings(stream);
             }
             // A lock held by a scanner, backup or sync tool is not a broken file: wait it out first.
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && attempt < LoadAttempts)
@@ -398,6 +405,13 @@ public sealed class SettingsService
                 return new AppSettings();
             }
         }
+    }
+
+    private AppSettings ReadSettings(Stream stream)
+    {
+        var settings = Normalize(JsonSerializer.Deserialize<AppSettings>(stream, JsonOptions), _logging.Info);
+        DropUnknownSourceKeys(settings);
+        return settings;
     }
 
     private const int LoadAttempts = 5;
@@ -473,6 +487,12 @@ public sealed class SettingsService
         // A null here would reach the cleanup dialog's constructor and every scan's ApplyPermanentExclusions.
         settings.CleanupSelection ??= defaults.CleanupSelection;
         NormalizeCleanupProfiles(settings, defaults);
+        settings.CustomCleanupTasks ??= [];
+        var taskIds = new HashSet<Guid>();
+        settings.CustomCleanupTasks.RemoveAll(task => task is null || task.Id == Guid.Empty ||
+            string.IsNullOrWhiteSpace(task.SourceFolder) || !taskIds.Add(task.Id));
+        foreach (var task in settings.CustomCleanupTasks)
+            task.Normalize();
         settings.CleanupPermanentlyExcludedPaths ??= defaults.CleanupPermanentlyExcludedPaths;
         settings.UninstallSuggestionsDismissed ??= defaults.UninstallSuggestionsDismissed;
 

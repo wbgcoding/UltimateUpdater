@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 
 namespace UltimateUpdater.Models.Settings;
 
@@ -52,6 +53,9 @@ public sealed class AppSettings
     /// <summary>The user's own cleanup profiles (named sets of ticked areas). The two built-in profiles are
     /// rules over the catalogue and are never stored here.</summary>
     public List<UltimateUpdater.Services.Cleanup.CleanupProfile> CleanupProfiles { get; set; } = [];
+
+    /// <summary>The user's custom cleanup tasks, addressed by their ids.</summary>
+    public List<CustomCleanupTask> CustomCleanupTasks { get; set; } = [];
 
     /// <summary>Id of the profile used last: a built-in id or a user profile's id. Falls back to Standard when it
     /// names a profile that no longer exists.</summary>
