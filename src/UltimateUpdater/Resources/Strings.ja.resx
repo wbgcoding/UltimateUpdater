@@ -2878,39 +2878,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerNoMatchHint" xml:space="preserve">
     <value>別の名前や発行元を試すか、検索を消去してすべて表示してください。</value>
   </data>
-  <data name="UninstallerSuggestTitle" xml:space="preserve">
-    <value>提案</value>
-  </data>
-  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
-    <value>2回インストールされています ({0})</value>
-  </data>
-  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
-    <value>{0}回インストールされています ({1})</value>
-  </data>
-  <data name="UninstallerSuggestEmpty" xml:space="preserve">
-    <value>ゲームファイルのないエントリ</value>
-  </data>
-  <data name="UninstallerSuggestUnused" xml:space="preserve">
-    <value>{0}から未使用</value>
-  </data>
-  <data name="UninstallerSuggestSelect" xml:space="preserve">
-    <value>選択</value>
-  </data>
-  <data name="UninstallerSuggestShow" xml:space="preserve">
-    <value>表示</value>
-  </data>
-  <data name="UninstallerSuggestDismiss" xml:space="preserve">
-    <value>非表示</value>
-  </data>
-  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
-    <value>{0}を選択</value>
-  </data>
-  <data name="UninstallerSuggestShowFor" xml:space="preserve">
-    <value>{0}を表示</value>
-  </data>
-  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
-    <value>{0}の提案を非表示にする</value>
-  </data>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>ゲーム: 削除するとインストールされたファイルが消えます。セーブデータは通常、クラウドまたはユーザー フォルダーに残ります。</value>
   </data>
@@ -3177,5 +3144,29 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
     <value>{1}に{0}件 (非表示)</value>
+  </data>
+  <data name="UninstallerFilterSuggested" xml:space="preserve">
+    <value>おすすめ ({0})</value>
+  </data>
+  <data name="UninstallerSuggestCleanups" xml:space="preserve">
+    <value>おすすめの整理</value>
+  </data>
+  <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
+    <value>同じプログラムが2つ ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindEmpty" xml:space="preserve">
+    <value>フォルダーが空 ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindUnused" xml:space="preserve">
+    <value>長期間未使用 ({0})</value>
+  </data>
+  <data name="UninstallerSuggestSelectKind" xml:space="preserve">
+    <value>この種類をすべてチェック</value>
+  </data>
+  <data name="UninstallerSuggestHideKind" xml:space="preserve">
+    <value>この種類を非表示</value>
+  </data>
+  <data name="UninstallerSuggestedNote" xml:space="preserve">
+    <value>おすすめのみ表示しています。どれも、もう必要ないかもしれないプログラムです。</value>
   </data>
 </root>

@@ -21,6 +21,8 @@ public partial class UninstallerWindow
         var menu = new ContextMenu { Style = (Style)FindResource("RowContextMenu") };
         var loc = _viewModel.Loc;
 
+        AddSuggestedEntries(menu);
+
         var risk = AddFilterSubmenu(menu, loc["UninstallerFilterRisk"]);
         AddRisk(risk, loc["CleanupRiskSafe"], CleanupRiskLevel.Safe);
         AddRisk(risk, loc["CleanupRiskConsidered"], CleanupRiskLevel.Considered);
@@ -51,6 +53,49 @@ public partial class UninstallerWindow
         menu.Items.Add(new MenuItem { Header = loc["UninstallerFilterClear"], Command = _viewModel.ClearFilterCommand });
         return menu;
     }
+
+    /// <summary>The "Suggested" filter, and under it the clean-ups by kind: tick every suggestion of a kind, or hide the kind for good.</summary>
+    private void AddSuggestedEntries(ContextMenu menu)
+    {
+        var loc = _viewModel.Loc;
+        var culture = CultureInfo.CurrentUICulture;
+        var kinds = _viewModel.SuggestionKinds;
+
+        // Stays reachable while it is on, even when the last suggestion was just hidden, so it can be switched off.
+        if (_viewModel.SuggestedCount > 0 || _viewModel.Filter.SuggestedOnly)
+        {
+            AddCheck(menu, string.Format(culture, loc["UninstallerFilterSuggested"], _viewModel.SuggestedCount), _viewModel.Filter.SuggestedOnly,
+                ticked => _viewModel.ApplyFilter(_viewModel.Filter with { SuggestedOnly = ticked }));
+        }
+
+        if (kinds.Count > 0)
+        {
+            var cleanups = AddFilterSubmenu(menu, loc["UninstallerSuggestCleanups"]);
+            foreach (var (kind, count) in kinds)
+            {
+                var label = string.Format(culture, loc[SuggestionKindKey(kind)], count);
+                var select = new MenuItem { Header = label, ToolTip = loc["UninstallerSuggestSelectKind"] };
+                select.Click += (_, _) => _viewModel.SelectSuggestionKind(kind);
+                cleanups.Items.Add(select);
+
+                var hide = new MenuItem { Header = loc["UninstallerSuggestHideKind"], ToolTip = label };
+                hide.Click += (_, _) => _viewModel.HideSuggestionKind(kind);
+                cleanups.Items.Add(hide);
+                if (kind != kinds[^1].Kind)
+                    cleanups.Items.Add(new Separator());
+            }
+        }
+
+        if (menu.Items.Count > 0)
+            menu.Items.Add(new Separator());
+    }
+
+    private static string SuggestionKindKey(UninstallSuggestionKind kind) => kind switch
+    {
+        UninstallSuggestionKind.DuplicateInstall => "UninstallerSuggestKindDuplicate",
+        UninstallSuggestionKind.EmptyEntry => "UninstallerSuggestKindEmpty",
+        _ => "UninstallerSuggestKindUnused",
+    };
 
     private MenuItem AddFilterSubmenu(ContextMenu menu, string title)
     {

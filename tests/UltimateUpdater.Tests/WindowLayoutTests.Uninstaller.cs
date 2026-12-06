@@ -142,6 +142,52 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
+    /// <summary>The "Suggested" filter on: the thin note under the toolbar shows and only the suggested rows are left.</summary>
+    [Theory]
+    [InlineData("de")]
+    [InlineData("en")]
+    public void Uninstaller_window_with_the_suggested_filter_renders(string language)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme("dark");
+
+            const string uninstall = @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\";
+            UninstallListing Launcher(string key, string location) =>
+                UninstallerViewModelTests.Listing("Apex Legends", size: 60L * 1024 * 1024 * 1024) with
+                {
+                    Entry = UninstallerViewModelTests.Listing("Apex Legends").Entry with { Key = uninstall + key, InstallLocation = location },
+                };
+
+            var listings = new List<UninstallListing>
+            {
+                Launcher("Steam App 7", @"D:\Steam\steamapps\common\Apex Legends"),
+                Launcher("{D7FBF176-1111-2222-3333-444455556666}", @"D:\EA Games\Apex Legends"),
+                UninstallerViewModelTests.Listing("Mozilla Firefox (x64 de)", size: 280L * 1024 * 1024, publisher: "Mozilla"),
+            };
+            var viewModel = new UninstallerViewModel(new StaticUninstallerBackend(listings), new LoggingService());
+            viewModel.LoadAsync().GetAwaiter().GetResult();
+            viewModel.SuggestionsReady.GetAwaiter().GetResult();
+            viewModel.ApplyFilter(viewModel.Filter with { SuggestedOnly = true });
+
+            var window = new UninstallerWindow(viewModel);
+            var content = (FrameworkElement)window.Content;
+            result = WpfHarness.RenderWindow(window, $"uninstaller-suggested-{language}", (int)window.Width, (int)window.Height);
+            AssertUninstallerLaidOut(content, window);
+
+            var note = FindByName<TextBlock>(content, "SuggestedNote");
+            Assert.NotNull(note);
+            Assert.Equal(Visibility.Visible, note.Visibility);
+            Assert.True(note.ActualHeight > 0, "the suggested note was not laid out");
+            Assert.Equal(["Apex Legends", "Apex Legends"], viewModel.ActiveSection.Rows.Select(row => row.Name));
+        });
+
+        AssertRendered(result);
+    }
+
     [Theory]
     [InlineData("de")]
     [InlineData("en")]

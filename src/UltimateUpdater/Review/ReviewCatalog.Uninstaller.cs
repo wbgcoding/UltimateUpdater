@@ -199,7 +199,7 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
-        Add(list, "uninstaller.suggestions", UninstallerArea, "Uninstaller with the suggestions card: a duplicate install, an entry without files and a large program unused for over a year", s =>
+        Add(list, "uninstaller.suggestions", UninstallerArea, "Uninstaller with the Suggested filter on: a duplicate install, an entry without files and a large program unused for over a year", s =>
         {
             IReadOnlyList<UninstallListing> listings =
             [
@@ -210,6 +210,7 @@ internal static partial class ReviewCatalog
                 listings,
                 showUnavailable: false,
                 (entries, _) => entries.Where(entry => entry.Name == "Old Game Collection").ToDictionary(entry => entry.Key, _ => DateTime.UtcNow.AddDays(-420)));
+            viewModel.ApplyFilter(viewModel.Filter with { SuggestedOnly = true });
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 

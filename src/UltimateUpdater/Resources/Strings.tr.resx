@@ -2878,39 +2878,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerNoMatchHint" xml:space="preserve">
     <value>Başka bir ad veya yayımcı deneyin ya da her şeyi yeniden görmek için aramayı temizleyin.</value>
   </data>
-  <data name="UninstallerSuggestTitle" xml:space="preserve">
-    <value>Öneriler</value>
-  </data>
-  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
-    <value>İki kez yüklenmiş ({0})</value>
-  </data>
-  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
-    <value>{0} kez yüklenmiş ({1})</value>
-  </data>
-  <data name="UninstallerSuggestEmpty" xml:space="preserve">
-    <value>Oyun dosyası olmayan kayıt</value>
-  </data>
-  <data name="UninstallerSuggestUnused" xml:space="preserve">
-    <value>{0} tarihinden beri kullanılmadı</value>
-  </data>
-  <data name="UninstallerSuggestSelect" xml:space="preserve">
-    <value>Seç</value>
-  </data>
-  <data name="UninstallerSuggestShow" xml:space="preserve">
-    <value>Göster</value>
-  </data>
-  <data name="UninstallerSuggestDismiss" xml:space="preserve">
-    <value>Gizle</value>
-  </data>
-  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
-    <value>{0} öğesini seç</value>
-  </data>
-  <data name="UninstallerSuggestShowFor" xml:space="preserve">
-    <value>{0} öğesini göster</value>
-  </data>
-  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
-    <value>{0} önerisini gizle</value>
-  </data>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Oyun: Kaldırmak yüklü dosyaları siler; kayıtlar genellikle bulutta veya kullanıcı klasörünüzde kalır.</value>
   </data>
@@ -3177,5 +3144,29 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
     <value>{1} içinde {0} (gizli)</value>
+  </data>
+  <data name="UninstallerFilterSuggested" xml:space="preserve">
+    <value>Önerilen ({0})</value>
+  </data>
+  <data name="UninstallerSuggestCleanups" xml:space="preserve">
+    <value>Önerilen temizlikler</value>
+  </data>
+  <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
+    <value>Program iki kez ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindEmpty" xml:space="preserve">
+    <value>Klasör boş ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindUnused" xml:space="preserve">
+    <value>Uzun süredir kullanılmıyor ({0})</value>
+  </data>
+  <data name="UninstallerSuggestSelectKind" xml:space="preserve">
+    <value>Bu türdekilerin hepsini işaretle</value>
+  </data>
+  <data name="UninstallerSuggestHideKind" xml:space="preserve">
+    <value>Bu türü gizle</value>
+  </data>
+  <data name="UninstallerSuggestedNote" xml:space="preserve">
+    <value>Yalnızca öneriler gösteriliyor. Her biri artık ihtiyacın olmayabilecek bir program.</value>
   </data>
 </root>

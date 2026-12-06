@@ -5,20 +5,21 @@ using static UltimateUpdater.Tests.UninstallerViewModelTests;
 
 namespace UltimateUpdater.Tests;
 
-/// <summary>The suggestions card of the uninstaller window: when it shows, what its buttons do and that a dismissal sticks.</summary>
+/// <summary>The suggestions of the uninstaller window: the "Suggested" filter, what the kind entries do and that a dismissal sticks.</summary>
 [Collection("UiLanguage")]
 public class UninstallerSuggestionsViewModelTests
 {
     private const long GB = 1024L * 1024 * 1024;
     private const string Uninstall = @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\";
 
-    private static UninstallListing Steam(string name, long size) =>
+    private static UninstallListing Steam(string name, long size, int appId = 7, bool emptyFolder = false) =>
         Listing(name, size: size) with
         {
             Entry = Listing(name, size: size).Entry with
             {
-                Key = Uninstall + "Steam App 7",
+                Key = Uninstall + "Steam App " + appId,
                 InstallLocation = $@"D:\Steam\steamapps\common\{name}",
+                InstallFolderEmpty = emptyFolder,
             },
         };
 
@@ -49,16 +50,18 @@ public class UninstallerSuggestionsViewModelTests
     }
 
     [Fact]
-    public async Task The_card_is_hidden_when_nothing_is_worth_a_suggestion()
+    public async Task Nothing_is_suggested_when_nothing_is_worth_it_and_the_entries_stay_out_of_the_menu()
     {
         var vm = await LoadAsync(null, Listing("Small", size: 10 * 1024 * 1024));
 
         Assert.False(vm.HasSuggestions);
+        Assert.Equal(0, vm.SuggestedCount);
         Assert.Empty(vm.Suggestions);
+        Assert.Empty(vm.SuggestionKinds);
     }
 
     [Fact]
-    public async Task A_duplicate_shows_without_any_usage_data_and_the_title_counts_the_lines()
+    public async Task A_duplicate_is_suggested_without_any_usage_data_and_the_count_counts_the_suggestions()
     {
         var vm = await LoadAsync(null, Steam("Apex Legends", 72 * GB), Ea("Apex Legends", 104 * GB));
 
@@ -66,9 +69,8 @@ public class UninstallerSuggestionsViewModelTests
         Assert.True(vm.HasSuggestions);
         Assert.True(line.IsShowAction);
         Assert.Equal(2, line.Rows.Count);
-        Assert.Equal("Suggestions (1)", vm.SuggestionsTitle);
-        Assert.Contains("Steam", line.ReasonText);
-        Assert.Contains("EA app", line.ReasonText);
+        Assert.Equal(1, vm.SuggestedCount);
+        Assert.Equal([(UninstallSuggestionKind.DuplicateInstall, 1)], vm.SuggestionKinds);
     }
 
     [Fact]
@@ -98,7 +100,7 @@ public class UninstallerSuggestionsViewModelTests
         var big = Listing("Old Editor", size: 2 * GB);
         var vm = await LoadAsync((_, _) => new Dictionary<string, DateTime> { [big.Entry.Key] = DateTime.UnixEpoch }, big);
 
-        vm.SelectSuggestionCommand.Execute(vm.Suggestions[0]);
+        vm.SelectSuggestion(vm.Suggestions[0]);
 
         Assert.True(vm.AllRows.Single().IsSelected);
     }
@@ -112,7 +114,7 @@ public class UninstallerSuggestionsViewModelTests
         IReadOnlyList<UninstallRowViewModel>? revealed = null;
         vm.RowsRevealRequested += rows => revealed = rows;
 
-        vm.SelectSuggestionCommand.Execute(vm.Suggestions[0]);
+        vm.SelectSuggestion(vm.Suggestions[0]);
 
         Assert.All(vm.AllRows, row => Assert.False(row.IsSelected));
         Assert.All(vm.AllRows, row => Assert.True(row.IsHighlighted));
@@ -125,7 +127,7 @@ public class UninstallerSuggestionsViewModelTests
     {
         var vm = await LoadAsync(null, Steam("Apex Legends", 72 * GB), Ea("Apex Legends", 104 * GB));
 
-        vm.DismissSuggestionCommand.Execute(vm.Suggestions[0]);
+        vm.DismissSuggestion(vm.Suggestions[0]);
 
         Assert.False(vm.HasSuggestions);
 
@@ -147,10 +149,82 @@ public class UninstallerSuggestionsViewModelTests
             vm.SetListings([Steam("Apex Legends", 72 * GB), Ea("Apex Legends", 104 * GB)]);
             await vm.SuggestionsReady;
 
-            vm.DismissSuggestionCommand.Execute(vm.Suggestions[0]);
+            vm.DismissSuggestion(vm.Suggestions[0]);
 
             Assert.Single(settings.Current.UninstallSuggestionsDismissed);
             Assert.StartsWith("dup:", settings.Current.UninstallSuggestionsDismissed[0]);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    private static async Task<UninstallerViewModel> MixedAsync()
+    {
+        var old = Listing("Old Editor", size: 2 * GB);
+        return await LoadAsync(
+            (_, _) => new Dictionary<string, DateTime> { [old.Entry.Key] = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc) },
+            Steam("Apex Legends", 72 * GB), Ea("Apex Legends", 104 * GB), Steam("Hollow", 0, appId: 9, emptyFolder: true), old, Listing("Plain", size: 5 * 1024 * 1024));
+    }
+
+    [Fact]
+    public async Task Suggested_filter_shows_only_suggested_rows()
+    {
+        var vm = await MixedAsync();
+        Assert.Equal(["Apex Legends", "Apex Legends", "Hollow", "Old Editor", "Plain"], vm.ActiveSection.Rows.Select(row => row.Name).Order().ToArray());
+        Assert.False(vm.ShowsSuggestedNote);
+
+        vm.ApplyFilter(vm.Filter with { SuggestedOnly = true });
+
+        Assert.Equal(["Apex Legends", "Apex Legends", "Hollow", "Old Editor"], vm.ActiveSection.Rows.Select(row => row.Name).Order().ToArray());
+        Assert.True(vm.ShowsSuggestedNote);
+        Assert.Equal(3, vm.SuggestedCount);
+
+        vm.ApplyFilter(vm.Filter with { SuggestedOnly = false });
+
+        Assert.Contains(vm.ActiveSection.Rows, row => row.Name == "Plain");
+        Assert.False(vm.ShowsSuggestedNote);
+    }
+
+    [Fact]
+    public async Task Ticking_all_of_one_kind_ticks_the_same_rows_the_card_did()
+    {
+        var vm = await MixedAsync();
+        var expected = vm.Suggestions
+            .Where(line => line.Suggestion.Kind == UninstallSuggestionKind.UnusedLarge)
+            .SelectMany(line => line.Rows).ToList();
+
+        vm.SelectSuggestionKind(UninstallSuggestionKind.UnusedLarge);
+
+        Assert.Equal(expected, vm.AllRows.Where(row => row.IsSelected).ToList());
+        Assert.Equal(["Old Editor"], vm.AllRows.Where(row => row.IsSelected).Select(row => row.Name));
+
+        // A duplicate is never ticked for the user: the kind only reveals and highlights both copies, as "Show" did.
+        vm.SelectSuggestionKind(UninstallSuggestionKind.DuplicateInstall);
+
+        Assert.Single(vm.AllRows, row => row.IsSelected);
+        Assert.Equal(2, vm.AllRows.Count(row => row.IsHighlighted));
+    }
+
+    [Fact]
+    public async Task Hiding_a_kind_stores_the_dismiss_keys()
+    {
+        var path = Path.Combine(Path.GetTempPath(), "uu-suggest-" + Guid.NewGuid().ToString("N") + ".json");
+        try
+        {
+            var settings = new SettingsService(new LoggingService(), path);
+            var vm = await MixedAsync();
+            vm.Settings = settings;
+            vm.SetListings(vm.AllRows.Select(row => row.Listing).ToList());
+            await vm.SuggestionsReady;
+
+            vm.HideSuggestionKind(UninstallSuggestionKind.EmptyEntry);
+
+            var key = Assert.Single(settings.Current.UninstallSuggestionsDismissed);
+            Assert.StartsWith("empty:", key);
+            Assert.DoesNotContain(vm.SuggestionKinds, entry => entry.Kind == UninstallSuggestionKind.EmptyEntry);
+            Assert.Equal(2, vm.SuggestedCount);
         }
         finally
         {

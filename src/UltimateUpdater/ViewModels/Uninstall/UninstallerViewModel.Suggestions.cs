@@ -1,14 +1,11 @@
-using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.ViewModels.Uninstall;
 
-/// <summary>The suggestions card: a few entries worth a look, worked out in the background once the list has loaded.</summary>
+/// <summary>The suggestions behind the "Suggested" filter: a few entries worth a look, worked out in the background once the list has loaded.</summary>
 public sealed partial class UninstallerViewModel
 {
-    /// <summary>How long a row shown by "Show" stays highlighted.</summary>
+    /// <summary>How long a row revealed for comparison stays highlighted.</summary>
     private static readonly TimeSpan HighlightTime = TimeSpan.FromSeconds(4);
 
     private readonly List<string> _dismissedLocal = [];
@@ -25,24 +22,29 @@ public sealed partial class UninstallerViewModel
     /// <summary>The clock the suggestion and date filters measure against.</summary>
     internal Func<DateTime> UtcNow { get; set; } = () => DateTime.UtcNow;
 
-    /// <summary>The lines of the card; empty hides it.</summary>
-    public ObservableCollection<UninstallSuggestionViewModel> Suggestions { get; } = [];
+    /// <summary>The current suggestions, each bound to the rows that exist now.</summary>
+    internal IReadOnlyList<UninstallSuggestionViewModel> Suggestions { get; private set; } = [];
 
-    public bool HasSuggestions => Suggestions.Count > 0;
+    public int SuggestedCount => Suggestions.Count;
 
-    /// <summary>The card shows on the programs tab, where its entries live.</summary>
-    public bool ShowsSuggestions => HasSuggestions && ActiveSection.Kind == UninstallSection.Programs;
+    public bool HasSuggestions => SuggestedCount > 0;
 
-    public string SuggestionsTitle => $"{Loc["UninstallerSuggestTitle"]} ({Suggestions.Count})";
+    /// <summary>How many suggestions each kind has now, in the order the menu lists them; kinds without one are left out.</summary>
+    internal IReadOnlyList<(UninstallSuggestionKind Kind, int Count)> SuggestionKinds =>
+        Enum.GetValues<UninstallSuggestionKind>()
+            .Select(kind => (Kind: kind, Count: Suggestions.Count(line => line.Suggestion.Kind == kind)))
+            .Where(entry => entry.Count > 0)
+            .ToList();
 
-    /// <summary>Whether the card shows its lines; the header stays either way.</summary>
-    [ObservableProperty]
-    private bool suggestionsExpanded = true;
+    /// <summary>The thin line under the toolbar that says why the list is short.</summary>
+    public bool ShowsSuggestedNote => Filter.SuggestedOnly;
+
+    public string SuggestedNoteText => Loc["UninstallerSuggestedNote"];
 
     /// <summary>Completes when the suggestions of the latest list load are on show; for tests.</summary>
     internal Task SuggestionsReady { get; private set; } = Task.CompletedTask;
 
-    /// <summary>Raised when "Show" or "Select" wants the window to scroll to rows (and, with the flag, flash them).</summary>
+    /// <summary>Raised when a suggestion action wants the window to scroll to rows.</summary>
     internal event Action<IReadOnlyList<UninstallRowViewModel>>? RowsRevealRequested;
 
     private List<string> DismissedKeys => Settings?.Current.UninstallSuggestionsDismissed ?? _dismissedLocal;
@@ -110,29 +112,30 @@ public sealed partial class UninstallerViewModel
         ShowSuggestions();
     }
 
-    /// <summary>Puts the suggestions on the card, each bound to the rows that exist now.</summary>
+    /// <summary>Binds the suggestions to the rows that exist now.</summary>
     private void ShowSuggestions()
     {
         var rows = new Dictionary<string, UninstallRowViewModel>(StringComparer.OrdinalIgnoreCase);
         foreach (var row in _all)
             rows.TryAdd(row.Entry.Key, row);
 
-        Suggestions.Clear();
+        var lines = new List<UninstallSuggestionViewModel>();
         foreach (var suggestion in _suggestions)
         {
             var concerned = suggestion.Entries.Select(copy => rows.GetValueOrDefault(copy.Key)).OfType<UninstallRowViewModel>().ToList();
             if (concerned.Count == suggestion.Entries.Count)
-                Suggestions.Add(new UninstallSuggestionViewModel(suggestion, concerned));
+                lines.Add(new UninstallSuggestionViewModel(suggestion, concerned));
         }
 
+        Suggestions = lines;
+        OnPropertyChanged(nameof(Suggestions));
+        OnPropertyChanged(nameof(SuggestedCount));
         OnPropertyChanged(nameof(HasSuggestions));
-        OnPropertyChanged(nameof(ShowsSuggestions));
-        OnPropertyChanged(nameof(SuggestionsTitle));
+        OnPropertyChanged(nameof(SuggestionKinds));
     }
 
-    /// <summary>"Select" ticks the row; "Show" (a duplicate, where the user must compare) only scrolls to the rows and highlights them.</summary>
-    [RelayCommand]
-    private void SelectSuggestion(UninstallSuggestionViewModel? line)
+    /// <summary>A program is ticked; a duplicate (where the user must compare) is only revealed and highlighted.</summary>
+    internal void SelectSuggestion(UninstallSuggestionViewModel? line)
     {
         if (line is null)
             return;
@@ -146,19 +149,52 @@ public sealed partial class UninstallerViewModel
         Reveal(line.Rows, highlight: line.IsShowAction);
     }
 
-    /// <summary>Hides the suggestion for good: its key goes to the settings and the card fills up with the next one.</summary>
-    [RelayCommand]
-    private void DismissSuggestion(UninstallSuggestionViewModel? line)
+    /// <summary>Does for every suggestion of a kind what <see cref="SelectSuggestion"/> does for one, then reveals all their rows at once.</summary>
+    internal void SelectSuggestionKind(UninstallSuggestionKind kind)
+    {
+        var lines = Suggestions.Where(line => line.Suggestion.Kind == kind).ToList();
+        if (lines.Count == 0)
+            return;
+
+        foreach (var line in lines.Where(line => !line.IsShowAction))
+        {
+            foreach (var row in line.Rows)
+                row.IsSelected = true;
+        }
+
+        Reveal(lines.SelectMany(line => line.Rows).ToList(), highlight: lines[0].IsShowAction);
+    }
+
+    /// <summary>Hides one suggestion for good: its key goes to the settings and the next one takes its place.</summary>
+    internal void DismissSuggestion(UninstallSuggestionViewModel? line)
     {
         if (line is null)
             return;
 
-        var keys = DismissedKeys;
-        if (!keys.Contains(line.Suggestion.DismissKey, StringComparer.OrdinalIgnoreCase))
-            keys.Add(line.Suggestion.DismissKey);
+        AddDismissKey(line);
+        Settings?.SaveDeferred();
+        RebuildSuggestions();
+    }
+
+    /// <summary>Hides every current suggestion of a kind for good, with the same keys a single dismissal stores.</summary>
+    internal void HideSuggestionKind(UninstallSuggestionKind kind)
+    {
+        var lines = Suggestions.Where(line => line.Suggestion.Kind == kind).ToList();
+        if (lines.Count == 0)
+            return;
+
+        foreach (var line in lines)
+            AddDismissKey(line);
 
         Settings?.SaveDeferred();
         RebuildSuggestions();
+    }
+
+    private void AddDismissKey(UninstallSuggestionViewModel line)
+    {
+        var keys = DismissedKeys;
+        if (!keys.Contains(line.Suggestion.DismissKey, StringComparer.OrdinalIgnoreCase))
+            keys.Add(line.Suggestion.DismissKey);
     }
 
     /// <summary>Switches to the tab of the first row (clearing a search that hides the rows), asks the window to scroll to them and flashes them when asked.</summary>
@@ -199,5 +235,5 @@ public sealed partial class UninstallerViewModel
         RowsRevealRequested?.Invoke(rows);
     }
 
-    private void RefreshSuggestionText() => ShowSuggestions();
+    private void RefreshSuggestionText() => OnPropertyChanged(nameof(SuggestedNoteText));
 }

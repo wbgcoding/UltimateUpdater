@@ -568,7 +568,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowSystemEntriesText));
         OnPropertyChanged(nameof(HeaderCheckState));
         OnPropertyChanged(nameof(CanUseHeaderCheck));
-        OnPropertyChanged(nameof(ShowsSuggestions));
+        OnPropertyChanged(nameof(ShowsSuggestedNote));
     }
 
     /// <summary>Tells every row whether another visible row has its name, so look-alike entries always show where they come from.</summary>
