@@ -160,4 +160,22 @@ public class UninstallRowViewModelTests
         Assert.Equal(["ms-settings:appsfeatures"], calls.Launched);
         Assert.True(UriLauncher.IsAllowedUri(calls.Launched[0]));
     }
+
+    [Fact]
+    public void Change_and_repair_are_offered_only_where_the_entry_allows_them()
+    {
+        const string Code = "{12345678-ABCD-4EF0-9A1B-0123456789AB}";
+        var calls = new Calls();
+        var plain = Row(Entry(), calls);
+        Assert.False(plain.HasModifyCommand);
+        Assert.False(plain.HasRepairCommand);
+
+        var modify = Row(Entry() with { ModifyPath = @"C:\Program Files\X\setup.exe /modify" }, calls);
+        Assert.True(modify.HasModifyCommand);
+        Assert.False(modify.HasRepairCommand);
+        Assert.False(Row(Entry() with { ModifyPath = @"C:\Program Files\X\setup.exe", NoModify = true }, calls).HasModifyCommand);
+
+        Assert.True(Row(Entry() with { MsiProductCode = Code }, calls).HasRepairCommand);
+        Assert.False(Row(Entry() with { MsiProductCode = Code, NoRepair = true }, calls).HasRepairCommand);
+    }
 }

@@ -280,6 +280,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         nameof(SourceLabel), nameof(FolderText), nameof(FolderPath), nameof(OriginText), nameof(HasOrigin),
         nameof(DetailText), nameof(HasDetail), nameof(ShowsMethodTag), nameof(RowTooltip), nameof(InfoText), nameof(HasInfo),
         nameof(HasFolder), nameof(UninstallCommandText), nameof(HasUninstallCommand), nameof(SearchWebUrl), nameof(ShowsOpenWindowsApps),
+        nameof(HasModifyCommand), nameof(HasRepairCommand),
     ];
 
     /// <summary>Re-reads every localized text after a language change.</summary>

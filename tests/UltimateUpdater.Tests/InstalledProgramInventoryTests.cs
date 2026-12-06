@@ -341,4 +341,40 @@ public class InstalledProgramInventoryTests
             Directory.Delete(dir, recursive: true);
         }
     }
+
+    [Fact]
+    public void Modify_and_repair_values_are_read()
+    {
+        var key = FakeUninstallRegistry.Hklm64 + @"\Mod";
+        var registry = new FakeUninstallRegistry()
+            .Program(FakeUninstallRegistry.Hklm64, "Mod", "Modifiable", "MsiExec.exe /X" + Msi)
+            .Set(key, "ModifyPath", "  \"C:\\Program Files\\Mod\\setup.exe\" /modify ")
+            .Set(key, "NoRepair", "1");
+
+        var entry = Assert.Single(Inventory(registry).ReadRegistryPrograms());
+
+        Assert.Equal("\"C:\\Program Files\\Mod\\setup.exe\" /modify", entry.ModifyPath);
+        Assert.False(entry.NoModify);
+        Assert.True(entry.NoRepair);
+        Assert.Equal(Msi, entry.MsiProductCode);
+    }
+
+    [Fact]
+    public void NoModify_one_removes_the_modify_offer()
+    {
+        var key = FakeUninstallRegistry.Hklm64 + @"\Fixed";
+        var registry = new FakeUninstallRegistry()
+            .Program(FakeUninstallRegistry.Hklm64, "Fixed", "Fixed Thing", @"C:\Program Files\Fixed\unins000.exe")
+            .Set(key, "ModifyPath", @"C:\Program Files\Fixed\setup.exe /modify")
+            .Set(key, "NoModify", "1");
+
+        var entry = Assert.Single(Inventory(registry).ReadRegistryPrograms());
+        Assert.True(entry.NoModify);
+        Assert.False(entry.NoRepair);
+
+        var plain = Assert.Single(Inventory(new FakeUninstallRegistry()
+            .Program(FakeUninstallRegistry.Hklm64, "Plain", "Plain Thing", @"C:\Program Files\P\unins000.exe")).ReadRegistryPrograms());
+        Assert.Equal(string.Empty, plain.ModifyPath);
+        Assert.False(plain.NoModify);
+    }
 }
