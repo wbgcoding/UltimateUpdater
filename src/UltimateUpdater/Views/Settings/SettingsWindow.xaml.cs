@@ -43,15 +43,10 @@ public partial class SettingsWindow : FluentWindow
         SettingsScroll.PreviewKeyDown += (_, _) => _navigationTarget = null;
         SettingsNav.Visibility = Width >= NavigationMinWidth ? Visibility.Visible : Visibility.Collapsed;
 
-        // The backup folder box commits on LostFocus, which Escape or a click on another window never
-        // raises; without this the typed folder would be dropped without a word.
-        Closing += (_, _) => CleanupBackupFolderBox.GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateSource();
+        // An edit the section has not committed yet (Escape or a click on another window raises no
+        // LostFocus) must not be dropped when the window closes.
+        Closing += (_, _) => CleanupSectionHost.CommitPendingEdits();
     }
-
-    /// <summary>Puts the box back to what the view model kept when it refused the typed folder (the binding
-    /// does not re-read a value the source changed while it was being set).</summary>
-    private void OnBackupFolderBoxLostFocus(object sender, RoutedEventArgs e) =>
-        ((FrameworkElement)sender).GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateTarget();
 
     /// <summary>Finds an element by name in the window or, failing that, inside one of the section controls
     /// of the page. Each section control has its own name scope, so the base lookup cannot see into them,
