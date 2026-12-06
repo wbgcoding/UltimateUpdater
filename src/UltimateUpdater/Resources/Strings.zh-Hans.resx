@@ -3193,4 +3193,25 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>在网络上搜索</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>复制列表</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>另存为 CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>复制或保存显示的程序</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>已复制 {0} 个程序。</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>已保存 {0} 个程序。</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>无法复制列表。</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>无法保存文件。</value>
+  </data>
 </root>

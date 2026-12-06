@@ -62,7 +62,7 @@ public partial class WindowLayoutTests
 
     private static void AssertUninstallerLaidOut(FrameworkElement content, UninstallerWindow window)
     {
-        foreach (var name in new[] { "UninstallButton", "SearchBox", "FilterButton", "SearchLeftoversButton", "RefreshButton" })
+        foreach (var name in new[] { "UninstallButton", "SearchBox", "FilterButton", "SearchLeftoversButton", "RefreshButton", "ListMenuButton" })
         {
             var element = FindByName<FrameworkElement>(content, name);
             Assert.NotNull(element);
@@ -79,7 +79,7 @@ public partial class WindowLayoutTests
         Assert.True(column >= search.MinWidth - 0.5, $"SearchBox gets {column:0} of its {search.MinWidth:0} px");
 
         // The search and the toolbar buttons sit side by side without touching.
-        var chips = new[] { "SearchBox", "FilterButton", "SearchLeftoversButton", "RefreshButton" }
+        var chips = new[] { "SearchBox", "FilterButton", "SearchLeftoversButton", "RefreshButton", "ListMenuButton" }
             .Select(name => FindByName<FrameworkElement>(content, name)!)
             .Select(element => (Left: element.TransformToAncestor(content).Transform(new Point(0, 0)).X, Right: element.TransformToAncestor(content).Transform(new Point(0, 0)).X + element.ActualWidth))
             .ToList();

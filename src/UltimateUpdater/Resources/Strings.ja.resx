@@ -3193,4 +3193,25 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Web で検索</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>一覧をコピー</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>CSV として保存</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>表示中のプログラムをコピーまたは保存</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} 個のプログラムをコピーしました。</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} 個のプログラムを保存しました。</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>一覧をコピーできませんでした。</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>ファイルを保存できませんでした。</value>
+  </data>
 </root>

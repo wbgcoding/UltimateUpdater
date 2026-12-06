@@ -16,6 +16,7 @@ public partial class UninstallerWindow
         WindowBackdropType = ThemeService.ActiveBackdrop;
         DataContext = viewModel;
         _viewModel = viewModel;
+        viewModel.PickCsvPath = PickCsvPath;
 
         SourceInitialized += (_, _) => RestoreWindowSize();
         Closing += OnWindowClosing;

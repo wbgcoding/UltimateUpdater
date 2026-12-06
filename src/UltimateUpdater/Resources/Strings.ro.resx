@@ -3193,4 +3193,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Caută pe web</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Copiază lista</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Salvează ca CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Copiază sau salvează programele afișate</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} programe copiate.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} programe salvate.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>Lista nu a putut fi copiată.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Fișierul nu a putut fi salvat.</value>
+  </data>
 </root>

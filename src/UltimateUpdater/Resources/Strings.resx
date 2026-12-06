@@ -3193,4 +3193,25 @@ Continue with admin rights?</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Search the web</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Copy list</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Save as CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Copy or save the programs shown</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} programs copied.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} programs saved.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>The list could not be copied.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>The file could not be saved.</value>
+  </data>
 </root>

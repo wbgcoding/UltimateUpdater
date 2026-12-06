@@ -3193,4 +3193,25 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Szukaj w sieci</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Kopiuj listę</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Zapisz jako CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Kopiuj lub zapisz wyświetlane programy</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>Skopiowano programy: {0}.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>Zapisano programy: {0}.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>Nie udało się skopiować listy.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Nie udało się zapisać pliku.</value>
+  </data>
 </root>

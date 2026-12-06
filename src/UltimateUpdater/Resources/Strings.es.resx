@@ -3193,4 +3193,25 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Buscar en la web</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Copiar lista</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Guardar como CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Copiar o guardar los programas mostrados</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} programas copiados.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} programas guardados.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>No se pudo copiar la lista.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el archivo.</value>
+  </data>
 </root>

@@ -3193,4 +3193,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Zoeken op het web</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Lijst kopiëren</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Opslaan als CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>De getoonde programma's kopiëren of opslaan</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} programma's gekopieerd.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} programma's opgeslagen.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>De lijst kon niet worden gekopieerd.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Het bestand kon niet worden opgeslagen.</value>
+  </data>
 </root>

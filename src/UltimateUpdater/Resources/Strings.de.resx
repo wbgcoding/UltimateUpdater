@@ -3193,4 +3193,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Im Web suchen</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Liste kopieren</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Als CSV speichern</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Gezeigte Programme kopieren oder speichern</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} Programme kopiert.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} Programme gespeichert.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>Die Liste ließ sich nicht kopieren.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Die Datei ließ sich nicht speichern.</value>
+  </data>
 </root>

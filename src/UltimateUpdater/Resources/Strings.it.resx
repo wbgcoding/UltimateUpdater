@@ -3193,4 +3193,25 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Cerca sul web</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Copia elenco</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Salva come CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Copia o salva i programmi mostrati</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} programmi copiati.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} programmi salvati.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>Impossibile copiare l'elenco.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Impossibile salvare il file.</value>
+  </data>
 </root>

@@ -3193,4 +3193,25 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Web'de ara</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Listeyi kopyala</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>CSV olarak kaydet</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Gösterilen programları kopyala veya kaydet</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} program kopyalandı.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} program kaydedildi.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>Liste kopyalanamadı.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Dosya kaydedilemedi.</value>
+  </data>
 </root>

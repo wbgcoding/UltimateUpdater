@@ -93,7 +93,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     public bool ShowsLoadingText => IsLoading && _all.Count == 0;
 
     /// <summary>The status line over the table while a read runs: the saved listing's age, or that the list is being read.</summary>
-    public string StatusText => !IsLoading ? string.Empty : HasPreviewNote ? PreviewNote : Loc["UninstallerLoading"];
+    public string StatusText => ListNote.Length > 0 ? ListNote : !IsLoading ? string.Empty : HasPreviewNote ? PreviewNote : Loc["UninstallerLoading"];
 
     public bool HasStatusText => StatusText.Length > 0;
 

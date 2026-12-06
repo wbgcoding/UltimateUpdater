@@ -3193,4 +3193,25 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerMenuSearchWeb" xml:space="preserve">
     <value>Pesquisar na web</value>
   </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Copiar lista</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Salvar como CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Copiar ou salvar os programas mostrados</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} programas copiados.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} programas salvos.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>Não foi possível copiar a lista.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Não foi possível salvar o arquivo.</value>
+  </data>
 </root>
