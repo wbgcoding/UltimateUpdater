@@ -20,6 +20,13 @@ internal static class AdminOnlyDirectory
         if (!DriverBackupStaging.PathExists(path))
             DriverBackupStaging.ParentSecurity(usersCanRead).CreateDirectory(path);
 
+        return IsTrustedExisting(path);
+    }
+
+    /// <summary>Checks without creating anything: the path is a real directory (no reparse point) owned by
+    /// Administrators or SYSTEM. For readers that must never make a folder.</summary>
+    internal static bool IsTrustedExisting(string path)
+    {
         try
         {
             var info = new DirectoryInfo(path);
@@ -36,6 +43,9 @@ internal static class AdminOnlyDirectory
             return false;
         }
     }
+
+    /// <summary><see cref="IsTrustedExisting"/> on every level in order; the first refused level stops it.</summary>
+    internal static bool VerifyAll(IEnumerable<string> levels) => levels.All(IsTrustedExisting);
 
     /// <summary>
     /// <see cref="Ensure"/> on every level in order (parent first). The first refused level stops it: nothing

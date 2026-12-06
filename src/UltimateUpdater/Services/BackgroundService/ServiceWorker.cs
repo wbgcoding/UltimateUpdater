@@ -7,7 +7,8 @@ using UltimateUpdater.Services.Platform;
 namespace UltimateUpdater.Services.BackgroundService;
 
 /// <summary>
-/// The "service-install" and "service-remove" jobs inside the elevated worker. Both carry an empty payload: the
+/// The "service-install" and "service-remove" jobs inside the elevated worker (and the hand-off of "service-config" to
+/// <see cref="ServiceConfigWorker"/>). Install and remove carry an empty payload: the
 /// service name, its image and its arguments are never taken from the app's side of the pipe. Install pins the
 /// worker's own exe, requires a trusted location under Program Files, and only then creates the service.
 /// </summary>
@@ -15,8 +16,9 @@ internal static class ServiceWorker
 {
     internal const string InstallKind = "service-install";
     internal const string RemoveKind = "service-remove";
+    internal const string ConfigKind = "service-config";
 
-    internal static bool IsServiceKind(string kind) => kind is InstallKind or RemoveKind;
+    internal static bool IsServiceKind(string kind) => kind is InstallKind or RemoveKind or ConfigKind;
 
     /// <param name="manager">Test seam; the real Service Control Manager by default.</param>
     /// <param name="programFilesRoot">Test seam; the Program Files known folder by default.</param>
@@ -24,6 +26,12 @@ internal static class ServiceWorker
         string kind, JsonElement payload, StreamWriter writer, string jobId, LoggingService logging,
         IServiceManager? manager = null, string? programFilesRoot = null) => Task.Run(() =>
     {
+        if (kind == ConfigKind)
+        {
+            ServiceConfigWorker.RunJob(payload, writer, jobId, logging);
+            return;
+        }
+
         manager ??= new ScmServiceManager();
         string? error;
         bool ok;

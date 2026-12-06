@@ -636,6 +636,12 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Non è stato possibile rimuovere il servizio in background. Resta attivo.</value>
   </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Le modifiche alle esecuzioni pianificate non sono ancora attive. Conferma la richiesta di Windows per applicarle.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Applica</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} è disponibile</value>
   </data>

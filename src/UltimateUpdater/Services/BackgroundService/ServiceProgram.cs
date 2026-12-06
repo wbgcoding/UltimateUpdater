@@ -45,7 +45,7 @@ internal static class ServiceProgram
             };
 
             scheduler = new ServiceScheduler(
-                new EmptyConfigSource(), new NoSessionLauncher(), new ServiceStateStore(folders, log), log);
+                new ServiceConfigStore(folders, log), new NoSessionLauncher(), new ServiceStateStore(folders, log), log);
         }
         else
         {
@@ -59,12 +59,7 @@ internal static class ServiceProgram
         return 0;
     }
 
-    // Stand-ins until the protected config reader and the session launcher exist.
-    private sealed class EmptyConfigSource : IServiceConfigSource
-    {
-        public IReadOnlyList<ServiceUserConfig> LoadAll() => [];
-    }
-
+    // Stand-in until the session launcher exists.
     private sealed class NoSessionLauncher : ISessionLauncher
     {
         public ServiceSession? FindSession(string sid) => null;

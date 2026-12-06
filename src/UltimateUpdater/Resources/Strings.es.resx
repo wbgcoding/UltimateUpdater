@@ -636,6 +636,12 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>No se pudo quitar el servicio en segundo plano. Sigue activado.</value>
   </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Los cambios en las ejecuciones programadas aún no están activos. Confirma el aviso de Windows para aplicarlos.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} está disponible</value>
   </data>

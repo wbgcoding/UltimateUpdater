@@ -616,6 +616,9 @@ public partial class MainViewModel
             pill.IsEnabled = IsSourceEnabled(sourceId);
 
         ResyncIgnoreState();
+
+        // Scheduled runs may have changed: the protected service config follows now, not on every click.
+        _settings.NotifyEditingFinished();
     }
 
     /// <summary>Re-syncs the rows' ignore and snooze marks to the possibly changed settings lists.</summary>

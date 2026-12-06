@@ -26,6 +26,7 @@ public partial class App : Application
     private AutomationScheduler? _scheduler;
     private AutomationTaskSync? _taskSync;
     private ServiceSetup? _serviceSetup;
+    private ServiceConfigWriter? _serviceConfigWriter;
     private ElevatedHost? _elevated;
     private BusySignal? _busySignal;
     private ExitRequestListener? _exitRequests;
@@ -465,7 +466,16 @@ public partial class App : Application
         settings.SaveRequested += sync.RequestSync;
 
         // The service is set up (after a question) once a plan needs it, and the task sync follows its outcome.
-        var serviceSetup = _serviceSetup = new ServiceSetup(settings, _elevated, logging, sync.RequestSync);
+        // The protected config the service acts on follows the settings once the user is done editing, never at start.
+        var configWriter = _serviceConfigWriter = new ServiceConfigWriter(
+            settings, _elevated, logging, () => ServiceAvailability.Current(settings.Current.Automation).Route == BackgroundRoute.Service);
+        settings.EditingFinished += () => _ = Background.Run(configWriter.PushIfChangedAsync(), logging, "service config push");
+
+        var serviceSetup = _serviceSetup = new ServiceSetup(settings, _elevated, logging, () =>
+        {
+            sync.RequestSync();
+            _ = Background.Run(configWriter.PushIfChangedAsync(), logging, "service config push");
+        });
         settings.SaveRequested += () => _ = Background.Run(serviceSetup.EvaluateAsync(), logging, "background service setup");
         settings.WasReset += () => _ = Background.Run(sync.RemoveAllAsync(), logging, "background task removal");
         _ = Background.Run(sync.SyncAsync(), logging, "background task sync");

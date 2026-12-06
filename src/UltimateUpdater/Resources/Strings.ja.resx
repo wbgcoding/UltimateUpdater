@@ -636,6 +636,12 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>バックグラウンドサービスを削除できませんでした。オンのままです。</value>
   </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>予定された実行への変更はまだ有効になっていません。Windows の確認を承認すると適用されます。</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>適用</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} が利用可能です</value>
   </data>

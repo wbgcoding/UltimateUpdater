@@ -636,6 +636,12 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>The background service could not be removed. It stays on.</value>
   </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Changes to scheduled runs are not active yet. Confirm the Windows prompt to apply them.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} is available</value>
   </data>

@@ -636,6 +636,12 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Serviciul din fundal nu a putut fi eliminat. Rămâne activat.</value>
   </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Modificările rulărilor programate nu sunt încă active. Confirmă solicitarea Windows pentru a le aplica.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Aplică</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} este disponibil</value>
   </data>

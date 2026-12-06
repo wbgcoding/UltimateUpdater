@@ -636,6 +636,12 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>无法移除后台服务。它保持开启。</value>
   </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>对计划运行的更改尚未生效。请确认 Windows 提示以应用更改。</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>应用</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} 可用</value>
   </data>

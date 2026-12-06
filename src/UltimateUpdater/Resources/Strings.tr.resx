@@ -636,6 +636,12 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Arka plan hizmeti kaldırılamadı. Açık kalır.</value>
   </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Zamanlanmış çalıştırmalardaki değişiklikler henüz etkin değil. Uygulamak için Windows isteğini onayla.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} kullanılabilir</value>
   </data>

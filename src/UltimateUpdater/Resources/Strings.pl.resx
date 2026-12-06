@@ -636,6 +636,12 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Nie udało się usunąć usługi w tle. Pozostaje włączona.</value>
   </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Zmiany w zaplanowanych uruchomieniach nie są jeszcze aktywne. Potwierdź monit systemu Windows, aby je zastosować.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Zastosuj</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>Dostępne: {0} {1}</value>
   </data>

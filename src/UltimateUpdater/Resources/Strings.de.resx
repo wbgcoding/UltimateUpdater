@@ -636,6 +636,12 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Der Hintergrunddienst ließ sich nicht entfernen. Er bleibt eingeschaltet.</value>
   </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Änderungen an geplanten Läufen sind noch nicht aktiv. Bestätige die Windows-Abfrage, um sie zu übernehmen.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Übernehmen</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} ist verfügbar</value>
   </data>
