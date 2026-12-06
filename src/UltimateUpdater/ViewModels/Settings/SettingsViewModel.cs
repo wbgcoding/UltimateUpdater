@@ -109,9 +109,6 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private bool useSystemAccent;
 
-    /// <summary>The two named themes carry their own colour, so the choice has no effect there.</summary>
-    public bool CanChooseAccent => SelectedTheme is not ("hacker" or "neon");
-
     [ObservableProperty]
     private string selectedLanguage;
 
@@ -618,7 +615,6 @@ public partial class SettingsViewModel : ObservableObject
     {
         Apply(s => s.Ui.Theme = value);
         _themeService.Apply(value);
-        OnPropertyChanged(nameof(CanChooseAccent));
     }
 
     partial void OnUseSystemAccentChanged(bool value)

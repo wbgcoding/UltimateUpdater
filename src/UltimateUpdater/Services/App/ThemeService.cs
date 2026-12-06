@@ -9,8 +9,7 @@ namespace UltimateUpdater.Services.App;
 
 /// <summary>
 /// Wraps WPF-UI theming so view models never need a Window reference. "system" follows the OS light/dark
-/// setting live; an explicit choice detaches from it. The "hacker" (green) and "neon" (violet) themes keep
-/// the Fluent dark base and only swap the accent colour. Windows high contrast overrides all of them (see
+/// setting live; an explicit choice detaches from it. Windows high contrast overrides all of them (see
 /// <see cref="ApplyHighContrastSurfaceOverrides"/>).
 /// </summary>
 public sealed class ThemeService
@@ -66,13 +65,6 @@ public sealed class ThemeService
     /// </summary>
     public event Action? ThemeChanged;
 
-    /// <summary>
-    /// The two named themes are the Fluent dark base with their own accent. The green is a shade deeper so it
-    /// reads as a colour rather than a highlighter, and the violet a shade richer.
-    /// </summary>
-    private static readonly Color HackerAccent = Color.FromRgb(0x19, 0xC0, 0x5C);
-    private static readonly Color NeonAccent = Color.FromRgb(0x96, 0x5A, 0xFF);
-
     /// <summary>The Windows default blue: the accent of the light, dark and system themes on every PC
     /// unless the user opts into the Windows accent.</summary>
     internal static readonly Color DefaultAccent = Color.FromRgb(0x00, 0x78, 0xD4);
@@ -80,20 +72,9 @@ public sealed class ThemeService
     private bool _useSystemAccent;
 
     /// <summary>Which accent a theme paints with: the fixed colour, or null for "the one Windows supplies"
-    /// (high contrast, or the user's opt-in on the light, dark and system themes). The named themes keep
-    /// their own colour whatever the setting says.</summary>
-    internal static Color? ResolveAccent(string theme, bool useSystemAccent, bool highContrast)
-    {
-        if (highContrast)
-            return null;
-
-        return theme switch
-        {
-            "hacker" => HackerAccent,
-            "neon" => NeonAccent,
-            _ => useSystemAccent ? null : DefaultAccent,
-        };
-    }
+    /// (high contrast, or the user's opt-in).</summary>
+    internal static Color? ResolveAccent(bool useSystemAccent, bool highContrast) =>
+        highContrast || useSystemAccent ? null : DefaultAccent;
 
     /// <summary>Switches between the app's own blue and the Windows accent; repaints at once.</summary>
     public void SetUseSystemAccent(bool value)
@@ -423,7 +404,7 @@ public sealed class ThemeService
         return _windows.Concat(open).Distinct();
     }
 
-    private static bool IsSystem(string theme) => theme is not ("light" or "dark" or "hacker" or "neon");
+    private static bool IsSystem(string theme) => theme is not ("light" or "dark");
 
     /// <summary>The OS settings broadcast matters for the "system" theme (light/dark) and for any
     /// light/dark choice that follows the Windows accent.</summary>
@@ -437,13 +418,13 @@ public sealed class ThemeService
         var applicationTheme = theme switch
         {
             "light" => ApplicationTheme.Light,
-            "dark" or "hacker" or "neon" => ApplicationTheme.Dark,
+            "dark" => ApplicationTheme.Dark,
             _ => ResolveSystemTheme(),
         };
 
         // Read once: accent and surfaces must be decided for the same mode.
         var highContrast = SystemParameters.HighContrast;
-        var accent = ResolveAccent(theme, _useSystemAccent, highContrast);
+        var accent = ResolveAccent(_useSystemAccent, highContrast);
 
         // High contrast overrides theme and accent alike: none of this app's own colour choices may compete with
         // a scheme the user turned on because the system's choices are the ones they can read.

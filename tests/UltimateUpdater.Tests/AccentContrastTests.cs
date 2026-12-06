@@ -12,12 +12,10 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 public class AccentContrastTests
 {
-    /// <summary>The Windows default blue, the app's own icon blue, and both named themes.</summary>
+    /// <summary>The Windows default blue and the app's own icon blue.</summary>
     [Theory]
     [InlineData(0x00, 0x78, 0xD4)]   // Windows default accent
     [InlineData(0x3D, 0x9E, 0xF0)]   // the app icon's lighter blue
-    [InlineData(0x19, 0xC0, 0x5C)]   // "hacker" green
-    [InlineData(0x96, 0x5A, 0xFF)]   // "neon" violet
     public void The_label_on_an_accent_fill_is_readable_and_not_black(byte r, byte g, byte b)
     {
         var palette = AccentPalette.For(Color.FromRgb(r, g, b));

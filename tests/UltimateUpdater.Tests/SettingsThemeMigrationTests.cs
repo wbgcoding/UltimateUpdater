@@ -14,16 +14,19 @@ public sealed class SettingsThemeMigrationTests : IDisposable
     }
 
     [Theory]
+    [InlineData("hacker")]
+    [InlineData("Hacker")]
+    [InlineData("neon")]
     [InlineData("aipurple")]
     [InlineData("AIPurple")]
-    public void The_renamed_violet_theme_id_maps_to_its_new_name(string stored) =>
-        Assert.Equal("neon", Load($"{{\"ui\":{{\"theme\":\"{stored}\"}}}}").Current.Ui.Theme);
+    public void Retired_themes_migrate_to_dark(string stored) =>
+        Assert.Equal("dark", Load($"{{\"ui\":{{\"theme\":\"{stored}\"}}}}").Current.Ui.Theme);
 
     [Theory]
+    [InlineData("system")]
     [InlineData("dark")]
     [InlineData("light")]
-    [InlineData("neon")]
-    public void Any_other_theme_id_is_left_as_stored(string stored) =>
+    public void Light_dark_system_are_kept(string stored) =>
         Assert.Equal(stored, Load($"{{\"ui\":{{\"theme\":\"{stored}\"}}}}").Current.Ui.Theme);
 
     [Fact]
@@ -43,7 +46,7 @@ public sealed class SettingsThemeMigrationTests : IDisposable
         service.Save();
 
         var written = File.ReadAllText(Path.Combine(_dir, "settings.json"));
-        Assert.Contains("\"neon\"", written);
+        Assert.Contains("\"dark\"", written);
         Assert.DoesNotContain("aipurple", written, StringComparison.OrdinalIgnoreCase);
     }
 

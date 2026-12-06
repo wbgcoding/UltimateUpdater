@@ -871,12 +871,6 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="SubListCountOne" xml:space="preserve">
     <value>{0} update pending</value>
   </data>
-  <data name="ThemeOptionHacker" xml:space="preserve">
-    <value>Hacker</value>
-  </data>
-  <data name="ThemeOptionNeon" xml:space="preserve">
-    <value>Neon</value>
-  </data>
   <data name="SettingsResetGroup" xml:space="preserve">
     <value>Reset</value>
   </data>

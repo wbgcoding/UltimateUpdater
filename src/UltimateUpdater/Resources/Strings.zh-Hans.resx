@@ -871,12 +871,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SubListCountOne" xml:space="preserve">
     <value>有 {0} 个更新待处理</value>
   </data>
-  <data name="ThemeOptionHacker" xml:space="preserve">
-    <value>极客</value>
-  </data>
-  <data name="ThemeOptionNeon" xml:space="preserve">
-    <value>霓虹</value>
-  </data>
   <data name="SettingsResetGroup" xml:space="preserve">
     <value>重置</value>
   </data>

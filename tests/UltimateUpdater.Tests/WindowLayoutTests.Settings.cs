@@ -430,7 +430,7 @@ public partial class WindowLayoutTests
             viewModel.LogRetentionDays = Widest(viewModel.LogRetentionOptions, o => o.Display, o => o.Days);
             viewModel.HistoryRetentionDays = Widest(viewModel.HistoryRetentionOptions, o => o.Display, o => o.Days);
 
-            var themeTags = new[] { "system", "light", "dark", "hacker", "neon" };
+            var themeTags = new[] { "system", "light", "dark" };
             viewModel.SelectedTheme = Widest(themeTags, tag => viewModel.Loc[$"ThemeOption{Cap(tag)}"], tag => tag);
 
             // Both collapsible cards opened, or the log-retention/history-retention/interval combos

@@ -15,38 +15,19 @@ public class SystemAccentTests
     private static readonly Color WindowsBlue = Color.FromRgb(0x00, 0x78, 0xD4);
 
     [Theory]
-    [InlineData("system", false, false, true)]
-    [InlineData("light", false, false, true)]
-    [InlineData("dark", false, false, true)]
-    [InlineData("system", true, false, false)]
-    [InlineData("light", true, false, false)]
-    [InlineData("dark", true, false, false)]
-    [InlineData("system", false, true, false)]
-    [InlineData("dark", false, true, false)]
-    [InlineData("light", true, true, false)]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    [InlineData(true, true, false)]
     public void Light_dark_and_system_use_the_fixed_blue_unless_windows_accent_or_high_contrast(
-        string theme, bool useSystemAccent, bool highContrast, bool expectBlue)
+        bool useSystemAccent, bool highContrast, bool expectBlue)
     {
-        var accent = ThemeService.ResolveAccent(theme, useSystemAccent, highContrast);
+        var accent = ThemeService.ResolveAccent(useSystemAccent, highContrast);
 
         if (expectBlue)
             Assert.Equal(WindowsBlue, accent);
         else
             Assert.Null(accent);
-    }
-
-    [Theory]
-    [InlineData("hacker", false)]
-    [InlineData("hacker", true)]
-    [InlineData("neon", false)]
-    [InlineData("neon", true)]
-    public void The_named_themes_keep_their_own_accent_whatever_the_setting_says(string theme, bool useSystemAccent)
-    {
-        var accent = ThemeService.ResolveAccent(theme, useSystemAccent, highContrast: false);
-
-        Assert.NotNull(accent);
-        Assert.NotEqual(WindowsBlue, accent);
-        Assert.Null(ThemeService.ResolveAccent(theme, useSystemAccent, highContrast: true));
     }
 
     [Fact]
@@ -79,24 +60,6 @@ public class SystemAccentTests
         settings.Current.Ui.UseSystemAccent = false;
         viewModel.ReloadFromSettings();
         Assert.False(viewModel.UseSystemAccent);
-    }
-
-    [Theory]
-    [InlineData("system", true)]
-    [InlineData("light", true)]
-    [InlineData("dark", true)]
-    [InlineData("hacker", false)]
-    [InlineData("neon", false)]
-    public void The_switch_is_only_available_where_the_accent_can_change(string theme, bool expected)
-    {
-        var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-accent-").FullName, "settings.json");
-        var viewModel = new SettingsViewModel(
-            new SettingsService(logging, path), logging, new ThemeService(), new AutostartService(logging));
-
-        viewModel.SelectedTheme = theme;
-
-        Assert.Equal(expected, viewModel.CanChooseAccent);
     }
 
     [Theory]
@@ -142,9 +105,6 @@ public class SystemAccentTests
             viewModel.UseSystemAccent = true;
             Assert.Equal(true, toggle.IsChecked);
             Assert.Equal("Windows-Akzentfarbe verwenden", LocalizationService.Instance["ThemeSystemAccent"]);
-
-            viewModel.SelectedTheme = "hacker";
-            Assert.False(toggle.IsEnabled);
         });
 
         Assert.NotNull(result);

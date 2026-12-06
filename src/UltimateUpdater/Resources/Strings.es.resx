@@ -871,12 +871,6 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="SubListCountOne" xml:space="preserve">
     <value>{0} actualización pendiente</value>
   </data>
-  <data name="ThemeOptionHacker" xml:space="preserve">
-    <value>Hacker</value>
-  </data>
-  <data name="ThemeOptionNeon" xml:space="preserve">
-    <value>Neón</value>
-  </data>
   <data name="SettingsResetGroup" xml:space="preserve">
     <value>Restablecer</value>
   </data>

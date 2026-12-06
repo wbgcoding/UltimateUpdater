@@ -1083,10 +1083,6 @@
                                 <ComboBoxItem Tag="system" Content="{Binding Loc[ThemeOptionSystem]}"/>
                                 <ComboBoxItem Tag="light" Content="{Binding Loc[ThemeOptionLight]}"/>
                                 <ComboBoxItem Tag="dark" Content="{Binding Loc[ThemeOptionDark]}"/>
-                                <!-- Two accented dark themes: a neon-green "hacker" and a
-                                     violet "AI enthusiast". Same Fluent dark base, different accent. -->
-                                <ComboBoxItem Tag="hacker" Content="{Binding Loc[ThemeOptionHacker]}"/>
-                                <ComboBoxItem Tag="neon" Content="{Binding Loc[ThemeOptionNeon]}"/>
                             </ComboBox>
                         </Grid>
 
@@ -1108,7 +1104,7 @@
                                 </WrapPanel>
                             </StackPanel>
                             <ui:ToggleSwitch x:Name="SystemAccentToggle" Grid.Column="2" VerticalAlignment="Center"
-                                             IsChecked="{Binding UseSystemAccent}" IsEnabled="{Binding CanChooseAccent}"
+                                             IsChecked="{Binding UseSystemAccent}"
                                              AutomationProperties.Name="{Binding Loc[ThemeSystemAccent]}"/>
                         </Grid>
 

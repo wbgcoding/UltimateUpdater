@@ -871,12 +871,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="SubListCountOne" xml:space="preserve">
     <value>Oczekująca aktualizacja: {0}</value>
   </data>
-  <data name="ThemeOptionHacker" xml:space="preserve">
-    <value>Haker</value>
-  </data>
-  <data name="ThemeOptionNeon" xml:space="preserve">
-    <value>Neon</value>
-  </data>
   <data name="SettingsResetGroup" xml:space="preserve">
     <value>Resetowanie</value>
   </data>

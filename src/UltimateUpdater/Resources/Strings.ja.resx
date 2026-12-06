@@ -871,12 +871,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SubListCountOne" xml:space="preserve">
     <value>{0} 件の更新が保留中</value>
   </data>
-  <data name="ThemeOptionHacker" xml:space="preserve">
-    <value>ハッカー</value>
-  </data>
-  <data name="ThemeOptionNeon" xml:space="preserve">
-    <value>ネオン</value>
-  </data>
   <data name="SettingsResetGroup" xml:space="preserve">
     <value>リセット</value>
   </data>

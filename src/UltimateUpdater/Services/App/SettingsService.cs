@@ -338,7 +338,7 @@ public sealed class SettingsService
                 }
 
                 using var stream = File.OpenRead(_settingsPath);
-                var settings = Normalize(JsonSerializer.Deserialize<AppSettings>(stream, JsonOptions));
+                var settings = Normalize(JsonSerializer.Deserialize<AppSettings>(stream, JsonOptions), _logging.Info);
                 DropUnknownSourceKeys(settings);
                 return settings;
             }
@@ -412,7 +412,7 @@ public sealed class SettingsService
     /// initialisers only run for members the JSON never mentions. Every section and collection is put back
     /// to its default here, so nothing downstream has to null-check.
     /// </summary>
-    private static AppSettings Normalize(AppSettings? settings)
+    private static AppSettings Normalize(AppSettings? settings, Action<string>? log = null)
     {
         var defaults = new AppSettings();
         if (settings is null)
@@ -457,10 +457,16 @@ public sealed class SettingsService
             table.PinnedColumns ??= [];
         }
 
-        // The violet theme id "aipurple" is a legacy name; without this a stored old id matches nothing and the
-        // user silently lands on the system theme.
-        if (string.Equals(settings.Ui.Theme, "aipurple", StringComparison.OrdinalIgnoreCase))
-            settings.Ui.Theme = "neon";
+        // The named themes are retired: a stored one would match no theme and silently land on the system theme.
+        // They were dark-based, so the migration keeps the look.
+        if (settings.Ui.Theme is { } stored
+            && (stored.Equals("hacker", StringComparison.OrdinalIgnoreCase)
+                || stored.Equals("neon", StringComparison.OrdinalIgnoreCase)
+                || stored.Equals("aipurple", StringComparison.OrdinalIgnoreCase)))
+        {
+            log?.Invoke($"Settings: retired theme {stored} mapped to dark");
+            settings.Ui.Theme = "dark";
+        }
 
         // A null or blank folder would make every registry backup refuse as "outside the user profile".
         if (string.IsNullOrWhiteSpace(settings.RegistryCleanup.BackupFolder))
