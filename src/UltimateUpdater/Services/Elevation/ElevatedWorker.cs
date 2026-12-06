@@ -25,6 +25,10 @@ public sealed class ElevatedJob
     /// </summary>
     public bool Exclusive { get; set; } = true;
 
+    /// <summary>The job belongs to a run the app started by itself: its child processes start below normal
+    /// priority in efficiency mode. Only lowers priority; the worker never grants anything because of it.</summary>
+    public bool Background { get; set; }
+
     public JsonElement Payload { get; set; }
 }
 
@@ -377,6 +381,10 @@ public static partial class ElevatedWorker
         var held = false;
         IAsyncDisposable? slots = null;
         JobLog.Value = new ConcurrentQueue<string>();
+
+        // The scope only flows with this job's async work (the handlers await, so the thread-mode background
+        // scope, which must end on its own thread, cannot wrap them). It reaches every child the job starts.
+        using var backgroundScope = job.Background ? BackgroundScope.Enter() : null;
 
         try
         {

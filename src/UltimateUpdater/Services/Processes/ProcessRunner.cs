@@ -196,7 +196,9 @@ public static class ProcessRunner
         // Owns the child, and with killOnTimeout false its own pump token source too: both outlive this call
         // when the tool is left running. Not linked to the caller's token, or a cancel would stop the readers
         // while the tool still writes.
-        var process = ChildFactoryForTest.Value?.Invoke() ?? StartChild(executable, startInfo, ScanScope.IsActive, pseudoConsole, waitForTree);
+        var (lowPriority, efficiency) = LaunchPriority();
+        var process = ChildFactoryForTest.Value?.Invoke()
+            ?? StartChild(executable, startInfo, lowPriority, pseudoConsole, waitForTree, efficiency);
         using var lease = new ChildLease(process, killOnTimeout ? null : new CancellationTokenSource());
         var pumpCts = lease.PumpCts ?? timeoutCts;
 
@@ -1248,13 +1250,13 @@ public static class ProcessRunner
     /// </summary>
     private static IChildProcess StartChild(
         ResolvedExecutable executable, ProcessStartInfo startInfo, bool lowPriority, bool pseudoConsole = false,
-        bool inJob = false)
+        bool inJob = false, bool efficiency = false)
     {
         if (pseudoConsole)
         {
             try
             {
-                return StartSuspended(executable, startInfo, lowPriority, pseudoConsole: true);
+                return StartSuspended(executable, startInfo, lowPriority, pseudoConsole: true, efficiency);
             }
             catch (Exception ex) when (ex is not UntrustedToolException)
             {
@@ -1266,7 +1268,7 @@ public static class ProcessRunner
 
         // The job is what tells a wait for the whole tree when it is over; only the suspended launch has one.
         if (executable.AliasPin is not null || inJob)
-            return StartSuspended(executable, startInfo, lowPriority, pseudoConsole: false);
+            return StartSuspended(executable, startInfo, lowPriority, pseudoConsole: false, efficiency);
 
         var process = new Process { StartInfo = startInfo };
         try
@@ -1296,17 +1298,37 @@ public static class ProcessRunner
             }
         }
 
+        if (efficiency)
+        {
+            // Efficiency mode (EcoQoS) for background work; a refusal is logged once and never fails the run.
+            try
+            {
+                _ = ProcessPowerThrottling.TryEnable(process.SafeHandle, null);
+            }
+            catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+            {
+            }
+        }
+
         return new ManagedChildProcess(process);
     }
+
+    /// <summary>
+    /// What a launch started right now should get: a scan the user clicked and every background run lower the
+    /// priority; only work the app starts by itself (<see cref="BackgroundScope"/>) also gets efficiency mode.
+    /// </summary>
+    internal static (bool LowPriority, bool Efficiency) LaunchPriority() =>
+        (ScanScope.IsActive || BackgroundScope.IsActive, BackgroundScope.IsActive);
 
     /// <summary>The start through <see cref="SuspendedChildProcess"/>. For the verified alias the image the
     /// system maps is checked against the pinned target; any other executable was resolved and pinned by the
     /// caller already, so only the alias carries that check.</summary>
     private static IChildProcess StartSuspended(
-        ResolvedExecutable executable, ProcessStartInfo startInfo, bool lowPriority, bool pseudoConsole)
+        ResolvedExecutable executable, ProcessStartInfo startInfo, bool lowPriority, bool pseudoConsole,
+        bool efficiency)
     {
         if (executable.AliasPin is null)
-            return SuspendedChildProcess.Start(startInfo, null, null, lowPriority, pseudoConsole);
+            return SuspendedChildProcess.Start(startInfo, null, null, lowPriority, pseudoConsole, efficiency);
 
         var expected = executable.ShimTargetPin is { } targetPin
             ? SuspendedChildProcess.PlainFinalPath(targetPin.SafeFileHandle)
@@ -1320,6 +1342,6 @@ public static class ProcessRunner
             ? null
             : (AppExecutionAlias.WingetPackageFamily, AppExecutionAlias.WingetAppUserModelId);
 
-        return SuspendedChildProcess.Start(startInfo, expected, expectedPackage, lowPriority, pseudoConsole);
+        return SuspendedChildProcess.Start(startInfo, expected, expectedPackage, lowPriority, pseudoConsole, efficiency);
     }
 }

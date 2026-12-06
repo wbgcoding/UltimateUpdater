@@ -208,6 +208,9 @@ public partial class MainViewModel
         if (IsScanning || IsInstalling)
             return false;
 
+        // Everything the scan starts by itself runs below normal priority in efficiency mode; a scan the user clicks does not.
+        using var background = BackgroundScope.Enter();
+
         var generationBefore = _scanGeneration;
         await ScanAsync();
 

@@ -515,10 +515,14 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// False for a job that must never be the reason for an elevation prompt (the startup prescan): when the
     /// helper is not running, the job is refused rather than the helper launched.
     /// </param>
+    /// <param name="background">
+    /// True for a run the app started by itself: the worker starts the job's child processes below normal
+    /// priority in efficiency mode. It only ever lowers priority.
+    /// </param>
     public async Task<bool> RunAsync(
         string kind, object payload, Func<string, bool> onLine, CancellationToken cancellationToken,
         bool exclusive = true, ElevatedJobHandle? handle = null, bool allowStart = true,
-        CancellationToken stopWhenIdle = default)
+        CancellationToken stopWhenIdle = default, bool background = false)
     {
         // A job that may not start the helper never enters the start sequence: if the helper ended right after
         // the check, that sequence would launch it and raise the prompt this flag prevents. A drop after the
@@ -560,7 +564,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
                 if (!IsRunning || _writer is null || _generation != generation)
                     return false;
 
-                var envelope = JsonSerializer.Serialize(new { id, kind, exclusive, payload }, JsonOptions);
+                var envelope = JsonSerializer.Serialize(new { id, kind, exclusive, background, payload }, JsonOptions);
 
                 // Checked before the write and never passed into it: a cancel landing mid-write would leave half a line
                 // on the pipe, and the worker ends the session on a line it cannot parse. Once the line is out, the

@@ -270,12 +270,12 @@ internal sealed class SuspendedChildProcess : IChildProcess
     /// </summary>
     internal static SuspendedChildProcess Start(
         ProcessStartInfo info, string? expectedImagePath, (string Family, string Aumid)? expectedPackage,
-        bool lowPriority = false, bool pseudoConsole = false)
+        bool lowPriority = false, bool pseudoConsole = false, bool efficiency = false)
     {
         // Held from the creation of the inheritable pipe ends until our copies of them are closed: a
         // launch through Process.Start in that span would inherit the write ends.
         lock (ProcessRunner.ChildStartLock)
-            return StartLocked(info, expectedImagePath, expectedPackage, lowPriority, pseudoConsole);
+            return StartLocked(info, expectedImagePath, expectedPackage, lowPriority, pseudoConsole, efficiency);
     }
 
     /// <summary>The process creation flags. The priority class is a creation flag here, so the child is
@@ -291,7 +291,7 @@ internal sealed class SuspendedChildProcess : IChildProcess
 
     private static SuspendedChildProcess StartLocked(
         ProcessStartInfo info, string? expectedImagePath, (string Family, string Aumid)? expectedPackage,
-        bool lowPriority, bool pseudoConsole)
+        bool lowPriority, bool pseudoConsole, bool efficiency)
     {
         var applicationPath = info.FileName;
         var commandLine = new StringBuilder();
@@ -424,6 +424,10 @@ internal sealed class SuspendedChildProcess : IChildProcess
                 job.Dispose();
                 job = null;
             }
+
+            // Efficiency mode (EcoQoS) before the first instruction runs; a refusal never stops the launch.
+            if (efficiency)
+                _ = ProcessPowerThrottling.TryEnable(process, null);
 
             if (ResumeThread(thread) == unchecked((uint)ResumeFailed))
             {
