@@ -21,6 +21,11 @@ internal interface ICustomPathProbe
 
     /// <summary>The profile folders of every account but the one asking, or null when they cannot be read.</summary>
     IReadOnlyList<string>? ReadOtherAccountProfileRoots(string windows);
+
+    /// <summary>The app's own data folders (default, portable, moved), all blocked as paths to clean.</summary>
+    IReadOnlyList<string> GetOwnDataRoots() =>
+        new[] { GetFolder(CustomProtectedFolder.AppData), GetFolder(CustomProtectedFolder.AppLocalData) }
+            .Where(path => !string.IsNullOrWhiteSpace(path)).Select(path => path!).ToList();
 }
 
 internal enum CustomProtectedFolder
@@ -33,6 +38,15 @@ internal enum CustomProtectedFolder
 
 internal sealed class CustomPathProbe : ICustomPathProbe
 {
+    private readonly bool _workerMode;
+
+    public CustomPathProbe() : this(Elevation.ElevationService.IsElevatedWorkerProcess)
+    {
+    }
+
+    /// <summary>In worker mode the own data folders never go through <c>AppPaths</c> (see <see cref="CustomOwnDataRoots"/>).</summary>
+    internal CustomPathProbe(bool workerMode) => _workerMode = workerMode;
+
     private const uint ListDirectory = 0x00000001;
     private const uint AddSubdirectory = 0x00000004;
     private const uint DeleteChild = 0x00000040;
@@ -104,12 +118,27 @@ internal sealed class CustomPathProbe : ICustomPathProbe
         CustomProtectedFolder.Downloads => KnownFolderPaths.Downloads(),
         CustomProtectedFolder.OneDrive => KnownFolderPaths.OneDrive(),
         CustomProtectedFolder.Install => AppContext.BaseDirectory,
-        CustomProtectedFolder.AppData => AppPaths.DataDirectory,
-        CustomProtectedFolder.AppLocalData => AppPaths.LocalDirectory,
+        CustomProtectedFolder.AppData => _workerMode
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "UltimateUpdater")
+            : AppPaths.DataDirectory,
+        CustomProtectedFolder.AppLocalData => _workerMode
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UltimateUpdater")
+            : AppPaths.LocalDirectory,
         CustomProtectedFolder.UserQuarantine => QuarantineStore.UserRoot(),
         CustomProtectedFolder.MachineQuarantine => QuarantineStore.MachineRoot(),
         _ => throw new ArgumentOutOfRangeException(nameof(folder))
     };
+
+    public IReadOnlyList<string> GetOwnDataRoots()
+    {
+        if (!_workerMode)
+            return new[] { AppPaths.DataDirectory, AppPaths.LocalDirectory };
+
+        return CustomOwnDataRoots.Read(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            AppContext.BaseDirectory);
+    }
 
     public IReadOnlyList<string>? ReadProfileRoots(string windows) => ReadProfiles(windows, skipSid: null);
 

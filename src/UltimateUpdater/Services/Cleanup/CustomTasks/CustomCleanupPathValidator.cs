@@ -68,8 +68,10 @@ public static class CustomCleanupPathValidator
         foreach (var folder in new[] { Desktop, Documents, Pictures, Music, Videos, Downloads, OneDrive })
             Add(probe.GetFolder(folder), allDeleteOnly: true);
 
-        foreach (var folder in new[] { CustomProtectedFolder.Install, AppData, AppLocalData, UserQuarantine, MachineQuarantine })
+        foreach (var folder in new[] { CustomProtectedFolder.Install, UserQuarantine, MachineQuarantine })
             Add(probe.GetFolder(folder), below: true);
+        foreach (var ownData in probe.GetOwnDataRoots())
+            Add(ownData, below: true);
         return roots;
     }
 
