@@ -3256,4 +3256,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Het bestand kon niet worden opgeslagen: {0}</value>
   </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Meer</value>
+  </data>
 </root>

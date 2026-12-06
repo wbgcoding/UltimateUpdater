@@ -121,6 +121,9 @@ public partial class UpdateRowViewModel
     public string DowngradeHeader =>
         string.Format(LocalizationService.Instance["RowDowngrade"], DowngradeTargetVersion);
 
+    /// <summary>The row menu's submenu that holds the rarely needed actions.</summary>
+    public string MoreMenuHeader => LocalizationService.Instance["RowMenuMore"];
+
     /// <summary>A failed or user-stopped row offers a retry, which re-queues it through the same path as a fresh install.</summary>
     public bool ShowRetryButton =>
         Item.CanInstall && !IsIgnored && !IsSnoozed
@@ -494,6 +497,7 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(SourceDisplay));
         OnPropertyChanged(nameof(ChangelogHeader));
         OnPropertyChanged(nameof(DowngradeHeader));
+        OnPropertyChanged(nameof(MoreMenuHeader));
         // The category header and a parent row's sub-list count build their text in code too; re-raise them.
         OnPropertyChanged(nameof(CategoryDisplay));
         OnPropertyChanged(nameof(ChildCountText));

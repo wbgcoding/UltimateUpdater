@@ -3256,4 +3256,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>无法保存文件：{0}</value>
   </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>更多</value>
+  </data>
 </root>

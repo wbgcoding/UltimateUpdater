@@ -3256,4 +3256,7 @@ Esto no se puede deshacer.</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>No se pudo guardar el archivo: {0}</value>
   </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Más</value>
+  </data>
 </root>

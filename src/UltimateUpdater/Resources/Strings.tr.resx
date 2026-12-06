@@ -3256,4 +3256,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Dosya kaydedilemedi: {0}</value>
   </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Daha fazla</value>
+  </data>
 </root>

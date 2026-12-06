@@ -3256,4 +3256,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Fișierul nu a putut fi salvat: {0}</value>
   </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Mai multe</value>
+  </data>
 </root>

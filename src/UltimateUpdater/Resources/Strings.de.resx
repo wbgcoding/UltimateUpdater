@@ -3256,4 +3256,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Die Datei konnte nicht gespeichert werden: {0}</value>
   </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
 </root>
