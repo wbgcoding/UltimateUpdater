@@ -3025,4 +3025,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Nu a fost curățat automat: această zonă trebuie verificată mai întâi de tine.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>Rutina de tratare COM</value>
+  </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>Windows depinde de acest serviciu. Serviciul nu poate fi oprit sau dezactivat aici.</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>Aceasta este o componentă Windows sau Microsoft.</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>Această intrare poate ajuta la funcționarea unui dispozitiv sau a driverului său.</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>Această intrare poate face parte din software-ul de securitate.</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>Această intrare se aplică tuturor utilizatorilor acestui computer.</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>Fișierul țintă nu a fost găsit.</value>
+  </data>
 </root>

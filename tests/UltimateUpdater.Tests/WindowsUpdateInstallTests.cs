@@ -1,3 +1,4 @@
+using UltimateUpdater.Services.Platform;
 using System.Runtime.InteropServices;
 using System.Reflection;
 using UltimateUpdater.Models;
@@ -190,7 +191,7 @@ public class WindowsUpdateInstallTests
         var error = Assert.Throws<COMException>(() =>
             SourceOver(api).Install(Row(Guid1), new RecordingProgress(), CancellationToken.None));
 
-        Assert.Equal(WindowsUpdateSource.PointerError, error.HResult);
+        Assert.Equal(ComLateBound.PointerError, error.HResult);
         var explanation = InstallErrorExplainer.Explain("windowsupdate", error.Message);
         Assert.NotNull(explanation);
         Assert.Equal("InstallErrorWuLostTrackWhat", explanation!.WhatHappenedKey);
@@ -202,16 +203,16 @@ public class WindowsUpdateInstallTests
     [Fact]
     public void A_late_bound_call_that_fails_with_a_pointer_error_surfaces_as_a_COM_error()
     {
-        var error = Assert.Throws<COMException>(() => WindowsUpdateSource.Invoke(new PointerFailure(), "Begin"));
+        var error = Assert.Throws<COMException>(() => ComLateBound.Invoke(new PointerFailure(), "Begin"));
 
-        Assert.Equal(WindowsUpdateSource.PointerError, error.HResult);
+        Assert.Equal(ComLateBound.PointerError, error.HResult);
         Assert.Contains("0x80004003", error.Message);
     }
 
     [Fact]
     public void A_late_bound_call_that_fails_otherwise_surfaces_the_inner_error_not_the_wrapper()
     {
-        Assert.Throws<InvalidOperationException>(() => WindowsUpdateSource.Invoke(new OtherFailure(), "Begin"));
+        Assert.Throws<InvalidOperationException>(() => ComLateBound.Invoke(new OtherFailure(), "Begin"));
     }
 
     private sealed class PointerFailure

@@ -3025,4 +3025,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Niet automatisch opgeruimd: dit onderdeel moet je eerst zelf bekijken.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM-handler</value>
+  </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>Windows heeft deze service nodig. Je kunt deze service hier niet stoppen of uitschakelen.</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>Dit is een onderdeel van Windows of Microsoft.</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>Dit item kan een hardwareapparaat of het bijbehorende stuurprogramma ondersteunen.</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>Dit item kan deel uitmaken van je beveiligingssoftware.</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>Dit item geldt voor alle gebruikers van deze computer.</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>Het doelbestand is niet gevonden.</value>
+  </data>
 </root>

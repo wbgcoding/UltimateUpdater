@@ -3025,4 +3025,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Nicht automatisch bereinigt: Diesen Bereich solltest du dir vorher ansehen.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM-Handler</value>
+  </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>Windows benötigt diesen Dienst. Er kann hier weder beendet noch deaktiviert werden.</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>Dieser Eintrag gehört zu einer Komponente von Windows oder Microsoft.</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>Dieser Eintrag unterstützt möglicherweise ein Gerät oder dessen Treiber.</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>Dieser Eintrag gehört möglicherweise zu deiner Sicherheitssoftware.</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>Dieser Eintrag gilt für alle Benutzer auf diesem Computer.</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>Die Zieldatei wurde nicht gefunden.</value>
+  </data>
 </root>

@@ -3025,4 +3025,25 @@ Continue with admin rights?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Not cleaned automatically: this area needs you to look at it first.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM handler</value>
+  </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>Windows depends on this service. It cannot be stopped or disabled here.</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>This is a Windows or Microsoft component.</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>This entry may support a hardware device or its driver.</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>This entry may be part of your security software.</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>This entry applies to all users on this computer.</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>The target file could not be found.</value>
+  </data>
 </root>

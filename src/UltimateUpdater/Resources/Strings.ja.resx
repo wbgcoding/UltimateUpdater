@@ -3025,4 +3025,25 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>自動ではクリーンアップしませんでした。この項目は先に内容を確認する必要があります。</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM ハンドラー</value>
+  </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>Windows はこのサービスに依存しています。ここでは停止や無効化はできません。</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>これは Windows または Microsoft のコンポーネントです。</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>この項目は、ハードウェアやそのドライバーの動作を支援している可能性があります。</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>この項目は、セキュリティソフトウェアの一部である可能性があります。</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>この項目は、このコンピューターのすべてのユーザーに適用されます。</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>対象ファイルが見つかりませんでした。</value>
+  </data>
 </root>

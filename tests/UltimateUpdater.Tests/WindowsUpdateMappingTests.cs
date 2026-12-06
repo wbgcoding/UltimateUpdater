@@ -1,3 +1,4 @@
+using UltimateUpdater.Services.Platform;
 using System.Runtime.InteropServices;
 using UltimateUpdater.Services.Sources;
 
@@ -13,7 +14,7 @@ public class WindowsUpdateMappingTests
     public void An_update_with_an_unreadable_property_is_skipped_without_throwing()
     {
         var source = new WindowsUpdateSource(new LoggingService());
-        using var com = new WindowsUpdateSource.ComScope();
+        using var com = new ComScope();
 
         var item = source.TryMapUpdate(new FakeUpdate { ThrowOnTitle = true }, com);
 
@@ -24,7 +25,7 @@ public class WindowsUpdateMappingTests
     public void An_update_with_readable_properties_maps_to_an_item()
     {
         var source = new WindowsUpdateSource(new LoggingService());
-        using var com = new WindowsUpdateSource.ComScope();
+        using var com = new ComScope();
 
         var item = source.TryMapUpdate(new FakeUpdate(), com);
 
@@ -37,7 +38,7 @@ public class WindowsUpdateMappingTests
     public void An_exception_that_is_not_a_COM_error_still_propagates()
     {
         var source = new WindowsUpdateSource(new LoggingService());
-        using var com = new WindowsUpdateSource.ComScope();
+        using var com = new ComScope();
 
         Assert.ThrowsAny<Exception>(() => source.TryMapUpdate(new FakeUpdate { ThrowInvalidOnTitle = true }, com));
     }

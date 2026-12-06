@@ -3025,4 +3025,25 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Otomatik olarak temizlenmedi: bu alana önce senin göz atman gerekiyor.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM işleyicisi</value>
+  </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>Windows bu hizmete ihtiyaç duyar. Hizmet burada durdurulamaz veya devre dışı bırakılamaz.</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>Bu, bir Windows veya Microsoft bileşenidir.</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>Bu öğe bir donanım aygıtını veya sürücüsünü destekliyor olabilir.</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>Bu öğe güvenlik yazılımınızın bir parçası olabilir.</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>Bu öğe, bu bilgisayardaki tüm kullanıcılar için geçerlidir.</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>Hedef dosya bulunamadı.</value>
+  </data>
 </root>

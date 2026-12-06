@@ -3025,4 +3025,25 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>Não foi limpo automaticamente: esta área precisa que você a veja antes.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>Manipulador COM</value>
+  </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>O Windows depende deste serviço. Não é possível pará-lo nem desativá-lo aqui.</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>Este é um componente do Windows ou da Microsoft.</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>Esta entrada pode auxiliar no funcionamento de um dispositivo ou de seu driver.</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>Esta entrada pode fazer parte do seu software de segurança.</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>Esta entrada se aplica a todos os usuários deste computador.</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>O arquivo de destino não foi encontrado.</value>
+  </data>
 </root>

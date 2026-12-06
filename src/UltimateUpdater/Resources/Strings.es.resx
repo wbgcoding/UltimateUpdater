@@ -3025,4 +3025,25 @@ Esto no se puede deshacer.</value>
   <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
     <value>No se limpió automáticamente: esta área requiere que la revises antes.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>Controlador COM</value>
+  </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>Windows depende de este servicio. No se puede detener ni deshabilitar aquí.</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>Este componente pertenece a Windows o a Microsoft.</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>Esta entrada puede ser necesaria para un dispositivo o su controlador.</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>Esta entrada puede formar parte del software de seguridad.</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>Esta entrada se aplica a todos los usuarios de este equipo.</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>No se encontró el archivo de destino.</value>
+  </data>
 </root>
