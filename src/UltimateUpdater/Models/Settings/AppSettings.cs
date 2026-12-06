@@ -164,6 +164,7 @@ public sealed class UiSettings
     public bool UseSystemAccent { get; set; }
     public string Language { get; set; } = "system";
     public WindowPlacement? WindowPlacement { get; set; }
+    public WindowPlacement? UninstallerWindowPlacement { get; set; }
     /// <summary>
     /// Off by default: with it on, closing the window leaves the app running invisibly, so the next launch seems to
     /// do nothing.
@@ -176,7 +177,7 @@ public sealed class UiSettings
     public bool HideManual { get; set; }
 
     /// <summary>Per-table column visibility and sort, keyed by table id ("main", "history",
-    /// "cleanup"). Column WIDTHS are deliberately not part of this: none of the three tables has a
+    /// "cleanup", "uninstaller"). Column widths are deliberately not part of this: none of these tables has a
     /// resize handle, so there is never a dragged width to remember.</summary>
     public Dictionary<string, TableLayoutState> Tables { get; set; } = new();
 }

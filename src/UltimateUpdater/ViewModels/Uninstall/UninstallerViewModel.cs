@@ -21,6 +21,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
     private CancellationTokenSource? _loadCts;
 
     public UninstallerViewModel(IUninstallerBackend backend, LoggingService logging)
+        : this(backend, logging, null)
+    {
+    }
+
+    internal UninstallerViewModel(IUninstallerBackend backend, LoggingService logging, SettingsService? settings)
     {
         _backend = backend;
         _logging = logging;
@@ -37,6 +42,8 @@ public sealed partial class UninstallerViewModel : ObservableObject
 
         activeSection = Sections[0];
         activeSection.IsActive = true;
+        Settings = settings;
+        LoadTableState();
     }
 
     public LocalizationService Loc => LocalizationService.Instance;
@@ -546,7 +553,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     [RelayCommand]
     private void SortBy(string? column)
     {
-        if (string.IsNullOrEmpty(column))
+        if (column is null || !IsSortColumn(column))
             return;
 
         if (column == SortColumn)
@@ -558,6 +565,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         }
 
         Refresh();
+        SaveTableState();
     }
 
     /// <summary>

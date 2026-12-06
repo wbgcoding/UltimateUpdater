@@ -16,6 +16,9 @@ public partial class UninstallerWindow
         DataContext = viewModel;
         _viewModel = viewModel;
 
+        SourceInitialized += (_, _) => RestoreWindowSize();
+        Closing += (_, _) => SaveWindowSize();
+
         void OnLanguageChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => viewModel.RefreshText();
         LocalizationService.Instance.PropertyChanged += OnLanguageChanged;
         Closed += (_, _) => LocalizationService.Instance.PropertyChanged -= OnLanguageChanged;

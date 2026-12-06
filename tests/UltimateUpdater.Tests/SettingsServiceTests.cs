@@ -7,7 +7,7 @@ using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
 
-public class SettingsServiceTests : IDisposable
+public partial class SettingsServiceTests : IDisposable
 {
     private readonly string _tempDir = Directory.CreateTempSubdirectory("wu-settings-test-").FullName;
     private readonly LoggingService _logging = new();
