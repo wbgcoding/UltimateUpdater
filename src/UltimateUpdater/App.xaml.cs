@@ -23,6 +23,7 @@ public partial class App : Application
     private SettingsService? _settings;
     private TrayIconService? _tray;
     private AutomationScheduler? _scheduler;
+    private AutomationTaskSync? _taskSync;
     private ElevatedHost? _elevated;
     private BusySignal? _busySignal;
     private ExitRequestListener? _exitRequests;
@@ -371,6 +372,8 @@ public partial class App : Application
             notifications, isOnline: NetworkAvailability.IsOnline);
         _scheduler.Start(StartedInTray ? TimeSpan.FromMinutes(settings.Current.Automation.StartupDelayMinutes) : null);
 
+        StartBackgroundTaskSync(settings, logging);
+
         StartInstallerSignals(mainWindow, mainViewModel);
 
         // So the installer can put this copy back after replacing it: started from
@@ -414,6 +417,23 @@ public partial class App : Application
         // On a background thread so the release lookup and its first synchronous steps never hold up the
         // dispatcher during startup. WPF marshals the resulting property changes itself.
         _ = Task.Run(() => mainViewModel.CheckForSelfUpdateAsync(CancellationToken.None));
+    }
+
+    /// <summary>
+    /// Keeps the Task Scheduler tasks equal to the settings: at every start (which also follows a moved portable
+    /// folder), on every settings change (debounced) and on a reset. Never in an unattended run.
+    /// </summary>
+    private void StartBackgroundTaskSync(SettingsService settings, LoggingService logging)
+    {
+        if (IsUnattended)
+            return;
+
+        var sync = _taskSync = new AutomationTaskSync(
+            new TaskSchedulerClient(logging), () => settings.Current.Automation, () => settings.Current.StartupManager,
+            () => false, logging);
+        settings.SaveRequested += sync.RequestSync;
+        settings.WasReset += () => _ = Background.Run(sync.RemoveAllAsync(), logging, "background task removal");
+        _ = Background.Run(sync.SyncAsync(), logging, "background task sync");
     }
 
     /// <summary>

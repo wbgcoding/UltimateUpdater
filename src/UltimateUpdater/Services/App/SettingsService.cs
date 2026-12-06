@@ -32,6 +32,13 @@ public sealed class SettingsService
 
     public AppSettings Current { get; }
 
+    /// <summary>Raised on every <see cref="SaveDeferred"/> (a setting changed), on the caller's thread. Listeners only
+    /// note it down; the background task sync debounces it.</summary>
+    internal event Action? SaveRequested;
+
+    /// <summary>Raised after <see cref="Reset"/> put every setting back to its default.</summary>
+    internal event Action? WasReset;
+
     public SettingsService(LoggingService logging)
         : this(logging, Path.Combine(AppPaths.DataDirectory, "settings.json"))
     {
@@ -141,6 +148,8 @@ public sealed class SettingsService
             Current.CleanupPermanentlyExcludedPaths.Clear();
             Current.UninstallSuggestionsDismissed.Clear();
         }
+
+        WasReset?.Invoke();
     }
 
     private const int MaxMoveAttempts = 5;
@@ -271,6 +280,8 @@ public sealed class SettingsService
             _savePending = true;
             _saveTimer.Change(SaveDelay, Timeout.InfiniteTimeSpan);
         }
+
+        SaveRequested?.Invoke();
     }
 
     /// <summary>
