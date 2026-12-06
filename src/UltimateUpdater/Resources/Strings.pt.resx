@@ -3443,4 +3443,19 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Recolher tudo (Ctrl+Menos)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Pesquisar áreas e pastas (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Só marcadas</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Só com conteúdo</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtro ativo: só as áreas mostradas são limpas.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nada corresponde à pesquisa.</value>
+  </data>
 </root>

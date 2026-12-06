@@ -44,12 +44,15 @@ public partial class CleanupViewModel
         else
             _openedByUser.Remove(group.Key);
 
+        if (_expansionBeforeSearch is { } before)
+            before[group.Key] = group.IsExpanded;
+
         SaveExpandedGroups();
     }
 
     /// <summary>True when the section shows in the list: at least one member is on screen (the converter behind the section's visibility asks the same).</summary>
     private bool IsGroupOnScreen(CleanupGroupViewModel group) =>
-        group.Items.Any(i => i.Target.DefaultVisible || ShowAllCategories);
+        group.IsVisibleUnderFilter && group.Items.Any(i => i.Target.DefaultVisible || ShowAllCategories);
 
     [RelayCommand]
     private void ExpandAll() => SetAllGroupsExpanded(true);
@@ -65,6 +68,9 @@ public partial class CleanupViewModel
             foreach (var group in Groups.Where(IsGroupOnScreen))
             {
                 group.IsExpanded = expanded;
+                if (_expansionBeforeSearch is { } before)
+                    before[group.Key] = expanded;
+
                 if (expanded)
                     _openedByUser.Add(group.Key);
                 else
@@ -91,7 +97,7 @@ public partial class CleanupViewModel
         {
             foreach (var group in Groups)
             {
-                if (!group.IsExpanded || _openedByUser.Contains(group.Key))
+                if (!group.IsExpanded || _openedByUser.Contains(group.Key) || _expansionBeforeSearch is not null)
                     continue;
 
                 var shown = group.Items.Where(i => i.Target.DefaultVisible || ShowAllCategories).ToList();
@@ -108,7 +114,7 @@ public partial class CleanupViewModel
     /// <summary>Writes the open sections as their key names, in list order, deferred so a burst of clicks costs one write.</summary>
     private void SaveExpandedGroups()
     {
-        var open = Groups.Where(g => g.IsExpanded).Select(g => g.Key.ToString()).ToList();
+        var open = Groups.Where(g => _expansionBeforeSearch is { } before ? before.GetValueOrDefault(g.Key) : g.IsExpanded).Select(g => g.Key.ToString()).ToList();
         var saved = _settings.Current.CleanupExpandedGroups;
         if (saved.SequenceEqual(open, StringComparer.Ordinal))
             return;

@@ -3443,4 +3443,19 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Tout réduire (Ctrl+Moins)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Rechercher zones et dossiers (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Cochées seulement</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Avec contenu seulement</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtre actif : seules les zones affichées sont nettoyées.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Aucun résultat pour la recherche.</value>
+  </data>
 </root>

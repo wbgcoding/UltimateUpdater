@@ -3443,4 +3443,19 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>全部折叠 (Ctrl+减号)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>搜索区域和文件夹 (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>仅已勾选</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>仅有发现</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>筛选已开启：只清理显示的区域。</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>没有符合搜索的内容。</value>
+  </data>
 </root>

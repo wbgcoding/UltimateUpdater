@@ -3443,4 +3443,19 @@ Continue with admin rights?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Collapse all (Ctrl+Minus)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Search areas and folders (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Only ticked</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Only found</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filter on: only the areas shown are cleaned.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nothing matches the search.</value>
+  </data>
 </root>

@@ -3443,4 +3443,19 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Comprimi tutto (Ctrl+Meno)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Cerca aree e cartelle (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Solo selezionate</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Solo con contenuto</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtro attivo: vengono pulite solo le aree mostrate.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nessun risultato per la ricerca.</value>
+  </data>
 </root>

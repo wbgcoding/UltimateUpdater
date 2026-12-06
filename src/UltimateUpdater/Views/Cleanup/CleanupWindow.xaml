@@ -41,6 +41,7 @@
             <RowDefinition Height="Auto"/>   <!-- title row: the window's own buttons -->
             <RowDefinition Height="Auto"/>   <!-- gauge -->
             <RowDefinition Height="Auto"/>   <!-- toolbar row above the list -->
+            <RowDefinition Height="Auto"/>   <!-- search and filter chips -->
             <RowDefinition Height="*"/>      <!-- targets -->
             <RowDefinition Height="Auto"/>   <!-- actions -->
         </Grid.RowDefinitions>
@@ -574,7 +575,40 @@
         </Grid>
 
         <!-- What can be cleaned. Everything on by default except the recycle bin. -->
-        <Border x:Name="CleanupTargetsCard" Grid.Row="4" Margin="24,0,24,0" CornerRadius="8" BorderThickness="1"
+        <!-- Search and the two chips. What they leave on screen is what a run cleans: the hint beside the Clean button
+             says so while a ticked area is hidden. The box's text is applied after a short pause, so typing never stutters. -->
+        <Grid x:Name="CleanupFilterRow" Grid.Row="4" Margin="24,0,24,8" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <ui:TextBox x:Name="CleanupSearchBox" Grid.Column="0" Width="280" Margin="0,0,12,0" VerticalAlignment="Center"
+                        PlaceholderText="{Binding Loc[CleanupSearchPlaceholder]}"
+                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}"
+                        Icon="{ui:SymbolIcon Search24}"
+                        ToolTip="{Binding Loc[CleanupSearchPlaceholder]}"
+                        AutomationProperties.Name="{Binding Loc[CleanupSearchPlaceholder]}"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <ToggleButton x:Name="CleanupOnlyTickedChip" Style="{StaticResource FilterChip}"
+                              IsChecked="{Binding OnlyTicked, Mode=TwoWay}"
+                              Content="{Binding Loc[CleanupFilterOnlyTicked]}"
+                              AutomationProperties.Name="{Binding Loc[CleanupFilterOnlyTicked]}"/>
+                <ToggleButton x:Name="CleanupOnlyFoundChip" Style="{StaticResource FilterChip}"
+                              IsChecked="{Binding OnlyFound, Mode=TwoWay}"
+                              Content="{Binding Loc[CleanupFilterOnlyFound]}"
+                              AutomationProperties.Name="{Binding Loc[CleanupFilterOnlyFound]}"/>
+            </StackPanel>
+
+            <TextBlock x:Name="CleanupFilterNoMatch" Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center"
+                       FontSize="12" TextWrapping="Wrap" Text="{Binding Loc[CleanupFilterNoMatch]}"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       Visibility="{Binding ShowsNoFilterMatch, Converter={StaticResource BoolToVisibility}}"/>
+        </Grid>
+
+        <Border x:Name="CleanupTargetsCard" Grid.Row="5" Margin="24,0,24,0" CornerRadius="8" BorderThickness="1"
                 HorizontalAlignment="Stretch"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
@@ -629,6 +663,7 @@
                                     <MultiBinding Converter="{StaticResource CleanupGroupVisibility}">
                                         <Binding Path="Items"/>
                                         <Binding Path="DataContext.ShowAllCategories" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                        <Binding Path="IsVisibleUnderFilter"/>
                                     </MultiBinding>
                                 </Expander.Visibility>
                                 <Expander.Header>
@@ -750,7 +785,7 @@
             </ScrollViewer>
         </Border>
 
-        <StackPanel Grid.Row="5" Margin="24,12,24,18">
+        <StackPanel Grid.Row="6" Margin="24,12,24,18">
             <!-- A repair step cannot be cut short; saying so keeps a stopped run from looking like it is still
                  going. -->
             <TextBlock Text="{Binding StoppingRepairText}" FontSize="12" Margin="0,0,0,8" TextWrapping="Wrap"
@@ -767,6 +802,11 @@
                 </StackPanel>
 
                 <StackPanel x:Name="ActionRowRightPanel" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <!-- A filter is on and a ticked area is out of sight: only what shows is cleaned. -->
+                    <TextBlock x:Name="CleanupFilterScopeHint" MaxWidth="400" Margin="0,0,12,0" VerticalAlignment="Center"
+                               FontSize="12" TextWrapping="Wrap" Text="{Binding Loc[CleanupFilterScopeHint]}"
+                               Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                               Visibility="{Binding HasHiddenTickedRows, Converter={StaticResource BoolToVisibility}}"/>
                     <!-- While a run is going: hold it, or stop it outright. Stop takes effect at once, see
                          CleanupViewModel.Stop for the one step it cannot cut short.
                          TWO buttons rather than one with a bound icon: ui:Button.Icon takes an icon ELEMENT,

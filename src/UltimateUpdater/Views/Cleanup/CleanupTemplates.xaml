@@ -52,6 +52,7 @@
                 <MultiBinding Converter="{StaticResource CleanupCardVisibility}">
                     <Binding Path="Target.DefaultVisible"/>
                     <Binding Path="DataContext.ShowAllCategories" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                    <Binding Path="IsVisibleUnderFilter"/>
                 </MultiBinding>
             </Grid.Visibility>
             <Grid.RowDefinitions>

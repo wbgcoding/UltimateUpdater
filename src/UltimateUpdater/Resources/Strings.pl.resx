@@ -3443,4 +3443,19 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Zwiń wszystko (Ctrl+Minus)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Szukaj obszarów i folderów (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Tylko zaznaczone</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Tylko znalezione</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtr włączony: czyszczone są tylko widoczne obszary.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nic nie pasuje do wyszukiwania.</value>
+  </data>
 </root>

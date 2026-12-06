@@ -142,7 +142,21 @@ public partial class CleanupWindow
         Closed += (_, _) => viewModel.PropertyChanged -= OnViewModelPropertyChanged;
 
         // Deliberately no DismissOnDeactivate: this is a window of its own beside the main one (see MainViewModel.ShowCleanup), so working in the main window, a new scan included, leaves it open.
-        DialogKeyboard.CloseOnEscape(this);
+        // Escape clears a search first (a held key must not then close the window), Ctrl+F jumps into the box.
+        DialogKeyboard.CloseOnEscape(this, () =>
+        {
+            if (!viewModel.IsFilterActive || viewModel.SearchText.Length == 0)
+                return false;
+
+            viewModel.SearchText = string.Empty;
+            return true;
+        });
+        CommandBindings.Add(new System.Windows.Input.CommandBinding(System.Windows.Input.ApplicationCommands.Find, (_, e) =>
+        {
+            CleanupSearchBox.Focus();
+            CleanupSearchBox.SelectAll();
+            e.Handled = true;
+        }));
         TitleBarHelp.BindF1(this, HelpTopic.Cleanup);
     }
 

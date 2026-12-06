@@ -3443,4 +3443,19 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Restrânge tot (Ctrl+Minus)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Caută zone și foldere (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Doar bifate</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Doar găsite</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtru activ: se curăță doar zonele afișate.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nimic nu se potrivește căutării.</value>
+  </data>
 </root>

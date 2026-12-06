@@ -25,7 +25,7 @@ public partial class CleanupViewModel
     internal async Task<bool> EnsureElevationAsync(
         CancellationToken cancellationToken, IReadOnlyCollection<CleanupItemViewModel>? scope = null)
     {
-        var needsAdmin = (scope ?? Items).Any(i => i.IsSelected && i.NeedsElevation);
+        var needsAdmin = (scope ?? Items).Any(i => IsInRunScope(i) && i.NeedsElevation);
         if (!needsAdmin || ElevationService.IsElevated || _elevated is null)
         {
             SetElevationHints(show: false);
@@ -77,7 +77,7 @@ public partial class CleanupViewModel
     internal string BuildAdminBody(IReadOnlyCollection<CleanupItemViewModel>? scope = null)
     {
         var titles = (scope ?? Items)
-            .Where(i => i.IsSelected && i.NeedsElevation)
+            .Where(i => IsInRunScope(i) && i.NeedsElevation)
             .Select(i => i.Title)
             .ToList();
 
@@ -361,7 +361,7 @@ public partial class CleanupViewModel
                 // Asked before anything is measured: without admin the elevated targets report a floor rather than a total. The prescan asks nothing; finishing it asks only when a left-out target really needs the rights.
                 if (mode == ScanMode.Full || (mode == ScanMode.Remaining && scope.Any(i => i.Target.NeedsElevation)))
                     await EnsureElevationAsync(cts.Token);
-                else if (mode == ScanMode.Subset && scope.Any(i => i.IsSelected && i.NeedsElevation))
+                else if (mode == ScanMode.Subset && scope.Any(i => IsInRunScope(i) && i.NeedsElevation))
                     await EnsureElevationAsync(cts.Token, scope);
 
                 elevated = ElevatedItems(scope);

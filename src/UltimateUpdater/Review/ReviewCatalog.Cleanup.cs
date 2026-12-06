@@ -43,6 +43,15 @@ internal static partial class ReviewCatalog
                     last.IsSelected = false;
             })));
 
+        // A search on, a chip lit, and a ticked area out of sight: the scope hint sits beside the Clean button.
+        Add(list, "cleanup.filtered", CleanupArea, "Cleanup window with a search and a chip on, and the scope hint beside the Clean button", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                viewModel.SearchText = "cache";
+                viewModel.OnlyFound = true;
+            })));
+
         // The selection menu next to the profile picker, open.
         Add(list, "cleanup.selectmenu", CleanupArea, "Cleanup window with the selection menu open", s =>
         {

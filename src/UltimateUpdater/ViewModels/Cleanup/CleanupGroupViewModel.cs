@@ -34,6 +34,21 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     [ObservableProperty]
     private bool isExpanded;
 
+    /// <summary>False while the search or a chip hides every member: the section leaves the list with them. Set by the window's view model.</summary>
+    [ObservableProperty]
+    private bool isVisibleUnderFilter = true;
+
+    /// <summary>Re-reads the section's visibility and the figures that count only the rows the filter shows.</summary>
+    internal void RefreshFilter()
+    {
+        IsVisibleUnderFilter = Items.Any(i => i.IsVisibleUnderFilter);
+        OnPropertyChanged(nameof(IsSelected));
+        OnPropertyChanged(nameof(SelectedCount));
+        OnPropertyChanged(nameof(SelectedCountText));
+        OnPropertyChanged(nameof(SelectedBytes));
+        OnPropertyChanged(nameof(ChosenSizeText));
+    }
+
     /// <summary>The window's "rescan just this category" command; the header's right-click menu runs it with this group as parameter.</summary>
     public System.Windows.Input.ICommand? RescanCommand { get; internal set; }
 
@@ -73,7 +88,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         : ByteSize.Format(TotalBytes);
 
     /// <summary>What the ticked members would free: the first half of <see cref="ChosenSizeText"/>. A row the run skips for missing admin rights adds nothing.</summary>
-    public long SelectedBytes => Items.Where(i => i.IsSelected && !_skipsForMissingAdmin(i)).Sum(i => i.SelectedEntryBytes);
+    public long SelectedBytes => Items.Where(i => CleanupViewModel.IsInRunScope(i) && !_skipsForMissingAdmin(i)).Sum(i => i.SelectedEntryBytes);
 
     /// <summary>The header's size cell: always "ticked / found", so the user sees what a run would free while choosing. Registry entries are counted and keep the plain text.</summary>
     public string ChosenSizeText => IsRegistryGroup
@@ -96,13 +111,13 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     public string FreedText => $"+{ByteSize.Format(FreedBytes)}";
 
     /// <summary>Members eligible for a group-wide toggle; scopes the header checkbox's tri-state and toggle. A drive optimisation row is swept in only by ticking its own row.</summary>
-    private int VisibleCount => Items.Count(IsEligibleForGroupToggle);
+    private int VisibleCount => Items.Count(i => IsEligibleForGroupToggle(i) && i.IsVisibleUnderFilter);
 
     /// <summary>Counted over the same eligible rows as <see cref="VisibleCount"/>, or the header would read "8 of 6".</summary>
-    public int SelectedCount => Items.Count(i => IsEligibleForGroupToggle(i) && i.IsSelected && !_skipsForMissingAdmin(i));
+    public int SelectedCount => Items.Count(i => IsEligibleForGroupToggle(i) && CleanupViewModel.IsInRunScope(i) && !_skipsForMissingAdmin(i));
 
     /// <summary>The rows the header checkbox acts on: eligible and not skipped for missing admin rights, so ticking them all ends in the checked state.</summary>
-    private int TogglableCount => Items.Count(i => IsEligibleForGroupToggle(i) && !_skipsForMissingAdmin(i));
+    private int TogglableCount => Items.Count(i => IsEligibleForGroupToggle(i) && i.IsVisibleUnderFilter && !_skipsForMissingAdmin(i));
 
     public string SelectedCountText =>
         string.Format(LocalizationService.Instance[VisibleCount == 1 ? "CleanupSelectedCountOne" : "CleanupSelectedCount"], SelectedCount, VisibleCount);
@@ -131,7 +146,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     [RelayCommand]
     private void ToggleSelection()
     {
-        var eligible = Items.Where(i => IsEligibleForGroupToggle(i) && !_skipsForMissingAdmin(i)).ToList();
+        var eligible = Items.Where(i => IsEligibleForGroupToggle(i) && i.IsVisibleUnderFilter && !_skipsForMissingAdmin(i)).ToList();
         var turnOn = eligible.Count(i => i.IsSelected) != eligible.Count;
         foreach (var item in eligible)
             item.IsSelected = turnOn;

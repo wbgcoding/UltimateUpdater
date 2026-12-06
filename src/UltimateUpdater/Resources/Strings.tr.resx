@@ -3443,4 +3443,19 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Tümünü daralt (Ctrl+Eksi)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Alanları ve klasörleri ara (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Yalnızca işaretliler</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Yalnızca bulunanlar</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtre açık: yalnızca gösterilen alanlar temizlenir.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Aramayla eşleşen bir şey yok.</value>
+  </data>
 </root>

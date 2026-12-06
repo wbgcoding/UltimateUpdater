@@ -3443,4 +3443,19 @@ Esto no se puede deshacer.</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Contraer todo (Ctrl+Menos)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Buscar áreas y carpetas (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Solo marcadas</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Solo con contenido</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtro activo: solo se limpian las áreas mostradas.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nada coincide con la búsqueda.</value>
+  </data>
 </root>

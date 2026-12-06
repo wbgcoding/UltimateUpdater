@@ -3443,4 +3443,19 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Alles samenvouwen (Ctrl+Min)</value>
   </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Zoek onderdelen en mappen (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Alleen aangevinkt</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Alleen gevonden</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filter aan: alleen de getoonde onderdelen worden opgeruimd.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Niets komt overeen met de zoekopdracht.</value>
+  </data>
 </root>

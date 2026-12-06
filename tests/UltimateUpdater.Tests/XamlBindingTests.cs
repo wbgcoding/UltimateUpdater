@@ -51,6 +51,7 @@ public class XamlBindingTests
             typeof(PythonVersionCandidateViewModel),
             typeof(CleanupEntryViewModel),
             typeof(CleanupTopAreaViewModel),
+            typeof(CleanupProfileOption),
             typeof(CleanupHistoryRowViewModel),
             typeof(CleanupHistoryAreaViewModel));
 
