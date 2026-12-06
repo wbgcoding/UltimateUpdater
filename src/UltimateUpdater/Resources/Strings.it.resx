@@ -2650,6 +2650,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Qui non si può rimuovere nulla, quindi il filtro nasconde tutte le voci.</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Azzera i filtri</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Mostrale</value>
   </data>

@@ -2650,6 +2650,9 @@ Continue with admin rights?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Nothing in this tab can be removed here, so the filter hides every entry.</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Show them</value>
   </data>

@@ -2650,6 +2650,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Nimic de aici nu poate fi eliminat, de aceea filtrul ascunde toate intrările.</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Șterge filtrele</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Afișează-le</value>
   </data>

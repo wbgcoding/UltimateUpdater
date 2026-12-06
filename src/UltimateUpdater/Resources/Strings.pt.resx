@@ -2650,6 +2650,9 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Nada aqui pode ser removido, por isso o filtro oculta todas as entradas.</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Limpar filtros</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Mostrá-las</value>
   </data>

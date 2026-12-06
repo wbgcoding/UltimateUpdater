@@ -98,6 +98,19 @@ public sealed class AppSettings
     /// <summary>The uninstaller hides games (<see cref="UltimateUpdater.Services.Uninstall.InstalledProgramEntry.IsGame"/>). Off by default; the window's second filter switch sets it.</summary>
     public bool UninstallerHideGames { get; set; }
 
+    internal const int MaxUninstallerFilterMegabytes = 1_000_000;
+
+    public List<string> UninstallerFilterRisks { get; set; } = [];
+
+    public List<string> UninstallerFilterKinds { get; set; } = [];
+
+    public bool UninstallerFilterLast30Days { get; set; }
+
+    /// <summary>The minimum size in megabytes. Zero leaves sizes unrestricted.</summary>
+    public int UninstallerFilterMinMegabytes { get; set; }
+
+    public bool UninstallerShowSystemEntries { get; set; }
+
     /// <summary>How many days may pass since the last cleanup (or since the app was set up, if
     /// none ever ran) before the main window's quiet reminder banner offers one.</summary>
     public int CleanupReminderDays { get; set; } = 90;

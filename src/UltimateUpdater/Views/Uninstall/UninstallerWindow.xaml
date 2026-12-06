@@ -600,7 +600,10 @@
                     </ItemsControl>
                     <ui:Button Appearance="Secondary" Margin="0,12,0,0" HorizontalAlignment="Center" Command="{Binding ShowUnavailableCommand}"
                                Content="{Binding Loc[UninstallerShowUnavailable]}"
-                               Visibility="{Binding EmptyBecauseFiltered, Converter={StaticResource BoolToVisibility}}"/>
+                               Visibility="{Binding EmptyBecauseUnavailable, Converter={StaticResource BoolToVisibility}}"/>
+                    <ui:Button Appearance="Secondary" Margin="0,12,0,0" HorizontalAlignment="Center" Command="{Binding ClearFilterCommand}"
+                               Content="{Binding Loc[UninstallerFilterClear]}"
+                               Visibility="{Binding EmptyBecauseFilterCriteria, Converter={StaticResource BoolToVisibility}}"/>
                     <ui:Button Appearance="Secondary" Margin="0,12,0,0" HorizontalAlignment="Center" Command="{Binding ShowGamesCommand}"
                                Content="{Binding Loc[UninstallerShowGames]}"
                                Visibility="{Binding EmptyBecauseGamesHidden, Converter={StaticResource BoolToVisibility}}"/>

@@ -15,16 +15,14 @@ public sealed partial class UninstallerViewModel
     private IReadOnlyList<UninstallListing> _suggestionListings = [];
     private IReadOnlyDictionary<string, DateTime> _usage = new Dictionary<string, DateTime>();
     private IReadOnlyList<UninstallSuggestion> _suggestions = [];
+    private ISet<string> SuggestedKeys { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     private CancellationTokenSource? _highlightCts;
     private int _suggestionVersion;
 
     /// <summary>Reads when each program was last used (blocking, runs on a pool thread). Null: no usage data, so no program is called unused; the app sets the real reader, a test never reads the machine.</summary>
     internal Func<IReadOnlyList<InstalledProgramEntry>, CancellationToken, IReadOnlyDictionary<string, DateTime>>? UsageReader { get; set; }
 
-    /// <summary>Where the hidden suggestions are kept. Null: kept only for this window (tests, review).</summary>
-    internal SettingsService? Settings { get; set; }
-
-    /// <summary>The clock the unused rule measures against.</summary>
+    /// <summary>The clock the suggestion and date filters measure against.</summary>
     internal Func<DateTime> UtcNow { get; set; } = () => DateTime.UtcNow;
 
     /// <summary>The lines of the card; empty hides it.</summary>
@@ -104,6 +102,11 @@ public sealed partial class UninstallerViewModel
     private void RebuildSuggestions()
     {
         _suggestions = UninstallSuggestions.Build(_suggestionListings, _usage, DismissedKeys, UtcNow());
+        SuggestedKeys = _suggestions.SelectMany(suggestion => suggestion.Entries)
+            .Select(copy => copy.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (Filter.SuggestedOnly)
+            Refresh();
+
         ShowSuggestions();
     }
 

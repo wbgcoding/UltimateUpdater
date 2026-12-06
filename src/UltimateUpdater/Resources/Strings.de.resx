@@ -2650,6 +2650,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Hier lässt sich nichts entfernen, darum blendet der Filter alle Einträge aus.</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Filter zurücksetzen</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Trotzdem anzeigen</value>
   </data>

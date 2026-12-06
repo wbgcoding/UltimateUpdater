@@ -2650,6 +2650,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Hier kan niets worden verwijderd, daarom verbergt het filter alle items.</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Filters wissen</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Toch tonen</value>
   </data>

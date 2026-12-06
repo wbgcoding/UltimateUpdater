@@ -11,7 +11,7 @@ namespace UltimateUpdater.Services.App;
 
 /// <summary>Loads/saves settings.json: atomic write, UTF-8 no BOM. Fails closed to defaults on a corrupt file rather
 /// than crashing.</summary>
-public sealed class SettingsService
+public sealed partial class SettingsService
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -128,6 +128,11 @@ public sealed class SettingsService
             Current.HistoryRetentionDays = defaults.HistoryRetentionDays;
             Current.UninstallerHideUnavailable = defaults.UninstallerHideUnavailable;
             Current.UninstallerHideGames = defaults.UninstallerHideGames;
+            Current.UninstallerFilterRisks = defaults.UninstallerFilterRisks;
+            Current.UninstallerFilterKinds = defaults.UninstallerFilterKinds;
+            Current.UninstallerFilterLast30Days = defaults.UninstallerFilterLast30Days;
+            Current.UninstallerFilterMinMegabytes = defaults.UninstallerFilterMinMegabytes;
+            Current.UninstallerShowSystemEntries = defaults.UninstallerShowSystemEntries;
             // A factory reset should let the hardware auto-tune run again too.
             Current.ParallelismChosenByUser = defaults.ParallelismChosenByUser;
             Current.Sources.Clear();
@@ -475,6 +480,7 @@ public sealed class SettingsService
         NormalizeCleanupProfiles(settings, defaults);
         settings.CleanupPermanentlyExcludedPaths ??= defaults.CleanupPermanentlyExcludedPaths;
         settings.UninstallSuggestionsDismissed ??= defaults.UninstallSuggestionsDismissed;
+        NormalizeUninstallerFilter(settings);
 
         // The two strings are compared against known values everywhere; null is not one of them.
         settings.Ui.Theme ??= defaults.Ui.Theme;

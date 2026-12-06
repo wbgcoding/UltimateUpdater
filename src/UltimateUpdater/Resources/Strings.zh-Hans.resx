@@ -2650,6 +2650,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>此处没有可删除的条目，因此筛选器隐藏了全部条目。</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>清除筛选条件</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>仍然显示</value>
   </data>

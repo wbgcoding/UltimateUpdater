@@ -2650,6 +2650,9 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Aquí no se puede quitar nada, por eso el filtro oculta todas las entradas.</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Borrar filtros</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Mostrarlas</value>
   </data>

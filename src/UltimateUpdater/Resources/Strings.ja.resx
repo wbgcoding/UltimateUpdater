@@ -2650,6 +2650,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>ここには削除できる項目がないため、フィルターですべて非表示になっています。</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>表示する</value>
   </data>

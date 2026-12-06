@@ -1,9 +1,51 @@
 using UltimateUpdater.Models.Settings;
+using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Tests;
 
 public partial class SettingsServiceTests
 {
+    [Fact]
+    public void A_factory_reset_clears_the_uninstaller_filter()
+    {
+        var service = new SettingsService(_logging, SettingsPath);
+        service.Current.UninstallerFilterRisks = [nameof(CleanupRiskLevel.Risky)];
+        service.Current.UninstallerFilterKinds = [nameof(UninstallEntryKind.StoreApp)];
+        service.Current.UninstallerFilterLast30Days = true;
+        service.Current.UninstallerFilterMinMegabytes = 500;
+        service.Current.UninstallerShowSystemEntries = true;
+        service.Save();
+
+        var reloaded = new SettingsService(_logging, SettingsPath);
+        reloaded.Reset();
+        reloaded.Save();
+
+        var reset = new SettingsService(_logging, SettingsPath).Current;
+        Assert.Empty(reset.UninstallerFilterRisks);
+        Assert.Empty(reset.UninstallerFilterKinds);
+        Assert.False(reset.UninstallerFilterLast30Days);
+        Assert.Equal(0, reset.UninstallerFilterMinMegabytes);
+        Assert.False(reset.UninstallerShowSystemEntries);
+    }
+
+    [Theory]
+    [InlineData(-1, 0)]
+    [InlineData(1_000_001, 1_000_000)]
+    public void Uninstaller_filter_settings_keep_only_known_enum_names_and_clamp_size(int savedSize, int expectedSize)
+    {
+        var service = new SettingsService(_logging, SettingsPath);
+        service.Current.UninstallerFilterRisks = ["Risky", "Unknown", "Risky", "0"];
+        service.Current.UninstallerFilterKinds = null!;
+        service.Current.UninstallerFilterMinMegabytes = savedSize;
+        service.Save();
+
+        var reloaded = new SettingsService(_logging, SettingsPath).Current;
+        Assert.Equal([nameof(CleanupRiskLevel.Risky)], reloaded.UninstallerFilterRisks);
+        Assert.Empty(reloaded.UninstallerFilterKinds);
+        Assert.Equal(expectedSize, reloaded.UninstallerFilterMinMegabytes);
+    }
+
     [Fact]
     public void A_factory_reset_clears_the_uninstaller_window_size()
     {

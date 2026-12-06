@@ -2650,6 +2650,9 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Rien ici ne peut être supprimé, le filtre masque donc toutes les entrées.</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Effacer les filtres</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Les afficher</value>
   </data>

@@ -2650,6 +2650,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Burada hiçbir şey kaldırılamıyor, bu yüzden filtre tüm girdileri gizliyor.</value>
   </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Filtreleri temizle</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Yine de göster</value>
   </data>
