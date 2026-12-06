@@ -38,7 +38,7 @@ internal sealed class LeftoverClaims
 
                 claims.AddName(registry.Value(key, "DisplayName"));
                 claims.AddPublisher(registry.Value(key, "Publisher"));
-                claims.AddPath(registry.Value(key, "InstallLocation"));
+                claims.AddPath(InstallPath.Normalize(registry.Value(key, "InstallLocation")));
 
                 foreach (var raw in new[] { registry.Value(key, "DisplayIcon"), registry.Value(key, "UninstallString") })
                 {

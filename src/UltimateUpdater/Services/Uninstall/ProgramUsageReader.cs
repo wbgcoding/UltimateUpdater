@@ -124,7 +124,7 @@ public static partial class ProgramUsageReader
             if (entry.Kind != UninstallEntryKind.Program || string.IsNullOrWhiteSpace(entry.InstallLocation))
                 continue;
 
-            var folder = entry.InstallLocation.Trim().Trim('"').TrimEnd('\\', '/') + "\\";
+            var folder = InstallPath.Normalize(entry.InstallLocation).TrimEnd('\\') + "\\";
             if (expanded.Any(command => command.StartsWith(folder, StringComparison.OrdinalIgnoreCase)))
                 keys.Add(entry.Key);
         }
@@ -234,7 +234,7 @@ public static partial class ProgramUsageReader
             if (entry.Kind != UninstallEntryKind.Program || string.IsNullOrWhiteSpace(entry.InstallLocation))
                 continue;
 
-            var folder = entry.InstallLocation.Trim().Trim('"').TrimEnd('\\', '/') + "\\";
+            var folder = InstallPath.Normalize(entry.InstallLocation).TrimEnd('\\') + "\\";
             DateTime? latest = null;
             foreach (var record in records)
             {
@@ -255,7 +255,7 @@ public static partial class ProgramUsageReader
         if (UninstallEntryOrigin.SteamAppId(entry) is not { Length: > 0 } appId || string.IsNullOrWhiteSpace(entry.InstallLocation))
             return null;
 
-        var common = Path.GetDirectoryName(entry.InstallLocation.Trim().TrimEnd('\\', '/'));
+        var common = Path.GetDirectoryName(InstallPath.Normalize(entry.InstallLocation).TrimEnd('\\'));
         var steamapps = common is null ? null : Path.GetDirectoryName(common);
         if (steamapps is null
             || !string.Equals(Path.GetFileName(common), "common", StringComparison.OrdinalIgnoreCase)

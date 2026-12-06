@@ -138,7 +138,7 @@ public sealed class InstalledProgramInventory
             Version = Text(registry.Value(keyPath, "DisplayVersion")),
             InstallDate = ParseInstallDate(registry.Value(keyPath, "InstallDate")),
             SizeBytes = size,
-            InstallLocation = Text(registry.Value(keyPath, "InstallLocation")),
+            InstallLocation = InstallPath.Normalize(Text(registry.Value(keyPath, "InstallLocation"))),
             Scope = scope,
             QuietUninstallString = quiet,
             UninstallString = normal,

@@ -89,6 +89,17 @@ public class ProgramUsageReaderTests
     }
 
     [Fact]
+    public void Slash_install_location_matches_its_prefetch_path()
+    {
+        var when = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc);
+        var records = new[] { new UserAssistRecord(@"D:\Ubisoft\Far Cry 5\bin\FarCry5.exe", when) };
+
+        var used = ProgramUsageReader.Match([Program("farcry5", "D:/Ubisoft/Far Cry 5/")], records);
+
+        Assert.Equal(when, used["farcry5"]);
+    }
+
+    [Fact]
     public void A_folder_that_only_starts_with_the_same_letters_is_not_a_match()
     {
         var records = new[] { new UserAssistRecord(@"C:\Apps\Foobar\run.exe", DateTime.UtcNow) };

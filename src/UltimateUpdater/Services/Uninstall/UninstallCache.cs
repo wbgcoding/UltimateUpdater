@@ -22,7 +22,7 @@ public sealed class UninstallCache(string path, Func<DateTimeOffset>? clock = nu
     /// <summary>The largest file written or read: a listing of a few thousand entries is a few MB, anything beyond is not ours.</summary>
     internal const long MaxBytes = 16 * 1024 * 1024;
 
-    private const int CurrentVersion = 2;
+    private const int CurrentVersion = 3;
 
     private static readonly JsonSerializerOptions Options = new()
     {
