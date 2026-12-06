@@ -2992,4 +2992,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Ultimate Updater のアンインストーラーを起動できませんでした。</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM ハンドラー</value>
+  </data>
 </root>

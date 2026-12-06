@@ -1,10 +1,12 @@
 using System.Buffers.Binary;
+using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Security;
 using System.Text;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
+using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Services.Startup;
 
@@ -80,6 +82,60 @@ internal static class StartupReadHelpers
         {
             return TargetState.Unknown;
         }
+    }
+
+    internal static string? ResolveWindowsPath(string? value, string windowsDirectory)
+    {
+        var path = CleanText(value)?.Trim('"');
+        if (string.IsNullOrEmpty(path) || path.Any(char.IsControl) ||
+            path.IndexOfAny(['%', '"', '|', '?', '*', '<', '>']) >= 0)
+            return null;
+
+        const string systemRoot = @"\SystemRoot\";
+        if (windowsDirectory.Length > 0 && path.StartsWith(systemRoot, StringComparison.OrdinalIgnoreCase))
+            return Path.Combine(windowsDirectory, path[systemRoot.Length..]);
+
+        if (Path.IsPathFullyQualified(path))
+            return path;
+
+        if (windowsDirectory.Length == 0)
+            return null;
+
+        if (path.StartsWith(@"System32\", StringComparison.OrdinalIgnoreCase))
+            return Path.Combine(windowsDirectory, path);
+
+        return path.IndexOfAny(['\\', '/', ':']) < 0
+            ? Path.Combine(windowsDirectory, "System32", path)
+            : null;
+    }
+
+    internal static string? LoadLocalResource(string source, string windowsDirectory)
+    {
+        var separator = source.LastIndexOf(',');
+        if (separator <= 1 || !int.TryParse(source.AsSpan(separator + 1), NumberStyles.Integer,
+            CultureInfo.InvariantCulture, out var resource) || resource >= 0)
+        {
+            return null;
+        }
+
+        var path = ResolveWindowsPath(Expand(source[1..separator]), windowsDirectory);
+        if (path is null || path.IndexOfAny([',', ';']) >= 0 || Probe(path) != TargetState.File)
+            return null;
+
+        return IndirectString.Load(string.Create(CultureInfo.InvariantCulture, $"@{path},{resource}"));
+    }
+
+    internal static string? Expand(string? value) =>
+        value is null ? null : CleanText(Environment.ExpandEnvironmentVariables(value));
+
+    internal static string? CleanText(string? value)
+    {
+        if (value is null || value.Length > MaxValueLength ||
+            value.Any(c => char.IsControl(c) && c is not ('\t' or '\r' or '\n')))
+            return null;
+
+        var text = value.Trim();
+        return text.Length == 0 ? null : text;
     }
 
     internal static bool IsReadError(Exception error) =>

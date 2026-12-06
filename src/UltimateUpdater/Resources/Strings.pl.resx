@@ -2992,4 +2992,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Nie udało się uruchomić programu odinstalowującego Ultimate Updater.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>Program obsługi COM</value>
+  </data>
 </root>

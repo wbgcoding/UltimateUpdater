@@ -2992,4 +2992,7 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Não foi possível iniciar o desinstalador do Ultimate Updater.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>Manipulador COM</value>
+  </data>
 </root>

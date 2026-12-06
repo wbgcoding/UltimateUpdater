@@ -2992,4 +2992,7 @@ Esto no se puede deshacer.</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>No se pudo iniciar el desinstalador de Ultimate Updater.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>Controlador COM</value>
+  </data>
 </root>

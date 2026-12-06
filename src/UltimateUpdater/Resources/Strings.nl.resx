@@ -2992,4 +2992,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Het verwijderprogramma van Ultimate Updater kon niet worden gestart.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM-handler</value>
+  </data>
 </root>

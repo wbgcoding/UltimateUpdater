@@ -188,7 +188,7 @@ internal sealed partial class ServiceReader(LoggingService logging)
 
         var unquoted = command[0] != '"';
         var image = unquoted ? RegistryCleanupSafety.ExtractFilePath(command, fileExists) ?? tokens[0] : tokens[0];
-        var path = ToServicePath(image, windowsDirectory);
+        var path = ResolveWindowsPath(image, windowsDirectory);
         if (!string.Equals(Path.GetFileName(path), "svchost.exe", StringComparison.OrdinalIgnoreCase))
             return path;
 
@@ -196,33 +196,8 @@ internal sealed partial class ServiceReader(LoggingService logging)
             ? UninstallCommandLine.SplitArguments(command[image.Length..]) ?? []
             : tokens.Skip(1);
         return arguments.Any(arg => string.Equals(arg, "-k", StringComparison.OrdinalIgnoreCase))
-            ? ToServicePath(readServiceDll(), windowsDirectory)
+            ? ResolveWindowsPath(readServiceDll(), windowsDirectory)
             : path;
-    }
-
-    private static string? ToServicePath(string? value, string windowsDirectory)
-    {
-        var path = CleanText(value)?.Trim('"');
-        if (string.IsNullOrEmpty(path) || path.Any(char.IsControl) ||
-            path.IndexOfAny(['%', '"', '|', '?', '*', '<', '>']) >= 0)
-            return null;
-
-        const string systemRoot = @"\SystemRoot\";
-        if (windowsDirectory.Length > 0 && path.StartsWith(systemRoot, StringComparison.OrdinalIgnoreCase))
-            return Path.Combine(windowsDirectory, path[systemRoot.Length..]);
-
-        if (Path.IsPathFullyQualified(path))
-            return path;
-
-        if (windowsDirectory.Length == 0)
-            return null;
-
-        if (path.StartsWith(@"System32\", StringComparison.OrdinalIgnoreCase))
-            return Path.Combine(windowsDirectory, path);
-
-        return path.IndexOfAny(['\\', '/', ':']) < 0
-            ? Path.Combine(windowsDirectory, "System32", path)
-            : null;
     }
 
     internal static string ResolveDisplayName(string keyName, string? value, Func<string, string?> loadResource) =>
@@ -232,34 +207,5 @@ internal sealed partial class ServiceReader(LoggingService logging)
     {
         var text = CleanText(value);
         return text?.StartsWith('@') == true ? CleanText(loadResource(text)) : text;
-    }
-
-    private static string? LoadLocalResource(string source, string windowsDirectory)
-    {
-        var separator = source.LastIndexOf(',');
-        if (separator <= 1 || !int.TryParse(source.AsSpan(separator + 1), NumberStyles.Integer,
-            CultureInfo.InvariantCulture, out var resource) || resource >= 0)
-        {
-            return null;
-        }
-
-        var path = ToServicePath(Expand(source[1..separator]), windowsDirectory);
-        if (path is null || path.IndexOfAny([',', ';']) >= 0 || Probe(path) != TargetState.File)
-            return null;
-
-        return IndirectString.Load(string.Create(CultureInfo.InvariantCulture, $"@{path},{resource}"));
-    }
-
-    private static string? Expand(string? value) =>
-        value is null ? null : CleanText(Environment.ExpandEnvironmentVariables(value));
-
-    private static string? CleanText(string? value)
-    {
-        if (value is null || value.Length > MaxValueLength ||
-            value.Any(c => char.IsControl(c) && c is not ('\t' or '\r' or '\n')))
-            return null;
-
-        var text = value.Trim();
-        return text.Length == 0 ? null : text;
     }
 }

@@ -2992,4 +2992,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Ultimate Updater kaldırıcısı başlatılamadı.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM işleyicisi</value>
+  </data>
 </root>

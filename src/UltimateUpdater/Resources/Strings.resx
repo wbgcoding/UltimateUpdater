@@ -2992,4 +2992,7 @@ Continue with admin rights?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>The uninstaller of Ultimate Updater could not be started.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM handler</value>
+  </data>
 </root>

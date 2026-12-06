@@ -2992,4 +2992,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Dezinstalatorul Ultimate Updater nu a putut fi pornit.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>Rutina de tratare COM</value>
+  </data>
 </root>

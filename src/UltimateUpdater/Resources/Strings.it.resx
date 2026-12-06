@@ -2992,4 +2992,7 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Non è stato possibile avviare il programma di disinstallazione di Ultimate Updater.</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>Gestore COM</value>
+  </data>
 </root>

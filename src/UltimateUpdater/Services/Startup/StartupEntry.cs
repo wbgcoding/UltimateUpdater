@@ -47,6 +47,21 @@ public enum StartupTaskTriggers
     Other = 1 << 3,
 }
 
+public enum StartupTaskState
+{
+    Unknown,
+    Disabled,
+    Queued,
+    Ready,
+    Running,
+}
+
+public enum StartupTaskRunLevel
+{
+    LeastPrivilege,
+    Highest,
+}
+
 public enum StartupImpact
 {
     NotMeasured,
@@ -92,6 +107,9 @@ public sealed record StartupEntry
     public string? Description { get; init; }
 
     public string? TaskPath { get; init; }
+    public StartupTaskState TaskState { get; init; }
+    public StartupTaskRunLevel? RunLevel { get; init; }
+    public bool IsOwn { get; init; }
     public StartupTaskTriggers Triggers { get; init; }
     public DateTime? LastRun { get; init; }
     public DateTime? NextRun { get; init; }

@@ -2992,4 +2992,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>无法启动 Ultimate Updater 的卸载程序。</value>
   </data>
+  <data name="StartupTaskComHandler" xml:space="preserve">
+    <value>COM 处理程序</value>
+  </data>
 </root>
