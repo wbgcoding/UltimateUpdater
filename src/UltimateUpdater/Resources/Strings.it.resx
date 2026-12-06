@@ -3013,4 +3013,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Spegni ora</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows non ha accettato la richiesta. Riavvia o spegni il PC da solo.</value>
+  </data>
 </root>

@@ -3013,4 +3013,10 @@ Continuar com direitos de administrador?</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Desligar agora</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>O Windows não aceitou o pedido. Reinicie ou desligue o PC você mesmo.</value>
+  </data>
 </root>

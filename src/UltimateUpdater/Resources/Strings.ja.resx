@@ -3013,4 +3013,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>今すぐシャットダウン</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows が要求を受け付けませんでした。PC を自分で再起動またはシャットダウンしてください。</value>
+  </data>
 </root>

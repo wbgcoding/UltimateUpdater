@@ -3013,4 +3013,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Oprește acum</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows nu a acceptat cererea. Repornește sau oprește singur PC-ul.</value>
+  </data>
 </root>

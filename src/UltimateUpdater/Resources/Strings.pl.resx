@@ -3013,4 +3013,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Wyłącz teraz</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>System Windows nie przyjął żądania. Uruchom ponownie lub wyłącz komputer samodzielnie.</value>
+  </data>
 </root>

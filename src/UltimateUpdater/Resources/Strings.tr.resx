@@ -3013,4 +3013,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Şimdi kapat</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows isteği kabul etmedi. Bilgisayarı kendin yeniden başlat veya kapat.</value>
+  </data>
 </root>

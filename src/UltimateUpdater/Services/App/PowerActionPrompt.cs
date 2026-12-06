@@ -26,7 +26,7 @@ public static class PowerActionPrompt
     internal static Func<PowerAction, Task<bool>> Executor { get; set; } = ExecuteAsync;
 
     /// <summary>Shows the countdown for the view model and answers whether it ended in "go ahead". A test replaces it with a probe.</summary>
-    internal static Func<PowerActionCountdownViewModel, Window?, Task<bool>> WindowHost { get; set; } = (_, _) => Task.FromResult(false);
+    internal static Func<PowerActionCountdownViewModel, Window?, Task<bool>> WindowHost { get; set; } = PowerActionCountdownWindow.ShowAsync;
 
     /// <summary>Where the two log lines go; wired once at startup, null in tests that do not care.</summary>
     internal static Action<string>? Log { get; set; }
@@ -83,7 +83,11 @@ public static class PowerActionPrompt
                 return false;
 
             Log?.Invoke($"Power action {Name(action)} requested: {reason}");
-            return await Executor(action);
+            var accepted = await Executor(action);
+            if (!accepted)
+                Dialogs.Error(LocalizationService.Instance["PowerActionFailed"]);
+
+            return accepted;
         }
         finally
         {

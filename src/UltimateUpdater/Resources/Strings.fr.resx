@@ -3013,4 +3013,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Éteindre maintenant</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows n'a pas accepté la demande. Redémarrez ou éteignez le PC vous-même.</value>
+  </data>
 </root>

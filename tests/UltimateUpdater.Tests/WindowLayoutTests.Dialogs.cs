@@ -1178,6 +1178,43 @@ public partial class WindowLayoutTests
         });
     }
 
+    /// <summary>The restart/shutdown countdown with a very long reason: the reason stops at six lines, nothing is clipped, in both themes and the longest language.</summary>
+    [Theory]
+    [InlineData("light")]
+    [InlineData("dark")]
+    public void Power_action_window_fits_in_light_and_dark(string theme)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply("de");
+            ApplyTheme(theme);
+
+            var clock = new HandDrivenTimeProvider(new DateTimeOffset(2026, 12, 6, 20, 0, 0, TimeSpan.Zero));
+            var viewModel = new PowerActionCountdownViewModel(PowerAction.Shutdown, string.Join(' ', Enumerable.Repeat("Ein sehr langer Grund, der weit ueber die Zeilen hinausgeht.", 12)), clock);
+            clock.Advance(TimeSpan.FromSeconds(241));
+            viewModel.Tick();
+
+            var window = new PowerActionCountdownWindow(viewModel);
+            result = WpfHarness.RenderWindow(window, $"power-action-{theme}-de", (int)window.Width, (int)window.MaxHeight);
+
+            var reason = (System.Windows.Controls.TextBlock)window.FindName("ReasonBlock");
+            Assert.True(reason.ActualHeight <= 108.5, $"The reason grew to {reason.ActualHeight}px, past six lines.");
+            Assert.Equal("0:59", ((System.Windows.Controls.TextBlock)window.FindName("CountdownText")).Text);
+
+            window.Close();
+        });
+
+        AssertRendered(result);
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply("de");
+            ApplyTheme("dark");
+        });
+    }
+
     /// <summary>
     /// This fix's inventory pass: IgnoreListWindow had no render coverage at all. Both the populated and
     /// the explicit empty state (HasNoEntries), since the window's own template only ever shows one of the

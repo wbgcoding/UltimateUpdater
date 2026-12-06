@@ -3013,4 +3013,10 @@ Continue with admin rights?</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Shut down now</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows did not accept the request. Restart or shut down the PC yourself.</value>
+  </data>
 </root>

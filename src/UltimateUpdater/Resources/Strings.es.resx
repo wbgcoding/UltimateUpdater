@@ -3013,4 +3013,10 @@ Esto no se puede deshacer.</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Apagar ahora</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows no aceptó la solicitud. Reinicia o apaga el PC tú mismo.</value>
+  </data>
 </root>

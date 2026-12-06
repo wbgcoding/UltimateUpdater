@@ -3013,4 +3013,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Jetzt herunterfahren</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows hat die Anfrage nicht angenommen. Starte den PC selbst neu oder fahre ihn herunter.</value>
+  </data>
 </root>

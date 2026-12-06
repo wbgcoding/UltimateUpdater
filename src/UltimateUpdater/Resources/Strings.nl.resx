@@ -3013,4 +3013,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="PowerActionShutdownNow" xml:space="preserve">
     <value>Nu afsluiten</value>
   </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows heeft het verzoek niet geaccepteerd. Herstart of sluit de pc zelf af.</value>
+  </data>
 </root>
