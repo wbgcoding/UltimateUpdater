@@ -99,6 +99,36 @@ public class ChangelogCatalogTests
     }
 
     [Fact]
+    public void About_text_lists_newest_first_with_headers()
+    {
+        var releases = ChangelogCatalog.Parse(Fixture, includeUnreleased: true);
+        var minor = ChangelogCatalog.SameMinor(releases, new Version(1, 1, 2));
+
+        var text = ChangelogCatalog.FormatReleases(
+            minor, "Version {0} ({1})", "Version {0}", System.Globalization.CultureInfo.GetCultureInfo("de-DE"));
+
+        var first = text.IndexOf("Version 1.1.2 (30.10.2026)", StringComparison.Ordinal);
+        var second = text.IndexOf("Version 1.1.1 (25.10.2026)", StringComparison.Ordinal);
+        var third = text.IndexOf("Version 1.1.0 (23.10.2026)", StringComparison.Ordinal);
+        Assert.True(first == 0 && second > first && third > second, text);
+        Assert.Contains("One one two.\n\nVersion 1.1.1", text);
+        Assert.DoesNotContain("Two point zero.", text);
+    }
+
+    [Fact]
+    public void About_text_header_without_a_date_has_no_brackets()
+    {
+        var releases = ChangelogCatalog.Parse(Fixture, includeUnreleased: true);
+        var minor = ChangelogCatalog.SameMinor(releases, new Version(1, 3, 0));
+
+        var text = ChangelogCatalog.FormatReleases(
+            minor, "Version {0} ({1})", "Version {0}", System.Globalization.CultureInfo.InvariantCulture);
+
+        Assert.StartsWith("Version 1.3.0\n", text);
+        Assert.DoesNotContain("(", text.Split('\n')[0]);
+    }
+
+    [Fact]
     public void Exact_finds_one_version()
     {
         var releases = ChangelogCatalog.Parse(Fixture, includeUnreleased: false);

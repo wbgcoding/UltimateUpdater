@@ -3169,4 +3169,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="WhatsNewBody" xml:space="preserve">
     <value>Ultimate Updater wurde von {0} auf {1} aktualisiert.</value>
   </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Version {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
 </root>

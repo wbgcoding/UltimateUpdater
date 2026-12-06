@@ -40,6 +40,21 @@ public static class ChangelogCatalog
     public static ChangelogRelease? Exact(Version version, LoggingService? logging = null) =>
         Exact(Load(logging), version);
 
+    /// <summary>
+    /// One text for the About window: per release a header line (<paramref name="header"/> with version and date, or
+    /// <paramref name="headerNoDate"/> without a date), then the entry, a blank line between releases. The order is kept.
+    /// </summary>
+    public static string FormatReleases(
+        IReadOnlyList<ChangelogRelease> releases, string header, string headerNoDate, CultureInfo culture) =>
+        string.Join("\n\n", releases.Select(release =>
+        {
+            var version = release.Version.ToString(3);
+            var line = release.Date is { } date
+                ? string.Format(culture, header, version, date.ToString("d", culture))
+                : string.Format(culture, headerNoDate, version);
+            return $"{line}\n{release.Body.Trim()}";
+        }));
+
     internal static ChangelogRelease? Exact(IReadOnlyList<ChangelogRelease> releases, Version version) =>
         releases.FirstOrDefault(release => SameVersion(release.Version, version));
 

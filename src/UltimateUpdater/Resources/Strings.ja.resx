@@ -3169,4 +3169,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="WhatsNewBody" xml:space="preserve">
     <value>Ultimate Updater を {0} から {1} に更新しました。</value>
   </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>バージョン {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
 </root>

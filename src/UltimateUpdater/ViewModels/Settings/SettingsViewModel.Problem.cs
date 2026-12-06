@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -19,6 +21,35 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>True when the clipboard was held open by another process and the report could not be copied.</summary>
     [ObservableProperty]
     private bool reportCopyFailed;
+
+    /// <summary>Opens the app's own changelog window with every release of the running major.minor, newest first. Owned by the settings window, one window per kind.</summary>
+    [RelayCommand]
+    private void ShowAppChangelog()
+    {
+        var running = Services.SelfUpdate.SelfUpdateService.CurrentVersion;
+        var releases = Version.TryParse(running, out var version)
+            ? ChangelogCatalog.SameMinor(new Version(version.Major, version.Minor, Math.Max(version.Build, 0)), _logging)
+            : [];
+        var text = releases.Count == 0
+            ? Loc["ChangelogNone"]
+            : ChangelogCatalog.FormatReleases(
+                releases, Loc["AboutChangelogHeader"], Loc["AboutChangelogHeaderNoDate"], CultureInfo.CurrentUICulture);
+        var viewModel = new ChangelogViewModel(
+            Loc["AppTitle"], MinorText(running), text, $"{RepositoryUrl}/blob/main/CHANGELOG.md", _logging);
+
+        var existing = Application.Current?.Windows.OfType<ChangelogWindow>().FirstOrDefault(open => open.IsLoaded);
+        existing?.Close();
+
+        var window = new ChangelogWindow(viewModel)
+        {
+            Owner = Application.Current?.Windows.OfType<SettingsWindow>().FirstOrDefault(open => open.IsLoaded)
+                    ?? Application.Current?.MainWindow,
+        };
+        window.Show();
+    }
+
+    private static string MinorText(string running) =>
+        Version.TryParse(running, out var version) ? $"{version.Major}.{version.Minor}" : running;
 
     [RelayCommand]
     private void ReportProblem()

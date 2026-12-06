@@ -3169,4 +3169,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="WhatsNewBody" xml:space="preserve">
     <value>Ultimate Updater a fost actualizat de la {0} la {1}.</value>
   </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Versiunea {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Versiunea {0}</value>
+  </data>
 </root>
