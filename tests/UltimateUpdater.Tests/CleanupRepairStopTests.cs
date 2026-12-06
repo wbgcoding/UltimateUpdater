@@ -129,10 +129,10 @@ public class CleanupRepairStopTests
         var host = new ElevatedHost(logging);
         worker.AttachTo(host);
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-repair-stop-s-").FullName, "settings.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-repair-stop-s-"), "settings.json"));
         settings.Current.Install.CreateRestorePoint = false;
         var history = new CleanupHistoryService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-repair-stop-h-").FullName, "history.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-repair-stop-h-"), "history.json"));
 
         CleanupViewModel? viewModel = null;
         WpfHarness.OnUiThread(() =>

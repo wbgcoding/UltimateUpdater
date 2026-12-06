@@ -35,7 +35,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply(language);
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(
                 new UltimateUpdater.Services.Cleanup.CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
@@ -83,7 +83,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply(language);
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(
                 new UltimateUpdater.Services.Cleanup.CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
@@ -143,7 +143,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -187,7 +187,7 @@ public partial class WindowLayoutTests
             ApplyTheme("light");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -218,7 +218,7 @@ public partial class WindowLayoutTests
             ApplyTheme("dark");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -253,7 +253,7 @@ public partial class WindowLayoutTests
                 File.Delete(timestampPath);
             RestorePointThrottle.TryWriteCreated(logging, new DateTimeOffset(2026, 9, 1, 8, 0, 0, TimeSpan.Zero));
 
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -290,7 +290,7 @@ public partial class WindowLayoutTests
             if (File.Exists(timestampPath))
                 File.Delete(timestampPath);
 
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -341,7 +341,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -380,7 +380,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -407,7 +407,7 @@ public partial class WindowLayoutTests
             ApplyTheme("light");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -443,7 +443,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -489,7 +489,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -537,7 +537,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -584,7 +584,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -655,7 +655,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -724,7 +724,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -799,7 +799,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -847,7 +847,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -909,7 +909,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -974,7 +974,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1048,7 +1048,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1107,7 +1107,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1169,7 +1169,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1216,7 +1216,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1253,7 +1253,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1306,7 +1306,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1367,7 +1367,7 @@ public partial class WindowLayoutTests
             ApplyTheme("dark");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1472,7 +1472,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1519,7 +1519,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1563,7 +1563,7 @@ public partial class WindowLayoutTests
                 ApplyTheme("light");
 
                 var logging = new LoggingService();
-                var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+                var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
                 var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
                 WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1609,7 +1609,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply("de");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1657,7 +1657,7 @@ public partial class WindowLayoutTests
                 ApplyTheme("light");
 
                 var logging = new LoggingService();
-                var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+                var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
                 var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
                 WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1704,7 +1704,7 @@ public partial class WindowLayoutTests
         {
             LocalizationService.Instance.Apply("de");
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             // Its own empty history: other tests in the run leave entries in the shared test data folder.
             var history = new CleanupHistoryService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-cleanup-history-{Guid.NewGuid():N}.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings, history: history);
@@ -1729,7 +1729,7 @@ public partial class WindowLayoutTests
         {
             LocalizationService.Instance.Apply("de");
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             // Its own empty history: other tests in the run leave entries in the shared test data folder.
             var history = new CleanupHistoryService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-cleanup-history-{Guid.NewGuid():N}.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings, history: history);
@@ -1787,7 +1787,7 @@ public partial class WindowLayoutTests
         {
             LocalizationService.Instance.Apply(language);
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var history = new CleanupHistoryService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-cleanup-history-{Guid.NewGuid():N}.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings, history: history);
             WpfHarness.WaitForCleanupCatalog(viewModel);
@@ -1836,7 +1836,7 @@ public partial class WindowLayoutTests
         {
             LocalizationService.Instance.Apply("de");
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             // Its own empty history: other tests in the run leave entries in the shared test data folder.
             var history = new CleanupHistoryService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-cleanup-history-{Guid.NewGuid():N}.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings, history: history);
@@ -1880,7 +1880,7 @@ public partial class WindowLayoutTests
         {
             LocalizationService.Instance.Apply(language);
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1927,7 +1927,7 @@ public partial class WindowLayoutTests
         {
             LocalizationService.Instance.Apply("de");
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -1971,7 +1971,7 @@ public partial class WindowLayoutTests
                 ApplyTheme("light");
 
                 var logging = new LoggingService();
-                var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+                var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
                 var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
                 WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -2011,7 +2011,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply(language);
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(
                 new UltimateUpdater.Services.Cleanup.CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);

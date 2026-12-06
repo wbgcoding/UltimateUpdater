@@ -17,7 +17,7 @@ public class SettingsSourceVisibilityTests
         // Isolated settings file: the parameterless SettingsService constructor reads/writes the real,
         // shared settings.json this machine actually uses, which a source-enabled assertion must never
         // depend on.
-        var settingsPath = Path.Combine(Directory.CreateTempSubdirectory("wu-source-visibility-").FullName, "settings.json");
+        var settingsPath = Path.Combine(TestTempRun.Create("wu-source-visibility-"), "settings.json");
         return new SettingsViewModel(
             new SettingsService(logging, settingsPath), logging, new ThemeService(), new AutostartService(logging),
             ["winget", "npm", "scoop"], isSourceNotInstalled: isNotInstalled);

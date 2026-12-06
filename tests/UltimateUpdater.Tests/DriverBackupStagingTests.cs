@@ -18,7 +18,7 @@ namespace UltimateUpdater.Tests;
 [Collection("DriverStaging")]
 public sealed class DriverBackupStagingTests : IDisposable
 {
-    private readonly string _root = Path.Combine(Path.GetTempPath(), "wu-driverstaging-" + Guid.NewGuid());
+    private readonly string _root = Path.Combine(TestTempRun.Shared.Root, "wu-driverstaging-" + Guid.NewGuid());
 
     public DriverBackupStagingTests()
     {
@@ -137,7 +137,7 @@ public sealed class DriverBackupStagingTests : IDisposable
     {
         const string name = "2026-10-03_120000";
         DriverBackupStaging.StagingNameOverride = name;
-        var elsewhere = Path.Combine(Path.GetTempPath(), "wu-driverstaging-elsewhere-" + Guid.NewGuid());
+        var elsewhere = Path.Combine(TestTempRun.Shared.Root, "wu-driverstaging-elsewhere-" + Guid.NewGuid());
         Directory.CreateDirectory(elsewhere);
         var backups = Path.Combine(_root, "UltimateUpdater", "driver-backups");
         Directory.CreateDirectory(backups);
@@ -283,7 +283,7 @@ public sealed class DriverBackupStagingTests : IDisposable
     [Fact]
     public void PrepareStagingRoot_refuses_an_app_folder_that_is_a_junction()
     {
-        var elsewhere = Path.Combine(Path.GetTempPath(), "wu-driverstaging-app-" + Guid.NewGuid());
+        var elsewhere = Path.Combine(TestTempRun.Shared.Root, "wu-driverstaging-app-" + Guid.NewGuid());
         Directory.CreateDirectory(elsewhere);
         var appRoot = Path.Combine(_root, "UltimateUpdater");
         TestLinks.CreateJunction(appRoot, elsewhere);
@@ -311,7 +311,7 @@ public sealed class DriverBackupStagingTests : IDisposable
     [Fact]
     public void PrepareStagingRoot_refuses_when_the_root_is_reached_through_a_junction()
     {
-        var realTarget = Path.Combine(Path.GetTempPath(), "wu-driverstaging-target-" + Guid.NewGuid());
+        var realTarget = Path.Combine(TestTempRun.Shared.Root, "wu-driverstaging-target-" + Guid.NewGuid());
         Directory.CreateDirectory(realTarget);
 
         // Replace the plain override directory with a junction pointing elsewhere: PrepareStagingRoot must

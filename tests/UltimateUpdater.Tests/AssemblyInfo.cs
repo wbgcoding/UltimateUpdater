@@ -4,6 +4,7 @@
 // seconds, so serialising it costs nothing worth having.
 [assembly: CollectionBehavior(DisableTestParallelization = true)]
 [assembly: TestCollectionOrderer("UltimateUpdater.Tests.RenderLastCollectionOrderer", "UltimateUpdater.Tests")]
+[assembly: TestFramework("UltimateUpdater.Tests.TestRunFramework", "UltimateUpdater.Tests")]
 
 namespace UltimateUpdater.Tests;
 

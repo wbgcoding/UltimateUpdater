@@ -117,7 +117,7 @@ public class CleanupCategoryVisibilityTests
     public void The_hidden_category_count_is_raised_once_the_catalogue_arrives()
     {
         var logging = new LoggingService();
-        var folder = Directory.CreateTempSubdirectory("wu-cleanup-hidden-").FullName;
+        var folder = TestTempRun.Create("wu-cleanup-hidden-");
         var settings = new SettingsService(logging, Path.Combine(folder, "settings.json"));
         var history = new CleanupHistoryService(logging, Path.Combine(folder, "history.json"));
         var viewModel = new CleanupViewModel(

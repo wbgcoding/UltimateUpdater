@@ -53,7 +53,7 @@ internal static class WpfHarness
 
     private static string CreateRedirectedUserDataRoot()
     {
-        var directory = Directory.CreateTempSubdirectory("wu-test-userdata-").FullName;
+        var directory = TestTempRun.Create("wu-test-userdata-");
 
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>
         {

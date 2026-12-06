@@ -351,7 +351,7 @@ public class CleanupServiceTests : IDisposable
 
     private static Models.Settings.RegistryCleanupSettings RegistrySettings() => new()
     {
-        BackupFolder = Directory.CreateTempSubdirectory("wu-registry-backup-").FullName,
+        BackupFolder = TestTempRun.Create("wu-registry-backup-"),
         RetentionCount = 1,
     };
 

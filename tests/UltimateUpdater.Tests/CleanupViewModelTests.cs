@@ -39,14 +39,14 @@ public partial class CleanupViewModelTests : IDisposable
 
     private static SettingsService CreateSettings() => new(
         new LoggingService(),
-        Path.Combine(Directory.CreateTempSubdirectory("wu-cleanup-selection-").FullName, "settings.json"));
+        Path.Combine(TestTempRun.Create("wu-cleanup-selection-"), "settings.json"));
 
     /// <summary>Isolated from a real machine's cleanup-history.json, the default `history: null` falls back to
     /// the production path, which is fine for tests that never look at History but wrong for ones that
     /// assert on it (a machine with real past runs would make an "is empty" test fail).</summary>
     private CleanupHistoryService CreateHistory()
     {
-        var folder = Directory.CreateTempSubdirectory("wu-cleanup-history-").FullName;
+        var folder = TestTempRun.Create("wu-cleanup-history-");
         _historyFolders.Add(folder);
         return new CleanupHistoryService(new LoggingService(), Path.Combine(folder, "history.json"));
     }

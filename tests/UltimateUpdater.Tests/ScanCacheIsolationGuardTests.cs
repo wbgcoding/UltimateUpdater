@@ -33,7 +33,7 @@ public class ScanCacheIsolationGuardTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+                TestTempRun.Create("wu-vm-test-"), "settings.json"));
             var history = new HistoryService(logging);
             var sources = new List<IUpdateSource>();
 

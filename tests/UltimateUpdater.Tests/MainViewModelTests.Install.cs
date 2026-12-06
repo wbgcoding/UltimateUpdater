@@ -187,7 +187,7 @@ public partial class MainViewModelTests
             var npm = new RetryOnceSource("npm-retry-test", Record, npmAttempt2Done);
 
             var logging = new LoggingService();
-            var temp = Directory.CreateTempSubdirectory("wu-batch-retry-test-").FullName;
+            var temp = TestTempRun.Create("wu-batch-retry-test-");
             var settings = new SettingsService(logging, Path.Combine(temp, "settings.json"));
             settings.Current.Ui.Language = "en";
             var history = new HistoryService(logging, Path.Combine(temp, "history.jsonl"));

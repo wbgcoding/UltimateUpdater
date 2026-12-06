@@ -153,7 +153,7 @@ public class NetworkTargetsTests
     private static SettingsViewModel CreateSettingsViewModel(Func<string, bool>? isNotInstalled)
     {
         var logging = new LoggingService();
-        var settingsPath = Path.Combine(Directory.CreateTempSubdirectory("wu-network-targets-").FullName, "settings.json");
+        var settingsPath = Path.Combine(TestTempRun.Create("wu-network-targets-"), "settings.json");
         return new SettingsViewModel(
             new SettingsService(logging, settingsPath), logging, new ThemeService(), new AutostartService(logging),
             isSourceNotInstalled: isNotInstalled);

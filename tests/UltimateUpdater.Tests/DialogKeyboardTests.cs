@@ -93,7 +93,7 @@ public class DialogKeyboardTests
         WpfHarness.OnUiThread(() =>
         {
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new UltimateUpdater.Services.Cleanup.CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
             var window = new CleanupWindow(viewModel);

@@ -18,9 +18,9 @@ public class CleanupWindowHistoryTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(
-                logging, Path.Combine(Directory.CreateTempSubdirectory("wu-hist-").FullName, "settings.json"));
+                logging, Path.Combine(TestTempRun.Create("wu-hist-"), "settings.json"));
             var history = new CleanupHistoryService(
-                logging, Path.Combine(Directory.CreateTempSubdirectory("wu-hist-data-").FullName, "history.json"));
+                logging, Path.Combine(TestTempRun.Create("wu-hist-data-"), "history.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings, history: history);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 

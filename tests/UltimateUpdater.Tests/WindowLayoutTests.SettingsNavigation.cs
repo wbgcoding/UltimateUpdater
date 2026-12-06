@@ -13,7 +13,7 @@ public partial class WindowLayoutTests
         var logging = new LoggingService();
         // A settings file of its own: the default path follows AppPaths, which other tests in the same run
         // move and fill, so the page could open with whatever state they left behind.
-        var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+        var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
         LocalizationService.Instance.Apply("en");
 
         var viewModel = new SettingsViewModel(

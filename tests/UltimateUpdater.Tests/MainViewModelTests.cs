@@ -680,7 +680,7 @@ public partial class MainViewModelTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+                TestTempRun.Create("wu-vm-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
             settings.Current.Snoozed["winget:eslint"] = DateTimeOffset.UtcNow.AddSeconds(-1);
 
@@ -712,7 +712,7 @@ public partial class MainViewModelTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+                TestTempRun.Create("wu-vm-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
 
             var source = new FixedItemSource();
@@ -841,7 +841,7 @@ public partial class MainViewModelTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+                TestTempRun.Create("wu-vm-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
 
             var sources = new List<IUpdateSource> { new PinningCapableSource() };
@@ -883,11 +883,11 @@ public partial class MainViewModelTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+                TestTempRun.Create("wu-vm-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
 
             var historyPath = Path.Combine(
-                Directory.CreateTempSubdirectory("wu-history-test-").FullName, "history.jsonl");
+                TestTempRun.Create("wu-history-test-"), "history.jsonl");
             var sources = new List<IUpdateSource> { new PinningCapableSource() };
             var history = new HistoryService(logging, historyPath);
             history.Append(new HistoryEntry
@@ -942,7 +942,7 @@ public partial class MainViewModelTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+                TestTempRun.Create("wu-vm-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
 
             var source = new FixedItemSource();

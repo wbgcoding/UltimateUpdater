@@ -15,7 +15,7 @@ public class ScanSchedulerTests
     {
         var logging = new LoggingService();
         return new SettingsService(logging, Path.Combine(
-            Directory.CreateTempSubdirectory("wu-scanscheduler-test-").FullName, "settings.json"));
+            TestTempRun.Create("wu-scanscheduler-test-"), "settings.json"));
     }
 
     [Fact]

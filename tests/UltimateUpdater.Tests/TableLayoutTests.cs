@@ -22,7 +22,7 @@ public partial class TableLayoutTests
     {
         var settings = new SettingsService(
             new LoggingService(),
-            Path.Combine(Directory.CreateTempSubdirectory("wu-table-layout-").FullName, "settings.json"));
+            Path.Combine(TestTempRun.Create("wu-table-layout-"), "settings.json"));
         settings.Current.Ui.Language = "en";
         return settings;
     }

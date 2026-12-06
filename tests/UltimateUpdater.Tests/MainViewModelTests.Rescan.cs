@@ -163,7 +163,7 @@ public partial class MainViewModelTests
     {
         var logging = new LoggingService();
         var settings = new SettingsService(logging, Path.Combine(
-            Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+            TestTempRun.Create("wu-vm-test-"), "settings.json"));
         settings.Current.Ui.Language = "en";
         settings.Current.SelfUpdate.Enabled = false;
 

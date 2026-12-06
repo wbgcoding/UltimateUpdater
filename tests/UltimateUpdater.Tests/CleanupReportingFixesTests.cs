@@ -14,7 +14,7 @@ public class CleanupReportingFixesTests : IDisposable
 {
     private const string Sid = "S-1-5-21-1-2-3-1001";
 
-    private readonly string _root = Directory.CreateTempSubdirectory("wu-reporting-").FullName;
+    private readonly string _root = TestTempRun.Create("wu-reporting-");
 
     public CleanupReportingFixesTests()
     {

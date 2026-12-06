@@ -8,7 +8,7 @@ public class SettingsViewModelTests
     private static SettingsViewModel Create()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-settings-viewmodel-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-settings-viewmodel-"), "settings.json");
         return new SettingsViewModel(new SettingsService(logging, path), logging, new ThemeService(), new AutostartService(logging));
     }
 
@@ -19,7 +19,7 @@ public class SettingsViewModelTests
     public void The_recycle_bin_instead_of_delete_switch_toggles_and_persists_the_setting()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-settings-viewmodel-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-settings-viewmodel-"), "settings.json");
         var settings = new SettingsService(logging, path);
         var viewModel = new SettingsViewModel(settings, logging, new ThemeService(), new AutostartService(logging));
         Assert.False(viewModel.CleanupRecycleInsteadOfDelete);
@@ -45,7 +45,7 @@ public class SettingsViewModelTests
     public void The_automatic_update_check_is_off_by_default_and_the_switch_persists_it()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-settings-viewmodel-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-settings-viewmodel-"), "settings.json");
         var settings = new SettingsService(logging, path);
         var viewModel = new SettingsViewModel(settings, logging, new ThemeService(), new AutostartService(logging));
         Assert.False(viewModel.AutoUpdateCheck);
@@ -68,7 +68,7 @@ public class SettingsViewModelTests
     public void The_cleanup_prescan_switch_toggles_and_persists_the_setting()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-settings-viewmodel-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-settings-viewmodel-"), "settings.json");
         var settings = new SettingsService(logging, path);
         var viewModel = new SettingsViewModel(settings, logging, new ThemeService(), new AutostartService(logging));
         Assert.True(viewModel.CleanupPrescanAtStartup);
@@ -130,7 +130,7 @@ public class SettingsViewModelTests
     public void Unlisted_interval_and_backup_count_never_leave_a_dropdown_blank_after_construction()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-settings-viewmodel-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-settings-viewmodel-"), "settings.json");
         var settings = new SettingsService(logging, path);
         settings.Current.Scan.IntervalMinutes = 60;
         settings.Current.RegistryCleanup.RetentionCount = 7;
@@ -206,7 +206,7 @@ public class SettingsViewModelTests
     {
         var viewModel = new SettingsViewModel(
             new SettingsService(new LoggingService(), Path.Combine(
-                Directory.CreateTempSubdirectory("wu-sources-lang-").FullName, "settings.json")),
+                TestTempRun.Create("wu-sources-lang-"), "settings.json")),
             new LoggingService(), new ThemeService(), new AutostartService(new LoggingService()), ["winget"]);
 
         var toggle = viewModel.SourceToggles.First(t => t.Id == "winget");
@@ -236,7 +236,7 @@ public class SettingsViewModelTests
     public void Reloading_settings_does_not_re_populate_the_sources_dictionary_per_toggle()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-sources-reload-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-sources-reload-"), "settings.json");
         var settings = new SettingsService(logging, path);
 
         var viewModel = new SettingsViewModel(
@@ -265,7 +265,7 @@ public class SettingsViewModelTests
     public void Switching_a_source_off_is_persisted_and_unknown_sources_default_to_on()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-sources-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-sources-"), "settings.json");
         var settings = new SettingsService(logging, path);
 
         var viewModel = new SettingsViewModel(
@@ -341,7 +341,7 @@ public class SettingsViewModelTests
     public void All_sources_toggle_reflects_and_flips_every_source()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-allsrc-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-allsrc-"), "settings.json");
         var settings = new SettingsService(logging, path);
 
         var viewModel = new SettingsViewModel(
@@ -369,7 +369,7 @@ public class SettingsViewModelTests
     public void Changing_a_toggle_persists_it()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-toggle-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-toggle-"), "settings.json");
         var settings = new SettingsService(logging, path);
         var viewModel = new SettingsViewModel(settings, logging, new ThemeService(), new AutostartService(logging));
         var original = viewModel.ScanOnStart;
@@ -387,7 +387,7 @@ public class SettingsViewModelTests
     public void Releasing_one_excluded_path_removes_it_and_persists()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-excluded-release-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-excluded-release-"), "settings.json");
         var settings = new SettingsService(logging, path);
         settings.Current.CleanupPermanentlyExcludedPaths.AddRange(["C:\\a\\Cache", "C:\\b\\Temp"]);
         settings.Save();
@@ -419,7 +419,7 @@ public class SettingsViewModelTests
         Dialogs.SuppressInteractiveDialogs = true;
 
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-excluded-releaseall-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-excluded-releaseall-"), "settings.json");
         var settings = new SettingsService(logging, path);
         settings.Current.CleanupPermanentlyExcludedPaths.AddRange(["C:\\a\\Cache", "C:\\b\\Temp"]);
         settings.Save();
@@ -440,7 +440,7 @@ public class SettingsViewModelTests
     public void Reloading_settings_empties_the_excluded_paths_collection()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-excluded-reload-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-excluded-reload-"), "settings.json");
         var settings = new SettingsService(logging, path);
         settings.Current.CleanupPermanentlyExcludedPaths.Add("C:\\a\\Cache");
         settings.Save();
@@ -465,7 +465,7 @@ public class SettingsViewModelTests
     [Fact]
     public void Deleting_the_app_data_removes_every_file_the_app_writes()
     {
-        var dataDirectory = Directory.CreateTempSubdirectory("wu-appdata-clean-").FullName;
+        var dataDirectory = TestTempRun.Create("wu-appdata-clean-");
         foreach (var relative in AppDataCleaner.OwnedDirectories)
             File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(dataDirectory, relative)).FullName, "x.dat"), "x");
 
@@ -487,7 +487,7 @@ public class SettingsViewModelTests
     private static (SettingsViewModel ViewModel, SettingsService Settings) CreateWithSettings()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-settings-viewmodel-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-settings-viewmodel-"), "settings.json");
         var settings = new SettingsService(logging, path);
         return (new SettingsViewModel(settings, logging, new ThemeService(), new AutostartService(logging)), settings);
     }

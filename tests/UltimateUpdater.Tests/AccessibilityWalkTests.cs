@@ -237,7 +237,7 @@ public class AccessibilityWalkTests
     }
 
     private static string TempSettingsPath() =>
-        Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json");
+        Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json");
 
     /// <summary>Detaches the window's content and lays it out at a generous size, the same idea as
     /// <see cref="WpfHarness.RenderWindow"/> minus the PNG: nothing here needs a picture, only real visual

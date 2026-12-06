@@ -17,11 +17,11 @@ public partial class MainViewModelTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+                TestTempRun.Create("wu-vm-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
 
             var historyPath = Path.Combine(
-                Directory.CreateTempSubdirectory("wu-history-test-").FullName, "history.jsonl");
+                TestTempRun.Create("wu-history-test-"), "history.jsonl");
             var sources = new List<IUpdateSource> { new PinningCapableSource() };
             var history = new HistoryService(logging, historyPath);
             history.Append(new HistoryEntry
@@ -63,11 +63,11 @@ public partial class MainViewModelTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(
-                Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+                TestTempRun.Create("wu-vm-test-"), "settings.json"));
             settings.Current.Ui.Language = "en";
 
             var historyPath = Path.Combine(
-                Directory.CreateTempSubdirectory("wu-history-test-").FullName, "history.jsonl");
+                TestTempRun.Create("wu-history-test-"), "history.jsonl");
             var sources = new List<IUpdateSource> { new PinningCapableSource() };
             var history = new HistoryService(logging, historyPath);
             history.Append(new HistoryEntry

@@ -14,7 +14,7 @@ public class SettingsLocalizationAndNamesTests
     private static SettingsViewModel Create(Func<Task<SelfUpdateCheckOutcome>>? check = null)
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-settings-loc-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-settings-loc-"), "settings.json");
         return new SettingsViewModel(
             new SettingsService(logging, path), logging, new ThemeService(), new AutostartService(logging),
             checkForUpdates: check);

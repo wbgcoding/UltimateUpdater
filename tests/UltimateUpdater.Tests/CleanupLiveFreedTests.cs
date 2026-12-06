@@ -11,7 +11,7 @@ namespace UltimateUpdater.Tests;
 [Trait("Layer", "UI")]
 public class CleanupLiveFreedTests : IDisposable
 {
-    private readonly string _root = Path.Combine(Path.GetTempPath(), "wu-live-freed-" + Guid.NewGuid());
+    private readonly string _root = Path.Combine(TestTempRun.Shared.Root, "wu-live-freed-" + Guid.NewGuid());
 
     public void Dispose()
     {
@@ -110,9 +110,9 @@ public class CleanupLiveFreedTests : IDisposable
         Dialogs.SuppressInteractiveDialogs = true;
         var logging = new LoggingService();
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-live-freed-s-").FullName, "settings.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-live-freed-s-"), "settings.json"));
         var history = new CleanupHistoryService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-live-freed-h-").FullName, "history.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-live-freed-h-"), "history.json"));
         var viewModel = new CleanupViewModel(service, logging, settings, history: history);
         WpfHarness.WaitForCleanupCatalog(viewModel);
         viewModel.ComponentStoreResult = new ComponentStoreAnalysis(1_000_000_000, null, null, null);
