@@ -3049,4 +3049,7 @@ Continuare con privilegi di amministratore?</value>
   <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
     <value>Le attività di pulizia personalizzate non possono essere eseguite mentre l’app è in esecuzione con diritti di amministratore.</value>
   </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Attività: {0}</value>
+  </data>
 </root>

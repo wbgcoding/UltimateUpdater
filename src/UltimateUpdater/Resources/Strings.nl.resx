@@ -3049,4 +3049,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
     <value>Aangepaste opschoontaken kunnen niet worden uitgevoerd zolang de app met administratorrechten draait.</value>
   </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Taak: {0}</value>
+  </data>
 </root>

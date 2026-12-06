@@ -3049,4 +3049,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
     <value>Uygulama yönetici haklarıyla çalışırken özel temizleme görevleri çalıştırılamaz.</value>
   </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Görev: {0}</value>
+  </data>
 </root>

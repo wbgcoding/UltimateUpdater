@@ -3049,4 +3049,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
     <value>Eigene Bereinigungsaufgaben können nicht ausgeführt werden, solange die App mit Admin-Rechten läuft.</value>
   </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Aufgabe: {0}</value>
+  </data>
 </root>

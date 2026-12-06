@@ -4,6 +4,7 @@ using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 
 namespace UltimateUpdater.Tests;
 
@@ -154,6 +155,7 @@ public class CleanupHeadlessRunnerTests : IDisposable
         public required CleanupProfileStore Profiles { get; init; }
         public required string HistoryPath { get; init; }
         public required LoggingService Logging { get; init; }
+        public required CustomCleanupTaskStore Tasks { get; init; }
         public int StartRequests => Volatile.Read(ref _startRequests);
 
         private int _startRequests;
@@ -176,6 +178,7 @@ public class CleanupHeadlessRunnerTests : IDisposable
         var settings = new SettingsService(logging, Path.Combine(folder, "settings.json"));
         var historyPath = Path.Combine(folder, "history.json");
         var profiles = new CleanupProfileStore(settings, logging);
+        var tasks = new CustomCleanupTaskStore(settings, logging);
 
         var rig = new Rig
         {
@@ -184,6 +187,7 @@ public class CleanupHeadlessRunnerTests : IDisposable
             Profiles = profiles,
             HistoryPath = historyPath,
             Logging = logging,
+            Tasks = tasks,
         };
         host.EnsureStartedOverrideForTest = _ =>
         {
@@ -200,7 +204,8 @@ public class CleanupHeadlessRunnerTests : IDisposable
             return viewModel;
         }
 
-        rig.Runner = new CleanupHeadlessRunner(Create, profiles, logging);
+        rig.Runner = new CleanupHeadlessRunner(
+            Create, profiles, logging, tasks, new CustomCleanupExecutor(logging), new CleanupHistoryService(logging, historyPath));
         return rig;
     }
 
@@ -506,6 +511,102 @@ public class CleanupHeadlessRunnerTests : IDisposable
         Assert.Equal(CleanupRunOutcome.ProfileNotFound, preview.Outcome);
         Assert.Empty(preview.Rows);
         Assert.False(CleanupRunGate.IsHeld);
+    }
+
+    [Fact]
+    public async Task RunCustomTaskAsync_runs_the_task_and_writes_history()
+    {
+        var rig = CreateRig();
+        var (task, source) = SaveCustomTask(rig, "Old downloads", files: 2);
+
+        var report = await OnUi(() => rig.Runner.RunCustomTaskAsync(task.Id, CancellationToken.None, backgroundPriority: false))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        Assert.Equal(CleanupRunOutcome.Completed, report.Outcome);
+        Assert.Equal(task.Id, report.TaskId);
+        Assert.Equal(2, report.Files);
+        Assert.True(report.Bytes > 0);
+        Assert.Null(report.RefusedReasonKey);
+        Assert.Empty(Directory.GetFiles(source));
+        var entry = Assert.Single(new CleanupHistoryService(rig.Logging, rig.HistoryPath).Load());
+        Assert.Equal("task:" + task.Id, entry.Origin);
+        Assert.Equal(report.Bytes, entry.FreedBytes);
+        var area = Assert.Single(entry.Areas);
+        Assert.Equal("custom:" + task.Id, area.Id);
+        Assert.Equal("CustomTaskHistoryTitle", area.TitleKey);
+        Assert.Equal(["Old downloads"], area.TitleArguments);
+        Assert.Equal(report.Bytes, area.FreedBytes);
+        Assert.False(CleanupRunGate.IsHeld);
+    }
+
+    [Fact]
+    public async Task RunCustomTaskAsync_with_an_unknown_id_touches_nothing()
+    {
+        var rig = CreateRig();
+        var (_, source) = SaveCustomTask(rig, "Kept", files: 1);
+
+        var report = await OnUi(() => rig.Runner.RunCustomTaskAsync(Guid.NewGuid(), CancellationToken.None, backgroundPriority: false))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+        var preview = await OnUi(() => rig.Runner.PreviewCustomTaskAsync(Guid.NewGuid(), CancellationToken.None))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        Assert.Equal(CleanupRunOutcome.ProfileNotFound, report.Outcome);
+        Assert.Equal(CleanupRunOutcome.ProfileNotFound, preview.Outcome);
+        Assert.Single(Directory.GetFiles(source));
+        Assert.False(File.Exists(rig.HistoryPath));
+        Assert.False(CleanupRunGate.IsHeld);
+    }
+
+    [Fact]
+    public async Task RunCustomTaskAsync_returns_Busy_while_a_cleanup_runs()
+    {
+        var rig = CreateRig();
+        var (task, source) = SaveCustomTask(rig, "Busy", files: 1);
+
+        using (var lease = CleanupRunGate.TryEnter("test-holder"))
+        {
+            Assert.NotNull(lease);
+            var report = await OnUi(() => rig.Runner.RunCustomTaskAsync(task.Id, CancellationToken.None, backgroundPriority: false))
+                .WaitAsync(TimeSpan.FromSeconds(60));
+            Assert.Equal(CleanupRunOutcome.Busy, report.Outcome);
+        }
+
+        Assert.Single(Directory.GetFiles(source));
+        Assert.False(File.Exists(rig.HistoryPath));
+    }
+
+    [Fact]
+    public async Task PreviewCustomTaskAsync_measures_without_deleting_or_recording()
+    {
+        var rig = CreateRig();
+        var (task, source) = SaveCustomTask(rig, "Preview", files: 3);
+
+        var preview = await OnUi(() => rig.Runner.PreviewCustomTaskAsync(task.Id, CancellationToken.None))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        Assert.Equal(CleanupRunOutcome.Completed, preview.Outcome);
+        Assert.Equal(3, preview.Files);
+        Assert.Equal(30, preview.Bytes);
+        Assert.Equal(3, Directory.GetFiles(source).Length);
+        Assert.False(File.Exists(rig.HistoryPath));
+    }
+
+    /// <summary>A saved delete-everything task over a fresh temp folder holding <paramref name="files"/> files of 10 bytes.</summary>
+    private (CustomCleanupTask Task, string Source) SaveCustomTask(Rig rig, string name, int files)
+    {
+        var source = TestTempRun.Create("wu-custom-task-");
+        for (var i = 0; i < files; i++)
+            File.WriteAllBytes(Path.Combine(source, $"file{i}.tmp"), new byte[10]);
+
+        var task = new CustomCleanupTask
+        {
+            Name = name,
+            SourceFolder = source,
+            Action = CustomTaskAction.Delete,
+            Filter = CustomTaskFilterKind.All,
+        };
+        Assert.Null(rig.Tasks.Save(task));
+        return (task, source);
     }
 
     [Fact]

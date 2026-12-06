@@ -3049,4 +3049,7 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
     <value>As tarefas de limpeza personalizadas não podem ser executadas enquanto a aplicação estiver a ser executada com direitos de administrador.</value>
   </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Tarefa: {0}</value>
+  </data>
 </root>

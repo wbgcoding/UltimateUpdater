@@ -3049,4 +3049,7 @@ Esto no se puede deshacer.</value>
   <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
     <value>Las tareas de limpieza personalizadas no se pueden ejecutar mientras la aplicación se ejecuta con derechos de administrador.</value>
   </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Tarea: {0}</value>
+  </data>
 </root>

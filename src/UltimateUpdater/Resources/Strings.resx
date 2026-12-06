@@ -3049,4 +3049,7 @@ Continue with admin rights?</value>
   <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
     <value>Custom cleanup tasks cannot run while the app is running with admin rights.</value>
   </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Task: {0}</value>
+  </data>
 </root>

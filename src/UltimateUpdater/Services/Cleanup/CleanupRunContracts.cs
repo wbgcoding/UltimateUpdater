@@ -93,3 +93,22 @@ public sealed record CleanupPreview(
     IReadOnlyList<CleanupPreviewRow> Rows,
     IReadOnlyList<CleanupNotDoneTarget> NotDone,
     TimeSpan? EstimatedDuration);
+
+/// <summary>What one run or preview of a custom task did.</summary>
+/// <param name="Outcome">The overall result; <see cref="CleanupRunOutcome.ProfileNotFound"/> also stands for a task id nobody knows.</param>
+/// <param name="TaskId">The task asked for.</param>
+/// <param name="Files">Files deleted, recycled or moved away (found, for a preview).</param>
+/// <param name="Bytes">The size of those files.</param>
+/// <param name="SkippedFiles">Files left in place because they were in use or could not be handled safely.</param>
+/// <param name="SkippedBytes">The size of those files.</param>
+/// <param name="RefusedReasonKey">Resource key of why the task did not run, or null when it ran.</param>
+/// <param name="Duration">How long it took.</param>
+public sealed record CustomTaskRunReport(
+    CleanupRunOutcome Outcome,
+    Guid TaskId,
+    int Files,
+    long Bytes,
+    int SkippedFiles,
+    long SkippedBytes,
+    string? RefusedReasonKey,
+    TimeSpan Duration);

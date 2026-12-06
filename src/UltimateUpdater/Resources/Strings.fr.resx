@@ -3049,4 +3049,7 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
     <value>Les tâches de nettoyage personnalisées ne peuvent pas s’exécuter tant que l’application dispose de droits administrateur.</value>
   </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Tâche : {0}</value>
+  </data>
 </root>

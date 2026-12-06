@@ -3049,4 +3049,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
     <value>Nie można uruchamiać niestandardowych zadań czyszczenia, gdy aplikacja działa z uprawnieniami administratora.</value>
   </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Zadanie: {0}</value>
+  </data>
 </root>
