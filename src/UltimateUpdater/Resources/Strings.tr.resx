@@ -3268,4 +3268,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Yeni bir ana sürüm numarası. Bu tür güncellemeler daha çok şeyi değiştirir ve daha sık bir şeyleri bozar.</value>
   </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>İsteğe bağlı</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows bu güncelleştirmeyi isteğe bağlı güncelleştirmeler arasında listeler. Yalnızca gerekiyorsa yükleyin.</value>
+  </data>
 </root>

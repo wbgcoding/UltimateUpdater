@@ -3268,4 +3268,10 @@ Continuar com direitos de administrador?</value>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Um novo número de versão principal. Essas atualizações mudam mais coisas e quebram algo com mais frequência.</value>
   </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Opcional</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>O Windows lista esta atualização entre as opcionais. Instale-a apenas se precisar dela.</value>
+  </data>
 </root>

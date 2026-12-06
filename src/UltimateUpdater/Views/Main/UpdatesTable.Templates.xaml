@@ -345,10 +345,7 @@
                         <TextBlock Text="{Binding SnoozedBadgeLabel}" FontSize="11" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                     </Border>
-                    <!-- The install will raise the admin prompt (the queue's own rule, NeedsAdmin).
-                         It sits after the name's badges, in the column that already trims, so no
-                         fixed lane has to give up width at the minimum window size. -->
-                    <!-- Tags about the update itself (a new main version, ...): quiet pills like the ignored mark. -->
+                    <!-- Tags about the update itself (a new main version, optional, ...): quiet pills like the ignored mark. -->
                     <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
                         <Border x:Name="RowMajorTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
                                 Background="{DynamicResource ControlFillColorSecondaryBrush}"
@@ -357,7 +354,17 @@
                             <TextBlock Text="{Binding MajorTagLabel}" FontSize="11" FontWeight="SemiBold" TextWrapping="NoWrap"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                         </Border>
+                        <Border x:Name="RowOptionalTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                ToolTip="{Binding OptionalTagTooltip}"
+                                Visibility="{Binding IsOptional, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding OptionalTagLabel}" FontSize="11" FontWeight="SemiBold" TextWrapping="NoWrap"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
                     </StackPanel>
+                    <!-- The install will raise the admin prompt (the queue's own rule, NeedsAdmin).
+                         It sits after the name's badges, in the column that already trims, so no
+                         fixed lane has to give up width at the minimum window size. -->
                     <ui:SymbolIcon x:Name="RowAdminShield" Grid.Column="5" Symbol="Shield16" FontSize="13" Margin="8,0,0,0"
                                    VerticalAlignment="Center"
                                    ToolTip="{Binding NeedsAdminLabel}"

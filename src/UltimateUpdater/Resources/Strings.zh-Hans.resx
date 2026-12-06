@@ -3268,4 +3268,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>新的主版本号。这类更新改动更大，也更容易导致问题。</value>
   </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>可选</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows 将此更新列在可选更新中。仅在需要时再安装。</value>
+  </data>
 </root>

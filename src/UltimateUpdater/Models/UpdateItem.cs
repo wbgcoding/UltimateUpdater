@@ -19,6 +19,10 @@ public sealed record UpdateItem
     public string? InstalledVersion { get; init; }
     public string? AvailableVersion { get; init; }
     public bool IsCritical { get; init; }
+
+    /// <summary>Windows lists the update under its optional updates (browse only, a preview). Shown as a tag; changes nothing else.</summary>
+    public bool IsOptional { get; init; }
+
     public SourceTier Tier { get; init; } = SourceTier.A;
 
     /// <summary>

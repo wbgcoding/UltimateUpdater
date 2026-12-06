@@ -3268,4 +3268,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Een nieuw hoofdversienummer. Zulke updates veranderen meer en maken vaker iets kapot.</value>
   </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Optioneel</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows toont deze update onder de optionele updates. Installeer hem alleen als je hem nodig hebt.</value>
+  </data>
 </root>

@@ -13,9 +13,18 @@ public partial class UpdateRowViewModel
 
     public string MajorTagTooltip => LocalizationService.Instance["RowTagMajorTooltip"];
 
+    /// <summary>Windows lists the update under its optional updates: a hint only, the row behaves like any other.</summary>
+    public bool IsOptional => Item.IsOptional;
+
+    public string OptionalTagLabel => LocalizationService.Instance["RowTagOptional"];
+
+    public string OptionalTagTooltip => LocalizationService.Instance["RowTagOptionalTooltip"];
+
     private void RefreshTagText()
     {
         OnPropertyChanged(nameof(MajorTagLabel));
         OnPropertyChanged(nameof(MajorTagTooltip));
+        OnPropertyChanged(nameof(OptionalTagLabel));
+        OnPropertyChanged(nameof(OptionalTagTooltip));
     }
 }

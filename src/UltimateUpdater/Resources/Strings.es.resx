@@ -3268,4 +3268,10 @@ Esto no se puede deshacer.</value>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Un número de versión principal nuevo. Estas actualizaciones cambian más cosas y rompen algo con más frecuencia.</value>
   </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Opcional</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows muestra esta actualización entre las opcionales. Instálala solo si la necesitas.</value>
+  </data>
 </root>

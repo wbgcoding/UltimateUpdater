@@ -3268,4 +3268,10 @@ Continue with admin rights?</value>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>A new main version number. Such updates change more and break things more often.</value>
   </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows lists this update under optional updates. Install it only if you need it.</value>
+  </data>
 </root>

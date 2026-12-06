@@ -3268,4 +3268,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Un nuovo numero di versione principale. Questi aggiornamenti cambiano di più e rompono più spesso qualcosa.</value>
   </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Facoltativo</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows elenca questo aggiornamento tra quelli facoltativi. Installalo solo se ti serve.</value>
+  </data>
 </root>

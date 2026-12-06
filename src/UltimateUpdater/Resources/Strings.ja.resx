@@ -3268,4 +3268,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>新しいメジャーバージョン番号です。このような更新は変更が大きく、不具合も起きやすくなります。</value>
   </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows ではこの更新プログラムはオプションの更新として扱われます。必要な場合にのみインストールしてください。</value>
+  </data>
 </root>

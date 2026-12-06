@@ -60,6 +60,32 @@ public class ScanResultCacheTests
     }
 
     [Fact]
+    public void Cache_round_trips_IsOptional()
+    {
+        var path = TempCachePath();
+        try
+        {
+            var cache = new ScanResultCache(new LoggingService(), path);
+            var optional = new UpdateItem
+            {
+                Id = "kb-preview", SourceId = "windowsupdate", Category = UpdateCategory.SystemAndDrivers,
+                Name = "Preview update", IsOptional = true,
+            };
+
+            cache.Save([optional, MakeItem()]);
+            var loaded = cache.TryLoad();
+
+            Assert.NotNull(loaded);
+            Assert.True(loaded.Value.Items.Single(i => i.Id == "kb-preview").IsOptional);
+            Assert.False(loaded.Value.Items.Single(i => i.Id == "pkg").IsOptional);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
     public void A_cache_older_than_seven_days_is_discarded_and_the_file_is_removed()
     {
         var path = TempCachePath();

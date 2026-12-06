@@ -3268,4 +3268,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Un nouveau numéro de version principal. Ces mises à jour changent davantage de choses et cassent plus souvent quelque chose.</value>
   </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Facultative</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows classe cette mise à jour parmi les mises à jour facultatives. Installez-la uniquement si vous en avez besoin.</value>
+  </data>
 </root>
