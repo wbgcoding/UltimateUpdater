@@ -263,7 +263,8 @@
             <RowDefinition Height="Auto"/>   <!-- actions -->
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Title="{Binding Loc[UninstallerTitle]}" FontSize="16" FontWeight="SemiBold">
+        <ui:TitleBar Grid.Row="0" Title="{Binding Loc[UninstallerTitle]}" FontSize="16" FontWeight="SemiBold"
+                     ShowHelp="True" behaviors:TitleBarHelp.Topic="Uninstaller">
             <ui:TitleBar.Icon>
                 <ui:ImageIcon Style="{StaticResource TitleBarAppIcon}" Source="pack://application:,,,/UltimateUpdater;component/Assets/icon.png"/>
             </ui:TitleBar.Icon>

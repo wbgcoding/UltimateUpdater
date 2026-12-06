@@ -3070,4 +3070,7 @@ Continuar com direitos de administrador?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Salvar diagnóstico</value>
   </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Ajuda (F1)</value>
+  </data>
 </root>

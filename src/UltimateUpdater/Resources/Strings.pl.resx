@@ -3070,4 +3070,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Zapisz diagnostykę</value>
   </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Pomoc (F1)</value>
+  </data>
 </root>

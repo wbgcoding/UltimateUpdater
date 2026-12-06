@@ -3070,4 +3070,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>保存诊断信息</value>
   </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>帮助 (F1)</value>
+  </data>
 </root>

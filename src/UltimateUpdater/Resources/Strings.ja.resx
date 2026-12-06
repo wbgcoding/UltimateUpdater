@@ -3070,4 +3070,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>診断情報を保存</value>
   </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>ヘルプ (F1)</value>
+  </data>
 </root>

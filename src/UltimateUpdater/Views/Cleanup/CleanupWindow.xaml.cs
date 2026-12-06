@@ -133,6 +133,7 @@ public partial class CleanupWindow
 
         // Deliberately no DismissOnDeactivate: this is a window of its own beside the main one (see MainViewModel.ShowCleanup), so working in the main window, a new scan included, leaves it open.
         DialogKeyboard.CloseOnEscape(this);
+        TitleBarHelp.BindF1(this, HelpTopic.Cleanup);
     }
 
     /// <summary>Runs once the catalogue is ready, except when the window has already closed (<see cref="_closed"/>): starting a scan, or its elevation prompt, for a window nobody can see is not harmless, and a fresh window on the same reused view model must not race this stale continuation. Split out of <c>Loaded</c> so a test can drive it directly.</summary>

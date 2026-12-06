@@ -3070,4 +3070,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Diagnose opslaan</value>
   </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Help (F1)</value>
+  </data>
 </root>

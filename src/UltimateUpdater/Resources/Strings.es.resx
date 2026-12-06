@@ -3070,4 +3070,7 @@ Esto no se puede deshacer.</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Guardar diagnóstico</value>
   </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Ayuda (F1)</value>
+  </data>
 </root>

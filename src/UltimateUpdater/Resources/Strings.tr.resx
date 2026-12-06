@@ -3070,4 +3070,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Tanılamayı kaydet</value>
   </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Yardım (F1)</value>
+  </data>
 </root>

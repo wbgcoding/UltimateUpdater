@@ -34,7 +34,8 @@
             <RowDefinition Height="Auto"/>   <!-- actions -->
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0" Title="{Binding Loc[CleanupTitle]}" FontSize="16" FontWeight="SemiBold">
+        <ui:TitleBar Grid.Row="0" Title="{Binding Loc[CleanupTitle]}" FontSize="16" FontWeight="SemiBold"
+                     ShowHelp="True" behaviors:TitleBarHelp.Topic="Cleanup">
             <ui:TitleBar.Icon>
                 <!-- Assembly-qualified like MainWindow's so it resolves whichever assembly is
                      the entry point -->
