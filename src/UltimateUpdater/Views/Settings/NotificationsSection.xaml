@@ -1,0 +1,69 @@
+<UserControl x:Class="UltimateUpdater.Views.Settings.NotificationsSection"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SettingsStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- Notifications -->
+        <TextBlock x:Name="NotifyHeader" Text="{Binding Loc[SettingsNotifyGroup]}" Style="{StaticResource SectionHeader}"/>
+
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Grid.Column="0" Symbol="Alert24" Style="{StaticResource CardIcon}"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsNotifyOnFoundDesc]}">
+                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsNotifyOnFound]}"/>
+                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsNotifyOnFoundDesc]}"/>
+                </StackPanel>
+                <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding NotifyOnFound}"
+                                 AutomationProperties.Name="{Binding Loc[SettingsNotifyOnFound]}"/>
+            </Grid>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Grid.Column="0" Symbol="Warning24" Style="{StaticResource CardIcon}"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsNotifyCriticalOnlyDesc]}">
+                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsNotifyCriticalOnly]}"/>
+                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsNotifyCriticalOnlyDesc]}"/>
+                </StackPanel>
+                <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center"
+                                 IsChecked="{Binding NotifyCriticalOnly}" IsEnabled="{Binding NotifyOnFound}"
+                                 AutomationProperties.Name="{Binding Loc[SettingsNotifyCriticalOnly]}"/>
+            </Grid>
+        </Border>
+
+        <!-- The banner's own "never again" mirrored here so it can be turned back on. -->
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Grid.Column="0" Symbol="Broom24" Style="{StaticResource CardIcon}"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsCleanupReminderDesc]}">
+                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsCleanupReminder]}"/>
+                </StackPanel>
+                <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding CleanupReminderEnabled}"
+                                 AutomationProperties.Name="{Binding Loc[SettingsCleanupReminder]}"/>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>
