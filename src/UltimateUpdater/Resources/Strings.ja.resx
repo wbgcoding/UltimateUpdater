@@ -3142,4 +3142,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>複数の行をまとめてオンにする</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>検索をクリアする</value>
+  </data>
 </root>

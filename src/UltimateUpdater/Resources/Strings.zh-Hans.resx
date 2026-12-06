@@ -3142,4 +3142,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>勾选一段连续的行</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>清除搜索</value>
+  </data>
 </root>

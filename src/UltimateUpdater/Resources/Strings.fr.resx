@@ -3142,4 +3142,7 @@ Continuer avec les droits administrateur ?</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>Cocher une plage de lignes</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
 </root>

@@ -3142,4 +3142,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>Zaznacz zakres wierszy</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Wyczyść wyszukiwanie</value>
+  </data>
 </root>

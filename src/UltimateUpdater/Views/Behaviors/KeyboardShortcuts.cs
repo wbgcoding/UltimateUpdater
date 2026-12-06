@@ -41,6 +41,7 @@ public static class KeyboardShortcuts
         new("Enter", "HelpKeyRowEnter"),
         new("Delete", "IgnoreButton"),
         new("Alt+Up / Alt+Down", "HelpKeyQueueReorder"),
+        new("Esc", "HelpKeySearchEscape"),
         new("Ctrl+C", "HelpKeyCopyPillError"),
     ];
 }

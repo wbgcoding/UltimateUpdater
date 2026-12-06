@@ -3142,4 +3142,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>Bir satır aralığını işaretle</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Aramayı temizle</value>
+  </data>
 </root>

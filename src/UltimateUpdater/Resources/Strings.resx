@@ -3142,4 +3142,7 @@ Continue with admin rights?</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>Tick a range of rows</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Clear the search</value>
+  </data>
 </root>

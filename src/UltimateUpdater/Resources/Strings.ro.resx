@@ -3142,4 +3142,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>Bifează un interval de rânduri</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Șterge căutarea</value>
+  </data>
 </root>

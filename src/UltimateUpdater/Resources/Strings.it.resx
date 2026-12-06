@@ -3142,4 +3142,7 @@ Continuare con privilegi di amministratore?</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>Selezionare un intervallo di righe</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Cancellare la ricerca</value>
+  </data>
 </root>

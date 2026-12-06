@@ -3142,4 +3142,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>Een reeks rijen aanvinken</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Zoekopdracht wissen</value>
+  </data>
 </root>

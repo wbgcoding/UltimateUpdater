@@ -3142,4 +3142,7 @@ Esto no se puede deshacer.</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>Marcar un rango de filas</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Borrar la búsqueda</value>
+  </data>
 </root>

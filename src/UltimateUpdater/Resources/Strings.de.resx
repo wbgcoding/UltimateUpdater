@@ -3142,4 +3142,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="HelpKeyRowShiftClick" xml:space="preserve">
     <value>Mehrere Zeilen auf einmal anhaken</value>
   </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Suche leeren</value>
+  </data>
 </root>
