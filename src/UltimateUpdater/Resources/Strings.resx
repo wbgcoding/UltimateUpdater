@@ -3476,4 +3476,19 @@ Continue with admin rights?</value>
   <data name="CleanupTopAreaTooltip" xml:space="preserve">
     <value>Show this area in the list</value>
   </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Check again (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>Clean the ticked areas (Ctrl+Enter). You confirm first.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Earlier cleanups (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Check this section again</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Check this area again</value>
+  </data>
 </root>

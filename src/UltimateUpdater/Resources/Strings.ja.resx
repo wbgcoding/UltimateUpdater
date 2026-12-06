@@ -3476,4 +3476,19 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupTopAreaTooltip" xml:space="preserve">
     <value>この項目を一覧で表示</value>
   </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>再確認 (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>チェックした項目をクリーンアップ (Ctrl+Enter)。先に確認します。</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>過去のクリーンアップ (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>このセクションを再確認</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>この項目を再確認</value>
+  </data>
 </root>

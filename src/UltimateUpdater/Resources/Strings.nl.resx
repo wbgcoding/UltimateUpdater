@@ -3476,4 +3476,19 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupTopAreaTooltip" xml:space="preserve">
     <value>Dit onderdeel in de lijst tonen</value>
   </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Opnieuw controleren (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>De aangevinkte onderdelen opruimen (Ctrl+Enter). Je bevestigt eerst.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Eerdere opruimacties (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Dit gedeelte opnieuw controleren</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Dit onderdeel opnieuw controleren</value>
+  </data>
 </root>

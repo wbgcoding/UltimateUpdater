@@ -3476,4 +3476,19 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupTopAreaTooltip" xml:space="preserve">
     <value>Pokaż ten obszar na liście</value>
   </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Sprawdź ponownie (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>Wyczyść zaznaczone obszary (Ctrl+Enter). Najpierw potwierdzasz.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Wcześniejsze czyszczenia (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Sprawdź ponownie tę sekcję</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Sprawdź ponownie ten obszar</value>
+  </data>
 </root>

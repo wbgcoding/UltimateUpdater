@@ -24,8 +24,13 @@
     </ui:FluentWindow.Resources>
 
     <!-- Window-wide shortcuts. Ctrl+Plus and Ctrl+Minus: open or close every section (the main keyboard's
-         plus key and the numpad's, each with its minus). The tooltips of the toolbar buttons name them. -->
+         plus key and the numpad's, each with its minus). F5 checks again, Ctrl+H opens the earlier cleanups,
+         Ctrl+Enter starts a cleanup through the same confirmation as the button (Ctrl+F: see the code-behind).
+         The tooltips of the toolbar buttons name them. -->
     <ui:FluentWindow.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding RescanCommand}"/>
+        <KeyBinding Key="H" Modifiers="Control" Command="{x:Static cleanup:CleanupWindow.ShowHistoryShortcut}"/>
+        <KeyBinding Key="Return" Modifiers="Control" Command="{x:Static cleanup:CleanupWindow.CleanShortcut}"/>
         <KeyBinding Key="OemPlus" Modifiers="Control" Command="{Binding ExpandAllCommand}"/>
         <KeyBinding Key="Add" Modifiers="Control" Command="{Binding ExpandAllCommand}"/>
         <KeyBinding Key="OemMinus" Modifiers="Control" Command="{Binding CollapseAllCommand}"/>
@@ -92,7 +97,7 @@
                 </ui:Button>
                 <ui:Button x:Name="CleanupHistoryButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
                            VerticalAlignment="Center" Click="OnShowHistory"
-                           ToolTip="{Binding Loc[CleanupHistoryButton]}"
+                           ToolTip="{Binding Loc[CleanupHistoryTooltip], Mode=OneWay}"
                            AutomationProperties.Name="{Binding Loc[CleanupHistoryButton]}"
                            Visibility="{Binding HasHistory, Converter={StaticResource BoolToVisibility}}">
                     <ui:Button.Icon><ui:SymbolIcon Symbol="History24" FontSize="18"/></ui:Button.Icon>
@@ -708,6 +713,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
 
                                         <!-- Tri-state, OneWay + Command, the same shape the table's own
@@ -763,7 +769,18 @@
 
                                         <!-- Size/count/freed on the same baseline as the title, flushed
                                              right against the chevron. -->
-                                        <StackPanel x:Name="CleanupGroupMetaPanel" Grid.Column="3" Orientation="Horizontal"
+                                        <!-- Always visible, so a keyboard user finds it: measures just this section again. -->
+                                        <ui:Button x:Name="GroupRescanButton" Grid.Column="3" Appearance="Transparent"
+                                                   Padding="0" MinWidth="0" MinHeight="0" Width="24" Height="24"
+                                                   Margin="8,0,0,0" VerticalAlignment="Center"
+                                                   Command="{Binding DataContext.RescanGroupCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                   CommandParameter="{Binding}"
+                                                   ToolTip="{Binding DataContext.Loc[CleanupRescanSectionTooltip], RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}"
+                                                   AutomationProperties.Name="{Binding DataContext.Loc[CleanupRescanSectionTooltip], RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}">
+                                            <ui:SymbolIcon Symbol="ArrowClockwise16" FontSize="14"/>
+                                        </ui:Button>
+
+                                        <StackPanel x:Name="CleanupGroupMetaPanel" Grid.Column="4" Orientation="Horizontal"
                                                     VerticalAlignment="Center" Margin="16,0,0,0">
                                             <TextBlock Text="{Binding ChosenSizeText}" FontSize="11"
                                                        FontWeight="SemiBold"
@@ -832,7 +849,8 @@
                     <!-- The figures are a snapshot of a machine that keeps working, so the user can ask for
                          a fresh one without closing the dialog; after a run it is also the way to another one. -->
                     <ui:Button x:Name="RescanButton" Appearance="Secondary" Icon="{ui:SymbolIcon ArrowClockwise24}"
-                               Content="{Binding Loc[CleanupRescan]}" Command="{Binding RescanCommand}"/>
+                               Content="{Binding Loc[CleanupRescan]}" Command="{Binding RescanCommand}"
+                               ToolTip="{Binding Loc[CleanupRescanTooltip], Mode=OneWay}"/>
                 </StackPanel>
 
                 <StackPanel x:Name="ActionRowRightPanel" Orientation="Horizontal" HorizontalAlignment="Right">
@@ -861,7 +879,8 @@
                     <!-- The only path to a cleanup: this button, and then the red confirmation. No icon,
                          the word is the button. -->
                     <ui:Button x:Name="CleanButton" Click="OnClean" Appearance="Primary" Padding="18,8" MinWidth="130"
-                               IsEnabled="{Binding CanClean}"
+                               IsEnabled="{Binding CanClean}" ToolTipService.ShowOnDisabled="True"
+                               ToolTip="{Binding Loc[CleanupCleanTooltip], Mode=OneWay}"
                                Content="{Binding Loc[CleanupStart]}"
                                Visibility="{Binding IsChoosing, Converter={StaticResource BoolToVisibility}}"/>
                 </StackPanel>

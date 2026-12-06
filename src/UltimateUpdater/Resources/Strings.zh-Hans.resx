@@ -3476,4 +3476,19 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupTopAreaTooltip" xml:space="preserve">
     <value>在列表中显示此区域</value>
   </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>重新检查 (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>清理已勾选的区域 (Ctrl+Enter)。会先请你确认。</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>以前的清理 (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>重新检查此部分</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>重新检查此区域</value>
+  </data>
 </root>

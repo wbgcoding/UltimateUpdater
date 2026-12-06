@@ -159,6 +159,7 @@ public partial class CleanupWindow
             CleanupSearchBox.SelectAll();
             e.Handled = true;
         }));
+        RegisterShortcuts();
         TitleBarHelp.BindF1(this, HelpTopic.Cleanup);
     }
 

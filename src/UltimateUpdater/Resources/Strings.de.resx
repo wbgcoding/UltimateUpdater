@@ -3476,4 +3476,19 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupTopAreaTooltip" xml:space="preserve">
     <value>Diesen Bereich in der Liste zeigen</value>
   </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Neu prüfen (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>Angehakte Bereiche bereinigen (Strg+Eingabe). Du bestätigst vorher.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Frühere Bereinigungen (Strg+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Diesen Abschnitt neu prüfen</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Diesen Bereich neu prüfen</value>
+  </data>
 </root>

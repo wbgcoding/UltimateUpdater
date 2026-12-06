@@ -3476,4 +3476,19 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupTopAreaTooltip" xml:space="preserve">
     <value>Arată această zonă în listă</value>
   </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Verifică din nou (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>Curăță zonele bifate (Ctrl+Enter). Confirmi mai întâi.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Curățări anterioare (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Verifică din nou această secțiune</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Verifică din nou această zonă</value>
+  </data>
 </root>

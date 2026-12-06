@@ -72,7 +72,7 @@
                     </Style>
                 </Border.Style>
             </Border>
-        <Border Grid.Row="1" CornerRadius="6" Padding="11,9">
+        <Border x:Name="ItemCard" Grid.Row="1" CornerRadius="6" Padding="11,9">
             <!-- Right-click on the card (not on a detail row, which keeps its own menu): measure just
                  this sub-category again. -->
             <Border.ContextMenu>
@@ -192,6 +192,30 @@
                                    VerticalAlignment="Center"
                                    Foreground="{DynamicResource SystemFillColorSuccessBrush}"
                                    Visibility="{Binding IsDone, Converter={StaticResource BoolToVisibility}}"/>
+
+                    <!-- Measures just this area again. Shown while the pointer is on the row or the button has the
+                         keyboard focus, so a resting list stays calm. -->
+                    <ui:Button x:Name="ItemRescanButton" Appearance="Transparent" Padding="0" MinWidth="0" MinHeight="0"
+                               Width="22" Height="22" Margin="6,0,0,0" VerticalAlignment="Center"
+                               Command="{Binding DataContext.RescanItemCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                               CommandParameter="{Binding}"
+                               ToolTip="{Binding DataContext.Loc[CleanupRescanRowTooltip], RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}"
+                               AutomationProperties.Name="{Binding DataContext.Loc[CleanupRescanRowTooltip], RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}">
+                        <ui:Button.Style>
+                            <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                <Setter Property="Opacity" Value="0"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=ItemCard}" Value="True">
+                                        <Setter Property="Opacity" Value="1"/>
+                                    </DataTrigger>
+                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                        <Setter Property="Opacity" Value="1"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ui:Button.Style>
+                        <ui:SymbolIcon Symbol="ArrowClockwise16" FontSize="13"/>
+                    </ui:Button>
                 </StackPanel>
             </Grid>
 

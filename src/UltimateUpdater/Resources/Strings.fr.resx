@@ -3476,4 +3476,19 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupTopAreaTooltip" xml:space="preserve">
     <value>Afficher cette zone dans la liste</value>
   </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Vérifier à nouveau (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>Nettoyer les zones cochées (Ctrl+Entrée). Vous confirmez d'abord.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Nettoyages précédents (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Vérifier cette section à nouveau</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Vérifier cette zone à nouveau</value>
+  </data>
 </root>
