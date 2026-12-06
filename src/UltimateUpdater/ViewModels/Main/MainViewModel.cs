@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Models;
 using UltimateUpdater.Models.Settings;
+using UltimateUpdater.Services.Automation;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.ViewModels.Main;
@@ -116,6 +117,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
         // The file can be large; read it off the UI thread. The enrichment paths await this before their first lookup.
         _ = _enrichmentCache.LoadAsync();
         _scanResultCache = new ScanResultCache(logging);
+        _automationState = new AutomationStateStore(logging);
         _changelogTrafficHandler.Logging = logging;
         _themeService = themeService;
         _scanOrchestrator = scanOrchestrator;

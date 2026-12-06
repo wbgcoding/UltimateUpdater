@@ -50,6 +50,7 @@ public static partial class AppPaths
     [
         "history.jsonl", "history.jsonl.1", "cleanup-history.json",
         "driver-backups", "restore-point.json", "pip-blocked.json", "last-scan.json", "enrichment-cache.json",
+        "automation-state.json",
     ];
 
     /// <summary>Saved error reports live in <see cref="LocalDirectory"/>. That is the data folder only for a
@@ -58,7 +59,7 @@ public static partial class AppPaths
     private const string ReportsEntry = "reports";
 
     /// <summary>Brings the live-written entries (history, cleanup history, driver backups, the restore point,
-    /// the pip block list, the last scan, the enrichment cache and, where they live in the data folder, the
+    /// the pip block list, the last scan, the automation state, the enrichment cache and, where they live in the data folder, the
     /// error reports) in the new data folder up to date with the folder this run writes to. Called right before the pointer is written, so the earlier
     /// copy does not miss what happened meanwhile.</summary>
     public static bool SyncLiveDataTo(string destination) =>

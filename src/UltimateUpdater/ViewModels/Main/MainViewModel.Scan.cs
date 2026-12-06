@@ -9,6 +9,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Models;
+using UltimateUpdater.Services.Automation;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.ViewModels.Main;
@@ -22,6 +23,9 @@ public partial class MainViewModel
 
     /// <summary>Built with the view model, not on first use: the cache resolves its file path in its constructor, and a lazily built one would take whatever path is current at the first save, which happens asynchronously after the scan settles.</summary>
     private readonly ScanResultCache _scanResultCache;
+
+    /// <summary>Same reason as <see cref="_scanResultCache"/>: resolves its file when the view model is built.</summary>
+    private readonly AutomationStateStore _automationState;
 
 
     /// <summary>Rows on screen that still hold last session's cached data because nothing this scan reported has replaced them yet (see <see cref="LoadCachedScanIfFirstRunAsync"/>).</summary>
@@ -351,7 +355,13 @@ public partial class MainViewModel
 
             // File I/O, so off the UI thread; the snapshot is taken here first.
             var itemsToSave = Updates.Select(row => row.Item).ToList();
-            await Task.Run(() => _scanResultCache.Save(itemsToSave));
+            await Task.Run(() =>
+            {
+                _scanResultCache.Save(itemsToSave);
+
+                // A manual scan counts as "the last real scan" too, so an interval never restarts from an app start.
+                _automationState.SetLastRun("scan", DateTimeOffset.Now);
+            });
 
             // A key whose row left the table another way (installed and dropped, removed by a single-source rescan) is no longer cache-only; left in, it would keep the banner up.
             _cacheOnlyKeys.IntersectWith(_rowsByKey.Keys);
