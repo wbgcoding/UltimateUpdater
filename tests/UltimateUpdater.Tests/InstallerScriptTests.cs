@@ -18,6 +18,49 @@ public class InstallerScriptTests
         return File.ReadAllText(Path.Combine(directory!.FullName, "installer", "UltimateUpdater.iss"));
     }
 
+    [Fact]
+    public void The_uninstaller_asks_before_deleting_user_data_and_keeps_it_when_silent()
+    {
+        var script = Script();
+        var step = Regex.Match(script, @"procedure CurUninstallStepChanged.*?\r?\nend;", RegexOptions.Singleline);
+        Assert.True(step.Success);
+        Assert.Contains("function PurgeUserData: Boolean;", script);
+        Assert.Contains("(not UninstallSilent) and (not IsAdminInstallMode)", step.Value);
+        Assert.Contains("MB_YESNO or MB_DEFBUTTON2, IDNO", step.Value);
+        Assert.Contains("(CurUninstallStep = usPostUninstall) and PurgeUserData", step.Value);
+        Assert.Equal(2, Regex.Matches(script, @"\bDelTree\(").Count);
+        Assert.Contains("if SafeUserDataPath(SettingsPath) then DelTree(SettingsPath, True, True, True);", step.Value);
+        Assert.Contains("if SafeUserDataPath(LogsPath) then DelTree(LogsPath, True, True, True);", step.Value);
+        Assert.Equal(2, Regex.Matches(step.Value, @"ExpandConstant\('\{userappdata\}\\UltimateUpdater'\)").Count);
+        Assert.Equal(2, Regex.Matches(step.Value, @"ExpandConstant\('\{localappdata\}\\UltimateUpdater'\)").Count);
+        Assert.Contains("((Attributes and $400) = 0)", script);
+        Assert.Contains("((FindRec.Attributes and $400) = 0)", script);
+        Assert.Contains("if Segments < 4 then Exit;", script);
+    }
+
+    [Fact]
+    public void The_purge_never_reads_a_path_from_a_file()
+    {
+        var step = Regex.Match(Script(), @"procedure CurUninstallStepChanged.*?\r?\nend;", RegexOptions.Singleline);
+        Assert.True(step.Success);
+        Assert.DoesNotContain("LoadStringFromFile", step.Value);
+        Assert.Equal(4, Regex.Matches(step.Value, @"(?:SettingsPath|LogsPath) := ExpandConstant\(").Count);
+    }
+
+    [Fact]
+    public void Every_language_has_the_purge_messages()
+    {
+        var script = Script();
+        var languages = Regex.Match(script, @"\[Languages\](.*?)\[CustomMessages\]", RegexOptions.Singleline);
+        var messages = Regex.Match(script, @"\[CustomMessages\](.*?)\[Tasks\]", RegexOptions.Singleline);
+        Assert.True(languages.Success && messages.Success);
+        var names = Regex.Matches(languages.Groups[1].Value, "Name: \"([^\"]+)\"");
+        Assert.NotEmpty(names);
+        foreach (Match name in names)
+            foreach (var key in new[] { "PurgeUserDataPrompt", "PurgeUserDataSizes", "PurgeUserDataSettings", "PurgeUserDataLogs" })
+                Assert.Matches(@"(?m)^" + Regex.Escape(name.Groups[1].Value + "." + key) + @"=.+$", messages.Groups[1].Value);
+    }
+
     private static string Csproj()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
@@ -312,7 +355,8 @@ public class InstallerScriptTests
     public void A_stop_that_gave_no_verdict_falls_back_to_the_exe_lock_and_fails_closed()
     {
         var script = Script();
-        var stop = Regex.Match(script, @"function StopRunningCopies.*??
+        var stop = Regex.Match(script, @"function StopRunningCopies.*?
+?
 end;", RegexOptions.Singleline);
         Assert.True(stop.Success, "StopRunningCopies is gone");
 
@@ -321,7 +365,8 @@ end;", RegexOptions.Singleline);
         Assert.Contains("Result := not InstallFolderExeInUse", stop.Value);
         Assert.DoesNotContain("Result := ResultCode <> StillRunningExitCode;" + Environment.NewLine + "end;", stop.Value);
 
-        var lockCheck = Regex.Match(script, @"function InstallFolderExeInUse.*??
+        var lockCheck = Regex.Match(script, @"function InstallFolderExeInUse.*?
+?
 end;", RegexOptions.Singleline);
         Assert.True(lockCheck.Success, "InstallFolderExeInUse is gone");
         Assert.True(
@@ -338,9 +383,11 @@ end;", RegexOptions.Singleline);
     public void Both_callers_of_the_stop_end_the_run_with_a_log_line_when_a_copy_stays_open()
     {
         var script = Script();
-        var uninstall = Regex.Match(script, @"function InitializeUninstall.*??
+        var uninstall = Regex.Match(script, @"function InitializeUninstall.*?
+?
 end;", RegexOptions.Singleline);
-        var prepare = Regex.Match(script, @"function PrepareToInstall.*??
+        var prepare = Regex.Match(script, @"function PrepareToInstall.*?
+?
 end;", RegexOptions.Singleline);
 
         // the uninstall: log, box only when not silent, then False (so a silent run ends non-zero)

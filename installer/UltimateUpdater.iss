@@ -160,6 +160,10 @@ Name: "en"; MessagesFile: "compiler:Default.isl"; LicenseFile: "license.en.txt"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"; LicenseFile: "license.de.txt"
 
 [CustomMessages]
+en.PurgeUserDataPrompt=Also delete your settings, history, backups and logs for this program? This cannot be undone. If you choose No, they stay for a later install.
+en.PurgeUserDataSizes=Settings and backups: %1. Logs and caches: %2.
+en.PurgeUserDataSettings=Settings and backups: %1.
+en.PurgeUserDataLogs=Logs and caches: %1.
 en.AutostartTask=Start {#AppName} automatically when I sign in to Windows
 en.LaunchAfter=Launch {#AppName} now
 en.ModeCaption=Installation type
@@ -174,6 +178,10 @@ en.BusyPrompt={#AppName} is installing updates right now. Close it anyway and co
 en.BusyDeclined=Setup stopped because {#AppName} is installing updates right now.
 en.UninstallBusyDeclined=Uninstall stopped because {#AppName} is installing updates or cleaning up right now.
 en.ElevatedCopyOpen={#AppName} is still running and did not close. It may be running with administrator rights. Close it, then try again.
+de.PurgeUserDataPrompt=Auch Ihre Einstellungen, den Verlauf, Sicherungen und Protokolle dieses Programms löschen? Das lässt sich nicht rückgängig machen. Bei Nein bleiben sie für eine spätere Installation erhalten.
+de.PurgeUserDataSizes=Einstellungen und Sicherungen: %1. Protokolle und Zwischenspeicher: %2.
+de.PurgeUserDataSettings=Einstellungen und Sicherungen: %1.
+de.PurgeUserDataLogs=Protokolle und Zwischenspeicher: %1.
 de.AutostartTask={#AppName} automatisch bei der Windows-Anmeldung starten
 de.LaunchAfter={#AppName} jetzt starten
 de.ModeCaption=Art der Installation
@@ -307,6 +315,7 @@ var
     InitializeSetup before anything is written. }
   WasUpgrade: Boolean;
   AutostartTaskSynced: Boolean;
+  DeleteUserData: Boolean;
 
 { Windows refuses SetForegroundWindow to a process that is not already in front, which is exactly the
   position Setup is in when it is launched from a browser, Explorer or another app, so the call alone is
@@ -1146,6 +1155,98 @@ begin
   SaveStringToFile(ExpandConstant('{app}\.installed'), '', False);
 end;
 
-{ Settings and history in %APPDATA% are the user's and are always left behind, as Windows apps
-  normally do. No question is asked at the end of the uninstall, since a message box is not suppressed
-  by /SUPPRESSMSGBOXES and an unattended removal would wait forever; the README says where the folder is. }
+{ User data is offered only for a per-user uninstall. An elevated uninstall may run under a different account. }
+function GetPurgeAttributes(const Path: String): DWORD;
+  external 'GetFileAttributesW@kernel32.dll stdcall';
+
+function SafeUserDataPath(const Path: String): Boolean;
+var
+  I, Segments: Integer;
+  Attributes: DWORD;
+begin
+  Result := False;
+  if (Length(Path) < Length('\UltimateUpdater')) or
+     (CompareText(Copy(Path, Length(Path)-Length('\UltimateUpdater')+1,
+       Length('\UltimateUpdater')), '\UltimateUpdater') <> 0) then Exit;
+  Segments := 1;
+  for I := 1 to Length(Path) do
+    if Path[I] = '\' then Segments := Segments + 1;
+  if Segments < 4 then Exit;
+  Attributes := GetPurgeAttributes(Path);
+  Result := (Attributes <> $FFFFFFFF) and
+    ((Attributes and $10) <> 0) and ((Attributes and $400) = 0);
+end;
+
+function FolderSize(const Path: String): Int64;
+var
+  FindRec: TFindRec;
+  Child: String;
+begin
+  Result := 0;
+  if FindFirst(AddBackslash(Path) + '*', FindRec) then
+  try
+    repeat
+      if (FindRec.Name <> '.') and (FindRec.Name <> '..') and
+         ((FindRec.Attributes and $400) = 0) then
+      begin
+        Child := AddBackslash(Path) + FindRec.Name;
+        if (FindRec.Attributes and $10) <> 0 then
+          Result := Result + FolderSize(Child)
+        else
+          Result := Result + Int64(FindRec.SizeHigh) * 4294967296 + FindRec.SizeLow;
+      end;
+    until not FindNext(FindRec);
+  finally
+    FindClose(FindRec);
+  end;
+end;
+
+function FormatUserDataSize(Size: Int64): String;
+var
+  Tenths: Int64;
+begin
+  if Size >= 1073741824 then
+  begin
+    Tenths := Size div 107374182;
+    Result := IntToStr(Tenths div 10) + '.' + IntToStr(Tenths mod 10) + ' GB';
+  end
+  else
+    Result := IntToStr((Size + 1048575) div 1048576) + ' MB';
+end;
+
+function PurgeUserData: Boolean;
+begin
+  Result := DeleteUserData;
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  SettingsPath, LogsPath, Sizes: String;
+  HasSettings, HasLogs: Boolean;
+begin
+  if (CurUninstallStep = usUninstall) and (not UninstallSilent) and (not IsAdminInstallMode) then
+  begin
+    SettingsPath := ExpandConstant('{userappdata}\UltimateUpdater');
+    LogsPath := ExpandConstant('{localappdata}\UltimateUpdater');
+    HasSettings := SafeUserDataPath(SettingsPath);
+    HasLogs := SafeUserDataPath(LogsPath);
+    Sizes := '';
+    if HasSettings and HasLogs then
+      Sizes := FmtMessage(CustomMessage('PurgeUserDataSizes'), [FormatUserDataSize(FolderSize(SettingsPath)),
+        FormatUserDataSize(FolderSize(LogsPath))])
+    else if HasSettings then
+      Sizes := FmtMessage(CustomMessage('PurgeUserDataSettings'), [FormatUserDataSize(FolderSize(SettingsPath))])
+    else if HasLogs then
+      Sizes := FmtMessage(CustomMessage('PurgeUserDataLogs'), [FormatUserDataSize(FolderSize(LogsPath))]);
+    if HasSettings or HasLogs then
+      DeleteUserData := SuppressibleMsgBox(CustomMessage('PurgeUserDataPrompt') + #13#10#13#10 + Sizes,
+        mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES;
+  end;
+  if (CurUninstallStep = usPostUninstall) and PurgeUserData then
+  begin
+    SettingsPath := ExpandConstant('{userappdata}\UltimateUpdater');
+    LogsPath := ExpandConstant('{localappdata}\UltimateUpdater');
+    if SafeUserDataPath(SettingsPath) then DelTree(SettingsPath, True, True, True);
+    if SafeUserDataPath(LogsPath) then DelTree(LogsPath, True, True, True);
+  end;
+end;
