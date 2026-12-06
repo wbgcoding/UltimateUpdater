@@ -3133,4 +3133,10 @@ Continue with admin rights?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Could not copy the report. Describe the problem in the issue in your own words.</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Automatic cleanup</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Opens the settings where you plan automatic cleanups.</value>
+  </data>
 </root>

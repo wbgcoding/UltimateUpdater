@@ -3133,4 +3133,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>レポートをコピーできませんでした。Issue に問題をご自身の言葉で書いてください。</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>自動クリーンアップ</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>自動クリーンアップをスケジュールする設定を開きます。</value>
+  </data>
 </root>

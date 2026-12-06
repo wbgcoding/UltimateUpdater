@@ -3133,4 +3133,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Impossible de copier le rapport. Décrivez le problème avec vos propres mots dans le ticket.</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Nettoyage automatique</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Ouvre les paramètres où vous planifiez les nettoyages automatiques.</value>
+  </data>
 </root>

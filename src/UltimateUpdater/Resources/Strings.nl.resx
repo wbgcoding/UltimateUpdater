@@ -3133,4 +3133,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Het rapport kon niet worden gekopieerd. Beschrijf het probleem in je eigen woorden in de melding.</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Automatisch opruimen</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Opent de instellingen waar je automatische opruimacties plant.</value>
+  </data>
 </root>

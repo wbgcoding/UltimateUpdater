@@ -3133,4 +3133,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>无法复制报告。请在问题中用你自己的话描述该问题。</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>自动清理</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>打开用于计划自动清理的设置。</value>
+  </data>
 </root>

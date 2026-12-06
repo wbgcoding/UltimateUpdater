@@ -3133,4 +3133,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Rapor kopyalanamadı. Sorunu bildirimde kendi sözlerinle anlat.</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Otomatik temizlik</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Otomatik temizliklerin planlandığı ayarları açar.</value>
+  </data>
 </root>

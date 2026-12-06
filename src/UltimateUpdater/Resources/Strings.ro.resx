@@ -3133,4 +3133,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Raportul nu a putut fi copiat. Descrie problema cu propriile cuvinte în raportul de problemă.</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Curățare automată</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Deschide setările în care programezi curățările automate.</value>
+  </data>
 </root>

@@ -56,6 +56,17 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
+            <!-- Left: where automatic cleanups are planned (hidden until the shell wires it). -->
+            <ui:Button x:Name="CleanupAutomationButton" Grid.Column="0" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                       HorizontalAlignment="Left" VerticalAlignment="Center"
+                       Content="{Binding Loc[CleanupAutomationButton]}"
+                       Command="{Binding OpenAutomationCommand}"
+                       ToolTip="{Binding Loc[CleanupAutomationTooltip]}"
+                       AutomationProperties.Name="{Binding Loc[CleanupAutomationButton]}"
+                       Visibility="{Binding CanOpenAutomation, Converter={StaticResource BoolToVisibility}}">
+                <ui:Button.Icon><ui:SymbolIcon Symbol="CalendarSync24" FontSize="18"/></ui:Button.Icon>
+            </ui:Button>
+
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <!-- Resets the ticks to exactly what a fresh scan would tick: the same rule
                      CleanupItemViewModel's own construction already applies from Target.DefaultEnabled,

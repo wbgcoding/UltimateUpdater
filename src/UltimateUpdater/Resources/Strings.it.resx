@@ -3133,4 +3133,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Impossibile copiare il rapporto. Descrivi il problema con parole tue nella segnalazione.</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Pulizia automatica</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Apre le impostazioni in cui si pianificano le pulizie automatiche.</value>
+  </data>
 </root>

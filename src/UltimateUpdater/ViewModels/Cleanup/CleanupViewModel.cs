@@ -362,6 +362,16 @@ public partial class CleanupViewModel : ObservableObject
         RestorePointService.OpenWindowsDialog(_logging);
     }
 
+    /// <summary>Set by whoever shows the window to open the settings where automatic cleanups are planned; null hides the title row button.</summary>
+    internal Action? OpenAutoCleanupSettings { get; set; }
+
+    /// <summary>True when the title row button has somewhere to go.</summary>
+    public bool CanOpenAutomation => OpenAutoCleanupSettings is not null;
+
+    /// <summary>Opens the automatic cleanup settings through the injected action.</summary>
+    [RelayCommand]
+    private void OpenAutomation() => OpenAutoCleanupSettings?.Invoke();
+
     /// <summary>Called by the window's first-rendered-frame event; logs how long the whole open took, catalogue load included.</summary>
     internal void LogFirstFrame() =>
         _logging.Info($"cleanup window first frame after {OpenElapsedMilliseconds} ms");

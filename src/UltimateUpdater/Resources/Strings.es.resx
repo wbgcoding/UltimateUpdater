@@ -3133,4 +3133,10 @@ Esto no se puede deshacer.</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>No se pudo copiar el informe. Describe el problema con tus propias palabras en la incidencia.</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Limpieza automática</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Abre los ajustes donde se planifican las limpiezas automáticas.</value>
+  </data>
 </root>

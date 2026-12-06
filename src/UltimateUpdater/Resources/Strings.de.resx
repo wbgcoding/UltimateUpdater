@@ -3133,4 +3133,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Der Bericht konnte nicht kopiert werden. Beschreibe das Problem in der Meldung mit eigenen Worten.</value>
   </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Automatisch bereinigen</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Öffnet die Einstellungen, in denen du automatische Bereinigungen planst.</value>
+  </data>
 </root>
