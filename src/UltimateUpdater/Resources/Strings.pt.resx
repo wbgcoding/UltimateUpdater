@@ -2573,7 +2573,7 @@ Continuar com direitos de administrador?</value>
     <value>Desinstalar</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Pesquisar programas…</value>
+    <value>Pesquisar por nome, editor, pasta ou comando</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Limpar seleção</value>

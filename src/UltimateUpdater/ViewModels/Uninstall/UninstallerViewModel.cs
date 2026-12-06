@@ -540,7 +540,8 @@ public sealed partial class UninstallerViewModel : ObservableObject
     }
 
     private static bool Matches(UninstallRowViewModel row, string query) =>
-        UpdateFilter.MatchesQuery(query, row.Name, row.Entry.WingetId ?? string.Empty, null, row.Publisher);
+        UpdateFilter.MatchesQuery(query, row.Name, row.Entry.WingetId ?? string.Empty, null, row.Publisher)
+        || MatchesFolderOrCommand(row.Entry, query);
 
     [RelayCommand]
     private void SortBy(string? column)

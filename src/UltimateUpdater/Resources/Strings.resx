@@ -2573,7 +2573,7 @@ Continue with admin rights?</value>
     <value>Uninstall</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Search programs…</value>
+    <value>Search by name, publisher, folder or command</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Select none</value>

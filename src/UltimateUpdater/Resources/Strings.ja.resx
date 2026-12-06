@@ -2573,7 +2573,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>アンインストール</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>プログラムを検索…</value>
+    <value>????????????????????</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>選択を解除</value>

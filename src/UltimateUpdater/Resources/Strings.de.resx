@@ -2573,7 +2573,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Deinstallieren</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Programme suchen…</value>
+    <value>Suche nach Name, Herausgeber, Ordner oder Befehl</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Auswahl aufheben</value>

@@ -2573,7 +2573,7 @@ Esto no se puede deshacer.</value>
     <value>Desinstalar</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Buscar programas…</value>
+    <value>Buscar por nombre, editor, carpeta o comando</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Quitar la selección</value>

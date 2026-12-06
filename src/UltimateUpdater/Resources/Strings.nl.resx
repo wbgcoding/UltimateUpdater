@@ -2573,7 +2573,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Verwijderen</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Programma's zoeken…</value>
+    <value>Zoeken op naam, uitgever, map of opdracht</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Selectie opheffen</value>

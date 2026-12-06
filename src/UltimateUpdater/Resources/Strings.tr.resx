@@ -2573,7 +2573,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Kaldır</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Program ara…</value>
+    <value>Ada, yay?mc?ya, klas?re veya komuta g?re ara</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Seçimi kaldır</value>
