@@ -3262,4 +3262,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="ResetFailureCount" xml:space="preserve">
     <value>Azzera il contatore degli errori</value>
   </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Versione principale</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Un nuovo numero di versione principale. Questi aggiornamenti cambiano di più e rompono più spesso qualcosa.</value>
+  </data>
 </root>

@@ -3262,4 +3262,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ResetFailureCount" xml:space="preserve">
     <value>Fehlerzähler zurücksetzen</value>
   </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Hauptversion</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Eine neue Hauptversionsnummer. Solche Updates ändern mehr und machen öfter etwas kaputt.</value>
+  </data>
 </root>

@@ -3262,4 +3262,10 @@ Esto no se puede deshacer.</value>
   <data name="ResetFailureCount" xml:space="preserve">
     <value>Restablecer el contador de errores</value>
   </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Versión principal</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Un número de versión principal nuevo. Estas actualizaciones cambian más cosas y rompen algo con más frecuencia.</value>
+  </data>
 </root>

@@ -526,7 +526,7 @@ public partial class MainViewModelTests
             ((IRowActions)viewModel).IgnoreAllVersions(first);
 
             // the next scan finds a newer version: a brand new row for the same, still ignored package
-            source.AvailableVersion = "3.0";
+            source.AvailableVersion = "1.2";
             Pump(viewModel.ScanCommand.ExecuteAsync(null));
             var again = Assert.Single(viewModel.Updates);
 
@@ -539,7 +539,7 @@ public partial class MainViewModelTests
     /// <summary>One critical item whose available version the test can change between scans.</summary>
     private sealed class VersionedCriticalSource : IUpdateSource
     {
-        public string AvailableVersion { get; set; } = "2.0";
+        public string AvailableVersion { get; set; } = "1.1";
 
         public string Id => "versioned";
 

@@ -493,6 +493,7 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(ChangelogHeader));
         OnPropertyChanged(nameof(DowngradeHeader));
         OnPropertyChanged(nameof(MoreMenuHeader));
+        RefreshTagText();
         // The category header and a parent row's sub-list count build their text in code too; re-raise them.
         OnPropertyChanged(nameof(CategoryDisplay));
         OnPropertyChanged(nameof(ChildCountText));

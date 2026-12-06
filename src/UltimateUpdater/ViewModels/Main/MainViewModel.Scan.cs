@@ -594,8 +594,7 @@ public partial class MainViewModel
             {
                 IsIgnored = ignored,
                 IsIgnoredAllVersions = _settings.Current.Excludes.Contains(PackageKey(item)),
-                IsSelected = item.CanInstall && item.IsCritical
-                             && _settings.Current.Install.PreselectCritical && !ignored,
+                IsSelected = ShouldPreselect(item, ignored),
             };
             // Also sets IsSnoozed, which clears IsSelected again for a snoozed critical row.
             ApplySnoozeState(row);

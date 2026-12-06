@@ -3262,4 +3262,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ResetFailureCount" xml:space="preserve">
     <value>Foutenteller resetten</value>
   </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Hoofdversie</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Een nieuw hoofdversienummer. Zulke updates veranderen meer en maken vaker iets kapot.</value>
+  </data>
 </root>

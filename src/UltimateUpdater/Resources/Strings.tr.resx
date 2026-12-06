@@ -3262,4 +3262,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="ResetFailureCount" xml:space="preserve">
     <value>Hata sayacını sıfırla</value>
   </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Ana sürüm</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Yeni bir ana sürüm numarası. Bu tür güncellemeler daha çok şeyi değiştirir ve daha sık bir şeyleri bozar.</value>
+  </data>
 </root>

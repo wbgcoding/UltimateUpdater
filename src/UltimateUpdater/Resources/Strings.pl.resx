@@ -3262,4 +3262,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ResetFailureCount" xml:space="preserve">
     <value>Zresetuj licznik błędów</value>
   </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Wersja główna</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Nowy główny numer wersji. Takie aktualizacje zmieniają więcej i częściej coś psują.</value>
+  </data>
 </root>

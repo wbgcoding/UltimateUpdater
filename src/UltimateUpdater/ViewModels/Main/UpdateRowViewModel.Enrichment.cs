@@ -49,6 +49,7 @@ public partial class UpdateRowViewModel
     partial void OnEnrichedAvailableVersionChanged(string? value)
     {
         OnPropertyChanged(nameof(AvailableVersion));
+        OnPropertyChanged(nameof(IsMajorJump));
         OnPropertyChanged(nameof(HasVersions));
         OnPropertyChanged(nameof(SortVersion));
         OnPropertyChanged(nameof(VersionChangeTooltip));

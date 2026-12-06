@@ -3262,4 +3262,10 @@ Continue with admin rights?</value>
   <data name="ResetFailureCount" xml:space="preserve">
     <value>Reset failure count</value>
   </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Major version</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>A new main version number. Such updates change more and break things more often.</value>
+  </data>
 </root>

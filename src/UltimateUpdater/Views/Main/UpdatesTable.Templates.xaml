@@ -305,6 +305,7 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
                     <!-- One line, then an ellipsis. Wrapping made a long name push the source
@@ -347,7 +348,17 @@
                     <!-- The install will raise the admin prompt (the queue's own rule, NeedsAdmin).
                          It sits after the name's badges, in the column that already trims, so no
                          fixed lane has to give up width at the minimum window size. -->
-                    <ui:SymbolIcon x:Name="RowAdminShield" Grid.Column="4" Symbol="Shield16" FontSize="13" Margin="8,0,0,0"
+                    <!-- Tags about the update itself (a new main version, ...): quiet pills like the ignored mark. -->
+                    <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border x:Name="RowMajorTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                ToolTip="{Binding MajorTagTooltip}"
+                                Visibility="{Binding IsMajorJump, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding MajorTagLabel}" FontSize="11" FontWeight="SemiBold" TextWrapping="NoWrap"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+                    </StackPanel>
+                    <ui:SymbolIcon x:Name="RowAdminShield" Grid.Column="5" Symbol="Shield16" FontSize="13" Margin="8,0,0,0"
                                    VerticalAlignment="Center"
                                    ToolTip="{Binding NeedsAdminLabel}"
                                    AutomationProperties.Name="{Binding NeedsAdminLabel}"
