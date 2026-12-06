@@ -3,6 +3,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
+using UltimateUpdater.Services.Elevation;
 using UltimateUpdater.Services.Uninstall;
 using static UltimateUpdater.Services.Cleanup.CleanupNative;
 
@@ -241,6 +242,11 @@ public sealed partial class CustomCleanupExecutor
                     || (info.FileAttributes & (uint)(FileAttributes.ReparsePoint | FileAttributes.Directory)) != 0
                     || VerifiedDelete.FinalPathOf(handle) is not { } final || !VerifiedDelete.IsInsideRoot(rootFinal, final)
                     || !string.Equals(final, Extended(path), StringComparison.OrdinalIgnoreCase))
+                    return null;
+
+                // With administrator rights a second name for the file can lead to data the user could not read
+                // (a hard link to a protected file); copying or zipping it would hand that data over.
+                if (readData && info.NumberOfLinks > 1 && ElevationService.IsElevated)
                     return null;
 
                 var size = ((long)info.FileSizeHigh << 32) | info.FileSizeLow;

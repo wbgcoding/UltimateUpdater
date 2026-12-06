@@ -290,6 +290,39 @@ public class CustomCleanupExecutorTests : IDisposable
         Assert.True(File.Exists(kept));
     }
 
+    [Fact]
+    public async Task An_elevated_zip_skips_hard_linked_files()
+    {
+        var task = NewMove(CustomTaskZipMode.OneArchive);
+        task.RunElevated = true;
+        task.NamePattern = "output";
+        var plain = AddFile(task.SourceFolder, "plain.txt", 4);
+        var original = AddFile(task.SourceFolder, "linked.txt", 4);
+        TestLinks.CreateHardLink(Path.Combine(task.SourceFolder, "alias.txt"), original);
+        ElevationService.IsElevatedForTest.Value = true;
+
+        var result = await _executor.RunElevatedAsync(task, CancellationToken.None);
+
+        Assert.Null(result.RefusedReasonKey);
+        Assert.Equal(1, result.Files);
+        Assert.Equal(2, result.SkippedFiles);
+        Assert.False(File.Exists(plain));
+        Assert.True(File.Exists(original));
+        Assert.True(File.Exists(Path.Combine(task.SourceFolder, "alias.txt")));
+        using var archive = ZipFile.OpenRead(Path.Combine(task.DestinationFolder!, "output.zip"));
+        Assert.Equal("plain.txt", Assert.Single(archive.Entries).Name);
+    }
+
+    [Fact]
+    public async Task An_unelevated_zip_still_takes_hard_linked_files()
+    {
+        var task = NewMove(CustomTaskZipMode.OneArchive);
+        var original = AddFile(task.SourceFolder, "linked.txt", 4);
+        TestLinks.CreateHardLink(Path.Combine(task.SourceFolder, "alias.txt"), original);
+
+        AssertDone(await Run(task), 2);
+    }
+
     private Task<CustomTaskRunResult> Run(CustomCleanupTask task) => _executor.RunAsync(task, null, CancellationToken.None);
 
     private CustomCleanupTask NewTask() => new()
