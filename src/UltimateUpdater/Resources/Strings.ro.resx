@@ -1356,7 +1356,7 @@ Această acțiune nu poate fi anulată.</value>
     <value>Verifică fișierele de sistem (sfc)</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>Înlocuiește fișierele Windows deteriorate prin sfc /scannow. Repară în loc să șteargă; lent, necesită drepturi de administrator.</value>
+    <value>Înlocuiește fișierele Windows deteriorate prin sfc /scannow. Repară în loc să șteargă și durează o vreme.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>Curăță depozitul de componente</value>
@@ -1374,7 +1374,7 @@ Această acțiune nu poate fi anulată.</value>
     <value>Repară depozitul de componente (DISM)</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>Rulează DISM /CheckHealth, /ScanHealth și /RestoreHealth pe depozitul din care sfc își ia fișierele. Și mai lent, necesită drepturi de administrator.</value>
+    <value>Rulează DISM /CheckHealth, /ScanHealth și /RestoreHealth pe depozitul din care sfc își ia fișierele. Și mai lent.</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>{0} pe disc, {1} partajați cu Windows</value>
@@ -1398,19 +1398,19 @@ Această acțiune nu poate fi anulată.</value>
     <value>Referințe orfane</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Elimină intrările App Paths, Shared DLLs, ActiveX/COM și de pornire automată a căror țintă nu mai există. Dezactivat implicit, necesită drepturi de administrator; se face automat un backup înainte de a șterge ceva.</value>
+    <value>Elimină intrările App Paths, Shared DLLs, ActiveX/COM și de pornire automată a căror țintă nu mai există. Dezactivat implicit; se face automat un backup înainte de a șterge ceva.</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Intrări de dezinstalare orfane</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>Elimină intrările de dezinstalare pentru programe care au dispărut deja. Dezactivat implicit, necesită drepturi de administrator; se face automat un backup înainte de a șterge ceva.</value>
+    <value>Elimină intrările de dezinstalare pentru programe care au dispărut deja. Dezactivat implicit; se face automat un backup înainte de a șterge ceva.</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>Drivere</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>Dispozitive care nu mai sunt conectate și pachete de drivere vechi rămase în magazinul de drivere. Dezactivat implicit, necesită drepturi de administrator; se face automat un backup înainte de a șterge ceva.</value>
+    <value>Dispozitive care nu mai sunt conectate și pachete de drivere vechi rămase în magazinul de drivere. Dezactivat implicit; se face automat un backup înainte de a șterge ceva.</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Dispozitivul își va instala din nou driverul data viitoare când este conectat, dacă Windows găsește unul. Copiile de rezervă ale ultimelor cinci rulări sunt păstrate.</value>
@@ -1434,7 +1434,8 @@ Această acțiune nu poate fi anulată.</value>
     <value>Unele zone necesită drepturi de administrator</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows Temp, cache-ul de actualizări, Curățarea de disc și reparația de sistem necesită drepturi de administrator pentru a fi măsurate și curățate complet.
+    <value>Aceste zone bifate necesită drepturi de administrator pentru a fi măsurate și curățate complet:
+{0}
 
 Continuați cu drepturi de administrator?</value>
   </data>
@@ -1580,7 +1581,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Riscant</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Este selectată cel puțin o intrare cu nivelul {0}.</value>
+    <value>Cel puțin o intrare bifată aici este evaluată ca {0}. Poziționează cursorul peste punctul ei ca să vezi motivul.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Arată toate zonele ({0} ascunse)</value>
@@ -3369,5 +3370,29 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CustomTaskAdminDeclined" xml:space="preserve">
     <value>Drepturile de administrator nu au fost acordate, așa că sarcina nu a rulat.</value>
+  </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Curățare automată</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Deschide setările în care programezi curățările automate.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Sigur: doar date temporare pe care programele și Windows le recreează singure. Nu se pierde nimic din ce ai nevoie.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Moderat: eliberează spațiu sau repară, dar are un efect secundar, de exemplu o primă pornire mai lentă, o rulare lungă sau un pas ireversibil. Citește rândul de sub titlu înainte de a bifa.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Riscant: elimină ceva ce nu revine pur și simplu, de exemplu o versiune veche de Windows, drivere sau foldere de programe. Dezactivat implicit; bifează doar dacă ești sigur că nu mai ai nevoie de el.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Pentru această zonă: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Ce înseamnă punctele</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>și încă {0}</value>
   </data>
 </root>

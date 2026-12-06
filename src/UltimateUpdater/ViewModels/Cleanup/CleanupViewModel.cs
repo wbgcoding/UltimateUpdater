@@ -13,6 +13,9 @@ public partial class CleanupViewModel : ObservableObject
     private readonly LoggingService _logging;
     private readonly SettingsService _settings;
 
+    /// <summary>For the window, which remembers its size and place there.</summary>
+    internal SettingsService Settings => _settings;
+
     /// <summary>For the window's code-behind, which hands paths to <see cref="UriLauncher"/> and needs somewhere to record a refusal.</summary>
     internal LoggingService Logging => _logging;
     private CancellationTokenSource? _scanCts;
@@ -112,10 +115,6 @@ public partial class CleanupViewModel : ObservableObject
             RefreshElapsed();
             DecayStalledActivity(System.Diagnostics.Stopwatch.GetTimestamp());
         };
-
-        // The remembered column chooser state for the cleanup detail list.
-        if (_settings.Current.Ui.Tables.TryGetValue("cleanup", out var tableState))
-            isSizeColumnHidden = tableState.HiddenColumns.Contains("size");
 
         // Subscribed before the catalogue exists: a helper starting or stopping while LoadCatalogAsync runs must still be reflected once Items is populated.
         if (_elevated is not null)
@@ -226,41 +225,6 @@ public partial class CleanupViewModel : ObservableObject
                 StartLateMeasuring();
             }
         });
-
-    /// <summary>The detail list's columns for the shared chooser (<see cref="ColumnChooser"/>). This list has no header row and no sort, so only hiding is offered; the checkbox and name columns may not be hidden, and "size" is the one optional column.</summary>
-    public static IReadOnlyList<ColumnDescriptor> DetailListColumns { get; } =
-    [
-        new("size", () => LocalizationService.Instance["ColumnSize"], CanHide: true),
-    ];
-
-    /// <summary>Whether the detail list's Size column is hidden; bound from CleanupWindow.xaml on every entry row via a DataTrigger.</summary>
-    [ObservableProperty]
-    private bool isSizeColumnHidden;
-
-    public bool IsDetailColumnHidden(string columnId) => columnId == "size" && IsSizeColumnHidden;
-
-    public void SetDetailColumnHidden(string columnId, bool hidden)
-    {
-        if (columnId == "size")
-            IsSizeColumnHidden = hidden;
-
-        SaveTableLayout();
-    }
-
-    public void ResetDetailColumns()
-    {
-        IsSizeColumnHidden = false;
-        SaveTableLayout();
-    }
-
-    private void SaveTableLayout()
-    {
-        _settings.Current.Ui.Tables["cleanup"] = new TableLayoutState
-        {
-            HiddenColumns = IsSizeColumnHidden ? ["size"] : [],
-        };
-        _settings.SaveDeferred();
-    }
 
     /// <summary>One elevated job's Pause/Resume failing (a dead pipe, a job just ended) must not stop the rest of the batch; logged, never thrown.</summary>
     private async Task TryAsync(Func<Task> action)
@@ -397,6 +361,16 @@ public partial class CleanupViewModel : ObservableObject
 
         RestorePointService.OpenWindowsDialog(_logging);
     }
+
+    /// <summary>Set by whoever shows the window to open the settings where automatic cleanups are planned; null hides the title row button.</summary>
+    internal Action? OpenAutoCleanupSettings { get; set; }
+
+    /// <summary>True when the title row button has somewhere to go.</summary>
+    public bool CanOpenAutomation => OpenAutoCleanupSettings is not null;
+
+    /// <summary>Opens the automatic cleanup settings through the injected action.</summary>
+    [RelayCommand]
+    private void OpenAutomation() => OpenAutoCleanupSettings?.Invoke();
 
     /// <summary>Called by the window's first-rendered-frame event; logs how long the whole open took, catalogue load included.</summary>
     internal void LogFirstFrame() =>

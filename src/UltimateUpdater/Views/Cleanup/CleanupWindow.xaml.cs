@@ -78,6 +78,16 @@ public partial class CleanupWindow
         _viewModel = viewModel;
         DialogSizing.FitToWorkArea(this);
 
+        // Remembered size and place, else the default clamped to the screen the main window is on. Registered after FitToWorkArea, so it has the last word on the size.
+        var declaredSize = new System.Windows.Size(Width, Height);
+        SourceInitialized += (_, _) => WindowPlacementRestore.Apply(this, viewModel.Settings.Current.Ui.CleanupWindowPlacement, declaredSize);
+        StateChanged += (_, _) =>
+        {
+            if (WindowState != WindowState.Minimized)
+                _lastShownState = WindowState;
+        };
+        Closing += (_, _) => SavePlacement();
+
         DrawRing(DisplayPercent);
 
         // The result figure is written, not bound, so it needs its starting value here: a window opened onto a finished run shows what it ended on. After that the run's notifications keep it in step and the closing count-up takes over.
@@ -164,6 +174,19 @@ public partial class CleanupWindow
             return;
 
         await _viewModel.StartOpenScanAsync();
+    }
+
+    /// <summary>The state before a minimise, so a window minimised from maximised comes back maximised.</summary>
+    private WindowState _lastShownState = WindowState.Normal;
+
+    /// <summary>Remembers size, place and the maximised flag when the window closes; a window that was never shown has nothing to keep.</summary>
+    private void SavePlacement()
+    {
+        if (!IsLoaded || WindowPlacementRestore.Capture(this, _lastShownState == WindowState.Maximized) is not { } placement)
+            return;
+
+        _viewModel.Settings.Current.Ui.CleanupWindowPlacement = placement;
+        _viewModel.Settings.SaveDeferred();
     }
 
     private void ReportVisibility()
@@ -420,20 +443,6 @@ public partial class CleanupWindow
         // As at the end of StartSweep: a run finishing while the window is minimised or hidden must not start its flourish unseen.
         if (_pausedForVisibility)
             _finish.Pause(this);
-    }
-
-    /// <summary>The detail list's own column chooser (Size only, no sort; see CleanupViewModel.DetailListColumns).</summary>
-    private void OnColumnsButtonClick(object sender, RoutedEventArgs e)
-    {
-        if (sender is not FrameworkElement anchor)
-            return;
-
-        ColumnChooser.ShowFor(
-            anchor,
-            CleanupViewModel.DetailListColumns,
-            _viewModel.IsDetailColumnHidden,
-            _viewModel.SetDetailColumnHidden,
-            _viewModel.ResetDetailColumns);
     }
 
     /// <summary>Opens the earlier-cleanups window on this dialog's own view model, which already holds the history. Non-modal, like HistoryWindow beside the main window.</summary>

@@ -1356,7 +1356,7 @@ Esto no se puede deshacer.</value>
     <value>Comprobar archivos del sistema (sfc)</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>Reemplaza archivos de Windows dañados mediante sfc /scannow. Repara en lugar de eliminar; es lento y requiere permisos de administrador.</value>
+    <value>Reemplaza archivos de Windows dañados mediante sfc /scannow. Repara en lugar de eliminar y tarda un poco.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>Limpiar el almacén de componentes</value>
@@ -1374,7 +1374,7 @@ Esto no se puede deshacer.</value>
     <value>Reparar el almacén de componentes (DISM)</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>Ejecuta DISM /CheckHealth, /ScanHealth y /RestoreHealth en el almacén del que sfc obtiene sus archivos. Es aún más lento y requiere permisos de administrador.</value>
+    <value>Ejecuta DISM /CheckHealth, /ScanHealth y /RestoreHealth en el almacén del que sfc obtiene sus archivos. Tarda aún más.</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>{0} en disco, {1} compartido con Windows</value>
@@ -1398,19 +1398,19 @@ Esto no se puede deshacer.</value>
     <value>Referencias huérfanas</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Elimina entradas de App Paths, Shared DLLs, ActiveX/COM y de inicio automático cuyo destino ya no existe. Desactivado por defecto, requiere derechos de administrador; se hace una copia de seguridad automáticamente antes de eliminar nada.</value>
+    <value>Elimina entradas de App Paths, Shared DLLs, ActiveX/COM y de inicio automático cuyo destino ya no existe. Desactivado por defecto; se hace una copia de seguridad automáticamente antes de eliminar nada.</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Entradas de desinstalación huérfanas</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>Elimina las entradas de desinstalación de programas que ya no están. Desactivado de forma predeterminada, requiere permisos de administrador; se crea automáticamente una copia de seguridad antes de eliminar nada.</value>
+    <value>Elimina las entradas de desinstalación de programas que ya no están. Desactivado de forma predeterminada; se crea automáticamente una copia de seguridad antes de eliminar nada.</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>Controladores</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>Dispositivos que ya no están conectados y paquetes de controladores antiguos que quedaron en el almacén de controladores. Desactivado de forma predeterminada, requiere permisos de administrador; se crea automáticamente una copia de seguridad antes de eliminar nada.</value>
+    <value>Dispositivos que ya no están conectados y paquetes de controladores antiguos que quedaron en el almacén de controladores. Desactivado de forma predeterminada; se crea automáticamente una copia de seguridad antes de eliminar nada.</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>El dispositivo instalará su controlador de nuevo la próxima vez que se conecte, si Windows encuentra uno. Se conservan las copias de seguridad de las últimas cinco ejecuciones.</value>
@@ -1434,7 +1434,8 @@ Esto no se puede deshacer.</value>
     <value>Algunas áreas requieren permisos de administrador</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Los archivos temporales de Windows, la caché de actualizaciones, el Liberador de espacio en disco y la reparación del sistema necesitan permisos de administrador para medirse y limpiarse por completo.
+    <value>Estas áreas marcadas necesitan permisos de administrador para medirse y limpiarse por completo:
+{0}
 
 ¿Continuar con permisos de administrador?</value>
   </data>
@@ -1580,7 +1581,7 @@ Esto no se puede deshacer.</value>
     <value>Arriesgado</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Hay al menos una entrada seleccionada con nivel {0}.</value>
+    <value>Al menos una entrada marcada aquí está clasificada como {0}. Pasa el ratón sobre su punto para ver el motivo.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Mostrar todas las áreas ({0} ocultas)</value>
@@ -3369,5 +3370,29 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="CustomTaskAdminDeclined" xml:space="preserve">
     <value>No se concedieron los derechos de administrador, por lo que la tarea no se ejecutó.</value>
+  </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Limpieza automática</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Abre los ajustes donde se planifican las limpiezas automáticas.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Seguro: solo datos temporales que los programas y Windows vuelven a crear por sí mismos. No se pierde nada que necesites.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Moderado: libera espacio o repara, pero tiene un efecto secundario, como un primer inicio más lento, una ejecución larga o un paso que no se puede deshacer. Lee la línea bajo el título antes de marcarlo.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Arriesgado: elimina algo que no vuelve sin más, como una versión antigua de Windows, controladores o carpetas de programas. Desactivado por defecto; márcalo solo si estás seguro de que ya no lo necesitas.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Para esta área: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Qué significan los puntos</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>y {0} más</value>
   </data>
 </root>

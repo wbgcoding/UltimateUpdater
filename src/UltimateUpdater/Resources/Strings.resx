@@ -1356,7 +1356,7 @@ This cannot be undone.</value>
     <value>Check system files (sfc)</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>Replaces damaged Windows files via sfc /scannow. Repairs instead of deleting; slow, needs admin rights.</value>
+    <value>Replaces damaged Windows files via sfc /scannow. Repairs instead of deleting and takes a while.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>Clean up the component store</value>
@@ -1374,7 +1374,7 @@ This cannot be undone.</value>
     <value>Repair the component store (DISM)</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>Runs DISM /CheckHealth, /ScanHealth and /RestoreHealth on the component store that sfc uses as its repair source. This takes longer and needs admin rights.</value>
+    <value>Runs DISM /CheckHealth, /ScanHealth and /RestoreHealth on the component store that sfc uses as its repair source. This takes longer.</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>{0} on disk, {1} shared with Windows</value>
@@ -1398,19 +1398,19 @@ This cannot be undone.</value>
     <value>Orphaned references</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Removes App Paths, Shared DLLs, ActiveX/COM and Autostart entries whose target no longer exists. Off by default, needs admin rights; a backup is made automatically before anything is deleted.</value>
+    <value>Removes App Paths, Shared DLLs, ActiveX/COM and Autostart entries whose target no longer exists. Off by default; a backup is made automatically before anything is deleted.</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Orphaned uninstall entries</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>Removes uninstall entries for programs that are already gone. Off by default, needs admin rights; a backup is made automatically before anything is deleted.</value>
+    <value>Removes uninstall entries for programs that are already gone. Off by default; a backup is made automatically before anything is deleted.</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>Drivers</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>Devices no longer connected, and old driver packages left behind in the driver store. Off by default, needs admin rights; a backup is made automatically before anything is deleted.</value>
+    <value>Devices no longer connected, and old driver packages left behind in the driver store. Off by default; a backup is made automatically before anything is deleted.</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>The device installs its driver again when it is connected next time, if Windows can find one. Backups of the last five runs are kept.</value>
@@ -1434,7 +1434,8 @@ This cannot be undone.</value>
     <value>Some areas need admin rights</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows Temp, the update cache, Disk Cleanup and system repair need admin rights to be measured and cleaned completely.
+    <value>These ticked areas need admin rights to be measured and cleaned completely:
+{0}
 
 Continue with admin rights?</value>
   </data>
@@ -1580,7 +1581,7 @@ Continue with admin rights?</value>
     <value>Risky</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>At least one selected entry has level {0}.</value>
+    <value>At least one ticked entry here is rated {0}. Hover over its dot to see why.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Show all areas ({0} hidden)</value>
@@ -3369,5 +3370,29 @@ Continue with admin rights?</value>
   </data>
   <data name="CustomTaskAdminDeclined" xml:space="preserve">
     <value>Admin rights were not granted, so the task did not run.</value>
+  </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Automatic cleanup</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Opens the settings where you plan automatic cleanups.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Safe: only temporary data that programs and Windows rebuild by themselves. Nothing you need is lost.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Moderate: frees space or repairs, but has a side effect, such as a slower first start, a long run or a step you cannot undo. Read the line under the title before you tick it.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Risky: removes something that does not simply come back, such as an old Windows version, drivers or program folders. Off by default; tick it only when you are sure you no longer need it.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>For this area: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>What the dots mean</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>and {0} more</value>
   </data>
 </root>

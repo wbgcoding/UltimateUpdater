@@ -238,6 +238,32 @@
                            Margin="0,2,12,0"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
+                <!-- What happens afterwards, only while a Considered or Risky row is ticked: a dot in the
+                     row's level colour plus the sentence, so the warning sits where the tick was made. -->
+                <Grid Margin="0,4,12,0"
+                      Visibility="{Binding ShowsConsequenceLine, Converter={StaticResource BoolToVisibility}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="ConsequenceDot" Width="6" Height="6" CornerRadius="3" Margin="0,5,6,0"
+                            VerticalAlignment="Top">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Target.RiskLevel}" Value="Risky">
+                                        <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                    </Border>
+                    <TextBlock x:Name="ConsequenceLine" Grid.Column="1" Text="{Binding ConsequenceText}"
+                               FontSize="11" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </Grid>
+
                 <!-- Only the component cleanup card gets the analysis block: a plain ContentControl whose
                      content is set by a trigger, so the other cards never build (or name) its elements. -->
                 <ContentControl Margin="0,6,12,0" Focusable="False">

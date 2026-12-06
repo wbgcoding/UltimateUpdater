@@ -17,6 +17,31 @@ internal static partial class ReviewCatalog
         Add(list, "cleanup.measured", CleanupArea, "Cleanup window after the measurement, sizes shown", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel => await viewModel.PrescanAsync())));
 
+        // The strip above the list and the buttons top right (default selection, earlier cleanups), with one earlier run so the history button is there.
+        Add(list, "cleanup.toolbar", CleanupArea, "Cleanup window with its toolbar row and title row buttons", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel => await viewModel.PrescanAsync(), history =>
+                history.Append(new CleanupHistoryEntry
+                {
+                    Timestamp = DateTimeOffset.Now.AddHours(-3), FreedBytes = 2_400_000_000,
+                    Areas = [new CleanupHistoryArea { Id = "user-temp", TitleKey = "CleanupUserTemp", FreedBytes = 2_400_000_000 }],
+                }))));
+
+        // The dot legend in the toolbar row above the list, over a finished scan so every level has rows below it.
+        Add(list, "cleanup.legend", CleanupArea, "Cleanup window with the risk dot legend above the list", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel => await viewModel.PrescanAsync())));
+
+        // A ticked Considered row and a ticked Risky row: the consequence line with its dot sits under their descriptions.
+        Add(list, "cleanup.consequence", CleanupArea, "Cleanup window with the consequence line under ticked yellow and red rows", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                foreach (var level in new[] { CleanupRiskLevel.Considered, CleanupRiskLevel.Risky })
+                {
+                    if (viewModel.Items.FirstOrDefault(i => i.Target.RiskLevel == level && !string.IsNullOrWhiteSpace(i.ConsequenceText)) is { } row)
+                        row.IsSelected = true;
+                }
+            })));
+
         Add(list, "cleanup.cleaning", CleanupArea, "Cleanup run in progress", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.FromSeconds(4), async viewModel =>
             {
@@ -67,9 +92,10 @@ internal static partial class ReviewCatalog
         });
     }
 
-    private static ReviewScene CleanupScene(ReviewSession session, TimeSpan cleanDelay, Func<CleanupViewModel, Task>? prepare)
+    private static ReviewScene CleanupScene(
+        ReviewSession session, TimeSpan cleanDelay, Func<CleanupViewModel, Task>? prepare, Action<CleanupHistoryService>? seedHistory = null)
     {
-        var viewModel = session.NewCleanupViewModel(cleanDelay);
+        var viewModel = session.NewCleanupViewModel(cleanDelay, seedHistory);
         var window = new CleanupWindow(viewModel);
         var scene = new ReviewScene { Window = window };
         if (prepare is not null)

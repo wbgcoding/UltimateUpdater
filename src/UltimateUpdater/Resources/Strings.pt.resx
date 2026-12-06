@@ -1356,7 +1356,7 @@ Isso não pode ser desfeito.</value>
     <value>Verificar arquivos do sistema (sfc)</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>Substitui arquivos do Windows danificados por meio de sfc /scannow. Repara em vez de excluir; é lento e requer direitos de administrador.</value>
+    <value>Substitui arquivos do Windows danificados por meio de sfc /scannow. Repara em vez de excluir e leva algum tempo.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>Limpar o repositório de componentes</value>
@@ -1374,7 +1374,7 @@ Isso não pode ser desfeito.</value>
     <value>Reparar o repositório de componentes (DISM)</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>Executa DISM /CheckHealth, /ScanHealth e /RestoreHealth no repositório de componentes que o sfc usa como fonte de reparo. Demora mais e requer direitos de administrador.</value>
+    <value>Executa DISM /CheckHealth, /ScanHealth e /RestoreHealth no repositório de componentes que o sfc usa como fonte de reparo. Demora mais.</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>{0} no disco, {1} compartilhados com o Windows</value>
@@ -1398,19 +1398,19 @@ Isso não pode ser desfeito.</value>
     <value>Referências órfãs</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Remove entradas de App Paths, Shared DLLs, ActiveX/COM e de inicialização automática cujo destino não existe mais. Desativado por padrão, requer direitos de administrador; um backup é feito automaticamente antes de qualquer exclusão.</value>
+    <value>Remove entradas de App Paths, Shared DLLs, ActiveX/COM e de inicialização automática cujo destino não existe mais. Desativado por padrão; um backup é feito automaticamente antes de qualquer exclusão.</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Entradas de desinstalação órfãs</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>Remove entradas de desinstalação de programas que já não existem. Desativado por padrão, requer direitos de administrador; um backup é criado automaticamente antes de qualquer exclusão.</value>
+    <value>Remove entradas de desinstalação de programas que já não existem. Desativado por padrão; um backup é criado automaticamente antes de qualquer exclusão.</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>Drivers</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>Dispositivos que não estão mais conectados e pacotes de drivers antigos deixados no repositório de drivers. Desativado por padrão, requer direitos de administrador; um backup é criado automaticamente antes de qualquer exclusão.</value>
+    <value>Dispositivos que não estão mais conectados e pacotes de drivers antigos deixados no repositório de drivers. Desativado por padrão; um backup é criado automaticamente antes de qualquer exclusão.</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>O Windows instalará novamente o driver do dispositivo na próxima vez que ele for conectado, se encontrar um. Os backups das últimas cinco execuções são mantidos.</value>
@@ -1434,7 +1434,8 @@ Isso não pode ser desfeito.</value>
     <value>Algumas áreas requerem direitos de administrador</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows Temp, o cache de atualizações, a Limpeza de Disco e o reparo do sistema requerem direitos de administrador para serem medidos e limpos completamente.
+    <value>Estas áreas marcadas precisam de direitos de administrador para serem medidas e limpas por completo:
+{0}
 
 Continuar com direitos de administrador?</value>
   </data>
@@ -1580,7 +1581,7 @@ Continuar com direitos de administrador?</value>
     <value>Arriscado</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Há pelo menos uma entrada selecionada com nível {0}.</value>
+    <value>Pelo menos uma entrada marcada aqui está classificada como {0}. Passe o mouse sobre o ponto dela para ver o motivo.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Mostrar todas as áreas ({0} ocultas)</value>
@@ -3369,5 +3370,29 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="CustomTaskAdminDeclined" xml:space="preserve">
     <value>Os direitos de administrador não foram concedidos, por isso a tarefa não foi executada.</value>
+  </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Limpeza automática</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Abre as configurações onde você agenda as limpezas automáticas.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Seguro: apenas dados temporários que os programas e o Windows recriam sozinhos. Nada do que você precisa é perdido.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Moderado: libera espaço ou repara, mas tem um efeito colateral, como uma primeira inicialização mais lenta, uma execução demorada ou uma etapa que não pode ser desfeita. Leia a linha abaixo do título antes de marcar.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Arriscado: remove algo que não volta sozinho, como uma versão antiga do Windows, drivers ou pastas de programas. Desativado por padrão; marque somente se tiver certeza de que não precisa mais.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Para esta área: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>O que significam os pontos</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>e mais {0}</value>
   </data>
 </root>

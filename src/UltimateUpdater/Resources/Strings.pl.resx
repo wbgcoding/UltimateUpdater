@@ -1356,7 +1356,7 @@ Nie można tego cofnąć.</value>
     <value>Sprawdź pliki systemowe (sfc)</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>Zastępuje uszkodzone pliki Windows za pomocą sfc /scannow. Naprawia zamiast usuwać; działa wolno i wymaga uprawnień administratora.</value>
+    <value>Zastępuje uszkodzone pliki Windows za pomocą sfc /scannow. Naprawia zamiast usuwać i chwilę trwa.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>Oczyść magazyn komponentów</value>
@@ -1374,7 +1374,7 @@ Nie można tego cofnąć.</value>
     <value>Napraw magazyn składników (DISM)</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>Uruchamia DISM /CheckHealth, /ScanHealth i /RestoreHealth dla magazynu, z którego sfc pobiera pliki. Jeszcze wolniejsze, wymaga uprawnień administratora.</value>
+    <value>Uruchamia DISM /CheckHealth, /ScanHealth i /RestoreHealth dla magazynu, z którego sfc pobiera pliki. Jeszcze wolniejsze.</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>{0} na dysku, {1} współdzielone z Windows</value>
@@ -1398,19 +1398,19 @@ Nie można tego cofnąć.</value>
     <value>Osierocone odwołania</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Usuwa wpisy App Paths, Shared DLLs, ActiveX/COM i autostartu, których cel już nie istnieje. Domyślnie wyłączone, wymaga uprawnień administratora; kopia zapasowa jest tworzona automatycznie przed usunięciem czegokolwiek.</value>
+    <value>Usuwa wpisy App Paths, Shared DLLs, ActiveX/COM i autostartu, których cel już nie istnieje. Domyślnie wyłączone; kopia zapasowa jest tworzona automatycznie przed usunięciem czegokolwiek.</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Osierocone wpisy odinstalowania</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>Usuwa wpisy odinstalowania programów, które już nie istnieją. Domyślnie wyłączone, wymaga uprawnień administratora; kopia zapasowa jest tworzona automatycznie przed usunięciem czegokolwiek.</value>
+    <value>Usuwa wpisy odinstalowania programów, które już nie istnieją. Domyślnie wyłączone; kopia zapasowa jest tworzona automatycznie przed usunięciem czegokolwiek.</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>Sterowniki</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>Urządzenia, które nie są już podłączone, oraz stare pakiety sterowników pozostawione w magazynie sterowników. Domyślnie wyłączone, wymaga uprawnień administratora; kopia zapasowa jest tworzona automatycznie przed usunięciem czegokolwiek.</value>
+    <value>Urządzenia, które nie są już podłączone, oraz stare pakiety sterowników pozostawione w magazynie sterowników. Domyślnie wyłączone; kopia zapasowa jest tworzona automatycznie przed usunięciem czegokolwiek.</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Po ponownym podłączeniu urządzenia Windows zainstaluje sterownik ponownie, jeśli go znajdzie. Kopie zapasowe z ostatnich pięciu uruchomień są przechowywane.</value>
@@ -1434,7 +1434,8 @@ Nie można tego cofnąć.</value>
     <value>Niektóre obszary wymagają uprawnień administratora</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows Temp, pamięć podręczna aktualizacji, Disk Cleanup i naprawa systemu wymagają uprawnień administratora, aby można było je całkowicie zmierzyć i wyczyścić.
+    <value>Te zaznaczone obszary wymagają uprawnień administratora, aby można je było w pełni zmierzyć i wyczyścić:
+{0}
 
 Kontynuować z uprawnieniami administratora?</value>
   </data>
@@ -1580,7 +1581,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Ryzykowne</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Zaznaczono co najmniej jeden wpis o poziomie: {0}.</value>
+    <value>Co najmniej jeden zaznaczony tutaj wpis ma ocenę: {0}. Najedź na jego kropkę, aby zobaczyć powód.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Pokaż wszystkie obszary (ukryto {0})</value>
@@ -3369,5 +3370,29 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="CustomTaskAdminDeclined" xml:space="preserve">
     <value>Nie przyznano uprawnień administratora, więc zadanie nie zostało uruchomione.</value>
+  </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Automatyczne czyszczenie</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Otwiera ustawienia, w których planujesz automatyczne czyszczenie.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Bezpieczne: tylko dane tymczasowe, które programy i Windows odtwarzają samodzielnie. Nic potrzebnego nie zostanie utracone.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Umiarkowane: zwalnia miejsce lub naprawia, ale ma skutek uboczny, na przykład wolniejszy pierwszy start, długie działanie lub krok nie do cofnięcia. Przeczytaj wiersz pod tytułem, zanim to zaznaczysz.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Ryzykowne: usuwa coś, co nie wraca samo, na przykład starą wersję Windows, sterowniki lub foldery programów. Domyślnie wyłączone; zaznacz tylko wtedy, gdy masz pewność, że już tego nie potrzebujesz.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Dla tego obszaru: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Co oznaczają kropki</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>i {0} więcej</value>
   </data>
 </root>

@@ -122,11 +122,12 @@ public partial class WindowLayoutTests
                 lastDone = FindByName<TextBlock>(content, "CleanupStatusLastDone")!.Text;
                 headline = FindByName<TextBlock>(content, "CleanupStatusHeadline")!.Text;
 
-                // After a run the report button sits on the history button's line, at the band's top edge.
+                // After a run the report button sits on the history button's line, at the title row's top edge.
                 var report = FindByName<FrameworkElement>(content, "CleanupOpenReportButton")!;
                 var history = FindByName<FrameworkElement>(content, "CleanupHistoryButton")!;
+                var titleRow = FindByName<Grid>(content, "CleanupTitleRow")!;
                 reportVisible = report.Visibility == Visibility.Visible;
-                reportTop = report.TranslatePoint(new Point(0, 0), band).Y;
+                reportTop = report.TranslatePoint(new Point(0, 0), titleRow).Y;
                 reportSharesHistoryRow = ReferenceEquals(report.Parent, history.Parent);
             }
         });
@@ -144,7 +145,7 @@ public partial class WindowLayoutTests
         Assert.Equal(face != "running", reportVisible);
         Assert.True(reportSharesHistoryRow, "the report button is not on the history button's line");
         if (reportVisible)
-            Assert.True(Math.Abs(reportTop) < 0.5, $"the report button starts {reportTop:F1}px below the band's top edge");
+            Assert.True(Math.Abs(reportTop) < 0.5, $"the report button starts {reportTop:F1}px below the title row's top edge");
         Assert.True(bandHeight >= 228 - 0.5, $"the header band is {bandHeight:F0}px high");
     }
 

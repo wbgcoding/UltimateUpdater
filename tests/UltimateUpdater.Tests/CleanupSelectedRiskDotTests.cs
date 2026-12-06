@@ -132,7 +132,7 @@ public class CleanupSelectedRiskDotTests
 
         // The tooltip names the level through the same word the item dot uses.
         LocalizationService.Instance.Apply("en");
-        Assert.Equal("At least one selected entry has level Risky.", group.SelectedRiskHint);
+        Assert.Equal("At least one ticked entry here is rated Risky. Hover over its dot to see why.", group.SelectedRiskHint);
 
         risky.IsSelected = false;
         Assert.False(group.ShowsSelectedRisk);
@@ -172,18 +172,21 @@ public class CleanupSelectedRiskDotTests
         var (vm, _) = await CreateScannedAsync();
         var item = vm.Items.First();
 
-        LocalizationService.Instance.Apply("de");
-        try
+        WpfHarness.OnUiThread(() =>
         {
-            Assert.Equal(
-                $"Ausgewählt ist mindestens ein Eintrag mit Stufe {LocalizationService.Instance["CleanupRiskConsidered"]}.",
-                CleanupItemViewModel.SelectedRiskHint(CleanupRiskLevel.Considered));
-            Assert.NotNull(item);
-        }
-        finally
-        {
-            LocalizationService.Instance.Apply("en");
-        }
+            LocalizationService.Instance.Apply("de");
+            try
+            {
+                Assert.Equal(
+                    $"Mindestens ein angehakter Eintrag hier ist als {LocalizationService.Instance["CleanupRiskConsidered"]} eingestuft. Fahr mit der Maus über seinen Punkt, um zu sehen, warum.",
+                    CleanupItemViewModel.SelectedRiskHint(CleanupRiskLevel.Considered));
+                Assert.NotNull(item);
+            }
+            finally
+            {
+                LocalizationService.Instance.Apply("en");
+            }
+        });
     }
 
     [Fact]

@@ -1356,7 +1356,7 @@ Questa operazione non può essere annullata.</value>
     <value>Controlla i file di sistema (sfc)</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>Sostituisce i file Windows danneggiati tramite sfc /scannow. Ripara anziché eliminare; è lento e richiede privilegi di amministratore.</value>
+    <value>Sostituisce i file Windows danneggiati tramite sfc /scannow. Ripara anziché eliminare e richiede un po' di tempo.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>Pulisci l'archivio componenti</value>
@@ -1374,7 +1374,7 @@ Questa operazione non può essere annullata.</value>
     <value>Ripara l'archivio componenti (DISM)</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>Esegue DISM /CheckHealth, /ScanHealth e /RestoreHealth sull'archivio da cui sfc ottiene i file. Ancora più lento, richiede privilegi di amministratore.</value>
+    <value>Esegue DISM /CheckHealth, /ScanHealth e /RestoreHealth sull'archivio da cui sfc ottiene i file. Ancora più lento.</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>{0} sul disco, {1} condivisi con Windows</value>
@@ -1398,19 +1398,19 @@ Questa operazione non può essere annullata.</value>
     <value>Riferimenti orfani</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Rimuove voci di App Paths, Shared DLLs, ActiveX/COM e di avvio automatico la cui destinazione non esiste più. Disattivato per impostazione predefinita, richiede diritti di amministratore; viene fatto automaticamente un backup prima di eliminare qualsiasi cosa.</value>
+    <value>Rimuove voci di App Paths, Shared DLLs, ActiveX/COM e di avvio automatico la cui destinazione non esiste più. Disattivato per impostazione predefinita; viene fatto automaticamente un backup prima di eliminare qualsiasi cosa.</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Voci di disinstallazione orfane</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>Rimuove le voci di disinstallazione dei programmi già rimossi. Disattivato per impostazione predefinita, richiede privilegi di amministratore; viene creata automaticamente una copia di backup prima di eliminare qualsiasi elemento.</value>
+    <value>Rimuove le voci di disinstallazione dei programmi già rimossi. Disattivato per impostazione predefinita; viene creata automaticamente una copia di backup prima di eliminare qualsiasi elemento.</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>Driver</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>Dispositivi non più collegati e vecchi pacchetti driver rimasti nell'archivio driver. Disattivato per impostazione predefinita, richiede privilegi di amministratore; viene creata automaticamente una copia di backup prima di eliminare qualsiasi elemento.</value>
+    <value>Dispositivi non più collegati e vecchi pacchetti driver rimasti nell'archivio driver. Disattivato per impostazione predefinita; viene creata automaticamente una copia di backup prima di eliminare qualsiasi elemento.</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Il dispositivo installerà di nuovo il driver al prossimo collegamento, se Windows ne trova uno. I backup delle ultime cinque esecuzioni vengono conservati.</value>
@@ -1434,7 +1434,8 @@ Questa operazione non può essere annullata.</value>
     <value>Alcune aree richiedono privilegi di amministratore</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows Temp, la cache degli aggiornamenti, Pulizia disco e la riparazione del sistema richiedono privilegi di amministratore per essere misurati e puliti completamente.
+    <value>Queste aree selezionate richiedono privilegi di amministratore per essere misurate e pulite completamente:
+{0}
 
 Continuare con privilegi di amministratore?</value>
   </data>
@@ -1580,7 +1581,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Rischioso</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>È selezionata almeno una voce con livello {0}.</value>
+    <value>Almeno una voce selezionata qui è classificata come {0}. Passa il mouse sul suo punto per vedere il motivo.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Mostra tutte le aree ({0} nascoste)</value>
@@ -3369,5 +3370,29 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="CustomTaskAdminDeclined" xml:space="preserve">
     <value>I diritti di amministratore non sono stati concessi, quindi l'attività non è stata eseguita.</value>
+  </data>
+  <data name="CleanupAutomationButton" xml:space="preserve">
+    <value>Pulizia automatica</value>
+  </data>
+  <data name="CleanupAutomationTooltip" xml:space="preserve">
+    <value>Apre le impostazioni in cui si pianificano le pulizie automatiche.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Sicuro: solo dati temporanei che i programmi e Windows ricreano da soli. Non si perde nulla di ciò che serve.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Moderato: libera spazio o ripara, ma ha un effetto collaterale, come un primo avvio più lento, un'esecuzione lunga o un passaggio che non si può annullare. Leggi la riga sotto il titolo prima di selezionarlo.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Rischioso: rimuove qualcosa che non torna semplicemente, come una vecchia versione di Windows, driver o cartelle di programmi. Disattivato per impostazione predefinita; selezionalo solo se sei sicuro di non averne più bisogno.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Per quest'area: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Cosa significano i punti</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>e altri {0}</value>
   </data>
 </root>

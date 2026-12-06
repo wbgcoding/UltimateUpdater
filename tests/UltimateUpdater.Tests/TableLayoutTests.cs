@@ -363,23 +363,18 @@ public partial class TableLayoutTests
     // --- Cleanup detail list --------------------------------------------------------------------------
 
     [Fact]
-    public void Cleanup_size_column_visibility_survives_a_restart()
+    public void An_old_saved_cleanup_table_layout_is_dropped_on_load()
     {
-        var settings = CreateSettings();
-        var logging = new LoggingService();
-        var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
+        // An earlier version let the cleanup list hide its Size column and saved that under "cleanup"; the column is always shown now.
+        var path = Path.Combine(TestTempRun.Create("wu-table-layout-"), "settings.json");
+        var settings = new SettingsService(new LoggingService(), path);
+        settings.Current.Ui.Tables["cleanup"] = new TableLayoutState { HiddenColumns = ["size"] };
+        settings.Current.Ui.Tables["history"] = new TableLayoutState { HiddenColumns = ["result"] };
+        settings.Save();
 
-        Assert.False(viewModel.IsSizeColumnHidden);
-        viewModel.SetDetailColumnHidden("size", true);
-        Assert.True(viewModel.IsSizeColumnHidden);
+        var reopened = new SettingsService(new LoggingService(), path);
 
-        var reopened = new CleanupViewModel(new CleanupService(logging), logging, settings);
-        Assert.True(reopened.IsSizeColumnHidden);
-
-        reopened.ResetDetailColumns();
-        Assert.False(reopened.IsSizeColumnHidden);
-
-        var reopenedAgain = new CleanupViewModel(new CleanupService(logging), logging, settings);
-        Assert.False(reopenedAgain.IsSizeColumnHidden);
+        Assert.False(reopened.Current.Ui.Tables.ContainsKey("cleanup"));
+        Assert.True(reopened.Current.Ui.Tables.ContainsKey("history"));
     }
 }

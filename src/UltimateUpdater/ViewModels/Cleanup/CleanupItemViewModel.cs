@@ -95,9 +95,34 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     /// <summary>What happens afterwards: shown on the risk dot's tooltip rather than as an always-visible line, so a resting list stays quiet.</summary>
     public string ConsequenceText => LocalizationService.Instance[Target.ConsequenceKey];
 
+    /// <summary>The consequence sentence appears under the description only while a Considered or Risky row is
+    /// ticked, so a resting list stays quiet and a Safe row never carries a warning.</summary>
+    public bool ShowsConsequenceLine =>
+        IsSelected && Target.RiskLevel != CleanupRiskLevel.Safe && !string.IsNullOrWhiteSpace(ConsequenceText);
+
     public string RiskLevelText => LocalizationService.Instance[RiskLevelKey(Target.RiskLevel)];
 
-    public string RiskTooltip => LabelValue.Join(RiskLevelText, ConsequenceText);
+    public string RiskTooltip => BuildRiskTooltip(Target.RiskLevel, ConsequenceText);
+
+    internal static string RiskTooltipKey(CleanupRiskLevel level) => level switch
+    {
+        CleanupRiskLevel.Safe => "CleanupRiskSafeTooltip",
+        CleanupRiskLevel.Considered => "CleanupRiskConsideredTooltip",
+        _ => "CleanupRiskRiskyTooltip",
+    };
+
+    /// <summary>
+    /// The dot's tooltip: what the level means, and for anything above Safe a blank line and what this
+    /// area does on top of that. A Safe area adds nothing, so its tooltip is the level text alone.
+    /// </summary>
+    internal static string BuildRiskTooltip(CleanupRiskLevel level, string consequence)
+    {
+        var levelText = LocalizationService.Instance[RiskTooltipKey(level)];
+        if (level == CleanupRiskLevel.Safe || string.IsNullOrWhiteSpace(consequence))
+            return levelText;
+
+        return levelText + "\n\n" + string.Format(LocalizationService.Instance["CleanupRiskTooltipArea"], consequence);
+    }
 
     /// <summary>The worst level among the ticked detail rows, Safe when none is. Kept as a value because the dot bindings read it on every selection change.</summary>
     private CleanupRiskLevel _selectedEntryRisk = CleanupRiskLevel.Safe;
@@ -302,6 +327,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(Description));
         OnPropertyChanged(nameof(ConsequenceText));
+        OnPropertyChanged(nameof(ShowsConsequenceLine));
         OnPropertyChanged(nameof(RiskLevelText));
         OnPropertyChanged(nameof(RiskTooltip));
         OnPropertyChanged(nameof(SelectedEntryRiskHint));
@@ -353,6 +379,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     partial void OnIsSelectedChanged(bool value)
     {
         OnPropertyChanged(nameof(ChosenSizeText));
+        OnPropertyChanged(nameof(ShowsConsequenceLine));
         RaiseSelectedRisk();
         _onSelectionChanged();
     }
