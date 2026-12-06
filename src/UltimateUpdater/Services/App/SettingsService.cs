@@ -133,6 +133,7 @@ public sealed partial class SettingsService
             Current.UninstallerFilterLast30Days = defaults.UninstallerFilterLast30Days;
             Current.UninstallerFilterMinMegabytes = defaults.UninstallerFilterMinMegabytes;
             Current.UninstallerShowSystemEntries = defaults.UninstallerShowSystemEntries;
+            Current.UninstallerSuggestionSensitivity = defaults.UninstallerSuggestionSensitivity;
             // A factory reset should let the hardware auto-tune run again too.
             Current.ParallelismChosenByUser = defaults.ParallelismChosenByUser;
             Current.Sources.Clear();

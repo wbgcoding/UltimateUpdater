@@ -86,8 +86,25 @@ public partial class UninstallerWindow
             }
         }
 
-        if (menu.Items.Count > 0)
-            menu.Items.Add(new Separator());
+        var sensitivity = AddFilterSubmenu(menu, loc["UninstallerSensitivity"]);
+        AddSensitivityChoice(sensitivity, loc["UninstallerSensitivityCareful"], UninstallSuggestionSensitivity.Careful);
+        AddSensitivityChoice(sensitivity, loc["UninstallerSensitivityNormal"], UninstallSuggestionSensitivity.Normal);
+        AddSensitivityChoice(sensitivity, loc["UninstallerSensitivityEager"], UninstallSuggestionSensitivity.Eager);
+        menu.Items.Add(new Separator());
+    }
+
+    private void AddSensitivityChoice(MenuItem menu, string label, UninstallSuggestionSensitivity level)
+    {
+        var item = NewCheckItem();
+        item.Header = label;
+        item.IsChecked = _viewModel.SuggestionSensitivity == level;
+        item.Click += (_, _) =>
+        {
+            _viewModel.SetSuggestionSensitivity(level);
+            foreach (var choice in menu.Items.OfType<MenuItem>())
+                choice.IsChecked = ReferenceEquals(choice, item);
+        };
+        menu.Items.Add(item);
     }
 
     private static string SuggestionKindKey(UninstallSuggestionKind kind) => kind switch

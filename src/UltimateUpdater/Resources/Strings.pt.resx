@@ -3169,4 +3169,16 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>Só são mostradas sugestões. Cada uma é um programa de que talvez já não precise.</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Sensibilidade das sugestões</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Cauteloso (sem uso há um ano, a partir de 1 GB)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normal (6 meses, a partir de 500 MB)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>Zeloso (3 meses, a partir de 200 MB)</value>
+  </data>
 </root>

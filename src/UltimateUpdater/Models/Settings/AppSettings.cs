@@ -111,6 +111,10 @@ public sealed class AppSettings
 
     public bool UninstallerShowSystemEntries { get; set; }
 
+    /// <summary>How readily the uninstaller suggests a long-unused program: the name of an
+    /// <see cref="UltimateUpdater.Services.Uninstall.UninstallSuggestionSensitivity"/> ("Careful", "Normal" or "Eager").</summary>
+    public string UninstallerSuggestionSensitivity { get; set; } = nameof(UltimateUpdater.Services.Uninstall.UninstallSuggestionSensitivity.Normal);
+
     /// <summary>How many days may pass since the last cleanup (or since the app was set up, if
     /// none ever ran) before the main window's quiet reminder banner offers one.</summary>
     public int CleanupReminderDays { get; set; } = 90;

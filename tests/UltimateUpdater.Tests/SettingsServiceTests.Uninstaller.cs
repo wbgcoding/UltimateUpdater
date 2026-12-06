@@ -15,6 +15,7 @@ public partial class SettingsServiceTests
         service.Current.UninstallerFilterLast30Days = true;
         service.Current.UninstallerFilterMinMegabytes = 500;
         service.Current.UninstallerShowSystemEntries = true;
+        service.Current.UninstallerSuggestionSensitivity = "Eager";
         service.Save();
 
         var reloaded = new SettingsService(_logging, SettingsPath);
@@ -27,6 +28,7 @@ public partial class SettingsServiceTests
         Assert.False(reset.UninstallerFilterLast30Days);
         Assert.Equal(0, reset.UninstallerFilterMinMegabytes);
         Assert.False(reset.UninstallerShowSystemEntries);
+        Assert.Equal("Normal", reset.UninstallerSuggestionSensitivity);
     }
 
     [Theory]
@@ -62,5 +64,20 @@ public partial class SettingsServiceTests
 
         Assert.Null(reloaded.Current.Ui.UninstallerWindowPlacement);
         Assert.Null(new SettingsService(_logging, SettingsPath).Current.Ui.UninstallerWindowPlacement);
+    }
+
+    [Theory]
+    [InlineData("Careful", "Careful")]
+    [InlineData("Eager", "Eager")]
+    [InlineData("eager", "Normal")]
+    [InlineData("Bold", "Normal")]
+    [InlineData(null, "Normal")]
+    public void The_suggestion_sensitivity_falls_back_to_normal_for_unknown_text(string? saved, string expected)
+    {
+        var service = new SettingsService(_logging, SettingsPath);
+        service.Current.UninstallerSuggestionSensitivity = saved!;
+        service.Save();
+
+        Assert.Equal(expected, new SettingsService(_logging, SettingsPath).Current.UninstallerSuggestionSensitivity);
     }
 }

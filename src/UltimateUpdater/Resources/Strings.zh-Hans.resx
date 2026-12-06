@@ -3169,4 +3169,16 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>仅显示建议项。每一项都是你可能不再需要的程序。</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>建议的灵敏度</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>谨慎 (一年未使用，1 GB 及以上)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>正常 (6 个月，500 MB 及以上)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>积极 (3 个月，200 MB 及以上)</value>
+  </data>
 </root>

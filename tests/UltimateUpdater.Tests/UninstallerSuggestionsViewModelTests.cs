@@ -231,4 +231,53 @@ public class UninstallerSuggestionsViewModelTests
             File.Delete(path);
         }
     }
+
+    [Fact]
+    public async Task Changing_the_sensitivity_rebuilds_the_suggestions_without_a_new_read()
+    {
+        var reads = 0;
+        var small = Listing("Small Editor", size: 250L * 1024 * 1024);
+        var vm = await LoadAsync(
+            (_, _) =>
+            {
+                reads++;
+                return new Dictionary<string, DateTime> { [small.Entry.Key] = new DateTime(2026, 8, 18, 0, 0, 0, DateTimeKind.Utc) };
+            },
+            small);
+
+        Assert.Equal(1, reads);
+        Assert.Equal(UninstallSuggestionSensitivity.Normal, vm.SuggestionSensitivity);
+        Assert.False(vm.HasSuggestions);
+
+        vm.SetSuggestionSensitivity(UninstallSuggestionSensitivity.Eager);
+
+        Assert.Equal(1, vm.SuggestedCount);
+        Assert.Equal(1, reads);
+
+        vm.SetSuggestionSensitivity(UninstallSuggestionSensitivity.Careful);
+
+        Assert.False(vm.HasSuggestions);
+        Assert.Equal(1, reads);
+    }
+
+    [Fact]
+    public async Task The_sensitivity_is_kept_in_the_settings()
+    {
+        var path = Path.Combine(Path.GetTempPath(), "uu-suggest-" + Guid.NewGuid().ToString("N") + ".json");
+        try
+        {
+            var settings = new SettingsService(new LoggingService(), path);
+            var vm = await LoadAsync(null, Listing("Plain", size: 5 * 1024 * 1024));
+            vm.Settings = settings;
+
+            vm.SetSuggestionSensitivity(UninstallSuggestionSensitivity.Eager);
+            settings.Flush();
+
+            Assert.Equal("Eager", new SettingsService(new LoggingService(), path).Current.UninstallerSuggestionSensitivity);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
 }

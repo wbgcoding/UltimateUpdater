@@ -246,4 +246,41 @@ public class UninstallSuggestionsTests
     {
         Assert.Empty(Suggest([]));
     }
+
+    private static IReadOnlyList<UninstallSuggestion> SuggestAt(UninstallSuggestionSensitivity level, long size, int daysUnused)
+    {
+        var program = Listing("Program", size: size);
+        return UninstallSuggestions.Build([program], LastUsed(program, daysUnused), NothingDismissed, Now, level);
+    }
+
+    [Fact]
+    public void Careful_needs_a_year_and_one_gigabyte()
+    {
+        Assert.Single(SuggestAt(UninstallSuggestionSensitivity.Careful, 2 * GB, 400));
+        Assert.Empty(SuggestAt(UninstallSuggestionSensitivity.Careful, 2 * GB, 300));
+        Assert.Empty(SuggestAt(UninstallSuggestionSensitivity.Careful, 800 * MB, 400));
+    }
+
+    [Fact]
+    public void Normal_keeps_the_current_thresholds()
+    {
+        Assert.Equal((UninstallSuggestions.UnusedDays, UninstallSuggestions.UnusedMinBytes), UninstallSuggestions.Thresholds(UninstallSuggestionSensitivity.Normal));
+        Assert.Single(SuggestAt(UninstallSuggestionSensitivity.Normal, 600 * MB, 200));
+        Assert.Empty(SuggestAt(UninstallSuggestionSensitivity.Normal, 600 * MB, 100));
+        Assert.Empty(SuggestAt(UninstallSuggestionSensitivity.Normal, 300 * MB, 200));
+
+        var program = Listing("Program", size: 600 * MB);
+        Assert.Equal(
+            Suggest([program], LastUsed(program, 200)).Select(suggestion => suggestion.DismissKey),
+            UninstallSuggestions.Build([program], LastUsed(program, 200), NothingDismissed, Now, UninstallSuggestionSensitivity.Normal).Select(suggestion => suggestion.DismissKey));
+    }
+
+    [Fact]
+    public void Eager_flags_a_200_MB_program_unused_for_100_days()
+    {
+        Assert.Single(SuggestAt(UninstallSuggestionSensitivity.Eager, 250 * MB, 100));
+        Assert.Empty(SuggestAt(UninstallSuggestionSensitivity.Normal, 250 * MB, 100));
+        Assert.Empty(SuggestAt(UninstallSuggestionSensitivity.Eager, 150 * MB, 100));
+        Assert.Empty(SuggestAt(UninstallSuggestionSensitivity.Eager, 250 * MB, 60));
+    }
 }

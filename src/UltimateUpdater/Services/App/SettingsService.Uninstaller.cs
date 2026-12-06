@@ -12,6 +12,10 @@ public sealed partial class SettingsService
         settings.UninstallerFilterKinds = KnownEnumNames<UninstallEntryKind>(settings.UninstallerFilterKinds);
         settings.UninstallerFilterMinMegabytes = Math.Clamp(
             settings.UninstallerFilterMinMegabytes, 0, AppSettings.MaxUninstallerFilterMegabytes);
+        // Unknown or missing text (hand edit) means the default level.
+        if (settings.UninstallerSuggestionSensitivity is not { } level
+            || !Enum.GetNames<UninstallSuggestionSensitivity>().Contains(level, StringComparer.Ordinal))
+            settings.UninstallerSuggestionSensitivity = nameof(UninstallSuggestionSensitivity.Normal);
     }
 
     private static List<string> KnownEnumNames<T>(List<string>? names) where T : struct, Enum =>

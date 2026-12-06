@@ -16,6 +16,19 @@ public enum UninstallSuggestionKind
     UnusedLarge,
 }
 
+/// <summary>How readily a long-unused program is suggested: the longer the idle time and the bigger the program, the more careful.</summary>
+public enum UninstallSuggestionSensitivity
+{
+    /// <summary>Unused for a year, 1 GB or more.</summary>
+    Careful,
+
+    /// <summary>Unused for 6 months, 500 MB or more (the long-standing default).</summary>
+    Normal,
+
+    /// <summary>Unused for 3 months, 200 MB or more.</summary>
+    Eager,
+}
+
 /// <summary>One program of a suggestion: the row it points to, where it came from and how much space it takes.</summary>
 public sealed record UninstallSuggestionCopy(string Key, string Source, long? Bytes);
 
@@ -39,14 +52,22 @@ public sealed record UninstallSuggestion(
 /// </summary>
 public static class UninstallSuggestions
 {
-    /// <summary>The card shows at most this many lines.</summary>
+    /// <summary>At most this many suggestions are made.</summary>
     public const int MaxSuggestions = 5;
 
-    /// <summary>A program counts as unused when its last use is older than this many days.</summary>
+    /// <summary>A program counts as unused when its last use is older than this many days (the Normal level).</summary>
     public const int UnusedDays = 180;
 
-    /// <summary>...and only when it takes at least this much space (500 MB).</summary>
+    /// <summary>...and only when it takes at least this much space (500 MB, the Normal level).</summary>
     public const long UnusedMinBytes = 500L * 1024 * 1024;
+
+    /// <summary>The idle time and the size an unused program needs at a level; an unknown level counts as Normal.</summary>
+    public static (int Days, long Bytes) Thresholds(UninstallSuggestionSensitivity sensitivity) => sensitivity switch
+    {
+        UninstallSuggestionSensitivity.Careful => (365, 1024L * 1024 * 1024),
+        UninstallSuggestionSensitivity.Eager => (90, 200L * 1024 * 1024),
+        _ => (UnusedDays, UnusedMinBytes),
+    };
 
     private const string DuplicatePrefix = "dup:";
     private const string EmptyPrefix = "empty:";
@@ -55,18 +76,20 @@ public static class UninstallSuggestions
     /// <summary>The suggestions, largest reclaimable space first, at most <see cref="MaxSuggestions"/>.</summary>
     /// <param name="lastUsedByKey">Last use (UTC) per entry key; an entry missing here has no usage data and is never "unused".</param>
     /// <param name="dismissed">Dismiss keys the user hid.</param>
+    /// <param name="sensitivity">How long unused and how large a program must be to count as unused.</param>
     public static IReadOnlyList<UninstallSuggestion> Build(
         IReadOnlyList<UninstallListing> listings,
         IReadOnlyDictionary<string, DateTime> lastUsedByKey,
         IReadOnlyCollection<string> dismissed,
-        DateTime nowUtc)
+        DateTime nowUtc,
+        UninstallSuggestionSensitivity sensitivity = UninstallSuggestionSensitivity.Normal)
     {
         var hidden = new HashSet<string>(dismissed, StringComparer.OrdinalIgnoreCase);
         var eligible = listings.Where(IsEligible).ToList();
         var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var found = new List<UninstallSuggestion>();
 
-        foreach (var suggestion in EmptyEntries(eligible).Concat(Duplicates(eligible)).Concat(Unused(eligible, lastUsedByKey, nowUtc)))
+        foreach (var suggestion in EmptyEntries(eligible).Concat(Duplicates(eligible)).Concat(Unused(eligible, lastUsedByKey, nowUtc, Thresholds(sensitivity))))
         {
             if (hidden.Contains(suggestion.DismissKey) || suggestion.Entries.Any(copy => used.Contains(copy.Key)))
                 continue;
@@ -134,13 +157,13 @@ public static class UninstallSuggestions
     }
 
     private static IEnumerable<UninstallSuggestion> Unused(
-        List<UninstallListing> eligible, IReadOnlyDictionary<string, DateTime> lastUsedByKey, DateTime nowUtc)
+        List<UninstallListing> eligible, IReadOnlyDictionary<string, DateTime> lastUsedByKey, DateTime nowUtc, (int Days, long Bytes) threshold)
     {
-        var limit = nowUtc - TimeSpan.FromDays(UnusedDays);
+        var limit = nowUtc - TimeSpan.FromDays(threshold.Days);
         foreach (var listing in eligible)
         {
             var entry = listing.Entry;
-            if (entry.InstallFolderEmpty || entry.SizeBytes is not { } bytes || bytes < UnusedMinBytes)
+            if (entry.InstallFolderEmpty || entry.SizeBytes is not { } bytes || bytes < threshold.Bytes)
                 continue;
 
             // A game of another launcher starts through that launcher, so no start under its folder is logged:

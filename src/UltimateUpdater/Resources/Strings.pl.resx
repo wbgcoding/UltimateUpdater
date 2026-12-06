@@ -3169,4 +3169,16 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>Pokazano tylko sugestie. Każda to program, który może być już niepotrzebny.</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Czułość sugestii</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Ostrożnie (rok nieużywane, od 1 GB)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normalnie (6 miesięcy, od 500 MB)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>Gorliwie (3 miesiące, od 200 MB)</value>
+  </data>
 </root>

@@ -3169,4 +3169,16 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>Es werden nur Vorschläge gezeigt. Jeder ist ein Programm, das du vielleicht nicht mehr brauchst.</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Empfindlichkeit der Vorschläge</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Vorsichtig (ein Jahr unbenutzt, ab 1 GB)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normal (6 Monate, ab 500 MB)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>Eifrig (3 Monate, ab 200 MB)</value>
+  </data>
 </root>

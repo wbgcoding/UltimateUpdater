@@ -15,6 +15,7 @@ public sealed partial class UninstallerViewModel
     private ISet<string> SuggestedKeys { get; set; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     private CancellationTokenSource? _highlightCts;
     private int _suggestionVersion;
+    private UninstallSuggestionSensitivity _localSensitivity = UninstallSuggestionSensitivity.Normal;
 
     /// <summary>Reads when each program was last used (blocking, runs on a pool thread). Null: no usage data, so no program is called unused; the app sets the real reader, a test never reads the machine.</summary>
     internal Func<IReadOnlyList<InstalledProgramEntry>, CancellationToken, IReadOnlyDictionary<string, DateTime>>? UsageReader { get; set; }
@@ -46,6 +47,33 @@ public sealed partial class UninstallerViewModel
 
     /// <summary>Raised when a suggestion action wants the window to scroll to rows.</summary>
     internal event Action<IReadOnlyList<UninstallRowViewModel>>? RowsRevealRequested;
+
+    /// <summary>How readily a long-unused program is suggested; kept in the settings.</summary>
+    internal UninstallSuggestionSensitivity SuggestionSensitivity =>
+        Settings is { } settings
+            ? Enum.TryParse<UninstallSuggestionSensitivity>(settings.Current.UninstallerSuggestionSensitivity, out var level) && Enum.IsDefined(level)
+                ? level
+                : UninstallSuggestionSensitivity.Normal
+            : _localSensitivity;
+
+    /// <summary>Saves the level and works the suggestions out again from the usage already read.</summary>
+    internal void SetSuggestionSensitivity(UninstallSuggestionSensitivity level)
+    {
+        if (level == SuggestionSensitivity)
+            return;
+
+        if (Settings is { } settings)
+        {
+            settings.Current.UninstallerSuggestionSensitivity = level.ToString();
+            settings.SaveDeferred();
+        }
+        else
+        {
+            _localSensitivity = level;
+        }
+
+        RebuildSuggestions();
+    }
 
     private List<string> DismissedKeys => Settings?.Current.UninstallSuggestionsDismissed ?? _dismissedLocal;
 
@@ -103,7 +131,7 @@ public sealed partial class UninstallerViewModel
 
     private void RebuildSuggestions()
     {
-        _suggestions = UninstallSuggestions.Build(_suggestionListings, _usage, DismissedKeys, UtcNow());
+        _suggestions = UninstallSuggestions.Build(_suggestionListings, _usage, DismissedKeys, UtcNow(), SuggestionSensitivity);
         SuggestedKeys = _suggestions.SelectMany(suggestion => suggestion.Entries)
             .Select(copy => copy.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
         if (Filter.SuggestedOnly)

@@ -3169,4 +3169,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>Yalnızca öneriler gösteriliyor. Her biri artık ihtiyacın olmayabilecek bir program.</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Önerilerin duyarlılığı</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Temkinli (bir yıl kullanılmamış, 1 GB ve üzeri)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normal (6 ay, 500 MB ve üzeri)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>İsteli (3 ay, 200 MB ve üzeri)</value>
+  </data>
 </root>

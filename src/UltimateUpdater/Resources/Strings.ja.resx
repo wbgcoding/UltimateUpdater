@@ -3169,4 +3169,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>おすすめのみ表示しています。どれも、もう必要ないかもしれないプログラムです。</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>おすすめの感度</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>慎重 (1年間未使用、1 GB以上)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>標準 (6か月、500 MB以上)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>積極的 (3か月、200 MB以上)</value>
+  </data>
 </root>

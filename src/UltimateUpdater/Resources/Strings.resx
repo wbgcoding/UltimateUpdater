@@ -3169,4 +3169,16 @@ Continue with admin rights?</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>Showing suggestions only. Each one is a program you may not need any more.</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Sensitivity of suggestions</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Careful (unused for a year, 1 GB or more)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normal (6 months, 500 MB or more)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>Eager (3 months, 200 MB or more)</value>
+  </data>
 </root>

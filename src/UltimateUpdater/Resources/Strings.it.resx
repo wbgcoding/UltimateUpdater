@@ -3169,4 +3169,16 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>Vengono mostrati solo i suggerimenti. Ognuno è un programma che forse non serve più.</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Sensibilità dei suggerimenti</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Prudente (inutilizzato da un anno, da 1 GB)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normale (6 mesi, da 500 MB)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>Zelante (3 mesi, da 200 MB)</value>
+  </data>
 </root>

@@ -3169,4 +3169,16 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>Se afișează doar sugestiile. Fiecare este un program de care poate nu mai ai nevoie.</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Sensibilitatea sugestiilor</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Prudent (nefolosit un an, de la 1 GB)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normal (6 luni, de la 500 MB)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>Zelos (3 luni, de la 200 MB)</value>
+  </data>
 </root>

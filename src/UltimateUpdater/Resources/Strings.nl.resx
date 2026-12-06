@@ -3169,4 +3169,16 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>Alleen suggesties worden getoond. Elk is een programma dat u misschien niet meer nodig hebt.</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Gevoeligheid van suggesties</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Voorzichtig (een jaar ongebruikt, vanaf 1 GB)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normaal (6 maanden, vanaf 500 MB)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>IJverig (3 maanden, vanaf 200 MB)</value>
+  </data>
 </root>

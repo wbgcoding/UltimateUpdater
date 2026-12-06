@@ -3169,4 +3169,16 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerSuggestedNote" xml:space="preserve">
     <value>Seules les suggestions sont affichées. Chacune est un programme dont vous n'avez peut-être plus besoin.</value>
   </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Sensibilité des suggestions</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Prudent (inutilisé depuis un an, à partir de 1 Go)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normal (6 mois, à partir de 500 Mo)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>Zélé (3 mois, à partir de 200 Mo)</value>
+  </data>
 </root>
