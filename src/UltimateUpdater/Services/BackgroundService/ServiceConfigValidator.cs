@@ -18,6 +18,8 @@ internal static partial class ServiceConfigValidator
     internal const int MaxJobs = 200;
     internal const int MaxListEntries = 200;
     internal const int MaxStartupDelayMinutes = 240;
+    internal const int MaxExcludedKeys = 300;
+    internal const int MaxExcludedKeyLength = 160;
 
     internal static readonly JsonSerializerOptions Json = new()
     {
@@ -52,7 +54,7 @@ internal static partial class ServiceConfigValidator
 
     /// <summary>A config that schedules nothing and allows nothing: pushing it removes the account's file.</summary>
     internal static bool IsEmpty(ServiceConfig config) =>
-        config.Jobs.Count == 0 && !config.AdminScope.Updates
+        config.Jobs.Count == 0 && !config.AdminScope.Updates && config.AdminScope.ExcludedKeys.Count == 0
         && config.AdminScope.CleanupRowIds.Count == 0 && config.AdminScope.CustomTasks.Count == 0;
 
     /// <param name="adminRowIds">The cleanup catalogue rows that need administrator rights, read only when the config lists any.</param>
@@ -86,6 +88,12 @@ internal static partial class ServiceConfigValidator
             || scope.CleanupRowIds.Count > MaxListEntries || scope.CustomTasks.Count > MaxListEntries)
         {
             return Fail("admin scope lists are too long", out error);
+        }
+
+        if (scope.ExcludedKeys is null || scope.ExcludedKeys.Count > MaxExcludedKeys
+            || scope.ExcludedKeys.Any(key => key is null || key.Length is 0 or > MaxExcludedKeyLength))
+        {
+            return Fail("the ignored package list is malformed or too long", out error);
         }
 
         if (scope.CleanupRowIds.Count > 0)

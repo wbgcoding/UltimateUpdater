@@ -143,6 +143,10 @@ internal sealed class ServiceConfigWriter(
         PendingChanged?.Invoke();
     }
 
+    /// <summary>The package keys the user ignored, and the ones snoozed and not yet due.</summary>
+    internal static IEnumerable<string> IgnoredKeys(Models.Settings.AppSettings current, DateTimeOffset now) =>
+        current.Excludes.Concat(current.Snoozed.Where(entry => entry.Value > now).Select(entry => entry.Key));
+
     private ServiceConfig BuildFromSettings()
     {
         var automation = settings.Current.Automation;
@@ -151,6 +155,7 @@ internal sealed class ServiceConfigWriter(
         var adminRows = catalog.Where(target => target.NeedsElevation).Select(target => target.Id).ToHashSet(StringComparer.Ordinal);
         return ServiceConfigBuilder.Build(
             automation, settings.Current.StartupManager.Pins.Count > 0,
-            profileId => profiles.ResolveSelection(profileId, catalog), adminRows);
+            profileId => profiles.ResolveSelection(profileId, catalog), adminRows,
+            IgnoredKeys(settings.Current, DateTimeOffset.UtcNow));
     }
 }

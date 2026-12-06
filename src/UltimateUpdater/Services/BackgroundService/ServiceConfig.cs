@@ -40,6 +40,13 @@ internal sealed class ServiceAdminScope
     /// <summary>Admin rows of the cleanup catalogue that Automatic cleanup plans may run elevated.</summary>
     public List<string> CleanupRowIds { get; set; } = [];
 
+    /// <summary>
+    /// Package keys the user ignored or snoozed (<c>source:id</c> or <c>source:id@version</c>) for the sources that need
+    /// administrator rights. The settings file is the user's to edit, so the service-started worker reads the list from
+    /// here, never from there, and installs none of these. Empty unless <see cref="Updates"/> is on.
+    /// </summary>
+    public List<string> ExcludedKeys { get; set; } = [];
+
     /// <summary>The user's own tasks that may run elevated, each pinned by the hash of its definition.</summary>
     public List<AdminTaskEntry> CustomTasks { get; set; } = [];
 }

@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using UltimateUpdater.Models.Settings;
+using UltimateUpdater.Services.Install;
 
 namespace UltimateUpdater.Services.BackgroundService;
 
@@ -15,9 +16,11 @@ internal static class ServiceConfigBuilder
     /// <param name="startupGuard">The startup guard job (a pinned autostart entry exists).</param>
     /// <param name="selectionOf">The ticked row ids of a cleanup profile.</param>
     /// <param name="adminRowIds">The cleanup rows that need administrator rights.</param>
+    /// <param name="ignoredKeys">The package keys the user ignored or snoozed; the ones of admin sources travel in the scope.</param>
     internal static ServiceConfig Build(
         AutomationSettings automation, bool startupGuard,
-        Func<string, IReadOnlySet<string>> selectionOf, IReadOnlySet<string> adminRowIds)
+        Func<string, IReadOnlySet<string>> selectionOf, IReadOnlySet<string> adminRowIds,
+        IEnumerable<string>? ignoredKeys = null)
     {
         var config = new ServiceConfig { StartupDelayMinutes = automation.StartupDelayMinutes };
         if (!automation.BackgroundTasks)
@@ -43,6 +46,20 @@ internal static class ServiceConfigBuilder
         {
             Add("update", automation.Update.Schedule, automation.Update.Mode);
             config.AdminScope.Updates = automation.Update.Schedule.Kind != ScheduleKind.Off && automation.Update.Mode == AutomationMode.Automatic;
+        }
+
+        if (config.AdminScope.Updates)
+        {
+            var excluded = (ignoredKeys ?? [])
+                .Where(key => key is not null && key.IndexOf(':') is var colon and > 0 && InstallQueue.NeedsElevation(key[..colon]))
+                .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
+
+            // A list the config cannot carry whole is no list: the unattended admin updates stay off rather than
+            // run without a package the user told us to leave alone.
+            if (excluded.Count > ServiceConfigValidator.MaxExcludedKeys || excluded.Any(key => key.Length > ServiceConfigValidator.MaxExcludedKeyLength))
+                config.AdminScope.Updates = false;
+            else
+                config.AdminScope.ExcludedKeys = excluded;
         }
 
         var rows = new SortedSet<string>(StringComparer.Ordinal);
