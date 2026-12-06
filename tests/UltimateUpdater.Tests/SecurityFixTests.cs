@@ -28,7 +28,7 @@ public class SecurityFixTests
     [Fact]
     public void Anything_planted_is_not_signed()
     {
-        var planted = Path.Combine(Directory.CreateTempSubdirectory("wu-trust-").FullName, "winget.exe");
+        var planted = Path.Combine(TestTempRun.Create("wu-trust-"), "winget.exe");
         File.WriteAllBytes(planted, [0x4D, 0x5A, 0x90, 0x00]);   // just enough to look like a PE
 
         Assert.False(TrustedBinary.IsSigned(planted));
@@ -45,7 +45,7 @@ public class SecurityFixTests
     public void The_trust_check_answers_for_the_pinned_handle_not_for_the_path()
     {
         var notepad = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "notepad.exe");
-        var unsigned = Path.Combine(Directory.CreateTempSubdirectory("wu-pin-").FullName, "payload.exe");
+        var unsigned = Path.Combine(TestTempRun.Create("wu-pin-"), "payload.exe");
         File.WriteAllBytes(unsigned, [0x4D, 0x5A, 0x90, 0x00]);
 
         using var pin = new FileStream(unsigned, FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -146,7 +146,7 @@ public class SecurityFixTests
     [Fact]
     public void An_elevated_launch_refuses_an_unsigned_tool()
     {
-        var planted = Path.Combine(Directory.CreateTempSubdirectory("wu-trust-").FullName, "winget.exe");
+        var planted = Path.Combine(TestTempRun.Create("wu-trust-"), "winget.exe");
         File.WriteAllBytes(planted, [0x4D, 0x5A, 0x90, 0x00]);
 
         var refused = Assert.Throws<UntrustedToolException>(
@@ -226,7 +226,7 @@ public class SecurityFixTests
     [Fact]
     public void A_signed_binary_copied_into_the_user_profile_is_refused()
     {
-        var planted = Path.Combine(Directory.CreateTempSubdirectory("wu-signed-plant-").FullName, "winget.exe");
+        var planted = Path.Combine(TestTempRun.Create("wu-signed-plant-"), "winget.exe");
         File.Copy(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "notepad.exe"), planted);
 
         // the signature genuinely does still verify, that is exactly why it cannot be the whole rule

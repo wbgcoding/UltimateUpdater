@@ -22,7 +22,7 @@ public partial class WindowLayoutTests
         {
             LocalizationService.Instance.Apply(language);
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var history = new CleanupHistoryService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-cleanup-history-{Guid.NewGuid():N}.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings, history: history);
             WpfHarness.WaitForCleanupCatalog(viewModel);

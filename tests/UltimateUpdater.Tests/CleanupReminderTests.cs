@@ -88,7 +88,7 @@ public class CleanupReminderTests
     {
         var logging = new LoggingService();
         var settings = new SettingsService(logging, Path.Combine(
-            Directory.CreateTempSubdirectory("wu-cleanup-reminder-test-").FullName, "settings.json"));
+            TestTempRun.Create("wu-cleanup-reminder-test-"), "settings.json"));
         settings.Current.Ui.Language = "en";
 
         var sources = MockUpdateSource.CreateAll();

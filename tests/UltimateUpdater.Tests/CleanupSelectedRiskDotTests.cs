@@ -48,7 +48,7 @@ public class CleanupSelectedRiskDotTests
             service.WithCrashRow.Add(id);
 
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-risk-dot-").FullName, "settings.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-risk-dot-"), "settings.json"));
         var viewModel = new CleanupViewModel(service, logging, settings);
         WpfHarness.WaitForCleanupCatalog(viewModel);
         await viewModel.StartScanAsync();

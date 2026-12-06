@@ -153,7 +153,7 @@ public partial class MainViewModelTests
     {
         var logging = new LoggingService();
         settings = new SettingsService(logging, Path.Combine(
-            Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json"));
+            TestTempRun.Create("wu-vm-test-"), "settings.json"));
         settings.Current.Ui.Language = "en";
 
         var history = new HistoryService(logging);
@@ -516,7 +516,7 @@ public partial class MainViewModelTests
         {
             var logging = new LoggingService();
             var settingsPath = Path.Combine(
-                Directory.CreateTempSubdirectory("wu-vm-test-").FullName, "settings.json");
+                TestTempRun.Create("wu-vm-test-"), "settings.json");
             var settings = new SettingsService(logging, settingsPath);
             settings.Current.Ui.Language = "en";
 

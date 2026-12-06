@@ -64,7 +64,7 @@ public class CleanupSubsetRescanTests
         };
 
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-subset-rescan-").FullName, "settings.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-subset-rescan-"), "settings.json"));
         var viewModel = new CleanupViewModel(service, logging, settings, elevated: host);
         WpfHarness.WaitForCleanupCatalog(viewModel);
         return new Rig(viewModel, service, () => Volatile.Read(ref requests));

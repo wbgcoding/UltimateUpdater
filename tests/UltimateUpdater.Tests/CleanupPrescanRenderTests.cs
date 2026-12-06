@@ -31,7 +31,7 @@ public class CleanupPrescanRenderTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(
-                logging, Path.Combine(Directory.CreateTempSubdirectory("wu-prescan-ui-").FullName, "settings.json"));
+                logging, Path.Combine(TestTempRun.Create("wu-prescan-ui-"), "settings.json"));
             LocalizationService.Instance.Apply(language);
 
             var viewModel = new SettingsViewModel(
@@ -73,7 +73,7 @@ public class CleanupPrescanRenderTests
 
             var logging = new LoggingService();
             var settings = new SettingsService(
-                logging, Path.Combine(Directory.CreateTempSubdirectory("wu-prescan-stamp-").FullName, "settings.json"));
+                logging, Path.Combine(TestTempRun.Create("wu-prescan-stamp-"), "settings.json"));
             var viewModel = new CleanupViewModel(
                 new CleanupPrescanTests.RecordingCleanupService(logging), logging, settings,
                 elevated: new ElevatedHost(logging))

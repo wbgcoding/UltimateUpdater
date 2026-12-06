@@ -125,7 +125,7 @@ public class ScanCacheIntegrationTests
     {
         var logging = new LoggingService();
         var settings = new SettingsService(logging, Path.Combine(
-            Directory.CreateTempSubdirectory("wu-scancache-test-").FullName, "settings.json"));
+            TestTempRun.Create("wu-scancache-test-"), "settings.json"));
         settings.Current.Ui.Language = "en";
         var history = new HistoryService(logging);
 

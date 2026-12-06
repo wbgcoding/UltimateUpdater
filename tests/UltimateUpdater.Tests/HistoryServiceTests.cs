@@ -10,7 +10,7 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 public class HistoryServiceTests : IDisposable
 {
-    private readonly string _tempDir = Directory.CreateTempSubdirectory("wu-history-test-").FullName;
+    private readonly string _tempDir = TestTempRun.Create("wu-history-test-");
 
     [Fact]
     public void An_oversized_line_yields_null_and_scanning_resumes_on_the_next_line()

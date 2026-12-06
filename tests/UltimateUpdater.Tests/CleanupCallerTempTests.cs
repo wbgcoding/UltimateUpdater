@@ -10,7 +10,7 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 public class CleanupCallerTempTests : IDisposable
 {
-    private readonly string _usersRoot = Path.Combine(Path.GetTempPath(), "wu-users-" + Guid.NewGuid());
+    private readonly string _usersRoot = Path.Combine(TestTempRun.Shared.Root, "wu-users-" + Guid.NewGuid());
 
     private string ProfileTemp(string profile)
     {

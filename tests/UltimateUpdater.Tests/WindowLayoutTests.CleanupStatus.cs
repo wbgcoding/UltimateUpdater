@@ -41,7 +41,7 @@ public partial class WindowLayoutTests
             LocalizationService.Instance.Apply(language);
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
@@ -164,7 +164,7 @@ public partial class WindowLayoutTests
             foreach (var face in new[] { "idle", "running", "done" })
             {
                 var logging = new LoggingService();
-                var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+                var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
                 var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
                 WpfHarness.WaitForCleanupCatalog(viewModel);
                 foreach (var item in viewModel.Items)

@@ -149,7 +149,7 @@ public class CleanupComponentStoreAutoTests
             worker.AttachTo(host);
 
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-cs-auto-").FullName, "settings.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-cs-auto-"), "settings.json"));
         CleanupViewModel? viewModel = null;
         WpfHarness.OnUiThread(() =>
         {

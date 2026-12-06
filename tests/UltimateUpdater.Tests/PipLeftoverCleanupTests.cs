@@ -7,7 +7,7 @@ namespace UltimateUpdater.Tests;
 /// cleanup target, never a second path walk.</summary>
 public class PipLeftoverCleanupTests : IDisposable
 {
-    private readonly string _root = Path.Combine(Path.GetTempPath(), "wu-pip-leftover-" + Guid.NewGuid());
+    private readonly string _root = Path.Combine(TestTempRun.Shared.Root, "wu-pip-leftover-" + Guid.NewGuid());
 
     public PipLeftoverCleanupTests() => Directory.CreateDirectory(_root);
 

@@ -53,7 +53,7 @@ public class SystemAccentTests
     public void The_setting_defaults_to_off_and_an_older_file_without_it_loads_as_off()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-accent-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-accent-"), "settings.json");
         File.WriteAllText(path, "{\"ui\":{\"theme\":\"dark\"}}");
 
         var settings = new SettingsService(logging, path);
@@ -65,7 +65,7 @@ public class SystemAccentTests
     public void The_switch_persists_and_reloads()
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-accent-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-accent-"), "settings.json");
         var settings = new SettingsService(logging, path);
         var viewModel = new SettingsViewModel(settings, logging, new ThemeService(), new AutostartService(logging));
         Assert.False(viewModel.UseSystemAccent);
@@ -90,7 +90,7 @@ public class SystemAccentTests
     public void The_switch_is_only_available_where_the_accent_can_change(string theme, bool expected)
     {
         var logging = new LoggingService();
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-accent-").FullName, "settings.json");
+        var path = Path.Combine(TestTempRun.Create("wu-accent-"), "settings.json");
         var viewModel = new SettingsViewModel(
             new SettingsService(logging, path), logging, new ThemeService(), new AutostartService(logging));
 
@@ -110,7 +110,7 @@ public class SystemAccentTests
         {
             var logging = new LoggingService();
             var settings = new SettingsService(
-                logging, Path.Combine(Directory.CreateTempSubdirectory("wu-accent-ui-").FullName, "settings.json"));
+                logging, Path.Combine(TestTempRun.Create("wu-accent-ui-"), "settings.json"));
             LocalizationService.Instance.Apply("de");
             var themeService = new ThemeService();
 

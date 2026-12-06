@@ -1194,7 +1194,7 @@ public partial class WindowLayoutTests
             ApplyTheme("dark");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
             settings.Current.Excludes.Add("winget:Mozilla.Firefox");
             settings.Current.Excludes.Add("winget:Microsoft.VisualStudioCode@1.92.0");
 
@@ -1220,7 +1220,7 @@ public partial class WindowLayoutTests
             ApplyTheme("dark");
 
             var logging = new LoggingService();
-            var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
 
             var viewModel = new IgnoreListViewModel(settings);
             var window = new IgnoreListWindow(viewModel);
@@ -1314,7 +1314,7 @@ public partial class WindowLayoutTests
             }
             {
                 var logging = new LoggingService();
-                var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+                var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
                 var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
                 WpfHarness.WaitForCleanupCatalog(viewModel);
                 viewModel.History.Add(new CleanupHistoryRowViewModel(new CleanupHistoryEntry
@@ -1346,7 +1346,7 @@ public partial class WindowLayoutTests
             }
             {
                 var logging = new LoggingService();
-                var settings = new SettingsService(logging, Path.Combine(Path.GetTempPath(), $"wu-test-settings-{Guid.NewGuid():N}.json"));
+                var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
                 settings.Current.Excludes.Add("winget:Mozilla.Firefox");
                 settings.Current.Excludes.Add("winget:Microsoft.VisualStudioCode@1.92.0");
                 var viewModel = new IgnoreListViewModel(settings,

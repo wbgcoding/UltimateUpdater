@@ -42,7 +42,7 @@ public class CleanupScanPriorityTests
         host.SetRunningForTest(false);
         host.EnsureStartedOverrideForTest = _ => Task.FromResult(false);
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-priority-").FullName, "settings.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-priority-"), "settings.json"));
         var viewModel = new CleanupViewModel(service, logging, settings, elevated: host);
         WpfHarness.WaitForCleanupCatalog(viewModel);
         return viewModel;

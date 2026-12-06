@@ -662,9 +662,9 @@ public class CleanupRingAnimationTests : IDisposable
     {
         var logging = new LoggingService();
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-ring-").FullName, "settings.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-ring-"), "settings.json"));
         var history = new CleanupHistoryService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-ring-history-").FullName, "history.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-ring-history-"), "history.json"));
 
         var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings, history: history)
         {

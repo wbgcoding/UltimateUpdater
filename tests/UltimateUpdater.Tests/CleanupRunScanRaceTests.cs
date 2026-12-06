@@ -53,9 +53,9 @@ public class CleanupRunScanRaceTests
     {
         var logging = new LoggingService();
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-cleanup-race-").FullName, "settings.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-cleanup-race-"), "settings.json"));
         var history = new CleanupHistoryService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-cleanup-race-history-").FullName, "history.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-cleanup-race-history-"), "history.json"));
         var viewModel = new CleanupViewModel(service, logging, settings, history: history);
         WpfHarness.WaitForCleanupCatalog(viewModel);
         return viewModel;

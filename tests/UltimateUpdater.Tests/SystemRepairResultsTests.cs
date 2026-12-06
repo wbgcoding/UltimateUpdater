@@ -63,7 +63,7 @@ public class SystemRepairResultsTests
     [Fact]
     public void Only_the_lines_added_after_the_start_offset_are_read()
     {
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-cbs-").FullName, "CBS.log");
+        var path = Path.Combine(TestTempRun.Create("wu-cbs-"), "CBS.log");
         File.WriteAllText(path, "old [SR] Cannot repair member file\r\n");
         var start = SystemRepairResults.CbsLength(path);
         Assert.NotNull(start);
@@ -78,7 +78,7 @@ public class SystemRepairResultsTests
     [Fact]
     public void A_log_rotated_during_the_run_is_read_from_the_top()
     {
-        var path = Path.Combine(Directory.CreateTempSubdirectory("wu-cbs-").FullName, "CBS.log");
+        var path = Path.Combine(TestTempRun.Create("wu-cbs-"), "CBS.log");
         File.WriteAllText(path, "short\r\n");
 
         var lines = SystemRepairResults.ReadCbsLinesSince(path, 100_000);

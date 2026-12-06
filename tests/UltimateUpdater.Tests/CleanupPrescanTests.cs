@@ -49,7 +49,7 @@ public class CleanupPrescanTests
         };
 
         var settings = new SettingsService(
-            logging, Path.Combine(Directory.CreateTempSubdirectory("wu-prescan-").FullName, "settings.json"));
+            logging, Path.Combine(TestTempRun.Create("wu-prescan-"), "settings.json"));
         var viewModel = new CleanupViewModel(service, logging, settings, elevated: host)
         {
             Clock = clock ?? (() => DateTime.Now),

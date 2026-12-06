@@ -6,7 +6,7 @@ namespace UltimateUpdater.Tests;
 
 public class DirectorySizeWalkerTests : IDisposable
 {
-    private readonly string _root = Path.Combine(Path.GetTempPath(), "wu-sizewalk-" + Guid.NewGuid());
+    private readonly string _root = Path.Combine(TestTempRun.Shared.Root, "wu-sizewalk-" + Guid.NewGuid());
 
     public DirectorySizeWalkerTests() => Directory.CreateDirectory(_root);
 
