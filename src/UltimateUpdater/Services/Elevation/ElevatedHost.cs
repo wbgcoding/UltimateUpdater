@@ -249,6 +249,15 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     public bool IsRunning { get; private set; }
 
     /// <summary>
+    /// Set only by an unattended background copy running an automatic job while the background service exists: asks the
+    /// service for the elevated worker (the pipe name in, the worker's process id out, null when the service declined)
+    /// instead of showing the consent prompt, and never falls back to it. Cleared as soon as the window opens.
+    /// </summary>
+    internal Func<string, CancellationToken, Task<int?>>? ServiceRoute { get; set; }
+
+    private static readonly TimeSpan ServiceWorkerConnectWait = TimeSpan.FromSeconds(35);
+
+    /// <summary>
     /// Raised whenever <see cref="IsRunning"/> flips, on whatever thread noticed it (the pump's reader thread
     /// for a drop, the caller's thread for a start). A listener that touches a bound property must marshal to
     /// its own dispatcher.
@@ -349,32 +358,50 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         System.Diagnostics.Process? worker = null;
         Task? connected = null;
         Task? exited = null;
+        int? servicePid = null;
 
         try
         {
-            // Off the UI thread: Process.Start with Verb=runas blocks until the prompt is answered.
-            try
+            if (ServiceRoute is { } route)
             {
-                worker = await Task.Run(
-                    () => ElevationService.StartWorker(ElevationService.WorkerArgument, pipeName, logging),
-                    cancellationToken);
-            }
-            catch (System.ComponentModel.Win32Exception)
-            {
-                // Anything but a declined prompt (elevation blocked by policy, the image missing) is already logged by
-                // StartWorker. The contract is "false when the worker could not be started"; a throw would end a whole
-                // install batch through its generic catch.
-                return false;
-            }
+                // The service started the worker with the account's own administrator token; its process is not ours
+                // to wait on, so a silent worker is given a fixed time to call back.
+                servicePid = await route(pipeName, cancellationToken);
+                if (servicePid is null)
+                {
+                    logging.Info("The service did not start the elevated worker; no consent prompt is shown for an unattended run.");
+                    return false;
+                }
 
-            if (worker is null)
-            {
-                WasDeclined = true;
-                return false;
+                connected = server.WaitForConnectionAsync(cancellationToken);
+                exited = Task.Delay(ServiceWorkerConnectWait, CancellationToken.None);
             }
+            else
+            {
+                // Off the UI thread: Process.Start with Verb=runas blocks until the prompt is answered.
+                try
+                {
+                    worker = await Task.Run(
+                        () => ElevationService.StartWorker(ElevationService.WorkerArgument, pipeName, logging),
+                        cancellationToken);
+                }
+                catch (System.ComponentModel.Win32Exception)
+                {
+                    // Anything but a declined prompt (elevation blocked by policy, the image missing) is already logged by
+                    // StartWorker. The contract is "false when the worker could not be started"; a throw would end a whole
+                    // install batch through its generic catch.
+                    return false;
+                }
 
-            connected = server.WaitForConnectionAsync(cancellationToken);
-            exited = worker.WaitForExitAsync(CancellationToken.None);
+                if (worker is null)
+                {
+                    WasDeclined = true;
+                    return false;
+                }
+
+                connected = server.WaitForConnectionAsync(cancellationToken);
+                exited = worker.WaitForExitAsync(CancellationToken.None);
+            }
 
             // A worker that dies during startup never calls back, and WaitForConnectionAsync has no timeout.
             if (await Task.WhenAny(connected, exited) != connected)
@@ -387,7 +414,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
 
             // Pipe names are enumerable by any process running as this user, so the name is not a secret. This check
             // stops a stranger connecting first and being handed an elevated job list.
-            if (!IsWorkerConnection(server, worker))
+            if (!IsWorkerConnection(server, servicePid ?? worker!.Id))
             {
                 logging.Error("Refusing the pipe: the process that connected is not the elevated worker.");
                 return false;
@@ -646,12 +673,12 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         }
     }
 
-    private static bool IsWorkerConnection(NamedPipeServerStream server, System.Diagnostics.Process worker)
+    private static bool IsWorkerConnection(NamedPipeServerStream server, int workerProcessId)
     {
         try
         {
             return GetNamedPipeClientProcessId(server.SafePipeHandle.DangerousGetHandle(), out var clientProcessId)
-                   && clientProcessId == (uint)worker.Id;
+                   && clientProcessId == (uint)workerProcessId;
         }
         catch (Exception ex) when (ex is ObjectDisposedException or InvalidOperationException)
         {

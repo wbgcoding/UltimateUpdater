@@ -26,10 +26,10 @@ internal static partial class ServiceConfigValidator
         Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false) },
     };
 
-    [GeneratedRegex("^[a-z0-9-]{1,40}$")]
+    [GeneratedRegex(@"^[a-z0-9-]{1,40}\z")]
     private static partial Regex TaskIdPattern();
 
-    [GeneratedRegex("^[0-9a-f]{64}$")]
+    [GeneratedRegex(@"^[0-9a-f]{64}\z")]
     private static partial Regex Sha256Pattern();
 
     /// <summary>Parses at most <see cref="ServiceConfig.MaxBytes"/> of UTF-8 JSON; null when it is too large or malformed.</summary>

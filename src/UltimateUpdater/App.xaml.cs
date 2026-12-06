@@ -211,6 +211,15 @@ public partial class App : Application
                         return;
                     }
 
+                    // Started by the background service: limited to what the account's protected config allows, and
+                    // without that config it does nothing at all.
+                    if (e.Args.Length > 3 && e.Args[3] == ServiceControlProtocol.ViaServiceArgument
+                        && !ViaServiceWorkerScope.TryApply(logging))
+                    {
+                        Shutdown(7);
+                        return;
+                    }
+
                     logging.Info("Starting elevated worker.");
                     // The touch report is a test probe that never has a server to reach: a short connect
                     // timeout keeps that test from waiting out the full production timeout.

@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Json;
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Sources;
 using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Services.Elevation;
@@ -213,6 +214,10 @@ public static partial class ElevatedWorker
                 Control(job, logging);
                 continue;
             }
+
+            // A worker the background service started runs only what the account's config allows.
+            if (RefuseOutsideServiceScope(job, writer, logging))
+                continue;
 
             // Logged from the derived answer, not the wire field, which is never read for the decision.
             logging.Info($"Elevated job '{job.Kind}' accepted (exclusive: {IsExclusiveJob(job)}).");
@@ -502,7 +507,10 @@ public static partial class ElevatedWorker
             file = null;
         }
 
-        await InstallWorker.RunJobAsync(file, writer, job.Id, logging, control.Cancellation.Token, itemCancellations: control.ItemCancellations);
+        IReadOnlyList<IUpdateSource>? sources;
+        (file, sources) = await LimitToOwnListingAsync(file, logging, control.Cancellation.Token);
+
+        await InstallWorker.RunJobAsync(file, writer, job.Id, logging, control.Cancellation.Token, sources, control.ItemCancellations);
     }
 
     private static async Task RunCleanupAsync(

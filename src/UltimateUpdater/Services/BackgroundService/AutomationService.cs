@@ -17,13 +17,15 @@ internal sealed class AutomationService : ServiceBase
     private static readonly TimeSpan StopWait = TimeSpan.FromSeconds(10);
 
     private readonly ServiceScheduler? _scheduler;
+    private readonly ServiceControlServer? _control;
     private readonly ServiceLog _log;
     private CancellationTokenSource? _cancellation;
     private Task? _loop;
 
-    internal AutomationService(ServiceScheduler? scheduler, ServiceLog log)
+    internal AutomationService(ServiceScheduler? scheduler, ServiceLog log, ServiceControlServer? control = null)
     {
         _scheduler = scheduler;
+        _control = control;
         _log = log;
         ServiceName = Name;
         CanHandleSessionChangeEvent = true;
@@ -50,6 +52,10 @@ internal sealed class AutomationService : ServiceBase
             _log.Warn("Started without a trusted service folder; idle.");
             return;
         }
+
+        // A process that already holds the control pipe's name stops the service: it must not be mistaken for it.
+        if (_control is not null && !_control.TryStart())
+            throw new InvalidOperationException("The control pipe could not be created as its first instance.");
 
         _cancellation = new CancellationTokenSource();
         _loop = Task.Run(() => _scheduler.RunAsync(_cancellation.Token));
@@ -81,6 +87,7 @@ internal sealed class AutomationService : ServiceBase
         }
         finally
         {
+            _control?.Dispose();
             _log.Info(message);
             _log.Flush();
         }

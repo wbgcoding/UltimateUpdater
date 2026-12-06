@@ -39,6 +39,7 @@ internal sealed class ScmServiceManager : IServiceManager
     private const int ActionRestart = 1;
     private const uint ControlStop = 1;
     private const uint StateStopped = 1;
+    private const uint StateRunning = 4;
 
     public ServiceInfo Query(string name)
     {
@@ -58,6 +59,37 @@ internal sealed class ScmServiceManager : IServiceManager
         catch (Win32Exception)
         {
             return new ServiceInfo(ServiceLookup.Unknown, null);
+        }
+    }
+
+    /// <summary>The process id of the running service, or null when it is not running or cannot be asked; a caller that talks to the service checks the other end of its pipe against this.</summary>
+    internal int? RunningProcessId(string name)
+    {
+        try
+        {
+            using var manager = Open(ScManagerConnect);
+            using var service = OpenService(manager, name, ServiceQueryStatus);
+            if (service.IsInvalid)
+                return null;
+
+            var size = Marshal.SizeOf<ServiceStatusProcess>();
+            var buffer = Marshal.AllocHGlobal(size);
+            try
+            {
+                if (!QueryServiceStatusEx(service, 0, buffer, (uint)size, out _))
+                    return null;
+
+                var status = Marshal.PtrToStructure<ServiceStatusProcess>(buffer);
+                return status.CurrentState == StateRunning && status.ProcessId != 0 ? (int)status.ProcessId : null;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(buffer);
+            }
+        }
+        catch (Win32Exception)
+        {
+            return null;
         }
     }
 
@@ -295,6 +327,20 @@ internal sealed class ScmServiceManager : IServiceManager
         public uint WaitHint;
     }
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct ServiceStatusProcess
+    {
+        public uint ServiceType;
+        public uint CurrentState;
+        public uint ControlsAccepted;
+        public uint Win32ExitCode;
+        public uint ServiceSpecificExitCode;
+        public uint CheckPoint;
+        public uint WaitHint;
+        public uint ProcessId;
+        public uint ServiceFlags;
+    }
+
     private sealed class ScHandle : SafeHandleZeroOrMinusOneIsInvalid
     {
         private ScHandle() : base(true)
@@ -334,6 +380,10 @@ internal sealed class ScmServiceManager : IServiceManager
     [DllImport("advapi32.dll", EntryPoint = "QueryServiceStatus", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool QueryServiceStatus(ScHandle service, out ServiceStatus status);
+
+    [DllImport("advapi32.dll", EntryPoint = "QueryServiceStatusEx", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool QueryServiceStatusEx(ScHandle service, int infoLevel, IntPtr buffer, uint size, out uint needed);
 
     [DllImport("advapi32.dll", EntryPoint = "StartServiceW", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

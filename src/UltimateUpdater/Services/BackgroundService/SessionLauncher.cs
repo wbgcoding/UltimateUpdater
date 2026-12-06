@@ -63,6 +63,24 @@ internal sealed class SessionLauncher(IWtsLayer wts, string imagePath, ServiceLo
         return Start(sessionId, expectedSid, SessionToken.User, $"\"{imagePath}\" {BackgroundLaunch.Argument} {jobId}", checkEnvironment: false);
     }
 
+    /// <summary>True when the account <paramref name="sid"/> is the one signed in to the session.</summary>
+    internal bool SessionBelongsTo(uint sessionId, string sid) =>
+        string.Equals(wts.UserSid(sessionId), sid, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Starts the elevated worker for the account's app copy: <c>"&lt;image&gt;" --elevated-worker &lt;pipe&gt; &lt;clientPid&gt;
+    /// --via-service</c> with the account's linked administrator token, in the caller's session. The environment must be
+    /// free of runtime load variables, since no consent prompt stands between the user's own registry and an elevated process.
+    /// </summary>
+    internal LaunchResult StartWorker(uint sessionId, string expectedSid, string pipeName, int clientPid)
+    {
+        if (!ServiceControlProtocol.IsWorkerPipeName(pipeName) || clientPid <= 0)
+            return LaunchResult.Refused(NotStarted.BadJobId);
+
+        var commandLine = $"\"{imagePath}\" {ElevationService.WorkerArgument} {pipeName} {clientPid} {ServiceControlProtocol.ViaServiceArgument}";
+        return Start(sessionId, expectedSid, SessionToken.LinkedAdmin, commandLine, checkEnvironment: true);
+    }
+
     /// <summary>Common start: the image is pinned and trusted for the whole call, then the layer starts it.</summary>
     internal LaunchResult Start(uint sessionId, string expectedSid, SessionToken token, string commandLine, bool checkEnvironment)
     {

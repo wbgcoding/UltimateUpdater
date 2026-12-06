@@ -2,6 +2,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
 using UltimateUpdater.Services.Automation;
+using UltimateUpdater.Services.BackgroundService;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Platform;
 
@@ -71,6 +72,10 @@ public partial class App : Application
             return;
         }
 
+        // An automatic job needing administrator rights asks the service for its elevated worker, never the consent prompt.
+        if (_elevated is not null && ServiceAvailability.Current(settings.Current.Automation).Route == BackgroundRoute.Service)
+            _elevated.ServiceRoute = ServiceControlClient.RouteFor(launch.JobId, logging);
+
         _ = Background.Run(RunBackgroundJobAsync(launch, viewModel, settings, logging), logging, "background run");
     }
 
@@ -136,6 +141,11 @@ public partial class App : Application
             return;
 
         _inBackgroundMode = false;
+
+        // The user is here now: any later administrator request is theirs to confirm.
+        if (_elevated is not null)
+            _elevated.ServiceRoute = null;
+
         ProcessPowerThrottling.ExitProcessBackgroundMode();
         _tray?.UseNormalTooltip();
     }

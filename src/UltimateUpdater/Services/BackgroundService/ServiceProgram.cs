@@ -30,6 +30,7 @@ internal static class ServiceProgram
 
         var folders = ServiceFolders.Default();
         ServiceScheduler? scheduler = null;
+        ServiceControlServer? control = null;
         ServiceLog log;
 
         // Fail closed: one untrusted level (a reparse point, a user-owned folder) and nothing is written anywhere.
@@ -44,9 +45,11 @@ internal static class ServiceProgram
                 log.Flush();
             };
 
-            scheduler = new ServiceScheduler(
-                new ServiceConfigStore(folders, log), new SessionLauncher(new WtsApi(), Environment.ProcessPath ?? string.Empty, log),
-                new ServiceStateStore(folders, log), log);
+            var image = Environment.ProcessPath ?? string.Empty;
+            var store = new ServiceConfigStore(folders, log);
+            var launcher = new SessionLauncher(new WtsApi(), image, log);
+            scheduler = new ServiceScheduler(store, launcher, new ServiceStateStore(folders, log), log);
+            control = new ServiceControlServer(ServiceControlServer.Hooks.For(image, store, launcher), log);
         }
         else
         {
@@ -56,7 +59,7 @@ internal static class ServiceProgram
                 EventLogEntryType.Warning);
         }
 
-        ServiceBase.Run(new AutomationService(scheduler, log));
+        ServiceBase.Run(new AutomationService(scheduler, log, control));
         return 0;
     }
 }
