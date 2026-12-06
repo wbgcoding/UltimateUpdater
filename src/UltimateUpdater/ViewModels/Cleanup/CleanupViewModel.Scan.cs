@@ -544,6 +544,10 @@ public partial class CleanupViewModel
 
                 RefreshTotals();
 
+                // What is still worth a look comes first: sections in which every row found nothing fold shut. A rescan of one row or section leaves the list as the user has it.
+                if (mode is ScanMode.Full or ScanMode.Prescan && !cts.IsCancellationRequested)
+                    CollapseEmptyGroups();
+
                 if (quietMode && !cts.IsCancellationRequested)
                     SetPrescanFinishedAt(Clock());
 

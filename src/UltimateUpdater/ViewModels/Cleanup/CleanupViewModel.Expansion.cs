@@ -12,6 +12,9 @@ public partial class CleanupViewModel
     /// <summary>Set while the view model itself opens or closes sections (restoring the saved set, the toolbar commands): those changes are written once afterwards, not per section.</summary>
     private bool _applyingExpansion;
 
+    /// <summary>Sections the user opened in this window (by click or expand all): a finished scan never closes these again, however empty they turn out.</summary>
+    private readonly HashSet<CleanupGroupKey> _openedByUser = [];
+
     /// <summary>Opens the sections saved by the last window and starts watching them. Called once the groups exist, before the first scan.</summary>
     private void InitializeExpansion()
     {
@@ -33,8 +36,13 @@ public partial class CleanupViewModel
 
     private void OnGroupPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName != nameof(CleanupGroupViewModel.IsExpanded) || _applyingExpansion)
+        if (e.PropertyName != nameof(CleanupGroupViewModel.IsExpanded) || _applyingExpansion || sender is not CleanupGroupViewModel group)
             return;
+
+        if (group.IsExpanded)
+            _openedByUser.Add(group.Key);
+        else
+            _openedByUser.Remove(group.Key);
 
         SaveExpandedGroups();
     }
@@ -55,7 +63,13 @@ public partial class CleanupViewModel
         try
         {
             foreach (var group in Groups.Where(IsGroupOnScreen))
+            {
                 group.IsExpanded = expanded;
+                if (expanded)
+                    _openedByUser.Add(group.Key);
+                else
+                    _openedByUser.Remove(group.Key);
+            }
         }
         finally
         {
@@ -63,6 +77,32 @@ public partial class CleanupViewModel
         }
 
         SaveExpandedGroups();
+    }
+
+    /// <summary>
+    /// After a scan: closes every open section in which the scan found nothing, so the list leads with what there is to clean. A section
+    /// stays as it is while any of its rows is still measuring, needs admin rights nobody has granted (its figure is unknown, not zero),
+    /// has no size to report, or was opened by the user in this window. The change is automatic, so it is not written to the settings.
+    /// </summary>
+    private void CollapseEmptyGroups()
+    {
+        _applyingExpansion = true;
+        try
+        {
+            foreach (var group in Groups)
+            {
+                if (!group.IsExpanded || _openedByUser.Contains(group.Key))
+                    continue;
+
+                var shown = group.Items.Where(i => i.Target.DefaultVisible || ShowAllCategories).ToList();
+                if (shown.Count > 0 && shown.All(i => i.ShowsNothingFound && !WillSkipForMissingAdmin(i) && !_prescanSkipped.Contains(i)))
+                    group.IsExpanded = false;
+            }
+        }
+        finally
+        {
+            _applyingExpansion = false;
+        }
     }
 
     /// <summary>Writes the open sections as their key names, in list order, deferred so a burst of clicks costs one write.</summary>
