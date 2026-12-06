@@ -3052,4 +3052,13 @@ Continue with admin rights?</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>Task: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Tasks with admin rights cannot use the recycle bin. Choose Delete or Move.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>This folder belongs to another account on this PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Admin rights were not granted, so the task did not run.</value>
+  </data>
 </root>

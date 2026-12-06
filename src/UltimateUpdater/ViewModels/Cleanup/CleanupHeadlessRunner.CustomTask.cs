@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.Text.Json;
+using UltimateUpdater.Models;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Cleanup.CustomTasks;
 
@@ -36,7 +38,9 @@ public sealed partial class CleanupHeadlessRunner
         {
             try
             {
-                var result = await executor.RunAsync(task, progress: null, cancellationToken, backgroundPriority);
+                var result = task.RunElevated
+                    ? await RunOnElevatedHostAsync(task, cancellationToken, backgroundPriority)
+                    : await executor.RunAsync(task, progress: null, cancellationToken, backgroundPriority);
                 var report = CustomReport(CustomOutcome(result), taskId, result, clock);
                 if (result.RefusedReasonKey is null && (result.Files > 0 || result.SkippedFiles > 0))
                     RecordCustomRun(task, result, origin);
@@ -80,11 +84,68 @@ public sealed partial class CleanupHeadlessRunner
         }
     }
 
+    /// <summary>Resource key of the reason for a task with administrator rights that the user did not allow.</summary>
+    internal const string AdminDeclinedReasonKey = "CustomTaskAdminDeclined";
+
     private static CleanupRunOutcome CustomOutcome(CustomTaskRunResult result) =>
-        result.RefusedReasonKey is not null ? CleanupRunOutcome.Failed
+        result.RefusedReasonKey == AdminDeclinedReasonKey ? CleanupRunOutcome.Stopped
+        : result.RefusedReasonKey is not null ? CleanupRunOutcome.Failed
         : result.SkippedFiles > 0 ? CleanupRunOutcome.CompletedWithSkips
         : result.Files == 0 ? CleanupRunOutcome.NothingSelected
         : CleanupRunOutcome.Completed;
+
+    /// <summary>
+    /// Sends the whole task to the elevated helper (one prompt when it is not running yet). The helper checks the
+    /// folders again and runs it; nothing is touched here. A prompt turned down, or a helper that does not start,
+    /// is <see cref="AdminDeclinedReasonKey"/> and nothing has been touched.
+    /// </summary>
+    private async Task<CustomTaskRunResult> RunOnElevatedHostAsync(
+        CustomCleanupTask task, CancellationToken cancellationToken, bool backgroundPriority)
+    {
+        var declined = new CustomTaskRunResult(0, 0, 0, 0, AdminDeclinedReasonKey);
+        if (elevated is null)
+            return declined;
+
+        InstallProgressMessage? result = null;
+        var sawLine = false;
+        bool OnLine(string line)
+        {
+            sawLine = true;
+            InstallProgressMessage? message = null;
+            try
+            {
+                message = JsonSerializer.Deserialize<InstallProgressMessage>(line, WireJson);
+            }
+            catch (JsonException)
+            {
+                // a malformed worker line is ignored, never fatal
+            }
+
+            switch (message?.Type)
+            {
+                case "done":
+                    return false;
+                case "log":
+                    logging.Info($"worker: {message.Status}");
+                    break;
+                case "result":
+                    result = message;
+                    break;
+            }
+
+            return true;
+        }
+
+        var ok = await elevated.RunAsync(CustomTaskWorker.JobKind, task.Copy(), OnLine, cancellationToken,
+            exclusive: true, background: backgroundPriority);
+        if (result is not null)
+            return new(result.TaskFiles, result.TaskBytes, result.TaskSkippedFiles, result.TaskSkippedBytes, result.Error);
+
+        cancellationToken.ThrowIfCancellationRequested();
+        return !ok && !sawLine ? declined : new(0, 0, 0, 0, "CleanupTargetFailed");
+    }
+
+    private static readonly JsonSerializerOptions WireJson = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     private CustomTaskRunReport CustomReport(
         CleanupRunOutcome outcome, Guid taskId, CustomTaskRunResult? result, Stopwatch clock)

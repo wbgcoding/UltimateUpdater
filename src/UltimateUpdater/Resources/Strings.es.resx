@@ -3052,4 +3052,13 @@ Esto no se puede deshacer.</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>Tarea: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Las tareas con derechos de administrador no pueden usar la papelera de reciclaje. Elige Eliminar o Mover.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Esta carpeta pertenece a otra cuenta de este PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>No se concedieron los derechos de administrador, por lo que la tarea no se ejecutó.</value>
+  </data>
 </root>

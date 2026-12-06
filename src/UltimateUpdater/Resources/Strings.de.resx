@@ -3052,4 +3052,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>Aufgabe: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Aufgaben mit Admin-Rechten können den Papierkorb nicht nutzen. Wähle Löschen oder Verschieben.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Dieser Ordner gehört zu einem anderen Konto auf diesem PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Admin-Rechte wurden nicht erteilt, deshalb lief die Aufgabe nicht.</value>
+  </data>
 </root>

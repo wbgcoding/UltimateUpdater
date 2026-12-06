@@ -29,6 +29,11 @@ public sealed class CustomCleanupTask
     public CompressionLevel CompressionLevel { get; set; } = CompressionLevel.Optimal;
     public string NamePattern { get; set; } = DefaultNamePattern;
     public bool RemoveEmptySubfolders { get; set; }
+
+    /// <summary>Runs the task through the elevated helper, so a folder only administrators can change is reachable.
+    /// Off by default. Never with the recycle bin, never in another account's profile.</summary>
+    public bool RunElevated { get; set; }
+
     public DateTimeOffset CreatedAt { get; set; }
 
     internal CustomCleanupTask Copy() => (CustomCleanupTask)MemberwiseClone();

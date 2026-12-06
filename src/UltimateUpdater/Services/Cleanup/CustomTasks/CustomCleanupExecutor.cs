@@ -22,8 +22,17 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         CustomCleanupTask task, IProgress<CleanupProgress>? progress, CancellationToken ct, bool backgroundPriority = false) =>
         StartAsync(task, measureOnly: false, progress, backgroundPriority, ct);
 
+    /// <summary>
+    /// The one way in for the elevated helper. Runs only when this process holds administrator rights AND the task
+    /// itself says <see cref="CustomCleanupTask.RunElevated"/>, so a copy that was never asked for elevation can
+    /// not be turned into one. Every folder rule stays in force; only the "needs admin" rule is lifted.
+    /// </summary>
+    internal Task<CustomTaskRunResult> RunElevatedAsync(CustomCleanupTask task, CancellationToken ct) =>
+        StartAsync(task, measureOnly: false, progress: null, backgroundPriority: false, ct, elevatedEntry: true);
+
     private Task<CustomTaskRunResult> StartAsync(
-        CustomCleanupTask task, bool measureOnly, IProgress<CleanupProgress>? progress, bool backgroundPriority, CancellationToken ct)
+        CustomCleanupTask task, bool measureOnly, IProgress<CleanupProgress>? progress, bool backgroundPriority,
+        CancellationToken ct, bool elevatedEntry = false)
     {
         ArgumentNullException.ThrowIfNull(task);
         var snapshot = task.Copy();
@@ -31,18 +40,27 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         {
             // The whole run is synchronous, so the mode begins and ends on this pool thread.
             using (backgroundPriority ? BackgroundWork.Enter() : null)
-                return Execute(snapshot, measureOnly, progress, ct);
+                return Execute(snapshot, measureOnly, progress, elevatedEntry, ct);
         }, ct);
     }
 
-    private CustomTaskRunResult Execute(CustomCleanupTask task, bool measureOnly, IProgress<CleanupProgress>? progress, CancellationToken ct)
+    private CustomTaskRunResult Execute(
+        CustomCleanupTask task, bool measureOnly, IProgress<CleanupProgress>? progress, bool elevatedEntry, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
-        if (ElevationService.IsElevated || ElevationService.IsElevatedWorkerProcess)
+        if (elevatedEntry)
+        {
+            if (!ElevationService.IsElevated || !task.RunElevated)
+                return Refuse(FailedKey);
+        }
+        else if (ElevationService.IsElevated || ElevationService.IsElevatedWorkerProcess)
+        {
             return Refuse("CustomTaskRunRequiresUnelevated");
+        }
 
         task.Normalize();
-        var source = CustomCleanupPathValidator.Validate(task.SourceFolder, CustomPathRole.Source, task.Filter, task.Action);
+        var source = CustomCleanupPathValidator.Validate(
+            task.SourceFolder, CustomPathRole.Source, task.Filter, task.Action, runElevated: elevatedEntry);
         if (!source.Allowed || source.NormalizedPath is not { } sourcePath)
             return Refuse(source.ReasonKey ?? FailedKey);
 
@@ -50,7 +68,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         if (task.Action == CustomTaskAction.Move)
         {
             var destination = CustomCleanupPathValidator.Validate(
-                task.DestinationFolder, CustomPathRole.Destination, task.Filter, task.Action, sourcePath);
+                task.DestinationFolder, CustomPathRole.Destination, task.Filter, task.Action, sourcePath, elevatedEntry);
             if (!destination.Allowed || destination.NormalizedPath is not { } normalized)
                 return Refuse(destination.ReasonKey ?? FailedKey);
             destinationPath = normalized;
@@ -73,7 +91,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         if (destinationPath is not null && files.Count > 0)
         {
             var destination = CustomCleanupPathValidator.Validate(
-                destinationPath, CustomPathRole.Destination, task.Filter, task.Action, sourcePath);
+                destinationPath, CustomPathRole.Destination, task.Filter, task.Action, sourcePath, elevatedEntry);
             if (!destination.Allowed || destination.NormalizedPath is not { } rechecked)
                 return Refuse(destination.ReasonKey ?? FailedKey);
             using var destinationPins = FolderPins.TryOpen(rechecked, create: true, ct);

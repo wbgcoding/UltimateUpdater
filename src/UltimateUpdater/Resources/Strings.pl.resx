@@ -3052,4 +3052,13 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>Zadanie: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Zadania z uprawnieniami administratora nie mogą używać kosza. Wybierz Usuń lub Przenieś.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Ten folder należy do innego konta na tym komputerze.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Nie przyznano uprawnień administratora, więc zadanie nie zostało uruchomione.</value>
+  </data>
 </root>

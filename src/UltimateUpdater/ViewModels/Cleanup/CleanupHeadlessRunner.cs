@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Windows.Threading;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Cleanup.CustomTasks;
+using UltimateUpdater.Services.Elevation;
 
 namespace UltimateUpdater.ViewModels.Cleanup;
 
@@ -15,7 +16,8 @@ namespace UltimateUpdater.ViewModels.Cleanup;
 /// </summary>
 public sealed partial class CleanupHeadlessRunner(
     Func<CleanupViewModel> createViewModel, CleanupProfileStore profiles, LoggingService logging,
-    CustomCleanupTaskStore tasks, CustomCleanupExecutor executor, CleanupHistoryService? history = null)
+    CustomCleanupTaskStore tasks, CustomCleanupExecutor executor, CleanupHistoryService? history = null,
+    ElevatedHost? elevated = null)
 {
     private readonly CleanupHistoryService _history = history ?? new CleanupHistoryService(logging);
 

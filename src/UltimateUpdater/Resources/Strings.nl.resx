@@ -3052,4 +3052,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>Taak: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Taken met beheerdersrechten kunnen de prullenbak niet gebruiken. Kies Verwijderen of Verplaatsen.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Deze map hoort bij een ander account op deze pc.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Er zijn geen beheerdersrechten verleend, dus de taak is niet uitgevoerd.</value>
+  </data>
 </root>

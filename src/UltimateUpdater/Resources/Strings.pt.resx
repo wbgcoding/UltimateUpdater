@@ -3052,4 +3052,13 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>Tarefa: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>As tarefas com direitos de administrador não podem usar a reciclagem. Escolhe Eliminar ou Mover.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Esta pasta pertence a outra conta neste PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Os direitos de administrador não foram concedidos, por isso a tarefa não foi executada.</value>
+  </data>
 </root>

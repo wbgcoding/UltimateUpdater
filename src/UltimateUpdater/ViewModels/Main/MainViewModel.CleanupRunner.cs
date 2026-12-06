@@ -23,5 +23,5 @@ public partial class MainViewModel
 
     /// <summary>Runs a cleanup nobody watches. Each run gets a view model of its own, so it never disturbs an open cleanup window, and shares the run gate with that window.</summary>
     internal CleanupHeadlessRunner CleanupRunner => _cleanupRunner ??= new CleanupHeadlessRunner(
-        CreateCleanupViewModel, CleanupProfiles, _logging, CustomCleanupTasks, CustomCleanupExecutor);
+        CreateCleanupViewModel, CleanupProfiles, _logging, CustomCleanupTasks, CustomCleanupExecutor, elevated: _elevated);
 }

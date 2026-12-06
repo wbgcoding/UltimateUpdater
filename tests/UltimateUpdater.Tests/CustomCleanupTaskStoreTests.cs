@@ -246,6 +246,7 @@ public sealed class CustomCleanupTaskStoreTests : IDisposable
         public bool CanCreateDirectory(string path) => true;
         public bool IsOwnPath(string path) => false;
         public IReadOnlyList<string> ReadProfileRoots(string windows) => [];
+        public IReadOnlyList<string> ReadOtherAccountProfileRoots(string windows) => [];
 
         public string? GetFolder(CustomProtectedFolder folder) => folder switch
         {

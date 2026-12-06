@@ -18,6 +18,9 @@ internal interface ICustomPathProbe
     bool IsOwnPath(string path);
     string? GetFolder(CustomProtectedFolder folder);
     IReadOnlyList<string>? ReadProfileRoots(string windows);
+
+    /// <summary>The profile folders of every account but the one asking, or null when they cannot be read.</summary>
+    IReadOnlyList<string>? ReadOtherAccountProfileRoots(string windows);
 }
 
 internal enum CustomProtectedFolder
@@ -108,7 +111,15 @@ internal sealed class CustomPathProbe : ICustomPathProbe
         _ => throw new ArgumentOutOfRangeException(nameof(folder))
     };
 
-    public IReadOnlyList<string>? ReadProfileRoots(string windows)
+    public IReadOnlyList<string>? ReadProfileRoots(string windows) => ReadProfiles(windows, skipSid: null);
+
+    public IReadOnlyList<string>? ReadOtherAccountProfileRoots(string windows)
+    {
+        using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
+        return identity.User?.Value is { } own ? ReadProfiles(windows, own) : null;
+    }
+
+    private static IReadOnlyList<string>? ReadProfiles(string windows, string? skipSid)
     {
         var systemDrive = Path.GetPathRoot(windows)?.TrimEnd('\\');
         using var list = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList");
@@ -121,6 +132,8 @@ internal sealed class CustomPathProbe : ICustomPathProbe
             using var key = list.OpenSubKey(name);
             if (key is null)
                 return null;
+            if (skipSid is not null && string.Equals(name, skipSid, StringComparison.OrdinalIgnoreCase))
+                continue;
             if (key.GetValue("ProfileImagePath", null, RegistryValueOptions.DoNotExpandEnvironmentNames)
                 is not string value || string.IsNullOrWhiteSpace(value))
                 continue;

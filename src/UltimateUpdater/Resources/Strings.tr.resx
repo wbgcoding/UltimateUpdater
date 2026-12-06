@@ -3052,4 +3052,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>Görev: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Yönetici haklarıyla çalışan görevler geri dönüşüm kutusunu kullanamaz. Sil veya Taşı seçeneğini seç.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Bu klasör, bu bilgisayardaki başka bir hesaba ait.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Yönetici hakları verilmedi, bu yüzden görev çalışmadı.</value>
+  </data>
 </root>

@@ -3052,4 +3052,13 @@ Continuare con privilegi di amministratore?</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>Attività: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Le attività con diritti di amministratore non possono usare il cestino. Scegli Elimina o Sposta.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Questa cartella appartiene a un altro account su questo PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>I diritti di amministratore non sono stati concessi, quindi l'attività non è stata eseguita.</value>
+  </data>
 </root>

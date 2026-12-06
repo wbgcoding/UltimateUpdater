@@ -180,6 +180,50 @@ public class CustomCleanupExecutorTests : IDisposable
     }
 
     [Fact]
+    public async Task An_elevated_entry_without_RunElevated_refuses()
+    {
+        var task = NewTask();
+        var original = AddFile(task.SourceFolder, "keep.txt");
+        ElevationService.IsElevatedForTest.Value = true;
+
+        var result = await _executor.RunElevatedAsync(task, CancellationToken.None);
+
+        Assert.NotNull(result.RefusedReasonKey);
+        Assert.Equal(0, result.Files);
+        Assert.True(File.Exists(original));
+    }
+
+    [Fact]
+    public async Task The_elevated_entry_refuses_a_process_without_administrator_rights()
+    {
+        var task = NewTask();
+        task.RunElevated = true;
+        var original = AddFile(task.SourceFolder, "keep.txt");
+
+        var result = await _executor.RunElevatedAsync(task, CancellationToken.None);
+
+        Assert.NotNull(result.RefusedReasonKey);
+        Assert.True(File.Exists(original));
+    }
+
+    [Fact]
+    public async Task The_elevated_entry_runs_a_RunElevated_task_and_still_refuses_the_recycle_route()
+    {
+        var task = NewTask();
+        task.RunElevated = true;
+        var original = AddFile(task.SourceFolder, "gone.txt");
+        ElevationService.IsElevatedForTest.Value = true;
+
+        task.Action = CustomTaskAction.RecycleBin;
+        Assert.Equal("CustomTaskElevatedNoRecycle", (await _executor.RunElevatedAsync(task, CancellationToken.None)).RefusedReasonKey);
+        Assert.True(File.Exists(original));
+
+        task.Action = CustomTaskAction.Delete;
+        AssertDone(await _executor.RunElevatedAsync(task, CancellationToken.None), 1);
+        Assert.False(File.Exists(original));
+    }
+
+    [Fact]
     public async Task Root_is_never_removed()
     {
         var task = NewTask();

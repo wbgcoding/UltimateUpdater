@@ -86,6 +86,9 @@ public class CleanupHeadlessRunnerTests : IDisposable
 
         public ConcurrentQueue<string> Commands { get; } = new();
 
+        /// <summary>The payload text of every custom task job, as the worker would have read it.</summary>
+        public ConcurrentQueue<string> CustomTaskPayloads { get; } = new();
+
         public HelperStandIn()
         {
             var workerEnd = new AnonymousPipeClientStream(PipeDirection.Out, _workerToApp.ClientSafePipeHandle);
@@ -111,6 +114,18 @@ public class CleanupHeadlessRunnerTests : IDisposable
                         continue;
 
                     var id = root.GetProperty("id").GetString()!;
+                    if (root.GetProperty("kind").GetString() == "cleanup-custom-task")
+                    {
+                        Commands.Enqueue("cleanup-custom-task");
+                        CustomTaskPayloads.Enqueue(root.GetProperty("payload").GetRawText());
+                        lock (_replyLock)
+                        {
+                            _replies.WriteLine($"{{\"id\":\"{id}\",\"payload\":{{\"type\":\"result\",\"success\":true,\"taskFiles\":3,\"taskBytes\":4096,\"taskSkippedFiles\":1,\"taskSkippedBytes\":10}}}}");
+                            _replies.WriteLine($"{{\"id\":\"{id}\",\"payload\":{{\"type\":\"done\"}}}}");
+                        }
+                        continue;
+                    }
+
                     var command = root.GetProperty("payload").GetProperty("command").GetString()!;
                     Commands.Enqueue(command);
                     lock (_replyLock)
@@ -205,7 +220,7 @@ public class CleanupHeadlessRunnerTests : IDisposable
         }
 
         rig.Runner = new CleanupHeadlessRunner(
-            Create, profiles, logging, tasks, new CustomCleanupExecutor(logging), new CleanupHistoryService(logging, historyPath));
+            Create, profiles, logging, tasks, new CustomCleanupExecutor(logging), new CleanupHistoryService(logging, historyPath), host);
         return rig;
     }
 
@@ -591,8 +606,53 @@ public class CleanupHeadlessRunnerTests : IDisposable
         Assert.False(File.Exists(rig.HistoryPath));
     }
 
+    [Fact]
+    public async Task A_RunElevated_task_goes_to_the_elevated_host()
+    {
+        var rig = CreateRig();
+        var (task, source) = SaveCustomTask(rig, "Admin task", files: 2, runElevated: true);
+        var helper = new HelperStandIn();
+        _cleanup.Add(helper);
+        helper.AttachTo(rig.Host);
+        rig.Host.EnsureStartedOverrideForTest = _ => Task.FromResult(true);
+
+        var report = await OnUi(() => rig.Runner.RunCustomTaskAsync(task.Id, CancellationToken.None, backgroundPriority: false))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        // Nothing ran in this process: the stand-in answered and both files are still here.
+        Assert.Equal(2, Directory.GetFiles(source).Length);
+        Assert.Contains("cleanup-custom-task", helper.Commands);
+        var payload = Assert.Single(helper.CustomTaskPayloads);
+        Assert.Contains("\"runElevated\":true", payload);
+        Assert.Contains("\"sourceFolder\":", payload);
+        Assert.Equal(CleanupRunOutcome.CompletedWithSkips, report.Outcome);
+        Assert.Equal(3, report.Files);
+        Assert.Equal(4096, report.Bytes);
+        Assert.Equal(1, report.SkippedFiles);
+        var entry = Assert.Single(new CleanupHistoryService(rig.Logging, rig.HistoryPath).Load());
+        Assert.Equal("task:" + task.Id, entry.Origin);
+        Assert.Equal(4096, entry.FreedBytes);
+    }
+
+    [Fact]
+    public async Task A_RunElevated_task_whose_prompt_is_turned_down_touches_nothing()
+    {
+        var rig = CreateRig();
+        var (task, source) = SaveCustomTask(rig, "Admin task", files: 2, runElevated: true);
+
+        var report = await OnUi(() => rig.Runner.RunCustomTaskAsync(task.Id, CancellationToken.None, backgroundPriority: false))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        Assert.Equal(CleanupRunOutcome.Stopped, report.Outcome);
+        Assert.Equal("CustomTaskAdminDeclined", report.RefusedReasonKey);
+        Assert.Equal(1, rig.StartRequests);
+        Assert.Equal(2, Directory.GetFiles(source).Length);
+        Assert.False(File.Exists(rig.HistoryPath));
+        Assert.False(CleanupRunGate.IsHeld);
+    }
+
     /// <summary>A saved delete-everything task over a fresh temp folder holding <paramref name="files"/> files of 10 bytes.</summary>
-    private (CustomCleanupTask Task, string Source) SaveCustomTask(Rig rig, string name, int files)
+    private (CustomCleanupTask Task, string Source) SaveCustomTask(Rig rig, string name, int files, bool runElevated = false)
     {
         var source = TestTempRun.Create("wu-custom-task-");
         for (var i = 0; i < files; i++)
@@ -604,6 +664,7 @@ public class CleanupHeadlessRunnerTests : IDisposable
             SourceFolder = source,
             Action = CustomTaskAction.Delete,
             Filter = CustomTaskFilterKind.All,
+            RunElevated = runElevated,
         };
         Assert.Null(rig.Tasks.Save(task));
         return (task, source);

@@ -70,4 +70,16 @@ public sealed class InstallProgressMessage
 
     /// <summary>On the "result" of an uninstall-restore job: items that could not be put back.</summary>
     public int FailedCount { get; set; }
+
+    /// <summary>On the "result" of a cleanup-custom-task job: files deleted or moved away from the source.</summary>
+    public int TaskFiles { get; set; }
+
+    /// <summary>On the "result" of a cleanup-custom-task job: the bytes those files freed.</summary>
+    public long TaskBytes { get; set; }
+
+    /// <summary>On the "result" of a cleanup-custom-task job: files left alone because they were in use or not ours.</summary>
+    public int TaskSkippedFiles { get; set; }
+
+    /// <summary>On the "result" of a cleanup-custom-task job: the size of the files left alone.</summary>
+    public long TaskSkippedBytes { get; set; }
 }

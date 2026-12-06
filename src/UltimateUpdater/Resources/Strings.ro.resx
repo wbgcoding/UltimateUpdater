@@ -3052,4 +3052,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>Sarcină: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Sarcinile cu drepturi de administrator nu pot folosi Coșul de reciclare. Alege Ștergere sau Mutare.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Acest folder aparține altui cont de pe acest PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Drepturile de administrator nu au fost acordate, așa că sarcina nu a rulat.</value>
+  </data>
 </root>

@@ -17,7 +17,8 @@ public static class CustomCleanupPathValidator
 
     public static CustomPathVerdict Validate(string? path, CustomPathRole role,
         CustomTaskFilterKind filter = CustomTaskFilterKind.All, CustomTaskAction action = CustomTaskAction.Delete,
-        string? sourcePath = null) => Validate(path, role, filter, action, new CustomPathProbe(), sourcePath);
+        string? sourcePath = null, bool runElevated = false) =>
+        Validate(path, role, filter, action, new CustomPathProbe(), sourcePath, runElevated);
 
     internal static IReadOnlyList<CustomBlockedRoot>? BlockedRoots(ICustomPathProbe probe, string driveRoot)
     {
@@ -73,9 +74,12 @@ public static class CustomCleanupPathValidator
     }
 
     internal static CustomPathVerdict Validate(string? path, CustomPathRole role, CustomTaskFilterKind filter,
-        CustomTaskAction action, ICustomPathProbe probe, string? sourcePath = null)
+        CustomTaskAction action, ICustomPathProbe probe, string? sourcePath = null, bool runElevated = false)
     {
         static CustomPathVerdict Refuse(string key) => new(false, key, null);
+        // The recycle route stays unelevated only: the shell would put the files into the administrator's bin.
+        if (runElevated && action == CustomTaskAction.RecycleBin)
+            return Refuse("CustomTaskElevatedNoRecycle");
         if (string.IsNullOrWhiteSpace(path))
             return Refuse("CustomTaskPathNotAbsolute");
 
@@ -131,6 +135,10 @@ public static class CustomCleanupPathValidator
                 expanded = Path.Combine(expanded, suffix.Pop());
             full = Path.TrimEndingDirectorySeparator(expanded);
 
+            // A folder inside another account's profile gets the specific reason before the blocklist can name it.
+            if (runElevated && TouchesOtherAccount(probe, full, insideOnly: true) is { } insideOther)
+                return Refuse(insideOther);
+
             var roots = BlockedRoots(probe, root);
             if (roots is null || probe.IsOwnPath(full))
                 return Refuse("CustomTaskPathBlocked");
@@ -149,15 +157,20 @@ public static class CustomCleanupPathValidator
                     return Refuse("CustomTaskPathBlocked");
             }
 
+            // Administrator rights lift the "needs admin" rule only; the same guard keeps every other account's
+            // profile out of reach, since an administrator could otherwise read and change all of them.
+            if (runElevated && TouchesOtherAccount(probe, full, insideOnly: false) is { } other)
+                return Refuse(other);
+
             if (role == CustomPathRole.Destination)
             {
-                var source = Validate(sourcePath, CustomPathRole.Source, filter, action, probe);
+                var source = Validate(sourcePath, CustomPathRole.Source, filter, action, probe, runElevated: runElevated);
                 if (!source.Allowed)
                     return source;
                 if (SameOrInside(full, source.NormalizedPath!) || SameOrInside(source.NormalizedPath!, full))
                     return Refuse("CustomTaskDestinationInsideSource");
             }
-            if (role == CustomPathRole.Source && !probe.CanListAndDelete(full))
+            if (role == CustomPathRole.Source && !runElevated && !probe.CanListAndDelete(full))
                 return Refuse("CustomTaskPathNeedsAdmin");
             return new(true, null, full);
         }
@@ -166,6 +179,24 @@ public static class CustomCleanupPathValidator
         {
             return Refuse("CustomTaskPathBlocked");
         }
+    }
+
+    /// <summary>Null when the folder is clear of every other account's profile; otherwise the reason to refuse it.
+    /// A profile list that cannot be read refuses too: the answer must never be a guess.</summary>
+    private static string? TouchesOtherAccount(ICustomPathProbe probe, string full, bool insideOnly)
+    {
+        var windows = probe.GetFolder(CustomProtectedFolder.Windows);
+        if (windows is null || probe.ReadOtherAccountProfileRoots(windows) is not { } others)
+            return "CustomTaskPathBlocked";
+
+        foreach (var other in others)
+        {
+            var path = FullPathWithoutShortNameLookup(other);
+            path = probe.LongPath(path) ?? path;
+            if (SameOrInside(full, path) || (!insideOnly && SameOrInside(path, full)))
+                return "CustomTaskPathOtherUser";
+        }
+        return null;
     }
 
     private static string FullPathWithoutShortNameLookup(string path)

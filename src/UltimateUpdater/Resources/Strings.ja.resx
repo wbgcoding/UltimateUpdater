@@ -3052,4 +3052,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>タスク: {0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>管理者権限のタスクはごみ箱を使えません。削除か移動を選んでください。</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>このフォルダーは、このPCの別のアカウントのものです。</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>管理者権限が許可されなかったため、タスクは実行されませんでした。</value>
+  </data>
 </root>

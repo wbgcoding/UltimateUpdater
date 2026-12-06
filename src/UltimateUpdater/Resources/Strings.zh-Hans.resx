@@ -3052,4 +3052,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CustomTaskHistoryTitle" xml:space="preserve">
     <value>任务：{0}</value>
   </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>使用管理员权限的任务不能使用回收站。请选择删除或移动。</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>此文件夹属于这台电脑上的另一个账户。</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>未授予管理员权限，因此任务没有运行。</value>
+  </data>
 </root>

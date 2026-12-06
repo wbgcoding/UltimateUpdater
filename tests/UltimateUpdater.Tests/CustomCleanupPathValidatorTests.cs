@@ -147,7 +147,7 @@ public class CustomCleanupPathValidatorTests
     private static CustomPathVerdict Check(string? path) => CustomCleanupPathValidator.Validate(path,
         CustomPathRole.Source, CustomTaskFilterKind.All, CustomTaskAction.Delete, Probe);
 
-    private sealed class FakeProbe : ICustomPathProbe
+    internal sealed class FakeProbe : ICustomPathProbe
     {
         public FileAttributes? ReadAttributes(string path) => path switch
         {
@@ -174,6 +174,7 @@ public class CustomCleanupPathValidatorTests
         public bool CanCreateDirectory(string path) => path != @"D:\Admin";
         public bool IsOwnPath(string path) => path is @"D:\OwnParent" or @"D:\OwnParent\Own";
         public IReadOnlyList<string> ReadProfileRoots(string windows) => [@"D:\Profiles\MovedProfile"];
+        public IReadOnlyList<string> ReadOtherAccountProfileRoots(string windows) => [@"C:\Users\Other", @"D:\Profiles\MovedProfile"];
 
         public string GetFolder(CustomProtectedFolder folder) => folder switch
         {
