@@ -213,6 +213,9 @@ public class CleanupSafetyTests
             "recycle-bin", "memory-dumps", "windows-logs",
             // The two repair rows free nothing and run for a long time: opt-in, never part of a default run.
             "system-repair-dism", "system-repair-sfc",
+            // The component store cleanup belongs to the Thorough profile only (the Standard profile has no
+            // component store in the normal safe preset), so it starts off like the repair rows.
+            "component-cleanup",
             "registry-orphaned-references", "registry-orphaned-uninstall",
             "driver-cleanup",
             "old-python-versions",
@@ -837,7 +840,8 @@ public class CleanupAdversarialAuditTests : IDisposable
         var cleanupTarget = targets.Single(t => t.Id == "component-cleanup");
         var resetBaseTarget = targets.Single(t => t.Id == "component-resetbase");
 
-        Assert.True(cleanupTarget.DefaultEnabled);
+        // Off by default: the Standard profile has no component store row, only the Thorough profile ticks it.
+        Assert.False(cleanupTarget.DefaultEnabled);
         Assert.Equal(CleanupRiskLevel.Considered, cleanupTarget.RiskLevel);
         Assert.True(cleanupTarget.NeedsElevation);
         Assert.Equal(["/Online", "/Cleanup-Image", "/StartComponentCleanup"], Assert.Single(cleanupTarget.RepairSteps).Arguments);

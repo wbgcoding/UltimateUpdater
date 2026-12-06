@@ -270,10 +270,12 @@ public static class CleanupCatalog
 
             // Component-store cleanup, after the repair rows, same catalogue-order-is-run-order
             // rule. ResetBase supersedes the plain cleanup when both are selected
-            // (CleanupViewModel.Run.RunCleanupAsync drops the plain row from that run).
+            // (CleanupViewModel.Run.RunCleanupAsync drops the plain row from that run). Off by default:
+            // the Standard profile has no component-store row (CleanupProfileRules), so "default" and
+            // Standard are one and the same set.
             new CleanupTarget(
                 "component-cleanup", "CleanupComponentCleanup", "CleanupComponentCleanupDesc",
-                CleanupKind.SystemRepair, DefaultEnabled: true,
+                CleanupKind.SystemRepair, DefaultEnabled: false,
                 RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupComponentCleanupConsequence", NeedsElevation: true)
             {
                 RepairSteps =
