@@ -36,6 +36,7 @@
         <KeyBinding Key="H" Modifiers="Control" Command="{Binding ShowHistoryCommand}"/>
         <KeyBinding Key="OemComma" Modifiers="Control" Command="{Binding ShowSettingsCommand}"/>
         <KeyBinding Key="F1" Command="{x:Static main:MainWindow.ShowHelpCommand}"/>
+        <KeyBinding Key="Z" Modifiers="Control" Command="{Binding UndoCommand}"/>
     </ui:FluentWindow.InputBindings>
 
     <ui:FluentWindow.Resources>
@@ -163,6 +164,22 @@
 
         <main:UpdatesTable x:Name="Table" Grid.Row="6"/>
 
+        <!-- The undo bar after an ignore or a postpone: a slim bar over the bottom edge of the table area,
+             above the pills, so showing it never moves the rows. It hides itself after a few seconds. -->
+        <Border x:Name="UndoBar" Grid.Row="6" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                Margin="24,0,24,12" Padding="14,6,6,6" CornerRadius="6" BorderThickness="1"
+                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                Visibility="{Binding ShowUndo, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding UndoText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           MaxWidth="560" Margin="0,0,12,0"/>
+                <ui:Button x:Name="UndoButton" Content="{Binding Loc[UndoButton]}" Appearance="Secondary"
+                           Padding="12,4" Command="{Binding UndoCommand}"
+                           ToolTip="{Binding Loc[UndoButton], Converter={StaticResource ShortcutTooltip}, ConverterParameter=UndoButton}"/>
+            </StackPanel>
+        </Border>
+
         <!-- Action bar: sources checked on the left, what happens next on the right. A DockPanel, not a Grid with
              an Auto button column: a Grid measures an Auto column at infinite width, so a long selection summary
              plus three buttons overflowed the window at 200% text scale and minimum width. The bounded side (the
@@ -176,6 +193,38 @@
                                Margin="0,0,16,0"
                                Visibility="{Binding HasSelection, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <!-- More for the ticked rows (ignore, postpone). Opens its menu on click; the menu takes the
+                         window's view model from the button, like the row menus take the row. -->
+                    <ui:Button x:Name="BulkActionsButton" Margin="0,0,16,0" Padding="8,6"
+                               Appearance="Transparent" VerticalAlignment="Center"
+                               Icon="{ui:SymbolIcon MoreHorizontal24}"
+                               Click="OnBulkActionsClick"
+                               Visibility="{Binding HasResults, Converter={StaticResource BoolToVisibility}}"
+                               ToolTip="{Binding Loc[BulkActionsTooltip]}"
+                               AutomationProperties.Name="{Binding Loc[BulkActionsTooltip]}">
+                        <ui:Button.ContextMenu>
+                            <ContextMenu Style="{StaticResource RowContextMenu}" Placement="Top"
+                                         DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                <MenuItem Style="{StaticResource RowMenuItem}"
+                                          Header="{Binding Loc[BulkIgnoreSelected]}" Command="{Binding IgnoreSelectedCommand}"
+                                          IsEnabled="{Binding HasSelection}"/>
+                                <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding Loc[SnoozeButton]}"
+                                          IsEnabled="{Binding HasSelection}">
+                                    <MenuItem Style="{StaticResource RowMenuItem}"
+                                              Header="{Binding Loc[SnoozeOneDay]}" Command="{Binding SnoozeSelectedCommand}" CommandParameter="day"/>
+                                    <MenuItem Style="{StaticResource RowMenuItem}"
+                                              Header="{Binding Loc[SnoozeOneWeek]}" Command="{Binding SnoozeSelectedCommand}" CommandParameter="week"/>
+                                    <MenuItem Style="{StaticResource RowMenuItem}"
+                                              Header="{Binding Loc[SnoozeOneMonth]}" Command="{Binding SnoozeSelectedCommand}" CommandParameter="month"/>
+                                </MenuItem>
+                                <Separator/>
+                                <MenuItem Style="{StaticResource RowMenuItem}"
+                                          Header="{Binding Loc[CopyListMain]}" Command="{Binding CopyListCommand}"/>
+                                <MenuItem Style="{StaticResource RowMenuItem}"
+                                          Header="{Binding Loc[ExportCsv]}" Command="{Binding ExportCsvCommand}"/>
+                            </ContextMenu>
+                        </ui:Button.ContextMenu>
+                    </ui:Button>
                     <ui:Button Content="{Binding Loc[InstallSelectedButton]}" Appearance="Primary"
                                Padding="16,8"
                                Command="{Binding InstallSelectedCommand}"

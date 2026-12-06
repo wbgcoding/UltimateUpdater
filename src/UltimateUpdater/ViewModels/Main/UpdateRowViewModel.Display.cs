@@ -474,6 +474,10 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(IgnoreHeader));
         OnPropertyChanged(nameof(IgnoreSimpleHeader));
         OnPropertyChanged(nameof(IgnoreAllHeader));
+        OnPropertyChanged(nameof(CopyMenuHeader));
+        OnPropertyChanged(nameof(CopyNameHeader));
+        OnPropertyChanged(nameof(CopyIdHeader));
+        OnPropertyChanged(nameof(CopyVersionChangeHeader));
         OnPropertyChanged(nameof(UnignoreHeader));
         OnPropertyChanged(nameof(SnoozeHeader));
         OnPropertyChanged(nameof(SnoozeOneDayHeader));

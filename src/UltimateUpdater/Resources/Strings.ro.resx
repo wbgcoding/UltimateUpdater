@@ -3145,4 +3145,67 @@ Continuați cu drepturi de administrator?</value>
   <data name="HelpKeySearchEscape" xml:space="preserve">
     <value>Șterge căutarea</value>
   </data>
+  <data name="BulkActionsTooltip" xml:space="preserve">
+    <value>Mai multe acțiuni</value>
+  </data>
+  <data name="BulkIgnoreSelected" xml:space="preserve">
+    <value>Ignoră aceste versiuni</value>
+  </data>
+  <data name="UndoIgnoredOne" xml:space="preserve">
+    <value>{0} {1} ignorat.</value>
+  </data>
+  <data name="UndoIgnoredMany" xml:space="preserve">
+    <value>{0} actualizări ignorate.</value>
+  </data>
+  <data name="UndoSnoozedOne" xml:space="preserve">
+    <value>{0} {1} amânat.</value>
+  </data>
+  <data name="UndoSnoozedMany" xml:space="preserve">
+    <value>{0} actualizări amânate.</value>
+  </data>
+  <data name="UndoButton" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="SelectMenuTooltip" xml:space="preserve">
+    <value>Selectează după regulă</value>
+  </data>
+  <data name="SelectNoAdmin" xml:space="preserve">
+    <value>Toate fără solicitare de administrator</value>
+  </data>
+  <data name="SelectCriticalOnly" xml:space="preserve">
+    <value>Doar critice</value>
+  </data>
+  <data name="SelectFromSource" xml:space="preserve">
+    <value>Toate dintr-o sursă</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>Niciuna</value>
+  </data>
+  <data name="CopyMenu" xml:space="preserve">
+    <value>Copiază</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>ID pachet</value>
+  </data>
+  <data name="CopyVersionChange" xml:space="preserve">
+    <value>Nume și versiuni</value>
+  </data>
+  <data name="CopyRowFailed" xml:space="preserve">
+    <value>Nu s-a putut copia. Este posibil ca alt program să folosească clipboardul.</value>
+  </data>
+  <data name="CopyListMain" xml:space="preserve">
+    <value>Copiază lista</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>Salvează ca CSV…</value>
+  </data>
+  <data name="ExportCsvDone" xml:space="preserve">
+    <value>{0} rânduri salvate.</value>
+  </data>
+  <data name="ExportCsvFailed" xml:space="preserve">
+    <value>Fișierul nu a putut fi salvat: {0}</value>
+  </data>
 </root>

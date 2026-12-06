@@ -3145,4 +3145,67 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="HelpKeySearchEscape" xml:space="preserve">
     <value>Aramayı temizle</value>
   </data>
+  <data name="BulkActionsTooltip" xml:space="preserve">
+    <value>Diğer eylemler</value>
+  </data>
+  <data name="BulkIgnoreSelected" xml:space="preserve">
+    <value>Bu sürümleri yoksay</value>
+  </data>
+  <data name="UndoIgnoredOne" xml:space="preserve">
+    <value>{0} {1} yoksayıldı.</value>
+  </data>
+  <data name="UndoIgnoredMany" xml:space="preserve">
+    <value>{0} güncelleme yoksayıldı.</value>
+  </data>
+  <data name="UndoSnoozedOne" xml:space="preserve">
+    <value>{0} {1} ertelendi.</value>
+  </data>
+  <data name="UndoSnoozedMany" xml:space="preserve">
+    <value>{0} güncelleme ertelendi.</value>
+  </data>
+  <data name="UndoButton" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="SelectMenuTooltip" xml:space="preserve">
+    <value>Kurala göre seç</value>
+  </data>
+  <data name="SelectNoAdmin" xml:space="preserve">
+    <value>Yönetici istemi olmayanların tümü</value>
+  </data>
+  <data name="SelectCriticalOnly" xml:space="preserve">
+    <value>Yalnızca kritik olanlar</value>
+  </data>
+  <data name="SelectFromSource" xml:space="preserve">
+    <value>Tek bir kaynaktan hepsi</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>Hiçbiri</value>
+  </data>
+  <data name="CopyMenu" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Paket kimliği</value>
+  </data>
+  <data name="CopyVersionChange" xml:space="preserve">
+    <value>Ad ve sürümler</value>
+  </data>
+  <data name="CopyRowFailed" xml:space="preserve">
+    <value>Kopyalanamadı. Panoyu başka bir program kullanıyor olabilir.</value>
+  </data>
+  <data name="CopyListMain" xml:space="preserve">
+    <value>Listeyi kopyala</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>CSV olarak kaydet…</value>
+  </data>
+  <data name="ExportCsvDone" xml:space="preserve">
+    <value>{0} satır kaydedildi.</value>
+  </data>
+  <data name="ExportCsvFailed" xml:space="preserve">
+    <value>Dosya kaydedilemedi: {0}</value>
+  </data>
 </root>

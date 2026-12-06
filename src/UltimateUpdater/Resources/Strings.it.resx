@@ -3145,4 +3145,67 @@ Continuare con privilegi di amministratore?</value>
   <data name="HelpKeySearchEscape" xml:space="preserve">
     <value>Cancellare la ricerca</value>
   </data>
+  <data name="BulkActionsTooltip" xml:space="preserve">
+    <value>Altre azioni</value>
+  </data>
+  <data name="BulkIgnoreSelected" xml:space="preserve">
+    <value>Ignora queste versioni</value>
+  </data>
+  <data name="UndoIgnoredOne" xml:space="preserve">
+    <value>{0} {1} ignorato.</value>
+  </data>
+  <data name="UndoIgnoredMany" xml:space="preserve">
+    <value>{0} aggiornamenti ignorati.</value>
+  </data>
+  <data name="UndoSnoozedOne" xml:space="preserve">
+    <value>{0} {1} rimandato.</value>
+  </data>
+  <data name="UndoSnoozedMany" xml:space="preserve">
+    <value>{0} aggiornamenti rimandati.</value>
+  </data>
+  <data name="UndoButton" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="SelectMenuTooltip" xml:space="preserve">
+    <value>Seleziona per regola</value>
+  </data>
+  <data name="SelectNoAdmin" xml:space="preserve">
+    <value>Tutti senza richiesta di amministratore</value>
+  </data>
+  <data name="SelectCriticalOnly" xml:space="preserve">
+    <value>Solo critici</value>
+  </data>
+  <data name="SelectFromSource" xml:space="preserve">
+    <value>Tutti da una fonte</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>Nessuno</value>
+  </data>
+  <data name="CopyMenu" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>ID del pacchetto</value>
+  </data>
+  <data name="CopyVersionChange" xml:space="preserve">
+    <value>Nome e versioni</value>
+  </data>
+  <data name="CopyRowFailed" xml:space="preserve">
+    <value>Impossibile copiare. Un altro programma potrebbe usare gli appunti.</value>
+  </data>
+  <data name="CopyListMain" xml:space="preserve">
+    <value>Copia elenco</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>Salva come CSV…</value>
+  </data>
+  <data name="ExportCsvDone" xml:space="preserve">
+    <value>{0} righe salvate.</value>
+  </data>
+  <data name="ExportCsvFailed" xml:space="preserve">
+    <value>Impossibile salvare il file: {0}</value>
+  </data>
 </root>

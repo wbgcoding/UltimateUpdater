@@ -69,6 +69,30 @@ public partial class UpdatesTable
             viewModel.ResetMainColumns);
     }
 
+    /// <summary>Opens the select-by-rule menu; its source entries are built now from the rows on screen, so they always match the table.</summary>
+    private void OnSelectMenuClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { ContextMenu: { } menu } button || DataContext is not MainViewModel viewModel)
+            return;
+
+        SelectSourceMenu.Items.Clear();
+        var rowMenuItem = (Style)FindResource("RowMenuItem");
+        foreach (var (id, name) in viewModel.SourcesOnScreen())
+        {
+            SelectSourceMenu.Items.Add(new System.Windows.Controls.MenuItem
+            {
+                Style = rowMenuItem,
+                Header = name,
+                Command = viewModel.SelectFromSourceCommand,
+                CommandParameter = id,
+            });
+        }
+
+        SelectSourceMenu.IsEnabled = SelectSourceMenu.Items.Count > 0;
+        menu.PlacementTarget = button;
+        menu.IsOpen = true;
+    }
+
     /// <summary>Double-clicking a row runs its Open action where it has one: store and launcher rows exist only to be opened and carry no checkbox.</summary>
     private void OnRowDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
     {

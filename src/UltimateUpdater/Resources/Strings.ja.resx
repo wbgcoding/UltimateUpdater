@@ -3145,4 +3145,67 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="HelpKeySearchEscape" xml:space="preserve">
     <value>検索をクリアする</value>
   </data>
+  <data name="BulkActionsTooltip" xml:space="preserve">
+    <value>その他の操作</value>
+  </data>
+  <data name="BulkIgnoreSelected" xml:space="preserve">
+    <value>これらのバージョンを無視する</value>
+  </data>
+  <data name="UndoIgnoredOne" xml:space="preserve">
+    <value>{0} {1} を無視しました。</value>
+  </data>
+  <data name="UndoIgnoredMany" xml:space="preserve">
+    <value>{0} 件の更新を無視しました。</value>
+  </data>
+  <data name="UndoSnoozedOne" xml:space="preserve">
+    <value>{0} {1} を後回しにしました。</value>
+  </data>
+  <data name="UndoSnoozedMany" xml:space="preserve">
+    <value>{0} 件の更新を後回しにしました。</value>
+  </data>
+  <data name="UndoButton" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="SelectMenuTooltip" xml:space="preserve">
+    <value>条件で選択</value>
+  </data>
+  <data name="SelectNoAdmin" xml:space="preserve">
+    <value>管理者の確認が不要なものすべて</value>
+  </data>
+  <data name="SelectCriticalOnly" xml:space="preserve">
+    <value>重要なもののみ</value>
+  </data>
+  <data name="SelectFromSource" xml:space="preserve">
+    <value>1つのソースのすべて</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="CopyMenu" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>パッケージ ID</value>
+  </data>
+  <data name="CopyVersionChange" xml:space="preserve">
+    <value>名前とバージョン</value>
+  </data>
+  <data name="CopyRowFailed" xml:space="preserve">
+    <value>コピーできませんでした。別のプログラムがクリップボードを使用している可能性があります。</value>
+  </data>
+  <data name="CopyListMain" xml:space="preserve">
+    <value>一覧をコピー</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>CSV として保存…</value>
+  </data>
+  <data name="ExportCsvDone" xml:space="preserve">
+    <value>{0} 行を保存しました。</value>
+  </data>
+  <data name="ExportCsvFailed" xml:space="preserve">
+    <value>ファイルを保存できませんでした: {0}</value>
+  </data>
 </root>

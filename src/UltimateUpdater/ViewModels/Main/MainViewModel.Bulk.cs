@@ -1,3 +1,5 @@
+using CommunityToolkit.Mvvm.Input;
+
 namespace UltimateUpdater.ViewModels.Main;
 
 // Selection by mouse and in bulk: a click on a row's body, a Shift+click range, and the actions that work on
@@ -40,6 +42,59 @@ public partial class MainViewModel
 
         _clickAnchor = row;
         row.IsSelected = !row.IsSelected;
+    }
+
+    /// <summary>The ticked rows on screen, in view order.</summary>
+    private List<UpdateRowViewModel> TickedRows() => VisibleRows.Where(r => r.IsSelected).ToList();
+
+    /// <summary>Ignores every ticked row that is not ignored yet, by the same key rule as the row's own Ignore (a manual-open row as a whole package, an update row by its offered version). One save and one re-filter for the lot; the rows are unticked.</summary>
+    [RelayCommand]
+    private void IgnoreSelected()
+    {
+        var rows = TickedRows();
+        if (rows.Count == 0)
+            return;
+
+        var changed = rows.Where(r => !IsIgnored(r.Item)).ToList();
+        var before = CaptureMarks(changed);
+        foreach (var row in changed)
+        {
+            MarkIgnored(row);
+            ReseatInVisible(row);
+        }
+
+        FinishBulkChange(rows);
+        if (changed.Count > 0)
+            ShowUndoFor(before, UndoIgnoredText(changed));
+    }
+
+    /// <summary>Postpones every ticked row ("day", "week" or "month", as in the row menu). An ignored row becomes snoozed instead; one save and one re-filter for the lot; the rows are unticked.</summary>
+    [RelayCommand]
+    private void SnoozeSelected(string? duration)
+    {
+        var rows = TickedRows();
+        if (rows.Count == 0)
+            return;
+
+        var before = CaptureMarks(rows);
+        foreach (var row in rows)
+        {
+            MarkSnoozed(row, duration ?? "day");
+            ReseatInVisible(row);
+        }
+
+        FinishBulkChange(rows);
+        ShowUndoFor(before, UndoSnoozedText(rows));
+    }
+
+    private void FinishBulkChange(List<UpdateRowViewModel> rows)
+    {
+        SetSelected(rows, false);
+        Persist();
+        IgnoreMarksChanged?.Invoke();
+        ApplyFilter();
+        RefreshHeader();
+        RefreshSelectionState();
     }
 
     private static int IndexOf(IReadOnlyList<UpdateRowViewModel> rows, UpdateRowViewModel row)

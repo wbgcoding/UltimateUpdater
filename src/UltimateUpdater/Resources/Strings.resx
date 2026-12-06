@@ -3145,4 +3145,67 @@ Continue with admin rights?</value>
   <data name="HelpKeySearchEscape" xml:space="preserve">
     <value>Clear the search</value>
   </data>
+  <data name="BulkActionsTooltip" xml:space="preserve">
+    <value>More actions</value>
+  </data>
+  <data name="BulkIgnoreSelected" xml:space="preserve">
+    <value>Ignore these versions</value>
+  </data>
+  <data name="UndoIgnoredOne" xml:space="preserve">
+    <value>{0} {1} ignored.</value>
+  </data>
+  <data name="UndoIgnoredMany" xml:space="preserve">
+    <value>{0} updates ignored.</value>
+  </data>
+  <data name="UndoSnoozedOne" xml:space="preserve">
+    <value>{0} {1} postponed.</value>
+  </data>
+  <data name="UndoSnoozedMany" xml:space="preserve">
+    <value>{0} updates postponed.</value>
+  </data>
+  <data name="UndoButton" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="SelectMenuTooltip" xml:space="preserve">
+    <value>Select by rule</value>
+  </data>
+  <data name="SelectNoAdmin" xml:space="preserve">
+    <value>All without an admin prompt</value>
+  </data>
+  <data name="SelectCriticalOnly" xml:space="preserve">
+    <value>Only critical</value>
+  </data>
+  <data name="SelectFromSource" xml:space="preserve">
+    <value>All from one source</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="CopyMenu" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Package ID</value>
+  </data>
+  <data name="CopyVersionChange" xml:space="preserve">
+    <value>Name and versions</value>
+  </data>
+  <data name="CopyRowFailed" xml:space="preserve">
+    <value>Could not copy. Another program may be using the clipboard.</value>
+  </data>
+  <data name="CopyListMain" xml:space="preserve">
+    <value>Copy list</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>Save as CSV…</value>
+  </data>
+  <data name="ExportCsvDone" xml:space="preserve">
+    <value>Saved {0} rows.</value>
+  </data>
+  <data name="ExportCsvFailed" xml:space="preserve">
+    <value>The file could not be saved: {0}</value>
+  </data>
 </root>
