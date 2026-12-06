@@ -336,13 +336,13 @@
     <value>Open yourself</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (manual)</value>
+    <value>Open yourself: GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Open in a store</value>
+    <value>Open yourself: Store</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Open in a launcher</value>
+    <value>Open yourself: launcher</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>{0} of {1} finished</value>
@@ -2432,13 +2432,13 @@ Continue with admin rights?</value>
     <value>Ignored</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Manual</value>
+    <value>Open yourself</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>Failing ({0})</value>
   </data>
   <data name="FilterShowManual" xml:space="preserve">
-    <value>Show entries to open yourself</value>
+    <value>Show rows to open yourself</value>
   </data>
   <data name="SettingsAutoUpdateCheck" xml:space="preserve">
     <value>Check for new versions automatically</value>

@@ -336,13 +336,13 @@
     <value>自行打开</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub（手动）</value>
+    <value>自行打开：GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>在商店中打开</value>
+    <value>自行打开：商店</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>在启动器中打开</value>
+    <value>自行打开：启动器</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>已完成 {0}/{1}</value>
@@ -2432,7 +2432,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>已忽略</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>手动</value>
+    <value>自行打开</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>失败（{0}）</value>

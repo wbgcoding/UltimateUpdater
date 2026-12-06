@@ -336,13 +336,13 @@
     <value>Apri personalmente</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (manuale)</value>
+    <value>Da aprire da te: GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Apri in uno store</value>
+    <value>Da aprire da te: store</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Apri in un launcher</value>
+    <value>Da aprire da te: launcher</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>{0} di {1} completati</value>
@@ -2432,7 +2432,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Ignorati</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Manuale</value>
+    <value>Da aprire da te</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>In errore ({0})</value>

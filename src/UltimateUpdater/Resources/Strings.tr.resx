@@ -336,13 +336,13 @@
     <value>Kendiniz açın</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (elle)</value>
+    <value>Kendiniz açın: GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Bir mağazada aç</value>
+    <value>Kendiniz açın: mağaza</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Bir başlatıcıda aç</value>
+    <value>Kendiniz açın: başlatıcı</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>{0}/{1} tamamlandı</value>
@@ -2432,7 +2432,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yoksayılan</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Elle</value>
+    <value>Kendiniz açın</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>Başarısız ({0})</value>
