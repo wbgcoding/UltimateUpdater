@@ -582,6 +582,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <ui:TextBox x:Name="CleanupSearchBox" Grid.Column="0" Width="280" Margin="0,0,12,0" VerticalAlignment="Center"
@@ -606,6 +607,31 @@
                        FontSize="12" TextWrapping="Wrap" Text="{Binding Loc[CleanupFilterNoMatch]}"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                        Visibility="{Binding ShowsNoFilterMatch, Converter={StaticResource BoolToVisibility}}"/>
+
+            <!-- How the detail rows of every open area are ordered, and whether the areas inside a section go by size.
+                 Remembered in the settings. The menu takes the view model from the button it opens on. -->
+            <ui:DropDownButton x:Name="CleanupSortMenuButton" Grid.Column="3" Appearance="Secondary" Padding="10,5" MinHeight="32"
+                               Margin="12,0,0,0" VerticalAlignment="Center"
+                               Icon="{ui:SymbolIcon ArrowSort24}"
+                               Content="{Binding Loc[CleanupSortMenu], Mode=OneWay}"
+                               AutomationProperties.Name="{Binding Loc[CleanupSortMenu], Mode=OneWay}">
+                <ui:DropDownButton.Flyout>
+                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                        <MenuItem Header="{Binding Loc[CleanupSortSize], Mode=OneWay}" IsCheckable="True"
+                                  IsChecked="{Binding IsSortedBySize, Mode=OneWay}"
+                                  Command="{Binding SortDetailsByCommand}" CommandParameter="SizeDescending"/>
+                        <MenuItem Header="{Binding Loc[CleanupSortName], Mode=OneWay}" IsCheckable="True"
+                                  IsChecked="{Binding IsSortedByName, Mode=OneWay}"
+                                  Command="{Binding SortDetailsByCommand}" CommandParameter="Name"/>
+                        <MenuItem Header="{Binding Loc[CleanupSortAge], Mode=OneWay}" IsCheckable="True"
+                                  IsChecked="{Binding IsSortedByAge, Mode=OneWay}"
+                                  Command="{Binding SortDetailsByCommand}" CommandParameter="AgeOldestFirst"/>
+                        <Separator/>
+                        <MenuItem Header="{Binding Loc[CleanupSortAreasBySize], Mode=OneWay}" IsCheckable="True"
+                                  IsChecked="{Binding SortAreasBySize, Mode=TwoWay}"/>
+                    </ContextMenu>
+                </ui:DropDownButton.Flyout>
+            </ui:DropDownButton>
         </Grid>
 
         <Border x:Name="CleanupTargetsCard" Grid.Row="5" Margin="24,0,24,0" CornerRadius="8" BorderThickness="1"
@@ -775,7 +801,7 @@
                                     </StackPanel>
                                 </Expander.Header>
 
-                                <ItemsControl ItemsSource="{Binding Items}" AlternationCount="100"
+                                <ItemsControl ItemsSource="{Binding ItemsView}" AlternationCount="100"
                                               ItemTemplate="{StaticResource CleanupItemTemplate}"/>
                             </Expander>
                         </DataTemplate>

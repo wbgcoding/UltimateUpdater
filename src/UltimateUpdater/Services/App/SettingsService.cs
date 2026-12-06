@@ -155,6 +155,8 @@ public sealed partial class SettingsService
             Current.CleanupSelectionMigrated = defaults.CleanupSelectionMigrated;
             Current.CleanupPermanentlyExcludedPaths.Clear();
             Current.CleanupExpandedGroups.Clear();
+            Current.CleanupDetailSort = defaults.CleanupDetailSort;
+            Current.SortAreasBySize = defaults.SortAreasBySize;
             Current.UninstallSuggestionsDismissed.Clear();
         }
     }
@@ -506,6 +508,7 @@ public sealed partial class SettingsService
             task.Normalize();
         settings.CleanupPermanentlyExcludedPaths ??= defaults.CleanupPermanentlyExcludedPaths;
         settings.CleanupExpandedGroups ??= defaults.CleanupExpandedGroups;
+        settings.CleanupDetailSort = UltimateUpdater.Services.Cleanup.CleanupSortModes.Parse(settings.CleanupDetailSort).ToString();
         settings.UninstallSuggestionsDismissed ??= defaults.UninstallSuggestionsDismissed;
         NormalizeUninstallerFilter(settings);
 

@@ -3458,4 +3458,19 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupFilterNoMatch" xml:space="preserve">
     <value>Nimic nu se potrivește căutării.</value>
   </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>Sortează</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>După dimensiune</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>După nume</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>Cele mai vechi primele</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>Zone după dimensiune</value>
+  </data>
 </root>

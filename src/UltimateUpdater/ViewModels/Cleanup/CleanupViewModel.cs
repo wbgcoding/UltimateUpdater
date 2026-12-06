@@ -140,6 +140,7 @@ public partial class CleanupViewModel : ObservableObject
 
                 MigrateLegacySelection(targets);
                 InitializeExpansion();
+                InitializeSort();
                 InitializeProfiles();
             }).Task;
         }

@@ -3458,4 +3458,19 @@ Continue with admin rights?</value>
   <data name="CleanupFilterNoMatch" xml:space="preserve">
     <value>Nothing matches the search.</value>
   </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>By size</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>By name</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>Oldest first</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>Areas by size</value>
+  </data>
 </root>

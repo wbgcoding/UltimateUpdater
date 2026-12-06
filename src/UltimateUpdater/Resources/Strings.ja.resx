@@ -3458,4 +3458,19 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupFilterNoMatch" xml:space="preserve">
     <value>検索に一致するものはありません。</value>
   </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>並べ替え</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>サイズ順</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>名前順</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>古い順</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>項目をサイズ順に</value>
+  </data>
 </root>

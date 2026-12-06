@@ -3458,4 +3458,19 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupFilterNoMatch" xml:space="preserve">
     <value>没有符合搜索的内容。</value>
   </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>按大小</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>按名称</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>最旧优先</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>区域按大小</value>
+  </data>
 </root>

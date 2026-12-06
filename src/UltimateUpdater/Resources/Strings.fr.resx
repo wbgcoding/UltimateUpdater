@@ -3458,4 +3458,19 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupFilterNoMatch" xml:space="preserve">
     <value>Aucun résultat pour la recherche.</value>
   </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>Trier</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>Par taille</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>Par nom</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>Les plus anciens d'abord</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>Zones par taille</value>
+  </data>
 </root>

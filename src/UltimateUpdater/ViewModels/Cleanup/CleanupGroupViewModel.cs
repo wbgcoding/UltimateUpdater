@@ -19,6 +19,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     {
         Key = key;
         Items = items;
+        ItemsView = new System.Windows.Data.ListCollectionView(items.ToList());
         _registrySettings = registrySettings;
         _logging = logging;
         _skipsForMissingAdmin = skipsForMissingAdmin
@@ -55,6 +56,41 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     public string RescanHeader => LocalizationService.Instance["CleanupRescanMenu"];
 
     public IReadOnlyList<CleanupItemViewModel> Items { get; }
+
+    /// <summary>What the section's list binds to: the same rows, in catalogue order or, with "areas by size", biggest first. It follows a row's size while the scan fills it in.</summary>
+    public System.Windows.Data.ListCollectionView ItemsView { get; }
+
+    /// <summary>Orders the rows inside this section by size (largest first), or back to the catalogue order. A row that gets its size later moves then: the section re-sorts when a row's size changes while "by size" is on.</summary>
+    internal void ApplyAreaSort(bool bySize)
+    {
+        if (bySize != _sortedBySize)
+        {
+            foreach (var item in Items)
+            {
+                if (bySize)
+                    item.PropertyChanged += OnItemSizeChanged;
+                else
+                    item.PropertyChanged -= OnItemSizeChanged;
+            }
+
+            _sortedBySize = bySize;
+        }
+
+        using (ItemsView.DeferRefresh())
+        {
+            ItemsView.SortDescriptions.Clear();
+            if (bySize)
+                ItemsView.SortDescriptions.Add(new System.ComponentModel.SortDescription(nameof(CleanupItemViewModel.Bytes), System.ComponentModel.ListSortDirection.Descending));
+        }
+    }
+
+    private bool _sortedBySize;
+
+    private void OnItemSizeChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(CleanupItemViewModel.Bytes))
+            ItemsView.Refresh();
+    }
 
     public string Title => LocalizationService.Instance[CleanupGroups.TitleKey(Key)];
 

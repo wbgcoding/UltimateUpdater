@@ -58,6 +58,12 @@ public sealed class AppSettings
     /// (every section closed) is the resting state; a name that no longer exists is ignored.</summary>
     public List<string> CleanupExpandedGroups { get; set; } = [];
 
+    /// <summary>How the detail rows of an open cleanup area are ordered: a <c>CleanupSortMode</c> name. An unknown value reads as size, largest first.</summary>
+    public string CleanupDetailSort { get; set; } = nameof(UltimateUpdater.Services.Cleanup.CleanupSortMode.SizeDescending);
+
+    /// <summary>Orders the areas inside each cleanup section by size, largest first. The sections themselves keep their order.</summary>
+    public bool SortAreasBySize { get; set; }
+
     /// <summary>The user's custom cleanup tasks, addressed by their ids.</summary>
     public List<CustomCleanupTask> CustomCleanupTasks { get; set; } = [];
 
