@@ -101,6 +101,67 @@ public class RebootDialogTests
         });
     }
 
+    /// <summary>"Restart now" no longer starts the restart itself: it opens the countdown, with every package name as the reason.</summary>
+    [Fact]
+    public void Restart_now_opens_the_countdown_with_the_package_names()
+    {
+        var before = PowerActionPrompt.PromptOverride;
+        try
+        {
+            WpfHarness.OnUiThread(() =>
+            {
+                var calls = new List<(PowerAction Action, string Reason)>();
+                PowerActionPrompt.PromptOverride = (action, reason, _) =>
+                {
+                    calls.Add((action, reason));
+                    return Task.FromResult(false);
+                };
+
+                var viewModel = Create();
+                viewModel.MainWindowVisibleOverride = () => true;
+                viewModel.RebootDialogOverride = _ => true;
+
+                viewModel.ShowRebootDialogIfNeeded(["Git", "Node.js"]);
+
+                Assert.Equal([(PowerAction.Restart, "Git, Node.js")], calls);
+            });
+        }
+        finally
+        {
+            PowerActionPrompt.PromptOverride = before;
+        }
+    }
+
+    /// <summary>Cancelling the countdown leaves the restart banner exactly as it was.</summary>
+    [Fact]
+    public void Cancelled_countdown_keeps_the_reboot_notice()
+    {
+        var before = PowerActionPrompt.PromptOverride;
+        try
+        {
+            WpfHarness.OnUiThread(() =>
+            {
+                PowerActionPrompt.PromptOverride = (_, _, _) => Task.FromResult(false);
+
+                var viewModel = Create();
+                viewModel.MainWindowVisibleOverride = () => true;
+                viewModel.RebootDialogOverride = _ => true;
+                viewModel.ShowRebootNotice(1);
+                var infoBefore = viewModel.RebootInfoText;
+
+                viewModel.ShowRebootDialogIfNeeded(["Git"]);
+
+                Assert.True(viewModel.RebootRequiredNotice);
+                Assert.Equal(infoBefore, viewModel.RebootInfoText);
+                Assert.NotEmpty(viewModel.RebootInfoText);
+            });
+        }
+        finally
+        {
+            PowerActionPrompt.PromptOverride = before;
+        }
+    }
+
     private static NotificationService GetNotificationService(MainViewModel viewModel)
     {
         var field = typeof(MainViewModel).GetField("_notifications",

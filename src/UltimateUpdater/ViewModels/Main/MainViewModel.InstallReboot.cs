@@ -98,7 +98,7 @@ public partial class MainViewModel
 
         var restartNow = RebootDialogOverride?.Invoke(names) ?? ShowRebootDialog(names);
         if (restartNow)
-            _ = Background.Run(RestartNowAsync(), _logging, "restart now");
+            _ = Background.Run(RestartNowAsync(names, Application.Current?.MainWindow), _logging, "restart now");
     }
 
     private bool ShowRebootDialog(IReadOnlyList<string> names)
@@ -107,12 +107,12 @@ public partial class MainViewModel
         return Dialogs.Confirm(Loc["RebootDialogTitle"], body, Loc["RebootDialogNow"], Loc["RebootDialogLater"]);
     }
 
-    /// <summary>Resolves the full path like every other external call (ProcessRunner.Resolve); fire and forget, the restart is imminent either way.</summary>
-    private async Task RestartNowAsync()
+    /// <summary>"Restart now" opens the countdown window first; the restart itself only follows its "go ahead". A cancel changes nothing here: the restart banner stays up as before. Fire and forget, the restart is imminent either way.</summary>
+    private async Task RestartNowAsync(IReadOnlyList<string> names, Window? owner)
     {
         try
         {
-            await ProcessRunner.RunAsync("shutdown", ["/r", "/t", "0"], TimeSpan.FromSeconds(10), CancellationToken.None);
+            await PowerActionPrompt.RunAsync(PowerAction.Restart, string.Join(", ", names), owner);
         }
         catch (Exception ex)
         {
