@@ -3019,4 +3019,25 @@ Continuar com direitos de administrador?</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>O Windows não aceitou o pedido. Reinicie ou desligue o PC você mesmo.</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Ao terminar</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Não fazer nada</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Reiniciar se necessário</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Desligar</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} atualizações concluídas</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Algumas atualizações falharam, por isso o PC continua ligado.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Outra tarefa ainda está em execução, por isso o PC continua ligado.</value>
+  </data>
 </root>

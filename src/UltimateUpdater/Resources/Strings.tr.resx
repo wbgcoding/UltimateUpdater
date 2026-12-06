@@ -3019,4 +3019,25 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>Windows isteği kabul etmedi. Bilgisayarı kendin yeniden başlat veya kapat.</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Bitince</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Hiçbir şey yapma</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Gerekirse yeniden başlat</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} güncelleme tamamlandı</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Bazı güncellemeler başarısız oldu, bu yüzden bilgisayar açık kalıyor.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Başka bir görev hâlâ çalışıyor, bu yüzden bilgisayar açık kalıyor.</value>
+  </data>
 </root>

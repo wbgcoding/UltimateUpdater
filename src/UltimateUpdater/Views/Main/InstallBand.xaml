@@ -30,6 +30,18 @@
                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                        Margin="0,0,0,4"
                        Visibility="{Binding IsSecondAttemptActive, Converter={StaticResource BoolToVisibility}}"/>
+            <!-- "When done": what the PC does once the run ended without a failure. Resets after every run. -->
+            <StackPanel x:Name="AfterRunRow" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,4">
+                <TextBlock Text="{Binding Loc[AfterRunLabel]}" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                <ComboBox x:Name="AfterRunCombo" MinWidth="170" FontSize="12" VerticalAlignment="Center"
+                          AutomationProperties.Name="{Binding Loc[AfterRunLabel]}"
+                          SelectedIndex="{Binding AfterRunIndex, Mode=TwoWay}">
+                    <ComboBoxItem Content="{Binding Loc[AfterRunNothing]}"/>
+                    <ComboBoxItem Content="{Binding Loc[AfterRunRestartIfNeeded]}"/>
+                    <ComboBoxItem Content="{Binding Loc[AfterRunShutdown]}"/>
+                </ComboBox>
+            </StackPanel>
             <!-- The stop button is DOCKED, not a Grid column: a Grid column here would starve to zero
                  width next to the star columns on a narrow window, leaving it clipped off the
                  edge, unreachable. Docked children always keep their full natural size; only

@@ -3019,4 +3019,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>Windows hat die Anfrage nicht angenommen. Starte den PC selbst neu oder fahre ihn herunter.</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Danach</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Nichts tun</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Bei Bedarf neu starten</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Herunterfahren</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} Updates abgeschlossen</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Einige Updates sind fehlgeschlagen, deshalb bleibt der PC an.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Eine andere Aufgabe läuft noch, deshalb bleibt der PC an.</value>
+  </data>
 </root>

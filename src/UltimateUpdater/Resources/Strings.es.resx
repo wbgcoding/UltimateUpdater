@@ -3019,4 +3019,25 @@ Esto no se puede deshacer.</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>Windows no aceptó la solicitud. Reinicia o apaga el PC tú mismo.</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Al terminar</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>No hacer nada</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Reiniciar si hace falta</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} actualizaciones terminadas</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Algunas actualizaciones fallaron, así que el PC sigue encendido.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Otra tarea sigue en curso, así que el PC sigue encendido.</value>
+  </data>
 </root>

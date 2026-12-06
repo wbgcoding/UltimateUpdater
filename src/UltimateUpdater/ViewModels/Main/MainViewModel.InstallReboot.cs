@@ -89,6 +89,10 @@ public partial class MainViewModel
     {
         RebootRequestedBy = names;
 
+        // The "when done" choice owns the restart question for this run: its countdown replaces the dialog.
+        if (_afterRunOwnsReboot)
+            return;
+
         var mainWindowVisible = MainWindowVisibleOverride ?? (() => Application.Current?.MainWindow?.IsVisible == true);
         if (!mainWindowVisible())
         {

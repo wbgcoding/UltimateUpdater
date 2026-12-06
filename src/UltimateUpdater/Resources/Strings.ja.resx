@@ -3019,4 +3019,25 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>Windows が要求を受け付けませんでした。PC を自分で再起動またはシャットダウンしてください。</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>完了後</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>何もしない</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>必要なら再起動</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>シャットダウン</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} 件の更新が完了しました</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>一部の更新に失敗したため、PC はそのままです。</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>別の作業がまだ実行中のため、PC はそのままです。</value>
+  </data>
 </root>

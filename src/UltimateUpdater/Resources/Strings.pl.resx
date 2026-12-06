@@ -3019,4 +3019,25 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>System Windows nie przyjął żądania. Uruchom ponownie lub wyłącz komputer samodzielnie.</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Po zakończeniu</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Nic nie rób</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Uruchom ponownie w razie potrzeby</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>Zakończono aktualizacje: {0}</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Niektóre aktualizacje się nie powiodły, więc komputer pozostaje włączony.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Inne zadanie nadal trwa, więc komputer pozostaje włączony.</value>
+  </data>
 </root>

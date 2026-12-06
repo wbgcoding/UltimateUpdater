@@ -3019,4 +3019,25 @@ Continue with admin rights?</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>Windows did not accept the request. Restart or shut down the PC yourself.</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>When done</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Do nothing</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Restart if needed</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Shut down</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} updates finished</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Some updates failed, so the PC stays on.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Another task is still running, so the PC stays on.</value>
+  </data>
 </root>

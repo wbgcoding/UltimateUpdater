@@ -3019,4 +3019,25 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>Windows 未接受该请求。请自行重启或关闭电脑。</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>完成后</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>不执行任何操作</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>需要时重启</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>关机</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>已完成 {0} 个更新</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>部分更新失败，因此电脑保持开机。</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>另一项任务仍在运行，因此电脑保持开机。</value>
+  </data>
 </root>

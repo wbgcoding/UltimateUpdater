@@ -3019,4 +3019,25 @@ Continuare con privilegi di amministratore?</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>Windows non ha accettato la richiesta. Riavvia o spegni il PC da solo.</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Al termine</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Non fare nulla</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Riavvia se necessario</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Spegni</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} aggiornamenti completati</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Alcuni aggiornamenti non sono riusciti, quindi il PC resta acceso.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Un'altra attività è ancora in corso, quindi il PC resta acceso.</value>
+  </data>
 </root>

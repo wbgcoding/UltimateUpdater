@@ -3019,4 +3019,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>Windows nu a acceptat cererea. Repornește sau oprește singur PC-ul.</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>La final</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Nu face nimic</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Repornește dacă e nevoie</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Oprește</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} actualizări finalizate</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Unele actualizări au eșuat, deci PC-ul rămâne pornit.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>O altă sarcină încă rulează, deci PC-ul rămâne pornit.</value>
+  </data>
 </root>

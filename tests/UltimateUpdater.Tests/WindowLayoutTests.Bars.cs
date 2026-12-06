@@ -174,6 +174,41 @@ public partial class WindowLayoutTests
         return (window, (FrameworkElement)window.Content, viewModel);
     }
 
+    /// <summary>The "when done" choice sits in the install band, fully inside the window at the narrowest width, in every state of the combo's list, and drives the view model.</summary>
+    [Theory]
+    [InlineData("en", 1100)]
+    [InlineData("de", 860)]
+    public void Install_band_shows_the_when_done_choice(string language, int width)
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            ApplyTheme("light");
+            try
+            {
+                var (window, content, viewModel) = QueuePanelWindow(language);
+                AssertRendered(WpfHarness.RenderWindow(window, $"main-after-run-{language}", width, 700));
+
+                var combo = FindByName<ComboBox>(content, "AfterRunCombo");
+                Assert.NotNull(combo);
+                Assert.True(combo!.ActualWidth > 100 && combo.ActualHeight > 20, "the choice has no room");
+
+                var topLeft = combo.TransformToAncestor(content).Transform(new Point(0, 0));
+                Assert.True(topLeft.X >= 0 && topLeft.X + combo.ActualWidth <= width, $"the choice runs past the window at {width} px");
+
+                Assert.Equal(3, combo.Items.Count);
+                Assert.Equal(0, combo.SelectedIndex);
+                combo.SelectedIndex = 2;
+                Assert.Equal(AfterRunChoice.Shutdown, viewModel.AfterRunAction);
+
+                window.Close();
+            }
+            finally
+            {
+                ApplyTheme("dark");
+            }
+        });
+    }
+
     /// <summary>
     /// The queue panel lives on the strip's own surface: beside the header text, and in the gap between
     /// two row cards, the pixels are the strip's background, with no second panel, band or border.

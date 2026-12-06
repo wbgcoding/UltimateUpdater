@@ -3019,4 +3019,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="PowerActionFailed" xml:space="preserve">
     <value>Windows heeft het verzoek niet geaccepteerd. Herstart of sluit de pc zelf af.</value>
   </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Daarna</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Niets doen</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Herstarten indien nodig</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} updates voltooid</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Sommige updates zijn mislukt, dus de pc blijft aan.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Een andere taak loopt nog, dus de pc blijft aan.</value>
+  </data>
 </root>
