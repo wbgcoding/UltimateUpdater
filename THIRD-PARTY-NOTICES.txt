@@ -3354,7 +3354,31 @@ OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
 ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ==============================================================================
+System.Diagnostics.EventLog 11.0.0
+==============================================================================
+
+Licence: MIT
+Project: https://dot.net/
+Copyright: © Microsoft Corporation. All rights reserved.
+
+(The text of THIRD-PARTY-NOTICES.TXT is the same as one printed above.)
+
+This package comes from the .NET runtime repository and is licensed under the MIT licence. Its licence text is the .NET runtime licence printed in the first section of this file.
+
+==============================================================================
 System.Management 11.0.0
+==============================================================================
+
+Licence: MIT
+Project: https://dot.net/
+Copyright: © Microsoft Corporation. All rights reserved.
+
+(The text of THIRD-PARTY-NOTICES.TXT is the same as one printed above.)
+
+This package comes from the .NET runtime repository and is licensed under the MIT licence. Its licence text is the .NET runtime licence printed in the first section of this file.
+
+==============================================================================
+System.ServiceProcess.ServiceController 11.0.0
 ==============================================================================
 
 Licence: MIT

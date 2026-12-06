@@ -8,14 +8,15 @@ two `.csproj` files and change with routine dependency updates, so they are not 
 | CommunityToolkit.Mvvm | MIT |
 | Raffinert.FuzzySharp | MIT |
 | System.Management | MIT |
+| System.ServiceProcess.ServiceController | MIT |
 | WPF-UI | MIT |
 | coverlet.collector | MIT |
 | Microsoft.NET.Test.Sdk | MIT |
 | xunit | Apache-2.0 |
 | xunit.runner.visualstudio | Apache-2.0 |
 
-The first four are bundled in the executable, together with their own dependencies System.CodeDom and
-WPF-UI.Abstractions (both MIT) and the self-contained .NET runtime with WPF and Windows Forms (MIT). The
+The first five are bundled in the executable, together with their own dependencies System.CodeDom, System.Diagnostics.EventLog and
+WPF-UI.Abstractions (all MIT) and the self-contained .NET runtime with WPF and Windows Forms (MIT). The
 last four are test tools and do not ship.
 
 ## Licence texts that ship

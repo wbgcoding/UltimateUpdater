@@ -162,7 +162,7 @@ internal static class DriverBackupStaging
             // pre-create these two or swap one for a junction. Each is born protected, and one that already
             // exists must be a real directory that only an administrator could have created. CreateDirectory
             // accepts an existing folder silently, hence the owner check runs after it as well.
-            if (!EnsureAdminOnlyDirectory(appRoot, usersCanRead: true) || !EnsureAdminOnlyDirectory(backupsRoot, usersCanRead))
+            if (!Security.AdminOnlyDirectory.Ensure(appRoot, usersCanRead: true) || !Security.AdminOnlyDirectory.Ensure(backupsRoot, usersCanRead))
             {
                 logging.Error($"{label}: refusing to stage backups, a staging parent folder is a link or not owned by an administrator.");
                 return null;
@@ -348,7 +348,7 @@ internal static class DriverBackupStaging
     /// <summary>The one extra account a folder owner may be: this process' own token owner, but only under a
     /// redirected test root. Never on the real machine, where an elevated token's default owner may be an
     /// ordinary user account that could have pre-created the folder.</summary>
-    private static SecurityIdentifier? ExtraTrustedOwner() => ProductionRules ? null : TokenOwner();
+    internal static SecurityIdentifier? ExtraTrustedOwner() => ProductionRules ? null : TokenOwner();
 
     /// <summary>The owner a folder this code creates must have: Administrators (SYSTEM when the process runs as
     /// SYSTEM) on a real machine, this process' own token owner under a redirected test root.</summary>
@@ -371,31 +371,7 @@ internal static class DriverBackupStaging
         return security;
     }
 
-    /// <summary>Creates the directory with the admin-only protected ACL when it is missing, then demands that
-    /// what is there is a real directory (no reparse point) with a trusted owner.</summary>
-    private static bool EnsureAdminOnlyDirectory(string path, bool usersCanRead)
-    {
-        if (!PathExists(path))
-            ParentSecurity(usersCanRead).CreateDirectory(path);
-
-        try
-        {
-            var info = new DirectoryInfo(path);
-            if (!info.Exists || info.Attributes.HasFlag(FileAttributes.ReparsePoint) || info.LinkTarget is not null)
-                return false;
-
-            var security = info.GetAccessControl(AccessControlSections.Owner);
-            return security.GetOwner(typeof(SecurityIdentifier)) is SecurityIdentifier owner
-                && IsTrustedFolderOwner(owner, ExtraTrustedOwner());
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException
-                                       or ArgumentException or NotSupportedException or InvalidOperationException)
-        {
-            return false;
-        }
-    }
-
-    private static bool PathExists(string path)
+    internal static bool PathExists(string path)
     {
         try
         {

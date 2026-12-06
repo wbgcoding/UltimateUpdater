@@ -50,6 +50,10 @@ public partial class App : Application
         if (RunningAsWorker)
             return;
 
+        // The service runs as SYSTEM: the last-resort note goes to the temp folder, which a user can plant links in.
+        if (Services.BackgroundService.ServiceArguments.IsRequested(Environment.GetCommandLineArgs().Skip(1)))
+            return;
+
         // Installed first, before WPF loads its resources and before the real log exists: a crash this early writes one line to a place that always exists.
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
         {
@@ -163,6 +167,10 @@ public partial class App : Application
             return;
         }
 #endif
+
+        // The Windows service decides first of all: as SYSTEM it must not reach the log, the crash handlers or AppPaths.
+        if (await TryRunAsServiceAsync(e.Args))
+            return;
 
         // Decided before anything else: the worker must stay headless even when it crashes, otherwise
         // a dialog nobody can see would block its shutdown, and it must not open a log file, because
