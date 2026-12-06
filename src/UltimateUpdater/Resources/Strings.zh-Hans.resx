@@ -2995,4 +2995,22 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="StartupTaskComHandler" xml:space="preserve">
     <value>COM 处理程序</value>
   </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>Windows 依赖此服务，无法在这里停止或禁用它。</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>这是 Windows 或 Microsoft 的组件。</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>此条目可能支持某个硬件设备或其驱动程序。</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>此条目可能是安全软件的一部分。</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>此条目适用于此计算机上的所有用户。</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>找不到目标文件。</value>
+  </data>
 </root>

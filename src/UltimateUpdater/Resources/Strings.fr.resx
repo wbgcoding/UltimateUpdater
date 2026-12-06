@@ -2995,4 +2995,22 @@ Continuer avec les droits administrateur ?</value>
   <data name="StartupTaskComHandler" xml:space="preserve">
     <value>Gestionnaire COM</value>
   </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>Windows dépend de ce service. Vous ne pouvez ni l’arrêter ni le désactiver ici.</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>Ce composant appartient à Windows ou à Microsoft.</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>Cette entrée peut être utile au fonctionnement d’un périphérique ou de son pilote.</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>Cette entrée peut faire partie de votre logiciel de sécurité.</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>Cette entrée concerne tous les utilisateurs de cet ordinateur.</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>Le fichier cible est introuvable.</value>
+  </data>
 </root>

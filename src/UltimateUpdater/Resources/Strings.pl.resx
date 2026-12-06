@@ -2995,4 +2995,22 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="StartupTaskComHandler" xml:space="preserve">
     <value>Program obsługi COM</value>
   </data>
+  <data name="StartupRiskSystemCritical" xml:space="preserve">
+    <value>System Windows wymaga tej usługi. Nie można jej tutaj zatrzymać ani wyłączyć.</value>
+  </data>
+  <data name="StartupRiskMicrosoft" xml:space="preserve">
+    <value>To składnik systemu Windows lub oprogramowania firmy Microsoft.</value>
+  </data>
+  <data name="StartupRiskDriverHelper" xml:space="preserve">
+    <value>Ten wpis może wspomagać działanie urządzenia lub jego sterownika.</value>
+  </data>
+  <data name="StartupRiskSecurity" xml:space="preserve">
+    <value>Ten wpis może być częścią oprogramowania zabezpieczającego.</value>
+  </data>
+  <data name="StartupRiskMachineScope" xml:space="preserve">
+    <value>Ten wpis dotyczy wszystkich użytkowników tego komputera.</value>
+  </data>
+  <data name="StartupRiskBrokenTarget" xml:space="preserve">
+    <value>Nie znaleziono pliku docelowego.</value>
+  </data>
 </root>
