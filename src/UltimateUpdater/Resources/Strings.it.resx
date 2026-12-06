@@ -3214,4 +3214,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>Impossibile salvare il file.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Impostazioni di Windows, App</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Apre l'elenco delle app installate nelle Impostazioni di Windows; lì potrebbe essere possibile rimuovere questa.</value>
+  </data>
 </root>

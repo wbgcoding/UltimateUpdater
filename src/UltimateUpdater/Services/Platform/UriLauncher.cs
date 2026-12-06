@@ -26,12 +26,25 @@ public static class UriLauncher
     };
 
     /// <summary>
+    /// Whole URIs that are allowed although their scheme is not: a Windows Settings page the app points to. The
+    /// match is on the complete text (case-insensitive, trimmed), so no other page of the same scheme and no suffix
+    /// (<c>ms-settings:appsfeatures?x</c>) gets through; the scheme itself stays refused.
+    /// </summary>
+    private static readonly HashSet<string> AllowedExactUris = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "ms-settings:appsfeatures",     // UninstallerWindow: the installed apps list, for a row the app cannot remove itself
+    };
+
+    /// <summary>
     /// True when this URI may be handed to the shell. Public so a source can check a target read from a
     /// remote response at ingest time, rather than leaving it to the click.
     /// </summary>
     public static bool IsAllowedUri(string? target) =>
         !string.IsNullOrWhiteSpace(target)
-        && Uri.TryCreate(target.Trim(), UriKind.Absolute, out var uri)
+        && (AllowedExactUris.Contains(target.Trim()) || IsAllowedScheme(target.Trim()));
+
+    private static bool IsAllowedScheme(string target) =>
+        Uri.TryCreate(target, UriKind.Absolute, out var uri)
         && AllowedSchemes.Contains(uri.Scheme);
 
     /// <summary>

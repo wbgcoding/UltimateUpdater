@@ -3214,4 +3214,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>Het bestand kon niet worden opgeslagen.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Windows-instellingen, Apps</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Opent de lijst met geïnstalleerde apps in de Windows-instellingen; daar kan dit item misschien worden verwijderd.</value>
+  </data>
 </root>

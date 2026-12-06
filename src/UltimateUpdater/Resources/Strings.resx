@@ -3214,4 +3214,10 @@ Continue with admin rights?</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>The file could not be saved.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Windows Settings, Apps</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Open the list of installed apps in Windows Settings; it may remove this one.</value>
+  </data>
 </root>

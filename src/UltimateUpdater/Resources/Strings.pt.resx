@@ -3214,4 +3214,10 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>Não foi possível salvar o arquivo.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Configurações do Windows, Aplicativos</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Abre a lista de aplicativos instalados nas Configurações do Windows; talvez seja possível remover este item por lá.</value>
+  </data>
 </root>

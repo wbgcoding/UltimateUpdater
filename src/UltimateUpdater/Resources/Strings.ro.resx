@@ -3214,4 +3214,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>Fișierul nu a putut fi salvat.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Setări Windows, Aplicații</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Deschide lista aplicațiilor instalate în Setări Windows; poate că acolo se poate elimina această intrare.</value>
+  </data>
 </root>

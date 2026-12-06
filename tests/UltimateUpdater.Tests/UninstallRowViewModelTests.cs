@@ -113,4 +113,51 @@ public class UninstallRowViewModelTests
         row.SearchWebCommand.Execute(null);
         Assert.Equal([row.SearchWebUrl], calls.Launched);
     }
+
+    private static UninstallRowViewModel RowOf(UninstallEntryKind kind, bool selectable, Calls calls)
+    {
+        var entry = Entry() with { Kind = kind };
+        var plan = selectable
+            ? new UninstallPlan { Method = UninstallMethod.QuietString, Executable = @"C:\Program Files\X\u.exe" }
+            : new UninstallPlan { Method = UninstallMethod.Refused };
+        var listing = new UninstallListing(entry, plan, new UninstallRisk(CleanupRiskLevel.Safe, UninstallRiskReason.Ordinary, selectable));
+        var actions = new UninstallRowActions(new LoggingService(_ => { }));
+        actions.Launch = calls.Launched.Add;
+        return new UninstallRowViewModel(listing) { Actions = actions };
+    }
+
+    [Fact]
+    public void The_Windows_Apps_button_shows_only_on_a_locked_program_or_a_refused_row()
+    {
+        LocalizationService.Instance.Apply("en");
+        var calls = new Calls();
+
+        Assert.True(RowOf(UninstallEntryKind.Program, selectable: false, calls).ShowsOpenWindowsApps);
+        Assert.True(RowOf(UninstallEntryKind.StoreApp, selectable: false, calls).ShowsOpenWindowsApps);
+        Assert.False(RowOf(UninstallEntryKind.Program, selectable: true, calls).ShowsOpenWindowsApps);
+        Assert.False(RowOf(UninstallEntryKind.Driver, selectable: false, calls).ShowsOpenWindowsApps);
+        Assert.False(RowOf(UninstallEntryKind.WindowsUpdate, selectable: false, calls).ShowsOpenWindowsApps);
+        Assert.False(RowOf(UninstallEntryKind.Package, selectable: false, calls).ShowsOpenWindowsApps);
+
+        var refused = RowOf(UninstallEntryKind.Program, selectable: true, calls);
+        refused.State = UninstallRowState.Failed;
+        refused.Reason = "Something else went wrong.";
+        Assert.False(refused.ShowsOpenWindowsApps);
+        refused.Reason = LocalizationService.Instance["UninstallRefusedUntrusted"];
+        Assert.True(refused.ShowsOpenWindowsApps);
+        refused.Reason = LocalizationService.Instance["UninstallNotRemovable"];
+        Assert.True(refused.ShowsOpenWindowsApps);
+    }
+
+    [Fact]
+    public void The_Windows_Apps_button_opens_only_the_apps_page_of_Windows_Settings()
+    {
+        var calls = new Calls();
+        var row = RowOf(UninstallEntryKind.Program, selectable: false, calls);
+
+        row.OpenWindowsAppsCommand.Execute(null);
+
+        Assert.Equal(["ms-settings:appsfeatures"], calls.Launched);
+        Assert.True(UriLauncher.IsAllowedUri(calls.Launched[0]));
+    }
 }

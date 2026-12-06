@@ -3214,4 +3214,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>Nie udało się zapisać pliku.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Ustawienia systemu Windows, Aplikacje</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Otwiera listę zainstalowanych aplikacji w Ustawieniach systemu Windows; być może uda się tam usunąć ten wpis.</value>
+  </data>
 </root>

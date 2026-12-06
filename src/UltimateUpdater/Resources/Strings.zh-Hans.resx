@@ -3214,4 +3214,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>无法保存文件。</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Windows 设置:应用</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>在 Windows 设置中打开已安装应用列表;也许可以在那里卸载此项。</value>
+  </data>
 </root>

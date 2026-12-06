@@ -3214,4 +3214,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>Le fichier n'a pas pu être enregistré.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Paramètres Windows, Applications</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Ouvre la liste des applications installées dans les Paramètres Windows ; elle permet peut-être de supprimer celle-ci.</value>
+  </data>
 </root>

@@ -3214,4 +3214,10 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>No se pudo guardar el archivo.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Configuración de Windows, Aplicaciones</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Abre la lista de aplicaciones instaladas en la Configuración de Windows; allí quizá se pueda quitar esta.</value>
+  </data>
 </root>

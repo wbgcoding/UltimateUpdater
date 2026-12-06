@@ -3214,4 +3214,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>Die Datei ließ sich nicht speichern.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Windows-Einstellungen, Apps</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Öffnet die Liste der installierten Apps in den Windows-Einstellungen; dort lässt sich dieser Eintrag vielleicht entfernen.</value>
+  </data>
 </root>

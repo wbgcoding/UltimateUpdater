@@ -3214,4 +3214,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>Dosya kaydedilemedi.</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Windows Ayarları, Uygulamalar</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Windows Ayarları'nda yüklü uygulamalar listesini açar; bu uygulama orada kaldırılabilir.</value>
+  </data>
 </root>

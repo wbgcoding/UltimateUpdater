@@ -3214,4 +3214,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerListSaveFailed" xml:space="preserve">
     <value>ファイルを保存できませんでした。</value>
   </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Windows の設定、アプリ</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Windows の設定でインストール済みアプリの一覧を開きます。ここから削除できる場合があります。</value>
+  </data>
 </root>

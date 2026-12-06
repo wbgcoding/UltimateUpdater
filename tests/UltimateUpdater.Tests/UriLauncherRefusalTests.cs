@@ -28,6 +28,33 @@ public class UriLauncherRefusalTests
     }
 
     [Fact]
+    public void ms_settings_appsfeatures_is_allowed()
+    {
+        Assert.True(UriLauncher.IsAllowedUri("ms-settings:appsfeatures"));
+        Assert.True(UriLauncher.IsAllowedUri("  MS-Settings:AppsFeatures "));
+    }
+
+    [Theory]
+    [InlineData("ms-settings:windowsupdate")]
+    [InlineData("ms-settings:")]
+    [InlineData("ms-settings:network-wifi")]
+    public void Any_other_ms_settings_uri_is_refused(string target)
+    {
+        Assert.False(UriLauncher.IsAllowedUri(target));
+        Assert.False(UriLauncher.Launch(target, new LoggingService(_ => { })));
+    }
+
+    [Theory]
+    [InlineData("ms-settings:appsfeatures?x=1")]
+    [InlineData("ms-settings:appsfeatures-app")]
+    [InlineData("ms-settings:appsfeatures calc.exe")]
+    [InlineData("ms-settings:appsfeatures#frag")]
+    public void ms_settings_appsfeatures_with_a_suffix_is_refused(string target)
+    {
+        Assert.False(UriLauncher.IsAllowedUri(target));
+    }
+
+    [Fact]
     public void A_missing_absolute_path_is_refused_not_handed_to_the_shell()
     {
         var missing = Path.Combine(Path.GetTempPath(), "uu-no-such-" + Guid.NewGuid().ToString("N") + ".exe");

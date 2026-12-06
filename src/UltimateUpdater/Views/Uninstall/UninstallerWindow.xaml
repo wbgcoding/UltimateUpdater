@@ -229,9 +229,21 @@
                                            ToolTip="{Binding FolderPath}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                            Visibility="{Binding HasOrigin, Converter={StaticResource BoolToVisibility}}"/>
                                 <!-- Why a locked row cannot be removed, or the plan's note (an update Windows may refuse, an empty game folder). -->
-                                <TextBlock x:Name="InfoLine" Text="{Binding InfoText}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"
-                                           ToolTip="{Binding InfoText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                           Visibility="{Binding HasInfo, Converter={StaticResource BoolToVisibility}}"/>
+                                <Grid Margin="0,1,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="InfoLine" Grid.Column="0" Text="{Binding InfoText}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center" ToolTip="{Binding InfoText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                               Visibility="{Binding HasInfo, Converter={StaticResource BoolToVisibility}}"/>
+                                    <!-- Windows Settings may remove what this app cannot; the button only opens its list of installed apps. -->
+                                    <ui:Button x:Name="OpenWindowsAppsButton" Grid.Column="1" Appearance="Transparent" Padding="6,0" Margin="8,0,0,0" MinHeight="0" Height="22"
+                                               HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="12"
+                                               Command="{Binding OpenWindowsAppsCommand}" Content="{Binding OpenWindowsAppsText}"
+                                               ToolTip="{Binding OpenWindowsAppsTip}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                               Visibility="{Binding ShowsOpenWindowsApps, Converter={StaticResource BoolToVisibility}}"/>
+                                </Grid>
                                 <TextBlock Text="{Binding StateText}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"
                                            ToolTip="{Binding StateText}"
                                            Visibility="{Binding ShowsState, Converter={StaticResource BoolToVisibility}}">
