@@ -3425,4 +3425,16 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="DialogSave" xml:space="preserve">
     <value>Zapisz</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Wybór</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Szybkie sposoby zaznaczania i odznaczania obszarów.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Nie zaznaczaj niczego</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Wszystko oprócz ryzykownych</value>
+  </data>
 </root>

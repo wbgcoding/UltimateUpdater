@@ -3425,4 +3425,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="DialogSave" xml:space="preserve">
     <value>Kaydet</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Seçim</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Alanları hızlıca işaretlemek veya işaretini kaldırmak için.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Hiçbirini seçme</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Riskli olanlar dışında hepsi</value>
+  </data>
 </root>

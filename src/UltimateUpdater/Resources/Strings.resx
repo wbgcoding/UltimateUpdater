@@ -3425,4 +3425,16 @@ Continue with admin rights?</value>
   <data name="DialogSave" xml:space="preserve">
     <value>Save</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Quick ways to tick or untick areas.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Select none</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>All except risky</value>
+  </data>
 </root>

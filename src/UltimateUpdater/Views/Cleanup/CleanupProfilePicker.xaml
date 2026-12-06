@@ -78,6 +78,26 @@
             </ComboBox.ItemTemplate>
         </ComboBox>
 
+        <!-- Quick ticks that are not a profile: Standard again, nothing, everything but the red rows. Before the
+             save button, which comes and goes, so this one never moves. The menu takes the view model from the
+             button it opens on (a ContextMenu sits outside the visual tree). -->
+        <ui:DropDownButton x:Name="CleanupSelectMenuButton" Appearance="Secondary" Padding="10,5" MinHeight="32"
+                           Margin="8,0,0,8" VerticalAlignment="Center"
+                           Content="{Binding Loc[CleanupSelectMenu], Mode=OneWay}"
+                           ToolTip="{Binding Loc[CleanupSelectMenuTooltip], Mode=OneWay}"
+                           AutomationProperties.Name="{Binding Loc[CleanupSelectMenu], Mode=OneWay}">
+            <ui:DropDownButton.Flyout>
+                <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                    <MenuItem Header="{Binding Loc[CleanupProfileStandard], Mode=OneWay}"
+                              Command="{Binding RestoreDefaultSelectionCommand}"/>
+                    <MenuItem Header="{Binding Loc[CleanupSelectNone], Mode=OneWay}"
+                              Command="{Binding SelectNoneCommand}"/>
+                    <MenuItem Header="{Binding Loc[CleanupSelectAllExceptRisky], Mode=OneWay}"
+                              Command="{Binding SelectAllExceptRiskyCommand}"/>
+                </ContextMenu>
+            </ui:DropDownButton.Flyout>
+        </ui:DropDownButton>
+
         <ui:Button x:Name="CleanupProfileSaveButton" Appearance="Secondary" Padding="10,5" MinHeight="32"
                    Margin="8,0,0,8" VerticalAlignment="Center"
                    Content="{Binding Loc[CleanupProfileSave], Mode=OneWay}"

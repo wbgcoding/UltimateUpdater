@@ -3425,4 +3425,16 @@ Esto no se puede deshacer.</value>
   <data name="DialogSave" xml:space="preserve">
     <value>Guardar</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Selección</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Formas rápidas de marcar o desmarcar áreas.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>No seleccionar nada</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Todo excepto lo arriesgado</value>
+  </data>
 </root>

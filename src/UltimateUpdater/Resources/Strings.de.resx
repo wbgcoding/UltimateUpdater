@@ -3425,4 +3425,16 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="DialogSave" xml:space="preserve">
     <value>Speichern</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Auswahl</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Schnell Bereiche an- oder abhaken.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Nichts auswählen</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Alles außer Riskantem</value>
+  </data>
 </root>

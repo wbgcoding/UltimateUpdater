@@ -3425,4 +3425,16 @@ Continuer avec les droits administrateur ?</value>
   <data name="DialogSave" xml:space="preserve">
     <value>Enregistrer</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Sélection</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Des moyens rapides de cocher ou décocher des zones.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Ne rien sélectionner</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Tout sauf le risqué</value>
+  </data>
 </root>

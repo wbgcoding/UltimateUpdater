@@ -3425,4 +3425,16 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="DialogSave" xml:space="preserve">
     <value>保存</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>快速勾选或取消勾选区域。</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>全部不选</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>除高风险项外全选</value>
+  </data>
 </root>

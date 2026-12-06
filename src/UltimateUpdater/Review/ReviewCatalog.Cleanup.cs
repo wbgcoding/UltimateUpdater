@@ -43,6 +43,20 @@ internal static partial class ReviewCatalog
                     last.IsSelected = false;
             })));
 
+        // The selection menu next to the profile picker, open.
+        Add(list, "cleanup.selectmenu", CleanupArea, "Cleanup window with the selection menu open", s =>
+        {
+            ReviewScene? scene = null;
+            scene = CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                await ReviewPump.SettleAsync();
+                var button = ((CleanupWindow)scene!.Window).CleanupProfilePickerControl.CleanupSelectMenuButton;
+                OpenMenu(scene, "menu", button.Flyout as System.Windows.Controls.ContextMenu ?? throw new InvalidOperationException("The selection button has no menu."), button);
+            });
+            return Task.FromResult(scene);
+        });
+
         // A ticked Considered row and a ticked Risky row: the consequence line with its dot sits under their descriptions.
         Add(list, "cleanup.consequence", CleanupArea, "Cleanup window with the consequence line under ticked yellow and red rows", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>

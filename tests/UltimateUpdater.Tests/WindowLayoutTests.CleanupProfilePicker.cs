@@ -43,7 +43,7 @@ public partial class WindowLayoutTests
             var legend = FindByName<FrameworkElement>(content, "CleanupLegend")!;
 
             var rects = new List<(string Name, Rect Bounds)>();
-            foreach (var name in new[] { "CleanupProfileLabel", "CleanupProfileBox", "CleanupProfileSaveButton" })
+            foreach (var name in new[] { "CleanupProfileLabel", "CleanupProfileBox", "CleanupSelectMenuButton", "CleanupProfileSaveButton" })
             {
                 var element = FindByName<FrameworkElement>(content, name);
                 Assert.NotNull(element);
@@ -98,6 +98,43 @@ public partial class WindowLayoutTests
             Assert.NotEqual(Visibility.Visible, save.Visibility);
             var picker = FindByName<FrameworkElement>(content, "CleanupProfilePickerPanel")!;
             Assert.True(picker.Visibility == Visibility.Visible && picker.ActualWidth > 0, "the picker itself is on screen once the rows exist");
+        });
+    }
+
+    /// <summary>The selection menu next to the picker: three entries, each wired to a command of the window's view model and named in the current language.</summary>
+    [Fact]
+    public void Cleanup_select_menu_entries_are_bound_to_the_view_model()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply("de");
+
+            var logging = new LoggingService();
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
+            var viewModel = new CleanupViewModel(
+                new UltimateUpdater.Services.Cleanup.CleanupService(logging), logging, settings);
+            WpfHarness.WaitForCleanupCatalog(viewModel);
+
+            var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
+            var content = (FrameworkElement)window.Content;
+            WpfHarness.RenderWindow(window, "cleanup-select-menu", (int)window.MinWidth, 700);
+
+            // The render detaches the content from the window; give it its view model again, as the window did.
+            content.DataContext = viewModel;
+            var button = FindByName<Wpf.Ui.Controls.DropDownButton>(content, "CleanupSelectMenuButton")!;
+            var menu = Assert.IsType<ContextMenu>(button.Flyout);
+            menu.PlacementTarget = button;
+
+            var items = menu.Items.OfType<MenuItem>().ToList();
+            Assert.Equal(3, items.Count);
+            Assert.All(items, i =>
+            {
+                Assert.NotNull(i.Command);
+                Assert.False(string.IsNullOrWhiteSpace(i.Header as string));
+            });
+            Assert.Equal(LocalizationService.Instance["CleanupSelectNone"], items[1].Header);
+            Assert.Same(viewModel.SelectNoneCommand, items[1].Command);
+            Assert.Same(viewModel.SelectAllExceptRiskyCommand, items[2].Command);
         });
     }
 

@@ -267,6 +267,34 @@ public partial class CleanupViewModel
         UpdateSelectionModified();
     }
 
+    /// <summary>Unticks every row. Hand-picked lists inside a row keep their own entry ticks; they only count while their row is ticked.</summary>
+    [RelayCommand]
+    private void SelectNone()
+    {
+        foreach (var item in Items)
+            item.IsSelected = false;
+
+        RefreshTotals();
+    }
+
+    /// <summary>
+    /// Ticks every shown row that is not red, and unticks the others. Drive optimisation is never part of a select-all
+    /// (like the group header's checkbox), and a row
+    /// behind "show all areas" is not on screen, so it is not ticked either.
+    /// </summary>
+    [RelayCommand]
+    private void SelectAllExceptRisky()
+    {
+        foreach (var item in Items)
+        {
+            item.IsSelected = (item.Target.DefaultVisible || ShowAllCategories)
+                              && item.Target.RiskLevel != CleanupRiskLevel.Risky
+                              && item.Target.Kind != CleanupKind.Defragmentation;
+        }
+
+        RefreshTotals();
+    }
+
     /// <summary>Headline and warning of the second confirmation. The recycle wording is true only when every selected file deletion lands in the recycle bin; elevated targets, the recycle bin row and kinds that always delete permanently keep the permanent wording for the whole selection.</summary>
     public (string Headline, string Warning) BuildConfirmationTexts()
     {

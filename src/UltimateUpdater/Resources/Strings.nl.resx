@@ -3425,4 +3425,16 @@ Doorgaan met beheerdersrechten?</value>
   <data name="DialogSave" xml:space="preserve">
     <value>Opslaan</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Selectie</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Snelle manieren om onderdelen aan of uit te vinken.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Niets selecteren</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Alles behalve riskant</value>
+  </data>
 </root>

@@ -3425,4 +3425,16 @@ Continuare con privilegi di amministratore?</value>
   <data name="DialogSave" xml:space="preserve">
     <value>Salva</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Selezione</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Modi rapidi per selezionare o deselezionare le aree.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Deseleziona tutto</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Tutto tranne il rischioso</value>
+  </data>
 </root>

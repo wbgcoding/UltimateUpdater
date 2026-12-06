@@ -3425,4 +3425,16 @@ Continuați cu drepturi de administrator?</value>
   <data name="DialogSave" xml:space="preserve">
     <value>Salvează</value>
   </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Selecție</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Moduri rapide de a bifa sau debifa zonele.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Nu selecta nimic</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Tot, în afară de riscant</value>
+  </data>
 </root>
