@@ -147,6 +147,26 @@ public sealed class NotificationService
     }
 
     /// <summary>
+    /// Tells a tray user that a new app version is ready, once per version and only while the main window is hidden
+    /// (a visible window shows the banner anyway). The balloon only opens the window, where the banner offers the
+    /// update; nothing installs from here. Follows the same "notify when updates are found" switch as the update scan.
+    /// </summary>
+    public void NotifySelfUpdateAvailable(string version, bool mainWindowVisible)
+    {
+        var selfUpdate = _settings.Current.SelfUpdate;
+        if (mainWindowVisible
+            || !_settings.Current.Notify.OnFound
+            || string.Equals(selfUpdate.LastNotifiedVersion, version, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        var strings = LocalizationService.Instance;
+        Raise(strings["NotifySelfUpdateTitle"], string.Format(strings["NotifySelfUpdateBody"], version));
+
+        selfUpdate.LastNotifiedVersion = version;
+        _settings.SaveDeferred();
+    }
+
+    /// <summary>
     /// A batch that finished while the window was hidden to tray never opens the restart dialog
     /// (nobody is watching for it); the banner still shows once the window is reopened, and this balloon
     /// is the one thing that reaches the user right away. Reuses the same sentence the banner itself

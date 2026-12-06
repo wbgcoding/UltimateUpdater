@@ -84,6 +84,9 @@ public partial class MainViewModel
     /// <summary>Test seam for whether the main window is visible. A real <see cref="Window"/> against the shared test <see cref="Application"/> corrupts later tests' windows, so this is a plain probe.</summary>
     internal Func<bool>? MainWindowVisibleOverride { get; set; }
 
+    private bool IsMainWindowVisible() =>
+        (MainWindowVisibleOverride ?? (() => Application.Current?.MainWindow?.IsVisible == true))();
+
     /// <summary>Once per batch or solo activity, called only from <see cref="ReportRebootsFor"/>, never mid-batch, and never onto a window nobody can see: hidden to tray gets the banner plus one balloon, with no reminder option and no automatic restart. Internal so a test can call it without driving a batch through a mock source that cannot report <c>RebootRequired</c>.</summary>
     internal void ShowRebootDialogIfNeeded(IReadOnlyList<string> names)
     {
@@ -93,8 +96,7 @@ public partial class MainViewModel
         if (_afterRunOwnsReboot)
             return;
 
-        var mainWindowVisible = MainWindowVisibleOverride ?? (() => Application.Current?.MainWindow?.IsVisible == true);
-        if (!mainWindowVisible())
+        if (!IsMainWindowVisible())
         {
             _notifications.NotifyRebootNeeded(names.Count);
             return;

@@ -3175,4 +3175,10 @@ Continuar com direitos de administrador?</value>
   <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
     <value>Versão {0}</value>
   </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Nova versão do Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>A versão {0} está pronta. Abra a aplicação para a instalar.</value>
+  </data>
 </root>

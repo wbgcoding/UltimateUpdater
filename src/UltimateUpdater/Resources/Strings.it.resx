@@ -3175,4 +3175,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
     <value>Versione {0}</value>
   </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Nuova versione di Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>La versione {0} è pronta. Apri l'app per installarla.</value>
+  </data>
 </root>

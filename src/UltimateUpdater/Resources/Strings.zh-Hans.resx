@@ -3175,4 +3175,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
     <value>版本 {0}</value>
   </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Ultimate Updater 有新版本</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>版本 {0} 已就绪。打开应用即可安装。</value>
+  </data>
 </root>

@@ -3175,4 +3175,10 @@ Esto no se puede deshacer.</value>
   <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
     <value>Versión {0}</value>
   </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Nueva versión de Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>La versión {0} está lista. Abre la aplicación para instalarla.</value>
+  </data>
 </root>

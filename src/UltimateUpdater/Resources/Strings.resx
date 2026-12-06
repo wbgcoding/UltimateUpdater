@@ -3175,4 +3175,10 @@ Continue with admin rights?</value>
   <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
     <value>Version {0}</value>
   </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>New version of Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>Version {0} is ready. Open the app to install it.</value>
+  </data>
 </root>
