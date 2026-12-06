@@ -1976,12 +1976,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Interpretor Python: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Selecție implicită</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Selectează doar elementele sigure, aceleași care sunt bifate implicit.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Resturi ale instalărilor pip întrerupte</value>
   </data>
@@ -3394,5 +3388,41 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>și încă {0}</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Ce zone sunt bifate. Standard este alegerea sigură, Amănunțit adaugă repararea și optimizarea SSD.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Salvează selecția curentă</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>Salvează zonele bifate ca profil pe care îl poți alege din nou mai târziu.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Salvează selecția ca profil</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Numele profilului</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Introdu un nume.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Standard și Amănunțit sunt deja folosite. Alege alt nume.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Șterge acest profil</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>Ștergi profilul „{0}”?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Se șterge doar selecția salvată. Nimic nu se schimbă pe PC-ul tău.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Salvează</value>
   </data>
 </root>

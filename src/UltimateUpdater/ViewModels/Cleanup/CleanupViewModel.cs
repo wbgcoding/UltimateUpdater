@@ -139,6 +139,7 @@ public partial class CleanupViewModel : ObservableObject
                 SetElevationHints(show: !HasElevationAvailable());
 
                 MigrateLegacySelection(targets);
+                InitializeProfiles();
             }).Task;
         }
         catch (Exception ex)
@@ -154,7 +155,7 @@ public partial class CleanupViewModel : ObservableObject
         }
     }
 
-    /// <summary>Once per settings file: keeps a custom selection saved by an older version as a profile. Runs after the rows exist (they already restored it for this session) and never fails the catalogue: a problem here is logged and the migration simply tries again next time.</summary>
+    /// <summary>Once per settings file: keeps a custom selection saved by an older version as a profile. Runs after the rows exist and before the picker applies the last used profile (the migrated one), and never fails the catalogue: a problem here is logged and the migration simply tries again next time.</summary>
     private void MigrateLegacySelection(IReadOnlyList<CleanupTarget> targets)
     {
         try
@@ -182,16 +183,6 @@ public partial class CleanupViewModel : ObservableObject
 
         foreach (var item in built)
             item.RescanCommand = RescanItemCommand;
-
-        // Restore last session's checked state. Recycle bin and leftover-installs are excluded on purpose: their "off" default is a safety decision. An id with no saved entry keeps its DefaultEnabled.
-        foreach (var item in built)
-        {
-            if (item.Target.Kind is CleanupKind.RecycleBin or CleanupKind.LeftoverInstalls)
-                continue;
-
-            if (_settings.Current.CleanupSelection.TryGetValue(item.Target.Id, out var wasSelected))
-                item.IsSelected = wasSelected;
-        }
 
         // Fixed once and never rebuilt, in a stable order, so an Expander the user opened never resets while a scan fills in figures.
         var builtGroups = CleanupGroups.Order
@@ -280,6 +271,10 @@ public partial class CleanupViewModel : ObservableObject
 
         // The category names and the run-count sentence read localized text on every get; re-raising is enough.
         RaiseHistoryOverviewChanged();
+
+        // The built-in profiles are named in the current language.
+        if (ProfileOptions.Count > 0)
+            RebuildProfileOptions(SelectedProfile?.Id ?? CleanupProfileIds.Standard);
     }
 
     /// <summary>The dialog is closing, but closing cancels nothing. The elevated helper stays; it belongs to the app.</summary>
@@ -291,24 +286,7 @@ public partial class CleanupViewModel : ObservableObject
 
         // Deliberately not unsubscribed from the elevated helper here: a still-busy instance is reused for the next window, which would otherwise be deaf to the helper starting or stopping. WindowAttached() re-subscribes idempotently; only Discard() unsubscribes for good.
 
-        // Remember what is checked for next time. Recycle bin and leftover-installs are never written; see the matching skip in the constructor.
-        foreach (var item in Items)
-        {
-            if (item.Target.Kind is CleanupKind.RecycleBin or CleanupKind.LeftoverInstalls)
-                continue;
-
-            _settings.Current.CleanupSelection[item.Target.Id] = item.IsSelected;
-        }
-
-        try
-        {
-            _settings.Save();
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
-            or System.Text.Json.JsonException or ArgumentException)
-        {
-            _logging.Error("Failed to save settings.json", ex);
-        }
+        // What was ticked is not remembered: the picker's last used profile is what the next window opens with.
     }
 
     /// <summary>Ends a measuring pass for good; used when this view model is being replaced outright.</summary>

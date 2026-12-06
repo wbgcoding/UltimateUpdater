@@ -1976,12 +1976,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Python 解释器：{0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>默认选择</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>仅选择安全项，也就是默认勾选的那些项。</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>中断的 pip 安装残留</value>
   </data>
@@ -3394,5 +3388,41 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>以及另外 {0} 项</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>决定勾选哪些区域。“标准”是安全的选择，“彻底”会加入修复和 SSD 优化。</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>保存当前选择</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>将已勾选的区域保存为配置文件，以后可以再次选择。</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>将选择保存为配置文件</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>配置文件名称</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>请输入名称。</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>“标准”和“彻底”已被占用，请选择其他名称。</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>删除此配置文件</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>要删除配置文件“{0}”吗？</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>只会删除已保存的选择，你电脑上的内容不会有任何变化。</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>保存</value>
   </data>
 </root>

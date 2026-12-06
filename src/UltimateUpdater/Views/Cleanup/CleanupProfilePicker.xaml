@@ -1,0 +1,91 @@
+<UserControl x:Class="UltimateUpdater.Views.Cleanup.CleanupProfilePicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <!-- The profile picker of the cleanup window's toolbar row: which areas are ticked. Shown while the user
+         is choosing and the catalogue exists; otherwise hidden but not collapsed, so the toolbar row keeps its
+         height and the list below never moves between the faces. The save button appears only once the ticks
+         differ from the chosen profile; a user profile carries a small x (hover or keyboard focus on its row)
+         that deletes it after a question. DataContext is the CleanupViewModel, inherited from the window. -->
+    <StackPanel x:Name="CleanupProfilePickerPanel" Orientation="Horizontal" VerticalAlignment="Center">
+        <StackPanel.Style>
+            <Style TargetType="StackPanel">
+                <Setter Property="Visibility" Value="Hidden"/>
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding IsChoosing}" Value="True"/>
+                            <Condition Binding="{Binding IsCatalogLoading}" Value="False"/>
+                            <Condition Binding="{Binding CatalogLoadFailed}" Value="False"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+        </StackPanel.Style>
+
+        <TextBlock x:Name="CleanupProfileLabel" Text="{Binding Loc[CleanupProfileLabel], Mode=OneWay}" FontSize="12"
+                   VerticalAlignment="Center" Margin="0,0,8,8"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+        <ComboBox x:Name="CleanupProfileBox" MinWidth="170" MaxWidth="260" FontSize="12"
+                  VerticalAlignment="Center" Margin="0,0,0,8"
+                  ItemsSource="{Binding ProfileOptions}"
+                  SelectedItem="{Binding SelectedProfile, Mode=TwoWay}"
+                  ToolTip="{Binding Loc[CleanupProfileTooltip], Mode=OneWay}"
+                  AutomationProperties.Name="{Binding Loc[CleanupProfileLabel], Mode=OneWay}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <!-- Never on a built-in. Collapsed until the row it sits in is hovered or holds the keyboard
+                             focus; the closed box shows no ComboBoxItem ancestor, so the x never appears there. -->
+                        <ui:Button x:Name="DeleteProfileButton" Grid.Column="1" Appearance="Transparent"
+                                   Padding="4" MinHeight="0" MinWidth="0" Margin="8,-4,-6,-4"
+                                   VerticalAlignment="Center" Click="OnDeleteProfile"
+                                   ToolTip="{Binding DeleteTooltip, Mode=OneWay}"
+                                   AutomationProperties.Name="{Binding DeleteTooltip, Mode=OneWay}">
+                            <ui:SymbolIcon Symbol="Dismiss16" FontSize="12"/>
+                            <ui:Button.Style>
+                                <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsBuiltIn}" Value="False"/>
+                                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsBuiltIn}" Value="False"/>
+                                                <Condition Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:Button.Style>
+                        </ui:Button>
+                    </Grid>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <ui:Button x:Name="CleanupProfileSaveButton" Appearance="Secondary" Padding="10,5" MinHeight="32"
+                   Margin="8,0,0,8" VerticalAlignment="Center"
+                   Content="{Binding Loc[CleanupProfileSave], Mode=OneWay}"
+                   Command="{Binding SaveCurrentSelectionCommand}"
+                   ToolTip="{Binding Loc[CleanupProfileSaveTooltip], Mode=OneWay}"
+                   AutomationProperties.Name="{Binding Loc[CleanupProfileSave], Mode=OneWay}"
+                   Visibility="{Binding IsSelectionModified, Converter={StaticResource BoolToVisibility}}">
+            <ui:Button.Icon><ui:SymbolIcon Symbol="Save24" FontSize="16"/></ui:Button.Icon>
+        </ui:Button>
+    </StackPanel>
+</UserControl>

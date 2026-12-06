@@ -1976,12 +1976,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Python yorumlayıcısı: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Varsayılan seçim</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Yalnızca güvenli öğeleri, yani varsayılan olarak işaretli olanları seçer.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Kesintiye uğramış pip kurulumlarının kalıntıları</value>
   </data>
@@ -3394,5 +3388,41 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>ve {0} tane daha</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Hangi alanların işaretli olduğu. Standart güvenli seçimdir, Kapsamlı onarımı ve SSD iyileştirmesini ekler.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Geçerli seçimi kaydet</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>İşaretli alanları daha sonra yeniden seçebileceğiniz bir profil olarak kaydeder.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Seçimi profil olarak kaydet</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Profil adı</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Bir ad girin.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Standart ve Kapsamlı zaten kullanılıyor. Başka bir ad seçin.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Bu profili sil</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>"{0}" profili silinsin mi?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Yalnızca kayıtlı seçim silinir. Bilgisayarınızda hiçbir şey değişmez.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Kaydet</value>
   </data>
 </root>

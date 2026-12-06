@@ -1976,12 +1976,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Python インタープリター: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>既定の選択</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>安全な項目だけを選択します。既定でオンになっている項目と同じです。</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>中断された pip インストールの残骸</value>
   </data>
@@ -3394,5 +3388,41 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>ほか {0} 件</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>プロファイル</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>チェックされる項目を選びます。標準は安全な選択で、徹底は修復とSSDの最適化を加えます。</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>現在の選択を保存</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>チェックした項目をプロファイルとして保存し、後でもう一度選べるようにします。</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>選択をプロファイルとして保存</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>プロファイル名</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>名前を入力してください。</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>「標準」と「徹底」はすでに使われています。別の名前を選んでください。</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>このプロファイルを削除</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>プロファイル「{0}」を削除しますか？</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>削除されるのは保存した選択だけです。PC上のものは何も変わりません。</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>保存</value>
   </data>
 </root>

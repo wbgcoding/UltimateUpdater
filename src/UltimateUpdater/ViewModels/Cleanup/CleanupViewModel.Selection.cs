@@ -264,16 +264,7 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(FreeSpaceNowText));
         OnPropertyChanged(nameof(EmptyCountText));
         OnPropertyChanged(nameof(HasEmpty));
-    }
-
-    /// <summary>Resets every row to the state a fresh scan gives it (<see cref="CleanupTarget.DefaultEnabled"/>). A default-off target such as the recycle bin is never turned on by this.</summary>
-    [RelayCommand]
-    private void RestoreDefaultSelection()
-    {
-        foreach (var item in Items)
-            item.IsSelected = item.Target.DefaultEnabled;
-
-        RefreshTotals();
+        UpdateSelectionModified();
     }
 
     /// <summary>Headline and warning of the second confirmation. The recycle wording is true only when every selected file deletion lands in the recycle bin; elevated targets, the recycle bin row and kinds that always delete permanently keep the permanent wording for the whole selection.</summary>

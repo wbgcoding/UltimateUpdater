@@ -68,16 +68,6 @@
             </ui:Button>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <!-- Resets the ticks to exactly what a fresh scan would tick: the same rule
-                     CleanupItemViewModel's own construction already applies from Target.DefaultEnabled,
-                     reused here rather than duplicated. -->
-                <ui:Button x:Name="CleanupDefaultSelectionButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
-                           Margin="0,0,8,0" VerticalAlignment="Center"
-                           Content="{Binding Loc[CleanupDefaultSelection]}"
-                           Command="{Binding RestoreDefaultSelectionCommand}"
-                           ToolTip="{Binding Loc[CleanupDefaultSelectionTooltip]}"
-                           AutomationProperties.Name="{Binding Loc[CleanupDefaultSelection]}"
-                           Visibility="{Binding IsChoosing, Converter={StaticResource BoolToVisibility}}"/>
                 <ui:Button x:Name="CleanupHistoryButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
                            VerticalAlignment="Center" Click="OnShowHistory"
                            ToolTip="{Binding Loc[CleanupHistoryButton]}"
@@ -507,14 +497,16 @@
 
         <!-- The strip between the ring band and the list: what applies to the whole list. Auto columns on
              both sides with one star column between, so the controls keep their natural width and the free
-             space goes to the middle. Today only the right column is used: the dot legend, then the show-all
-             switch once something is hidden. -->
+             space goes to the middle. Left: the profile picker (which areas are ticked); right: the dot legend,
+             then the show-all switch once something is hidden. -->
         <Grid x:Name="CleanupToolbarRow" Grid.Row="3" Margin="24,0,24,0" Background="Transparent">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
+
+            <cleanup:CleanupProfilePicker x:Name="CleanupProfilePickerControl" Grid.Column="0"/>
 
             <!-- The escape hatch for whatever the DefaultVisible=false categories hide from the resting list.
                  Only shown once something is actually hidden, the same "nothing disappears silently" rule the

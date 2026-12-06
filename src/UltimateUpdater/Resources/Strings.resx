@@ -1976,12 +1976,6 @@ Continue with admin rights?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Python interpreter: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Default selection</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Select only the safe items, the same ones that are ticked by default.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Leftovers of interrupted pip installs</value>
   </data>
@@ -3394,5 +3388,41 @@ Continue with admin rights?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>and {0} more</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Which areas are ticked. Standard is the safe choice, Thorough adds repair and SSD optimisation.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Save current selection</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>Saves the ticked areas as a profile you can pick again later.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Save selection as profile</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Name of the profile</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Enter a name.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Standard and Thorough are taken. Choose another name.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Delete this profile</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>Delete the profile "{0}"?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Only the saved selection is deleted. Nothing on your PC changes.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Save</value>
   </data>
 </root>

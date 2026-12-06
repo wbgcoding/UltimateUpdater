@@ -1976,12 +1976,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Interpreter Pythona: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Domyślny wybór</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Zaznacz tylko bezpieczne elementy, czyli te, które są domyślnie zaznaczone.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Resztki przerwanych instalacji pip</value>
   </data>
@@ -3394,5 +3388,41 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>i {0} więcej</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Które obszary są zaznaczone. Standardowy to bezpieczny wybór, Dokładny dodaje naprawę i optymalizację SSD.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Zapisz bieżący wybór</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>Zapisuje zaznaczone obszary jako profil, który można później wybrać ponownie.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Zapisz wybór jako profil</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Nazwa profilu</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Wpisz nazwę.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Nazwy Standardowy i Dokładny są zajęte. Wybierz inną nazwę.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Usuń ten profil</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>Usunąć profil „{0}”?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Usuwany jest tylko zapisany wybór. Na komputerze nic się nie zmienia.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Zapisz</value>
   </data>
 </root>
