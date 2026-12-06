@@ -80,7 +80,7 @@ public class PanelSurfaceStyleTests
     [Fact]
     public void Settings_window_card_derives_from_the_shared_panel_surface_style()
     {
-        var style = LoadXaml("Views/Settings/SettingsWindow.xaml").Descendants(Presentation + "Style")
+        var style = LoadXaml("Views/Settings/SettingsStyles.xaml").Descendants(Presentation + "Style")
             .FirstOrDefault(s => Key(s) == "Card");
 
         Assert.NotNull(style);
