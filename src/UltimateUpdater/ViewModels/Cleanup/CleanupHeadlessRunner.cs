@@ -17,7 +17,7 @@ namespace UltimateUpdater.ViewModels.Cleanup;
 public sealed partial class CleanupHeadlessRunner(
     Func<CleanupViewModel> createViewModel, CleanupProfileStore profiles, LoggingService logging,
     CustomCleanupTaskStore tasks, CustomCleanupExecutor executor, CleanupHistoryService? history = null,
-    ElevatedHost? elevated = null)
+    ElevatedHost? elevated = null, Func<ElevatedHost>? dedicatedHost = null)
 {
     private readonly CleanupHistoryService _history = history ?? new CleanupHistoryService(logging);
 

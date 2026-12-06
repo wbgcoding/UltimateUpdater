@@ -173,6 +173,9 @@ public class CleanupHeadlessRunnerTests : IDisposable
         public required CustomCleanupTaskStore Tasks { get; init; }
         public int StartRequests => Volatile.Read(ref _startRequests);
 
+        /// <summary>The short-lived helper a custom task asks for; null makes the factory build a declining one.</summary>
+        public Func<ElevatedHost>? Dedicated { get; set; }
+
         private int _startRequests;
 
         public void CountStartRequest() => Interlocked.Increment(ref _startRequests);
@@ -219,8 +222,23 @@ public class CleanupHeadlessRunnerTests : IDisposable
             return viewModel;
         }
 
+        ElevatedHost Dedicated()
+        {
+            if (rig.Dedicated is { } custom)
+                return custom();
+
+            var fresh = new ElevatedHost(logging);
+            fresh.EnsureStartedOverrideForTest = _ =>
+            {
+                rig.CountStartRequest();
+                return Task.FromResult(false);
+            };
+            return fresh;
+        }
+
         rig.Runner = new CleanupHeadlessRunner(
-            Create, profiles, logging, tasks, new CustomCleanupExecutor(logging), new CleanupHistoryService(logging, historyPath), host);
+            Create, profiles, logging, tasks, new CustomCleanupExecutor(logging), new CleanupHistoryService(logging, historyPath), host,
+            dedicatedHost: Dedicated);
         return rig;
     }
 
@@ -613,8 +631,17 @@ public class CleanupHeadlessRunnerTests : IDisposable
         var (task, source) = SaveCustomTask(rig, "Admin task", files: 2, runElevated: true);
         var helper = new HelperStandIn();
         _cleanup.Add(helper);
-        helper.AttachTo(rig.Host);
-        rig.Host.EnsureStartedOverrideForTest = _ => Task.FromResult(true);
+        rig.Dedicated = () =>
+        {
+            var fresh = new ElevatedHost(rig.Logging);
+            helper.AttachTo(fresh);
+            fresh.EnsureStartedOverrideForTest = _ =>
+            {
+                rig.CountStartRequest();
+                return Task.FromResult(true);
+            };
+            return fresh;
+        };
 
         var report = await OnUi(() => rig.Runner.RunCustomTaskAsync(task.Id, CancellationToken.None, backgroundPriority: false))
             .WaitAsync(TimeSpan.FromSeconds(60));
@@ -632,6 +659,37 @@ public class CleanupHeadlessRunnerTests : IDisposable
         var entry = Assert.Single(new CleanupHistoryService(rig.Logging, rig.HistoryPath).Load());
         Assert.Equal("task:" + task.Id, entry.Origin);
         Assert.Equal(4096, entry.FreedBytes);
+    }
+
+    [Fact]
+    public async Task A_RunElevated_task_never_reuses_a_helper_that_is_already_running()
+    {
+        var rig = CreateRig();
+        var (task, _) = SaveCustomTask(rig, "Admin task", files: 2, runElevated: true);
+        var running = new HelperStandIn();
+        _cleanup.Add(running);
+        running.AttachTo(rig.Host);
+        rig.Host.EnsureStartedOverrideForTest = _ => Task.FromResult(true);
+        var own = new HelperStandIn();
+        _cleanup.Add(own);
+        rig.Dedicated = () =>
+        {
+            var fresh = new ElevatedHost(rig.Logging);
+            own.AttachTo(fresh);
+            fresh.EnsureStartedOverrideForTest = _ =>
+            {
+                rig.CountStartRequest();
+                return Task.FromResult(true);
+            };
+            return fresh;
+        };
+
+        await OnUi(() => rig.Runner.RunCustomTaskAsync(task.Id, CancellationToken.None, backgroundPriority: false))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        Assert.Empty(running.Commands);
+        Assert.Contains("cleanup-custom-task", own.Commands);
+        Assert.Equal(1, rig.StartRequests);
     }
 
     [Fact]

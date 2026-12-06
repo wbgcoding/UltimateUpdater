@@ -95,16 +95,21 @@ public sealed partial class CleanupHeadlessRunner
         : CleanupRunOutcome.Completed;
 
     /// <summary>
-    /// Sends the whole task to the elevated helper (one prompt when it is not running yet). The helper checks the
-    /// folders again and runs it; nothing is touched here. A prompt turned down, or a helper that does not start,
-    /// is <see cref="AdminDeclinedReasonKey"/> and nothing has been touched.
+    /// Sends the whole task to a helper of its own: a short-lived elevated process that this run starts, which
+    /// always raises the prompt and never borrows a helper that is already running (a task from the settings file
+    /// must not ride on consent given for something else). The helper checks the folders again and runs it;
+    /// nothing is touched here. A prompt turned down, or a helper that does not start, is
+    /// <see cref="AdminDeclinedReasonKey"/> and nothing has been touched.
     /// </summary>
     private async Task<CustomTaskRunResult> RunOnElevatedHostAsync(
         CustomCleanupTask task, CancellationToken cancellationToken, bool backgroundPriority)
     {
         var declined = new CustomTaskRunResult(0, 0, 0, 0, AdminDeclinedReasonKey);
+        // No host at all means this context has no way to elevate (the shared one is only the capability check).
         if (elevated is null)
             return declined;
+
+        await using var helper = dedicatedHost?.Invoke() ?? new ElevatedHost(logging);
 
         InstallProgressMessage? result = null;
         var sawLine = false;
@@ -136,7 +141,7 @@ public sealed partial class CleanupHeadlessRunner
             return true;
         }
 
-        var ok = await elevated.RunAsync(CustomTaskWorker.JobKind, task.Copy(), OnLine, cancellationToken,
+        var ok = await helper.RunAsync(CustomTaskWorker.JobKind, task.Copy(), OnLine, cancellationToken,
             exclusive: true, background: backgroundPriority);
         if (result is not null)
             return new(result.TaskFiles, result.TaskBytes, result.TaskSkippedFiles, result.TaskSkippedBytes, result.Error);
