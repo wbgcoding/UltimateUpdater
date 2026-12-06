@@ -1,3 +1,6 @@
+using CommunityToolkit.Mvvm.Input;
+using UltimateUpdater.Services.Uninstall;
+
 namespace UltimateUpdater.ViewModels.Uninstall;
 
 /// <summary>What the entry itself offers besides removal: changing it (its own setup window) and, for an MSI package, repairing it.</summary>
@@ -11,4 +14,25 @@ public sealed partial class UninstallRowViewModel
     /// there is no vendor-neutral repair flag for any other installer, and the app never guesses one.
     /// </summary>
     public bool HasRepairCommand => !string.IsNullOrEmpty(Entry.MsiProductCode) && !Entry.NoRepair;
+
+    /// <summary>Asked to start a change or repair of this row; set by the window's view model, which confirms and runs it.</summary>
+    internal Func<UninstallRowViewModel, UninstallMethod, Task>? ProgramActionRequested { get; set; }
+
+    /// <summary>The entry's change command passed the planner's checks (one real .exe, a trusted place, no script host), so it can be offered.</summary>
+    public bool HasChangePlan => HasModifyCommand && Actions?.PlanChange(Entry).IsRunnable == true;
+
+    /// <summary>The entry is an MSI package that can be repaired.</summary>
+    public bool HasRepairPlan => HasRepairCommand && Actions?.PlanRepair(Entry).IsRunnable == true;
+
+    public string RepairHeader => LocalizationService.Instance["UninstallerMenuRepair"];
+
+    public string ChangeHeader => LocalizationService.Instance["UninstallerMenuChange"];
+
+    [RelayCommand]
+    private Task RepairProgram() =>
+        HasRepairPlan ? ProgramActionRequested?.Invoke(this, UninstallMethod.Repair) ?? Task.CompletedTask : Task.CompletedTask;
+
+    [RelayCommand]
+    private Task ChangeProgram() =>
+        HasChangePlan ? ProgramActionRequested?.Invoke(this, UninstallMethod.Change) ?? Task.CompletedTask : Task.CompletedTask;
 }

@@ -3220,4 +3220,22 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Deschide lista aplicațiilor instalate în Setări Windows; poate că acolo se poate elimina această intrare.</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Reparare</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Modificare</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Reparare...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Modificare...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Deschizi fereastra proprie a programului pentru a modifica sau repara {0}? Nu se șterge nimic.</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} nu a putut fi pornit.</value>
+  </data>
 </root>

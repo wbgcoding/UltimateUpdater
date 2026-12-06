@@ -138,7 +138,7 @@
                       ToolTip="{Binding RowTooltip, Converter={StaticResource EmptyToNull}}"
                       ContextMenuOpening="OnRowMenuOpening">
                     <Grid.ContextMenu>
-                        <!-- Same themed card surface as the update table's row menu. Nothing in it runs a command. -->
+                        <!-- Same themed card surface as the update table's row menu. Only Repair and Change start a program, and only after a confirmation. -->
                         <ContextMenu Style="{StaticResource RowContextMenu}"
                                      DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                             <MenuItem Style="{StaticResource RowMenuItem}"
@@ -155,6 +155,14 @@
                             <MenuItem Style="{StaticResource RowMenuItem}"
                                       Header="{Binding SearchWebHeader}"
                                       Command="{Binding SearchWebCommand}"/>
+                            <MenuItem Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding RepairHeader}"
+                                      Command="{Binding RepairProgramCommand}"
+                                      Visibility="{Binding HasRepairPlan, Converter={StaticResource BoolToVisibility}}"/>
+                            <MenuItem Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding ChangeHeader}"
+                                      Command="{Binding ChangeProgramCommand}"
+                                      Visibility="{Binding HasChangePlan, Converter={StaticResource BoolToVisibility}}"/>
                         </ContextMenu>
                     </Grid.ContextMenu>
                     <!-- A ticked row is tinted with the accent, so the choice reads from across the list in both themes. -->
@@ -639,6 +647,13 @@
                            Content="{Binding Loc[UninstallerStop]}"
                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
                            IsEnabled="{Binding IsStopping, Converter={StaticResource InverseBool}}"/>
+                <!-- One ticked row that has its own repair or change window: the program's own setup, never a removal. -->
+                <ui:Button x:Name="RepairButton" Command="{Binding RepairSelectedCommand}" Appearance="Secondary" MinWidth="96" Margin="0,0,10,0"
+                           Content="{Binding Loc[UninstallerRepair]}"
+                           Visibility="{Binding ShowsRepairButton, Converter={StaticResource BoolToVisibility}}"/>
+                <ui:Button x:Name="ChangeButton" Command="{Binding ChangeSelectedCommand}" Appearance="Secondary" MinWidth="96" Margin="0,0,10,0"
+                           Content="{Binding Loc[UninstallerChange]}"
+                           Visibility="{Binding ShowsChangeButton, Converter={StaticResource BoolToVisibility}}"/>
                 <!-- While a run or its leftover step is pending the progress window is the place to go; the button brings it back. -->
                 <ui:Button x:Name="ShowProgressButton" Command="{Binding ShowProgressCommand}" Appearance="Secondary" MinWidth="168"
                            Content="{Binding Loc[UninstallerShowProgress]}"

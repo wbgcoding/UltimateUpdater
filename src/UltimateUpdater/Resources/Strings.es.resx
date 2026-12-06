@@ -3220,4 +3220,22 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Abre la lista de aplicaciones instaladas en la Configuración de Windows; allí quizá se pueda quitar esta.</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Reparar</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Cambiar</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Reparar...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Cambiar...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>¿Abrir la ventana propia del programa para cambiar o reparar {0}? No se elimina nada.</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>No se pudo iniciar {0}.</value>
+  </data>
 </root>

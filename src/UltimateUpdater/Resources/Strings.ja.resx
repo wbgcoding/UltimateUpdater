@@ -3220,4 +3220,22 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Windows の設定でインストール済みアプリの一覧を開きます。ここから削除できる場合があります。</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>修復</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>修復...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>変更...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>{0} を変更または修復するため、プログラム自身のウィンドウを開きますか? 何も削除されません。</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} を起動できませんでした。</value>
+  </data>
 </root>

@@ -3220,4 +3220,22 @@ Continue with admin rights?</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Open the list of installed apps in Windows Settings; it may remove this one.</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Repair</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Repair...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Change...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Open the program's own window to change or repair {0}? Nothing is removed.</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} could not be started.</value>
+  </data>
 </root>

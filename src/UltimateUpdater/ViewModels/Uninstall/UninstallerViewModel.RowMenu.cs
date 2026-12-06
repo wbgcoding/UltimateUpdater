@@ -11,5 +11,5 @@ public sealed partial class UninstallerViewModel
 
     /// <summary>A row of the table, wired to the selection rules and to the menu's hand-offs.</summary>
     private UninstallRowViewModel NewRow(UninstallListing listing) =>
-        new(listing, OnRowSelectionChanged) { Actions = RowActions };
+        new(listing, OnRowSelectionChanged) { Actions = RowActions, ProgramActionRequested = ChangeOrRepairAsync };
 }

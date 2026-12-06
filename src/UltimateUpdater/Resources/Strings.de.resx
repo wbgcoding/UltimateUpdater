@@ -3220,4 +3220,22 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Öffnet die Liste der installierten Apps in den Windows-Einstellungen; dort lässt sich dieser Eintrag vielleicht entfernen.</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Reparieren</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Ändern</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Reparieren...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Ändern...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Das eigene Fenster von {0} zum Ändern oder Reparieren öffnen? Es wird nichts entfernt.</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} ließ sich nicht starten.</value>
+  </data>
 </root>

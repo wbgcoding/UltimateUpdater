@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using UltimateUpdater.Services.Platform;
+using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.ViewModels.Uninstall;
 
@@ -14,6 +15,17 @@ internal sealed class UninstallRowActions(LoggingService logging)
     internal Action<string> Launch { get; set; } = target => UriLauncher.LaunchDetached(target, logging);
 
     internal Action<string> SetClipboardText { get; set; } = System.Windows.Clipboard.SetText;
+
+    /// <summary>The plan for changing a program through its own setup window (the entry's ModifyPath under the planner's checks).</summary>
+    internal Func<InstalledProgramEntry, UninstallPlan> PlanChange { get; set; } =
+        entry => UninstallPlanner.PlanChange(entry, new FileSystemUninstallProbe());
+
+    /// <summary>The plan for repairing an MSI package.</summary>
+    internal Func<InstalledProgramEntry, UninstallPlan> PlanRepair { get; set; } = UninstallPlanner.PlanRepair;
+
+    /// <summary>Starts a change or repair plan as the user; true when the program started. Never ends the program.</summary>
+    internal Func<UninstallPlan, CancellationToken, Task<bool>> RunChange { get; set; } =
+        (plan, token) => UninstallChangeLauncher.RunAsync(plan, logging, token);
 
     /// <summary>Puts <paramref name="text"/> on the clipboard; false when another program holds it open at that moment.</summary>
     internal bool TryCopy(string text)

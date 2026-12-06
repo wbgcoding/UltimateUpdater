@@ -3220,4 +3220,22 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Otwiera listę zainstalowanych aplikacji w Ustawieniach systemu Windows; być może uda się tam usunąć ten wpis.</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Napraw</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Zmień</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Napraw...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Zmień...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Otworzyć własne okno programu, aby zmienić lub naprawić {0}? Nic nie zostanie usunięte.</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>Nie udało się uruchomić {0}.</value>
+  </data>
 </root>

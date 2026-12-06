@@ -3220,4 +3220,22 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Opent de lijst met geïnstalleerde apps in de Windows-instellingen; daar kan dit item misschien worden verwijderd.</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Herstellen</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Wijzigen</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Herstellen...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Wijzigen...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Het eigen venster van het programma openen om {0} te wijzigen of te herstellen? Er wordt niets verwijderd.</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} kon niet worden gestart.</value>
+  </data>
 </root>

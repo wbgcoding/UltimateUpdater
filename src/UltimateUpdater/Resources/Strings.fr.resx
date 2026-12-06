@@ -3220,4 +3220,22 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Ouvre la liste des applications installées dans les Paramètres Windows ; elle permet peut-être de supprimer celle-ci.</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Réparer</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Réparer...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Modifier...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Ouvrir la fenêtre propre au programme pour modifier ou réparer {0} ? Rien n'est supprimé.</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} n'a pas pu être démarré.</value>
+  </data>
 </root>

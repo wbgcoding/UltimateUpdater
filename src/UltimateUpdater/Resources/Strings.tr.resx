@@ -3220,4 +3220,22 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Windows Ayarları'nda yüklü uygulamalar listesini açar; bu uygulama orada kaldırılabilir.</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Onar</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Onar...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Değiştir...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>{0} programını değiştirmek veya onarmak için programın kendi penceresi açılsın mı? Hiçbir şey kaldırılmaz.</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} başlatılamadı.</value>
+  </data>
 </root>

@@ -4,7 +4,7 @@ using UltimateUpdater.Services.Platform;
 
 namespace UltimateUpdater.ViewModels.Uninstall;
 
-/// <summary>The right-click menu of a row: open the folder, copy the name or the uninstall command, search the web. Nothing here runs a command.</summary>
+/// <summary>The right-click menu of a row: open the folder, copy the name or the uninstall command, search the web, repair or change the program. The text entries run no command; repair and change ask the window first.</summary>
 public sealed partial class UninstallRowViewModel
 {
     private const string SearchUrlPrefix = "https://duckduckgo.com/?q=";
@@ -37,7 +37,12 @@ public sealed partial class UninstallRowViewModel
     public string SearchWebHeader => LocalizationService.Instance["UninstallerMenuSearchWeb"];
 
     /// <summary>Re-reads what the menu offers when it opens: the folder may have appeared or gone since the row was read.</summary>
-    internal void RefreshMenuState() => OnPropertyChanged(nameof(HasFolder));
+    internal void RefreshMenuState()
+    {
+        OnPropertyChanged(nameof(HasFolder));
+        OnPropertyChanged(nameof(HasChangePlan));
+        OnPropertyChanged(nameof(HasRepairPlan));
+    }
 
     private void RefreshMenuText()
     {
@@ -45,6 +50,8 @@ public sealed partial class UninstallRowViewModel
         OnPropertyChanged(nameof(CopyNameHeader));
         OnPropertyChanged(nameof(CopyCommandHeader));
         OnPropertyChanged(nameof(SearchWebHeader));
+        OnPropertyChanged(nameof(RepairHeader));
+        OnPropertyChanged(nameof(ChangeHeader));
     }
 
     [RelayCommand]

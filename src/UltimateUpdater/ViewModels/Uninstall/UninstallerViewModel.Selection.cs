@@ -88,6 +88,8 @@ public sealed partial class UninstallerViewModel
         OnPropertyChanged(nameof(CanUninstall));
         OnPropertyChanged(nameof(ShowsWaitingForList));
         OnPropertyChanged(nameof(UninstallButtonText));
+        OnPropertyChanged(nameof(ShowsChangeButton));
+        OnPropertyChanged(nameof(ShowsRepairButton));
         OnPropertyChanged(nameof(HeaderCheckState));
         OnPropertyChanged(nameof(CanUseHeaderCheck));
         UninstallSelectedCommand.NotifyCanExecuteChanged();

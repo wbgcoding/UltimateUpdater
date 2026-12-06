@@ -63,8 +63,8 @@ public sealed partial class UninstallerViewModel
     [NotifyPropertyChangedFor(nameof(HasSummary), nameof(SummaryText))]
     private bool runFinished;
 
-    /// <summary>Anything is going on that the window must not be rebuilt over: the removals, the wrap-up after them, or the leftover scan or removal.</summary>
-    public bool IsBusy => IsRunning || IsFinishing || IsScanningLeftovers || IsRemovingLeftovers;
+    /// <summary>Anything is going on that the window must not be rebuilt over: the removals, the wrap-up after them, the leftover scan or removal, or a program's own change window.</summary>
+    public bool IsBusy => IsRunning || IsFinishing || IsScanningLeftovers || IsRemovingLeftovers || IsChanging;
 
     public bool HasLeftovers => LeftoverGroups.Count > 0;
 

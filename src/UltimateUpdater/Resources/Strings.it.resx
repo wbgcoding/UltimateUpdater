@@ -3220,4 +3220,22 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
     <value>Apre l'elenco delle app installate nelle Impostazioni di Windows; lì potrebbe essere possibile rimuovere questa.</value>
   </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Ripara</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Ripara...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Modifica...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Aprire la finestra del programma per modificare o riparare {0}? Non viene rimosso nulla.</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>Impossibile avviare {0}.</value>
+  </data>
 </root>
