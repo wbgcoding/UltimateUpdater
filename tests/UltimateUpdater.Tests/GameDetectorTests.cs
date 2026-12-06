@@ -98,6 +98,56 @@ public class GameDetectorTests
         Assert.Equal([@"C:\Program Files\WindowsApps\Microsoft.MSPhoenix_1.0.0.0_x64__8wekyb3d8bbwe\MicrosoftGame.config"], asked);
     }
 
+    // Samples measured on a PC with the Ubisoft, Riot and EA launchers.
+    private const string UbisoftExe = @"""C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher\UbisoftConnect.exe""";
+    private const string RiotExe = @"""C:\Riot Games\Riot Client\RiotClientServices.exe""";
+
+    [Fact]
+    public void A_ubisoft_game_outside_the_default_library_is_a_game() =>
+        Assert.True(IsGame(Program(
+            name: "Far Cry 5", key: "Uplay Install 5266", uninstall: UbisoftExe + " uplay://uninstall/5266", location: @"D:\Ubisoft\Far Cry 5")));
+
+    [Fact]
+    public void A_ubisoft_uninstall_command_alone_is_a_game() =>
+        Assert.True(IsGame(Program(uninstall: UbisoftExe + " uplay://uninstall/720")));
+
+    [Fact]
+    public void The_ubisoft_connect_launcher_key_is_no_game() =>
+        Assert.False(IsGame(Program(
+            name: "Ubisoft Connect", key: "Uplay", uninstall: @"""C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher\Uninstall.exe""",
+            location: @"C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher")));
+
+    [Theory]
+    [InlineData("Riot Game league_of_legends.live", "--uninstall-product=league_of_legends --uninstall-patchline=live")]
+    [InlineData("Riot Game valorant.live", "--uninstall-product=valorant --uninstall-patchline=live")]
+    public void A_riot_game_key_and_command_make_a_game(string key, string arguments)
+    {
+        Assert.True(IsGame(Program(key: key, uninstall: RiotExe + " " + arguments)));
+        Assert.True(IsGame(Program(uninstall: RiotExe + " " + arguments)));
+        Assert.True(IsGame(Program(key: key)));
+    }
+
+    [Theory]
+    [InlineData("Riot Game Riot_Client.KeystoneEx")]
+    [InlineData("riot game riot_client.live")]
+    public void The_riot_client_is_no_game_even_outside_a_riot_games_folder(string key) =>
+        Assert.False(IsGame(Program(
+            name: "Riot Client", key: key, uninstall: RiotExe + " --uninstall-product=Riot_Client --uninstall-patchline=KeystoneEx", location: @"E:\Launchers\Riot")));
+
+    [Fact]
+    public void An_ea_game_cleanup_command_is_a_game() =>
+        Assert.True(IsGame(Program(
+            name: "Dragon Age: Origins", uninstall: @"""C:\Program Files (x86)\Common Files\EAInstaller\Dragon Age Origins\Cleanup.exe"" uninstall_game")));
+
+    [Fact]
+    public void An_ea_installer_command_without_the_game_argument_is_no_game() =>
+        Assert.False(IsGame(Program(uninstall: @"""C:\Program Files (x86)\Common Files\EAInstaller\Dragon Age Origins\Cleanup.exe"" /silent")));
+
+    [Theory]
+    [InlineData("goggalaxy://openGameView/1207658930")]
+    [InlineData("amazon-games://uninstall/amzn1.adg.product.0001")]
+    public void A_gog_or_amazon_uninstall_command_is_a_game(string command) => Assert.True(IsGame(Program(uninstall: command)));
+
     [Fact]
     public void A_store_app_without_the_manifest_is_no_game() =>
         Assert.False(IsGame(Store(@"C:\Program Files\WindowsApps\Microsoft.WindowsCalculator_1.0.0.0_x64__8wekyb3d8bbwe"), _ => false));

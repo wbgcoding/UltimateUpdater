@@ -4,8 +4,8 @@ namespace UltimateUpdater.Services.Uninstall;
 
 /// <summary>
 /// Tells a game from other software by what the launchers leave behind, never by the name: a Steam uninstall key or
-/// command, an Epic or Battle.net uninstall command, a launcher's game folder, or the manifest of a Microsoft Store
-/// game. Reading only: nothing here removes or runs anything. The Windows game-config store is not used, it lists
+/// command, an Epic, Battle.net, Ubisoft, Riot, EA, GOG or Amazon launcher key or uninstall command, a launcher's game
+/// folder, or the manifest of a Microsoft Store game. The launchers themselves stay programs. Reading only: nothing here removes or runs anything. The Windows game-config store is not used, it lists
 /// ordinary tools that once ran fullscreen.
 /// </summary>
 public static class GameDetector
@@ -14,6 +14,16 @@ public static class GameDetector
     private const string SteamUninstallUri = "steam://uninstall/";
     private const string EpicUninstallUri = "com.epicgames.launcher://";
     private const string StoreGameManifest = "MicrosoftGame.config";
+    private const string UbisoftKeyPrefix = "Uplay Install ";
+    private const string UbisoftUninstallUri = "uplay://uninstall/";
+    private const string RiotKeyPrefix = "Riot Game ";
+    private const string RiotClientProduct = "Riot_Client";
+    private const string RiotServices = "RiotClientServices.exe";
+    private const string RiotProductArgument = "--uninstall-product=";
+    private const string EaInstallerFolder = @"\EAInstaller\";
+    private const string EaUninstallArgument = " uninstall_game";
+    private const string GogUri = "goggalaxy://";
+    private const string AmazonUninstallUri = "amazon-games://uninstall";
 
     private static readonly string[] BattleNetCommands = ["Battle.net Launcher.exe\" --uid=", "Battle.net.exe\" --uid="];
 
@@ -65,9 +75,41 @@ public static class GameDetector
         return result;
     }
 
-    private static bool HasLauncherKey(InstalledProgramEntry entry) =>
-        entry.Kind == UninstallEntryKind.Program
-        && UninstallEntryOrigin.KeyLeaf(entry.Key).StartsWith(SteamKeyPrefix, StringComparison.OrdinalIgnoreCase);
+    private static bool HasLauncherKey(InstalledProgramEntry entry)
+    {
+        if (entry.Kind != UninstallEntryKind.Program)
+            return false;
+
+        var leaf = UninstallEntryOrigin.KeyLeaf(entry.Key);
+        if (leaf.StartsWith(SteamKeyPrefix, StringComparison.OrdinalIgnoreCase)
+            || leaf.StartsWith(UbisoftKeyPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        // "Riot Game <product>.<patchline>": the Riot client itself is one of these keys, but no game.
+        return leaf.StartsWith(RiotKeyPrefix, StringComparison.OrdinalIgnoreCase)
+               && !IsRiotClient(leaf[RiotKeyPrefix.Length..].Split('.')[0]);
+    }
+
+    private static bool IsRiotClient(string product) =>
+        string.Equals(product.Trim(), RiotClientProduct, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>True for the Riot uninstall command of a game: "--uninstall-product=" of anything but the Riot client.</summary>
+    private static bool IsRiotGameCommand(string command)
+    {
+        if (!command.Contains(RiotServices, StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        var at = command.IndexOf(RiotProductArgument, StringComparison.OrdinalIgnoreCase);
+        if (at < 0)
+            return false;
+
+        var rest = command[(at + RiotProductArgument.Length)..];
+        var end = rest.IndexOfAny([' ', '"', '\t']);
+        var product = end < 0 ? rest : rest[..end];
+        return product.Length > 0 && !IsRiotClient(product);
+    }
 
     private static bool HasLauncherCommand(InstalledProgramEntry entry)
     {
@@ -77,6 +119,12 @@ public static class GameDetector
 
         return command.Contains(SteamUninstallUri, StringComparison.OrdinalIgnoreCase)
                || command.Contains(EpicUninstallUri, StringComparison.OrdinalIgnoreCase)
+               || command.Contains(UbisoftUninstallUri, StringComparison.OrdinalIgnoreCase)
+               || command.Contains(GogUri, StringComparison.OrdinalIgnoreCase)
+               || command.Contains(AmazonUninstallUri, StringComparison.OrdinalIgnoreCase)
+               || (command.Contains(EaInstallerFolder, StringComparison.OrdinalIgnoreCase)
+                   && command.Contains(EaUninstallArgument, StringComparison.OrdinalIgnoreCase))
+               || IsRiotGameCommand(command)
                || BattleNetCommands.Any(marker => command.Contains(marker, StringComparison.OrdinalIgnoreCase));
     }
 
