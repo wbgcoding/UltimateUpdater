@@ -237,9 +237,9 @@ public partial class SettingsViewModel : ObservableObject
             .ToList();
 
         var current = settings.Current;
-        scanIntervalMinutes = NearestScanInterval(current.Scan.IntervalMinutes);
+        scanIntervalMinutes = NearestScanInterval(ScheduleMinutes(current.Automation.ScanSchedule));
         scanOnStart = current.Scan.OnStart;
-        scanRespectMetered = current.Scan.RespectMetered;
+        scanRespectMetered = current.Automation.Conditions.RespectMetered;
         preselectCritical = current.Install.PreselectCritical;
         createRestorePoint = current.Install.CreateRestorePoint;
         uninstallBackup = current.Install.UninstallBackup;
@@ -268,11 +268,13 @@ public partial class SettingsViewModel : ObservableObject
         RebuildExcludedPaths();
     }
 
-    partial void OnScanIntervalMinutesChanged(int value) => Apply(s => s.Scan.IntervalMinutes = value);
+    partial void OnScanIntervalMinutesChanged(int value) => Apply(s => s.Automation.ScanSchedule = value <= 0
+        ? new AutomationSchedule { Kind = ScheduleKind.Off }
+        : new AutomationSchedule { Kind = ScheduleKind.Interval, IntervalHours = Math.Max(1, value / 60) });
 
     partial void OnScanOnStartChanged(bool value) => Apply(s => s.Scan.OnStart = value);
 
-    partial void OnScanRespectMeteredChanged(bool value) => Apply(s => s.Scan.RespectMetered = value);
+    partial void OnScanRespectMeteredChanged(bool value) => Apply(s => s.Automation.Conditions.RespectMetered = value);
 
     partial void OnPreselectCriticalChanged(bool value) => Apply(s => s.Install.PreselectCritical = value);
 
@@ -318,6 +320,16 @@ public partial class SettingsViewModel : ObservableObject
     internal int NearestRegistryBackupRetention(int count) =>
         RetentionCountOptions.FirstOrDefault(option => option.Count >= count)?.Count
         ?? RetentionCountOptions[^1].Count;
+
+    /// <summary>The combo's minutes for a stored scan schedule, until the schedule editor replaces the combo: Off is 0,
+    /// an interval its hours, daily and weekly their length, a sign-in schedule counts as daily.</summary>
+    internal static int ScheduleMinutes(AutomationSchedule schedule) => schedule.Kind switch
+    {
+        ScheduleKind.Off => 0,
+        ScheduleKind.Interval => schedule.IntervalHours * 60,
+        ScheduleKind.Weekly => 10080,
+        _ => 1440,
+    };
 
     /// <summary>The offered interval closest to the stored one. Off (0) is picked only for 0 itself or below: a stored 60 minutes means a scan was wanted and must not turn into "never".</summary>
     internal int NearestScanInterval(int minutes)
@@ -465,9 +477,9 @@ public partial class SettingsViewModel : ObservableObject
         var current = _settings.Current;
 
         // Through the generated properties, so theme, language and autostart really re-apply.
-        ScanIntervalMinutes = NearestScanInterval(current.Scan.IntervalMinutes);
+        ScanIntervalMinutes = NearestScanInterval(ScheduleMinutes(current.Automation.ScanSchedule));
         ScanOnStart = current.Scan.OnStart;
-        ScanRespectMetered = current.Scan.RespectMetered;
+        ScanRespectMetered = current.Automation.Conditions.RespectMetered;
         PreselectCritical = current.Install.PreselectCritical;
         CreateRestorePoint = current.Install.CreateRestorePoint;
         UninstallBackup = current.Install.UninstallBackup;

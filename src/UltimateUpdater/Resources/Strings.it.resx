@@ -615,11 +615,17 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Esci</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>{0} aggiornamenti disponibili</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>{0} {1} è disponibile</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>{0} aggiornamenti disponibili ({1} critici)</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>{0} {1} è disponibile (critico)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>{0} {1} e altri {2}</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>{0} {1} e altri {2} ({3} critici)</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>È disponibile una nuova versione</value>
@@ -795,12 +801,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>{0} critici</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>{0} aggiornamento disponibile</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>{0} aggiornamento disponibile ({1} critico)</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>Impossibile controllare questa fonte. Apri i dettagli per conoscere il motivo.</value>

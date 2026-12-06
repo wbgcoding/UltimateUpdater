@@ -72,12 +72,15 @@ public partial class MainViewModel
     private IEnumerable<UpdateRowViewModel> VisibleRows => UpdatesView.Cast<UpdateRowViewModel>();
 
     /// <summary>Counts what the table shows as updates: not ignored, not folded into another row, from a source that is switched on. The headline and the interval balloon both count through this so they never promise more than the table lists. Duplicates are folded by their own key rather than <see cref="_mergedAway"/>, which is built only from rows passing the view filters: with a filter on, a package offered by two sources would be counted twice.</summary>
-    private int VisibleUpdateCount(Func<UpdateRowViewModel, bool> counts) =>
+    private int VisibleUpdateCount(Func<UpdateRowViewModel, bool> counts) => VisibleUpdates(counts).Count;
+
+    /// <summary>The rows <see cref="VisibleUpdateCount"/> counts, one per package (the first of a duplicate group).</summary>
+    private List<UpdateRowViewModel> VisibleUpdates(Func<UpdateRowViewModel, bool> counts) =>
         NotIgnored
             .Where(u => IsSourceEnabled(u.Item.SourceId) && counts(u))
-            .Select(u => SourceRank.DuplicateKey(u.Item) ?? PackageKey(u.Item))
-            .Distinct(StringComparer.Ordinal)
-            .Count();
+            .GroupBy(u => SourceRank.DuplicateKey(u.Item) ?? PackageKey(u.Item), StringComparer.Ordinal)
+            .Select(group => group.First())
+            .ToList();
 
     /// <summary>True when at least one source that could have run is switched on and every such source ended in error: nothing was checked, and "up to date" would misreport a clean machine. Pills for absent tools and cancelled sources checked nothing either way and do not count.</summary>
     private bool EveryEnabledSourceFailed

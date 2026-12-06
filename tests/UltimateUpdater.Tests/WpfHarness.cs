@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using UltimateUpdater.Services.Automation;
 using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 
@@ -79,6 +80,7 @@ internal static class WpfHarness
         var directory = Path.Combine(RedirectedUserDataRoot, testName);
         Directory.CreateDirectory(directory);
         ScanResultCache.PathOverride = Path.Combine(directory, "last-scan.json");
+        AutomationStateStore.PathOverride = Path.Combine(directory, "automation-state.json");
         HistoryService.PathOverride = Path.Combine(directory, "history.jsonl");
     }
 

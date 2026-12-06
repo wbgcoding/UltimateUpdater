@@ -615,11 +615,17 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Salir</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>{0} actualizaciones disponibles</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>{0} {1} está disponible</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>{0} actualizaciones disponibles ({1} críticas)</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>{0} {1} está disponible (crítica)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>{0} {1} y {2} más</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>{0} {1} y {2} más ({3} críticas)</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>Hay una nueva versión disponible</value>
@@ -795,12 +801,6 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>{0} críticas</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>{0} actualización disponible</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>{0} actualización disponible ({1} crítica)</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>No se pudo comprobar esta fuente. Abre los detalles para conocer el motivo.</value>

@@ -9,6 +9,7 @@ using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Models;
+using UltimateUpdater.Services.Automation;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.ViewModels.Main;
@@ -22,6 +23,9 @@ public partial class MainViewModel
 
     /// <summary>Built with the view model, not on first use: the cache resolves its file path in its constructor, and a lazily built one would take whatever path is current at the first save, which happens asynchronously after the scan settles.</summary>
     private readonly ScanResultCache _scanResultCache;
+
+    /// <summary>Same reason as <see cref="_scanResultCache"/>: resolves its file when the view model is built.</summary>
+    private readonly AutomationStateStore _automationState;
 
 
     /// <summary>Rows on screen that still hold last session's cached data because nothing this scan reported has replaced them yet (see <see cref="LoadCachedScanIfFirstRunAsync"/>).</summary>
@@ -204,6 +208,9 @@ public partial class MainViewModel
         if (IsScanning || IsInstalling)
             return false;
 
+        // Everything the scan starts by itself runs below normal priority in efficiency mode; a scan the user clicks does not.
+        using var background = BackgroundScope.Enter();
+
         var generationBefore = _scanGeneration;
         await ScanAsync();
 
@@ -211,9 +218,10 @@ public partial class MainViewModel
         if (_scanCompletedCleanly && _scanGeneration == generationBefore + 1)
         {
             // Only what can really be installed, like the headline: Tier C rows (Store, launchers) exist whenever the client is present and would make the balloon announce updates every interval.
-            var found = VisibleUpdateCount(u => u.CanInstall);
-            var critical = VisibleUpdateCount(u => u.IsCritical && u.CanInstall);
-            _notifications.NotifyUpdatesFound(found, critical);
+            var rows = VisibleUpdates(u => u.CanInstall)
+                .Select(u => ($"{PackageKey(u.Item)}:{u.Item.AvailableVersion}", u.Name, u.Item.AvailableVersion, u.IsCritical))
+                .ToList();
+            _notifications.NotifyUpdatesFound(rows);
         }
 
         // Same cadence as the update scan, so a machine left running still learns about a new app version.
@@ -351,7 +359,13 @@ public partial class MainViewModel
 
             // File I/O, so off the UI thread; the snapshot is taken here first.
             var itemsToSave = Updates.Select(row => row.Item).ToList();
-            await Task.Run(() => _scanResultCache.Save(itemsToSave));
+            await Task.Run(() =>
+            {
+                _scanResultCache.Save(itemsToSave);
+
+                // A manual scan counts as "the last real scan" too, so an interval never restarts from an app start.
+                _automationState.SetLastRun("scan", DateTimeOffset.Now);
+            });
 
             // A key whose row left the table another way (installed and dropped, removed by a single-source rescan) is no longer cache-only; left in, it would keep the banner up.
             _cacheOnlyKeys.IntersectWith(_rowsByKey.Keys);

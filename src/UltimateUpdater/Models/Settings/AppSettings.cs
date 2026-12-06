@@ -1,14 +1,22 @@
+using System.Text.Json.Serialization;
+
 namespace UltimateUpdater.Models.Settings;
 
 /// <summary>settings.json root. schemaVersion gates future migrations.</summary>
 public sealed class AppSettings
 {
-    /// <summary>2: the main table's publisher column starts shown; profiles saved before that keep it hidden
-    /// (see SettingsService.MigrateSchema).</summary>
+    /// <summary>2: the main table's publisher column starts shown; profiles saved before that keep it hidden.
+    /// 3: the scan interval, AC and metered switches moved into <see cref="Automation"/> (see SettingsService.MigrateSchema).</summary>
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
 
-    public const int CurrentSchemaVersion = 2;
+    public const int CurrentSchemaVersion = 3;
     public ScanSettings Scan { get; set; } = new();
+
+    /// <summary>Schedules, conditions and plans of everything the app starts by itself.</summary>
+    public AutomationSettings Automation { get; set; } = new();
+
+    /// <summary>The startup manager's own state (other programs' autostart); <see cref="Autostart"/> is the app's own entry.</summary>
+    public StartupManagerSettings StartupManager { get; set; } = new();
 
     /// <summary>Source id → scanned or not. Absent means enabled, so a new source is on by default.</summary>
     public Dictionary<string, bool> Sources { get; set; } = new();
@@ -102,14 +110,21 @@ public sealed class AppSettings
 
 public sealed class ScanSettings
 {
-    public int IntervalMinutes { get; set; } = 1440;
     public bool OnStart { get; set; } = true;
-    public bool OnlyOnAc { get; set; }
 
-    /// <summary>An automatic scan skips itself while the active connection is metered (Fixed or
-    /// Variable cost); a scan the user starts by hand always runs regardless. Defaults on, since a
-    /// metered connection is the one this matters most for protecting by default.</summary>
-    public bool RespectMetered { get; set; } = true;
+    // Schema 2 files keep these three under "scan"; they are read once so MigrateSchema can move them to
+    // AutomationSettings and are never written again (null is skipped).
+    [JsonPropertyName("intervalMinutes")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? LegacyIntervalMinutes { get; set; }
+
+    [JsonPropertyName("onlyOnAc")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? LegacyOnlyOnAc { get; set; }
+
+    [JsonPropertyName("respectMetered")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? LegacyRespectMetered { get; set; }
 
     /// <summary>
     /// Caps how many sources scan at once (<see cref="ScanOrchestrator"/>'s gate). 1 to 16; the startup

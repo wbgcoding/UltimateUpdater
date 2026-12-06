@@ -347,7 +347,7 @@ public partial class MainViewModel
         if (!CleanupPrescanAllowed || !_settings.Current.CleanupPrescanAtStartup || _installQueue.IsMockSession)
             return;
 
-        if (!(OnAcPowerOverride ?? Services.Scan.PowerStatus.IsOnAcPower)())
+        if (!(OnAcPowerOverride ?? Services.Automation.PowerStatus.IsOnAcPower)())
             return;
 
         if (_cleanupViewModel is not null)

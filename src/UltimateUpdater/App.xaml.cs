@@ -3,6 +3,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
 using UltimateUpdater.Models.Settings;
+using UltimateUpdater.Services.Automation;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Sources;
 
@@ -21,7 +22,7 @@ public partial class App : Application
     private LoggingService? _logging;
     private SettingsService? _settings;
     private TrayIconService? _tray;
-    private ScanScheduler? _scheduler;
+    private AutomationScheduler? _scheduler;
     private ElevatedHost? _elevated;
     private BusySignal? _busySignal;
     private ExitRequestListener? _exitRequests;
@@ -359,15 +360,18 @@ public partial class App : Application
         notifications.NotificationRequested += (title, message) => _tray.ShowBalloon(title, message);
         mainViewModel.LanguageChanged += () => _tray.RefreshLocalization();
 
-        _scheduler = new ScanScheduler(
-            settings, logging, () => mainViewModel.RunScheduledScanAsync(), isOnline: NetworkAvailability.IsOnline);
-        _scheduler.Start();
-        mainViewModel.ScanCompleted += () => _scheduler.NotifyScanCompleted();
-
-        StartInstallerSignals(mainWindow, mainViewModel);
-
         // --tray: started by autostart, so come up in the background without stealing focus
         StartedInTray = e.Args.Contains(TrayArgument);
+
+        // What is due is decided by the stored last runs, so a restart never resets a schedule. A start in the tray
+        // lets the machine settle first: the first check waits for the startup delay.
+        _scheduler = new AutomationScheduler(
+            settings, logging, new AutomationStateStore(logging),
+            () => [new DelegateAutomationJob("scan", settings.Current.Automation.ScanSchedule, _ => mainViewModel.RunScheduledScanAsync())],
+            notifications, isOnline: NetworkAvailability.IsOnline);
+        _scheduler.Start(StartedInTray ? TimeSpan.FromMinutes(settings.Current.Automation.StartupDelayMinutes) : null);
+
+        StartInstallerSignals(mainWindow, mainViewModel);
 
         // So the installer can put this copy back after replacing it: started from
         // the tray, it comes back to the tray rather than throwing a window at the user.
@@ -399,7 +403,7 @@ public partial class App : Application
         if (settings.Current.Scan.OnStart)
         {
             _ = StartedInTray
-                ? Background.Run(mainViewModel.RunScheduledScanAsync(), logging, "tray start scan")
+                ? Background.Run(_scheduler.RunAtStartAsync("scan"), logging, "tray start scan")
                 : mainViewModel.ScanCommand.ExecuteAsync(null);
         }
 

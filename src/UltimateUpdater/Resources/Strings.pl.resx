@@ -615,11 +615,17 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Zakończ</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>Dostępne aktualizacje: {0}</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>Dostępne: {0} {1}</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>Dostępne aktualizacje: {0} (krytyczne: {1})</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>Dostępne: {0} {1} (krytyczne)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>Dostępne: {0} {1} i {2} więcej</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>Dostępne: {0} {1} i {2} więcej (krytyczne: {3})</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>Dostępna jest nowa wersja</value>
@@ -795,12 +801,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>krytyczne: {0}</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>Dostępna aktualizacja: {0}</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>Dostępna aktualizacja: {0} (krytyczne: {1})</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>Nie można było sprawdzić tego źródła. Otwórz szczegóły, aby poznać przyczynę.</value>

@@ -615,11 +615,17 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Ieșire</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>Actualizări disponibile: {0}</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>{0} {1} este disponibil</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>Actualizări disponibile: {0} (critice: {1})</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>{0} {1} este disponibil (critic)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>{0} {1} și încă {2}</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>{0} {1} și încă {2} (din care {3} critice)</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>Este disponibilă o versiune nouă</value>
@@ -795,12 +801,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>critice: {0}</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>{0} actualizare disponibilă</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>{0} actualizare disponibilă ({1} critică)</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>Această sursă nu a putut fi verificată. Deschideți detaliile pentru motiv.</value>

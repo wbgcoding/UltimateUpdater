@@ -23,6 +23,7 @@ public static class AppDataCleaner
     [
         "history.jsonl", "history.jsonl.1", "enrichment-cache.json", "cleanup-history.json",
         "last-scan.json", "last-scan.json.tmp", "restore-point.json", "pip-blocked.json",
+        "automation-state.json", "automation-state.json.tmp",
     ];
 
     /// <summary>The caches, the history and the logs. Returns true if anything could not be removed.</summary>
