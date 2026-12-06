@@ -268,6 +268,9 @@ public partial class UpdateRowViewModel
 
     public string CriticalLabel => LocalizationService.Instance["CriticalBadge"];
 
+    /// <summary>Tooltip and accessible name of the admin shield (<see cref="NeedsAdmin"/>).</summary>
+    public string NeedsAdminLabel => LocalizationService.Instance["InstallQueueNeedsAdminTooltip"];
+
     /// <summary>Toggles wording: ignore this version, or show an already-ignored one again.</summary>
     public string IgnoreHeader =>
         LocalizationService.Instance[IsIgnored ? "UnignoreButton" : "IgnoreButton"];
@@ -451,6 +454,7 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(InstallFailedTooltip));
         OnPropertyChanged(nameof(FailureLine));
         OnPropertyChanged(nameof(CriticalLabel));
+        OnPropertyChanged(nameof(NeedsAdminLabel));
         OnPropertyChanged(nameof(IgnoredBadgeLabel));
         OnPropertyChanged(nameof(RebootMarkerText));
         OnPropertyChanged(nameof(VersionUnchangedText));
@@ -470,6 +474,10 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(IgnoreHeader));
         OnPropertyChanged(nameof(IgnoreSimpleHeader));
         OnPropertyChanged(nameof(IgnoreAllHeader));
+        OnPropertyChanged(nameof(CopyMenuHeader));
+        OnPropertyChanged(nameof(CopyNameHeader));
+        OnPropertyChanged(nameof(CopyIdHeader));
+        OnPropertyChanged(nameof(CopyVersionChangeHeader));
         OnPropertyChanged(nameof(UnignoreHeader));
         OnPropertyChanged(nameof(SnoozeHeader));
         OnPropertyChanged(nameof(SnoozeOneDayHeader));

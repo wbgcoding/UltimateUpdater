@@ -3181,4 +3181,79 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>积极 (3 个月，200 MB 及以上)</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} 项需要管理员权限(仅提示一次)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 项需要管理员权限</value>
+  </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>勾选一段连续的行</value>
+  </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>清除搜索</value>
+  </data>
+  <data name="BulkActionsTooltip" xml:space="preserve">
+    <value>更多操作</value>
+  </data>
+  <data name="BulkIgnoreSelected" xml:space="preserve">
+    <value>忽略这些版本</value>
+  </data>
+  <data name="UndoIgnoredOne" xml:space="preserve">
+    <value>已忽略 {0} {1}。</value>
+  </data>
+  <data name="UndoIgnoredMany" xml:space="preserve">
+    <value>已忽略 {0} 个更新。</value>
+  </data>
+  <data name="UndoSnoozedOne" xml:space="preserve">
+    <value>已推迟 {0} {1}。</value>
+  </data>
+  <data name="UndoSnoozedMany" xml:space="preserve">
+    <value>已推迟 {0} 个更新。</value>
+  </data>
+  <data name="UndoButton" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="SelectMenuTooltip" xml:space="preserve">
+    <value>按规则选择</value>
+  </data>
+  <data name="SelectNoAdmin" xml:space="preserve">
+    <value>所有无需管理员确认的项</value>
+  </data>
+  <data name="SelectCriticalOnly" xml:space="preserve">
+    <value>仅关键更新</value>
+  </data>
+  <data name="SelectFromSource" xml:space="preserve">
+    <value>某一来源的全部</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="CopyMenu" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>包 ID</value>
+  </data>
+  <data name="CopyVersionChange" xml:space="preserve">
+    <value>名称和版本</value>
+  </data>
+  <data name="CopyRowFailed" xml:space="preserve">
+    <value>无法复制。可能有其他程序正在使用剪贴板。</value>
+  </data>
+  <data name="CopyListMain" xml:space="preserve">
+    <value>复制列表</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>另存为 CSV…</value>
+  </data>
+  <data name="ExportCsvDone" xml:space="preserve">
+    <value>已保存 {0} 行。</value>
+  </data>
+  <data name="ExportCsvFailed" xml:space="preserve">
+    <value>无法保存文件：{0}</value>
+  </data>
 </root>

@@ -211,6 +211,7 @@
                 <ui:TextBox x:Name="SearchBox" Width="260" Margin="0,0,16,4"
                             PlaceholderText="{Binding Loc[SearchPlaceholder]}"
                             Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged, Delay=180}"
+                            PreviewKeyDown="OnSearchPreviewKeyDown"
                             Icon="{ui:SymbolIcon Search24}"
                             ToolTip="{Binding Loc[SearchPlaceholder], Converter={StaticResource ShortcutTooltip}, ConverterParameter=SearchPlaceholder}"
                             AutomationProperties.Name="{Binding Loc[SearchPlaceholder]}"/>

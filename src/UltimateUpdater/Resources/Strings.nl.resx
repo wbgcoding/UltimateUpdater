@@ -3181,4 +3181,79 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>IJverig (3 maanden, vanaf 200 MB)</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} hebben beheerdersrechten nodig (één melding)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 heeft beheerdersrechten nodig</value>
+  </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Een reeks rijen aanvinken</value>
+  </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Zoekopdracht wissen</value>
+  </data>
+  <data name="BulkActionsTooltip" xml:space="preserve">
+    <value>Meer acties</value>
+  </data>
+  <data name="BulkIgnoreSelected" xml:space="preserve">
+    <value>Deze versies negeren</value>
+  </data>
+  <data name="UndoIgnoredOne" xml:space="preserve">
+    <value>{0} {1} genegeerd.</value>
+  </data>
+  <data name="UndoIgnoredMany" xml:space="preserve">
+    <value>{0} updates genegeerd.</value>
+  </data>
+  <data name="UndoSnoozedOne" xml:space="preserve">
+    <value>{0} {1} uitgesteld.</value>
+  </data>
+  <data name="UndoSnoozedMany" xml:space="preserve">
+    <value>{0} updates uitgesteld.</value>
+  </data>
+  <data name="UndoButton" xml:space="preserve">
+    <value>Ongedaan maken</value>
+  </data>
+  <data name="SelectMenuTooltip" xml:space="preserve">
+    <value>Selecteren op regel</value>
+  </data>
+  <data name="SelectNoAdmin" xml:space="preserve">
+    <value>Alles zonder beheerdersvraag</value>
+  </data>
+  <data name="SelectCriticalOnly" xml:space="preserve">
+    <value>Alleen kritieke</value>
+  </data>
+  <data name="SelectFromSource" xml:space="preserve">
+    <value>Alles van één bron</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>Geen</value>
+  </data>
+  <data name="CopyMenu" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Pakket-ID</value>
+  </data>
+  <data name="CopyVersionChange" xml:space="preserve">
+    <value>Naam en versies</value>
+  </data>
+  <data name="CopyRowFailed" xml:space="preserve">
+    <value>Kopiëren is niet gelukt. Mogelijk gebruikt een ander programma het klembord.</value>
+  </data>
+  <data name="CopyListMain" xml:space="preserve">
+    <value>Lijst kopiëren</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>Opslaan als CSV…</value>
+  </data>
+  <data name="ExportCsvDone" xml:space="preserve">
+    <value>{0} rijen opgeslagen.</value>
+  </data>
+  <data name="ExportCsvFailed" xml:space="preserve">
+    <value>Het bestand kon niet worden opgeslagen: {0}</value>
+  </data>
 </root>

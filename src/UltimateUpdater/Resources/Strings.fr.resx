@@ -3181,4 +3181,79 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>Zélé (3 mois, à partir de 200 Mo)</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} demandent des droits administrateur (une seule invite)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 demande des droits administrateur</value>
+  </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Cocher une plage de lignes</value>
+  </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="BulkActionsTooltip" xml:space="preserve">
+    <value>Plus d'actions</value>
+  </data>
+  <data name="BulkIgnoreSelected" xml:space="preserve">
+    <value>Ignorer ces versions</value>
+  </data>
+  <data name="UndoIgnoredOne" xml:space="preserve">
+    <value>{0} {1} ignoré.</value>
+  </data>
+  <data name="UndoIgnoredMany" xml:space="preserve">
+    <value>{0} mises à jour ignorées.</value>
+  </data>
+  <data name="UndoSnoozedOne" xml:space="preserve">
+    <value>{0} {1} reporté.</value>
+  </data>
+  <data name="UndoSnoozedMany" xml:space="preserve">
+    <value>{0} mises à jour reportées.</value>
+  </data>
+  <data name="UndoButton" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="SelectMenuTooltip" xml:space="preserve">
+    <value>Sélectionner par règle</value>
+  </data>
+  <data name="SelectNoAdmin" xml:space="preserve">
+    <value>Toutes sans demande d'administrateur</value>
+  </data>
+  <data name="SelectCriticalOnly" xml:space="preserve">
+    <value>Seulement les critiques</value>
+  </data>
+  <data name="SelectFromSource" xml:space="preserve">
+    <value>Toutes d'une source</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>Aucune</value>
+  </data>
+  <data name="CopyMenu" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>ID du paquet</value>
+  </data>
+  <data name="CopyVersionChange" xml:space="preserve">
+    <value>Nom et versions</value>
+  </data>
+  <data name="CopyRowFailed" xml:space="preserve">
+    <value>Copie impossible. Un autre programme utilise peut-être le presse-papiers.</value>
+  </data>
+  <data name="CopyListMain" xml:space="preserve">
+    <value>Copier la liste</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>Enregistrer en CSV…</value>
+  </data>
+  <data name="ExportCsvDone" xml:space="preserve">
+    <value>{0} lignes enregistrées.</value>
+  </data>
+  <data name="ExportCsvFailed" xml:space="preserve">
+    <value>Le fichier n'a pas pu être enregistré : {0}</value>
+  </data>
 </root>

@@ -304,6 +304,7 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
                     <!-- One line, then an ellipsis. Wrapping made a long name push the source
@@ -343,6 +344,15 @@
                         <TextBlock Text="{Binding SnoozedBadgeLabel}" FontSize="11" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                     </Border>
+                    <!-- The install will raise the admin prompt (the queue's own rule, NeedsAdmin).
+                         It sits after the name's badges, in the column that already trims, so no
+                         fixed lane has to give up width at the minimum window size. -->
+                    <ui:SymbolIcon x:Name="RowAdminShield" Grid.Column="4" Symbol="Shield16" FontSize="13" Margin="8,0,0,0"
+                                   VerticalAlignment="Center"
+                                   ToolTip="{Binding NeedsAdminLabel}"
+                                   AutomationProperties.Name="{Binding NeedsAdminLabel}"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                   Visibility="{Binding NeedsAdmin, Converter={StaticResource BoolToVisibility}}"/>
                 </Grid>
                 <!-- The source line ("Battle.net", "Rockstar Games", …) is dropped for
                      manual-open rows where it just repeats the name; the name then sits

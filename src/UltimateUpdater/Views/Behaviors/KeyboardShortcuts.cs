@@ -28,6 +28,7 @@ public static class KeyboardShortcuts
         new("HistoryButton", "Ctrl+H", Key.H, ModifierKeys.Control),
         new("SettingsButton", "Ctrl+,", Key.OemComma, ModifierKeys.Control),
         new("HelpTitle", "F1", Key.F1, ModifierKeys.None),
+        new("UndoButton", "Ctrl+Z", Key.Z, ModifierKeys.Control),
     ];
 
     /// <summary>One line of the help window's shortcut list: the keys as shown, and the localization key of what they do.</summary>
@@ -37,9 +38,11 @@ public static class KeyboardShortcuts
     public static readonly HelpLine[] TableRowKeys =
     [
         new("Space", "HelpKeyRowSpace"),
+        new("Shift+Click", "HelpKeyRowShiftClick"),
         new("Enter", "HelpKeyRowEnter"),
         new("Delete", "IgnoreButton"),
         new("Alt+Up / Alt+Down", "HelpKeyQueueReorder"),
+        new("Esc", "HelpKeySearchEscape"),
         new("Ctrl+C", "HelpKeyCopyPillError"),
     ];
 }

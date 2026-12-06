@@ -79,6 +79,12 @@ public partial class UpdateRowViewModel : ObservableObject
     /// <summary>Whether this row's install goes through the elevated worker (one shared UAC prompt for the admin batch).</summary>
     public bool NeedsElevation => InstallQueue.NeedsElevation(Item.SourceId);
 
+    /// <summary>Whether installing this row raises the admin prompt: the install queue's own rule for a plain
+    /// update, so the table's shield and the selection line never guess a second time. The item never changes
+    /// under a row, so it is read once.</summary>
+    public bool NeedsAdmin => _needsAdmin ??= InstallQueue.ItemNeedsElevation(Item, InstallAction.Install);
+    private bool? _needsAdmin;
+
     /// <summary>
     /// The ids of the other sources offering this exact same update, when the table has folded them into
     /// this row. The row's own source is the one that will actually run, and it is named first.

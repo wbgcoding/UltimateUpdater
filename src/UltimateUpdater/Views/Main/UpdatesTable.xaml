@@ -86,6 +86,17 @@
                 <MenuItem Style="{StaticResource RowMenuItem}"
                           Header="{Binding ResetPersistentFailureHeader}" Command="{Binding ResetPersistentFailureCommand}"
                           Visibility="{Binding ShowResetPersistentFailureEntry, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- Copy name, package id or "Name: old -> new" to the clipboard. -->
+                <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding CopyMenuHeader}">
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding CopyNameHeader}" Command="{Binding CopyNameCommand}"/>
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding CopyIdHeader}" Command="{Binding CopyIdCommand}"
+                              Visibility="{Binding CanCopyId, Converter={StaticResource BoolToVisibility}}"/>
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding CopyVersionChangeHeader}" Command="{Binding CopyVersionChangeCommand}"
+                              Visibility="{Binding CanCopyVersionChange, Converter={StaticResource BoolToVisibility}}"/>
+                </MenuItem>
             </ContextMenu>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -183,6 +194,28 @@
                           Command="{Binding SelectAllCommand}"
                           ToolTip="{Binding SelectAllTooltip, Converter={StaticResource ShortcutTooltip}, ConverterParameter=SelectAllButton}"
                           AutomationProperties.Name="{Binding SelectAllTooltip}"/>
+
+                <!-- Select by rule: a chevron right of the box, in the otherwise empty icon lane of the header.
+                     Opens its menu on click; the source submenu is filled from the rows on screen (code behind). -->
+                <ui:Button x:Name="SelectMenuButton" Grid.Column="1" Width="24" Height="24" Padding="0"
+                           HorizontalAlignment="Left" VerticalAlignment="Center" Appearance="Transparent"
+                           Click="OnSelectMenuClick"
+                           ToolTip="{Binding Loc[SelectMenuTooltip]}" AutomationProperties.Name="{Binding Loc[SelectMenuTooltip]}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="ChevronDown24" FontSize="12"/></ui:Button.Icon>
+                    <ui:Button.ContextMenu>
+                        <ContextMenu Style="{StaticResource RowContextMenu}" Placement="Bottom"
+                                     DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                            <MenuItem Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding Loc[SelectNoAdmin]}" Command="{Binding SelectNoAdminCommand}"/>
+                            <MenuItem Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding Loc[SelectCriticalOnly]}" Command="{Binding SelectCriticalOnlyCommand}"/>
+                            <MenuItem x:Name="SelectSourceMenu" Style="{StaticResource RowSubmenuItem}"
+                                      Header="{Binding Loc[SelectFromSource]}"/>
+                            <MenuItem Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding Loc[SelectNone]}" Command="{Binding SelectNoneCommand}"/>
+                        </ContextMenu>
+                    </ui:Button.ContextMenu>
+                </ui:Button>
 
                 <!-- Column titles: bigger (14, like the category headers) and vertically centred in the
                      header strip; date/size/version are centred to their own lane, name stays left. -->
@@ -321,6 +354,9 @@
                         <!-- Double-clicking a manual-open row (a store, a launcher) runs its Open
                              action, since those rows have no checkbox to act on. -->
                         <EventSetter Event="MouseDoubleClick" Handler="OnRowDoubleClick"/>
+                        <!-- A click on the row's body ticks it, Shift+click ticks a range (like the
+                             uninstaller). Double-click keeps its own action above. -->
+                        <EventSetter Event="MouseLeftButtonUp" Handler="OnRowMouseUp"/>
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="ListBoxItem">

@@ -77,6 +77,7 @@ public partial class MainViewModel
         if (row is null)
             return;
 
+        List<RowMarks>? before = null;
         if (IsIgnored(row.Item))
         {
             _settings.Current.Excludes.Remove(PackageKey(row.Item));
@@ -86,16 +87,8 @@ public partial class MainViewModel
         }
         else
         {
-            // A manual-open row (launcher, store, even Steam with build ids) has no per-version ignore and is ignored as a whole package; real update rows ignore the current version.
-            var wholePackage = string.IsNullOrEmpty(row.Item.AvailableVersion) || row.IsManualOnly;
-            var key = wholePackage ? PackageKey(row.Item) : VersionKey(row.Item);
-            if (!_settings.Current.Excludes.Contains(key))
-                _settings.Current.Excludes.Add(key);
-            row.IsIgnored = true;
-            row.IsIgnoredAllVersions = wholePackage;
-
-            // Ignore and Snooze are mutually exclusive, or a row could be marked both "never tell me" and "tell me on a date".
-            ClearSnooze(row);
+            before = CaptureMarks([row]);
+            MarkIgnored(row);
         }
 
         ReseatInVisible(row);
@@ -103,11 +96,31 @@ public partial class MainViewModel
         IgnoreMarksChanged?.Invoke();
         ApplyFilter();
         RefreshHeader();
+
+        if (before is not null)
+            ShowUndoFor(before, UndoIgnoredText([row]));
+    }
+
+    /// <summary>The in-memory half of ignoring one row (no persisting, no refresh), shared by <see cref="Ignore"/> and the bulk action.</summary>
+    private void MarkIgnored(UpdateRowViewModel row)
+    {
+        // A manual-open row (launcher, store, even Steam with build ids) has no per-version ignore and is ignored as a whole package; real update rows ignore the current version.
+        var wholePackage = string.IsNullOrEmpty(row.Item.AvailableVersion) || row.IsManualOnly;
+        var key = wholePackage ? PackageKey(row.Item) : VersionKey(row.Item);
+        if (!_settings.Current.Excludes.Contains(key))
+            _settings.Current.Excludes.Add(key);
+        row.IsIgnored = true;
+        row.IsIgnoredAllVersions = wholePackage;
+
+        // Ignore and Snooze are mutually exclusive, or a row could be marked both "never tell me" and "tell me on a date".
+        ClearSnooze(row);
     }
 
     /// <summary>Ignores every version of this package (the row menu's "Ignore all versions").</summary>
     void IRowActions.IgnoreAllVersions(UpdateRowViewModel row)
     {
+        var before = CaptureMarks([row]);
+
         // The package-wide key supersedes any single-version one.
         _settings.Current.Excludes.Remove(VersionKey(row.Item));
         var key = PackageKey(row.Item);
@@ -123,10 +136,25 @@ public partial class MainViewModel
         IgnoreMarksChanged?.Invoke();
         ApplyFilter();
         RefreshHeader();
+
+        ShowUndoFor(before, UndoIgnoredText([row]));
     }
 
     /// <summary>"Remind me later" for a fixed duration (day, week, month). Clears any Ignore on the row first: the two are mutually exclusive.</summary>
     void IRowActions.Snooze(UpdateRowViewModel row, string duration)
+    {
+        MarkSnoozed(row, duration);
+
+        // IsIgnored is a sort key and the view does not sort live: a row that was ignored (and parked among the ignored rows) goes back to its sorted place.
+        ReseatInVisible(row);
+        Persist();
+        IgnoreMarksChanged?.Invoke();
+        ApplyFilter();
+        RefreshHeader();
+    }
+
+    /// <summary>The in-memory half of snoozing one row (no persisting, no refresh), shared by the row menu and the bulk action.</summary>
+    private void MarkSnoozed(UpdateRowViewModel row, string duration)
     {
         _settings.Current.Excludes.Remove(PackageKey(row.Item));
         _settings.Current.Excludes.Remove(VersionKey(row.Item));
@@ -143,13 +171,6 @@ public partial class MainViewModel
         _settings.Current.Snoozed[key] = until;
         row.IsSnoozed = true;
         row.SnoozedUntil = until;
-
-        // IsIgnored is a sort key and the view does not sort live: a row that was ignored (and parked among the ignored rows) goes back to its sorted place.
-        ReseatInVisible(row);
-        Persist();
-        IgnoreMarksChanged?.Invoke();
-        ApplyFilter();
-        RefreshHeader();
     }
 
     /// <summary>"Show again now" clears a snooze early.</summary>

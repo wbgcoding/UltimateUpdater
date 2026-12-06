@@ -3181,4 +3181,79 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>Eifrig (3 Monate, ab 200 MB)</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} brauchen Admin-Rechte (eine Abfrage)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 braucht Admin-Rechte</value>
+  </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Mehrere Zeilen auf einmal anhaken</value>
+  </data>
+  <data name="HelpKeySearchEscape" xml:space="preserve">
+    <value>Suche leeren</value>
+  </data>
+  <data name="BulkActionsTooltip" xml:space="preserve">
+    <value>Weitere Aktionen</value>
+  </data>
+  <data name="BulkIgnoreSelected" xml:space="preserve">
+    <value>Diese Versionen ignorieren</value>
+  </data>
+  <data name="UndoIgnoredOne" xml:space="preserve">
+    <value>{0} {1} ignoriert.</value>
+  </data>
+  <data name="UndoIgnoredMany" xml:space="preserve">
+    <value>{0} Updates ignoriert.</value>
+  </data>
+  <data name="UndoSnoozedOne" xml:space="preserve">
+    <value>{0} {1} zurückgestellt.</value>
+  </data>
+  <data name="UndoSnoozedMany" xml:space="preserve">
+    <value>{0} Updates zurückgestellt.</value>
+  </data>
+  <data name="UndoButton" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="SelectMenuTooltip" xml:space="preserve">
+    <value>Nach Regel auswählen</value>
+  </data>
+  <data name="SelectNoAdmin" xml:space="preserve">
+    <value>Alle ohne Admin-Abfrage</value>
+  </data>
+  <data name="SelectCriticalOnly" xml:space="preserve">
+    <value>Nur kritische</value>
+  </data>
+  <data name="SelectFromSource" xml:space="preserve">
+    <value>Alle aus einer Quelle</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="CopyMenu" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="CopyName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Paket-ID</value>
+  </data>
+  <data name="CopyVersionChange" xml:space="preserve">
+    <value>Name und Versionen</value>
+  </data>
+  <data name="CopyRowFailed" xml:space="preserve">
+    <value>Kopieren nicht möglich. Möglicherweise nutzt ein anderes Programm die Zwischenablage.</value>
+  </data>
+  <data name="CopyListMain" xml:space="preserve">
+    <value>Liste kopieren</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>Als CSV speichern…</value>
+  </data>
+  <data name="ExportCsvDone" xml:space="preserve">
+    <value>{0} Zeilen gespeichert.</value>
+  </data>
+  <data name="ExportCsvFailed" xml:space="preserve">
+    <value>Die Datei konnte nicht gespeichert werden: {0}</value>
+  </data>
 </root>

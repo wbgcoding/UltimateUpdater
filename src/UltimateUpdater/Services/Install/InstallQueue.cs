@@ -332,19 +332,22 @@ public sealed partial class InstallQueue
     internal static string LaneKey(UpdateItem item) => LaneKey(item.SourceId, item.Id, item.Meta);
 
     /// <summary>
-    /// What this queue does with a source id, as opposed to what <see cref="NeedsElevation"/> says about the
-    /// id in the abstract. Identical outside a mock session; a mock session never elevates (see the
-    /// constructor's note on <c>isMockSession</c>). Every internal split goes through this; the bare static
-    /// check stays for callers with no session of their own (the admin badge, <c>InstallWorker</c>'s
-    /// allowlist, the row's elevation icon).
+    /// What this queue does with one item of a run of <paramref name="action"/>, as opposed to what
+    /// <see cref="NeedsElevation"/> says about a source id in the abstract. Identical outside a mock session; a
+    /// mock session never elevates (see the constructor's note on <c>isMockSession</c>). Every internal split
+    /// goes through this; the bare static check stays for callers with no session of their own (the admin
+    /// badge, <c>InstallWorker</c>'s allowlist, the row's elevation icon).
     /// </summary>
-    private bool RequiresElevation(string sourceId) => !_isMockSession && NeedsElevation(sourceId);
-
-    /// <summary>The same for one item of a run of <paramref name="action"/>. A fresh install into the USER
-    /// scope stays in this process: the elevated copy would use the administrator's profile (and winget
-    /// refuses a user-scope package to an administrator anyway).</summary>
     internal bool RequiresElevation(UpdateItem item, InstallAction action) =>
-        RequiresElevation(item.SourceId)
+        !_isMockSession && ItemNeedsElevation(item, action);
+
+    /// <summary>The queue's elevation rule for one item with no session in the way (a mock session never
+    /// elevates, the table's admin shield still shows what a real run would do). The one rule both the
+    /// split above and the shield read. A fresh install into the USER scope stays in this process: the elevated
+    /// copy would use the administrator's profile (and winget refuses a user-scope package to an administrator
+    /// anyway).</summary>
+    internal static bool ItemNeedsElevation(UpdateItem item, InstallAction action) =>
+        NeedsElevation(item.SourceId)
         && !(action == InstallAction.FreshInstall && item.InstallScope == InstallScopes.User);
 
     public async Task RunAsync(

@@ -180,6 +180,19 @@ public partial class MainWindow : FluentWindow
         return true;
     }
 
+    /// <summary>The footer's "..." button: opens its menu above the button (a Button has no click-opens-menu of its own).</summary>
+    private void OnBulkActionsClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { ContextMenu: { } menu } button)
+            return;
+
+        menu.PlacementTarget = button;
+        menu.IsOpen = true;
+    }
+
+    /// <summary>Hands the keyboard focus to the table's list (Esc in an empty search box); false when nothing could take it.</summary>
+    internal bool TryFocusTable() => Table.UpdatesListBox.Focus();
+
     /// <summary>Keeps the install band's hand-drawn fill in step with the view model, gliding on a live change; a plain XAML Binding on Value would fight the animation, so the bar has none.</summary>
     private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {

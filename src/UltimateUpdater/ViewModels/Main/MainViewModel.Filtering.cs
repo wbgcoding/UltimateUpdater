@@ -467,6 +467,12 @@ public partial class MainViewModel
             _selectionSummary = totalBytes > 0
                 ? baseText + string.Format(Loc["SelectionSummarySizeSuffix"], ByteSize.Format(totalBytes))
                 : baseText;
+
+            var adminCount = selectedInstallable.Count(u => u.NeedsAdmin);
+            if (adminCount > 0)
+                _selectionSummary += " · " + (adminCount == 1
+                    ? Loc["SelectionSummaryAdminOne"]
+                    : string.Format(Loc["SelectionSummaryAdmin"], adminCount));
         }
 
         OnPropertyChanged(nameof(CanInstallSelected));
