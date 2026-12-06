@@ -3127,6 +3127,36 @@ Continuare con privilegi di amministratore?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Salva diagnostica</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>Salva diagnostica</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>Questo è tutto ciò che conterrà il file. Resta sul tuo PC finché non lo invii tu stesso. Il tuo nome utente è sostituito in ogni percorso.</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>Fonti</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>Salva come zip</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Salvato: {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>Apri cartella</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>Impossibile salvare il file: {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Guida (F1)</value>
   </data>

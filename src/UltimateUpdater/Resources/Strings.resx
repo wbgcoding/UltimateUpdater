@@ -3127,6 +3127,36 @@ Continue with admin rights?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Save diagnostics</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>Save diagnostics</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>This is everything the file will contain. It stays on your PC until you send it yourself. Your user name is replaced in every path.</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>Save as zip</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Saved: {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>The file could not be saved: {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Help (F1)</value>
   </data>

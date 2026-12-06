@@ -131,6 +131,8 @@ public partial class MainViewModel : ObservableObject, IRowActions
 
         _scanOrchestrator.ItemFound += OnItemFound;
         _scanOrchestrator.ProviderStatusChanged += OnProviderStatusChanged;
+        // The diagnostics package states what the last scan found per source; it reads the live statuses through this.
+        DiagnosticsBundle.ScanStatuses = () => [.. _liveStatuses.Values];
         _installQueue.StatusChanged += OnInstallStatusChanged;
         _installQueue.SecondAttemptStarted += OnSecondAttemptStarted;
 

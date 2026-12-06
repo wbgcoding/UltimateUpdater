@@ -128,6 +128,18 @@ internal static partial class ReviewCatalog
         Add(list, "dialog.help-uninstaller", DialogArea, "Help with the uninstaller's shortcuts first", s =>
             Task.FromResult(new ReviewScene { Window = new HelpWindow(new HelpViewModel(HelpTopic.Uninstaller, new LoggingService())) }));
 
+        Add(list, "dialog.diagnostics", DialogArea, "Diagnostics preview with its four tabs (mock content, nothing is read from this PC)", s =>
+        {
+            DiagnosticsPart[] parts =
+            [
+                new(DiagnosticsBundle.SystemFileName, "App version: 1.0.0\r\nInstall kind: installed\r\nData folder: default\r\nWindows: 10.0.26100\r\nArchitecture: X64\r\nLanguage: en\r\nTheme: dark\r\nEnabled sources: 3 of 3\r\n"),
+                new(DiagnosticsBundle.SourcesFileName, "winget: enabled, last scan ok, 12 rows, 4.2 s\r\nscoop: enabled, last scan failed, 0 rows\r\n    scoop could not read its bucket list\r\nnpm: enabled, last scan absent, 0 rows\r\n"),
+                new(DiagnosticsBundle.SettingsFileName, "{\r\n  \"ui\": {\r\n    \"theme\": \"dark\"\r\n  },\r\n  \"cleanupPermanentlyExcludedPaths\": [\r\n    \"%USERPROFILE%\\\\Documents\\\\keep\"\r\n  ]\r\n}\r\n"),
+                new(DiagnosticsBundle.LogFileName, string.Join("\r\n", Enumerable.Range(1, 60).Select(i => $"2026-12-06 10:00:{i % 60:00} I mock log line {i}")) + "\r\n"),
+            ];
+            return Task.FromResult(new ReviewScene { Window = new DiagnosticsPreviewWindow(new DiagnosticsPreviewViewModel(parts, s.Logging)) });
+        });
+
         Add(list, "dialog.history.empty", DialogArea, "Update history with no entries", s =>
         {
             var viewModel = new HistoryViewModel(s.NewHistory(), null, null, s.NewSettings(), null);

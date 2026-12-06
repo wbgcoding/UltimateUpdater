@@ -3127,6 +3127,36 @@ Esto no se puede deshacer.</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Guardar diagnóstico</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>Guardar diagnóstico</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>Esto es todo lo que contendrá el archivo. Se queda en tu PC hasta que lo envíes tú. Tu nombre de usuario se sustituye en cada ruta.</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>Fuentes</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>Guardar como zip</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Guardado: {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el archivo: {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Ayuda (F1)</value>
   </data>

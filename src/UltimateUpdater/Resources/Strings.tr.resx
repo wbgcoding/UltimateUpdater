@@ -3127,6 +3127,36 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Tanılamayı kaydet</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>Tanılamayı kaydet</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>Dosyanın içereceği her şey bu. Sen kendin gönderene kadar bilgisayarında kalır. Kullanıcı adın her yolda değiştirilir.</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>Kaynaklar</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>Günlük</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>Zip olarak kaydet</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Kaydedildi: {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>Klasörü aç</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>Dosya kaydedilemedi: {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Yardım (F1)</value>
   </data>
