@@ -659,12 +659,12 @@
                     </ui:Button>
                     <!-- a failed row can be retried -->
                     <ui:Button Style="{StaticResource RowOutlineButton}" Margin="6,0,0,0" Padding="10,3" FontSize="12" Appearance="Secondary"
-                               Content="{Binding RetryHeader}" Command="{Binding RetryCommand}"
+                               Content="{Binding TryAgainHeader}" Command="{Binding RetryCommand}"
                                Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
                     <!-- a row that needs manual work gets the same retry, clearing the flag first -->
                     <ui:Button Style="{StaticResource RowOutlineButton}" Margin="6,0,0,0" Padding="10,3" FontSize="12" Appearance="Secondary"
                                AutomationProperties.AutomationId="RowResetAndRetry"
-                               Content="{Binding RetryHeader}" Command="{Binding ResetAndRetryCommand}"
+                               Content="{Binding TryAgainHeader}" Command="{Binding ResetAndRetryCommand}"
                                Visibility="{Binding ShowResetAndRetryButton, Converter={StaticResource BoolToVisibility}}"/>
                 </DockPanel>
 

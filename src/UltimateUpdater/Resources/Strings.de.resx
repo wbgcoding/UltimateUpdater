@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Zurückgestellt bis {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Wiederholen</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Scheitert immer wieder ({0})</value>
   </data>
@@ -836,7 +833,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Meldung des Werkzeugs</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Interaktiv erneut versuchen über das Rechtsklickmenü der Zeile</value>
+    <value>Erneut versuchen mit Installationsfenster über das Rechtsklickmenü der Zeile</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Was bedeutet das?</value>
@@ -1260,9 +1257,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Nur diesen stoppen</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Noch einmal normal versuchen</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Das Installationsprogramm des Herstellers ist abgestürzt ({0}). Das Paket lässt sich meist manuell installieren.</value>
@@ -1846,9 +1840,6 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Einfach erneut versuchen; meist liegt es an einer langsamen Verbindung oder einem ausgelasteten Rechner.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Interaktiv erneut versuchen</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>läuft interaktiv…</value>
   </data>
@@ -2114,7 +2105,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Suche nach Updates nicht möglich. Prüfe die Verbindung.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Wiederholen geht gerade nicht: eine Installation läuft. Versuche es, sobald sie fertig ist.</value>
+    <value>Erneut versuchen geht gerade nicht: eine Installation läuft. Warte, bis sie fertig ist.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Kopieren nicht möglich. Der Bericht liegt im Ordner für Fehlerberichte.</value>
@@ -2347,9 +2338,6 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Noch von virtuellen Umgebungen genutzt ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Neu installieren</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Deinstalliert die alte Version und installiert die neue über winget.</value>
   </data>
@@ -2363,7 +2351,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Die neue Version ist gerade nicht abrufbar. Es wurde nichts geändert.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Deinstalliert, aber die Neuinstallation ist fehlgeschlagen. Mit „Wiederholen“ erneut versuchen.</value>
+    <value>Das Update ist fehlgeschlagen. Versuche es erneut mit Komplett neu installieren: das Programm wird zuerst entfernt und dann neu installiert.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Diese Zahl ist ein Mindestwert. Gezählt wird in deinem Benutzerprofil und in den üblichen Werkzeugordnern (pipx, Poetry); virtuelle Umgebungen an anderen Orten werden nicht gefunden.</value>
@@ -3258,5 +3246,20 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="RowMenuMore" xml:space="preserve">
     <value>Mehr</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Mit Installationsfenster</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Komplett neu installieren</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Fehlerzähler zurücksetzen</value>
   </data>
 </root>

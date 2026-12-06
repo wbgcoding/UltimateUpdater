@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Posticipato fino al {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Riprova</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Continua a fallire ({0})</value>
   </data>
@@ -836,7 +833,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Cosa ha segnalato lo strumento</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Riprova in modo interattivo dal menu contestuale della riga</value>
+    <value>Riprova con la finestra di installazione dal menu contestuale della riga</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Cosa significa?</value>
@@ -1260,9 +1257,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Ferma questo</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Riprova normalmente</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Il programma di installazione del fornitore si è arrestato in modo anomalo ({0}). In genere il pacchetto può essere installato manualmente.</value>
@@ -1846,9 +1840,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Riprovare; una connessione lenta o un computer occupato sono la causa abituale.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Riprova interattivamente</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>in esecuzione interattiva…</value>
   </data>
@@ -2114,7 +2105,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Impossibile cercare aggiornamenti. Controlla la connessione.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Impossibile riprovare ora: è in corso un'installazione. Riprova al termine.</value>
+    <value>Impossibile riprovare ora: è in corso un'installazione. Attendi che finisca.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Impossibile copiare. Il report è salvato nella cartella dei report.</value>
@@ -2347,9 +2338,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Ancora usato da ambienti virtuali ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Reinstalla</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Rimuove la versione precedente e installa quella nuova tramite winget.</value>
   </data>
@@ -2363,7 +2351,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Al momento non è possibile recuperare la nuova versione. Non è stato modificato nulla.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Rimosso, ma la nuova installazione non è riuscita. Usa Riprova per tentare di nuovo.</value>
+    <value>L'aggiornamento non è riuscito. Riprova con Reinstalla da zero: il programma viene prima rimosso e poi viene installata la nuova versione.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Questo numero è un minimo. Viene contato nel profilo utente e nelle cartelle abituali degli strumenti (pipx, Poetry); gli ambienti virtuali salvati altrove non vengono trovati.</value>
@@ -3258,5 +3246,20 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="RowMenuMore" xml:space="preserve">
     <value>Altro</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normalmente</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Con la finestra di installazione</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Reinstalla da zero</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Azzera il contatore degli errori</value>
   </data>
 </root>

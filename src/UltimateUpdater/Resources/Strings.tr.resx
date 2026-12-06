@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>{0} tarihine ertelendi</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Yeniden dene</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Sürekli başarısız oluyor ({0})</value>
   </data>
@@ -836,7 +833,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Aracın bildirdiği</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Satırın sağ tık menüsünden etkileşimli olarak yeniden deneyin</value>
+    <value>Satırın sağ tık menüsünden yükleyici penceresiyle yeniden deneyin</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Bu ne anlama geliyor?</value>
@@ -1260,9 +1257,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Bunu durdur</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Normal şekilde yeniden dene</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Üreticinin yükleyicisi çöktü ({0}). Paket genellikle elle yüklenebilir.</value>
@@ -1846,9 +1840,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Tekrar deneyin; yavaş bir bağlantı veya meşgul bir bilgisayar genellikle nedenidir.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Etkileşimli olarak yeniden dene</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>etkileşimli olarak çalışıyor…</value>
   </data>
@@ -2114,7 +2105,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Güncellemeler denetlenemedi. Bağlantıyı kontrol edin.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Şu anda yeniden denenemiyor: bir yükleme sürüyor. Bittikten sonra tekrar deneyin.</value>
+    <value>Şu anda yeniden denenemiyor: bir yükleme sürüyor. Bitmesini bekleyin.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Kopyalanamadı. Rapor, raporlar klasöründe kayıtlı.</value>
@@ -2347,9 +2338,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Hâlâ sanal ortamlar tarafından kullanılıyor ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Yeniden yükle</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Eski sürümü kaldırır ve yenisini winget ile yükler.</value>
   </data>
@@ -2363,7 +2351,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yeni sürüm şu anda alınamıyor. Hiçbir şey değiştirilmedi.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Kaldırıldı, ancak yeni kurulum başarısız oldu. Tekrar denemek için Yeniden dene'yi kullanın.</value>
+    <value>Güncelleme başarısız oldu. Baştan yeniden yükle ile tekrar deneyin: program önce kaldırılır, sonra yeni sürüm yüklenir.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Bu sayı en az değerdir. Kullanıcı profilinizde ve yaygın araç klasörlerinde (pipx, Poetry) sayılır; başka yerlerde tutulan sanal ortamlar bulunmaz.</value>
@@ -3258,5 +3246,20 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="RowMenuMore" xml:space="preserve">
     <value>Daha fazla</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normal şekilde</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Yükleyici penceresiyle</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Baştan yeniden yükle</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Hata sayacını sıfırla</value>
   </data>
 </root>

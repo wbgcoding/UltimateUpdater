@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Reporté jusqu'au {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Réessayer</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Échecs répétés ({0})</value>
   </data>
@@ -836,7 +833,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Ce qu'a signalé l'outil</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Réessayer en mode interactif depuis le menu contextuel de la ligne</value>
+    <value>Réessayer avec la fenêtre d'installation depuis le menu contextuel de la ligne</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Que signifie ceci ?</value>
@@ -1260,9 +1257,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Arrêter celle-ci</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Réessayer normalement</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Le programme d'installation de l'éditeur a planté ({0}). Le paquet peut généralement être installé manuellement.</value>
@@ -1846,9 +1840,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Réessayez ; une connexion lente ou un ordinateur très sollicité en est généralement la cause.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Réessayer en mode interactif</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>en cours (interactif)…</value>
   </data>
@@ -2114,7 +2105,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Impossible de rechercher des mises à jour. Vérifiez la connexion.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Nouvelle tentative impossible pour le moment : une installation est en cours. Réessayez une fois qu'elle est terminée.</value>
+    <value>Nouvelle tentative impossible pour le moment : une installation est en cours. Attendez qu'elle soit terminée.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Copie impossible. Le rapport est enregistré dans le dossier des rapports.</value>
@@ -2347,9 +2338,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Encore utilisé par des environnements virtuels ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Réinstaller</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Supprime l’ancienne version et installe la nouvelle via winget.</value>
   </data>
@@ -2363,7 +2351,7 @@ Continuer avec les droits administrateur ?</value>
     <value>La nouvelle version est introuvable pour le moment. Rien n’a été modifié.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Supprimé, mais la nouvelle installation a échoué. Utilisez Réessayer pour recommencer.</value>
+    <value>La mise à jour a échoué. Réessayez avec Réinstaller complètement : le programme est d'abord supprimé, puis la nouvelle version est installée.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Ce nombre est un minimum. Il porte sur votre profil utilisateur et les dossiers d'outils habituels (pipx, Poetry) ; les environnements virtuels rangés ailleurs ne sont pas trouvés.</value>
@@ -3258,5 +3246,20 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="RowMenuMore" xml:space="preserve">
     <value>Plus</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normalement</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Avec la fenêtre d'installation</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Réinstaller complètement</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Réinitialiser le compteur d'échecs</value>
   </data>
 </root>

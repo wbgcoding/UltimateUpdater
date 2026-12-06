@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Snoozed until {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Retry</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Keeps failing ({0})</value>
   </data>
@@ -836,7 +833,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>What the tool reported</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Retry interactively from the row's right-click menu</value>
+    <value>Try again with the installer window from the row's right-click menu</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>What does this mean?</value>
@@ -1260,9 +1257,6 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Stop this one</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Try normally again</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>The vendor's installer crashed ({0}). The package can usually be installed manually.</value>
@@ -1846,9 +1840,6 @@ Continue with admin rights?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Try again; a slow connection or a busy machine is the usual cause.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Retry interactively</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>running interactively…</value>
   </data>
@@ -2114,7 +2105,7 @@ Continue with admin rights?</value>
     <value>Could not check for updates. Check the connection.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Cannot retry right now: an installation is in progress. Try again once it has finished.</value>
+    <value>Cannot try again right now: an installation is in progress. Wait until it has finished.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Could not copy. The report is saved in the reports folder.</value>
@@ -2347,9 +2338,6 @@ Continue with admin rights?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Still used by virtual environments ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Reinstall</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Removes the old version and installs the new one through winget.</value>
   </data>
@@ -2363,7 +2351,7 @@ Continue with admin rights?</value>
     <value>The new version cannot be fetched right now. Nothing was changed.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Removed, but the new install failed. Use Retry to try again.</value>
+    <value>The update failed. Try again with Reinstall from scratch: it removes the program first and installs the new version.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>This count is a minimum. It covers your user profile and the usual tool folders (pipx, Poetry); virtual environments kept anywhere else are not found.</value>
@@ -3258,5 +3246,20 @@ Continue with admin rights?</value>
   </data>
   <data name="RowMenuMore" xml:space="preserve">
     <value>More</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normally</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>With the installer window</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Reinstall from scratch</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Reset failure count</value>
   </data>
 </root>

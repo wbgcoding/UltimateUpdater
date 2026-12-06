@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Uitgesteld tot {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Opnieuw</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Blijft mislukken ({0})</value>
   </data>
@@ -836,7 +833,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Wat de tool heeft gemeld</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Interactief opnieuw proberen via het rechtsklikmenu van de rij</value>
+    <value>Opnieuw proberen met het installatievenster via het rechtsklikmenu van de rij</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Wat betekent dit?</value>
@@ -1260,9 +1257,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Deze stoppen</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Normaal opnieuw proberen</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Het installatieprogramma van de leverancier is vastgelopen ({0}). Het pakket kan meestal handmatig worden geïnstalleerd.</value>
@@ -1846,9 +1840,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Probeer het opnieuw; een trage verbinding of een drukke computer is meestal de oorzaak.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Interactief opnieuw proberen</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>interactief bezig…</value>
   </data>
@@ -2114,7 +2105,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Zoeken naar updates mislukt. Controleer de verbinding.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Opnieuw proberen kan nu niet: er loopt een installatie. Probeer het opnieuw zodra die klaar is.</value>
+    <value>Opnieuw proberen kan nu niet: er loopt een installatie. Wacht tot die klaar is.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Kopiëren is niet gelukt. Het rapport staat in de map met rapporten.</value>
@@ -2347,9 +2338,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Nog in gebruik door virtuele omgevingen ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Opnieuw installeren</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Verwijdert de oude versie en installeert de nieuwe via winget.</value>
   </data>
@@ -2363,7 +2351,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>De nieuwe versie kan nu niet worden opgehaald. Er is niets gewijzigd.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Verwijderd, maar de nieuwe installatie is mislukt. Gebruik Opnieuw proberen om het nogmaals te proberen.</value>
+    <value>De update is mislukt. Probeer het opnieuw met Helemaal opnieuw installeren: het programma wordt eerst verwijderd en daarna wordt de nieuwe versie geïnstalleerd.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Dit aantal is een minimum. Er wordt geteld in uw gebruikersprofiel en de gebruikelijke toolmappen (pipx, Poetry); virtuele omgevingen op andere plekken worden niet gevonden.</value>
@@ -3258,5 +3246,20 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="RowMenuMore" xml:space="preserve">
     <value>Meer</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normaal</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Met het installatievenster</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Helemaal opnieuw installeren</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Foutenteller resetten</value>
   </data>
 </root>

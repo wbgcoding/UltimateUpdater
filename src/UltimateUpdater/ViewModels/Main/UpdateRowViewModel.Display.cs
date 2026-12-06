@@ -129,8 +129,6 @@ public partial class UpdateRowViewModel
         Item.CanInstall && !IsIgnored && !IsSnoozed
         && InstallState is RowInstallState.Failed or RowInstallState.Cancelled;
 
-    public string RetryHeader => LocalizationService.Instance["RetryButton"];
-
     /// <summary>The interactive-retry menu entry, offered only for a Recoverable-classified failure,
     /// outside an unattended run.</summary>
     public bool ShowRetryInteractiveButton =>
@@ -139,8 +137,6 @@ public partial class UpdateRowViewModel
         // Only WingetSource implements the interactive retry; without this a coincidental code match in another source's output would offer a dead button.
         && SourceId == "winget"
         && InstallErrorExplainer.Explain(SourceId, InstallErrorDetail)?.AllowsInteractiveRetry == true;
-
-    public string RetryInteractiveHeader => LocalizationService.Instance["RetryInteractiveHeader"];
 
     /// <summary>
     /// The "reinstall" entry: a winget update refused because the new version installs differently from the
@@ -153,8 +149,6 @@ public partial class UpdateRowViewModel
         && !PendingFreshInstall
         && SourceId == "winget"
         && InstallErrorExplainer.Explain(SourceId, InstallErrorDetail)?.OffersReinstall == true;
-
-    public string ReinstallHeader => LocalizationService.Instance["ReinstallButton"];
 
     public string ReinstallTooltip => LocalizationService.Instance["ReinstallTooltip"];
 
@@ -317,7 +311,7 @@ public partial class UpdateRowViewModel
             until.ToLocalTime().ToString("d", CultureInfo.CurrentUICulture))
         : string.Empty;
 
-    public string ResetPersistentFailureHeader => LocalizationService.Instance["TryNormallyAgainButton"];
+    public string ResetPersistentFailureHeader => LocalizationService.Instance["ResetFailureCount"];
 
     /// <summary>Offered once the row is flagged: the normal Install/Retry buttons stop until this explicit reset is used.</summary>
     public bool ShowResetPersistentFailureEntry => InstallState == RowInstallState.NeedsManualWork;
@@ -463,9 +457,10 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(VersionUnchangedText));
         OnPropertyChanged(nameof(VersionUnchangedTooltip));
         OnPropertyChanged(nameof(InstallHeader));
-        OnPropertyChanged(nameof(RetryHeader));
-        OnPropertyChanged(nameof(RetryInteractiveHeader));
-        OnPropertyChanged(nameof(ReinstallHeader));
+        OnPropertyChanged(nameof(TryAgainHeader));
+        OnPropertyChanged(nameof(TryAgainNormalHeader));
+        OnPropertyChanged(nameof(TryAgainInteractiveHeader));
+        OnPropertyChanged(nameof(TryAgainReinstallHeader));
         OnPropertyChanged(nameof(ReinstallTooltip));
         OnPropertyChanged(nameof(InteractiveRunningText));
         OnPropertyChanged(nameof(StopSingleTooltip));

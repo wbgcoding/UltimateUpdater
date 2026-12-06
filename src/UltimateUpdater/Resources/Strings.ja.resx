@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>{0} まで延期中</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>再試行</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>失敗が続いています（{0}）</value>
   </data>
@@ -836,7 +833,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>ツールが報告した内容</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>この行の右クリックメニューから対話的に再試行</value>
+    <value>この行の右クリックメニューから、インストーラーの画面を表示して再試行</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>これはどういう意味ですか？</value>
@@ -1260,9 +1257,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>これを停止</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>通常の方法で再試行</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>提供元のインストーラーがクラッシュしました（{0}）。通常このパッケージは手動でインストールできます。</value>
@@ -1846,9 +1840,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>再試行してください。通常の原因は回線が遅いか、端末が高負荷になっていることです。</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>対話的に再試行</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>対話的に実行中…</value>
   </data>
@@ -2114,7 +2105,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>更新を確認できませんでした。接続を確認してください。</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>今は再試行できません。インストールを実行中です。完了してからもう一度お試しください。</value>
+    <value>今は再試行できません。インストールを実行中です。完了するまでお待ちください。</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>コピーできませんでした。レポートはレポートフォルダーに保存されています。</value>
@@ -2347,9 +2338,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>仮想環境がまだ使用中です ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>再インストール</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>古いバージョンを削除し、新しいバージョンを winget でインストールします。</value>
   </data>
@@ -2363,7 +2351,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>今は新しいバージョンを取得できません。何も変更していません。</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>削除しましたが、新しいインストールに失敗しました。「再試行」でもう一度お試しください。</value>
+    <value>更新に失敗しました。「最初から再インストール」でもう一度お試しください。先にプログラムを削除してから新しいバージョンをインストールします。</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>この数は最小値です。ユーザープロファイルと一般的なツールのフォルダー (pipx、Poetry) のみを調べるため、それ以外の場所にある仮想環境は検出されません。</value>
@@ -3258,5 +3246,20 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="RowMenuMore" xml:space="preserve">
     <value>その他</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>通常どおり</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>インストーラーの画面を表示して</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>最初から再インストール</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>失敗回数をリセット</value>
   </data>
 </root>

@@ -28,9 +28,27 @@
                 <MenuItem Style="{StaticResource RowMenuItem}"
                           Header="{Binding OpenTargetHeader}" Command="{Binding OpenCommand}"
                           Visibility="{Binding CanOpen, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- Try again: one way to repeat the failed run runs directly; several (normally, with the
+                     installer window, reinstall from scratch) open a submenu, each only where it applies. -->
                 <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding RetryHeader}" Command="{Binding RetryCommand}"
-                          Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
+                          Header="{Binding TryAgainHeader}" Command="{Binding TryAgainCommand}"
+                          Visibility="{Binding ShowTryAgainEntry, Converter={StaticResource BoolToVisibility}}"/>
+                <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding TryAgainHeader}"
+                          Visibility="{Binding ShowTryAgainMenu, Converter={StaticResource BoolToVisibility}}">
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding TryAgainNormalHeader}" Command="{Binding RetryCommand}"
+                              Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Only for a failure classified as interactively maybe fixable, never for
+                         "restart needed" or "no applicable package". -->
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding TryAgainInteractiveHeader}" Command="{Binding RetryInteractiveCommand}"
+                              Visibility="{Binding ShowRetryInteractiveButton, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Only for winget's different-install-technology refusal. -->
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding TryAgainReinstallHeader}" Command="{Binding ReinstallCommand}"
+                              ToolTip="{Binding ReinstallTooltip}"
+                              Visibility="{Binding ShowReinstallButton, Converter={StaticResource BoolToVisibility}}"/>
+                </MenuItem>
                 <MenuItem Style="{StaticResource RowMenuItem}"
                           Header="{Binding InfoLinkHeader}" Command="{Binding OpenInfoLinkCommand}"
                           Visibility="{Binding HasInfoLink, Converter={StaticResource BoolToVisibility}}"/>
@@ -56,16 +74,6 @@
                           Visibility="{Binding HasInstallError, Converter={StaticResource BoolToVisibility}}"/>
                 <Separator/>
                 <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding MoreMenuHeader}">
-                    <!-- Only for a failure classified as interactively maybe fixable, never for
-                         "restart needed" or "no applicable package". -->
-                    <MenuItem Style="{StaticResource RowMenuItem}"
-                              Header="{Binding RetryInteractiveHeader}" Command="{Binding RetryInteractiveCommand}"
-                              Visibility="{Binding ShowRetryInteractiveButton, Converter={StaticResource BoolToVisibility}}"/>
-                    <!-- Only for winget's different-install-technology refusal. -->
-                    <MenuItem Style="{StaticResource RowMenuItem}"
-                              Header="{Binding ReinstallHeader}" Command="{Binding ReinstallCommand}"
-                              ToolTip="{Binding ReinstallTooltip}"
-                              Visibility="{Binding ShowReinstallButton, Converter={StaticResource BoolToVisibility}}"/>
                     <!-- hidden once the whole package is already ignored, it would say
                          nothing the row is not already doing -->
                     <MenuItem Style="{StaticResource RowMenuItem}"

@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>已延后至 {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>重试</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>持续失败（{0}）</value>
   </data>
@@ -836,7 +833,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>工具报告的内容</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>从该行的右键菜单交互式重试</value>
+    <value>从该行的右键菜单选择“显示安装程序窗口”重试</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>这是什么意思？</value>
@@ -1260,9 +1257,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>停止此项</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>正常重试</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>供应商的安装程序已崩溃（{0}）。通常可以手动安装此软件包。</value>
@@ -1846,9 +1840,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>请重试；通常原因是网络较慢或设备繁忙。</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>交互式重试</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>正在交互式运行…</value>
   </data>
@@ -2114,7 +2105,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>无法检查更新。请检查网络连接。</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>现在无法重试：正在进行安装。请在安装完成后再试。</value>
+    <value>现在无法重试：正在进行安装。请等待安装完成。</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>无法复制。报告已保存在报告文件夹中。</value>
@@ -2347,9 +2338,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>仍被虚拟环境使用 ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>重新安装</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>卸载旧版本，并通过 winget 安装新版本。</value>
   </data>
@@ -2363,7 +2351,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>目前无法获取新版本。未做任何更改。</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>已卸载，但新的安装失败。请使用“重试”再试一次。</value>
+    <value>更新失败。请使用“完全重新安装”再试一次：会先卸载程序，再安装新版本。</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>此数字为最小值。仅统计您的用户配置文件和常用工具文件夹 (pipx、Poetry) 中的虚拟环境，存放在其他位置的虚拟环境不会被发现。</value>
@@ -3258,5 +3246,20 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="RowMenuMore" xml:space="preserve">
     <value>更多</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>正常方式</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>显示安装程序窗口</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>完全重新安装</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>重置失败次数</value>
   </data>
 </root>

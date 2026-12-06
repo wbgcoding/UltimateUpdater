@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Odroczono do {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Ponów</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Wciąż się nie udaje ({0})</value>
   </data>
@@ -836,7 +833,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Dane zgłoszone przez narzędzie</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Ponów interaktywnie z menu kontekstowego wiersza</value>
+    <value>Ponów próbę z oknem instalatora z menu kontekstowego wiersza</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Co to oznacza?</value>
@@ -1260,9 +1257,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Zatrzymaj to</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Spróbuj ponownie normalnie</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Instalator producenta uległ awarii ({0}). Pakiet zwykle można zainstalować ręcznie.</value>
@@ -1846,9 +1840,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Spróbuj ponownie; zwykłą przyczyną jest wolne połączenie lub zajęty komputer.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Spróbuj ponownie interaktywnie</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>uruchamianie interaktywne…</value>
   </data>
@@ -2114,7 +2105,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Nie można sprawdzić aktualizacji. Sprawdź połączenie.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Nie można teraz ponowić próby: trwa instalacja. Spróbuj ponownie po jej zakończeniu.</value>
+    <value>Nie można teraz ponowić próby: trwa instalacja. Poczekaj na jej zakończenie.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Nie udało się skopiować. Raport jest zapisany w folderze raportów.</value>
@@ -2347,9 +2338,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Nadal używany przez środowiska wirtualne ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Zainstaluj ponownie</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Usuwa starą wersję i instaluje nową przez winget.</value>
   </data>
@@ -2363,7 +2351,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Nie można teraz pobrać nowej wersji. Nic nie zostało zmienione.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Usunięto, ale nowa instalacja się nie powiodła. Użyj opcji Ponów próbę, aby spróbować jeszcze raz.</value>
+    <value>Aktualizacja się nie powiodła. Spróbuj ponownie z opcją Zainstaluj od nowa: program jest najpierw usuwany, a potem instalowana jest nowa wersja.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Ta liczba to minimum. Obejmuje profil użytkownika i typowe foldery narzędzi (pipx, Poetry); środowiska wirtualne przechowywane gdzie indziej nie są wykrywane.</value>
@@ -3258,5 +3246,20 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="RowMenuMore" xml:space="preserve">
     <value>Więcej</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Ponów próbę</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normalnie</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Z oknem instalatora</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Zainstaluj od nowa</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Zresetuj licznik błędów</value>
   </data>
 </root>
