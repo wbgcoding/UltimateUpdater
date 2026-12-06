@@ -493,6 +493,9 @@ public sealed class SettingsService
         settings.Ui.Tables ??= defaults.Ui.Tables;
         foreach (var broken in settings.Ui.Tables.Where(e => e.Value is null).Select(e => e.Key).ToList())
             settings.Ui.Tables.Remove(broken);
+
+        // The cleanup window's own table state (a hidden Size column) is gone: the column is always shown.
+        settings.Ui.Tables.Remove("cleanup");
         foreach (var table in settings.Ui.Tables.Values)
         {
             table.HiddenColumns ??= [];

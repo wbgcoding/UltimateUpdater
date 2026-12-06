@@ -308,9 +308,6 @@
                             <DataTrigger Binding="{Binding State}" Value="Cleaned">
                                 <Setter Property="TextDecorations" Value="Strikethrough"/>
                             </DataTrigger>
-                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.IsSizeColumnHidden}" Value="True">
-                                <Setter Property="Visibility" Value="Collapsed"/>
-                            </DataTrigger>
                         </Style.Triggers>
                     </Style>
                 </TextBlock.Style>

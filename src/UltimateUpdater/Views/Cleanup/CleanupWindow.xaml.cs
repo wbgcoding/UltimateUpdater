@@ -79,7 +79,7 @@ public partial class CleanupWindow
         DialogSizing.FitToWorkArea(this);
 
         // Remembered size and place, else the default clamped to the screen the main window is on. Registered after FitToWorkArea, so it has the last word on the size.
-        var declaredSize = new Size(Width, Height);
+        var declaredSize = new System.Windows.Size(Width, Height);
         SourceInitialized += (_, _) => WindowPlacementRestore.Apply(this, viewModel.Settings.Current.Ui.CleanupWindowPlacement, declaredSize);
         StateChanged += (_, _) =>
         {
@@ -443,20 +443,6 @@ public partial class CleanupWindow
         // As at the end of StartSweep: a run finishing while the window is minimised or hidden must not start its flourish unseen.
         if (_pausedForVisibility)
             _finish.Pause(this);
-    }
-
-    /// <summary>The detail list's own column chooser (Size only, no sort; see CleanupViewModel.DetailListColumns).</summary>
-    private void OnColumnsButtonClick(object sender, RoutedEventArgs e)
-    {
-        if (sender is not FrameworkElement anchor)
-            return;
-
-        ColumnChooser.ShowFor(
-            anchor,
-            CleanupViewModel.DetailListColumns,
-            _viewModel.IsDetailColumnHidden,
-            _viewModel.SetDetailColumnHidden,
-            _viewModel.ResetDetailColumns);
     }
 
     /// <summary>Opens the earlier-cleanups window on this dialog's own view model, which already holds the history. Non-modal, like HistoryWindow beside the main window.</summary>

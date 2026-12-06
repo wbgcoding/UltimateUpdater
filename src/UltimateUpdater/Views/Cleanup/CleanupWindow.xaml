@@ -29,7 +29,9 @@
     <Grid Background="Transparent" MouseLeftButtonDown="OnHeaderDrag">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>   <!-- title bar -->
+            <RowDefinition Height="Auto"/>   <!-- title row: the window's own buttons -->
             <RowDefinition Height="Auto"/>   <!-- gauge -->
+            <RowDefinition Height="Auto"/>   <!-- toolbar row above the list -->
             <RowDefinition Height="*"/>      <!-- targets -->
             <RowDefinition Height="Auto"/>   <!-- actions -->
         </Grid.RowDefinitions>
@@ -43,6 +45,59 @@
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
+        <!-- The window's own buttons, top right under the OS title bar (which is WPF-UI's caption-button
+             territory, not a place for more controls). Left to right: default selection (while choosing),
+             earlier cleanups (once there are any), and the report of the run that just ended. All the same
+             height. A Grid with a star column, so a later control on the left can take the free width. -->
+        <Grid x:Name="CleanupTitleRow" Grid.Row="1" Margin="24,6,24,0" MinHeight="34" Background="Transparent"
+              MouseLeftButtonDown="OnHeaderDrag">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- Resets the ticks to exactly what a fresh scan would tick: the same rule
+                     CleanupItemViewModel's own construction already applies from Target.DefaultEnabled,
+                     reused here rather than duplicated. -->
+                <ui:Button x:Name="CleanupDefaultSelectionButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           Margin="0,0,8,0" VerticalAlignment="Center"
+                           Content="{Binding Loc[CleanupDefaultSelection]}"
+                           Command="{Binding RestoreDefaultSelectionCommand}"
+                           ToolTip="{Binding Loc[CleanupDefaultSelectionTooltip]}"
+                           AutomationProperties.Name="{Binding Loc[CleanupDefaultSelection]}"
+                           Visibility="{Binding IsChoosing, Converter={StaticResource BoolToVisibility}}"/>
+                <ui:Button x:Name="CleanupHistoryButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           VerticalAlignment="Center" Click="OnShowHistory"
+                           ToolTip="{Binding Loc[CleanupHistoryButton]}"
+                           AutomationProperties.Name="{Binding Loc[CleanupHistoryButton]}"
+                           Visibility="{Binding HasHistory, Converter={StaticResource BoolToVisibility}}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="History24" FontSize="18"/></ui:Button.Icon>
+                </ui:Button>
+                <!-- Once a run is over, its report (the newest entry of that history, opened). -->
+                <ui:Button x:Name="CleanupOpenReportButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           Margin="8,0,0,0" VerticalAlignment="Center"
+                           Click="OnShowReport"
+                           ToolTip="{Binding Loc[CleanupOpenReport]}"
+                           AutomationProperties.Name="{Binding Loc[CleanupOpenReport]}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="DocumentBulletList24" FontSize="18"/></ui:Button.Icon>
+                    <ui:Button.Style>
+                        <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusKind}" Value="Done">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding StatusKind}" Value="Stopped">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:Button.Style>
+                </ui:Button>
+            </StackPanel>
+        </Grid>
+
         <!-- The gauge: an arc whose fill is the selected share of what could be freed, and which becomes the
              cleaning progress once a run starts. Hand-drawn (PercentToArc), there is no circular WPF
              ProgressBar, and this project keeps WPF-UI's ProgressBar out of measured containers. -->
@@ -55,7 +110,7 @@
              flanking the ring (German routinely runs longer than English) can wrap onto an extra line,
              and a fixed 228 clips that. MinHeight keeps the band exactly as tall as it needs for the
              common case; it can only grow from there, never shrink content into it. -->
-        <Grid x:Name="CleanupHeaderBand" Grid.Row="1" MinHeight="228" Margin="24,4,24,8" Background="Transparent"
+        <Grid x:Name="CleanupHeaderBand" Grid.Row="2" MinHeight="228" Margin="24,4,24,8" Background="Transparent"
               HorizontalAlignment="Stretch"
               MouseLeftButtonDown="OnHeaderDrag">
             <Grid.ColumnDefinitions>
@@ -286,39 +341,6 @@
                 </Grid>
             </StackPanel>
 
-            <!-- Earlier cleanups get their own window, opened from top-right of this band, not on the OS
-                 title bar row, which is WPF-UI's own caption-button territory and not a safe place to add
-                 a second control. Only shown once there is something to show. Once a run is over, its
-                 report (the newest entry of that history, opened) sits right beside it on the same line,
-                 same size and look, so the two read as a pair. -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                <ui:Button x:Name="CleanupOpenReportButton" Appearance="Secondary" Padding="10,6" Margin="0,0,8,0"
-                           Click="OnShowReport"
-                           ToolTip="{Binding Loc[CleanupOpenReport]}"
-                           AutomationProperties.Name="{Binding Loc[CleanupOpenReport]}">
-                    <ui:Button.Icon><ui:SymbolIcon Symbol="DocumentBulletList24" FontSize="18"/></ui:Button.Icon>
-                    <ui:Button.Style>
-                        <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding StatusKind}" Value="Done">
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding StatusKind}" Value="Stopped">
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </ui:Button.Style>
-                </ui:Button>
-                <ui:Button x:Name="CleanupHistoryButton" Appearance="Secondary" Padding="10,6" Click="OnShowHistory"
-                           ToolTip="{Binding Loc[CleanupHistoryButton]}"
-                           AutomationProperties.Name="{Binding Loc[CleanupHistoryButton]}"
-                           Visibility="{Binding HasHistory, Converter={StaticResource BoolToVisibility}}">
-                    <ui:Button.Icon><ui:SymbolIcon Symbol="History24" FontSize="18"/></ui:Button.Icon>
-                </ui:Button>
-            </StackPanel>
-
             <Grid x:Name="CleanupRingBox" Grid.Column="1" Width="240" Height="240" HorizontalAlignment="Center"
                   VerticalAlignment="Top" Margin="0,10,0,0">
                 <!-- Track. 226 = 2*105 (the arc's radius) + 16 (the stroke), because a Shape draws its stroke
@@ -472,8 +494,28 @@
             </Grid>
         </Grid>
 
+        <!-- The strip between the ring band and the list: what applies to the whole list. Auto columns on
+             both sides with one star column between, so the controls keep their natural width and the free
+             space goes to the middle. Today only the right column is used. -->
+        <Grid x:Name="CleanupToolbarRow" Grid.Row="3" Margin="24,0,24,0" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- The escape hatch for whatever the DefaultVisible=false categories hide from the resting list.
+                 Only shown once something is actually hidden, the same "nothing disappears silently" rule the
+                 pill strip's toggle follows for the source pills. -->
+            <ui:ToggleSwitch x:Name="CleanupShowAllToggle" Grid.Column="2" Margin="0,0,0,8" HorizontalAlignment="Right"
+                             VerticalAlignment="Center"
+                             Visibility="{Binding HasHiddenCategories, Converter={StaticResource BoolToVisibility}}"
+                             IsChecked="{Binding ShowAllCategories}"
+                             Content="{Binding ShowAllCategoriesText}"/>
+        </Grid>
+
         <!-- What can be cleaned. Everything on by default except the recycle bin. -->
-        <Border x:Name="CleanupTargetsCard" Grid.Row="2" Margin="24,0,24,0" CornerRadius="8" BorderThickness="1"
+        <Border x:Name="CleanupTargetsCard" Grid.Row="4" Margin="24,0,24,0" CornerRadius="8" BorderThickness="1"
                 HorizontalAlignment="Stretch"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
@@ -487,33 +529,6 @@
             <ScrollViewer Style="{x:Null}" VerticalScrollBarVisibility="Auto" Padding="0,4,0,0"
                           behaviors:RoundedClip.Radius="7">
               <StackPanel>
-                <DockPanel Margin="12,4,12,6" LastChildFill="False"
-                           Visibility="{Binding IsChoosing, Converter={StaticResource BoolToVisibility}}">
-                    <!-- The shared column chooser for the detail lists below (Size only). -->
-                    <ui:Button DockPanel.Dock="Right" Click="OnColumnsButtonClick"
-                               Appearance="Secondary" Padding="8,4"
-                               ToolTip="{Binding Loc[ColumnsButton]}" AutomationProperties.Name="{Binding Loc[ColumnsButton]}">
-                        <ui:Button.Icon><ui:SymbolIcon Symbol="ColumnEdit24" FontSize="14"/></ui:Button.Icon>
-                    </ui:Button>
-                    <!-- Resets the ticks to exactly what a fresh scan would tick: the same rule
-                         CleanupItemViewModel's own construction already applies from Target.DefaultEnabled,
-                         reused here rather than duplicated. Up here with the other list controls; the
-                         bottom action row has no width to spare at the window's minimum size. -->
-                    <ui:Button DockPanel.Dock="Right" Appearance="Secondary" Padding="10,4" Margin="0,0,8,0"
-                               Content="{Binding Loc[CleanupDefaultSelection]}"
-                               Command="{Binding RestoreDefaultSelectionCommand}"
-                               ToolTip="{Binding Loc[CleanupDefaultSelectionTooltip]}"
-                               AutomationProperties.Name="{Binding Loc[CleanupDefaultSelection]}"/>
-                </DockPanel>
-
-                <!-- The escape hatch for whatever the DefaultVisible=false categories hide from the resting list.
-                     Only shown once something is actually hidden, the same "nothing disappears silently" rule the
-                     pill strip's toggle follows for the source pills. -->
-                <ui:ToggleSwitch Margin="12,0,12,10" HorizontalAlignment="Left"
-                                 Visibility="{Binding HasHiddenCategories, Converter={StaticResource BoolToVisibility}}"
-                                 IsChecked="{Binding ShowAllCategories}"
-                                 Content="{Binding ShowAllCategoriesText}"/>
-
                 <!-- Grouped: each section its own collapsed-by-default Expander with a
                      tri-state header checkbox, the group's own total, and how many of its targets are
                      ticked. A group the scan found nothing in, once it has actually finished, never while
@@ -676,7 +691,7 @@
             </ScrollViewer>
         </Border>
 
-        <StackPanel Grid.Row="3" Margin="24,12,24,18">
+        <StackPanel Grid.Row="5" Margin="24,12,24,18">
             <!-- A repair step cannot be cut short; saying so keeps a stopped run from looking like it is still
                  going. -->
             <TextBlock Text="{Binding StoppingRepairText}" FontSize="12" Margin="0,0,0,8" TextWrapping="Wrap"

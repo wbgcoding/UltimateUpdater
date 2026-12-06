@@ -116,10 +116,6 @@ public partial class CleanupViewModel : ObservableObject
             DecayStalledActivity(System.Diagnostics.Stopwatch.GetTimestamp());
         };
 
-        // The remembered column chooser state for the cleanup detail list.
-        if (_settings.Current.Ui.Tables.TryGetValue("cleanup", out var tableState))
-            isSizeColumnHidden = tableState.HiddenColumns.Contains("size");
-
         // Subscribed before the catalogue exists: a helper starting or stopping while LoadCatalogAsync runs must still be reflected once Items is populated.
         if (_elevated is not null)
             _elevated.StateChanged += OnElevatedStateChanged;
@@ -229,41 +225,6 @@ public partial class CleanupViewModel : ObservableObject
                 StartLateMeasuring();
             }
         });
-
-    /// <summary>The detail list's columns for the shared chooser (<see cref="ColumnChooser"/>). This list has no header row and no sort, so only hiding is offered; the checkbox and name columns may not be hidden, and "size" is the one optional column.</summary>
-    public static IReadOnlyList<ColumnDescriptor> DetailListColumns { get; } =
-    [
-        new("size", () => LocalizationService.Instance["ColumnSize"], CanHide: true),
-    ];
-
-    /// <summary>Whether the detail list's Size column is hidden; bound from CleanupWindow.xaml on every entry row via a DataTrigger.</summary>
-    [ObservableProperty]
-    private bool isSizeColumnHidden;
-
-    public bool IsDetailColumnHidden(string columnId) => columnId == "size" && IsSizeColumnHidden;
-
-    public void SetDetailColumnHidden(string columnId, bool hidden)
-    {
-        if (columnId == "size")
-            IsSizeColumnHidden = hidden;
-
-        SaveTableLayout();
-    }
-
-    public void ResetDetailColumns()
-    {
-        IsSizeColumnHidden = false;
-        SaveTableLayout();
-    }
-
-    private void SaveTableLayout()
-    {
-        _settings.Current.Ui.Tables["cleanup"] = new TableLayoutState
-        {
-            HiddenColumns = IsSizeColumnHidden ? ["size"] : [],
-        };
-        _settings.SaveDeferred();
-    }
 
     /// <summary>One elevated job's Pause/Resume failing (a dead pipe, a job just ended) must not stop the rest of the batch; logged, never thrown.</summary>
     private async Task TryAsync(Func<Task> action)
