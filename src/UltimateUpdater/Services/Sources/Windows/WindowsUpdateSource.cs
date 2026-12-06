@@ -56,6 +56,8 @@ public sealed class WindowsUpdateSource : IUpdateSource, IScanNoteSource
 
     public string Id => "windowsupdate";
 
+    public string? DescribeInstall(UpdateItem item) => LocalizationService.Instance["WhatRunsWindowsUpdate"];
+
     public UpdateCategory Category => UpdateCategory.SystemAndDrivers;
 
     public SourceTier Tier => SourceTier.A;

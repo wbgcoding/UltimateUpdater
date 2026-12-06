@@ -3301,4 +3301,25 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Bu paketi her aramadan sonra işaretler. Yine de yalnızca Seçilenleri güncelle düğmesine bastığınızda yüklenir.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Çalıştırılan</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Bu güncelleştirmeyi Windows Update yükler.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Microsoft Store sayfasını açar; yüklemeyi Store yapar.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>{0} uygulamasını açar; güncelleme orada çalışır.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Üreticinin yükleyicisini indirir ve sessizce çalıştırır.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Yalnızca bu kullanıcı için</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Bu bilgisayarın tüm kullanıcıları için</value>
+  </data>
 </root>

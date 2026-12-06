@@ -58,6 +58,8 @@ public sealed class NvidiaDriverSource : IUpdateSource
 
     public string Id => "nvidia-driver";
 
+    public string? DescribeInstall(UpdateItem item) => LocalizationService.Instance["WhatRunsDownloadInstaller"];
+
     public UpdateCategory Category => UpdateCategory.SystemAndDrivers;
 
     public SourceTier Tier => SourceTier.A;

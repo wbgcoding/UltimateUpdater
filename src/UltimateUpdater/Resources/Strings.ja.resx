@@ -3301,4 +3301,25 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>検索のたびにこのパッケージにチェックを入れます。インストールされるのは、「選択項目を更新」を押したときだけです。</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>実行内容</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>この更新プログラムは Windows Update がインストールします。</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Microsoft Store のページを開きます。インストールは Store が行います。</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>{0} を開きます。更新はそこで実行されます。</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>提供元のインストーラーをダウンロードし、サイレントで実行します。</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>このユーザーのみ</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>この PC のすべてのユーザー</value>
+  </data>
 </root>

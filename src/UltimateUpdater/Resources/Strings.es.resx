@@ -3301,4 +3301,25 @@ Esto no se puede deshacer.</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Marca este paquete después de cada búsqueda. Aun así, solo se instala cuando pulsas Actualizar seleccionados.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Se ejecuta</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update instala esta actualización.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Abre la página de Microsoft Store; la Tienda lo instala.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Abre {0}; la actualización se ejecuta allí.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Descarga el instalador del fabricante y lo ejecuta en silencio.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Solo para este usuario</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Para todos los usuarios de este PC</value>
+  </data>
 </root>

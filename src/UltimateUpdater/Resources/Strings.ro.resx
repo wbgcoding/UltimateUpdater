@@ -3301,4 +3301,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Bifează acest pachet după fiecare căutare. Se instalează totuși doar când apeși Actualizează selecția.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Se execută</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update instalează această actualizare.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Deschide pagina din Microsoft Store; Store-ul o instalează.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Deschide {0}; actualizarea rulează acolo.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Descarcă programul de instalare al producătorului și îl rulează silențios.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Doar pentru acest utilizator</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Pentru toți utilizatorii acestui PC</value>
+  </data>
 </root>

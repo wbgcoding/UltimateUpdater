@@ -124,6 +124,10 @@ public abstract class CliUpdateSource : IUpdateSource
     /// </summary>
     protected virtual string ExecutableFor(UpdateItem item) => Executable;
 
+    public string? DescribeInstall(UpdateItem item) => InstallCommandText.Join(ExecutableFor(item), InstallArguments(item));
+
+    public bool DescribesCommand => true;
+
     /// <summary>
     /// Extra environment variables an install or removal runs with, for a tool that only works with the
     /// same environment its scan was given (sdkmanager.bat needs the JAVA_HOME the scan resolved). Null:

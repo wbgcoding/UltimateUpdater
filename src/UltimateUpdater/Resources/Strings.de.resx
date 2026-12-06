@@ -3301,4 +3301,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Dieses Paket nach jeder Suche anhaken. Installiert wird es trotzdem erst, wenn du auf Auswahl aktualisieren drückst.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Ausgeführt wird</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update installiert dieses Update.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Öffnet die Seite im Microsoft Store; der Store installiert es.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Öffnet {0}; dort läuft das Update.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Lädt das Installationsprogramm des Herstellers herunter und führt es still aus.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Nur für diesen Benutzer</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Für alle Benutzer dieses PCs</value>
+  </data>
 </root>

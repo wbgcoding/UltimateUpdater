@@ -3301,4 +3301,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Vink dit pakket na elke zoekopdracht aan. Het wordt nog steeds pas geïnstalleerd als je op Selectie bijwerken drukt.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Uitgevoerd</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update installeert deze update.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Opent de pagina in de Microsoft Store; de Store installeert het.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Opent {0}; de update wordt daar uitgevoerd.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Downloadt het installatieprogramma van de fabrikant en voert het stil uit.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Alleen voor deze gebruiker</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Voor alle gebruikers van deze pc</value>
+  </data>
 </root>

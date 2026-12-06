@@ -27,6 +27,9 @@ public interface IRowActions
     {
     }
 
+    /// <summary>What installing this row runs (command or sentence), asked of its source when the hover text opens; null when the source says nothing.</summary>
+    InstallDescription? DescribeInstall(UpdateItem item) => null;
+
     /// <summary>Queues just this one row for installation (joining any batch already running).</summary>
     void InstallSingle(UpdateRowViewModel row)
     {

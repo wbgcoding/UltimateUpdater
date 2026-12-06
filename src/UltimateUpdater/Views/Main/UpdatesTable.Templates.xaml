@@ -317,8 +317,26 @@
                     <TextBlock Grid.Column="0" Text="{Binding Name}"
                                VerticalAlignment="Center"
                                TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
-                               ToolTip="{Binding NameTooltip}"
-                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+                        <!-- The facts, then (where the source can say) what an install runs: the command in a
+                             monospace face or one sentence, who it is for, and the admin line. -->
+                        <TextBlock.ToolTip>
+                            <StackPanel MaxWidth="460">
+                                <TextBlock Text="{Binding NameTooltip}" TextWrapping="Wrap"/>
+                                <StackPanel Margin="0,8,0,0"
+                                            Visibility="{Binding HasWhatRuns, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="{Binding WhatRunsTitle}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding WhatRunsCommand}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                               FontFamily="Cascadia Mono, Consolas"
+                                               Visibility="{Binding HasWhatRunsCommand, Converter={StaticResource BoolToVisibility}}"/>
+                                    <TextBlock Text="{Binding WhatRunsSentence}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                               Visibility="{Binding HasWhatRunsSentence, Converter={StaticResource BoolToVisibility}}"/>
+                                    <TextBlock Text="{Binding WhatRunsScope}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                               Opacity="0.8"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </TextBlock.ToolTip>
+                    </TextBlock>
                     <!-- Both marks sit to the RIGHT of the name: the
                          critical badge first, then the ignored mark. -->
                     <Border x:Name="RowCriticalBadge" Grid.Column="1" Margin="8,0,0,0" Padding="8,2" CornerRadius="5"

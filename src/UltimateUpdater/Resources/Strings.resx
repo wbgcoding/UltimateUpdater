@@ -3301,4 +3301,25 @@ Continue with admin rights?</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Tick this package after every search. It is still only installed when you press Update selected.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Runs</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update installs this update.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Opens the Microsoft Store page; the Store installs it.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Opens {0}; the update runs there.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Downloads the vendor's installer and runs it silently.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>For this user only</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>For all users of this PC</value>
+  </data>
 </root>

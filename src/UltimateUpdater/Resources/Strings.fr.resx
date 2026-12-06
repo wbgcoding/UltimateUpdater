@@ -3301,4 +3301,25 @@ Continuer avec les droits administrateur ?</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Coche ce paquet après chaque recherche. Il n'est installé que lorsque vous cliquez sur Mettre à jour la sélection.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Exécuté</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update installe cette mise à jour.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Ouvre la page du Microsoft Store ; le Store l'installe.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Ouvre {0} ; la mise à jour s'y déroule.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Télécharge le programme d'installation de l'éditeur et l'exécute en mode silencieux.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Pour cet utilisateur uniquement</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Pour tous les utilisateurs de ce PC</value>
+  </data>
 </root>

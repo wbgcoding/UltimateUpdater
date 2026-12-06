@@ -3301,4 +3301,25 @@ Continuare con privilegi di amministratore?</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Seleziona questo pacchetto dopo ogni ricerca. Viene comunque installato solo quando premi Aggiorna selezionati.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Viene eseguito</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update installa questo aggiornamento.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Apre la pagina di Microsoft Store; lo Store lo installa.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Apre {0}; l'aggiornamento si svolge lì.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Scarica il programma di installazione del produttore e lo esegue in modo silenzioso.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Solo per questo utente</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Per tutti gli utenti di questo PC</value>
+  </data>
 </root>

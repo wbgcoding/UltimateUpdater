@@ -3301,4 +3301,25 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>每次搜索后都勾选此软件包。只有点击“更新所选”后才会安装。</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>执行内容</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>此更新由 Windows 更新安装。</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>打开 Microsoft Store 页面，由商店负责安装。</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>打开 {0}，更新在其中进行。</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>下载厂商的安装程序并以静默方式运行。</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>仅限当前用户</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>适用于此电脑的所有用户</value>
+  </data>
 </root>

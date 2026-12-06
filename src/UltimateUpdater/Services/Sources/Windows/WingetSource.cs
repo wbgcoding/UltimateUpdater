@@ -63,6 +63,12 @@ public sealed class WingetSource : IUpdateSource, IFreshInstallSource, IScanNote
     /// (<see cref="VersionPinnedInstallArguments"/>, already exercised inside the retry ladder below).</summary>
     public bool SupportsVersionPinning => true;
 
+    /// <summary>The first rung of the install ladder, the command every upgrade starts with.</summary>
+    public string? DescribeInstall(UpdateItem item) =>
+        InstallCommandText.Join("winget", InstallArguments(item.Id, SafeSource(item)));
+
+    public bool DescribesCommand => true;
+
     public Task<bool> IsAvailableAsync(CancellationToken cancellationToken) =>
         Task.FromResult(ProcessRunner.Exists("winget"));
 

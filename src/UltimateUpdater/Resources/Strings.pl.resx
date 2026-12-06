@@ -3301,4 +3301,25 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Zaznacza ten pakiet po każdym wyszukiwaniu. Zostanie zainstalowany dopiero po kliknięciu Aktualizuj zaznaczone.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Uruchamiane</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Tę aktualizację instaluje Windows Update.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Otwiera stronę w sklepie Microsoft Store; instaluje go sklep.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Otwiera {0}; aktualizacja odbywa się tam.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Pobiera instalator producenta i uruchamia go po cichu.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Tylko dla tego użytkownika</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Dla wszystkich użytkowników tego komputera</value>
+  </data>
 </root>

@@ -60,6 +60,16 @@ public interface IUpdateSource
     /// </summary>
     bool CanUninstall(UpdateItem item) => false;
 
+    /// <summary>
+    /// What an install of this item runs, for the row's hover text: the command line for a tool-driven source, or
+    /// one plain sentence for a source that hands off (Windows Update, the Store, a launcher). Never carries a
+    /// secret. Default: nothing to say.
+    /// </summary>
+    string? DescribeInstall(UpdateItem item) => null;
+
+    /// <summary>True when <see cref="DescribeInstall"/> returns a command line (shown in a monospace face), false for a sentence.</summary>
+    bool DescribesCommand => false;
+
     /// <summary>Removes the item. Routed like an install (elevated where the source needs admin). Default throws.</summary>
     Task UninstallAsync(UpdateItem item, IProgress<InstallProgress> progress, CancellationToken cancellationToken) =>
         throw new NotSupportedException($"{Id} cannot uninstall '{item.Id}'.");

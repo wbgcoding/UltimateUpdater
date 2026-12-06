@@ -3301,4 +3301,25 @@ Continuar com direitos de administrador?</value>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
     <value>Marca este pacote após cada pesquisa. Ele só é instalado quando você clica em Atualizar selecionados.</value>
   </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Executa</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>O Windows Update instala esta atualização.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Abre a página da Microsoft Store; a Store instala.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Abre {0}; a atualização é feita lá.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Baixa o instalador do fabricante e o executa em modo silencioso.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Somente para este usuário</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Para todos os usuários deste PC</value>
+  </data>
 </root>
