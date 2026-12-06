@@ -1,22 +1,18 @@
-using System.Buffers.Binary;
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
-using System.Security;
 using System.Text;
 using Microsoft.Win32;
-using Microsoft.Win32.SafeHandles;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Uninstall;
+using static UltimateUpdater.Services.Startup.StartupReadHelpers;
 
 namespace UltimateUpdater.Services.Startup;
 
 /// <summary>Reads startup apps in the current user's context. Registry commands and shortcuts are never run.</summary>
 internal sealed class StartupAppReader
 {
-    internal const int MaxValueLength = 4096;
-    private const int MaxTextBytes = (MaxValueLength + 1) * sizeof(char);
     internal const string CurrentVersion = @"Software\Microsoft\Windows\CurrentVersion";
     internal const string ApprovedRoot = CurrentVersion + @"\Explorer\StartupApproved";
     internal const string StoreRoot = @"Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppModel\SystemAppData";
@@ -338,47 +334,6 @@ internal sealed class StartupAppReader
             }
         })).Value;
 
-    private enum TargetState { Unknown, File, Directory, Missing }
-
-    private static TargetState Probe(string path)
-    {
-        // Only ordinary drive paths are probed. UNC, device paths, mapped drives and reparse points
-        // stay unknown so a read does not connect to a server or label an unverified target broken.
-        if (path.Length < 3 || !char.IsAsciiLetter(path[0]) || path[1] != ':' || path[2] is not ('\\' or '/') ||
-            path.IndexOfAny([':', '*', '?', '<', '>', '|', '"'], 2) >= 0)
-        {
-            return TargetState.Unknown;
-        }
-
-        try
-        {
-            var full = Path.GetFullPath(path);
-            var root = Path.GetPathRoot(full)!;
-            if (new DriveInfo(root).DriveType is not (DriveType.Fixed or DriveType.Removable or DriveType.Ram or DriveType.CDRom))
-                return TargetState.Unknown;
-
-            var current = root;
-            var attributes = FileAttributes.Directory;
-            foreach (var part in full[root.Length..].Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries))
-            {
-                current = Path.Combine(current, part);
-                attributes = File.GetAttributes(current);
-                if ((attributes & FileAttributes.ReparsePoint) != 0)
-                    return TargetState.Unknown;
-            }
-
-            return (attributes & FileAttributes.Directory) != 0 ? TargetState.Directory : TargetState.File;
-        }
-        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
-        {
-            return TargetState.Missing;
-        }
-        catch (Exception ex) when (IsReadError(ex))
-        {
-            return TargetState.Unknown;
-        }
-    }
-
     private static string? ReadShortcutPath(string path)
     {
         const uint RawPath = 4;
@@ -406,9 +361,6 @@ internal sealed class StartupAppReader
     private static bool IsCommand(string value) =>
         value.Length <= MaxValueLength && !string.IsNullOrWhiteSpace(value) &&
         !value.Any(c => char.IsControl(c) && c != '\t');
-
-    internal static bool IsReadError(Exception error) =>
-        error is IOException or UnauthorizedAccessException or SecurityException or ArgumentException or NotSupportedException;
 }
 
 internal interface IStartupAppRegistry
@@ -433,35 +385,11 @@ internal sealed class StartupAppRegistry(LoggingService logging) : IStartupAppRe
         if (key is null)
             return null;
 
-        var bytes = new byte[maxBytes];
-        var size = bytes.Length;
-        var status = RegQueryValueEx(key.Handle, name, IntPtr.Zero, out var type, bytes, ref size);
-        const int FileNotFound = 2;
-        if (status == FileNotFound)
-            return null;
-        if (status != 0 || size > bytes.Length || size < 0)
-            throw new IOException("Startup registry value could not be read within its size limit.");
-
-        return type switch
-        {
-            RegistryValueKind.String or RegistryValueKind.ExpandString when size % sizeof(char) == 0 => DecodeText(bytes, size),
-            RegistryValueKind.Binary => bytes[..size],
-            RegistryValueKind.DWord when size == sizeof(int) => BinaryPrimitives.ReadInt32LittleEndian(bytes),
-            _ => throw new IOException("Startup registry value has an invalid type or size."),
-        };
-    }
-
-    private static readonly UnicodeEncoding RegistryText = new(bigEndian: false, byteOrderMark: false, throwOnInvalidBytes: true);
-
-    private static string DecodeText(byte[] bytes, int size)
-    {
-        var text = RegistryText.GetString(bytes, 0, size);
-        return text.EndsWith('\0') ? text[..^1] : text;
+        return ReadRegistryValue(key, name, maxBytes);
     }
 
     // PackagedApps uses a hive prefix. Startup package metadata is only read from HKCU.
     private const string UserPrefix = @"HKCU\";
-    private const int MaxTextBytes = (StartupAppReader.MaxValueLength + 1) * sizeof(char);
 
     public IReadOnlyList<string> SubKeyNames(string keyPath)
     {
@@ -472,7 +400,7 @@ internal sealed class StartupAppRegistry(LoggingService logging) : IStartupAppRe
         {
             return ReadNames(RegistryHive.CurrentUser, RegistryView.Registry64, keyPath[UserPrefix.Length..], subkeys: true);
         }
-        catch (Exception ex) when (StartupAppReader.IsReadError(ex))
+        catch (Exception ex) when (IsReadError(ex))
         {
             logging.Warn("Startup: could not list package metadata.");
             return [];
@@ -488,10 +416,10 @@ internal sealed class StartupAppRegistry(LoggingService logging) : IStartupAppRe
         {
             var value = ReadValue(RegistryHive.CurrentUser, RegistryView.Registry64, keyPath[UserPrefix.Length..],
                 valueName, MaxTextBytes);
-            if (value is null || value is string { Length: <= StartupAppReader.MaxValueLength })
+            if (value is null || value is string { Length: <= MaxValueLength })
                 return value as string;
         }
-        catch (Exception ex) when (StartupAppReader.IsReadError(ex))
+        catch (Exception ex) when (IsReadError(ex))
         {
             // Package metadata is optional when no readable display name is available.
         }
@@ -499,8 +427,4 @@ internal sealed class StartupAppRegistry(LoggingService logging) : IStartupAppRe
         logging.Warn("Startup: ignored an unreadable or invalid package metadata value.");
         return null;
     }
-
-    [DllImport("advapi32.dll", EntryPoint = "RegQueryValueExW", CharSet = CharSet.Unicode, ExactSpelling = true)]
-    private static extern int RegQueryValueEx(SafeRegistryHandle key, string name, IntPtr reserved,
-        out RegistryValueKind type, [Out] byte[] data, ref int size);
 }

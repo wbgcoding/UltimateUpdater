@@ -89,6 +89,7 @@ public sealed record StartupEntry
     public StartupServiceStartType? StartType { get; init; }
     public bool IsRunning { get; init; }
     public string? Account { get; init; }
+    public string? Description { get; init; }
 
     public string? TaskPath { get; init; }
     public StartupTaskTriggers Triggers { get; init; }
