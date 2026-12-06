@@ -3238,4 +3238,31 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>Não foi possível iniciar {0}.</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Pasta de instalação do programa removido</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Pasta com o nome do editor e do programa</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Chave do Registro com o nome do editor e do programa</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Atalho que apontava para a pasta de instalação</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Atalho cujo destino já não existe</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Encontrado apenas pelo nome</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Parece um vestígio do programa</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Não marcado: a correspondência não é certa, por isso decide você.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Abrir no Explorador</value>
+  </data>
 </root>

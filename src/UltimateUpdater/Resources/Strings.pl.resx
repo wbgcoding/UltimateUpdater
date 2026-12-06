@@ -3238,4 +3238,31 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>Nie udało się uruchomić {0}.</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Folder instalacji usuniętego programu</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Folder nazwany od wydawcy i programu</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Klucz rejestru nazwany od wydawcy i programu</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Skrót wskazujący na folder instalacji</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Skrót, którego cel już nie istnieje</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Znaleziono tylko po nazwie</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Wygląda na pozostałość po programie</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Niezaznaczone: dopasowanie nie jest pewne, więc decydujesz Ty.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Otwórz w Eksploratorze</value>
+  </data>
 </root>

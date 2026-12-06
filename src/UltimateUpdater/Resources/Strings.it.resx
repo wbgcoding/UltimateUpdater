@@ -3238,4 +3238,31 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>Impossibile avviare {0}.</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Cartella di installazione del programma rimosso</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Cartella con il nome dell'editore e del programma</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Chiave del Registro con il nome dell'editore e del programma</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Collegamento che puntava alla cartella di installazione</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Collegamento il cui obiettivo non esiste più</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Trovato solo tramite il nome</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Sembra una traccia del programma</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Non selezionato: la corrispondenza non è certa, quindi decidi tu.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Apri in Esplora file</value>
+  </data>
 </root>

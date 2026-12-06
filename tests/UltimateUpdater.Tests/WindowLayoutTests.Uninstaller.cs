@@ -628,7 +628,7 @@ public partial class WindowLayoutTests
     [InlineData("de", "light", true)]
     [InlineData("en", "dark", true)]
     [InlineData("en", "light", false)]
-    public void Uninstall_progress_window_shows_the_leftover_step_with_unclipped_checkboxes(string language, string theme, bool narrow)
+    public void Uninstall_progress_window_leftover_step_shows_reasons_and_the_explorer_button(string language, string theme, bool narrow)
     {
         RenderResult? result = null;
 
@@ -648,14 +648,16 @@ public partial class WindowLayoutTests
             owner.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[0].Entry,
             [
                 new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
-                    @"C:\Users\someone\AppData\Roaming\Mozilla\Firefox\Profiles\a-very-long-profile-folder-name.default-release\storage\permanent", "profile", true, 48L * 1024 * 1024, true), true, null),
+                    @"C:\Users\someone\AppData\Roaming\Mozilla\Firefox\Profiles\a-very-long-profile-folder-name.default-release\storage\permanent", "profile", true, 48L * 1024 * 1024, true, LeftoverReason.InstallFolder), true, null) { Opener = _ => { } },
                 new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.RegistryKey, LeftoverLane.User,
-                    @"HKCU\Software\Mozilla\Firefox", "Firefox", false, 0), false, null),
+                    @"HKCU\Software\Mozilla\Firefox", "Firefox", false, 0, Reason: LeftoverReason.PublisherAndNameKey), false, null) { Opener = _ => { } },
             ]));
             owner.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[1].Entry,
             [
                 new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Shortcut, LeftoverLane.Machine,
-                    @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Another Program.lnk", "Another", true, 2048), true, null),
+                    @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Another Program.lnk", "Another", true, 2048, Reason: LeftoverReason.ShortcutIntoInstallFolder), true, null) { Opener = _ => { } },
+                new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
+                    @"C:\Users\someone\AppData\Local\Another Program Cache", "Another", false, 4096, Reason: LeftoverReason.NameOnly), false, null) { Opener = _ => { } },
             ]));
             owner.UpdateLeftoverState();
             var progress = new UninstallProgressViewModel(owner, rows);
@@ -667,6 +669,17 @@ public partial class WindowLayoutTests
             result = WpfHarness.RenderWindow(window, $"uninstall-progress-leftovers-{theme}-{language}{(narrow ? "-narrow" : string.Empty)}", width, height);
 
             Assert.True(AssertCheckBoxesUnclipped(content) >= 1, "no leftover checkbox was rendered, so nothing was measured");
+
+            var reasons = FindAllByName<FrameworkElement>(content, "LeftoverReasonLine");
+            Assert.Equal(4, reasons.Count);
+            Assert.All(reasons, line => Assert.True(line.ActualWidth > 0 && line.ActualHeight > 0, "a reason line was not laid out"));
+            var opens = FindAllByName<FrameworkElement>(content, "LeftoverOpenButton");
+            Assert.Equal(3, opens.Count(button => button.ActualWidth > 0));
+            Assert.All(opens.Where(button => button.ActualWidth > 0), button =>
+            {
+                var origin = button.TransformToAncestor(content).Transform(new Point(0, 0));
+                Assert.True(origin.X >= 0 && origin.X + button.ActualWidth <= content.ActualWidth + 0.5, "the Explorer button leaves the window");
+            });
             foreach (var name in new[] { "HeaderLine", "LeftoversCard", "LeftoversHeading", "LeftoversFreesLine", "LeftoversAllButton", "LeftoversNoneButton",
                 "LeftoversFreedLine", "RestorableLine", "ButtonRow", "RemoveLeftoversButton", "KeepLeftoversButton" })
             {

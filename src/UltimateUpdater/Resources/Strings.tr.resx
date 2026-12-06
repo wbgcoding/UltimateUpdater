@@ -3238,4 +3238,31 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} başlatılamadı.</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Kaldırılan programın kurulum klasörü</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Yayımcı ve program adını taşıyan klasör</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Yayımcı ve program adını taşıyan kayıt defteri anahtarı</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Kurulum klasörünü gösteren kısayol</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Hedefi artık bulunmayan kısayol</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Yalnızca adıyla bulundu</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Programın bir izine benziyor</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>İşaretli değil: Eşleşme kesin değil, karar sizin.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Gezgin'de aç</value>
+  </data>
 </root>

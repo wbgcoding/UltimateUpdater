@@ -3238,4 +3238,31 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} ließ sich nicht starten.</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Installationsordner des entfernten Programms</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Ordner mit Herausgeber- und Programmname</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Registry-Schlüssel mit Herausgeber- und Programmname</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Verknüpfung, die in den Installationsordner zeigte</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Verknüpfung, deren Ziel nicht mehr existiert</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Nur über den Namen gefunden</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Sieht wie eine Spur des Programms aus</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Nicht angehakt: Der Treffer ist nicht sicher, du entscheidest.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Im Explorer öffnen</value>
+  </data>
 </root>

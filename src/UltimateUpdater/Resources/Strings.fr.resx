@@ -3238,4 +3238,31 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} n'a pas pu être démarré.</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Dossier d'installation du programme supprimé</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Dossier nommé d'après l'éditeur et le programme</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Clé de registre nommée d'après l'éditeur et le programme</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Raccourci qui pointait vers le dossier d'installation</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Raccourci dont la cible n'existe plus</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Trouvé uniquement par le nom</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Ressemble à une trace du programme</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Non coché : la correspondance n'est pas certaine, c'est à vous de décider.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Ouvrir dans l'Explorateur</value>
+  </data>
 </root>

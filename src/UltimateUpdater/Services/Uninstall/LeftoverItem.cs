@@ -23,6 +23,34 @@ public enum LeftoverLane
     Machine,
 }
 
+/// <summary>Which rule found a leftover. A fixed set chosen by the scanner, never text taken from the folder or key it describes.</summary>
+public enum LeftoverReason
+{
+    /// <summary>Not recorded (an entry made before reasons existed).</summary>
+    None,
+
+    /// <summary>The install folder the removed program's own entry named.</summary>
+    InstallFolder,
+
+    /// <summary>A folder named like the publisher, holding a folder named like the program.</summary>
+    PublisherAndNameFolder,
+
+    /// <summary>A registry key under the publisher's key, named like the program.</summary>
+    PublisherAndNameKey,
+
+    /// <summary>A shortcut whose target lay inside the install folder and is gone.</summary>
+    ShortcutIntoInstallFolder,
+
+    /// <summary>A shortcut named like the program whose target is gone.</summary>
+    ShortcutTargetGone,
+
+    /// <summary>A folder found by the program's name alone.</summary>
+    NameOnly,
+
+    /// <summary>Anything else that looks like a trace of the program.</summary>
+    Other,
+}
+
 /// <summary>
 /// One thing a removed program left behind. <see cref="Preselected"/> is true only for a certain match (the
 /// install folder, an exact publisher plus name folder or key, a shortcut into the install folder); every other
@@ -36,7 +64,8 @@ public sealed record LeftoverItem(
     string DisplayName,
     bool Preselected,
     long SizeBytes,
-    bool IsLowerBound = false);
+    bool IsLowerBound = false,
+    LeftoverReason Reason = LeftoverReason.None);
 
 /// <summary>The removed program the scan looks for traces of. Name and publisher come from the program's
 /// registry entry and are untrusted text; they only ever select what to look at, never what to run.</summary>

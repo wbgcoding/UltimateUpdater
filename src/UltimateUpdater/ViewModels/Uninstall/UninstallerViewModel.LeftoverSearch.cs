@@ -77,7 +77,7 @@ public sealed partial class UninstallerViewModel
             new UninstallLeftoverGroup(entry,
             [
                 .. found.OrderByDescending(candidate => candidate.SizeBytes).Select(candidate => new LeftoverItem(
-                    LeftoverKind.Folder, LeftoverLane.User, candidate.Path, candidate.DisplayName, Preselected: false, candidate.SizeBytes)),
+                    LeftoverKind.Folder, LeftoverLane.User, candidate.Path, candidate.DisplayName, Preselected: false, candidate.SizeBytes, Reason: LeftoverReason.Other)),
             ]),
         ];
     }

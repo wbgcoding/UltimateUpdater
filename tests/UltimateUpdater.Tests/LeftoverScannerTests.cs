@@ -451,4 +451,27 @@ public sealed class LeftoverScannerTests
 
         Assert.False(Assert.Single(Scan(tree, Notes)).IsLowerBound);
     }
+
+    [Fact]
+    public void Each_found_leftover_carries_the_reason_of_the_rule_that_matched()
+    {
+        using var tree = new LeftoverTree();
+        var install = tree.Folder("Program Files", "Notes Tool");
+        var publisherFolder = tree.Folder("Program Files", "Contoso", "ContosoNotes");
+        var nameOnly = tree.Folder("AppData", "Roaming", "Contoso Notes");
+        tree.Registry.Set(@"HKCU\Software\Contoso\Contoso Notes", "Setting", "1");
+        tree.Shortcut(tree.UserStartMenu, "My editor", Path.Combine(install, "bin", "edit.exe"));
+        tree.Shortcut(tree.Desktop, "Contoso Notes", Path.Combine(tree.ProgramFiles, "Elsewhere", "gone.exe"));
+
+        var items = Scan(tree, Notes with { InstallLocation = install });
+
+        LeftoverReason ReasonOf(Func<LeftoverItem, bool> pick) => items.Single(pick).Reason;
+        Assert.Equal(LeftoverReason.InstallFolder, ReasonOf(i => i.Path == install));
+        Assert.Equal(LeftoverReason.PublisherAndNameFolder, ReasonOf(i => i.Path == publisherFolder));
+        Assert.Equal(LeftoverReason.NameOnly, ReasonOf(i => i.Path == nameOnly));
+        Assert.Equal(LeftoverReason.PublisherAndNameKey, ReasonOf(i => i.Kind == LeftoverKind.RegistryKey));
+        Assert.Equal(LeftoverReason.ShortcutIntoInstallFolder, ReasonOf(i => i.Path.EndsWith("My editor.lnk")));
+        Assert.Equal(LeftoverReason.ShortcutTargetGone, ReasonOf(i => i.Path.EndsWith("Contoso Notes.lnk")));
+        Assert.DoesNotContain(items, i => i.Reason == LeftoverReason.None);
+    }
 }

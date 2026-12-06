@@ -3238,4 +3238,31 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>无法启动 {0}。</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>已卸载程序的安装文件夹</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>以发布者和程序命名的文件夹</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>以发布者和程序命名的注册表项</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>指向安装文件夹的快捷方式</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>目标已不存在的快捷方式</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>仅按名称找到</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>看起来是该程序的残留</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>未勾选：匹配并不确定，由你决定。</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>在资源管理器中打开</value>
+  </data>
 </root>

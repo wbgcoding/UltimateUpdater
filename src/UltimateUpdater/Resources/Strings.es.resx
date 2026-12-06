@@ -3238,4 +3238,31 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>No se pudo iniciar {0}.</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Carpeta de instalación del programa eliminado</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Carpeta con el nombre del editor y del programa</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Clave del Registro con el nombre del editor y del programa</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Acceso directo que apuntaba a la carpeta de instalación</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Acceso directo cuyo destino ya no existe</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Encontrado solo por el nombre</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Parece un resto del programa</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Sin marcar: la coincidencia no es segura, así que decides tú.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Abrir en el Explorador</value>
+  </data>
 </root>

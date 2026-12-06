@@ -3238,4 +3238,31 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} nu a putut fi pornit.</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Folderul de instalare al programului eliminat</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Folder numit după editor și program</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Cheie de registry numită după editor și program</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Comandă rapidă care indica folderul de instalare</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Comandă rapidă a cărei țintă nu mai există</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Găsit doar după nume</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Pare o urmă a programului</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Nebifat: potrivirea nu este sigură, deci decizi tu.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Deschide în Explorer</value>
+  </data>
 </root>

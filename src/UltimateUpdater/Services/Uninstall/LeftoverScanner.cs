@@ -78,7 +78,11 @@ internal sealed class LeftoverScanner
 
             var key = $"{item.Kind}|{item.Path}";
             if (items.TryGetValue(key, out var known))
-                item = item with { Preselected = known.Preselected || item.Preselected };
+            {
+                // The surer rule names the item: a certain find keeps its reason over a later unsure one.
+                var reason = item.Preselected && !known.Preselected ? item.Reason : known.Reason;
+                item = item with { Preselected = known.Preselected || item.Preselected, Reason = reason };
+            }
 
             items[key] = item;
         }
@@ -117,7 +121,7 @@ internal sealed class LeftoverScanner
         var certain = _roots.ProgramInstallRoots.Any(root => LeftoverRoots.DepthBelow(installFolder, root) is 1 or 2)
             || LeftoverRoots.IsInLauncherLibrary(installFolder);
 
-        add(FolderItem(installFolder, certain, cancellationToken));
+        add(FolderItem(installFolder, certain, LeftoverReason.InstallFolder, cancellationToken));
     }
 
     private void AddNamedFolders(
@@ -148,14 +152,14 @@ internal sealed class LeftoverScanner
                         if (string.Equals(LeftoverNames.Normalize(Path.GetFileName(sub)), name, StringComparison.Ordinal)
                             && AcceptFolder(sub, claims))
                         {
-                            add(FolderItem(sub, preselected: true, cancellationToken));
+                            add(FolderItem(sub, preselected: true, LeftoverReason.PublisherAndNameFolder, cancellationToken));
                         }
                     }
                 }
                 else if (childName == name && AcceptFolder(child, claims))
                 {
                     // Named like the program but not tied to its publisher: listed, never ticked.
-                    add(FolderItem(child, preselected: false, cancellationToken));
+                    add(FolderItem(child, preselected: false, LeftoverReason.NameOnly, cancellationToken));
                 }
             }
         }
@@ -164,11 +168,11 @@ internal sealed class LeftoverScanner
     private bool AcceptFolder(string folder, LeftoverClaims claims) =>
         LeftoverTargetSafety.IsSafeFolder(folder, _roots, out _) && !claims.ClaimsFolder(folder, _roots);
 
-    private LeftoverItem FolderItem(string folder, bool preselected, CancellationToken cancellationToken)
+    private LeftoverItem FolderItem(string folder, bool preselected, LeftoverReason reason, CancellationToken cancellationToken)
     {
         var (bytes, lowerBound) = DirectorySizeWalker.MeasureWithLimit(folder, MeasureDepth, MeasureFiles, cancellationToken);
         return new LeftoverItem(
-            LeftoverKind.Folder, _roots.LaneOfFolder(folder), folder, Path.GetFileName(folder), preselected, bytes, lowerBound);
+            LeftoverKind.Folder, _roots.LaneOfFolder(folder), folder, Path.GetFileName(folder), preselected, bytes, lowerBound, reason);
     }
 
     private void AddRegistryKeys(
@@ -190,7 +194,7 @@ internal sealed class LeftoverScanner
 
                     var keyPath = $@"{publisherPath}\{programKey}";
                     if (LeftoverTargetSafety.IsSafeRegistryKeyPath(keyPath, out _))
-                        add(new LeftoverItem(LeftoverKind.RegistryKey, lane, keyPath, $"{publisherKey}\\{programKey}", true, 0));
+                        add(new LeftoverItem(LeftoverKind.RegistryKey, lane, keyPath, $"{publisherKey}\\{programKey}", true, 0, Reason: LeftoverReason.PublisherAndNameKey));
                 }
             }
         }
@@ -248,7 +252,8 @@ internal sealed class LeftoverScanner
             if (!LeftoverTargetSafety.IsSafeShortcut(file, _roots, out _))
                 continue;
 
-            add(new LeftoverItem(LeftoverKind.Shortcut, lane, file, Path.GetFileNameWithoutExtension(file), intoInstall, 0));
+            add(new LeftoverItem(LeftoverKind.Shortcut, lane, file, Path.GetFileNameWithoutExtension(file), intoInstall, 0,
+                Reason: intoInstall ? LeftoverReason.ShortcutIntoInstallFolder : LeftoverReason.ShortcutTargetGone));
         }
     }
 

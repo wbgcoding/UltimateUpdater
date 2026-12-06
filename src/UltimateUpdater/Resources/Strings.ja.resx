@@ -3238,4 +3238,31 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} を起動できませんでした。</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>削除したプログラムのインストール フォルダー</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>発行元とプログラムの名前が付いたフォルダー</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>発行元とプログラムの名前が付いたレジストリ キー</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>インストール フォルダーを指していたショートカット</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>リンク先がなくなったショートカット</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>名前だけで見つかりました</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>プログラムの痕跡のようです</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>オフのままです。一致が確実ではないため、判断はあなたに任せます。</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>エクスプローラーで開く</value>
+  </data>
 </root>

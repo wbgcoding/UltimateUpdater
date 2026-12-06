@@ -3238,4 +3238,31 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} kon niet worden gestart.</value>
   </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Installatiemap van het verwijderde programma</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Map met de naam van de uitgever en het programma</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Registersleutel met de naam van de uitgever en het programma</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Snelkoppeling die naar de installatiemap wees</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Snelkoppeling waarvan het doel niet meer bestaat</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Alleen op naam gevonden</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Lijkt op een restant van het programma</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Niet aangevinkt: de overeenkomst is niet zeker, dus jij beslist.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Openen in Verkenner</value>
+  </data>
 </root>

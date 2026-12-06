@@ -299,7 +299,7 @@ public sealed class LeftoverQuarantineTests
         {
             var folder = Path.Combine(root, name);
             Directory.CreateDirectory(folder);
-            File.WriteAllText(Path.Combine(folder, "manifest.json"), "{}");
+            File.WriteAllText(Path.Combine(folder, QuarantineStore.ManifestName), "{}");
         }
 
         File.WriteAllText(Path.Combine(root, "2026-01-01_000000"), "a file with a folder-like name");
@@ -1191,5 +1191,32 @@ public sealed class MachineQuarantineTests : IDisposable
         Assert.Equal(0, result.GetProperty("restoredCount").GetInt32());
         Assert.Contains(lines, l => l.GetProperty("type").GetString() == "done");
         Assert.False(Directory.Exists(original));
+    }
+
+    [Fact]
+    public async Task A_manifest_written_before_reasons_existed_still_reads()
+    {
+        using var tree = new LeftoverTree();
+        var folder = tree.Folder("AppData", "Roaming", "Contoso Notes");
+        var userRoot = QuarantineStore.UserRoot(tree.LocalAppData);
+
+        using var session = QuarantineSession.OpenUser("Contoso Notes", new LoggingService(), userRoot);
+        Assert.NotNull(session);
+        Assert.True(session!.TryMove(FolderItem(folder) with { Reason = LeftoverReason.NameOnly }));
+        var written = Assert.Single(QuarantineStore.ReadManifest(session.Root)!.Items);
+        Assert.Equal(LeftoverReason.NameOnly, written.Reason);
+
+        // The same manifest as an older build wrote it: no "reason" member at all.
+        var manifestFile = Path.Combine(session.Root, QuarantineStore.ManifestName);
+        var old = System.Text.RegularExpressions.Regex.Replace(File.ReadAllText(manifestFile), @",?\s*""reason"":\s*""[A-Za-z]+""", string.Empty);
+        Assert.DoesNotContain("reason", old, StringComparison.OrdinalIgnoreCase);
+        File.WriteAllText(manifestFile, old);
+
+        var read = Assert.Single(QuarantineStore.ReadManifest(session.Root)!.Items);
+        Assert.Equal(LeftoverReason.None, read.Reason);
+
+        var restored = await new QuarantineRestorer(new LoggingService(), tree.Roots)
+            .RestoreAsync(session.Root, LeftoverLane.User, CancellationToken.None);
+        Assert.Equal(new QuarantineRestoreResult(1, 0, 0), restored);
     }
 }
