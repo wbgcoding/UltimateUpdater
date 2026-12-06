@@ -3154,4 +3154,13 @@ Continue with admin rights?</value>
   <data name="TutorialDismiss" xml:space="preserve">
     <value>Got it</value>
   </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Check for new versions of this app now and then?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>No, thanks</value>
+  </data>
 </root>

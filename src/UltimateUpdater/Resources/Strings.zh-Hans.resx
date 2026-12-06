@@ -3154,4 +3154,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="TutorialDismiss" xml:space="preserve">
     <value>知道了</value>
   </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>是否不定期检查此应用的新版本？</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>不用了</value>
+  </data>
 </root>

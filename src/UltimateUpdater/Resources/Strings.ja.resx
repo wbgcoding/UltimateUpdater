@@ -3154,4 +3154,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="TutorialDismiss" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>このアプリの新しいバージョンを、ときどき確認しますか？</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
 </root>

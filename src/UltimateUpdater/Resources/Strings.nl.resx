@@ -3154,4 +3154,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="TutorialDismiss" xml:space="preserve">
     <value>Begrepen</value>
   </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Af en toe controleren op nieuwe versies van deze app?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>Nee, bedankt</value>
+  </data>
 </root>

@@ -248,6 +248,9 @@ public sealed class SelfUpdateSettings
 {
     public bool Enabled { get; set; } = false;
     public bool CheckOnStart { get; set; } = true;
+
+    /// <summary>True once the one-time "check for new versions now and then?" question has been answered (either way), or the check was already on. A factory reset asks again.</summary>
+    public bool OfferAnswered { get; set; }
 }
 
 /// <summary>

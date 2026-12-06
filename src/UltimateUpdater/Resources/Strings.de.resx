@@ -3154,4 +3154,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="TutorialDismiss" xml:space="preserve">
     <value>Verstanden</value>
   </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Ab und zu nach neuen Versionen dieser App suchen?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>Nein, danke</value>
+  </data>
 </root>

@@ -3154,4 +3154,13 @@ Esto no se puede deshacer.</value>
   <data name="TutorialDismiss" xml:space="preserve">
     <value>Entendido</value>
   </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>¿Buscar de vez en cuando nuevas versiones de esta aplicación?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>No, gracias</value>
+  </data>
 </root>

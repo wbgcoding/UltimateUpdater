@@ -3154,4 +3154,13 @@ Continuar com direitos de administrador?</value>
   <data name="TutorialDismiss" xml:space="preserve">
     <value>Entendido</value>
   </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Procurar novas versões deste aplicativo de vez em quando?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Sim</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>Não, obrigado</value>
+  </data>
 </root>

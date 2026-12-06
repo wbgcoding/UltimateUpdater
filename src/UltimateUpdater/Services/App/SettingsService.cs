@@ -587,7 +587,11 @@ public sealed class SettingsService
         }
 
         if (settings.SchemaVersion < 3)
+        {
             settings.Ui.TutorialDone = true;
+            // Someone who already switched the self-update check on has answered the offer.
+            settings.SelfUpdate.OfferAnswered |= settings.SelfUpdate.Enabled;
+        }
 
         AutomationSettingsNormalizer.MigrateLegacyScanFields(settings, apply: settings.SchemaVersion < 3);
 
