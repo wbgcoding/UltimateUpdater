@@ -1,0 +1,45 @@
+<UserControl x:Class="UltimateUpdater.Views.Settings.AdvancedSection"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SettingsStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- Advanced -->
+        <TextBlock x:Name="AdvancedHeader" Text="{Binding Loc[SettingsAdvancedGroup]}" Style="{StaticResource SectionHeader}"/>
+
+        <!-- Factory reset: back to defaults, or defaults plus every cached file wiped. Both confirm
+             first; deleting data warns in red. The card reads as dangerous at a glance (icon, description
+             and a filled danger button) while its own background stays normal, so the page does not turn
+             into a red block. The red confirmation dialog is what actually guards it. -->
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Grid.Column="0" Symbol="ArrowReset24" Style="{StaticResource CardIcon}"
+                               Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsResetDesc]}">
+                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsResetGroup]}"/>
+                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsResetDesc]}"
+                               Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+                </StackPanel>
+                <!-- Styled by the shared DangerButton / DangerButtonLabel styles (App.xaml), which explain the fixed red and the own-Foreground label. -->
+                <ui:Button x:Name="ResetEverythingButton" Grid.Column="2" VerticalAlignment="Center"
+                           Style="{StaticResource DangerButton}"
+                           Command="{Binding ResetEverythingCommand}">
+                    <TextBlock x:Name="ResetEverythingLabel" Style="{StaticResource DangerButtonLabel}"
+                               Text="{Binding Loc[SettingsResetEverything]}"/>
+                </ui:Button>
+            </Grid>
+        </Border>
+    </StackPanel>
+</UserControl>
