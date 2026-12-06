@@ -22,7 +22,7 @@ public partial class CleanupViewModel
     }
 
     /// <summary>Asks for administrator rights before measuring: without them sfc, the DISM sequence and Disk Cleanup do nothing and Windows' temp folders cannot be measured or emptied in full. Declining is a normal answer: the run continues unelevated and the affected rows are marked skipped. Returns true when the user said no (or the helper could not be started).</summary>
-    private async Task<bool> EnsureElevationAsync(
+    internal async Task<bool> EnsureElevationAsync(
         CancellationToken cancellationToken, IReadOnlyCollection<CleanupItemViewModel>? scope = null)
     {
         var needsAdmin = (scope ?? Items).Any(i => i.IsSelected && i.NeedsElevation);
@@ -40,11 +40,15 @@ public partial class CleanupViewModel
         var force = false;
         if (!_elevated.IsRunning)
         {
-            var accepted = Dialogs.Confirm(
-                Loc["CleanupAdminHeadline"],
-                Loc["CleanupAdminBody"],
-                confirmText: Loc["CleanupAdminConfirm"],
-                cancelText: Loc["CleanupAdminDecline"]);
+            var headline = Loc["CleanupAdminHeadline"];
+            var body = BuildAdminBody(scope);
+            var accepted = AdminConfirmOverride is { } answer
+                ? answer(headline, body)
+                : Dialogs.Confirm(
+                    headline,
+                    body,
+                    confirmText: Loc["CleanupAdminConfirm"],
+                    cancelText: Loc["CleanupAdminDecline"]);
 
             if (!accepted)
             {
@@ -61,6 +65,27 @@ public partial class CleanupViewModel
 
         SetElevationHints(show: !started);
         return !started;
+    }
+
+    /// <summary>Test seam: answers the admin prompt (headline, body) instead of showing it.</summary>
+    internal Func<string, string, bool>? AdminConfirmOverride { get; set; }
+
+    /// <summary>The most areas the admin prompt names before it counts the rest.</summary>
+    private const int AdminPromptNamedAreas = 6;
+
+    /// <summary>The prompt text: the ticked rows that need admin rights, in list order, the first few by name and the rest as a count.</summary>
+    internal string BuildAdminBody(IReadOnlyCollection<CleanupItemViewModel>? scope = null)
+    {
+        var titles = (scope ?? Items)
+            .Where(i => i.IsSelected && i.NeedsElevation)
+            .Select(i => i.Title)
+            .ToList();
+
+        var list = string.Join(", ", titles.Take(AdminPromptNamedAreas));
+        if (titles.Count > AdminPromptNamedAreas)
+            list += " " + string.Format(Loc["CleanupAdminBodyMore"], titles.Count - AdminPromptNamedAreas);
+
+        return string.Format(Loc["CleanupAdminBody"], list);
     }
 
     /// <summary><see cref="EnsureElevationAsync"/> for an unattended run, without a dialog. PromptAllowed starts the helper if it is not running (the one case that can raise UAC); OnlyIfHelperRunning goes on only with a helper that already runs; Never leaves the rows needing rights to be skipped. Returns true when the rows needing rights cannot use the helper.</summary>

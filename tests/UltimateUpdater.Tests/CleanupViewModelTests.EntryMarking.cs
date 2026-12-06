@@ -227,7 +227,7 @@ public partial class CleanupViewModelTests
 
     /// <summary>The risky row's dot must paint the CRITICAL brush, not caution amber: red, but
     /// its own word, so the scale never reads like update severity. The colour itself
-    /// lives purely in two XAML <c>DataTrigger</c>s (the category-row dot and the per-entry dot), so the
+    /// lives purely in three XAML <c>DataTrigger</c>s (the category-row dot, the per-entry dot and the consequence line dot), so the
     /// brush KEY is asserted directly against the markup rather than through a full render, the same way
     /// <see cref="XamlBindingTests"/> reads the file's own text for its checks.</summary>
     [Fact]
@@ -241,7 +241,7 @@ public partial class CleanupViewModelTests
             @"<Setter Property=""Background"" Value=""\{DynamicResource (?<brush>\w+)\}""",
             System.Text.RegularExpressions.RegexOptions.Singleline);
 
-        Assert.Equal(2, riskyTriggers.Count);
+        Assert.Equal(3, riskyTriggers.Count);
         Assert.All(riskyTriggers, m => Assert.Equal("SystemFillColorCriticalBrush", m.Groups["brush"].Value));
     }
 

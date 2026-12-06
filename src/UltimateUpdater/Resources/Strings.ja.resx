@@ -1356,7 +1356,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>システムファイルを確認（sfc）</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>sfc /scannow で破損した Windows ファイルを置き換えます。削除ではなく修復です。時間がかかり、管理者権限が必要です。</value>
+    <value>sfc /scannow で破損した Windows ファイルを置き換えます。削除ではなく修復で、時間がかかります。</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>コンポーネント ストアを整理</value>
@@ -1374,7 +1374,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>コンポーネントストアを修復（DISM）</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>sfc がファイルを取得するストアに対して DISM /CheckHealth、/ScanHealth、/RestoreHealth を実行します。さらに時間がかかり、管理者権限が必要です。</value>
+    <value>sfc がファイルを取得するストアに対して DISM /CheckHealth、/ScanHealth、/RestoreHealth を実行します。さらに時間がかかります。</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>ディスク上 {0}、Windows と共有 {1}</value>
@@ -1398,19 +1398,19 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>孤立した参照</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>対象が存在しなくなった App Paths、Shared DLLs、ActiveX/COM、および自動起動の項目を削除します。既定ではオフで、管理者権限が必要です。削除前に自動的にバックアップが作成されます。</value>
+    <value>対象が存在しなくなった App Paths、Shared DLLs、ActiveX/COM、および自動起動の項目を削除します。既定ではオフです。削除前に自動的にバックアップが作成されます。</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>孤立したアンインストール項目</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>すでに存在しないプログラムのアンインストール項目を削除します。既定ではオフで、管理者権限が必要です。削除前に自動的にバックアップが作成されます。</value>
+    <value>すでに存在しないプログラムのアンインストール項目を削除します。既定ではオフです。削除前に自動的にバックアップが作成されます。</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>ドライバー</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>接続されなくなったデバイスと、ドライバーストアに残った古いドライバーパッケージです。既定ではオフで、管理者権限が必要です。削除前に自動的にバックアップが作成されます。</value>
+    <value>接続されなくなったデバイスと、ドライバーストアに残った古いドライバーパッケージです。既定ではオフです。削除前に自動的にバックアップが作成されます。</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>次に接続したとき、Windows が見つけられればドライバーが再インストールされます。直近 5 回の実行分のバックアップが保持されます。</value>
@@ -1434,7 +1434,8 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>一部の領域には管理者権限が必要です</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows の一時ファイル、更新キャッシュ、ディスク クリーンアップ、システム修復を完全に測定・クリーンアップするには管理者権限が必要です。
+    <value>チェックした次の項目は、完全に計測してクリーンアップするために管理者権限が必要です。
+{0}
 
 管理者権限で続行しますか？</value>
   </data>
@@ -3153,5 +3154,8 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupLegendName" xml:space="preserve">
     <value>ドットの意味</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>ほか {0} 件</value>
   </data>
 </root>

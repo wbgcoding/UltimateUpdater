@@ -1356,7 +1356,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>检查系统文件（sfc）</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>通过 sfc /scannow 替换损坏的 Windows 文件。是修复而非删除；速度较慢，需要管理员权限。</value>
+    <value>通过 sfc /scannow 替换损坏的 Windows 文件。是修复而非删除，需要一段时间。</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>清理组件存储</value>
@@ -1374,7 +1374,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>修复组件存储（DISM）</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>对 sfc 用作修复源的组件存储运行 DISM /CheckHealth、/ScanHealth 和 /RestoreHealth。速度更慢，需要管理员权限。</value>
+    <value>对 sfc 用作修复源的组件存储运行 DISM /CheckHealth、/ScanHealth 和 /RestoreHealth。速度更慢。</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>磁盘上占用 {0}，与 Windows 共享 {1}</value>
@@ -1398,19 +1398,19 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>孤立引用</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>移除目标已不存在的应用路径、共享 DLL、ActiveX/COM 和自启动条目。默认关闭，需要管理员权限；删除任何内容前会自动创建备份。</value>
+    <value>移除目标已不存在的应用路径、共享 DLL、ActiveX/COM 和自启动条目。默认关闭；删除任何内容前会自动创建备份。</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>孤立的卸载条目</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>移除已不存在程序的卸载条目。默认关闭，需要管理员权限；删除任何内容前会自动创建备份。</value>
+    <value>移除已不存在程序的卸载条目。默认关闭；删除任何内容前会自动创建备份。</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>驱动程序</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>不再连接的设备，以及驱动程序存储中遗留的旧驱动程序包。默认关闭，需要管理员权限；删除任何内容前会自动创建备份。</value>
+    <value>不再连接的设备，以及驱动程序存储中遗留的旧驱动程序包。默认关闭；删除任何内容前会自动创建备份。</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>下次连接该设备时，如果 Windows 能找到驱动程序，会重新安装。最近五次运行的备份会被保留。</value>
@@ -1434,7 +1434,8 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>部分区域需要管理员权限</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows 临时文件、更新缓存、磁盘清理和系统修复需要管理员权限才能被完整测量和清理。
+    <value>以下勾选的区域需要管理员权限才能完整测量和清理：
+{0}
 
 是否以管理员权限继续？</value>
   </data>
@@ -3153,5 +3154,8 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="CleanupLegendName" xml:space="preserve">
     <value>圆点的含义</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>以及另外 {0} 项</value>
   </data>
 </root>

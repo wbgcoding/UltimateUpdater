@@ -1356,7 +1356,7 @@ Cette action est irréversible.</value>
     <value>Vérifier les fichiers système (sfc)</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>Remplace les fichiers Windows endommagés via sfc /scannow. Répare au lieu de supprimer ; lent, nécessite des droits administrateur.</value>
+    <value>Remplace les fichiers Windows endommagés via sfc /scannow. Répare au lieu de supprimer et prend un certain temps.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>Nettoyer le magasin de composants</value>
@@ -1374,7 +1374,7 @@ Cette action est irréversible.</value>
     <value>Réparer le magasin de composants (DISM)</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>Exécute DISM /CheckHealth, /ScanHealth et /RestoreHealth sur le magasin de composants que sfc utilise comme source de réparation. Plus long, nécessite des droits administrateur.</value>
+    <value>Exécute DISM /CheckHealth, /ScanHealth et /RestoreHealth sur le magasin de composants que sfc utilise comme source de réparation. Plus long.</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>{0} sur le disque, {1} partagés avec Windows</value>
@@ -1398,19 +1398,19 @@ Cette action est irréversible.</value>
     <value>Références orphelines</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Supprime les entrées App Paths, Shared DLLs, ActiveX/COM et de démarrage automatique dont la cible n'existe plus. Désactivé par défaut, nécessite des droits administrateur ; une sauvegarde est créée automatiquement avant toute suppression.</value>
+    <value>Supprime les entrées App Paths, Shared DLLs, ActiveX/COM et de démarrage automatique dont la cible n'existe plus. Désactivé par défaut ; une sauvegarde est créée automatiquement avant toute suppression.</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Entrées de désinstallation orphelines</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>Supprime les entrées de désinstallation de programmes qui n'existent déjà plus. Désactivé par défaut, nécessite des droits administrateur ; une sauvegarde est créée automatiquement avant toute suppression.</value>
+    <value>Supprime les entrées de désinstallation de programmes qui n'existent déjà plus. Désactivé par défaut ; une sauvegarde est créée automatiquement avant toute suppression.</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>Pilotes</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>Appareils qui ne sont plus connectés et anciens packages de pilotes laissés dans le magasin de pilotes. Désactivé par défaut, nécessite des droits administrateur ; une sauvegarde est créée automatiquement avant toute suppression.</value>
+    <value>Appareils qui ne sont plus connectés et anciens packages de pilotes laissés dans le magasin de pilotes. Désactivé par défaut ; une sauvegarde est créée automatiquement avant toute suppression.</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>L'appareil réinstalle son pilote à sa prochaine connexion, si Windows en trouve un. Les sauvegardes des cinq dernières exécutions sont conservées.</value>
@@ -1434,7 +1434,8 @@ Cette action est irréversible.</value>
     <value>Certaines zones nécessitent des droits administrateur</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows Temp, le cache des mises à jour, le Nettoyage de disque et la réparation du système nécessitent des droits administrateur pour être mesurés et nettoyés complètement.
+    <value>Ces zones cochées nécessitent des droits administrateur pour être mesurées et nettoyées complètement :
+{0}
 
 Continuer avec les droits administrateur ?</value>
   </data>
@@ -3153,5 +3154,8 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="CleanupLegendName" xml:space="preserve">
     <value>Signification des points</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>et {0} autres</value>
   </data>
 </root>

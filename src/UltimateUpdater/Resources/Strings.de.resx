@@ -1356,7 +1356,7 @@ Das kann nicht rückgängig gemacht werden.</value>
     <value>Systemdateien prüfen (sfc)</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>Ersetzt beschädigte Windows-Dateien per sfc /scannow. Repariert statt zu löschen; dauert, braucht Admin-Rechte.</value>
+    <value>Ersetzt beschädigte Windows-Dateien per sfc /scannow. Repariert statt zu löschen und dauert eine Weile.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>Komponentenspeicher aufräumen</value>
@@ -1374,7 +1374,7 @@ Das kann nicht rückgängig gemacht werden.</value>
     <value>Komponentenspeicher reparieren (DISM)</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>Führt DISM /CheckHealth, /ScanHealth und /RestoreHealth auf dem Komponentenspeicher aus, den sfc als Reparaturquelle nutzt. Das dauert länger und benötigt Admin-Rechte.</value>
+    <value>Führt DISM /CheckHealth, /ScanHealth und /RestoreHealth auf dem Komponentenspeicher aus, den sfc als Reparaturquelle nutzt. Das dauert länger.</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>{0} belegt, {1} gemeinsam mit Windows</value>
@@ -1398,19 +1398,19 @@ Das kann nicht rückgängig gemacht werden.</value>
     <value>Verwaiste Verweise</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Entfernt App-Paths-, Shared-DLLs-, ActiveX/COM- und Autostart-Einträge, deren Ziel nicht mehr existiert. Standardmäßig aus, braucht Admin-Rechte; vor jeder Löschung wird automatisch eine Sicherung angelegt.</value>
+    <value>Entfernt App-Paths-, Shared-DLLs-, ActiveX/COM- und Autostart-Einträge, deren Ziel nicht mehr existiert. Standardmäßig aus; vor jeder Löschung wird automatisch eine Sicherung angelegt.</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Verwaiste Deinstallationseinträge</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>Entfernt Deinstallations-Einträge für Programme, die bereits weg sind. Standardmäßig aus, braucht Admin-Rechte; vor jeder Löschung wird automatisch eine Sicherung angelegt.</value>
+    <value>Entfernt Deinstallations-Einträge für Programme, die bereits weg sind. Standardmäßig aus; vor jeder Löschung wird automatisch eine Sicherung angelegt.</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>Treiber</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>Geräte, die nicht mehr angeschlossen sind, und alte Treiberpakete, die im Treiberspeicher zurückgeblieben sind. Standardmäßig aus, braucht Admin-Rechte; vor jeder Löschung wird automatisch eine Sicherung angelegt.</value>
+    <value>Geräte, die nicht mehr angeschlossen sind, und alte Treiberpakete, die im Treiberspeicher zurückgeblieben sind. Standardmäßig aus; vor jeder Löschung wird automatisch eine Sicherung angelegt.</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Wird das Gerät wieder angeschlossen, installiert Windows den Treiber neu, sofern es einen findet. Die Sicherungen der letzten fünf Läufe bleiben erhalten.</value>
@@ -1434,7 +1434,8 @@ Das kann nicht rückgängig gemacht werden.</value>
     <value>Für einige Bereiche werden Admin-Rechte gebraucht</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows-Temp, Update-Cache, Datenträgerbereinigung und Systemreparatur brauchen Admin-Rechte, um vollständig erfasst und bereinigt zu werden.
+    <value>Diese angehakten Bereiche brauchen Admin-Rechte, um vollständig erfasst und bereinigt zu werden:
+{0}
 
 Mit Admin-Rechten fortfahren?</value>
   </data>
@@ -3153,5 +3154,8 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="CleanupLegendName" xml:space="preserve">
     <value>Was die Punkte bedeuten</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>und {0} weitere</value>
   </data>
 </root>

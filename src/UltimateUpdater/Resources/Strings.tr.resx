@@ -1356,7 +1356,7 @@ Bu işlem geri alınamaz.</value>
     <value>Sistem dosyalarını kontrol et (sfc)</value>
   </data>
   <data name="CleanupSystemRepairSfcDesc" xml:space="preserve">
-    <value>sfc /scannow ile hasarlı Windows dosyalarını değiştirir. Silmek yerine onarır; yavaştır, yönetici hakları gerektirir.</value>
+    <value>sfc /scannow ile hasarlı Windows dosyalarını değiştirir. Silmek yerine onarır ve biraz zaman alır.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
     <value>Bileşen deposunu temizle</value>
@@ -1374,7 +1374,7 @@ Bu işlem geri alınamaz.</value>
     <value>Bileşen deposunu onar (DISM)</value>
   </data>
   <data name="CleanupSystemRepairDismDesc" xml:space="preserve">
-    <value>sfc'nin onarım kaynağı olarak kullandığı bileşen deposunda DISM /CheckHealth, /ScanHealth ve /RestoreHealth çalıştırır. Bu işlem daha uzun sürer ve yönetici hakları gerektirir.</value>
+    <value>sfc'nin onarım kaynağı olarak kullandığı bileşen deposunda DISM /CheckHealth, /ScanHealth ve /RestoreHealth çalıştırır. Bu işlem daha uzun sürer.</value>
   </data>
   <data name="CleanupComponentStoreSize" xml:space="preserve">
     <value>diskte {0}, Windows ile paylaşılan {1}</value>
@@ -1398,19 +1398,19 @@ Bu işlem geri alınamaz.</value>
     <value>Sahipsiz başvurular</value>
   </data>
   <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Hedefi artık var olmayan App Paths, Shared DLLs, ActiveX/COM ve otomatik başlatma girişlerini kaldırır. Varsayılan olarak kapalıdır, yönetici hakları gerektirir; herhangi bir şey silinmeden önce otomatik olarak bir yedek alınır.</value>
+    <value>Hedefi artık var olmayan App Paths, Shared DLLs, ActiveX/COM ve otomatik başlatma girişlerini kaldırır. Varsayılan olarak kapalıdır; herhangi bir şey silinmeden önce otomatik olarak bir yedek alınır.</value>
   </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Sahipsiz kaldırma girişleri</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesDesc" xml:space="preserve">
-    <value>Programı zaten kaldırılmış olan kaldırma girişlerini siler. Varsayılan olarak kapalıdır, yönetici hakları gerektirir; herhangi bir şey silinmeden önce otomatik olarak bir yedek alınır.</value>
+    <value>Programı zaten kaldırılmış olan kaldırma girişlerini siler. Varsayılan olarak kapalıdır; herhangi bir şey silinmeden önce otomatik olarak bir yedek alınır.</value>
   </data>
   <data name="CleanupDrivers" xml:space="preserve">
     <value>Sürücüler</value>
   </data>
   <data name="CleanupDriversDesc" xml:space="preserve">
-    <value>Artık bağlı olmayan aygıtlar ve sürücü deposunda kalan eski sürücü paketleri. Varsayılan olarak kapalıdır, yönetici hakları gerektirir; herhangi bir şey silinmeden önce otomatik olarak bir yedek alınır.</value>
+    <value>Artık bağlı olmayan aygıtlar ve sürücü deposunda kalan eski sürücü paketleri. Varsayılan olarak kapalıdır; herhangi bir şey silinmeden önce otomatik olarak bir yedek alınır.</value>
   </data>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Aygıt bir dahaki sefere bağlandığında, Windows bulabilirse sürücüsünü yeniden yükler. Son beş çalıştırmanın yedekleri saklanır.</value>
@@ -1434,7 +1434,8 @@ Bu işlem geri alınamaz.</value>
     <value>Bazı alanlar yönetici hakları gerektiriyor</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Windows Temp, güncelleme önbelleği, Disk Temizleme ve sistem onarımının tam olarak ölçülüp temizlenmesi için yönetici hakları gerekir.
+    <value>İşaretli şu alanlar, tam olarak ölçülüp temizlenebilmek için yönetici hakları gerektirir:
+{0}
 
 Yönetici haklarıyla devam edilsin mi?</value>
   </data>
@@ -3153,5 +3154,8 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="CleanupLegendName" xml:space="preserve">
     <value>Noktaların anlamı</value>
+  </data>
+  <data name="CleanupAdminBodyMore" xml:space="preserve">
+    <value>ve {0} tane daha</value>
   </data>
 </root>
