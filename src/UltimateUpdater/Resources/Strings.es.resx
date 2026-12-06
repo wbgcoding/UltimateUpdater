@@ -3133,4 +3133,10 @@ Esto no se puede deshacer.</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>No se pudo copiar el informe. Describe el problema con tus propias palabras en la incidencia.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} necesitan derechos de administrador (una sola solicitud)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 necesita derechos de administrador</value>
+  </data>
 </root>

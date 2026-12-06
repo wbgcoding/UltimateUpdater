@@ -3133,4 +3133,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Impossibile copiare il rapporto. Descrivi il problema con parole tue nella segnalazione.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} richiedono i diritti di amministratore (una sola richiesta)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 richiede i diritti di amministratore</value>
+  </data>
 </root>

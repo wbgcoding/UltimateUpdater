@@ -3133,4 +3133,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Der Bericht konnte nicht kopiert werden. Beschreibe das Problem in der Meldung mit eigenen Worten.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} brauchen Admin-Rechte (eine Abfrage)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 braucht Admin-Rechte</value>
+  </data>
 </root>

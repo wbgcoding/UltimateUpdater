@@ -3133,4 +3133,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Raportul nu a putut fi copiat. Descrie problema cu propriile cuvinte în raportul de problemă.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} necesită drepturi de administrator (o singură solicitare)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 necesită drepturi de administrator</value>
+  </data>
 </root>

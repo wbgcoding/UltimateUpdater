@@ -3133,4 +3133,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Nie udało się skopiować raportu. Opisz problem własnymi słowami w zgłoszeniu.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} wymaga uprawnień administratora (jedno okno zgody)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 wymaga uprawnień administratora</value>
+  </data>
 </root>

@@ -3133,4 +3133,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Rapor kopyalanamadı. Sorunu bildirimde kendi sözlerinle anlat.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} yönetici hakları gerektiriyor (tek bir istem)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 tanesi yönetici hakları gerektiriyor</value>
+  </data>
 </root>

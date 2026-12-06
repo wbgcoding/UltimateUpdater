@@ -3133,4 +3133,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Impossible de copier le rapport. Décrivez le problème avec vos propres mots dans le ticket.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} demandent des droits administrateur (une seule invite)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 demande des droits administrateur</value>
+  </data>
 </root>

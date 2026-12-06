@@ -3133,4 +3133,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>无法复制报告。请在问题中用你自己的话描述该问题。</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} 项需要管理员权限(仅提示一次)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 项需要管理员权限</value>
+  </data>
 </root>

@@ -3133,4 +3133,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>レポートをコピーできませんでした。Issue に問題をご自身の言葉で書いてください。</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} 件に管理者権限が必要です(確認は1回)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 件に管理者権限が必要です</value>
+  </data>
 </root>

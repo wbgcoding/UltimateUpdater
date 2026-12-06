@@ -3133,4 +3133,10 @@ Continuar com direitos de administrador?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Não foi possível copiar o relatório. Descreva o problema com suas próprias palavras na ocorrência.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} precisam de direitos de administrador (um único pedido)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 precisa de direitos de administrador</value>
+  </data>
 </root>

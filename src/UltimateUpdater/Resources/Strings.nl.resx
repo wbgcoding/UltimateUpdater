@@ -3133,4 +3133,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Het rapport kon niet worden gekopieerd. Beschrijf het probleem in je eigen woorden in de melding.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} hebben beheerdersrechten nodig (één melding)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 heeft beheerdersrechten nodig</value>
+  </data>
 </root>

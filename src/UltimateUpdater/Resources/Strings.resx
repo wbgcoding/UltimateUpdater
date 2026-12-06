@@ -3133,4 +3133,10 @@ Continue with admin rights?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Could not copy the report. Describe the problem in the issue in your own words.</value>
   </data>
+  <data name="SelectionSummaryAdmin" xml:space="preserve">
+    <value>{0} need admin rights (one prompt)</value>
+  </data>
+  <data name="SelectionSummaryAdminOne" xml:space="preserve">
+    <value>1 needs admin rights</value>
+  </data>
 </root>
