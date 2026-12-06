@@ -3010,4 +3010,19 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Não foi possível iniciar o desinstalador do Ultimate Updater.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Padrão</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Completo</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Minha seleção</value>
+  </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>Uma limpeza automática está em execução. Tente novamente quando ela terminar.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Não foi limpo automaticamente: esta área precisa que você a veja antes.</value>
+  </data>
 </root>

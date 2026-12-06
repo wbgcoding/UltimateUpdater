@@ -32,6 +32,10 @@ public partial class CleanupViewModel
             return false;
         }
 
+        // An unattended run never asks: the policy it was given is the answer, and a refusal is a normal one.
+        if (Unattended)
+            return await EnsureElevationUnattendedAsync(cancellationToken);
+
         // If the helper already runs there is nothing to ask. Otherwise this asks even after an earlier "no": opening this dialog is a deliberate click, and an accidental "no" would leave the feature half-working for the session.
         var force = false;
         if (!_elevated.IsRunning)
@@ -59,6 +63,26 @@ public partial class CleanupViewModel
         return !started;
     }
 
+    /// <summary><see cref="EnsureElevationAsync"/> for an unattended run, without a dialog. PromptAllowed starts the helper if it is not running (the one case that can raise UAC); OnlyIfHelperRunning goes on only with a helper that already runs; Never leaves the rows needing rights to be skipped. Returns true when the rows needing rights cannot use the helper.</summary>
+    private async Task<bool> EnsureElevationUnattendedAsync(CancellationToken cancellationToken)
+    {
+        if (UnattendedElevation == CleanupElevationPolicy.Never)
+        {
+            _logging.Info("Cleanup: administrator areas are skipped in this automatic run.");
+            SetElevationHints(show: true);
+            return true;
+        }
+
+        var available = UnattendedElevation == CleanupElevationPolicy.PromptAllowed
+            ? await _elevated!.EnsureStartedAsync(cancellationToken)
+            : _elevated!.IsRunning;
+        if (!available)
+            _logging.Info("Cleanup: continuing without administrator rights.");
+
+        SetElevationHints(show: !available);
+        return !available;
+    }
+
     private void SetElevationHints(bool show)
     {
         foreach (var item in Items)
@@ -72,7 +96,7 @@ public partial class CleanupViewModel
 
     /// <summary>Which targets this run hands to the elevated helper, none when there is no helper. Reads the helper's state now, since the scan's answer can be stale.</summary>
     private List<CleanupItemViewModel> ElevatedItems(IEnumerable<CleanupItemViewModel> items) =>
-        !ElevationService.IsElevated && _elevated is { IsRunning: true }
+        !ElevationService.IsElevated && HelperUsable
             ? items.Where(i => i.Target.NeedsElevation).ToList()
             : [];
 
@@ -348,7 +372,7 @@ public partial class CleanupViewModel
                         },
                         cts.Token,
                         allowStart: !quietMode,
-                        backgroundPriority: quietMode && !_windowAttached);
+                        backgroundPriority: (quietMode && !_windowAttached) || (Unattended && BackgroundPriority));
 
                     var unmeasured = elevated.Where(item => !measuredByHelper.Contains(item)).ToList();
                     if (quietMode && !reached)
@@ -408,7 +432,8 @@ public partial class CleanupViewModel
                     {
                         // Background thread mode only while no window is open; chosen as each target starts, so a window attaching mid-prescan gets normal priority for the rest.
                         var result = await _service.ScanAsync(
-                            item.Target, cts.Token, item.RecycleBinMinAgeDays, quietMode && !_windowAttached);
+                            item.Target, cts.Token, item.RecycleBinMinAgeDays,
+                            (quietMode && !_windowAttached) || (Unattended && BackgroundPriority));
                         measured = true;
                         if (!IsCurrentScan())
                             return;

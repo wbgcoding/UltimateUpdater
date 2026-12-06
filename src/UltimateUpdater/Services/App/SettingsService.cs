@@ -69,6 +69,32 @@ public sealed class SettingsService
 
     private static readonly string[] RepairTargetIds = ["system-repair-dism", "system-repair-sfc"];
 
+    /// <summary>Repairs the cleanup profile list after a hand edit: null list, null entries, entries without an id or
+    /// a name, a built-in id used as a stored profile (built-ins are rules, never stored), duplicate ids, a
+    /// null selection, and a last-used id that names nothing. Every repair leaves the user's other profiles intact.</summary>
+    private static void NormalizeCleanupProfiles(AppSettings settings, AppSettings defaults)
+    {
+        settings.CleanupProfiles ??= defaults.CleanupProfiles;
+
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        settings.CleanupProfiles.RemoveAll(p =>
+            p is null
+            || string.IsNullOrWhiteSpace(p.Id)
+            || string.IsNullOrWhiteSpace(p.Name)
+            || Services.Cleanup.CleanupProfileIds.IsBuiltIn(p.Id)
+            || !seen.Add(p.Id));
+
+        foreach (var profile in settings.CleanupProfiles)
+            profile.Selection ??= new Dictionary<string, bool>(StringComparer.Ordinal);
+
+        var last = settings.CleanupLastProfileId;
+        var known = !string.IsNullOrEmpty(last)
+            && (Services.Cleanup.CleanupProfileIds.IsBuiltIn(last)
+                || settings.CleanupProfiles.Any(p => string.Equals(p.Id, last, StringComparison.Ordinal)));
+        if (!known)
+            settings.CleanupLastProfileId = defaults.CleanupLastProfileId;
+    }
+
     /// <summary>
     /// Puts every setting back to its factory default. <see cref="Current"/> is mutated in place rather than
     /// replaced, because view models, the scan orchestrator and the install queue hold a reference to this
@@ -109,6 +135,9 @@ public sealed class SettingsService
             Current.Snoozed.Clear();
             Current.PersistentFailures.Clear();
             Current.CleanupSelection.Clear();
+            Current.CleanupProfiles.Clear();
+            Current.CleanupLastProfileId = defaults.CleanupLastProfileId;
+            Current.CleanupSelectionMigrated = defaults.CleanupSelectionMigrated;
             Current.CleanupPermanentlyExcludedPaths.Clear();
             Current.UninstallSuggestionsDismissed.Clear();
         }
@@ -443,6 +472,7 @@ public sealed class SettingsService
             settings.Install.UninstallBackup = defaults.Install.UninstallBackup;
         // A null here would reach the cleanup dialog's constructor and every scan's ApplyPermanentExclusions.
         settings.CleanupSelection ??= defaults.CleanupSelection;
+        NormalizeCleanupProfiles(settings, defaults);
         settings.CleanupPermanentlyExcludedPaths ??= defaults.CleanupPermanentlyExcludedPaths;
         settings.UninstallSuggestionsDismissed ??= defaults.UninstallSuggestionsDismissed;
 

@@ -153,7 +153,7 @@ public partial class CleanupViewModel
 
     /// <summary>True when a run started now cannot clean this row: only an administrator can delete from it and neither this process nor a running helper has admin rights. The row is skipped, so the confirmation must not promise its figure.</summary>
     internal bool WillSkipForMissingAdmin(CleanupItemViewModel item) =>
-        CleanupService.SkipsWithoutAdmin(item.Target, ElevationService.IsElevated || _elevated is { IsRunning: true });
+        CleanupService.SkipsWithoutAdmin(item.Target, ElevationService.IsElevated || HelperUsable);
 
     /// <summary>Ticked, and a run started now would really clean it: what every selection figure of the window counts.</summary>
     private bool CountsAsSelected(CleanupItemViewModel item) => item.IsSelected && !WillSkipForMissingAdmin(item);

@@ -3010,4 +3010,19 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Ultimate Updater kaldırıcısı başlatılamadı.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Standart</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Kapsamlı</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Seçimim</value>
+  </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>Şu anda otomatik bir temizlik çalışıyor. Bittiğinde tekrar dene.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Otomatik olarak temizlenmedi: bu alana önce senin göz atman gerekiyor.</value>
+  </data>
 </root>

@@ -3010,4 +3010,19 @@ Esto no se puede deshacer.</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>No se pudo iniciar el desinstalador de Ultimate Updater.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Exhaustivo</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Mi selección</value>
+  </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>Ahora mismo se está ejecutando una limpieza automática. Inténtalo de nuevo cuando termine.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>No se limpió automáticamente: esta área requiere que la revises antes.</value>
+  </data>
 </root>

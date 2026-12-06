@@ -138,6 +138,8 @@ public partial class CleanupViewModel : ObservableObject
 
                 // A row's "needs admin" mark must reflect what is already true when the catalogue appears: the helper may have been started earlier by an install.
                 SetElevationHints(show: !HasElevationAvailable());
+
+                MigrateLegacySelection(targets);
             }).Task;
         }
         catch (Exception ex)
@@ -150,6 +152,19 @@ public partial class CleanupViewModel : ObservableObject
                 IsCatalogLoading = false;
                 CatalogLoadFailed = true;
             }).Task;
+        }
+    }
+
+    /// <summary>Once per settings file: keeps a custom selection saved by an older version as a profile. Runs after the rows exist (they already restored it for this session) and never fails the catalogue: a problem here is logged and the migration simply tries again next time.</summary>
+    private void MigrateLegacySelection(IReadOnlyList<CleanupTarget> targets)
+    {
+        try
+        {
+            new CleanupProfileStore(_settings, _logging).MigrateLegacySelection(targets);
+        }
+        catch (Exception ex)
+        {
+            _logging.Error("Cleanup: the saved selection could not be kept as a profile.", ex);
         }
     }
 

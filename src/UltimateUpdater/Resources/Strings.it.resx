@@ -3010,4 +3010,19 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Non è stato possibile avviare il programma di disinstallazione di Ultimate Updater.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Approfondito</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>La mia selezione</value>
+  </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>È in corso una pulizia automatica. Riprova quando sarà terminata.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Non pulita automaticamente: quest'area richiede che tu la controlli prima.</value>
+  </data>
 </root>

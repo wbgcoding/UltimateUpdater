@@ -3010,4 +3010,19 @@ Continue with admin rights?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>The uninstaller of Ultimate Updater could not be started.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Thorough</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>My selection</value>
+  </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>An automatic cleanup is running right now. Try again when it has finished.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Not cleaned automatically: this area needs you to look at it first.</value>
+  </data>
 </root>

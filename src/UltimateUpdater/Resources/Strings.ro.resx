@@ -3010,4 +3010,19 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Dezinstalatorul Ultimate Updater nu a putut fi pornit.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Amănunțit</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Selecția mea</value>
+  </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>O curățare automată rulează chiar acum. Încearcă din nou după ce se termină.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Nu a fost curățat automat: această zonă trebuie verificată mai întâi de tine.</value>
+  </data>
 </root>

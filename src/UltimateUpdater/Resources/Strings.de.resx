@@ -3010,4 +3010,19 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Der Deinstaller von Ultimate Updater konnte nicht gestartet werden.</value>
   </data>
+  <data name="CleanupProfileStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="CleanupProfileThorough" xml:space="preserve">
+    <value>Gründlich</value>
+  </data>
+  <data name="CleanupProfileMigratedName" xml:space="preserve">
+    <value>Meine Auswahl</value>
+  </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>Gerade läuft eine automatische Bereinigung. Versuch es noch einmal, wenn sie fertig ist.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Nicht automatisch bereinigt: Diesen Bereich solltest du dir vorher ansehen.</value>
+  </data>
 </root>
