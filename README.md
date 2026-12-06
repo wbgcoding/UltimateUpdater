@@ -115,8 +115,7 @@ Check a download against `SHA256SUMS.txt` from the same release:
 (Get-FileHash ".\UltimateUpdater.exe" -Algorithm SHA256).Hash.ToLower()
 ```
 
-Until the app is code-signed, SmartScreen warns on first start: *More info*, then *Run anyway*, once the
-hash matches.
+Windows SmartScreen may warn on first start. It does that for programs that are new or rarely downloaded and not signed with a certificate it already knows; the warning says nothing about whether the file is harmful. Check the hash first: when it matches the line in `SHA256SUMS.txt` of the same release, choose *More info*, then *Run anyway*. The update signature described below is a separate protection: it guards the updates the app downloads later, not this first download.
 
 The app updates itself from this repository's releases; a download is only applied when it matches
 `SHA256SUMS.txt` and carries a valid signature. Every `.exe` and `SHA256SUMS.txt` in a release comes with a
