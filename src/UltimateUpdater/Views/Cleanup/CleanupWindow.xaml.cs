@@ -140,6 +140,8 @@ public partial class CleanupWindow
 
         viewModel.PropertyChanged += OnViewModelPropertyChanged;
         Closed += (_, _) => viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        viewModel.ScrollToItemRequested += OnScrollToItemRequested;
+        Closed += (_, _) => viewModel.ScrollToItemRequested -= OnScrollToItemRequested;
 
         // Deliberately no DismissOnDeactivate: this is a window of its own beside the main one (see MainViewModel.ShowCleanup), so working in the main window, a new scan included, leaves it open.
         // Escape clears a search first (a held key must not then close the window), Ctrl+F jumps into the box.

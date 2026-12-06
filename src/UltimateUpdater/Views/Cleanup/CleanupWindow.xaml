@@ -170,28 +170,36 @@
                               Margin="0,2,0,0">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Grid Margin="0,3,0,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
+                            <!-- A click shows the area in the list: its section and details open and the list scrolls to it. -->
+                            <ui:Button Appearance="Transparent" Padding="4,2" Margin="0,2,0,0" Cursor="Hand"
+                                       HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                       Command="{Binding DataContext.ShowAreaCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       CommandParameter="{Binding TargetId}"
+                                       ToolTip="{Binding DataContext.Loc[CleanupTopAreaTooltip], RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}"
+                                       AutomationProperties.Name="{Binding Mode=OneWay}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
 
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Title}" ToolTip="{Binding Title, Converter={StaticResource EmptyToNull}}" FontSize="12"
-                                           TextTrimming="CharacterEllipsis"
-                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SizeText}" FontSize="11"
-                                           Margin="8,0,0,0" Style="{StaticResource TabularNumberText}"
-                                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Title}" ToolTip="{Binding Title, Converter={StaticResource EmptyToNull}}" FontSize="12"
+                                               TextTrimming="CharacterEllipsis"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SizeText}" FontSize="11"
+                                               Margin="8,0,0,0" Style="{StaticResource TabularNumberText}"
+                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
-                                <controls:PillProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Height="4"
-                                                       Margin="0,3,0,0" HorizontalAlignment="Left" Width="110"
-                                                       TrackBrush="Transparent" Maximum="110"
-                                                       Value="{Binding BarWidth}"/>
-                            </Grid>
+                                    <controls:PillProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Height="4"
+                                                           Margin="0,3,0,0" HorizontalAlignment="Left" Width="110"
+                                                           TrackBrush="Transparent" Maximum="110"
+                                                           Value="{Binding BarWidth}"/>
+                                </Grid>
+                            </ui:Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

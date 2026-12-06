@@ -194,7 +194,7 @@ public partial class CleanupViewModel
             var max = (double)top[0].Bytes;
             return top
                 .Select(i => new CleanupTopAreaViewModel(
-                    i.Title, ByteSize.Format(i.Bytes), max <= 0 ? 0 : TopAreaMaxBarWidth * i.Bytes / max))
+                    i.Title, ByteSize.Format(i.Bytes), max <= 0 ? 0 : TopAreaMaxBarWidth * i.Bytes / max, i.Target.Id))
                 .ToList();
         }
     }

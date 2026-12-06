@@ -146,7 +146,7 @@ public class CandidateViewModelTests
     [Fact]
     public void A_top_area_row_reads_as_title_and_size_for_screen_readers()
     {
-        var row = new CleanupTopAreaViewModel("Browser caches", "1.2 GB", 80);
+        var row = new CleanupTopAreaViewModel("Browser caches", "1.2 GB", 80, "browser-cache");
 
         Assert.Equal("Browser caches, 1.2 GB", row.ToString());
         Assert.Equal(80, row.BarWidth);

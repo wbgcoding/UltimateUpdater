@@ -3473,4 +3473,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupSortAreasBySize" xml:space="preserve">
     <value>Bereiche nach Größe</value>
   </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Diesen Bereich in der Liste zeigen</value>
+  </data>
 </root>

@@ -3473,4 +3473,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupSortAreasBySize" xml:space="preserve">
     <value>Onderdelen op grootte</value>
   </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Dit onderdeel in de lijst tonen</value>
+  </data>
 </root>

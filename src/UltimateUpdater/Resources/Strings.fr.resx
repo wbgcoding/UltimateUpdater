@@ -3473,4 +3473,7 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupSortAreasBySize" xml:space="preserve">
     <value>Zones par taille</value>
   </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Afficher cette zone dans la liste</value>
+  </data>
 </root>

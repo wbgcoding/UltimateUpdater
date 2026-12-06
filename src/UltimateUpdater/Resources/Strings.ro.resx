@@ -3473,4 +3473,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupSortAreasBySize" xml:space="preserve">
     <value>Zone după dimensiune</value>
   </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Arată această zonă în listă</value>
+  </data>
 </root>

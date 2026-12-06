@@ -606,6 +606,7 @@ public partial class CleanupViewModelTests : IDisposable
         Assert.Equal(directories[0].Title, top[0].Title);
         Assert.Equal(directories[1].Title, top[1].Title);
         Assert.Equal(directories[2].Title, top[2].Title);
+        Assert.Equal(directories.Take(3).Select(d => d.Target.Id), top.Select(t => t.TargetId));
         Assert.Equal(110, top[0].BarWidth); // the largest of the three always fills the scale
         Assert.True(top[1].BarWidth < top[0].BarWidth && top[1].BarWidth > 0);
         Assert.True(top[2].BarWidth < top[1].BarWidth && top[2].BarWidth > 0);

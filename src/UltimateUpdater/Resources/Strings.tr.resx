@@ -3473,4 +3473,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupSortAreasBySize" xml:space="preserve">
     <value>Alanları boyuta göre</value>
   </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Bu alanı listede göster</value>
+  </data>
 </root>

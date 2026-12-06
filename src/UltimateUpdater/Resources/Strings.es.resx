@@ -3473,4 +3473,7 @@ Esto no se puede deshacer.</value>
   <data name="CleanupSortAreasBySize" xml:space="preserve">
     <value>Áreas por tamaño</value>
   </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Mostrar esta área en la lista</value>
+  </data>
 </root>
