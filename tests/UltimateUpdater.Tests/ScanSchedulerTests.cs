@@ -44,13 +44,13 @@ public class ScanSchedulerTests
         Assert.True(ran);
     }
 
-    /// <summary>The toggle this test guards (<see cref="Models.Settings.ScanSettings.RespectMetered"/>)
+    /// <summary>The toggle this test guards (<see cref="Models.Settings.AutomationConditions.RespectMetered"/>)
     /// defaults on; turning it off lets the automatic scan run on a metered connection anyway.</summary>
     [Fact]
     public async Task Turning_off_RespectMetered_runs_the_scan_even_while_metered()
     {
         var settings = NewSettings();
-        settings.Current.Scan.RespectMetered = false;
+        settings.Current.Automation.Conditions.RespectMetered = false;
         var ran = false;
         var scheduler = new ScanScheduler(settings, new LoggingService(), () => { ran = true; return Task.CompletedTask; },
             isMetered: () => true);

@@ -68,7 +68,8 @@ public sealed class ScanScheduler : IDisposable
     /// one-minute <see cref="DispatcherTimer"/> tick.</summary>
     internal async Task TickAsync()
     {
-        var intervalMinutes = _settings.Current.Scan.IntervalMinutes;
+        var schedule = _settings.Current.Automation.ScanSchedule;
+        var intervalMinutes = schedule.Kind == Models.Settings.ScheduleKind.Interval ? schedule.IntervalHours * 60 : 0;
         if (intervalMinutes <= 0 || _isRunning)
             return;
 
@@ -78,14 +79,14 @@ public sealed class ScanScheduler : IDisposable
         if (sinceLastRun >= TimeSpan.Zero && sinceLastRun < TimeSpan.FromMinutes(intervalMinutes))
             return;
 
-        if (_settings.Current.Scan.OnlyOnAc && !PowerStatus.IsOnAcPower())
+        if (_settings.Current.Automation.Conditions.OnlyOnAc && !PowerStatus.IsOnAcPower())
             return;
 
         // Both probes are COM (the metered check activates NetworkListManager), so they run off the dispatcher:
         // a slow or hung network stack must not stall the window. The tick counts as running while they wait, so
         // a probe slower than the next tick cannot start a second scan.
         // A scan the user starts by hand always runs regardless; this only gates the automatic tick.
-        var respectMetered = _settings.Current.Scan.RespectMetered;
+        var respectMetered = _settings.Current.Automation.Conditions.RespectMetered;
         _isRunning = true;
         bool metered;
         bool online;

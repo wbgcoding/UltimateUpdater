@@ -36,7 +36,8 @@ public class SettingsServiceTests : IDisposable
         Assert.Equal(AppSettings.CurrentSchemaVersion, service.Current.SchemaVersion);
         Assert.Equal("system", service.Current.Ui.Theme);
         Assert.Equal("system", service.Current.Ui.Language);
-        Assert.Equal(1440, service.Current.Scan.IntervalMinutes);
+        Assert.Equal(ScheduleKind.Interval, service.Current.Automation.ScanSchedule.Kind);
+        Assert.Equal(24, service.Current.Automation.ScanSchedule.IntervalHours);
     }
 
     /// <summary>A file written by an older build still carries the removed pill toggle; loading it must
@@ -310,7 +311,8 @@ public class SettingsServiceTests : IDisposable
 
         var service = new SettingsService(_logging, SettingsPath);
 
-        Assert.Equal(1440, service.Current.Scan.IntervalMinutes);
+        Assert.Equal(ScheduleKind.Interval, service.Current.Automation.ScanSchedule.Kind);
+        Assert.Equal(24, service.Current.Automation.ScanSchedule.IntervalHours);
         Assert.NotNull(service.Current.Sources);
         Assert.True(service.Current.Notify.OnFound);
         Assert.True(service.Current.Install.PreselectCritical);
@@ -567,7 +569,11 @@ public class SettingsServiceTests : IDisposable
         var service = new SettingsService(_logging, SettingsPath);
 
         service.Current.SchemaVersion = 99;
-        service.Current.Scan.IntervalMinutes = 15;
+        service.Current.Automation.ScanSchedule.IntervalHours = 15;
+        service.Current.Automation.BackgroundTasks = true;
+        service.Current.Automation.CleanupPlans.Add(new CleanupPlan());
+        service.Current.StartupManager.HideSystemEntries = false;
+        service.Current.StartupManager.Pins.Add(new StartupPin { Location = "HKCU", Name = "x" });
         service.Current.Scan.OnStart = false;
         service.Current.Notify.CriticalOnly = true;
         service.Current.Install.CreateRestorePoint = false;
@@ -598,7 +604,11 @@ public class SettingsServiceTests : IDisposable
 
         var defaults = new AppSettings();
         Assert.Equal(defaults.SchemaVersion, service.Current.SchemaVersion);
-        Assert.Equal(defaults.Scan.IntervalMinutes, service.Current.Scan.IntervalMinutes);
+        Assert.Equal(defaults.Automation.ScanSchedule.IntervalHours, service.Current.Automation.ScanSchedule.IntervalHours);
+        Assert.Equal(defaults.Automation.BackgroundTasks, service.Current.Automation.BackgroundTasks);
+        Assert.Empty(service.Current.Automation.CleanupPlans);
+        Assert.Equal(defaults.StartupManager.HideSystemEntries, service.Current.StartupManager.HideSystemEntries);
+        Assert.Empty(service.Current.StartupManager.Pins);
         Assert.Equal(defaults.Scan.OnStart, service.Current.Scan.OnStart);
         Assert.Equal(defaults.Notify.CriticalOnly, service.Current.Notify.CriticalOnly);
         Assert.Equal(defaults.Install.CreateRestorePoint, service.Current.Install.CreateRestorePoint);

@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Threading;
 using UltimateUpdater.Models;
 using UltimateUpdater.Models.Settings;
+using UltimateUpdater.Services.Automation;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Services.App;
@@ -81,6 +82,8 @@ public sealed class SettingsService
 
             Current.SchemaVersion = defaults.SchemaVersion;
             Current.Scan = defaults.Scan;
+            Current.Automation = defaults.Automation;
+            Current.StartupManager = defaults.StartupManager;
             Current.Notify = defaults.Notify;
             Current.Install = defaults.Install;
             Current.Ui = defaults.Ui;
@@ -419,6 +422,8 @@ public sealed class SettingsService
             return defaults;
 
         settings.Scan ??= defaults.Scan;
+        settings.Automation ??= defaults.Automation;
+        settings.StartupManager ??= defaults.StartupManager;
         settings.Sources ??= defaults.Sources;
         settings.Notify ??= defaults.Notify;
         settings.Install ??= defaults.Install;
@@ -493,7 +498,6 @@ public sealed class SettingsService
         }
 
         // A JSON array may hold nulls; every reader of this list treats an entry as a key.
-        // IntervalMinutes is deliberately not clamped: 0 or less turns the interval scan off.
         settings.Excludes.RemoveAll(string.IsNullOrWhiteSpace);
 
         // Same reasoning: a blank entry is compared against a real path on every scan and can never match.
@@ -518,6 +522,7 @@ public sealed class SettingsService
             record.LastErrorText = HistoryService.CapDetail(record.LastErrorText);
 
         MigrateSchema(settings);
+        AutomationSettingsNormalizer.Normalize(settings);
         return settings;
     }
 
@@ -525,22 +530,27 @@ public sealed class SettingsService
     /// Version 2 shows the publisher column by default. A profile saved earlier had it hidden by default
     /// (silence in the file meant hidden), so its choice is written out explicitly: hidden unless the file
     /// recorded an opt-in. Only a fresh install (no file, already the current version) shows the column.
+    /// Version 3 moves the scan interval, AC and metered switches into <see cref="AppSettings.Automation"/>;
+    /// a version 1 file runs both steps.
     /// </summary>
     private static void MigrateSchema(AppSettings settings)
     {
-        if (settings.SchemaVersion >= 2)
-            return;
-
-        if (!settings.Ui.Tables.TryGetValue("main", out var main))
+        if (settings.SchemaVersion < 2)
         {
-            main = new TableLayoutState();
-            settings.Ui.Tables["main"] = main;
+            if (!settings.Ui.Tables.TryGetValue("main", out var main))
+            {
+                main = new TableLayoutState();
+                settings.Ui.Tables["main"] = main;
+            }
+
+            if (!main.ShownColumns.Contains("publisher") && !main.HiddenColumns.Contains("publisher"))
+                main.HiddenColumns.Add("publisher");
+
+            main.ShownColumns.Remove("publisher");
         }
 
-        if (!main.ShownColumns.Contains("publisher") && !main.HiddenColumns.Contains("publisher"))
-            main.HiddenColumns.Add("publisher");
+        AutomationSettingsNormalizer.MigrateLegacyScanFields(settings, apply: settings.SchemaVersion < 3);
 
-        main.ShownColumns.Remove("publisher");
         settings.SchemaVersion = AppSettings.CurrentSchemaVersion;
     }
 

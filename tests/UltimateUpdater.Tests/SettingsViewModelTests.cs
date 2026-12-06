@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using UltimateUpdater.Models.Settings;
 
 namespace UltimateUpdater.Tests;
 
@@ -132,7 +133,7 @@ public class SettingsViewModelTests
         var logging = new LoggingService();
         var path = Path.Combine(TestTempRun.Create("wu-settings-viewmodel-"), "settings.json");
         var settings = new SettingsService(logging, path);
-        settings.Current.Scan.IntervalMinutes = 60;
+        settings.Current.Automation.ScanSchedule = new AutomationSchedule { Kind = ScheduleKind.Interval, IntervalHours = 1 };
         settings.Current.RegistryCleanup.RetentionCount = 7;
 
         var viewModel = new SettingsViewModel(settings, logging, new ThemeService(), new AutostartService(logging));
