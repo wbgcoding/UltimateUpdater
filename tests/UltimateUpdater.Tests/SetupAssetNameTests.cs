@@ -1,5 +1,6 @@
 using System.IO;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using UltimateUpdater.Services.SelfUpdate;
 
@@ -58,10 +59,36 @@ public sealed class SetupAssetNameTests
     public void A_portable_copy_never_takes_a_setup_asset()
     {
         var release = Release(OldName, NewName);
-        Assert.Null(Service(installed: false).SelectAssetForThisMachine(release));
+        Assert.Null(Service(installed: false).SelectAssetForThisMachine(release, Architecture.X64));
+    }
+
+    [Fact]
+    public void Arm64_portable_accepts_no_asset()
+    {
+        Assert.Empty(SelfUpdateService.AcceptedAssetNames(false, "999.0.0", Architecture.Arm64));
+        var release = Release(OldName, NewName, "UltimateUpdater.exe");
+        Assert.Null(Service(installed: false).SelectAssetForThisMachine(release, Architecture.Arm64));
+    }
+
+    [Fact]
+    public void X64_portable_keeps_the_plain_name()
+    {
+        Assert.Equal("UltimateUpdater.exe",
+            Assert.Single(SelfUpdateService.AcceptedAssetNames(false, "999.0.0", Architecture.X64)));
 
         Assert.Equal("UltimateUpdater.exe",
-            Service(installed: false).SelectAssetForThisMachine(Release(OldName, NewName, "UltimateUpdater.exe"))?.Name);
+            Service(installed: false).SelectAssetForThisMachine(
+                Release(OldName, NewName, "UltimateUpdater.exe"), Architecture.X64)?.Name);
+    }
+
+    [Theory]
+    [InlineData(Architecture.X64)]
+    [InlineData(Architecture.Arm64)]
+    public void Installed_copy_ignores_the_architecture(Architecture architecture)
+    {
+        Assert.Collection(SelfUpdateService.AcceptedAssetNames(true, "999.0.0", architecture),
+            name => Assert.Equal(NewName, name),
+            name => Assert.Equal(OldName, name));
     }
 
     [Theory]
