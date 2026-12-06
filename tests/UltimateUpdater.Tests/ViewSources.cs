@@ -2,7 +2,8 @@ namespace UltimateUpdater.Tests;
 
 /// <summary>
 /// The XAML sources of the app's windows for tests that read markup as text. A big window is split into
-/// controls or resource dictionaries beside it (Views/Main for MainWindow, Views/Cleanup for CleanupWindow);
+/// controls or resource dictionaries beside it (Views/Main for MainWindow, Views/Cleanup for CleanupWindow,
+/// Views/Settings for SettingsWindow);
 /// every window sits in a feature folder below Views, so a window file is looked up by name. A test that asserts something about "the window's markup" must still see all of it,
 /// so these helpers read the window file together with its split parts, and report a part under the name
 /// of the window it was split from.
@@ -13,6 +14,7 @@ internal static class ViewSources
     {
         ["Main"] = "MainWindow.xaml",
         ["Cleanup"] = "CleanupWindow.xaml",
+        ["Settings"] = "SettingsWindow.xaml",
     };
 
     /// <summary>Every .xaml under <paramref name="viewsDirectory"/>; a split part carries its window's file name.</summary>

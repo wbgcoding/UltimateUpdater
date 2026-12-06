@@ -53,6 +53,26 @@ public partial class SettingsWindow : FluentWindow
     private void OnBackupFolderBoxLostFocus(object sender, RoutedEventArgs e) =>
         ((FrameworkElement)sender).GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateTarget();
 
+    /// <summary>Finds an element by name in the window or, failing that, inside one of the section controls
+    /// of the page. Each section control has its own name scope, so the base lookup cannot see into them,
+    /// yet the navigation tags, the tests and the review harness still address section elements by name.</summary>
+    public new object? FindName(string name)
+    {
+        if (base.FindName(name) is { } found)
+            return found;
+
+        if (SettingsScroll.Content is not System.Windows.Controls.Panel page)
+            return null;
+
+        foreach (var control in page.Children.OfType<System.Windows.Controls.UserControl>())
+        {
+            if (control.FindName(name) is { } inSection)
+                return inSection;
+        }
+
+        return null;
+    }
+
     private void OnRootSizeChanged(object sender, SizeChangedEventArgs e) =>
         SettingsNav.Visibility = e.NewSize.Width >= NavigationMinWidth ? Visibility.Visible : Visibility.Collapsed;
 

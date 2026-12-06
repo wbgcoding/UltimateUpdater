@@ -11,10 +11,11 @@ public class SettingsTooltipTests
     [Fact]
     public void Every_settings_card_has_a_tooltip()
     {
-        var xaml = XDocument.Load(ViewSources.Find(Path.Combine(FindRoot(), "src", "UltimateUpdater", "Views"), "SettingsWindow.xaml"));
+        var views = Path.Combine(FindRoot(), "src", "UltimateUpdater", "Views");
+        var documents = ViewSources.WindowFiles(views, "SettingsWindow.xaml").Select(XDocument.Load).ToList();
 
         // A card is an icon, a title with a description line under it and its control; group headings and one-line cards are not.
-        var titles = xaml.Descendants(Wpf + "TextBlock")
+        var titles = documents.SelectMany(d => d.Descendants(Wpf + "TextBlock"))
             .Where(t => (string?)t.Attribute("Style") == "{StaticResource CardTitle}"
                         && t.Parent!.Elements(Wpf + "TextBlock").Any(s => (string?)s.Attribute("Style") == "{StaticResource CardDesc}")
                         && t.Parent!.Parent!.Elements().Any(i => (string?)i.Attribute("Style") == "{StaticResource CardIcon}"))
