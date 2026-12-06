@@ -1,0 +1,122 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Globalization;
+using System.IO;
+using System.Net.Http;
+using System.Windows;
+using System.Windows.Data;
+using System.Windows.Threading;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using UltimateUpdater.Models;
+using UltimateUpdater.Services.Sources;
+
+namespace UltimateUpdater.ViewModels.Main;
+
+// Install restart handling: the banner, the restart dialog and the restart itself.
+public partial class MainViewModel
+{
+    /// <summary>Rows whose restart request was already announced. A takeover run keeps the previous batch's rows in <see cref="InstallBatch"/> until its side uninstall ends, so without this the next batch's end would announce the same package twice.</summary>
+    private readonly HashSet<UpdateRowViewModel> _rebootReported = [];
+
+    /// <summary>Rows that asked for a restart while a batch still ran, held back for the dialog at its end so the request is not lost.</summary>
+    private readonly HashSet<UpdateRowViewModel> _rebootDeferred = [];
+
+    /// <summary>Raises the restart banner for every row still waiting for a restart, and the dialog (or a balloon when the window is hidden) once for rows not announced before. Called when a batch or a solo activity (downgrade, uninstall, reinstall, retry) ends.</summary>
+    private void ReportRebootsFor(IEnumerable<UpdateRowViewModel> rows)
+    {
+        // A row that started over no longer asks for a restart; if it asks again it is news again.
+        _rebootReported.RemoveWhere(r => !r.NeedsReboot);
+        _rebootDeferred.RemoveWhere(r => !r.NeedsReboot);
+
+        var rebooting = rows.Where(r => r.NeedsReboot).ToList();
+
+        // Another activity still owns the install machinery (a batch with a side uninstall or table-row removal ending beside it): "Restart now" would cut its installs off. The banner goes up, the dialog waits for the activity's own end, which reports these rows too.
+        if (_installActivityRunning)
+        {
+            foreach (var row in rebooting.Where(r => !_rebootReported.Contains(r)))
+                _rebootDeferred.Add(row);
+            if (_rebootDeferred.Count > 0)
+                ShowRebootNotice(_rebootReported.Count + _rebootDeferred.Count);
+            return;
+        }
+
+        foreach (var row in _rebootDeferred.Where(r => !rebooting.Contains(r)).ToList())
+            rebooting.Add(row);
+        _rebootDeferred.Clear();
+
+        if (rebooting.Count == 0)
+            return;
+
+        var fresh = rebooting.Where(_rebootReported.Add).ToList();
+        ShowRebootNotice(_rebootReported.Count);
+
+        if (fresh.Count > 0)
+            ShowRebootDialogIfNeeded(fresh.Select(r => r.Name).ToList());
+    }
+
+    [ObservableProperty]
+    private bool rebootRequiredNotice;
+
+    private int _rebootPendingCount;
+
+    /// <summary>Built on every read from the stored count, so a language switch only re-raises it.</summary>
+    public string RebootInfoText => _rebootPendingCount == 0
+        ? string.Empty
+        : string.Format(Loc[_rebootPendingCount == 1 ? "RebootRequiredInfoOne" : "RebootRequiredInfo"], _rebootPendingCount);
+
+    internal void ShowRebootNotice(int pendingCount)
+    {
+        _rebootPendingCount = pendingCount;
+        OnPropertyChanged(nameof(RebootInfoText));
+        RebootRequiredNotice = true;
+    }
+
+    [RelayCommand]
+    private void DismissRebootNotice() => RebootRequiredNotice = false;
+
+    /// <summary>The packages that asked for a restart in the batch that just finished; read by <see cref="ShowRebootDialogIfNeeded"/>.</summary>
+    internal IReadOnlyList<string> RebootRequestedBy { get; private set; } = [];
+
+    /// <summary>Test seam: replaces the two-button dialog and returns whether "restart now" was chosen. Null in production, where <see cref="ShowRebootDialog"/> goes through <see cref="Dialogs.Confirm"/>.</summary>
+    internal Func<IReadOnlyList<string>, bool>? RebootDialogOverride { get; set; }
+
+    /// <summary>Test seam for whether the main window is visible. A real <see cref="Window"/> against the shared test <see cref="Application"/> corrupts later tests' windows, so this is a plain probe.</summary>
+    internal Func<bool>? MainWindowVisibleOverride { get; set; }
+
+    /// <summary>Once per batch or solo activity, called only from <see cref="ReportRebootsFor"/>, never mid-batch, and never onto a window nobody can see: hidden to tray gets the banner plus one balloon, with no reminder option and no automatic restart. Internal so a test can call it without driving a batch through a mock source that cannot report <c>RebootRequired</c>.</summary>
+    internal void ShowRebootDialogIfNeeded(IReadOnlyList<string> names)
+    {
+        RebootRequestedBy = names;
+
+        var mainWindowVisible = MainWindowVisibleOverride ?? (() => Application.Current?.MainWindow?.IsVisible == true);
+        if (!mainWindowVisible())
+        {
+            _notifications.NotifyRebootNeeded(names.Count);
+            return;
+        }
+
+        var restartNow = RebootDialogOverride?.Invoke(names) ?? ShowRebootDialog(names);
+        if (restartNow)
+            _ = Background.Run(RestartNowAsync(), _logging, "restart now");
+    }
+
+    private bool ShowRebootDialog(IReadOnlyList<string> names)
+    {
+        var body = Loc["RebootDialogBody"] + Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine, names);
+        return Dialogs.Confirm(Loc["RebootDialogTitle"], body, Loc["RebootDialogNow"], Loc["RebootDialogLater"]);
+    }
+
+    /// <summary>Resolves the full path like every other external call (ProcessRunner.Resolve); fire and forget, the restart is imminent either way.</summary>
+    private async Task RestartNowAsync()
+    {
+        try
+        {
+            await ProcessRunner.RunAsync("shutdown", ["/r", "/t", "0"], TimeSpan.FromSeconds(10), CancellationToken.None);
+        }
+        catch (Exception ex)
+        {
+            _logging.Error("Failed to start a restart.", ex);
+        }
+    }
+}

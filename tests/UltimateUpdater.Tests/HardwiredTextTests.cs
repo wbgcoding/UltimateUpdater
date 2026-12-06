@@ -163,7 +163,7 @@ public class HardwiredTextTests
     [
         // A duration placeholder ("0 minutes, 0 seconds"), not language-dependent words - the same class
         // of exception as the XAML side's punctuation glyphs.
-        "MainViewModel.Install.cs: installElapsedText = \"0:00\"",
+        "MainViewModel.InstallProgress.cs: installElapsedText = \"0:00\"",
     ];
 
     /// <summary>A resource-key indexer lookup, <c>Loc["Key"]</c>/<c>loc["Key"]</c> or the fully spelled
