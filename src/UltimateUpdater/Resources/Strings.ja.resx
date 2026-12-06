@@ -3437,4 +3437,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>危険なもの以外すべて</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>すべて展開 (Ctrl+プラス)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>すべて折りたたむ (Ctrl+マイナス)</value>
+  </data>
 </root>

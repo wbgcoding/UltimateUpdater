@@ -3437,4 +3437,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>Wszystko oprócz ryzykownych</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Rozwiń wszystko (Ctrl+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Zwiń wszystko (Ctrl+Minus)</value>
+  </data>
 </root>

@@ -45,7 +45,7 @@ public partial class WindowLayoutTests
             var rowBounds = new Rect(row!.TransformToAncestor(content).Transform(new Point(0, 0)), new Size(row.ActualWidth, row.ActualHeight));
 
             var rects = new List<(string Name, Rect Bounds)>();
-            foreach (var name in new[] { "CleanupAutomationButton", "CleanupHistoryButton" })
+            foreach (var name in new[] { "CleanupAutomationButton", "CleanupExpandAllButton", "CleanupCollapseAllButton", "CleanupHistoryButton" })
             {
                 var button = FindByName<FrameworkElement>(content, name);
                 Assert.NotNull(button);
@@ -62,7 +62,7 @@ public partial class WindowLayoutTests
                     Assert.False(rects[i].Bounds.IntersectsWith(rects[j].Bounds), $"{rects[i].Name} overlaps {rects[j].Name}");
             }
 
-            Assert.True(rects[0].Bounds.Right <= rects[1].Bounds.Left, "the automation button sits left of the history button");
+            Assert.True(rects[0].Bounds.Right <= rects[1].Bounds.Left, "the automation button sits left of the expand and collapse buttons");
         });
 
         AssertRendered(result);

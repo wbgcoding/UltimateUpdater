@@ -3437,4 +3437,10 @@ Continue with admin rights?</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>All except risky</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Expand all (Ctrl+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Collapse all (Ctrl+Minus)</value>
+  </data>
 </root>

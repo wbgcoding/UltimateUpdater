@@ -3437,4 +3437,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>Tot, în afară de riscant</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Extinde tot (Ctrl+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Restrânge tot (Ctrl+Minus)</value>
+  </data>
 </root>

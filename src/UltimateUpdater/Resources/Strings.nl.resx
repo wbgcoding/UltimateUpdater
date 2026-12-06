@@ -3437,4 +3437,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>Alles behalve riskant</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Alles uitvouwen (Ctrl+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Alles samenvouwen (Ctrl+Min)</value>
+  </data>
 </root>

@@ -139,6 +139,7 @@ public partial class CleanupViewModel : ObservableObject
                 SetElevationHints(show: !HasElevationAvailable());
 
                 MigrateLegacySelection(targets);
+                InitializeExpansion();
                 InitializeProfiles();
             }).Task;
         }

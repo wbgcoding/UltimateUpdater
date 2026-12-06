@@ -3437,4 +3437,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>Tutto tranne il rischioso</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Espandi tutto (Ctrl+Più)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Comprimi tutto (Ctrl+Meno)</value>
+  </data>
 </root>

@@ -30,6 +30,10 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
 
     public CleanupGroupKey Key { get; }
 
+    /// <summary>Whether the section's body is open. The header's expander is bound two-way to it, so the window's expand and collapse commands, the saved set and a click all end up in one place.</summary>
+    [ObservableProperty]
+    private bool isExpanded;
+
     /// <summary>The window's "rescan just this category" command; the header's right-click menu runs it with this group as parameter.</summary>
     public System.Windows.Input.ICommand? RescanCommand { get; internal set; }
 

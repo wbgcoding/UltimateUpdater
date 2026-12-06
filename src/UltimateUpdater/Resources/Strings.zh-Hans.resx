@@ -3437,4 +3437,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>除高风险项外全选</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>全部展开 (Ctrl+加号)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>全部折叠 (Ctrl+减号)</value>
+  </data>
 </root>

@@ -58,7 +58,7 @@ public partial class WindowLayoutTests
             for (var i = 0; i < rects.Count; i++)
             {
                 for (var j = i + 1; j < rects.Count; j++)
-                    Assert.False(rects[i].Bounds.IntersectsWith(rects[j].Bounds), $"{rects[i].Name} overlaps {rects[j].Name}");
+                    Assert.False(rects[i].Bounds.IntersectsWith(rects[j].Bounds), $"{rects[i].Name} {rects[i].Bounds} overlaps {rects[j].Name} {rects[j].Bounds}; toolbar {toolbarBounds}, legend {BoundsIn(content, legend)}");
             }
 
             var legendBounds = BoundsIn(content, legend);

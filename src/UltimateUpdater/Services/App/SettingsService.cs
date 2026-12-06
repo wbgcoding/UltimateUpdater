@@ -154,6 +154,7 @@ public sealed partial class SettingsService
             Current.CleanupLastProfileId = defaults.CleanupLastProfileId;
             Current.CleanupSelectionMigrated = defaults.CleanupSelectionMigrated;
             Current.CleanupPermanentlyExcludedPaths.Clear();
+            Current.CleanupExpandedGroups.Clear();
             Current.UninstallSuggestionsDismissed.Clear();
         }
     }
@@ -504,6 +505,7 @@ public sealed partial class SettingsService
         foreach (var task in settings.CustomCleanupTasks)
             task.Normalize();
         settings.CleanupPermanentlyExcludedPaths ??= defaults.CleanupPermanentlyExcludedPaths;
+        settings.CleanupExpandedGroups ??= defaults.CleanupExpandedGroups;
         settings.UninstallSuggestionsDismissed ??= defaults.UninstallSuggestionsDismissed;
         NormalizeUninstallerFilter(settings);
 
@@ -574,6 +576,7 @@ public sealed partial class SettingsService
 
         // Same reasoning: a blank entry is compared against a real path on every scan and can never match.
         settings.CleanupPermanentlyExcludedPaths.RemoveAll(string.IsNullOrWhiteSpace);
+        settings.CleanupExpandedGroups.RemoveAll(string.IsNullOrWhiteSpace);
         settings.UninstallSuggestionsDismissed.RemoveAll(string.IsNullOrWhiteSpace);
 
         // Swept here too, not only on lookup: an install closed past a snooze's due date must not resurrect it

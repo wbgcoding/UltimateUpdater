@@ -3437,4 +3437,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>Tout sauf le risqué</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Tout développer (Ctrl+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Tout réduire (Ctrl+Moins)</value>
+  </data>
 </root>

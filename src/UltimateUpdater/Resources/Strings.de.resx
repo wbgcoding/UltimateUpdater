@@ -3437,4 +3437,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>Alles außer Riskantem</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Alle aufklappen (Strg+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Alle zuklappen (Strg+Minus)</value>
+  </data>
 </root>

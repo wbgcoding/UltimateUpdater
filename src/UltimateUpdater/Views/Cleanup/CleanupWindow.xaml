@@ -23,6 +23,15 @@
         </ResourceDictionary>
     </ui:FluentWindow.Resources>
 
+    <!-- Window-wide shortcuts. Ctrl+Plus and Ctrl+Minus: open or close every section (the main keyboard's
+         plus key and the numpad's, each with its minus). The tooltips of the toolbar buttons name them. -->
+    <ui:FluentWindow.InputBindings>
+        <KeyBinding Key="OemPlus" Modifiers="Control" Command="{Binding ExpandAllCommand}"/>
+        <KeyBinding Key="Add" Modifiers="Control" Command="{Binding ExpandAllCommand}"/>
+        <KeyBinding Key="OemMinus" Modifiers="Control" Command="{Binding CollapseAllCommand}"/>
+        <KeyBinding Key="Subtract" Modifiers="Control" Command="{Binding CollapseAllCommand}"/>
+    </ui:FluentWindow.InputBindings>
+
     <!-- Draggable by its whole surface, not only the thin title bar or the gauge band. Interactive
          controls handle the press themselves, so bubbling never reaches this and a click on a checkbox
          or button still just clicks. -->
@@ -46,8 +55,7 @@
         </ui:TitleBar>
 
         <!-- The window's own buttons, top right under the OS title bar (which is WPF-UI's caption-button
-             territory, not a place for more controls). Left to right: default selection (while choosing),
-             earlier cleanups (once there are any), and the report of the run that just ended. All the same
+             territory, not a place for more controls). Left to right: expand all and collapse all, earlier cleanups (once there are any), and the report of the run that just ended. All the same
              height. A Grid with a star column, so a later control on the left can take the free width. -->
         <Grid x:Name="CleanupTitleRow" Grid.Row="1" Margin="24,6,24,0" MinHeight="34" Background="Transparent"
               MouseLeftButtonDown="OnHeaderDrag">
@@ -68,6 +76,19 @@
             </ui:Button>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- Open or close every section of the list at once (the same as Ctrl+Plus and Ctrl+Minus). -->
+                <ui:Button x:Name="CleanupExpandAllButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           Margin="0,0,8,0" VerticalAlignment="Center" Command="{Binding ExpandAllCommand}"
+                           ToolTip="{Binding Loc[CleanupExpandAll], Mode=OneWay}"
+                           AutomationProperties.Name="{Binding Loc[CleanupExpandAll], Mode=OneWay}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowExpandAll24" FontSize="18"/></ui:Button.Icon>
+                </ui:Button>
+                <ui:Button x:Name="CleanupCollapseAllButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           Margin="0,0,8,0" VerticalAlignment="Center" Command="{Binding CollapseAllCommand}"
+                           ToolTip="{Binding Loc[CleanupCollapseAll], Mode=OneWay}"
+                           AutomationProperties.Name="{Binding Loc[CleanupCollapseAll], Mode=OneWay}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowCollapseAll24" FontSize="18"/></ui:Button.Icon>
+                </ui:Button>
                 <ui:Button x:Name="CleanupHistoryButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
                            VerticalAlignment="Center" Click="OnShowHistory"
                            ToolTip="{Binding Loc[CleanupHistoryButton]}"
@@ -599,7 +620,7 @@
                                  be needed to get a right-aligned meta line, forcing that line onto a
                                  second row. The template's header column is a real "*" column instead, so
                                  title and meta share ONE vertically centred line. -->
-                            <Expander x:Name="GroupCard" Margin="0" IsExpanded="False"
+                            <Expander x:Name="GroupCard" Margin="0" IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
                                       Style="{StaticResource CleanupGroupCard}">
                                 <Expander.Visibility>
                                     <!-- A group whose every member is hidden by DefaultVisible must collapse

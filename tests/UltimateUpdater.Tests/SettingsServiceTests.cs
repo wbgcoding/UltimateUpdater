@@ -337,7 +337,8 @@ public partial class SettingsServiceTests : IDisposable
             """
             {
               "cleanupSelection": null,
-              "cleanupPermanentlyExcludedPaths": null
+              "cleanupPermanentlyExcludedPaths": null,
+              "cleanupExpandedGroups": null
             }
             """);
 
@@ -345,6 +346,7 @@ public partial class SettingsServiceTests : IDisposable
 
         Assert.Empty(service.Current.CleanupSelection);
         Assert.Empty(service.Current.CleanupPermanentlyExcludedPaths);
+        Assert.Empty(service.Current.CleanupExpandedGroups);
 
         // the two accesses the app makes, in the same order, a null collection would throw on either
         Assert.False(service.Current.CleanupSelection.TryGetValue("user-temp", out _));
@@ -598,6 +600,7 @@ public partial class SettingsServiceTests : IDisposable
         service.Current.CleanupPrescanAtStartup = false;
         service.Current.HistoryRetentionDays = 365;
         service.Current.CleanupPermanentlyExcludedPaths.Add(@"C:\keep-me");
+        service.Current.CleanupExpandedGroups.Add("Browsers");
         service.Current.UninstallSuggestionsDismissed.Add("empty:some key");
 
         service.Reset();
@@ -627,6 +630,7 @@ public partial class SettingsServiceTests : IDisposable
         Assert.True(service.Current.CleanupPrescanAtStartup);
         Assert.Equal(defaults.HistoryRetentionDays, service.Current.HistoryRetentionDays);
         Assert.Empty(service.Current.CleanupPermanentlyExcludedPaths);
+        Assert.Empty(service.Current.CleanupExpandedGroups);
         Assert.Empty(service.Current.UninstallSuggestionsDismissed);
     }
 

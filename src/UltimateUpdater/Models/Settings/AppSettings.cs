@@ -54,6 +54,10 @@ public sealed class AppSettings
     /// rules over the catalogue and are never stored here.</summary>
     public List<UltimateUpdater.Services.Cleanup.CleanupProfile> CleanupProfiles { get; set; } = [];
 
+    /// <summary>The cleanup list's sections left open when the window was last used, by <c>CleanupGroupKey</c> name. Empty
+    /// (every section closed) is the resting state; a name that no longer exists is ignored.</summary>
+    public List<string> CleanupExpandedGroups { get; set; } = [];
+
     /// <summary>The user's custom cleanup tasks, addressed by their ids.</summary>
     public List<CustomCleanupTask> CustomCleanupTasks { get; set; } = [];
 

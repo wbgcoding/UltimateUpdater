@@ -3437,4 +3437,10 @@ Esto no se puede deshacer.</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>Todo excepto lo arriesgado</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Expandir todo (Ctrl+Más)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Contraer todo (Ctrl+Menos)</value>
+  </data>
 </root>

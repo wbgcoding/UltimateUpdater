@@ -3437,4 +3437,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
     <value>Riskli olanlar dışında hepsi</value>
   </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Tümünü genişlet (Ctrl+Artı)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Tümünü daralt (Ctrl+Eksi)</value>
+  </data>
 </root>
