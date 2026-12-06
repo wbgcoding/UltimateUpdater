@@ -1,3 +1,4 @@
+using UltimateUpdater.Services.Platform;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -153,7 +154,7 @@ public class ComScopeTests
     [Fact]
     public void The_same_reference_tracked_twice_is_only_queued_for_release_once()
     {
-        using var scope = new WindowsUpdateSource.ComScope();
+        using var scope = new ComScope();
         var shared = new object();
 
         scope.Track(shared);
@@ -165,7 +166,7 @@ public class ComScopeTests
     [Fact]
     public void Disposing_a_scope_with_a_duplicate_reference_does_not_throw()
     {
-        var scope = new WindowsUpdateSource.ComScope();
+        var scope = new ComScope();
         var shared = new object();
         scope.Track(shared);
         scope.Track(shared);
@@ -178,7 +179,7 @@ public class ComScopeTests
     [Fact]
     public void Distinct_references_are_all_tracked()
     {
-        using var scope = new WindowsUpdateSource.ComScope();
+        using var scope = new ComScope();
 
         scope.Track(new object());
         scope.Track(new object());
