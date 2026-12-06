@@ -3304,4 +3304,40 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="NotifySelfUpdateBody" xml:space="preserve">
     <value>バージョン {0} の準備ができました。アプリを開いてインストールしてください。</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>D:\Archive のような完全なフォルダー パスを選択してください。</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>この PC のドライブ上のフォルダーのみ使用できます。ネットワーク フォルダーは使用できません。</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>このパスはリンクまたはジャンクションを経由します。実際のフォルダーを選択してください。</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>このフォルダーは Windows に属するか、プログラムまたはユーザー アカウントを含むため、タスクでは削除できません。</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>このフォルダーのクリーンアップには管理者権限が必要です。このタスクで管理者権限を有効にするか、自分のフォルダーを選択してください。</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>対象フォルダーをクリーンアップ対象のフォルダー内に置くことはできません。その逆も同様です。</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>このフォルダーは存在しません。</value>
+  </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>アプリが管理者権限で実行されている間は、カスタムクリーンアップタスクを実行できません。</value>
+  </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>タスク: {0}</value>
+  </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>管理者権限のタスクはごみ箱を使えません。削除か移動を選んでください。</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>このフォルダーは、このPCの別のアカウントのものです。</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>管理者権限が許可されなかったため、タスクは実行されませんでした。</value>
+  </data>
 </root>

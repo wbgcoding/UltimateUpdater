@@ -148,7 +148,7 @@ public class SecretScanTests
     /// <summary>Account names that name nobody, Windows' own, plus the ones the fixtures invent.</summary>
     private static readonly string[] PlaceholderAccounts =
         ["public", "default", "all users", "user", "username", "someone", "somebody", "me", "other",
-         "guest", "x", "y", "z"];
+         "guest", "x", "y", "z", "person"];
 
     private static IEnumerable<string> ProfilePaths(string line)
     {

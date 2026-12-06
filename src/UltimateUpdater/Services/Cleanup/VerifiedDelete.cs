@@ -166,6 +166,26 @@ internal static class VerifiedDelete
         return DeleteCore(rootFinalPath, file, expectDirectory: false, out size, writeAttributes: false, youngerThanUtc);
     }
 
+    /// <summary>Deletes the exact file already pinned by the caller, including after a copy or archive.</summary>
+    internal static Outcome TryDeletePinnedFile(
+        string rootFinalPath, string path, SafeFileHandle handle, out long size)
+    {
+        size = 0;
+        if (FinalPathOf(handle) is not { } finalPath || !IsInsideRoot(rootFinalPath, finalPath)
+            || !GetFileInformationByHandle(handle, out var info)
+            || (info.FileAttributes & (AttributeReparsePoint | AttributeDirectory)) != 0)
+            return Outcome.Refused;
+
+        size = FreedBytes(handle);
+        var error = TrySetPosixDisposition(handle);
+        if (error == 0)
+            return Outcome.Deleted;
+        if (!ShouldFallBack(error))
+            throw ExceptionFor(error, path);
+
+        return SetLegacyDisposition(handle, path);
+    }
+
     /// <summary>Deletes one directory that must be empty; a directory with content fails like a
     /// non-recursive <see cref="Directory.Delete(string, bool)"/>.</summary>
     internal static Outcome TryDeleteEmptyDirectory(
@@ -193,15 +213,10 @@ internal static class VerifiedDelete
 
         if (!writeAttributes)
         {
-            var exFlags = new FileDispositionInfoEx
-            {
-                Flags = DispositionDelete | DispositionPosixSemantics | DispositionIgnoreReadOnly,
-            };
-
-            if (SetFileInformationByHandle(handle, FileDispositionInfoExClass, ref exFlags, (uint)Marshal.SizeOf<FileDispositionInfoEx>()))
+            var error = TrySetPosixDisposition(handle);
+            if (error == 0)
                 return Outcome.Deleted;
 
-            var error = Marshal.GetLastWin32Error();
             if (!ShouldFallBack(error))
                 throw ExceptionFor(error, path);
 
@@ -211,6 +226,21 @@ internal static class VerifiedDelete
             return DeleteCore(rootFinalPath, path, expectDirectory, out size, writeAttributes: true, youngerThanUtc, expectLink);
         }
 
+        return SetLegacyDisposition(handle, path);
+    }
+
+    private static int TrySetPosixDisposition(SafeFileHandle handle)
+    {
+        var flags = new FileDispositionInfoEx
+        {
+            Flags = DispositionDelete | DispositionPosixSemantics | DispositionIgnoreReadOnly,
+        };
+        return SetFileInformationByHandle(handle, FileDispositionInfoExClass, ref flags, (uint)Marshal.SizeOf<FileDispositionInfoEx>())
+            ? 0 : Marshal.GetLastWin32Error();
+    }
+
+    private static Outcome SetLegacyDisposition(SafeFileHandle handle, string path)
+    {
         if (GetFileInformationByHandle(handle, out var info) && (info.FileAttributes & AttributeReadOnly) != 0)
         {
             var basic = new FileBasicInfo { FileAttributes = WithoutReadOnly(info.FileAttributes) };

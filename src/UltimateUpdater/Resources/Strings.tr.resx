@@ -3304,4 +3304,40 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="NotifySelfUpdateBody" xml:space="preserve">
     <value>{0} sürümü hazır. Yüklemek için uygulamayı aç.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>D:\Arsiv gibi tam bir klasör yolu seçin.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Ağ klasörlerine değil, yalnızca bu bilgisayardaki sürücülerde bulunan klasörlere izin verilir.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Bu yol bir bağlantıdan geçiyor. Bunun yerine gerçek klasörü seçin.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Bu klasör Windows’a aittir veya program ya da kullanıcı hesapları içerir. Bir görev bu klasörü temizleyemez.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Bu klasörü temizlemek için yönetici hakları gerekir. Görev için yönetici haklarını açın veya kendi klasörünüzü seçin.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>Hedef klasör temizlenen klasörün içinde olamaz; bunun tersi de geçerlidir.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Bu klasör mevcut değil.</value>
+  </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Uygulama yönetici haklarıyla çalışırken özel temizleme görevleri çalıştırılamaz.</value>
+  </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Görev: {0}</value>
+  </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Yönetici haklarıyla çalışan görevler geri dönüşüm kutusunu kullanamaz. Sil veya Taşı seçeneğini seç.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Bu klasör, bu bilgisayardaki başka bir hesaba ait.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Yönetici hakları verilmedi, bu yüzden görev çalışmadı.</value>
+  </data>
 </root>

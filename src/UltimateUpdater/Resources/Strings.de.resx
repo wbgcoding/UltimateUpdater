@@ -3304,4 +3304,40 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="NotifySelfUpdateBody" xml:space="preserve">
     <value>Version {0} ist bereit. Öffne die App, um sie zu installieren.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Wähle einen vollständigen Ordnerpfad, zum Beispiel D:\Archiv.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Erlaubt sind nur Ordner auf einem Laufwerk dieses PCs, keine Netzwerkordner.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Dieser Pfad führt über eine Verknüpfung. Wähle stattdessen den echten Ordner.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Dieser Ordner gehört zu Windows oder enthält Programme oder Benutzerkonten. Eine Aufgabe darf ihn nie bereinigen.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Diesen Ordner kannst du nur mit Admin-Rechten bereinigen. Schalte für diese Aufgabe „Mit Admin-Rechten ausführen“ ein oder wähle einen eigenen Ordner.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>Der Zielordner darf nicht im bereinigten Ordner liegen und umgekehrt.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Diesen Ordner gibt es nicht.</value>
+  </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Eigene Bereinigungsaufgaben können nicht ausgeführt werden, solange die App mit Admin-Rechten läuft.</value>
+  </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Aufgabe: {0}</value>
+  </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Aufgaben mit Admin-Rechten können den Papierkorb nicht nutzen. Wähle Löschen oder Verschieben.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Dieser Ordner gehört zu einem anderen Konto auf diesem PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Admin-Rechte wurden nicht erteilt, deshalb lief die Aufgabe nicht.</value>
+  </data>
 </root>

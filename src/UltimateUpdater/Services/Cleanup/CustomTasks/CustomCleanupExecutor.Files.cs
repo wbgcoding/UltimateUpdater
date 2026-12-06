@@ -1,0 +1,365 @@
+using System.Buffers;
+using System.IO;
+using System.IO.Compression;
+using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
+using UltimateUpdater.Services.Elevation;
+using UltimateUpdater.Services.Uninstall;
+using static UltimateUpdater.Services.Cleanup.CleanupNative;
+
+namespace UltimateUpdater.Services.Cleanup.CustomTasks;
+
+public sealed partial class CustomCleanupExecutor
+{
+    private const uint DeleteAccess = 0x00010000;
+    private const uint ReadAttributes = 0x80;
+    private const uint ReadData = 0x01;
+    private const uint GenericWrite = 0x40000000;
+    private const uint ShareRead = 0x01;
+    private const uint CreateNew = 1;
+    private const uint OpenExisting = 3;
+    private const uint OpenReparsePoint = 0x00200000;
+
+    private static void WriteAndPublishFile(CustomCleanupTask task, ListedFile file, PinnedFile source,
+        MoveTarget destination, DateTime now, CancellationToken ct)
+    {
+        var zip = task.Zip == CustomTaskZipMode.PerFile;
+        var name = zip
+            ? CustomCleanupNamePattern.Render(task.NamePattern, file.Name, now, task.Name, zip: true, wholeTask: false)
+            : file.Name;
+
+        using var output = PendingOutput.Create(destination, name, zip, ct);
+        if (zip)
+        {
+            using var archive = new ZipArchive(output.Stream, ZipArchiveMode.Create, leaveOpen: true);
+            WriteEntry(archive, file.Name, task.CompressionLevel, source, ct);
+        }
+        else
+        {
+            source.CopyTo(output.Stream, ct);
+            if (output.Stream.Length != source.Length)
+                throw new IOException("The copy length does not match the source.");
+        }
+
+        output.Publish(ct);
+    }
+
+    private static void MoveIntoOneArchive(CustomCleanupTask task, string root, string rootFinal, IReadOnlyList<ListedFile> files,
+        TaskFilter filter, MoveTarget destination, DateTime now, RunTally tally, CancellationToken ct)
+    {
+        var included = new List<PinnedFile>();
+        try
+        {
+            var next = 0;
+            try
+            {
+                var name = CustomCleanupNamePattern.Render(task.NamePattern, task.Name, now, task.Name, zip: true, wholeTask: true);
+                using var output = PendingOutput.Create(destination, name, zip: true, ct);
+                using (var archive = new ZipArchive(output.Stream, ZipArchiveMode.Create, leaveOpen: true))
+                {
+                    while (next < files.Count)
+                    {
+                        ct.ThrowIfCancellationRequested();
+                        var file = files[next++];
+                        var source = TryOpenForArchive(rootFinal, file, tally);
+                        if (source is not null)
+                        {
+                            if (filter.Matches(file.Name, source.Length, source.LastWriteUtc))
+                            {
+                                included.Add(source);
+                                var entryName = file.Path[(root.Length+1)..].Replace('\\', '/');
+                                WriteEntry(archive, entryName, task.CompressionLevel, source, ct);
+                            }
+                            else
+                            {
+                                source.Dispose();
+                            }
+                        }
+                        tally.ReportArchiveEntry(file.Name, next);
+                    }
+                }
+
+                if (included.Count > 0)
+                    output.Publish(ct);
+            }
+            catch (Exception ex) when (IsFileFailure(ex))
+            {
+                // A failed entry can leave a partly written ZIP. Keep every source if publication fails.
+                foreach (var source in included)
+                    tally.Skip(source.Length);
+                for (; next < files.Count; next++)
+                    tally.Skip(files[next].Length);
+                return;
+            }
+
+            foreach (var source in included)
+            {
+                ct.ThrowIfCancellationRequested();
+                try
+                {
+                    DeletePinned(rootFinal, source, countLogicalSize: true, tally);
+                }
+                catch (Exception ex) when (IsFileFailure(ex))
+                {
+                    tally.Skip(source.Length);
+                }
+                tally.Advance(Path.GetFileName(source.Path), afterArchive: true);
+            }
+        }
+        finally
+        {
+            foreach (var source in included)
+                source.Dispose();
+        }
+    }
+
+    private static PinnedFile? TryOpenForArchive(string rootFinal, ListedFile file, RunTally tally)
+    {
+        try
+        {
+            var source = PinnedFile.Open(rootFinal, file.Path, readData: true);
+            if (source is not null)
+                return source;
+        }
+        catch (Exception ex) when (IsFileFailure(ex))
+        {
+        }
+        tally.Skip(file.Length);
+        return null;
+    }
+
+    private static void WriteEntry(ZipArchive archive, string entryName, CompressionLevel level, PinnedFile source, CancellationToken ct)
+    {
+        // Windows preserves trailing spaces and dots in some extended paths. Keep the listed relative name.
+        using var stream = archive.CreateEntry(entryName, level).Open();
+        source.CopyTo(stream, ct);
+    }
+
+    private static void RenameToFreeName(SafeFileHandle source, string destination, string name, bool zip, CancellationToken ct)
+    {
+        foreach (var path in OutputNames(destination, name, zip, ct))
+        {
+            if (IsOccupied(path))
+                continue;
+            // The caller holds the destination and the exact source handle. The rename cannot overwrite.
+            if (QuarantineMove.Rename(source, path, out var failure))
+                return;
+            if (!IsOccupied(path))
+                throw new IOException(failure);
+        }
+        throw new IOException("No free destination name was found.");
+    }
+
+    private static IEnumerable<string> OutputNames(string destination, string name, bool zip, CancellationToken ct)
+    {
+        for (var counter = 1; counter < int.MaxValue; counter++)
+        {
+            ct.ThrowIfCancellationRequested();
+            var leaf = counter == 1 ? name : CustomCleanupNamePattern.WithCounter(name, counter, zip ? 120 : 255);
+            yield return Path.Combine(destination, leaf);
+        }
+    }
+
+    private static bool IsOccupied(string path)
+    {
+        try
+        {
+            File.GetAttributes(Extended(path));
+            return true;
+        }
+        catch (FileNotFoundException) { return false; }
+        catch (DirectoryNotFoundException) { return false; }
+    }
+
+    private static string Extended(string path) => @"\\?\" + path;
+
+    private sealed class FolderPins : IDisposable
+    {
+        private readonly List<SafeFileHandle> _handles = [];
+        public string FinalPath { get; private set; } = string.Empty;
+
+        public static FolderPins? TryOpen(string directory, bool create, CancellationToken ct)
+        {
+            var folders = new Stack<string>();
+            for (string? path = directory; path is not null; path = Path.GetDirectoryName(path))
+                folders.Push(path);
+
+            var pins = new FolderPins();
+            var complete = false;
+            try
+            {
+                while (folders.TryPop(out var folder))
+                {
+                    ct.ThrowIfCancellationRequested();
+                    if (create && !IsOccupied(folder))
+                        Directory.CreateDirectory(Extended(folder));
+                    var handle = CleanupSafety.TryLockForUse(folder, allowEntriesToBeAdded: true);
+                    if (handle is null)
+                        return null;
+                    pins._handles.Add(handle);
+                    if (VerifiedDelete.FinalPathOf(handle) is not { } final)
+                        return null;
+                    pins.FinalPath = final;
+                }
+
+                complete = true;
+                return pins;
+            }
+            catch (Exception ex) when (IsFileFailure(ex))
+            {
+                return null;
+            }
+            finally
+            {
+                if (!complete)
+                    pins.Dispose();
+            }
+        }
+
+        public void Dispose()
+        {
+            for (var index = _handles.Count; index > 0;)
+                _handles[--index].Dispose();
+            _handles.Clear();
+        }
+    }
+
+    private sealed class PinnedFile(string path, SafeFileHandle handle, long length, DateTime? lastWriteUtc) : IDisposable
+    {
+        public string Path => path;
+        public SafeFileHandle Handle => handle;
+        public long Length => length;
+        public DateTime? LastWriteUtc => lastWriteUtc;
+
+        public static PinnedFile? Open(string rootFinal, string path, bool readData)
+        {
+            var access = DeleteAccess | ReadAttributes | (readData ? ReadData : 0);
+            var handle = CreateFileW(Extended(path), access, ShareRead, IntPtr.Zero, OpenExisting, OpenReparsePoint, IntPtr.Zero);
+            var keep = false;
+            try
+            {
+                if (handle.IsInvalid || !GetFileInformationByHandle(handle, out var info)
+                    || (info.FileAttributes & (uint)(FileAttributes.ReparsePoint | FileAttributes.Directory)) != 0
+                    || VerifiedDelete.FinalPathOf(handle) is not { } final || !VerifiedDelete.IsInsideRoot(rootFinal, final)
+                    || !string.Equals(final, Extended(path), StringComparison.OrdinalIgnoreCase))
+                    return null;
+
+                // With administrator rights a second name for the file can lead to data the user could not read
+                // (a hard link to a protected file); copying or zipping it would hand that data over.
+                if (readData && info.NumberOfLinks > 1 && ElevationService.IsElevated)
+                    return null;
+
+                var size = ((long)info.FileSizeHigh << 32) | info.FileSizeLow;
+                var stamp = ((long)info.LastWriteTimeHigh << 32) | info.LastWriteTimeLow;
+                var file = new PinnedFile(path, handle, size, ReadTimestamp(stamp));
+                keep = true;
+                return file;
+            }
+            finally
+            {
+                if (!keep)
+                    handle.Dispose();
+            }
+        }
+
+        private static DateTime? ReadTimestamp(long stamp)
+        {
+            if (stamp <= 0)
+                return null;
+            try { return DateTime.FromFileTimeUtc(stamp); }
+            catch (ArgumentOutOfRangeException) { return null; }
+        }
+
+        public void CopyTo(Stream destination, CancellationToken ct)
+        {
+            var buffer = ArrayPool<byte>.Shared.Rent(65536);
+            try
+            {
+                for (long offset = 0; offset < Length;)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    var read = RandomAccess.Read(Handle, buffer.AsSpan(0, (int)Math.Min(buffer.Length, Length-offset)), offset);
+                    if (read == 0)
+                        throw new IOException("The source ended before its reported length.");
+                    destination.Write(buffer, 0, read);
+                    offset += read;
+                }
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
+        }
+
+        public void Dispose() => handle.Dispose();
+    }
+
+    private sealed class PendingOutput(MoveTarget destination, string name, bool zip, string partialPath, FileStream stream) : IDisposable
+    {
+        private bool _published;
+        public FileStream Stream => stream;
+
+        public static PendingOutput Create(MoveTarget destination, string name, bool zip, CancellationToken ct)
+        {
+            foreach (var candidate in OutputNames(destination.Path, name, zip, ct))
+            {
+                // Reserve space for the suffix on file systems that limit the length of one component.
+                var partial = candidate + ".partial";
+                if (Path.GetFileName(partial).Length > 255)
+                    partial = Path.Combine(destination.Path, Guid.NewGuid().ToString("N") + ".partial");
+                if (IsOccupied(candidate) || IsOccupied(partial))
+                    continue;
+
+                var handle = CreateFileW(Extended(partial), GenericWrite | DeleteAccess | ReadAttributes,
+                    ShareRead, IntPtr.Zero, CreateNew, OpenReparsePoint, IntPtr.Zero);
+                if (handle.IsInvalid)
+                {
+                    var error = Marshal.GetLastWin32Error();
+                    handle.Dispose();
+                    if (error is 80 or 183)
+                        continue;
+                    throw new IOException("Could not create the partial output.", unchecked((int)(0x80070000u | (uint)error)));
+                }
+                try
+                {
+                    return new(destination, name, zip, partial, new FileStream(handle, FileAccess.Write));
+                }
+                catch
+                {
+                    using (handle)
+                    {
+                        try { VerifiedDelete.TryDeletePinnedFile(destination.FinalPath, partial, handle, out _); }
+                        catch (Exception ex) when (IsFileFailure(ex)) { }
+                    }
+                    throw;
+                }
+            }
+            throw new IOException("No free partial output name was found.");
+        }
+
+        public void Publish(CancellationToken ct)
+        {
+            stream.Flush(flushToDisk: true);
+            ct.ThrowIfCancellationRequested();
+            RenameToFreeName(stream.SafeFileHandle, destination.Path, name, zip, ct);
+            _published = true;
+        }
+
+        public void Dispose()
+        {
+            try
+            {
+                if (!_published)
+                    VerifiedDelete.TryDeletePinnedFile(destination.FinalPath, partialPath, stream.SafeFileHandle, out _);
+            }
+            catch (Exception ex) when (IsFileFailure(ex))
+            {
+                // A partial output that cannot be removed never becomes a completed archive.
+            }
+            finally
+            {
+                stream.Dispose();
+            }
+        }
+    }
+}

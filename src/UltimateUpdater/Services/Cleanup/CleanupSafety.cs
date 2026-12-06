@@ -670,7 +670,7 @@ public static class CleanupSafety
         return path.StartsWith(@"\\?\", StringComparison.Ordinal) ? path[4..] : path;
     }
 
-    private static string? LongPathOf(string fullPath)
+    internal static string? LongPathOf(string fullPath)
     {
         var buffer = new StringBuilder(512);
         while (true)

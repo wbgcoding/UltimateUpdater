@@ -3304,4 +3304,40 @@ Continue with admin rights?</value>
   <data name="NotifySelfUpdateBody" xml:space="preserve">
     <value>Version {0} is ready. Open the app to install it.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Choose a full folder path, such as D:\Archive.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Only folders on a drive in this PC are allowed, not network folders.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>This path runs through a link or junction. Choose the real folder instead.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>This folder belongs to Windows or holds programs or user accounts, so it can never be cleaned by a task.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>You can only clean this folder with admin rights. Turn on Run with admin rights for this task, or choose a folder of your own.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>The target folder must not lie inside the folder being cleaned, or the other way round.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>This folder does not exist.</value>
+  </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Custom cleanup tasks cannot run while the app is running with admin rights.</value>
+  </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Task: {0}</value>
+  </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Tasks with admin rights cannot use the recycle bin. Choose Delete or Move.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>This folder belongs to another account on this PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Admin rights were not granted, so the task did not run.</value>
+  </data>
 </root>

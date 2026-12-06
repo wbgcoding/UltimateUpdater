@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Json;
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Services.Elevation;
@@ -40,9 +41,9 @@ public static partial class ElevatedWorker
     private static int _activeCleanupReaders;
 
     /// <summary>
-    /// The only cleanup kinds that contend with an install: the app's own file deletion ("cleanup") and
-    /// Windows Disk Cleanup ("cleanup-diskcleanup"), because both can delete a temp file an install is
-    /// unpacking. "cleanup-repair" (DISM/sfc), "cleanup-defrag" (drive optimisation) and
+    /// The only cleanup kinds that contend with an install: the app's own file deletion ("cleanup"), a custom
+    /// task ("cleanup-custom-task") and Windows Disk Cleanup ("cleanup-diskcleanup"), because each can delete a
+    /// temp file an install is unpacking. "cleanup-repair" (DISM/sfc), "cleanup-defrag" (drive optimisation) and
     /// "cleanup-registry" touch neither an install's staging area nor each other's, so they are left out
     /// (registry cleanup runs beside installs by product decision).
     /// </summary>
@@ -50,6 +51,7 @@ public static partial class ElevatedWorker
     {
         "cleanup",
         "cleanup-diskcleanup",
+        CustomTaskWorker.JobKind,
     };
 
     /// <summary>

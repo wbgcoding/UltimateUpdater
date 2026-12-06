@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Json;
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Services.Elevation;
@@ -15,7 +16,7 @@ public sealed class ElevatedJob
     public string Id { get; set; } = string.Empty;
 
     /// <summary>"install", "uninstall-program", "uninstall-restore", "cleanup" (and its per-lane variants "cleanup-repair", "cleanup-diskcleanup",
-    /// "cleanup-defrag", "cleanup-registry"), or "control" to stop or hold one of those.</summary>
+    /// "cleanup-defrag", "cleanup-registry"), "cleanup-custom-task" (one custom cleanup task, sent whole), or "control" to stop or hold one of those.</summary>
     public string Kind { get; set; } = string.Empty;
 
     /// <summary>
@@ -92,7 +93,7 @@ public static partial class ElevatedWorker
     /// </summary>
     internal static bool IsRecognizedKind(string kind) =>
         kind is "install" or "uninstall-program" or "uninstall-restore" or "cleanup" or "cleanup-repair" or "cleanup-diskcleanup"
-            or "cleanup-defrag" or "cleanup-registry" or "control";
+            or "cleanup-defrag" or "cleanup-registry" or CustomTaskWorker.JobKind or "control";
 
     private static readonly ConcurrentDictionary<string, JobControl> Active = new();
 
@@ -414,6 +415,8 @@ public static partial class ElevatedWorker
                     job.Payload, writer, job.Id, logging, control.Cancellation.Token, stopWhenIdle: control.StopWhenIdle.Token);
             else if (job.Kind == "uninstall-restore")
                 await QuarantineRestoreWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
+            else if (job.Kind == CustomTaskWorker.JobKind)
+                await CustomTaskWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else
                 await RunCleanupAsync(job, writer, logging, control);
         }

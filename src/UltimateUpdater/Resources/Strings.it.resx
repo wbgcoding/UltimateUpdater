@@ -3304,4 +3304,40 @@ Continuare con privilegi di amministratore?</value>
   <data name="NotifySelfUpdateBody" xml:space="preserve">
     <value>La versione {0} è pronta. Apri l'app per installarla.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Scegli un percorso completo della cartella, ad esempio D:\Archivio.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Sono consentite solo cartelle su un’unità di questo PC, non cartelle di rete.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Questo percorso passa attraverso un collegamento. Scegli la cartella reale.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Questa cartella appartiene a Windows o contiene programmi o account utente. Nessuna attività può pulirla.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Per pulire questa cartella servono diritti di amministratore. Attiva i diritti di amministratore per questa attività oppure scegli una tua cartella.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>La cartella di destinazione non può trovarsi nella cartella da pulire, né viceversa.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Questa cartella non esiste.</value>
+  </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Le attività di pulizia personalizzate non possono essere eseguite mentre l’app è in esecuzione con diritti di amministratore.</value>
+  </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Attività: {0}</value>
+  </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Le attività con diritti di amministratore non possono usare il cestino. Scegli Elimina o Sposta.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Questa cartella appartiene a un altro account su questo PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>I diritti di amministratore non sono stati concessi, quindi l'attività non è stata eseguita.</value>
+  </data>
 </root>

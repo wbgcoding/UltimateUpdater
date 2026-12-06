@@ -105,7 +105,7 @@ internal static class QuarantineMove
         }
     }
 
-    private static bool Rename(SafeFileHandle source, string destination, out string failure)
+    internal static bool Rename(SafeFileHandle source, string destination, out string failure)
     {
         failure = string.Empty;
 

@@ -3304,4 +3304,40 @@ Continuer avec les droits administrateur ?</value>
   <data name="NotifySelfUpdateBody" xml:space="preserve">
     <value>La version {0} est prête. Ouvrez l'application pour l'installer.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Choisissez un chemin de dossier complet, par exemple D:\Archive.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Seuls les dossiers sur un lecteur de ce PC sont autorisés, pas les dossiers réseau.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Ce chemin passe par un lien ou une jonction. Choisissez le dossier réel.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Ce dossier appartient à Windows ou contient des programmes ou des comptes utilisateur. Une tâche ne peut jamais le nettoyer.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Ce dossier nécessite des droits administrateur. Activez les droits administrateur pour cette tâche ou choisissez un dossier personnel.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>Le dossier cible ne doit pas se trouver dans le dossier à nettoyer, ni inversement.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Ce dossier n’existe pas.</value>
+  </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Les tâches de nettoyage personnalisées ne peuvent pas s’exécuter tant que l’application dispose de droits administrateur.</value>
+  </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Tâche : {0}</value>
+  </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Les tâches avec droits d'administrateur ne peuvent pas utiliser la corbeille. Choisis Supprimer ou Déplacer.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Ce dossier appartient à un autre compte sur ce PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Les droits d'administrateur n'ont pas été accordés, la tâche ne s'est donc pas exécutée.</value>
+  </data>
 </root>

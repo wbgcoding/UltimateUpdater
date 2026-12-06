@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using System.Windows.Threading;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
+using UltimateUpdater.Services.Elevation;
 
 namespace UltimateUpdater.ViewModels.Cleanup;
 
@@ -12,9 +14,13 @@ namespace UltimateUpdater.ViewModels.Cleanup;
 /// cleanups never run side by side. It must be called on the UI thread (it needs the dispatcher the view model
 /// lives on); an area it leaves out is named in the report with the reason, never dropped silently.
 /// </summary>
-public sealed class CleanupHeadlessRunner(
-    Func<CleanupViewModel> createViewModel, CleanupProfileStore profiles, LoggingService logging)
+public sealed partial class CleanupHeadlessRunner(
+    Func<CleanupViewModel> createViewModel, CleanupProfileStore profiles, LoggingService logging,
+    CustomCleanupTaskStore tasks, CustomCleanupExecutor executor, CleanupHistoryService? history = null,
+    ElevatedHost? elevated = null, Func<ElevatedHost>? dedicatedHost = null)
 {
+    private readonly CleanupHistoryService _history = history ?? new CleanupHistoryService(logging);
+
     /// <summary>Resource key of the reason for an area that needs a person to look at it first.</summary>
     internal const string NotAutomaticReasonKey = "CleanupNotDoneNotAutomatic";
 

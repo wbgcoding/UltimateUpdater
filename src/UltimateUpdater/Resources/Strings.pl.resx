@@ -3304,4 +3304,40 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="NotifySelfUpdateBody" xml:space="preserve">
     <value>Wersja {0} jest gotowa. Otwórz aplikację, aby ją zainstalować.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Wybierz pełną ścieżkę folderu, na przykład D:\Archiwum.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Dozwolone są tylko foldery na dysku tego komputera, nie foldery sieciowe.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Ta ścieżka przechodzi przez dowiązanie. Wybierz właściwy folder.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Ten folder należy do systemu Windows lub zawiera programy albo konta użytkowników. Zadanie nie może go czyścić.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Do wyczyszczenia tego folderu potrzebne są uprawnienia administratora. Włącz je dla tego zadania albo wybierz własny folder.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>Folder docelowy nie może znajdować się w czyszczonym folderze ani odwrotnie.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Ten folder nie istnieje.</value>
+  </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Nie można uruchamiać niestandardowych zadań czyszczenia, gdy aplikacja działa z uprawnieniami administratora.</value>
+  </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Zadanie: {0}</value>
+  </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Zadania z uprawnieniami administratora nie mogą używać kosza. Wybierz Usuń lub Przenieś.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Ten folder należy do innego konta na tym komputerze.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Nie przyznano uprawnień administratora, więc zadanie nie zostało uruchomione.</value>
+  </data>
 </root>

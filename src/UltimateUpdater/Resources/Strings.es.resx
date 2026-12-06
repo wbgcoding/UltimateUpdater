@@ -3304,4 +3304,40 @@ Esto no se puede deshacer.</value>
   <data name="NotifySelfUpdateBody" xml:space="preserve">
     <value>La versión {0} está lista. Abre la aplicación para instalarla.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Elige una ruta de carpeta completa, por ejemplo D:\Archivo.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Solo se permiten carpetas en una unidad de este PC, no carpetas de red.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Esta ruta pasa por un vínculo o unión. Elige la carpeta real.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Esta carpeta pertenece a Windows o contiene programas o cuentas de usuario. Ninguna tarea puede limpiarla.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Solo puedes limpiar esta carpeta con derechos de administrador. Activa la ejecución con derechos de administrador para esta tarea o elige una carpeta propia.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>La carpeta de destino no puede estar dentro de la carpeta que se limpia ni al revés.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Esta carpeta no existe.</value>
+  </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Las tareas de limpieza personalizadas no se pueden ejecutar mientras la aplicación se ejecuta con derechos de administrador.</value>
+  </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Tarea: {0}</value>
+  </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Las tareas con derechos de administrador no pueden usar la papelera de reciclaje. Elige Eliminar o Mover.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Esta carpeta pertenece a otra cuenta de este PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>No se concedieron los derechos de administrador, por lo que la tarea no se ejecutó.</value>
+  </data>
 </root>

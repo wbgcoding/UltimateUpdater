@@ -3304,4 +3304,40 @@ Continuați cu drepturi de administrator?</value>
   <data name="NotifySelfUpdateBody" xml:space="preserve">
     <value>Versiunea {0} este gata. Deschide aplicația pentru a o instala.</value>
   </data>
+  <data name="CustomTaskPathNotAbsolute" xml:space="preserve">
+    <value>Alege o cale completă către un folder, de exemplu D:\Arhivă.</value>
+  </data>
+  <data name="CustomTaskPathNotLocal" xml:space="preserve">
+    <value>Sunt permise doar foldere de pe o unitate a acestui PC, nu foldere de rețea.</value>
+  </data>
+  <data name="CustomTaskPathHasLink" xml:space="preserve">
+    <value>Această cale trece printr-o legătură sau joncțiune. Alege folderul real.</value>
+  </data>
+  <data name="CustomTaskPathBlocked" xml:space="preserve">
+    <value>Acest folder aparține Windows sau conține programe ori conturi de utilizator. O sarcină nu îl poate curăța.</value>
+  </data>
+  <data name="CustomTaskPathNeedsAdmin" xml:space="preserve">
+    <value>Acest folder poate fi curățat numai cu drepturi de administrator. Activează drepturile de administrator pentru sarcină sau alege un folder propriu.</value>
+  </data>
+  <data name="CustomTaskDestinationInsideSource" xml:space="preserve">
+    <value>Folderul destinație nu poate fi în folderul curățat și nici invers.</value>
+  </data>
+  <data name="CustomTaskPathMissing" xml:space="preserve">
+    <value>Acest folder nu există.</value>
+  </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Sarcinile de curățare personalizate nu pot rula cât timp aplicația rulează cu drepturi de administrator.</value>
+  </data>
+  <data name="CustomTaskHistoryTitle" xml:space="preserve">
+    <value>Sarcină: {0}</value>
+  </data>
+  <data name="CustomTaskElevatedNoRecycle" xml:space="preserve">
+    <value>Sarcinile cu drepturi de administrator nu pot folosi Coșul de reciclare. Alege Ștergere sau Mutare.</value>
+  </data>
+  <data name="CustomTaskPathOtherUser" xml:space="preserve">
+    <value>Acest folder aparține altui cont de pe acest PC.</value>
+  </data>
+  <data name="CustomTaskAdminDeclined" xml:space="preserve">
+    <value>Drepturile de administrator nu au fost acordate, așa că sarcina nu a rulat.</value>
+  </data>
 </root>
