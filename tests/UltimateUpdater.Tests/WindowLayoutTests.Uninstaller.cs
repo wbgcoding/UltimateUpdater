@@ -197,6 +197,77 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
+    [Fact]
+    public async Task Uninstaller_window_dims_rows_of_a_saved_list_until_confirmed()
+    {
+        var releaseFreshList = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        Task open = Task.CompletedTask;
+        TextBlock? name = null;
+        CheckBox? check = null;
+        RenderResult? result = null;
+        var lines = new List<string>();
+        try
+        {
+            WpfHarness.OnUiThread(() =>
+            {
+                LocalizationService.Instance.Apply("en");
+                ApplyTheme("dark");
+
+                var listing = UninstallerViewModelTests.Listing("Saved Program");
+                var backend = new UninstallerViewModelTests.FakeBackend(listing)
+                {
+                    Cached = new UninstallCachedListing([listing], DateTimeOffset.UtcNow),
+                    ListGate = releaseFreshList.Task,
+                };
+                var viewModel = new UninstallerViewModel(backend, new LoggingService(lines.Add));
+                open = viewModel.OpenAsync();
+                var row = Assert.Single(viewModel.AllRows);
+                Assert.False(row.IsVerified);
+
+                var window = new UninstallerWindow(viewModel);
+                var content = (FrameworkElement)window.Content;
+                result = WpfHarness.RenderWindow(window, "uninstaller-saved-list", (int)window.Width, (int)window.Height);
+                name = Assert.Single(FindAllDescendants<TextBlock>(content).Where(text => text.Text == listing.Entry.Name));
+                check = FindByName<CheckBox>(content, "RowCheckBox");
+                Assert.NotNull(check);
+                Assert.True(name.ActualWidth > 0 && check.ActualWidth > 0);
+                Assert.Equal(0.55, name.Foreground.Opacity * EffectiveOpacity(name), 3);
+                Assert.Equal(1.0, EffectiveOpacity(check), 3);
+            });
+        }
+        finally
+        {
+            releaseFreshList.SetResult();
+            await open.WaitAsync(TimeSpan.FromSeconds(10));
+        }
+
+        WpfHarness.OnUiThread(() =>
+        {
+            Assert.True(Assert.IsType<UninstallRowViewModel>(name!.DataContext).IsVerified);
+            Assert.Equal(1.0, name.Foreground.Opacity * EffectiveOpacity(name), 3);
+            Assert.Equal(1.0, EffectiveOpacity(check!), 3);
+            var preview = Assert.Single(lines.Where(line => line.Contains("Uninstaller: list from the saved copy shown after")));
+            var fresh = Assert.Single(lines.Where(line => line.Contains("Uninstaller: fresh list confirmed after")));
+            Assert.Matches(@"after \d+ ms$", preview);
+            Assert.Matches(@"after \d+ ms$", fresh);
+            Assert.True(lines.IndexOf(preview) < lines.IndexOf(fresh));
+        });
+
+        AssertRendered(result);
+
+        static double EffectiveOpacity(UIElement element)
+        {
+            var opacity = 1.0;
+            for (DependencyObject? node = element; node is not null; node = System.Windows.Media.VisualTreeHelper.GetParent(node))
+            {
+                if (node is UIElement visual)
+                    opacity *= visual.Opacity;
+            }
+
+            return opacity;
+        }
+    }
+
     /// <summary>The restore point step's line above the footer, in both languages, running and reused.</summary>
     [Theory]
     [InlineData("de")]

@@ -36,8 +36,14 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     /// <summary>What the row shows. Replaced in place by <see cref="Update"/> when a fresh read changes the entry, so the row (its tick, its place in the list) survives.</summary>
     public UninstallListing Listing { get; private set; }
 
+    private bool _isVerified = true;
+
     /// <summary>False for a row taken from the saved listing that no full read has confirmed yet: tickable, but the run waits for the confirmation.</summary>
-    public bool IsVerified { get; private set; } = true;
+    public bool IsVerified
+    {
+        get => _isVerified;
+        private set => SetProperty(ref _isVerified, value);
+    }
 
     public InstalledProgramEntry Entry => Listing.Entry;
 

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Services.Uninstall;
@@ -252,6 +253,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// <summary>Reads the machine's installed entries on a background thread and brings the table to them. A second call replaces the first.</summary>
     public async Task LoadAsync()
     {
+        var timer = Stopwatch.StartNew();
         _loadCts?.Cancel();
         var cts = _loadCts = new CancellationTokenSource();
         IsLoading = true;
@@ -268,6 +270,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
             else
                 MergeListings(listings);
 
+            LogFreshListConfirmed(timer);
             await SaveCacheAsync(listings);
         }
         catch (OperationCanceledException)
@@ -296,6 +299,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// </summary>
     public async Task OpenAsync()
     {
+        var timer = Stopwatch.StartNew();
         _loadCts?.Cancel();
         var cts = _loadCts = new CancellationTokenSource();
         IsLoading = true;
@@ -306,7 +310,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
                 if (cts.IsCancellationRequested)
                     return;
 
-                ShowPreview(cached);
+                ShowPreview(cached, timer);
                 var kept = await _backend.RecheckAsync(cached.Listings, cts.Token);
                 if (cts.IsCancellationRequested)
                     return;
@@ -325,6 +329,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
                 MergeListings(listings);
 
             PreviewSavedAt = null;
+            LogFreshListConfirmed(timer);
         }
         catch (OperationCanceledException)
         {
@@ -355,14 +360,21 @@ public sealed partial class UninstallerViewModel : ObservableObject
     }
 
     /// <summary>Shows the saved rows; they can be ticked at once, the run waits for the full read.</summary>
-    private void ShowPreview(UninstallCachedListing cached)
+    private void ShowPreview(UninstallCachedListing cached, Stopwatch timer)
     {
         _all = cached.Listings.Select(listing => new UninstallRowViewModel(listing, OnRowSelectionChanged).AsUnverified()).ToList();
         PreviewSavedAt = cached.SavedAt;
         _logging.Info($"uninstaller preview: {_all.Count} rows from cache");
         Refresh();
         UpdateSelectionState();
+        _logging.Info($"Uninstaller: list from the saved copy shown after {timer.ElapsedMilliseconds} ms");
         ResolveIcons();
+    }
+
+    private void LogFreshListConfirmed(Stopwatch timer)
+    {
+        if (_pendingMerge is null)
+            _logging.Info($"Uninstaller: fresh list confirmed after {timer.ElapsedMilliseconds} ms");
     }
 
     /// <summary>The recheck's verdict: rows it no longer lists vanish (a tick on them with them).</summary>
