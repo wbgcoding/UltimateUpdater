@@ -2570,7 +2570,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>卸载</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>????????????????</value>
+    <value>按名称、发布者、文件夹或命令搜索</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>取消选择</value>
