@@ -750,4 +750,54 @@ public partial class WindowLayoutTests
         Assert.True(Math.Abs(normalPixel.R - 0xC4) <= 6 && Math.Abs(normalPixel.G - 0x2B) <= 6 && Math.Abs(normalPixel.B - 0x1C) <= 6,
             $"The reset button should keep its red, got {normalPixel}.");
     }
+
+    /// <summary>
+    /// The reset button borders itself in its own red, not in the pale critical brush that showed as a light rim in
+    /// the dark theme. The pixel on the border row and the pixel just inside it must both be the fill, in both themes.
+    /// </summary>
+    [Theory]
+    [InlineData(Wpf.Ui.Appearance.ApplicationTheme.Dark)]
+    [InlineData(Wpf.Ui.Appearance.ApplicationTheme.Light)]
+    public void Reset_everything_button_border_matches_its_fill(Wpf.Ui.Appearance.ApplicationTheme theme)
+    {
+        Color border = default;
+        Color inside = default;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            WpfHarness.ApplyTheme(theme);
+            var logging = new LoggingService();
+            var settings = new SettingsService(logging);
+            LocalizationService.Instance.Apply("en");
+            var viewModel = new SettingsViewModel(
+                settings, logging, new ThemeService(), new AutostartService(logging), ["winget"]);
+            var window = new SettingsWindow(viewModel);
+            var content = (FrameworkElement)window.Content;
+            WpfHarness.RenderWindow(window, $"settings-reset-border-{theme}", (int)window.Width, 4000);
+
+            var button = FindByName<FrameworkElement>(content, "ResetEverythingButton")!;
+            var host = (FrameworkElement)VisualTreeHelper.GetParent(content)!;
+            var bitmap = new System.Windows.Media.Imaging.RenderTargetBitmap(
+                (int)host.ActualWidth, (int)host.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+            bitmap.Render(host);
+
+            Color At(double x)
+            {
+                var origin = button.TransformToAncestor(host).Transform(new Point(x, button.ActualHeight / 2));
+                var pixel = new byte[4];
+                bitmap.CopyPixels(new Int32Rect((int)Math.Floor(origin.X), (int)Math.Floor(origin.Y), 1, 1), pixel, 4, 0);
+                return Color.FromRgb(pixel[2], pixel[1], pixel[0]);
+            }
+
+            border = At(0.5);
+            inside = At(8);
+        });
+
+        static bool Near(Color a, Color b) =>
+            Math.Abs(a.R - b.R) <= 8 && Math.Abs(a.G - b.G) <= 8 && Math.Abs(a.B - b.B) <= 8;
+
+        var fill = Color.FromRgb(0xC4, 0x2B, 0x1C);
+        Assert.True(Near(inside, fill), $"{theme}: the button fill should be {fill}, got {inside}.");
+        Assert.True(Near(border, fill), $"{theme}: the button border should match its fill {fill}, got {border}.");
+    }
 }
