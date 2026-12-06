@@ -507,7 +507,8 @@
 
         <!-- The strip between the ring band and the list: what applies to the whole list. Auto columns on
              both sides with one star column between, so the controls keep their natural width and the free
-             space goes to the middle. Today only the right column is used. -->
+             space goes to the middle. Today only the right column is used: the dot legend, then the show-all
+             switch once something is hidden. -->
         <Grid x:Name="CleanupToolbarRow" Grid.Row="3" Margin="24,0,24,0" Background="Transparent">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -518,11 +519,45 @@
             <!-- The escape hatch for whatever the DefaultVisible=false categories hide from the resting list.
                  Only shown once something is actually hidden, the same "nothing disappears silently" rule the
                  pill strip's toggle follows for the source pills. -->
-            <ui:ToggleSwitch x:Name="CleanupShowAllToggle" Grid.Column="2" Margin="0,0,0,8" HorizontalAlignment="Right"
-                             VerticalAlignment="Center"
-                             Visibility="{Binding HasHiddenCategories, Converter={StaticResource BoolToVisibility}}"
-                             IsChecked="{Binding ShowAllCategories}"
-                             Content="{Binding ShowAllCategoriesText}"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <!-- What the three dot colours mean, once for the whole list. Each pair is the same dot as on the
+                     rows (8 px, the same brushes) next to its word, with the long explanation on hover. -->
+                <StackPanel x:Name="CleanupLegend" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8"
+                            AutomationProperties.Name="{Binding Loc[CleanupLegendName]}">
+                    <StackPanel x:Name="CleanupLegendSafe" Orientation="Horizontal" VerticalAlignment="Center"
+                                Background="Transparent"
+                                ToolTip="{Binding Loc[CleanupRiskSafeTooltip]}"
+                                AutomationProperties.Name="{Binding Loc[CleanupRiskSafeTooltip]}">
+                        <Border x:Name="CleanupLegendSafeDot" Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center"
+                                Background="{DynamicResource SystemFillColorSuccessBrush}"/>
+                        <TextBlock x:Name="CleanupLegendSafeWord" Text="{Binding Loc[CleanupRiskSafe]}" FontSize="12" Margin="6,0,0,0"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel x:Name="CleanupLegendConsidered" Orientation="Horizontal" VerticalAlignment="Center"
+                                Background="Transparent" Margin="14,0,0,0"
+                                ToolTip="{Binding Loc[CleanupRiskConsideredTooltip]}"
+                                AutomationProperties.Name="{Binding Loc[CleanupRiskConsideredTooltip]}">
+                        <Border x:Name="CleanupLegendConsideredDot" Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center"
+                                Background="{DynamicResource SystemFillColorCautionBrush}"/>
+                        <TextBlock x:Name="CleanupLegendConsideredWord" Text="{Binding Loc[CleanupRiskConsidered]}" FontSize="12" Margin="6,0,0,0"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel x:Name="CleanupLegendRisky" Orientation="Horizontal" VerticalAlignment="Center"
+                                Background="Transparent" Margin="14,0,0,0"
+                                ToolTip="{Binding Loc[CleanupRiskRiskyTooltip]}"
+                                AutomationProperties.Name="{Binding Loc[CleanupRiskRiskyTooltip]}">
+                        <Border x:Name="CleanupLegendRiskyDot" Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center"
+                                Background="{DynamicResource SystemFillColorCriticalBrush}"/>
+                        <TextBlock x:Name="CleanupLegendRiskyWord" Text="{Binding Loc[CleanupRiskRisky]}" FontSize="12" Margin="6,0,0,0"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <ui:ToggleSwitch x:Name="CleanupShowAllToggle" Margin="20,0,0,8" VerticalAlignment="Center"
+                                 Visibility="{Binding HasHiddenCategories, Converter={StaticResource BoolToVisibility}}"
+                                 IsChecked="{Binding ShowAllCategories}"
+                                 Content="{Binding ShowAllCategoriesText}"/>
+            </StackPanel>
         </Grid>
 
         <!-- What can be cleaned. Everything on by default except the recycle bin. -->

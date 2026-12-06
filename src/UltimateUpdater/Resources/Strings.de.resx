@@ -1580,7 +1580,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Riskant</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Ausgewählt ist mindestens ein Eintrag mit Stufe {0}.</value>
+    <value>Mindestens ein angehakter Eintrag hier ist als {0} eingestuft. Fahr mit der Maus über seinen Punkt, um zu sehen, warum.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Alle Bereiche anzeigen ({0} ausgeblendet)</value>
@@ -3138,5 +3138,20 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>Öffnet die Einstellungen, in denen du automatische Bereinigungen planst.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Sicher: nur vorübergehende Daten, die Programme und Windows selbst neu anlegen. Nichts, was du brauchst, geht verloren.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Mit Bedacht: schafft Platz oder repariert, hat aber eine Nebenwirkung, etwa einen langsameren ersten Start, eine lange Laufzeit oder einen Schritt, den man nicht zurücknehmen kann. Lies vor dem Anhaken die Zeile unter dem Titel.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Riskant: entfernt etwas, das nicht einfach zurückkommt, etwa eine alte Windows-Version, Treiber oder Programmordner. Standardmäßig aus; hake es nur an, wenn du sicher bist, dass du es nicht mehr brauchst.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Für diesen Bereich: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Was die Punkte bedeuten</value>
   </data>
 </root>

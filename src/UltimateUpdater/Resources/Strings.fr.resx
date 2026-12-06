@@ -1580,7 +1580,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Risqué</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Au moins une entrée sélectionnée a le niveau {0}.</value>
+    <value>Au moins une entrée cochée ici est classée {0}. Survolez son point pour voir pourquoi.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Afficher toutes les zones ({0} masquées)</value>
@@ -3138,5 +3138,20 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>Ouvre les paramètres où vous planifiez les nettoyages automatiques.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Sûr : uniquement des données temporaires que les programmes et Windows recréent d'eux-mêmes. Rien dont vous avez besoin n'est perdu.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Modéré : libère de l'espace ou répare, mais a un effet secondaire, comme un premier démarrage plus lent, une exécution longue ou une étape irréversible. Lisez la ligne sous le titre avant de cocher.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Risqué : supprime quelque chose qui ne revient pas simplement, comme une ancienne version de Windows, des pilotes ou des dossiers de programmes. Désactivé par défaut ; ne cochez que si vous êtes sûr de ne plus en avoir besoin.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Pour cette zone : {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Signification des points</value>
   </data>
 </root>

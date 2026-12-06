@@ -1580,7 +1580,7 @@ Continue with admin rights?</value>
     <value>Risky</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>At least one selected entry has level {0}.</value>
+    <value>At least one ticked entry here is rated {0}. Hover over its dot to see why.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Show all areas ({0} hidden)</value>
@@ -3138,5 +3138,20 @@ Continue with admin rights?</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>Opens the settings where you plan automatic cleanups.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Safe: only temporary data that programs and Windows rebuild by themselves. Nothing you need is lost.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Moderate: frees space or repairs, but has a side effect, such as a slower first start, a long run or a step you cannot undo. Read the line under the title before you tick it.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Risky: removes something that does not simply come back, such as an old Windows version, drivers or program folders. Off by default; tick it only when you are sure you no longer need it.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>For this area: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>What the dots mean</value>
   </data>
 </root>

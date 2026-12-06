@@ -1580,7 +1580,7 @@ Esto no se puede deshacer.</value>
     <value>Arriesgado</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Hay al menos una entrada seleccionada con nivel {0}.</value>
+    <value>Al menos una entrada marcada aquí está clasificada como {0}. Pasa el ratón sobre su punto para ver el motivo.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Mostrar todas las áreas ({0} ocultas)</value>
@@ -3138,5 +3138,20 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>Abre los ajustes donde se planifican las limpiezas automáticas.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Seguro: solo datos temporales que los programas y Windows vuelven a crear por sí mismos. No se pierde nada que necesites.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Moderado: libera espacio o repara, pero tiene un efecto secundario, como un primer inicio más lento, una ejecución larga o un paso que no se puede deshacer. Lee la línea bajo el título antes de marcarlo.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Arriesgado: elimina algo que no vuelve sin más, como una versión antigua de Windows, controladores o carpetas de programas. Desactivado por defecto; márcalo solo si estás seguro de que ya no lo necesitas.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Para esta área: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Qué significan los puntos</value>
   </data>
 </root>

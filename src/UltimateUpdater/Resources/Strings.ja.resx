@@ -1580,7 +1580,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>リスクあり</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>選択中の項目に、レベル「{0}」のものが少なくとも1つあります。</value>
+    <value>ここでチェックした項目のうち少なくとも1つが「{0}」に分類されています。理由は、その点にマウスを合わせると表示されます。</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>すべての領域を表示（{0} 件を非表示中）</value>
@@ -3138,5 +3138,20 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>自動クリーンアップをスケジュールする設定を開きます。</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>安全：プログラムや Windows が自動的に再作成する一時データだけです。必要なものが失われることはありません。</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>中程度：空き容量を増やしたり修復したりしますが、初回起動が遅くなる、実行に時間がかかる、元に戻せない手順があるなどの副作用があります。チェックを入れる前に、タイトルの下の行をお読みください。</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>リスクあり：古い Windows のバージョン、ドライバー、プログラムのフォルダーなど、簡単には元に戻らないものを削除します。既定ではオフです。不要だと確信できる場合にのみチェックを入れてください。</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>この領域：{0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>ドットの意味</value>
   </data>
 </root>

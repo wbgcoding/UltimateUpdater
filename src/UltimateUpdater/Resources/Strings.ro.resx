@@ -1580,7 +1580,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Riscant</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Este selectată cel puțin o intrare cu nivelul {0}.</value>
+    <value>Cel puțin o intrare bifată aici este evaluată ca {0}. Poziționează cursorul peste punctul ei ca să vezi motivul.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Arată toate zonele ({0} ascunse)</value>
@@ -3138,5 +3138,20 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>Deschide setările în care programezi curățările automate.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Sigur: doar date temporare pe care programele și Windows le recreează singure. Nu se pierde nimic din ce ai nevoie.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Moderat: eliberează spațiu sau repară, dar are un efect secundar, de exemplu o primă pornire mai lentă, o rulare lungă sau un pas ireversibil. Citește rândul de sub titlu înainte de a bifa.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Riscant: elimină ceva ce nu revine pur și simplu, de exemplu o versiune veche de Windows, drivere sau foldere de programe. Dezactivat implicit; bifează doar dacă ești sigur că nu mai ai nevoie de el.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Pentru această zonă: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Ce înseamnă punctele</value>
   </data>
 </root>

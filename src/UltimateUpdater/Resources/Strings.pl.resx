@@ -1580,7 +1580,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Ryzykowne</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Zaznaczono co najmniej jeden wpis o poziomie: {0}.</value>
+    <value>Co najmniej jeden zaznaczony tutaj wpis ma ocenę: {0}. Najedź na jego kropkę, aby zobaczyć powód.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Pokaż wszystkie obszary (ukryto {0})</value>
@@ -3138,5 +3138,20 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>Otwiera ustawienia, w których planujesz automatyczne czyszczenie.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Bezpieczne: tylko dane tymczasowe, które programy i Windows odtwarzają samodzielnie. Nic potrzebnego nie zostanie utracone.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Umiarkowane: zwalnia miejsce lub naprawia, ale ma skutek uboczny, na przykład wolniejszy pierwszy start, długie działanie lub krok nie do cofnięcia. Przeczytaj wiersz pod tytułem, zanim to zaznaczysz.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Ryzykowne: usuwa coś, co nie wraca samo, na przykład starą wersję Windows, sterowniki lub foldery programów. Domyślnie wyłączone; zaznacz tylko wtedy, gdy masz pewność, że już tego nie potrzebujesz.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Dla tego obszaru: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Co oznaczają kropki</value>
   </data>
 </root>

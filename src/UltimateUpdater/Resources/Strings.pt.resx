@@ -1580,7 +1580,7 @@ Continuar com direitos de administrador?</value>
     <value>Arriscado</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Há pelo menos uma entrada selecionada com nível {0}.</value>
+    <value>Pelo menos uma entrada marcada aqui está classificada como {0}. Passe o mouse sobre o ponto dela para ver o motivo.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Mostrar todas as áreas ({0} ocultas)</value>
@@ -3138,5 +3138,20 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>Abre as configurações onde você agenda as limpezas automáticas.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Seguro: apenas dados temporários que os programas e o Windows recriam sozinhos. Nada do que você precisa é perdido.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Moderado: libera espaço ou repara, mas tem um efeito colateral, como uma primeira inicialização mais lenta, uma execução demorada ou uma etapa que não pode ser desfeita. Leia a linha abaixo do título antes de marcar.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Arriscado: remove algo que não volta sozinho, como uma versão antiga do Windows, drivers ou pastas de programas. Desativado por padrão; marque somente se tiver certeza de que não precisa mais.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Para esta área: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>O que significam os pontos</value>
   </data>
 </root>

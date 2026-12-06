@@ -1580,7 +1580,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>有风险</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>所选项中至少有一项的级别为“{0}”。</value>
+    <value>此处勾选的项目中至少有一项被评为“{0}”。将鼠标悬停在其圆点上可查看原因。</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>显示所有区域（已隐藏 {0} 个）</value>
@@ -3138,5 +3138,20 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>打开用于计划自动清理的设置。</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>安全：仅包含程序和 Windows 会自行重新生成的临时数据。不会丢失你需要的任何内容。</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>中等：可释放空间或进行修复，但有副作用，例如首次启动变慢、运行时间长或无法撤销的步骤。勾选前请先阅读标题下方的说明。</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>有风险：会删除无法轻易恢复的内容，例如旧版 Windows、驱动程序或程序文件夹。默认关闭；只有确定不再需要时才勾选。</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>此区域：{0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>圆点的含义</value>
   </data>
 </root>

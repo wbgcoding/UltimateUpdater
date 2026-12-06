@@ -1580,7 +1580,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Riskli</value>
   </data>
   <data name="CleanupSelectedRiskHint" xml:space="preserve">
-    <value>Seçili en az bir öğenin düzeyi: {0}.</value>
+    <value>Burada işaretli en az bir öğe {0} olarak derecelendirilmiş. Nedenini görmek için noktasının üzerine gelin.</value>
   </data>
   <data name="CleanupShowAllCategories" xml:space="preserve">
     <value>Tüm alanları göster ({0} gizli)</value>
@@ -3138,5 +3138,20 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="CleanupAutomationTooltip" xml:space="preserve">
     <value>Otomatik temizliklerin planlandığı ayarları açar.</value>
+  </data>
+  <data name="CleanupRiskSafeTooltip" xml:space="preserve">
+    <value>Güvenli: yalnızca programların ve Windows'un kendiliğinden yeniden oluşturduğu geçici veriler. İhtiyacınız olan hiçbir şey kaybolmaz.</value>
+  </data>
+  <data name="CleanupRiskConsideredTooltip" xml:space="preserve">
+    <value>Orta: yer açar veya onarır, ancak ilk açılışın yavaşlaması, uzun süren bir işlem ya da geri alınamayan bir adım gibi bir yan etkisi vardır. İşaretlemeden önce başlığın altındaki satırı okuyun.</value>
+  </data>
+  <data name="CleanupRiskRiskyTooltip" xml:space="preserve">
+    <value>Riskli: eski bir Windows sürümü, sürücüler veya program klasörleri gibi kolayca geri gelmeyen bir şeyi kaldırır. Varsayılan olarak kapalıdır; yalnızca artık gerek duymadığınızdan eminseniz işaretleyin.</value>
+  </data>
+  <data name="CleanupRiskTooltipArea" xml:space="preserve">
+    <value>Bu alan için: {0}</value>
+  </data>
+  <data name="CleanupLegendName" xml:space="preserve">
+    <value>Noktaların anlamı</value>
   </data>
 </root>

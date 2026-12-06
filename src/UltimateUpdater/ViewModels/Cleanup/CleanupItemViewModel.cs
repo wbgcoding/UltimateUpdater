@@ -97,7 +97,27 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     public string RiskLevelText => LocalizationService.Instance[RiskLevelKey(Target.RiskLevel)];
 
-    public string RiskTooltip => LabelValue.Join(RiskLevelText, ConsequenceText);
+    public string RiskTooltip => BuildRiskTooltip(Target.RiskLevel, ConsequenceText);
+
+    internal static string RiskTooltipKey(CleanupRiskLevel level) => level switch
+    {
+        CleanupRiskLevel.Safe => "CleanupRiskSafeTooltip",
+        CleanupRiskLevel.Considered => "CleanupRiskConsideredTooltip",
+        _ => "CleanupRiskRiskyTooltip",
+    };
+
+    /// <summary>
+    /// The dot's tooltip: what the level means, and for anything above Safe a blank line and what this
+    /// area does on top of that. A Safe area adds nothing, so its tooltip is the level text alone.
+    /// </summary>
+    internal static string BuildRiskTooltip(CleanupRiskLevel level, string consequence)
+    {
+        var levelText = LocalizationService.Instance[RiskTooltipKey(level)];
+        if (level == CleanupRiskLevel.Safe || string.IsNullOrWhiteSpace(consequence))
+            return levelText;
+
+        return levelText + "\n\n" + string.Format(LocalizationService.Instance["CleanupRiskTooltipArea"], consequence);
+    }
 
     /// <summary>The worst level among the ticked detail rows, Safe when none is. Kept as a value because the dot bindings read it on every selection change.</summary>
     private CleanupRiskLevel _selectedEntryRisk = CleanupRiskLevel.Safe;
