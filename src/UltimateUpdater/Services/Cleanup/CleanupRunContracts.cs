@@ -72,3 +72,24 @@ public sealed record CleanupRunReport(
     IReadOnlyList<string> DoneTargetIds,
     IReadOnlyList<CleanupNotDoneTarget> NotDone,
     TimeSpan Duration);
+
+/// <summary>One area of a <see cref="CleanupPreview"/>.</summary>
+/// <param name="TargetId">The catalogue id.</param>
+/// <param name="Title">The area's name as the window shows it, in the current language.</param>
+/// <param name="Bytes">What the measuring found; 0 for an area that was not measured because it would not run.</param>
+/// <param name="NeedsElevation">True when the area needs administrator rights.</param>
+/// <param name="WillRun">False for a wanted area the run would leave out (see <see cref="CleanupPreview.NotDone"/>).</param>
+public sealed record CleanupPreviewRow(string TargetId, string Title, long Bytes, bool NeedsElevation, bool WillRun);
+
+/// <summary>What a cleanup would free, measured without cleaning anything.</summary>
+/// <param name="Outcome">Completed or CompletedWithSkips when the measuring ran; otherwise why it did not (Busy, NothingSelected, ProfileNotFound, Stopped, Failed).</param>
+/// <param name="FoundBytes">The sum of the rows that will run.</param>
+/// <param name="Rows">Every wanted area: the ones that will run with their measured size, then the ones left out.</param>
+/// <param name="NotDone">The wanted areas the run would leave out, each with its reason.</param>
+/// <param name="EstimatedDuration">How long the clean would take; null while there is no basis for a figure.</param>
+public sealed record CleanupPreview(
+    CleanupRunOutcome Outcome,
+    long FoundBytes,
+    IReadOnlyList<CleanupPreviewRow> Rows,
+    IReadOnlyList<CleanupNotDoneTarget> NotDone,
+    TimeSpan? EstimatedDuration);

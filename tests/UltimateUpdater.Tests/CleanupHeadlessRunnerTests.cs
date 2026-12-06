@@ -430,6 +430,84 @@ public class CleanupHeadlessRunnerTests : IDisposable
         Assert.False(CleanupRunGate.IsHeld);
     }
 
+    private static Task<CleanupPreview> Preview(Rig rig, CleanupRunRequest request) =>
+        OnUi(() => rig.Runner.PreviewAsync(request, CancellationToken.None)).WaitAsync(TimeSpan.FromSeconds(60));
+
+    [Fact]
+    public async Task Preview_measures_without_deleting_anything()
+    {
+        var rig = CreateRig();
+        rig.Service.CleanIsForbidden = true;
+
+        var preview = await Preview(rig, Request(ids: [SafeA, SafeB]));
+
+        Assert.Equal(CleanupRunOutcome.Completed, preview.Outcome);
+        Assert.Equal(2000, preview.FoundBytes);
+        Assert.Equal([SafeA, SafeB], preview.Rows.Select(r => r.TargetId).Order().ToArray());
+        Assert.All(preview.Rows, r =>
+        {
+            Assert.True(r.WillRun);
+            Assert.Equal(1000, r.Bytes);
+            Assert.False(string.IsNullOrWhiteSpace(r.Title));
+        });
+        Assert.Empty(preview.NotDone);
+        Assert.Empty(rig.Service.Cleaned);
+        Assert.Empty(new CleanupHistoryService(rig.Logging, rig.HistoryPath).Load());
+        Assert.False(CleanupRunGate.IsHeld);
+    }
+
+    [Fact]
+    public async Task Preview_marks_admin_rows_that_would_be_skipped()
+    {
+        var rig = CreateRig();
+        rig.Service.CleanIsForbidden = true;
+
+        var preview = await Preview(rig, Request(ids: [SafeA, Admin, Red], policy: CleanupElevationPolicy.Never));
+
+        Assert.Equal(CleanupRunOutcome.CompletedWithSkips, preview.Outcome);
+        Assert.Equal(1000, preview.FoundBytes);
+        Assert.True(preview.Rows.Single(r => r.TargetId == SafeA).WillRun);
+        var admin = preview.Rows.Single(r => r.TargetId == Admin);
+        Assert.False(admin.WillRun);
+        Assert.True(admin.NeedsElevation);
+        Assert.False(preview.Rows.Single(r => r.TargetId == Red).WillRun);
+        Assert.Equal(
+            [Admin, Red],
+            preview.NotDone.Select(n => n.TargetId).Order().ToArray());
+        Assert.DoesNotContain(Admin, rig.Service.Scanned);
+        Assert.Equal(0, rig.StartRequests);
+    }
+
+    [Fact]
+    public async Task Preview_and_a_run_with_the_same_request_agree()
+    {
+        var rig = CreateRig();
+        var request = Request(ids: [SafeA, SafeB]);
+
+        var preview = await Preview(rig, request);
+        var report = await Run(rig, request);
+
+        Assert.Equal(preview.FoundBytes, report.FreedBytes);
+        Assert.Equal(preview.Rows.Select(r => r.TargetId).Order(), report.DoneTargetIds.Order());
+    }
+
+    [Fact]
+    public async Task Preview_returns_Busy_while_the_gate_is_held_and_ProfileNotFound_for_an_unknown_profile()
+    {
+        var rig = CreateRig();
+        using (var lease = CleanupRunGate.TryEnter("test-holder"))
+        {
+            Assert.NotNull(lease);
+            Assert.Equal(CleanupRunOutcome.Busy, (await Preview(rig, Request(ids: [SafeA]))).Outcome);
+        }
+
+        var preview = await Preview(rig, Request(profileId: "does-not-exist"));
+
+        Assert.Equal(CleanupRunOutcome.ProfileNotFound, preview.Outcome);
+        Assert.Empty(preview.Rows);
+        Assert.False(CleanupRunGate.IsHeld);
+    }
+
     [Fact]
     public async Task A_call_off_the_UI_thread_is_refused()
     {

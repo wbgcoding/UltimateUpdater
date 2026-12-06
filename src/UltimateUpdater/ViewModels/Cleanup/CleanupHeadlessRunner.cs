@@ -98,6 +98,79 @@ public sealed class CleanupHeadlessRunner(
         }
     }
 
+    /// <summary>
+    /// Measures what <see cref="RunAsync"/> would clean for the same request, without cleaning anything: the
+    /// flow for a caller that wants the user to see the figures first is <c>PreviewAsync</c>, show, then
+    /// <c>RunAsync</c> with the same request. The run gate is held for the measuring only, so another cleanup can
+    /// start right after. An area the run would leave out is listed with <c>WillRun = false</c> and its reason, and
+    /// is not measured. Cancelling the token ends the measuring as <see cref="CleanupRunOutcome.Stopped"/>.
+    /// </summary>
+    public async Task<CleanupPreview> PreviewAsync(CleanupRunRequest request, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        EnsureOnDispatcher();
+
+        var lease = CleanupRunGate.TryEnter("headless:" + request.Origin + ":preview");
+        if (lease is null)
+        {
+            logging.Info($"Cleanup preview ({request.Origin}) not started: another cleanup is running ({CleanupRunGate.Owner}).");
+            return Previewed(CleanupRunOutcome.Busy, []);
+        }
+
+        CleanupViewModel? viewModel = null;
+        try
+        {
+            viewModel = Configure(createViewModel(), request, lease, cancellationToken);
+            var plan = await PlanAsync(viewModel, request);
+            if (plan.Early is { } early)
+                return Previewed(early, []);
+
+            if (plan.Ticked.Count == 0)
+                return Previewed(CleanupRunOutcome.NothingSelected, plan.LeftOutRows, plan.NotDone);
+
+            using var stopOnCancel = RegisterStop(viewModel, cancellationToken);
+
+            await viewModel.StartScanOfAsync(plan.Ticked);
+            if (cancellationToken.IsCancellationRequested)
+                return Previewed(CleanupRunOutcome.Stopped, []);
+
+            var rows = plan.Ticked
+                .Select(i => new CleanupPreviewRow(i.Target.Id, i.Title, i.Bytes, i.Target.NeedsElevation, true))
+                .Concat(plan.LeftOutRows)
+                .ToList();
+            return Previewed(
+                plan.NotDone.Count > 0 ? CleanupRunOutcome.CompletedWithSkips : CleanupRunOutcome.Completed,
+                rows,
+                plan.NotDone);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            return Previewed(CleanupRunOutcome.Stopped, []);
+        }
+        catch (Exception ex)
+        {
+            logging.Error($"Cleanup preview ({request.Origin}) failed.", ex);
+            return Previewed(CleanupRunOutcome.Failed, []);
+        }
+        finally
+        {
+            viewModel?.Discard();
+            lease.Dispose();
+        }
+    }
+
+    private CleanupPreview Previewed(
+        CleanupRunOutcome outcome, IReadOnlyList<CleanupPreviewRow> rows,
+        IReadOnlyList<CleanupNotDoneTarget>? notDone = null)
+    {
+        var preview = new CleanupPreview(
+            outcome, rows.Where(r => r.WillRun).Sum(r => r.Bytes), rows, notDone ?? [], EstimatedDuration: null);
+        logging.Info(
+            $"Cleanup preview: {outcome}, {ByteSize.Format(preview.FoundBytes)} found, "
+            + $"{preview.Rows.Count(r => r.WillRun)} to clean, {preview.NotDone.Count} left out.");
+        return preview;
+    }
+
     /// <summary>The unattended switches on a fresh view model: nothing it does may ask a question or start the helper on its own.</summary>
     private static CleanupViewModel Configure(
         CleanupViewModel viewModel, CleanupRunRequest request, IDisposable lease, CancellationToken cancellationToken)
@@ -123,6 +196,13 @@ public sealed class CleanupHeadlessRunner(
         IReadOnlyList<CleanupItemViewModel> Refused)
     {
         public static Plan Stop(CleanupRunOutcome outcome) => new(outcome, [], [], []);
+
+        /// <summary>The wanted rows the run leaves out, as unmeasured preview rows that will not run.</summary>
+        public IReadOnlyList<CleanupPreviewRow> LeftOutRows { get; } =
+        [
+            .. Refused.Concat(AdminSkipped)
+                .Select(i => new CleanupPreviewRow(i.Target.Id, i.Title, 0, i.Target.NeedsElevation, false)),
+        ];
 
         public IReadOnlyList<CleanupNotDoneTarget> NotDone { get; } =
         [
