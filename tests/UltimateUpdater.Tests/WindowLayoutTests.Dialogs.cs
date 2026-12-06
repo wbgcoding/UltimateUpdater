@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Help;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -1148,36 +1149,6 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
-    /// <summary>The F1 overview: every entry in <see cref="KeyboardShortcuts.All"/> rendered once, in both
-    /// languages, so a missing localization or an overflowing gesture pill would show up here rather than
-    /// only on the host.</summary>
-    [Theory]
-    [InlineData("de")]
-    [InlineData("en")]
-    public void Shortcuts_window_renders(string language)
-    {
-        RenderResult? result = null;
-
-        WpfHarness.OnUiThread(() =>
-        {
-            LocalizationService.Instance.Apply(language);
-            ApplyTheme("light");
-
-            var window = new ShortcutsWindow();
-            result = WpfHarness.RenderWindow(window, $"shortcuts-{language}", (int)window.Width, (int)window.MaxHeight);
-
-            window.Close();
-        });
-
-        AssertRendered(result);
-
-        WpfHarness.OnUiThread(() =>
-        {
-            LocalizationService.Instance.Apply("de");
-            ApplyTheme("dark");
-        });
-    }
-
     /// <summary>The restart/shutdown countdown with a very long reason: the reason stops at six lines, nothing is clipped, in both themes and the longest language.</summary>
     [Theory]
     [InlineData("light")]
@@ -1417,9 +1388,11 @@ public partial class WindowLayoutTests
                 window.Close();
             }
             {
-                var window = new ShortcutsWindow();
-                results.Add(("shortcuts", WpfHarness.RenderWindow(window,
-                    "shortcuts-scale150-de", (int)(window.Width * 1.5), (int)(window.MaxHeight * 1.5), scale: 1.5)));
+                var viewModel = new HelpViewModel(HelpTopic.Main, new LoggingService());
+                var window = new HelpWindow(viewModel);
+                results.Add(("help", WpfHarness.RenderWindow(window,
+                    "help-scale150-de", (int)(window.Width * 1.5), (int)(window.Height * 1.5), scale: 1.5)));
+                viewModel.Dispose();
                 window.Close();
             }
 

@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Dziennik zmian</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Skróty klawiszowe</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Otwórz stronę wydania</value>
   </data>
@@ -3066,5 +3063,11 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>Otwórz tę pomoc</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Zgłoś problem</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Zapisz diagnostykę</value>
   </data>
 </root>

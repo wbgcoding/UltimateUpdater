@@ -6,6 +6,7 @@ global using UltimateUpdater.Services.App;
 global using UltimateUpdater.Services.Branding;
 global using UltimateUpdater.Services.Elevation;
 global using UltimateUpdater.Services.Formatting;
+global using UltimateUpdater.Services.Help;
 global using UltimateUpdater.Services.Install;
 global using UltimateUpdater.Services.Platform;
 global using UltimateUpdater.Services.Processes;

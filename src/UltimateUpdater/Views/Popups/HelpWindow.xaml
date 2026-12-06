@@ -1,0 +1,125 @@
+<ui:FluentWindow x:Class="UltimateUpdater.Views.Popups.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="{Binding Loc[HelpTitle]}"
+        Width="560" Height="640" MinWidth="420" MinHeight="360"
+        WindowStartupLocation="CenterScreen"
+        ExtendsContentIntoTitleBar="True"
+        Background="{DynamicResource ApplicationBackgroundBrush}">
+    <!-- Unowned and not DismissOnDeactivate: people read it beside the app while they try things out. -->
+    <ui:FluentWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+
+        <Style x:Key="HelpHeading" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,18,0,6"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+            <Setter Property="AutomationProperties.HeadingLevel" Value="Level2"/>
+        </Style>
+
+        <Style x:Key="HelpBody" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="19"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </Style>
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- title bar -->
+            <RowDefinition Height="*"/>      <!-- help text -->
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="{Binding Loc[HelpTitle]}" FontSize="16" FontWeight="SemiBold">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Style="{StaticResource TitleBarAppIcon}" Source="pack://application:,,,/UltimateUpdater;component/Assets/icon.png"/>
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <ScrollViewer x:Name="HelpScroll" Grid.Row="1" Style="{x:Null}" VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled" Focusable="False"
+                      AutomationProperties.Name="{Binding Loc[HelpTitle]}">
+            <StackPanel Margin="24,0,24,24">
+                <TextBlock Text="{Binding StartTitle}" Style="{StaticResource HelpHeading}" Margin="0,4,0,6"/>
+                <TextBlock Text="{Binding StartBody}" Style="{StaticResource HelpBody}"/>
+
+                <TextBlock Text="{Binding TableTitle}" Style="{StaticResource HelpHeading}"/>
+                <TextBlock Text="{Binding TableBody}" Style="{StaticResource HelpBody}"/>
+
+                <TextBlock Text="{Binding SourcesTitle}" Style="{StaticResource HelpHeading}"/>
+                <TextBlock Text="{Binding SourcesBody}" Style="{StaticResource HelpBody}"/>
+
+                <TextBlock Text="{Binding TipsTitle}" Style="{StaticResource HelpHeading}"/>
+                <ItemsControl x:Name="TipsList" ItemsSource="{Binding Tips}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="16"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="&#x2022;" Style="{StaticResource HelpBody}"/>
+                                <TextBlock Grid.Column="1" Text="{Binding}" Style="{StaticResource HelpBody}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="{Binding KeysTitle}" Style="{StaticResource HelpHeading}"/>
+                <ItemsControl x:Name="ShortcutSectionsList" ItemsSource="{Binding ShortcutSections}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Expander Margin="0,0,0,6" IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
+                                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                <Expander.Header>
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13"
+                                               TextTrimming="CharacterEllipsis"
+                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                </Expander.Header>
+                                <ItemsControl ItemsSource="{Binding Lines}" Grid.IsSharedSizeScope="True" Focusable="False"
+                                              Margin="4,2,4,4"
+                                              AutomationProperties.Name="{Binding Title}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,3,0,3">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="HelpKeysColumn"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <!-- The key cap: a plain bordered chip in the UI font. -->
+                                                <Border Grid.Column="0" Margin="0,0,14,0" Padding="8,2" VerticalAlignment="Top"
+                                                        CornerRadius="4" BorderThickness="1"
+                                                        Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+                                                    <TextBlock Text="{Binding Keys}" FontSize="12" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                </Border>
+                                                <TextBlock Grid.Column="1" Text="{Binding Description}" Style="{StaticResource HelpBody}"
+                                                           VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Expander>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="{Binding ProblemTitle}" Style="{StaticResource HelpHeading}"/>
+                <TextBlock Text="{Binding ProblemBody}" Style="{StaticResource HelpBody}"/>
+                <WrapPanel Margin="0,12,0,0">
+                    <ui:Button x:Name="ReportProblemButton" Content="{Binding ReportProblemText}" Appearance="Primary"
+                               Margin="0,0,8,8" Visibility="{Binding ReportProblemAvailable, Converter={StaticResource BoolToVisibility}}"/>
+                    <ui:Button x:Name="SaveDiagnosticsButton" Content="{Binding SaveDiagnosticsText}"
+                               Margin="0,0,8,8" Visibility="{Binding SaveDiagnosticsAvailable, Converter={StaticResource BoolToVisibility}}"/>
+                    <ui:Button x:Name="OpenManualButton" Content="{Binding OpenManualText}" Command="{Binding OpenManualCommand}"
+                               Margin="0,0,8,8"/>
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</ui:FluentWindow>

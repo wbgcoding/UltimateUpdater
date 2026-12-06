@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Changelog</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Keyboard shortcuts</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Open release page</value>
   </data>
@@ -3066,5 +3063,11 @@ Continue with admin rights?</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>Open this help</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Save diagnostics</value>
   </data>
 </root>

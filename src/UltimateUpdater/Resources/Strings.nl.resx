@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Wijzigingslogboek</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Sneltoetsen</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Releasepagina openen</value>
   </data>
@@ -3066,5 +3063,11 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>Deze help openen</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Probleem melden</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Diagnose opslaan</value>
   </data>
 </root>

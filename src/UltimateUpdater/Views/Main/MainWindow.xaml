@@ -17,13 +17,13 @@
          effects are off, and without an opaque themed fallback the surface would not match the
          theme's text colour. -->
 
-    <!-- Every window-level shortcut in one place, from the same table (Views/KeyboardShortcuts.cs) the tooltips
-         and the F1 overview read. A KeyBinding binds straight to a view model command where one exists; the two
-         shortcuts without one (focus the search box, open the overview) use a small RoutedCommand each, since
+    <!-- Every window-level shortcut in one place, from the same table (Views/Behaviors/KeyboardShortcuts.cs) the tooltips
+         and the F1 help read. A KeyBinding binds straight to a view model command where one exists; the two
+         shortcuts without one (focus the search box, open the help) use a small RoutedCommand each, since
          both act on this window, not on application state. -->
     <ui:FluentWindow.CommandBindings>
         <CommandBinding Command="{x:Static main:MainWindow.FocusSearchCommand}" Executed="OnFocusSearchExecuted"/>
-        <CommandBinding Command="{x:Static main:MainWindow.ShowShortcutsCommand}" Executed="OnShowShortcutsExecuted"/>
+        <CommandBinding Command="{x:Static main:MainWindow.ShowHelpCommand}" Executed="OnShowHelpExecuted"/>
     </ui:FluentWindow.CommandBindings>
     <ui:FluentWindow.InputBindings>
         <KeyBinding Key="F5" Command="{Binding ScanCommand}"/>
@@ -34,7 +34,7 @@
         <KeyBinding Key="U" Modifiers="Control" Command="{Binding ShowUninstallerCommand}"/>
         <KeyBinding Key="H" Modifiers="Control" Command="{Binding ShowHistoryCommand}"/>
         <KeyBinding Key="OemComma" Modifiers="Control" Command="{Binding ShowSettingsCommand}"/>
-        <KeyBinding Key="F1" Command="{x:Static main:MainWindow.ShowShortcutsCommand}"/>
+        <KeyBinding Key="F1" Command="{x:Static main:MainWindow.ShowHelpCommand}"/>
     </ui:FluentWindow.InputBindings>
 
     <ui:FluentWindow.Resources>

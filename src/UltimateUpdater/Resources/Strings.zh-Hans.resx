@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>更新日志</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>键盘快捷键</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>打开发布页面</value>
   </data>
@@ -3066,5 +3063,11 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>打开此帮助</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>报告问题</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>保存诊断信息</value>
   </data>
 </root>

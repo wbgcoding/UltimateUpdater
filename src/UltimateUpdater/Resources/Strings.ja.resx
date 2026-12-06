@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>変更履歴</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>キーボードショートカット</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>リリースページを開く</value>
   </data>
@@ -3066,5 +3063,11 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>このヘルプを開く</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>問題を報告</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>診断情報を保存</value>
   </data>
 </root>

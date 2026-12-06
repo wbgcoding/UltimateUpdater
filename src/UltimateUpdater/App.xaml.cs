@@ -177,6 +177,7 @@ public partial class App : Application
         // Wired once so every drive's WMI read reaches the real log.
         Services.Cleanup.DriveMediaTypeReader.Log = logging.Info;
         PowerActionPrompt.Log = logging.Info;
+        HelpWindow.Logging = logging;
 
         InstallCrashHandlers(logging);
 

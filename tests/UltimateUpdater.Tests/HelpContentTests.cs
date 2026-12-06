@@ -135,4 +135,43 @@ public class HelpContentTests
 
         throw new DirectoryNotFoundException("Could not locate src/UltimateUpdater from the test output path.");
     }
+
+    /// <summary>The help prose names buttons and settings by their label. When a label is renamed, the sentence that quotes it has to change with it: this holds the quoted words to the current labels.</summary>
+    [Fact]
+    public void Help_text_quotes_existing_labels()
+    {
+        var quoted = new (string HelpKey, string LabelKey)[]
+        {
+            ("HelpStartBody", "ScanButton"),
+            ("HelpStartBody", "InstallSelectedButton"),
+            ("HelpTableBody", "CategoryManualUpdate"),
+            ("HelpTip4", "SettingsCloseToTray"),
+            ("HelpProblemBody", "HelpReportProblem"),
+            ("HelpProblemBody", "HelpSaveDiagnostics"),
+        };
+
+        var englishLabels = ReadValues("Strings.resx");
+        var germanLabels = ReadValues("Strings.de.resx");
+        var englishHelp = ReadValues("HelpStrings.resx");
+        var germanHelp = ReadValues("HelpStrings.de.resx");
+
+        var problems = new List<string>();
+        foreach (var (helpKey, labelKey) in quoted)
+        {
+            // The sentence may quote only the start of a long label ("Close to tray instead of exiting" as "Close to tray").
+            if (!englishHelp[helpKey].Contains(englishLabels[labelKey]) && !englishHelp[helpKey].Contains(Shorten(englishLabels[labelKey])))
+                problems.Add($"{helpKey} (en) does not quote '{englishLabels[labelKey]}'");
+            if (!germanHelp[helpKey].Contains(germanLabels[labelKey]) && !germanHelp[helpKey].Contains(Shorten(germanLabels[labelKey])))
+                problems.Add($"{helpKey} (de) does not quote '{germanLabels[labelKey]}'");
+        }
+
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+    }
+
+    /// <summary>The label without a trailing "instead of ..." clause, the way the help text quotes the two long ones.</summary>
+    private static string Shorten(string label)
+    {
+        var index = label.IndexOf(" instead of", StringComparison.Ordinal);
+        return index > 0 ? label[..index] : label;
+    }
 }

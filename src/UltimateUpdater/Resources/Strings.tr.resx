@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Sürüm notları</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Klavye kısayolları</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Sürüm sayfasını aç</value>
   </data>
@@ -3066,5 +3063,11 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>Bu yardımı aç</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Sorun bildir</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Tanılamayı kaydet</value>
   </data>
 </root>

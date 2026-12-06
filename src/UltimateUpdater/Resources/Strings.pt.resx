@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Registro de alterações</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Atalhos de teclado</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Abrir página da versão</value>
   </data>
@@ -3066,5 +3063,11 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>Abrir esta ajuda</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Relatar um problema</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Salvar diagnóstico</value>
   </data>
 </root>

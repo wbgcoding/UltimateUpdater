@@ -160,12 +160,12 @@ public partial class MainWindow : FluentWindow
     /// <summary>Routes Ctrl+F (see the window's InputBindings in XAML). Focusing is a view concern, so a RoutedCommand serves it in the same InputBindings list as <see cref="KeyboardShortcuts"/>.</summary>
     public static readonly RoutedCommand FocusSearchCommand = new(nameof(FocusSearchCommand), typeof(MainWindow));
 
-    /// <summary>Opens the F1 overview (see <see cref="ShowShortcutsWindow"/>); a view-only command like <see cref="FocusSearchCommand"/>.</summary>
-    public static readonly RoutedCommand ShowShortcutsCommand = new(nameof(ShowShortcutsCommand), typeof(MainWindow));
+    /// <summary>Opens the F1 help on the main window's section; a view-only command like <see cref="FocusSearchCommand"/>.</summary>
+    public static readonly RoutedCommand ShowHelpCommand = new(nameof(ShowHelpCommand), typeof(MainWindow));
 
     private void OnFocusSearchExecuted(object sender, ExecutedRoutedEventArgs e) => TryFocusSearch();
 
-    private void OnShowShortcutsExecuted(object sender, ExecutedRoutedEventArgs e) => ShowShortcutsWindow();
+    private void OnShowHelpExecuted(object sender, ExecutedRoutedEventArgs e) => HelpWindow.ShowFor(HelpTopic.Main);
 
     /// <summary>The toolbar's search box, reached through its control (tests and <see cref="TryFocusSearch"/>).</summary>
     internal Wpf.Ui.Controls.TextBox SearchBox => Toolbar.SearchBox;
@@ -178,19 +178,6 @@ public partial class MainWindow : FluentWindow
 
         SearchBox.SelectAll();
         return true;
-    }
-
-    /// <summary>One window per app instance, non-modal, closing on the next click elsewhere (<see cref="DismissOnDeactivate"/>).</summary>
-    internal void ShowShortcutsWindow()
-    {
-        var existing = Application.Current?.Windows.OfType<ShortcutsWindow>().FirstOrDefault(w => w.IsLoaded);
-        if (existing is not null)
-        {
-            existing.Activate();
-            return;
-        }
-
-        new ShortcutsWindow { Owner = this }.Show();
     }
 
     /// <summary>Keeps the install band's hand-drawn fill in step with the view model, gliding on a live change; a plain XAML Binding on Value would fight the animation, so the bar has none.</summary>

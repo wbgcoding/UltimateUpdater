@@ -116,8 +116,11 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new PowerActionCountdownWindow(viewModel) });
         });
 
-        Add(list, "dialog.shortcuts", DialogArea, "Keyboard shortcuts list", s =>
-            Task.FromResult(new ReviewScene { Window = new ShortcutsWindow() }));
+        Add(list, "dialog.help", DialogArea, "Help with the main window's shortcuts open", s =>
+            Task.FromResult(new ReviewScene { Window = new HelpWindow(new HelpViewModel(HelpTopic.Main, new LoggingService())) }));
+
+        Add(list, "dialog.help-uninstaller", DialogArea, "Help with the uninstaller's shortcuts first", s =>
+            Task.FromResult(new ReviewScene { Window = new HelpWindow(new HelpViewModel(HelpTopic.Uninstaller, new LoggingService())) }));
 
         Add(list, "dialog.history.empty", DialogArea, "Update history with no entries", s =>
         {

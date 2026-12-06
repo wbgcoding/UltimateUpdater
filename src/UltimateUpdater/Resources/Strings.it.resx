@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Registro modifiche</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Scorciatoie da tastiera</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Apri pagina della versione</value>
   </data>
@@ -3066,5 +3063,11 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>Aprire questa guida</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Segnala un problema</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Salva diagnostica</value>
   </data>
 </root>

@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Jurnal de modificări</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Comenzi rapide de la tastatură</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Deschide pagina versiunii</value>
   </data>
@@ -3066,5 +3063,11 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>Deschide acest ajutor</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Raportează o problemă</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Salvează diagnosticul</value>
   </data>
 </root>

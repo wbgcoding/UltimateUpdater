@@ -5,7 +5,7 @@ namespace UltimateUpdater.Views.Behaviors;
 /// <summary>
 /// The one static table every keyboard shortcut comes from, beyond a row's own local ones (Alt+Up/Down reorder,
 /// Space/Enter/Delete on a focused row, documented at their handlers in MainWindow.xaml.cs). The tooltips
-/// (<see cref="ShortcutTooltipConverter"/>) and the F1 overview (<see cref="ShortcutsWindow"/>) read these same
+/// (<see cref="ShortcutTooltipConverter"/>) and the F1 help (<see cref="Popups.HelpWindow"/>) read these same
 /// entries, so they cannot drift from what the key binding fires.
 ///
 /// Gesture text is plain key names (Ctrl, Enter, F1, a raw comma) rather than each language's word for a

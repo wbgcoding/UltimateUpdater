@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Registro de cambios</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Atajos de teclado</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Abrir página de la versión</value>
   </data>
@@ -3066,5 +3063,11 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="HelpKeyHelp" xml:space="preserve">
     <value>Abrir esta ayuda</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Informar de un problema</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Guardar diagnóstico</value>
   </data>
 </root>
