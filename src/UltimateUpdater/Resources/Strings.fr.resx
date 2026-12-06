@@ -615,6 +615,9 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Quitter</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater : exécution planifiée</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} est disponible</value>
   </data>

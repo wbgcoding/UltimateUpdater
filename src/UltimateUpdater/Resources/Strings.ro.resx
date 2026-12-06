@@ -615,6 +615,9 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Ieșire</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: rulare programată</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} este disponibil</value>
   </data>

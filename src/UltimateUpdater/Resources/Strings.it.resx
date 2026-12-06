@@ -615,6 +615,9 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Esci</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: esecuzione pianificata</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} è disponibile</value>
   </data>

@@ -615,6 +615,9 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Salir</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: ejecución programada</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} está disponible</value>
   </data>

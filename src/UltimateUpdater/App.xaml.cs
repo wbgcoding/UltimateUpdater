@@ -215,6 +215,13 @@ public partial class App : Application
                 return;
             }
 
+            // A hidden scheduled run names its job; a refused id ends here, before any window or lock.
+            if (!TryReadBackgroundLaunch(e.Args, logging))
+            {
+                Shutdown(BackgroundLaunch.BadArgumentExitCode);
+                return;
+            }
+
             // Setup asks for the autostart entry instead of writing it: it may run as a different administrator whose HKCU is not the user's. Started with runasoriginaluser, this lands in the right hive.
             if (ApplyAutostartRequest(e.Args, logging))
                 return;
@@ -231,6 +238,13 @@ public partial class App : Application
                     Services.SelfUpdate.SelfUpdateService.CleanupPreviousUpdate,
                     () => SingleInstanceService.TryAcquire(logging)))
             {
+                // The running app's own scheduler covers the job within a minute: nothing to send and nothing to log.
+                if (_backgroundLaunch is not null)
+                {
+                    Shutdown();
+                    return;
+                }
+
                 // Hand over to the running instance. If it cannot be reached, say so: an exit with no window reads as a failure to start.
                 if (await SingleInstanceService.NotifyExistingInstanceAsync())
                 {
@@ -265,6 +279,7 @@ public partial class App : Application
     private void StartUi(StartupEventArgs e, LoggingService logging)
     {
         var settings = _settings = new SettingsService(logging);
+        StartedInBackground = _backgroundLaunch is not null;
 
         // Retention sweeps for logs and history: housekeeping, fire-and-forget and off the UI thread so first paint is not delayed.
         _ = Background.Run(
@@ -277,7 +292,7 @@ public partial class App : Application
         logging.Event(
             ActivityLog.App,
             $"start {Services.SelfUpdate.SelfUpdateService.CurrentVersion} "
-            + $"{(AppPaths.IsInstalled ? "installed" : "portable")}{(e.Args.Contains(TrayArgument) ? " tray" : string.Empty)}");
+            + $"{(AppPaths.IsInstalled ? "installed" : "portable")}{(e.Args.Contains(TrayArgument) ? " tray" : string.Empty)}{(StartedInBackground ? " background" : string.Empty)}");
 
         // The sources are built by SourceRegistry, which has no settings, so the download virus scan
         // reads a static gate. Set it before anything can download.
@@ -346,8 +361,8 @@ public partial class App : Application
             settings, logging, themeService, scanOrchestrator, iconCache, installQueue, history, autostart,
             notifications, selfUpdate, sources, _elevated, wingetBootstrap: wingetBootstrap);
         _mainViewModel = mainViewModel;
-        mainViewModel.CleanupPrescanAllowed = !IsUnattended;
-        mainViewModel.UninstallPrefetchAllowed = !IsUnattended;
+        mainViewModel.CleanupPrescanAllowed = !IsUnattended && !StartedInBackground;
+        mainViewModel.UninstallPrefetchAllowed = !IsUnattended && !StartedInBackground;
         var mainWindow = new MainWindow(mainViewModel, themeService, settings, logging);
 
         MainWindow = mainWindow;
@@ -370,7 +385,10 @@ public partial class App : Application
             settings, logging, new AutomationStateStore(logging),
             () => [new DelegateAutomationJob("scan", settings.Current.Automation.ScanSchedule, _ => mainViewModel.RunScheduledScanAsync())],
             notifications, isOnline: NetworkAvailability.IsOnline);
-        _scheduler.Start(StartedInTray ? TimeSpan.FromMinutes(settings.Current.Automation.StartupDelayMinutes) : null);
+        if (StartedInBackground)
+            StartBackgroundRun(mainWindow, mainViewModel, notifications, settings, logging);
+        else
+            _scheduler.Start(StartedInTray ? TimeSpan.FromMinutes(settings.Current.Automation.StartupDelayMinutes) : null);
 
         StartBackgroundTaskSync(settings, logging);
 
@@ -378,9 +396,10 @@ public partial class App : Application
 
         // So the installer can put this copy back after replacing it: started from
         // the tray, it comes back to the tray rather than throwing a window at the user.
-        RestartRegistration.Register(StartedInTray ? TrayArgument : null, logging);
+        if (!StartedInBackground)
+            RestartRegistration.Register(StartedInTray ? TrayArgument : null, logging);
 
-        if (!StartedInTray)
+        if (!StartedInTray && !StartedInBackground)
         {
             // Process start to the first painted frame; ContentRendered can fire again, so the handler detaches after the first hit.
             var processStart = System.Diagnostics.Process.GetCurrentProcess().StartTime;
@@ -403,7 +422,7 @@ public partial class App : Application
         }
 
         // An autostart (tray) launch has nobody looking at the window, so its scan goes the scheduled way and announces what it found.
-        if (settings.Current.Scan.OnStart)
+        if (settings.Current.Scan.OnStart && !StartedInBackground)
         {
             _ = StartedInTray
                 ? Background.Run(_scheduler.RunAtStartAsync("scan"), logging, "tray start scan")
@@ -416,7 +435,8 @@ public partial class App : Application
 
         // On a background thread so the release lookup and its first synchronous steps never hold up the
         // dispatcher during startup. WPF marshals the resulting property changes itself.
-        _ = Task.Run(() => mainViewModel.CheckForSelfUpdateAsync(CancellationToken.None));
+        if (!StartedInBackground)
+            _ = Task.Run(() => mainViewModel.CheckForSelfUpdateAsync(CancellationToken.None));
     }
 
     /// <summary>
@@ -425,7 +445,8 @@ public partial class App : Application
     /// </summary>
     private void StartBackgroundTaskSync(SettingsService settings, LoggingService logging)
     {
-        if (IsUnattended)
+        // A task-started copy would rewrite the very task that started it.
+        if (IsUnattended || StartedInBackground)
             return;
 
         var sync = _taskSync = new AutomationTaskSync(

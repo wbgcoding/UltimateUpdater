@@ -615,6 +615,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="TrayExit" xml:space="preserve">
     <value>退出</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater：计划运行</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} 可用</value>
   </data>

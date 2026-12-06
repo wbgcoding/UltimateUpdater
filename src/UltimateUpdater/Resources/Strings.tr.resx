@@ -615,6 +615,9 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Çıkış</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: zamanlanmış çalıştırma</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} kullanılabilir</value>
   </data>

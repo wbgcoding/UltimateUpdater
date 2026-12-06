@@ -77,7 +77,8 @@ public partial class MainWindow : FluentWindow
                 return;
 
             // Closing the window during an install would end the process, and the elevated worker stops with the app, abandoning an approved batch. Close-to-tray keeps the interval scanner alive; a real exit comes from the tray menu.
-            if (viewModel.IsInstalling || _settings.Current.Ui.CloseToTray || app.StartedInTray)
+            if (viewModel.IsInstalling || _settings.Current.Ui.CloseToTray || app.StartedInTray
+                || (app.StartedInBackground && viewModel.WorkIsRunning))
             {
                 args.Cancel = true;
                 _logging?.Info("Main window closing: hidden to tray");

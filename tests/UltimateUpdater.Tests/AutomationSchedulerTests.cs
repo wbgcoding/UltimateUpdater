@@ -462,4 +462,96 @@ public sealed class AutomationSchedulerTests : IDisposable
         await scheduler.TickAsync();
         Assert.Equal(1, raised);
     }
+
+    [Fact]
+    public async Task A_background_run_runs_a_due_job_once_and_records_it()
+    {
+        var ran = new[] { 0 };
+        _jobs = [CountingJob("scan", ran)];
+
+        var result = await NewScheduler().RunDueJobAsync("scan", TimeSpan.FromHours(4));
+
+        Assert.True(result);
+        Assert.Equal(1, ran[0]);
+        Assert.Equal(_now, _state.GetLastRun("scan"));
+    }
+
+    [Fact]
+    public async Task A_background_run_leaves_a_job_alone_that_is_not_due_or_unknown()
+    {
+        var ran = new[] { 0 };
+        _jobs = [CountingJob("scan", ran)];
+        _state.SetLastRun("scan", _now.AddHours(-1));
+
+        Assert.False(await NewScheduler().RunDueJobAsync("scan", TimeSpan.FromHours(4)));
+        Assert.False(await NewScheduler().RunDueJobAsync("update", TimeSpan.FromHours(4)));
+
+        Assert.Equal(0, ran[0]);
+    }
+
+    [Fact]
+    public async Task A_background_run_looks_again_every_minute_while_on_battery_and_runs_once_it_is_free()
+    {
+        var ran = new[] { 0 };
+        _jobs = [CountingJob("scan", ran)];
+        _settings.Current.Automation.Conditions.OnlyOnAc = true;
+        _onAc = false;
+        var waits = new List<TimeSpan>();
+        var scheduler = NewScheduler(delay: (span, _) =>
+        {
+            waits.Add(span);
+            _now += span;
+            if (waits.Count == 3)
+                _onAc = true;
+            return Task.CompletedTask;
+        });
+
+        var result = await scheduler.RunDueJobAsync("scan", TimeSpan.FromHours(4));
+
+        Assert.True(result);
+        Assert.Equal(1, ran[0]);
+        Assert.Equal(3, waits.Count);
+        Assert.All(waits, span => Assert.Equal(TimeSpan.FromMinutes(1), span));
+    }
+
+    [Fact]
+    public async Task A_background_run_gives_up_after_the_longest_wait_and_leaves_the_job_due()
+    {
+        var ran = new[] { 0 };
+        _jobs = [CountingJob("scan", ran)];
+        _metered = true;
+        var scheduler = NewScheduler(delay: (span, _) =>
+        {
+            _now += span;
+            return Task.CompletedTask;
+        });
+
+        var result = await scheduler.RunDueJobAsync("scan", TimeSpan.FromMinutes(10));
+
+        Assert.False(result);
+        Assert.Equal(0, ran[0]);
+        Assert.Null(_state.GetLastRun("scan"));
+    }
+
+    [Fact]
+    public async Task A_background_run_of_a_sign_in_job_waits_the_startup_delay_first()
+    {
+        var ran = new[] { 0 };
+        _jobs = [Job("startup-guard", () =>
+        {
+            ran[0]++;
+            return Task.FromResult(true);
+        }, new AutomationSchedule { Kind = ScheduleKind.AtLogon, LogonDelayMinutes = 0 })];
+        _settings.Current.Automation.StartupDelayMinutes = 5;
+        var waited = new List<TimeSpan>();
+
+        var result = await NewScheduler(delay: (span, _) =>
+        {
+            waited.Add(span);
+            return Task.CompletedTask;
+        }).RunDueJobAsync("startup-guard", TimeSpan.FromHours(4));
+
+        Assert.True(result);
+        Assert.Equal([TimeSpan.FromMinutes(5)], waited);
+    }
 }

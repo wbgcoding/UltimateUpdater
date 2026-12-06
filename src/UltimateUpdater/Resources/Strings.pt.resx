@@ -615,6 +615,9 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Sair</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: execução agendada</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} está disponível</value>
   </data>

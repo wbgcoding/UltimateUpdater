@@ -615,6 +615,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="TrayExit" xml:space="preserve">
     <value>終了</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: スケジュール実行</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} が利用可能です</value>
   </data>

@@ -615,6 +615,9 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Zakończ</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: zaplanowane uruchomienie</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>Dostępne: {0} {1}</value>
   </data>

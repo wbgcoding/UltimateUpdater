@@ -615,6 +615,9 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Exit</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: scheduled run</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} is available</value>
   </data>
