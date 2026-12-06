@@ -2573,7 +2573,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Verwijderen</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Programma's zoeken…</value>
+    <value>Zoeken op naam, uitgever, map of opdracht</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Selectie opheffen</value>
@@ -2583,6 +2583,15 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Lijst opnieuw inlezen (F5)</value>
+  </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Er zijn {0} programma’s aangevinkt en er is nog niets verwijderd. Wil je het venster toch sluiten?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Er is {0} programma aangevinkt en er is nog niets verwijderd. Wil je het venster toch sluiten?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Sluiten</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} geselecteerd</value>
@@ -2601,6 +2610,15 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Geïnstalleerd</value>
+  </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Laatst gebruikt</value>
+  </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Geeft aan wanneer Windows voor het laatst heeft gezien dat dit programma werd gestart. Bij programma’s die via een launcher of script zijn gestart, kan de datum onbekend zijn.</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>onbekend</value>
   </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Risico</value>

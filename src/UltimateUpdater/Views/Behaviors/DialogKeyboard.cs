@@ -15,15 +15,19 @@ public static class DialogKeyboard
     /// ever sees the key, which would close the whole window out from under an open ComboBox/Popup
     /// instead of letting it close just its own dropdown first (ComboBox already marks Escape Handled
     /// when it does that, so it never reaches here), bubbling respects that nested precedence for free.</summary>
-    public static void CloseOnEscape(Window window)
+    public static void CloseOnEscape(Window window, Func<bool>? beforeClose = null)
     {
         window.KeyDown += (_, e) =>
         {
             if (e.Key != Key.Escape)
                 return;
 
-            window.Close();
             e.Handled = true;
+            // A held key must not clear a field and then close the dialog on its first repeat.
+            if (beforeClose is not null && (e.IsRepeat || beforeClose()))
+                return;
+
+            window.Close();
         };
     }
 

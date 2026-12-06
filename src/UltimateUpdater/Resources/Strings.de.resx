@@ -2573,7 +2573,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Deinstallieren</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Programme suchen…</value>
+    <value>Suche nach Name, Herausgeber, Ordner oder Befehl</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Auswahl aufheben</value>
@@ -2583,6 +2583,15 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Liste neu einlesen (F5)</value>
+  </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>{0} Programme sind angehakt, und es wurde noch nichts entfernt. Fenster trotzdem schließen?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>{0} Programm ist angehakt, und es wurde noch nichts entfernt. Fenster trotzdem schließen?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Schließen</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} ausgewählt</value>
@@ -2601,6 +2610,15 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Installiert</value>
+  </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Zuletzt benutzt</value>
+  </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Wann Windows dieses Programm zuletzt gestartet gesehen hat. Programme, die ein Launcher oder Skript startet, können als unbekannt erscheinen.</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>unbekannt</value>
   </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Risiko</value>

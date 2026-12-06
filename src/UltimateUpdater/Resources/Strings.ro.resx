@@ -2573,7 +2573,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Dezinstalează</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Caută programe…</value>
+    <value>Caut? dup? nume, editor, folder sau comand?</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Anulează selecția</value>
@@ -2583,6 +2583,15 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Recitește lista (F5)</value>
+  </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Număr de programe bifate: {0}. Încă nu a fost dezinstalat niciunul. Închizi oricum fereastra?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Este bifat {0} program și încă nu a fost dezinstalat nimic. Închizi oricum fereastra?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Închide</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} selectate</value>
@@ -2601,6 +2610,15 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Instalat</value>
+  </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Ultima utilizare</value>
+  </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Arată când a detectat Windows ultima pornire a acestui program. Data poate apărea ca necunoscută dacă programul a fost pornit cu un lansator sau un script.</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>necunoscută</value>
   </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Risc</value>

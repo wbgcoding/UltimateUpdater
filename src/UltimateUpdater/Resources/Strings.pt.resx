@@ -2573,7 +2573,7 @@ Continuar com direitos de administrador?</value>
     <value>Desinstalar</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Pesquisar programas…</value>
+    <value>Pesquisar por nome, editor, pasta ou comando</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Limpar seleção</value>
@@ -2583,6 +2583,15 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Ler a lista novamente (F5)</value>
+  </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Estão selecionados {0} programas e ainda não foi desinstalado nenhum. Fechar a janela mesmo assim?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Está selecionado {0} programa e ainda não foi desinstalado nenhum. Fechar a janela mesmo assim?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Fechar</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} selecionados</value>
@@ -2601,6 +2610,15 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Instalado</value>
+  </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Última utilização</value>
+  </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Indica quando o Windows detetou pela última vez o arranque deste programa. A data pode aparecer como desconhecida se o programa tiver sido iniciado por um lançador ou script.</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>desconhecida</value>
   </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Risco</value>

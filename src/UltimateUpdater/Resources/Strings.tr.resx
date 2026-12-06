@@ -2573,7 +2573,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Kaldır</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Program ara…</value>
+    <value>Ada, yay?mc?ya, klas?re veya komuta g?re ara</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Seçimi kaldır</value>
@@ -2583,6 +2583,15 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Listeyi yeniden oku (F5)</value>
+  </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>{0} program işaretli ve henüz hiçbir program kaldırılmadı. Pencere yine de kapatılsın mı?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>{0} program işaretli ve henüz hiçbir program kaldırılmadı. Pencere yine de kapatılsın mı?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Kapat</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} seçili</value>
@@ -2601,6 +2610,15 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Yüklendi</value>
+  </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Son kullanım</value>
+  </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Windows’un bu programın başlatıldığını en son ne zaman algıladığını gösterir. Bir başlatıcı veya betikle açılan programların tarihi bilinmiyor olarak görünebilir.</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>bilinmiyor</value>
   </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Risk</value>

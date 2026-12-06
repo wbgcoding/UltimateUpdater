@@ -122,9 +122,8 @@ public partial class MainViewModel
 
             _uninstallerViewModel = new UninstallerViewModel(
                 UninstallerBackendOverride?.Invoke() ?? new UninstallerBackend(_logging, _elevated, _settings, _history, UninstallPrefetch, _iconCache),
-                _logging)
+                _logging, _settings)
             {
-                Settings = _settings,
                 UsageReader = UninstallerBackendOverride is null ? ProgramUsageReader.Read : null,
             };
             _uninstallerViewModel.PropertyChanged += OnUninstallerPropertyChanged;

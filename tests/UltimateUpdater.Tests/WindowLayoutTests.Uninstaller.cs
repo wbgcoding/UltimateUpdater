@@ -104,12 +104,19 @@ public partial class WindowLayoutTests
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, $"uninstaller-{theme}-{language}", (int)window.Width, (int)window.Height);
             AssertUninstallerLaidOut(content, window);
+            var header = FindByName<Grid>(content, "TableHeader");
+            var lastUsed = FindByName<TextBlock>(content, "LastUsedCell");
+            Assert.NotNull(header);
+            Assert.NotNull(lastUsed);
+            Assert.Equal(108d, header.ColumnDefinitions[4].ActualWidth);
+            Assert.Equal(108d, ((Grid)lastUsed.Parent).ColumnDefinitions[4].ActualWidth);
+            Assert.Equal(Visibility.Visible, lastUsed.Visibility);
         });
 
         AssertRendered(result);
     }
 
-    /// <summary>The window's own MinWidth/MinHeight, where the eight columns and the German footer have the least room.</summary>
+    /// <summary>The window at its minimum width and height, with a selected row and the footer visible.</summary>
     [Theory]
     [InlineData("de")]
     [InlineData("en")]
@@ -125,12 +132,140 @@ public partial class WindowLayoutTests
             var viewModel = CreateUninstallerViewModel();
             viewModel.AllRows.First(row => row.Selectable && !row.IsRisky).IsSelected = true;
             var window = new UninstallerWindow(viewModel);
+            Assert.Equal(900d, window.MinWidth);
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, $"uninstaller-narrow-{language}", (int)window.MinWidth, (int)window.MinHeight);
             AssertUninstallerLaidOut(content, window);
         });
 
         AssertRendered(result);
+    }
+
+    [Theory]
+    [InlineData("de")]
+    [InlineData("en")]
+    public void Uninstaller_window_at_900_px_keeps_name_risk_and_checkboxes_inside(string language)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme("dark");
+
+            var window = new UninstallerWindow(CreateUninstallerViewModel());
+            var content = (FrameworkElement)window.Content;
+            result = WpfHarness.RenderWindow(window, $"uninstaller-columns-900-{language}", 900, (int)window.MinHeight);
+            AssertUninstallerLaidOut(content, window);
+
+            var header = FindByName<Grid>(content, "TableHeader");
+            var rowCheck = FindByName<CheckBox>(content, "RowCheckBox");
+            var headerCheck = FindByName<CheckBox>(content, "HeaderCheck");
+            var name = FindByName<Grid>(content, "ProgramNameCell");
+            var risk = FindByName<ContentControl>(content, "RiskCell");
+            Assert.NotNull(header);
+            Assert.NotNull(rowCheck);
+            Assert.NotNull(headerCheck);
+            Assert.NotNull(name);
+            Assert.NotNull(risk);
+
+            Rect Bounds(FrameworkElement element)
+            {
+                var rect = element.TransformToAncestor(content)
+                    .TransformBounds(new Rect(0, 0, element.ActualWidth, element.ActualHeight));
+                Assert.True(rect.Width > 0 && rect.Height > 0, $"{element.Name} was not laid out");
+                Assert.True(rect.Left >= 0 && rect.Right <= content.ActualWidth + 0.5
+                    && rect.Top >= 0 && rect.Bottom <= content.ActualHeight + 0.5, $"{element.Name} leaves the window");
+                return rect;
+            }
+
+            var checkBounds = Bounds(rowCheck);
+            Bounds(headerCheck);
+            var nameBounds = Bounds(name);
+            var riskBounds = Bounds(risk);
+            Assert.True(nameBounds.Width >= 200, $"the name cell is only {nameBounds.Width:0} px wide");
+            Assert.True(checkBounds.Right <= nameBounds.Left + 0.5, "the checkbox overlaps the name cell");
+            Assert.True(nameBounds.Right <= riskBounds.Left, "the name cell overlaps the risk badge");
+            Assert.Equal(0d, header.ColumnDefinitions[3].ActualWidth);
+            Assert.Equal(0d, header.ColumnDefinitions[4].ActualWidth);
+            Assert.Equal(0d, ((Grid)name.Parent).ColumnDefinitions[3].ActualWidth);
+            Assert.Equal(0d, ((Grid)name.Parent).ColumnDefinitions[4].ActualWidth);
+            Assert.Equal(Visibility.Collapsed, FindByName<TextBlock>(content, "InstalledCell")!.Visibility);
+            Assert.Equal(Visibility.Collapsed, FindByName<TextBlock>(content, "LastUsedCell")!.Visibility);
+        });
+
+        AssertRendered(result);
+    }
+
+    [Fact]
+    public async Task Uninstaller_window_dims_rows_of_a_saved_list_until_confirmed()
+    {
+        var releaseFreshList = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        Task open = Task.CompletedTask;
+        TextBlock? name = null;
+        CheckBox? check = null;
+        RenderResult? result = null;
+        var lines = new List<string>();
+        try
+        {
+            WpfHarness.OnUiThread(() =>
+            {
+                LocalizationService.Instance.Apply("en");
+                ApplyTheme("dark");
+
+                var listing = UninstallerViewModelTests.Listing("Saved Program");
+                var backend = new UninstallerViewModelTests.FakeBackend(listing)
+                {
+                    Cached = new UninstallCachedListing([listing], DateTimeOffset.UtcNow),
+                    ListGate = releaseFreshList.Task,
+                };
+                var viewModel = new UninstallerViewModel(backend, new LoggingService(lines.Add));
+                open = viewModel.OpenAsync();
+                var row = Assert.Single(viewModel.AllRows);
+                Assert.False(row.IsVerified);
+
+                var window = new UninstallerWindow(viewModel);
+                var content = (FrameworkElement)window.Content;
+                result = WpfHarness.RenderWindow(window, "uninstaller-saved-list", (int)window.Width, (int)window.Height);
+                name = Assert.Single(FindAllDescendants<TextBlock>(content).Where(text => text.Text == listing.Entry.Name));
+                check = FindByName<CheckBox>(content, "RowCheckBox");
+                Assert.NotNull(check);
+                Assert.True(name.ActualWidth > 0 && check.ActualWidth > 0);
+                Assert.Equal(0.55, name.Foreground.Opacity * EffectiveOpacity(name), 3);
+                Assert.Equal(1.0, EffectiveOpacity(check), 3);
+            });
+        }
+        finally
+        {
+            releaseFreshList.SetResult();
+            await open.WaitAsync(TimeSpan.FromSeconds(10));
+        }
+
+        WpfHarness.OnUiThread(() =>
+        {
+            Assert.True(Assert.IsType<UninstallRowViewModel>(name!.DataContext).IsVerified);
+            Assert.Equal(1.0, name.Foreground.Opacity * EffectiveOpacity(name), 3);
+            Assert.Equal(1.0, EffectiveOpacity(check!), 3);
+            var preview = Assert.Single(lines.Where(line => line.Contains("Uninstaller: list from the saved copy shown after")));
+            var fresh = Assert.Single(lines.Where(line => line.Contains("Uninstaller: fresh list confirmed after")));
+            Assert.Matches(@"after \d+ ms$", preview);
+            Assert.Matches(@"after \d+ ms$", fresh);
+            Assert.True(lines.IndexOf(preview) < lines.IndexOf(fresh));
+        });
+
+        AssertRendered(result);
+
+        static double EffectiveOpacity(UIElement element)
+        {
+            var opacity = 1.0;
+            for (DependencyObject? node = element; node is not null; node = System.Windows.Media.VisualTreeHelper.GetParent(node))
+            {
+                if (node is UIElement visual)
+                    opacity *= visual.Opacity;
+            }
+
+            return opacity;
+        }
     }
 
     /// <summary>The restore point step's line above the footer, in both languages, running and reused.</summary>

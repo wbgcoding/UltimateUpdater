@@ -6,7 +6,7 @@
         xmlns:cleanup="clr-namespace:UltimateUpdater.Views.Cleanup"
         xmlns:uninstall="clr-namespace:UltimateUpdater.Views.Uninstall"
         Title="{Binding Loc[UninstallerTitle]}"
-        Width="1140" Height="760" MinWidth="1100" MinHeight="520"
+        Width="1140" Height="760" MinWidth="900" MinHeight="520"
         WindowStartupLocation="CenterScreen"
         ExtendsContentIntoTitleBar="True"
         Background="{DynamicResource ApplicationBackgroundBrush}">
@@ -23,6 +23,7 @@
             <GridLength x:Key="CheckColumn">40</GridLength>
             <GridLength x:Key="SizeColumn">96</GridLength>
             <GridLength x:Key="InstalledColumn">108</GridLength>
+            <GridLength x:Key="LastUsedColumn">108</GridLength>
             <GridLength x:Key="RiskColumn">136</GridLength>
 
             <!-- A tab over the table: the kind's name and its count; the chosen one is bold with an accent bar under it. -->
@@ -145,28 +146,23 @@
                     <Border BorderBrush="{DynamicResource AccentTextFillColorPrimaryBrush}" BorderThickness="2" CornerRadius="4" IsHitTestVisible="False"
                             Visibility="{Binding IsHighlighted, Converter={StaticResource BoolToVisibility}}"/>
 
-                    <Grid Margin="8,7,8,7">
+                    <Grid x:Name="RowContent" Margin="8,7,8,7">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="{StaticResource CheckColumn}"/>
                             <ColumnDefinition Width="*" MinWidth="240"/>
                             <ColumnDefinition Width="{StaticResource SizeColumn}"/>
-                            <ColumnDefinition Width="{StaticResource InstalledColumn}"/>
+                            <ColumnDefinition Width="{Binding DataContext.InstalledColumnWidth, RelativeSource={RelativeSource AncestorType=ListBox}, FallbackValue={StaticResource InstalledColumn}}"/>
+                            <ColumnDefinition Width="{Binding DataContext.LastUsedColumnWidth, RelativeSource={RelativeSource AncestorType=ListBox}, FallbackValue={StaticResource LastUsedColumn}}"/>
                             <ColumnDefinition Width="{StaticResource RiskColumn}"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- The tick is drawn here but clicked on the row (OnRowListMouseDown), so one path serves a click on the box and on the row.
-                             A row that cannot be removed shows a lock instead; the line under its name says why. -->
-                        <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" MinWidth="0" Margin="5,0,0,0" Padding="0"
-                                  IsHitTestVisible="False" IsTabStop="False" Focusable="False"
-                                  AutomationProperties.AutomationId="RowCheck" AutomationProperties.Name="{Binding Name}"
-                                  Visibility="{Binding Selectable, Converter={StaticResource BoolToHiddenVisibility}}"/>
                         <ui:SymbolIcon Grid.Column="0" Symbol="LockClosed16" FontSize="16" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="7,0,0,0"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                        AutomationProperties.Name="{Binding UnavailableReason}"
                                        Visibility="{Binding IsLocked, Converter={StaticResource BoolToVisibility}}"/>
 
                         <!-- The name cell: a 24 px icon (the app's own once resolved off the UI thread, else a symbol for the kind of entry) and the text lines. -->
-                        <Grid Grid.Column="1" Margin="0,0,12,0">
+                        <Grid x:Name="ProgramNameCell" Grid.Column="1" Margin="0,0,12,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="28"/>
                                 <ColumnDefinition Width="*"/>
@@ -237,14 +233,34 @@
 
                         <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,16,0"
                                    Style="{StaticResource TabularNumberText}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                        <TextBlock Grid.Column="3" Text="{Binding InstalledText}" FontSize="13" VerticalAlignment="Center" Margin="0,0,10,0"
-                                   Style="{StaticResource TabularNumberText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="InstalledCell" Grid.Column="3" Text="{Binding InstalledText}" FontSize="13" VerticalAlignment="Center" Margin="0,0,10,0"
+                                   Style="{StaticResource TabularNumberText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   Visibility="{Binding DataContext.ShowsInstalledColumn, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVisibility}}"/>
+                        <TextBlock x:Name="LastUsedCell" Grid.Column="4" Text="{Binding LastUsedText}" FontSize="13" VerticalAlignment="Center" Margin="0,0,10,0"
+                                   Style="{StaticResource TabularNumberText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   Visibility="{Binding DataContext.ShowsLastUsedColumn, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVisibility}}"/>
 
                         <!-- The risk pill (shared template, also used by the confirmation window). -->
-                        <ContentControl Grid.Column="4" Content="{Binding}" ContentTemplate="{StaticResource UninstallRiskBadge}"
+                        <ContentControl x:Name="RiskCell" Grid.Column="5" Content="{Binding}" ContentTemplate="{StaticResource UninstallRiskBadge}"
                                         HorizontalAlignment="Left" VerticalAlignment="Center" Focusable="False" IsTabStop="False"/>
                     </Grid>
+                    <!-- The checkbox stays fully visible while the saved details are dimmed. The row handles clicks. -->
+                    <Grid Margin="8,7,8,7" IsHitTestVisible="False">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="{StaticResource CheckColumn}"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <CheckBox x:Name="RowCheckBox" Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" MinWidth="0" Margin="5,0,0,0" Padding="0"
+                                  IsHitTestVisible="False" IsTabStop="False" Focusable="False"
+                                  AutomationProperties.AutomationId="RowCheck" AutomationProperties.Name="{Binding Name}"
+                                  Visibility="{Binding Selectable, Converter={StaticResource BoolToHiddenVisibility}}"/>
+                    </Grid>
                 </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding IsVerified}" Value="False">
+                        <Setter TargetName="RowContent" Property="Opacity" Value="0.55"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
             </DataTemplate>
         </ResourceDictionary>
     </ui:FluentWindow.Resources>
@@ -290,8 +306,11 @@
                       IsChecked="{Binding HideGames}" Content="{Binding HideGamesText}"
                       AutomationProperties.Name="{Binding HideGamesText}"/>
             <ui:Button x:Name="SearchLeftoversButton" Grid.Column="4" Command="{Binding SearchLeftoversCommand}" Appearance="Secondary" Margin="16,0,0,0"
-                       Icon="{ui:SymbolIcon FolderSearch24}" Content="{Binding Loc[UninstallerSearchLeftovers]}"
-                       ToolTip="{Binding Loc[UninstallerSearchLeftoversTip]}" AutomationProperties.Name="{Binding Loc[UninstallerSearchLeftovers]}"/>
+                       Icon="{ui:SymbolIcon FolderSearch24}"
+                       ToolTip="{Binding Loc[UninstallerSearchLeftoversTip]}" AutomationProperties.Name="{Binding Loc[UninstallerSearchLeftovers]}">
+                <TextBlock Text="{Binding Loc[UninstallerSearchLeftovers]}"
+                           Visibility="{Binding ShowsLastUsedColumn, Converter={StaticResource BoolToVisibility}}"/>
+            </ui:Button>
             <ui:Button x:Name="RefreshButton" Grid.Column="5" Command="{Binding ReloadCommand}" Appearance="Secondary" Margin="16,0,0,0"
                        Icon="{ui:SymbolIcon ArrowClockwise24}" Content="{Binding Loc[UninstallerRefresh]}"
                        ToolTip="{Binding Loc[UninstallerRefreshTip]}" AutomationProperties.Name="{Binding Loc[UninstallerRefresh]}"/>
@@ -403,12 +422,13 @@
 
                 <!-- Column headers; the right margin is the scrollbar's gutter below (14 px) plus the row margin. -->
                 <Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
-                    <Grid Margin="8,6,22,6" MinHeight="28">
+                    <Grid x:Name="TableHeader" Margin="8,6,22,6" MinHeight="28" SizeChanged="OnHeaderSizeChanged">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="{StaticResource CheckColumn}"/>
                             <ColumnDefinition Width="*" MinWidth="240"/>
                             <ColumnDefinition Width="{StaticResource SizeColumn}"/>
-                            <ColumnDefinition Width="{StaticResource InstalledColumn}"/>
+                            <ColumnDefinition Width="{Binding InstalledColumnWidth, FallbackValue={StaticResource InstalledColumn}}"/>
+                            <ColumnDefinition Width="{Binding LastUsedColumnWidth, FallbackValue={StaticResource LastUsedColumn}}"/>
                             <ColumnDefinition Width="{StaticResource RiskColumn}"/>
                         </Grid.ColumnDefinitions>
                         <!-- Ticks every row on show a bulk tick may take (Risky ones stay unticked); with all of them ticked it clears the tab. -->
@@ -469,7 +489,8 @@
                                 </Run>
                             </TextBlock>
                         </Button>
-                        <Button Style="{StaticResource UninstallHeaderButton}" Command="{Binding SortByCommand}" CommandParameter="installed" Grid.Column="3">
+                        <Button Style="{StaticResource UninstallHeaderButton}" Command="{Binding SortByCommand}" CommandParameter="installed" Grid.Column="3"
+                                Visibility="{Binding ShowsInstalledColumn, Converter={StaticResource BoolToVisibility}}">
                             <TextBlock FontSize="12" FontWeight="SemiBold">
                                 <Run Text="{Binding Loc[UninstallerColInstalled], Mode=OneWay}"/><Run>
                                     <Run.Text>
@@ -481,7 +502,21 @@
                                 </Run>
                             </TextBlock>
                         </Button>
-                        <Button Style="{StaticResource UninstallHeaderButton}" Command="{Binding SortByCommand}" CommandParameter="risk" Grid.Column="4">
+                        <Button Style="{StaticResource UninstallHeaderButton}" Command="{Binding SortByCommand}" CommandParameter="lastused" Grid.Column="4"
+                                ToolTip="{Binding Loc[UninstallerLastUsedTip]}"
+                                Visibility="{Binding ShowsLastUsedColumn, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis">
+                                <Run Text="{Binding Loc[UninstallerColumnLastUsed], Mode=OneWay}"/><Run>
+                                    <Run.Text>
+                                        <MultiBinding Converter="{StaticResource SortGlyph}" ConverterParameter="lastused" Mode="OneWay">
+                                            <Binding Path="SortColumn"/>
+                                            <Binding Path="SortDescending"/>
+                                        </MultiBinding>
+                                    </Run.Text>
+                                </Run>
+                            </TextBlock>
+                        </Button>
+                        <Button Style="{StaticResource UninstallHeaderButton}" Command="{Binding SortByCommand}" CommandParameter="risk" Grid.Column="5">
                             <TextBlock FontSize="12" FontWeight="SemiBold">
                                 <Run Text="{Binding Loc[UninstallerColRisk], Mode=OneWay}"/><Run>
                                     <Run.Text>

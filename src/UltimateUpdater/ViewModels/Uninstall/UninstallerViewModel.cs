@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Services.Uninstall;
@@ -21,6 +22,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
     private CancellationTokenSource? _loadCts;
 
     public UninstallerViewModel(IUninstallerBackend backend, LoggingService logging)
+        : this(backend, logging, null)
+    {
+    }
+
+    internal UninstallerViewModel(IUninstallerBackend backend, LoggingService logging, SettingsService? settings)
     {
         _backend = backend;
         _logging = logging;
@@ -37,6 +43,8 @@ public sealed partial class UninstallerViewModel : ObservableObject
 
         activeSection = Sections[0];
         activeSection.IsActive = true;
+        Settings = settings;
+        LoadTableState();
     }
 
     public LocalizationService Loc => LocalizationService.Instance;
@@ -245,6 +253,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// <summary>Reads the machine's installed entries on a background thread and brings the table to them. A second call replaces the first.</summary>
     public async Task LoadAsync()
     {
+        var timer = Stopwatch.StartNew();
         _loadCts?.Cancel();
         var cts = _loadCts = new CancellationTokenSource();
         IsLoading = true;
@@ -261,6 +270,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
             else
                 MergeListings(listings);
 
+            LogFreshListConfirmed(timer);
             await SaveCacheAsync(listings);
         }
         catch (OperationCanceledException)
@@ -289,6 +299,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// </summary>
     public async Task OpenAsync()
     {
+        var timer = Stopwatch.StartNew();
         _loadCts?.Cancel();
         var cts = _loadCts = new CancellationTokenSource();
         IsLoading = true;
@@ -299,7 +310,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
                 if (cts.IsCancellationRequested)
                     return;
 
-                ShowPreview(cached);
+                ShowPreview(cached, timer);
                 var kept = await _backend.RecheckAsync(cached.Listings, cts.Token);
                 if (cts.IsCancellationRequested)
                     return;
@@ -318,6 +329,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
                 MergeListings(listings);
 
             PreviewSavedAt = null;
+            LogFreshListConfirmed(timer);
         }
         catch (OperationCanceledException)
         {
@@ -348,14 +360,21 @@ public sealed partial class UninstallerViewModel : ObservableObject
     }
 
     /// <summary>Shows the saved rows; they can be ticked at once, the run waits for the full read.</summary>
-    private void ShowPreview(UninstallCachedListing cached)
+    private void ShowPreview(UninstallCachedListing cached, Stopwatch timer)
     {
         _all = cached.Listings.Select(listing => new UninstallRowViewModel(listing, OnRowSelectionChanged).AsUnverified()).ToList();
         PreviewSavedAt = cached.SavedAt;
         _logging.Info($"uninstaller preview: {_all.Count} rows from cache");
         Refresh();
         UpdateSelectionState();
+        _logging.Info($"Uninstaller: list from the saved copy shown after {timer.ElapsedMilliseconds} ms");
         ResolveIcons();
+    }
+
+    private void LogFreshListConfirmed(Stopwatch timer)
+    {
+        if (_pendingMerge is null)
+            _logging.Info($"Uninstaller: fresh list confirmed after {timer.ElapsedMilliseconds} ms");
     }
 
     /// <summary>The recheck's verdict: rows it no longer lists vanish (a tick on them with them).</summary>
@@ -540,12 +559,13 @@ public sealed partial class UninstallerViewModel : ObservableObject
     }
 
     private static bool Matches(UninstallRowViewModel row, string query) =>
-        UpdateFilter.MatchesQuery(query, row.Name, row.Entry.WingetId ?? string.Empty, null, row.Publisher);
+        UpdateFilter.MatchesQuery(query, row.Name, row.Entry.WingetId ?? string.Empty, null, row.Publisher)
+        || MatchesFolderOrCommand(row.Entry, query);
 
     [RelayCommand]
     private void SortBy(string? column)
     {
-        if (string.IsNullOrEmpty(column))
+        if (column is null || !IsSortColumn(column))
             return;
 
         if (column == SortColumn)
@@ -557,6 +577,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         }
 
         Refresh();
+        SaveTableState();
     }
 
     /// <summary>
@@ -587,6 +608,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         "version" => !string.IsNullOrWhiteSpace(row.Version),
         "size" => row.SizeBytes is > 0,
         "installed" => row.InstallDate is not null,
+        "lastused" => row.LastUsedUtc is not null,
         _ => true,
     };
 
@@ -596,6 +618,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         "version" => VersionSortKey.For(row.Version),
         "size" => row.SizeBytes ?? 0L,
         "installed" => row.InstallDate ?? DateOnly.MinValue,
+        "lastused" => row.LastUsedUtc ?? DateTime.MinValue,
         "risk" => (int)row.RiskLevel,
         _ => row.SortName,
     };

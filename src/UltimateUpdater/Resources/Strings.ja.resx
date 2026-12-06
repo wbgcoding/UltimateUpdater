@@ -2573,7 +2573,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>アンインストール</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>プログラムを検索…</value>
+    <value>????????????????????</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>選択を解除</value>
@@ -2583,6 +2583,15 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>一覧を再読み込み (F5)</value>
+  </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>{0} 個のプログラムにチェックが入っています。まだ何もアンインストールされていません。このままウィンドウを閉じますか？</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>{0} 個のプログラムにチェックが入っています。まだ何もアンインストールされていません。このままウィンドウを閉じますか？</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>閉じる</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} 件を選択</value>
@@ -2601,6 +2610,15 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>インストール日</value>
+  </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>最終使用日</value>
+  </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Windows がこのプログラムの起動を最後に検出した日時です。ランチャーやスクリプトから起動した場合は、不明と表示されることがあります。</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>不明</value>
   </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>リスク</value>

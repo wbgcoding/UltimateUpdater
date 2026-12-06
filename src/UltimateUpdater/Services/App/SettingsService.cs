@@ -445,6 +445,11 @@ public sealed class SettingsService
         settings.Ui.Theme ??= defaults.Ui.Theme;
         settings.Ui.Language ??= defaults.Ui.Language;
 
+        if (settings.Ui.UninstallerWindowPlacement is { } uninstaller
+            && (!double.IsFinite(uninstaller.Width) || !double.IsFinite(uninstaller.Height)
+                || uninstaller.Width <= 0 || uninstaller.Height <= 0))
+            settings.Ui.UninstallerWindowPlacement = null;
+
         // The table layouts are read in MainViewModel's constructor: a null here ("tables": null, "main": null or
         // "hiddenColumns": null) would fail every launch with an error no UI could repair.
         settings.Ui.Tables ??= defaults.Ui.Tables;

@@ -2573,7 +2573,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Disinstalla</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Cerca programmi…</value>
+    <value>Cerca per nome, autore, cartella o comando</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Deseleziona tutto</value>
@@ -2583,6 +2583,15 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Rileggi l'elenco (F5)</value>
+  </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Hai selezionato {0} programmi e non ne hai ancora disinstallato nessuno. Vuoi chiudere comunque la finestra?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Hai selezionato {0} programma e non ne hai ancora disinstallato nessuno. Vuoi chiudere comunque la finestra?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Chiudi</value>
   </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} selezionati</value>
@@ -2601,6 +2610,15 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Installato</value>
+  </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Ultimo utilizzo</value>
+  </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Indica l’ultima volta in cui Windows ha rilevato l’avvio del programma. La data può risultare sconosciuta se il programma è stato avviato da un launcher o da uno script.</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>sconosciuto</value>
   </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Rischio</value>
