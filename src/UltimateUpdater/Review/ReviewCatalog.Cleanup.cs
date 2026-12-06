@@ -30,6 +30,18 @@ internal static partial class ReviewCatalog
         Add(list, "cleanup.legend", CleanupArea, "Cleanup window with the risk dot legend above the list", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel => await viewModel.PrescanAsync())));
 
+        // A ticked Considered row and a ticked Risky row: the consequence line with its dot sits under their descriptions.
+        Add(list, "cleanup.consequence", CleanupArea, "Cleanup window with the consequence line under ticked yellow and red rows", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                foreach (var level in new[] { CleanupRiskLevel.Considered, CleanupRiskLevel.Risky })
+                {
+                    if (viewModel.Items.FirstOrDefault(i => i.Target.RiskLevel == level && !string.IsNullOrWhiteSpace(i.ConsequenceText)) is { } row)
+                        row.IsSelected = true;
+                }
+            })));
+
         Add(list, "cleanup.cleaning", CleanupArea, "Cleanup run in progress", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.FromSeconds(4), async viewModel =>
             {

@@ -95,6 +95,11 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     /// <summary>What happens afterwards: shown on the risk dot's tooltip rather than as an always-visible line, so a resting list stays quiet.</summary>
     public string ConsequenceText => LocalizationService.Instance[Target.ConsequenceKey];
 
+    /// <summary>The consequence sentence appears under the description only while a Considered or Risky row is
+    /// ticked, so a resting list stays quiet and a Safe row never carries a warning.</summary>
+    public bool ShowsConsequenceLine =>
+        IsSelected && Target.RiskLevel != CleanupRiskLevel.Safe && !string.IsNullOrWhiteSpace(ConsequenceText);
+
     public string RiskLevelText => LocalizationService.Instance[RiskLevelKey(Target.RiskLevel)];
 
     public string RiskTooltip => BuildRiskTooltip(Target.RiskLevel, ConsequenceText);
@@ -322,6 +327,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(Description));
         OnPropertyChanged(nameof(ConsequenceText));
+        OnPropertyChanged(nameof(ShowsConsequenceLine));
         OnPropertyChanged(nameof(RiskLevelText));
         OnPropertyChanged(nameof(RiskTooltip));
         OnPropertyChanged(nameof(SelectedEntryRiskHint));
@@ -373,6 +379,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     partial void OnIsSelectedChanged(bool value)
     {
         OnPropertyChanged(nameof(ChosenSizeText));
+        OnPropertyChanged(nameof(ShowsConsequenceLine));
         RaiseSelectedRisk();
         _onSelectionChanged();
     }
