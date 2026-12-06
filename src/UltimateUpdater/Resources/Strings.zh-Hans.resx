@@ -2992,4 +2992,25 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>无法启动 Ultimate Updater 的卸载程序。</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>即将重启</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>即将关机</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>电脑将在 {0} 后重启。请立即保存打开的工作。</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>电脑将在 {0} 后关机。请立即保存打开的工作。</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>原因：{0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>立即关机</value>
+  </data>
 </root>

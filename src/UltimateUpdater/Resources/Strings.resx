@@ -2992,4 +2992,25 @@ Continue with admin rights?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>The uninstaller of Ultimate Updater could not be started.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Restart soon</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Shut down soon</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>The PC restarts in {0}. Save your open work now.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>The PC shuts down in {0}. Save your open work now.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Reason: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Shut down now</value>
+  </data>
 </root>

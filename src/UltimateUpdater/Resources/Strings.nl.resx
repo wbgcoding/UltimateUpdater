@@ -2992,4 +2992,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Het verwijderprogramma van Ultimate Updater kon niet worden gestart.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Herstart binnenkort</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Afsluiten binnenkort</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>De pc herstart over {0}. Sla nu je openstaande werk op.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>De pc sluit over {0} af. Sla nu je openstaande werk op.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Reden: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Nu herstarten</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Nu afsluiten</value>
+  </data>
 </root>

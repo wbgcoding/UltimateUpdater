@@ -2992,4 +2992,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Der Deinstaller von Ultimate Updater konnte nicht gestartet werden.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Neustart in Kürze</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Herunterfahren in Kürze</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Der PC startet in {0} neu. Speichere jetzt deine offene Arbeit.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Der PC fährt in {0} herunter. Speichere jetzt deine offene Arbeit.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Grund: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Jetzt neu starten</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Jetzt herunterfahren</value>
+  </data>
 </root>

@@ -2992,4 +2992,25 @@ Esto no se puede deshacer.</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>No se pudo iniciar el desinstalador de Ultimate Updater.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Reinicio en breve</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Apagado en breve</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>El PC se reiniciará en {0}. Guarda ahora tu trabajo abierto.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>El PC se apagará en {0}. Guarda ahora tu trabajo abierto.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motivo: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Reiniciar ahora</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Apagar ahora</value>
+  </data>
 </root>

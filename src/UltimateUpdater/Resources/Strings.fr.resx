@@ -2992,4 +2992,25 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Le désinstalleur d'Ultimate Updater n'a pas pu être lancé.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Redémarrage imminent</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Arrêt imminent</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Le PC redémarre dans {0}. Enregistrez dès maintenant votre travail en cours.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Le PC s'éteint dans {0}. Enregistrez dès maintenant votre travail en cours.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motif : {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Redémarrer maintenant</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Éteindre maintenant</value>
+  </data>
 </root>

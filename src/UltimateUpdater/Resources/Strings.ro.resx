@@ -2992,4 +2992,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Dezinstalatorul Ultimate Updater nu a putut fi pornit.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Repornire în curând</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Oprire în curând</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>PC-ul repornește în {0}. Salvează acum lucrul deschis.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>PC-ul se oprește în {0}. Salvează acum lucrul deschis.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motiv: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Repornește acum</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Oprește acum</value>
+  </data>
 </root>

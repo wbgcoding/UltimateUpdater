@@ -2992,4 +2992,25 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Nie udało się uruchomić programu odinstalowującego Ultimate Updater.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Wkrótce restart</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Wkrótce wyłączenie</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Komputer uruchomi się ponownie za {0}. Zapisz teraz otwartą pracę.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Komputer wyłączy się za {0}. Zapisz teraz otwartą pracę.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Powód: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Uruchom ponownie teraz</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Wyłącz teraz</value>
+  </data>
 </root>

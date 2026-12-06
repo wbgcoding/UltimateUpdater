@@ -111,3 +111,14 @@ internal static class RecycleBinIsolation
     [System.Runtime.CompilerServices.ModuleInitializer]
     internal static void Register() => UltimateUpdater.Services.Cleanup.CleanupService.RecycleBinDriveRootsOverride = NoDrives;
 }
+
+/// <summary>
+/// No test may ever restart or shut the PC down: the real request is replaced for the whole run by one that
+/// throws, so a path that reaches it fails loudly. A test that needs the request seen swaps in its own probe.
+/// </summary>
+internal static class PowerActionGuardInitializer
+{
+    [System.Runtime.CompilerServices.ModuleInitializer]
+    internal static void Register() =>
+        PowerActionPrompt.Executor = _ => throw new InvalidOperationException("A test must never ask Windows to restart or shut down.");
+}

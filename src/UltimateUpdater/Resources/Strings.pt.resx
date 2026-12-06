@@ -2992,4 +2992,25 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Não foi possível iniciar o desinstalador do Ultimate Updater.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Reinício em breve</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Desligamento em breve</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>O PC reinicia em {0}. Guarde agora o seu trabalho aberto.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>O PC desliga em {0}. Guarde agora o seu trabalho aberto.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motivo: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Reiniciar agora</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Desligar agora</value>
+  </data>
 </root>

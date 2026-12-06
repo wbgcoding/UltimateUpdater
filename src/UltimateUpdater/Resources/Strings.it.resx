@@ -2992,4 +2992,25 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Non è stato possibile avviare il programma di disinstallazione di Ultimate Updater.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Riavvio imminente</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Spegnimento imminente</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Il PC si riavvia tra {0}. Salva subito il lavoro aperto.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Il PC si spegne tra {0}. Salva subito il lavoro aperto.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motivo: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Riavvia ora</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Spegni ora</value>
+  </data>
 </root>

@@ -2992,4 +2992,25 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Ultimate Updater のアンインストーラーを起動できませんでした。</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>まもなく再起動します</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>まもなくシャットダウンします</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>PC は {0} 後に再起動します。今すぐ作業中の内容を保存してください。</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>PC は {0} 後にシャットダウンします。今すぐ作業中の内容を保存してください。</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>理由: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>今すぐ再起動</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>今すぐシャットダウン</value>
+  </data>
 </root>

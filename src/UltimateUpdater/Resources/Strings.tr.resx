@@ -2992,4 +2992,25 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallSelfFailed" xml:space="preserve">
     <value>Ultimate Updater kaldırıcısı başlatılamadı.</value>
   </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Yakında yeniden başlatılacak</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Yakında kapatılacak</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Bilgisayar {0} sonra yeniden başlatılacak. Açık çalışmanı şimdi kaydet.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Bilgisayar {0} sonra kapatılacak. Açık çalışmanı şimdi kaydet.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Neden: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Şimdi yeniden başlat</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Şimdi kapat</value>
+  </data>
 </root>
