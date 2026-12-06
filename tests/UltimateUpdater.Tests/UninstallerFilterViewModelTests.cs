@@ -76,6 +76,7 @@ public class UninstallerFilterViewModelTests
     public async Task A_tab_whose_rows_are_all_hidden_says_so_and_offers_to_show_them()
     {
         var vm = await LoadedAsync(Listing("A"), Listing("Kept update", kind: UninstallEntryKind.WindowsUpdate, runnable: false));
+        vm.ShowSystemEntries = true;
         vm.ActiveSection = vm.Sections[3];
 
         Assert.True(vm.ShowsEmptyText);
@@ -141,6 +142,7 @@ public class UninstallerFilterViewModelTests
     public async Task In_a_tab_of_risky_rows_only_the_header_box_never_ticks_but_clears_a_hand_tick()
     {
         var vm = await LoadedAsync(Listing("A"), Listing("Drv", CleanupRiskLevel.Risky, UninstallRiskReason.Driver, kind: UninstallEntryKind.Driver));
+        vm.ShowSystemEntries = true;
         vm.ActiveSection = vm.Sections[2];
 
         vm.HeaderCheckState = true;

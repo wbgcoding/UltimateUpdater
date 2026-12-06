@@ -2650,6 +2650,42 @@ Continue with admin rights?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Nothing in this tab can be removed here, so the filter hides every entry.</value>
   </data>
+  <data name="UninstallerFilter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="UninstallerFilterRisk" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="UninstallerFilterKind" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="UninstallerFilterKindProgram" xml:space="preserve">
+    <value>Programs</value>
+  </data>
+  <data name="UninstallerFilterKindStore" xml:space="preserve">
+    <value>Store apps</value>
+  </data>
+  <data name="UninstallerFilterLast30" xml:space="preserve">
+    <value>Installed in the last 30 days</value>
+  </data>
+  <data name="UninstallerFilterMinSize" xml:space="preserve">
+    <value>Larger than</value>
+  </data>
+  <data name="UninstallerFilterSizeOff" xml:space="preserve">
+    <value>Any size</value>
+  </data>
+  <data name="UninstallerFilterSizeMb" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="UninstallerFilterSizeGb" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="UninstallerFilterActiveTip" xml:space="preserve">
+    <value>{0} filters active</value>
+  </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Show them</value>
   </data>
@@ -2841,39 +2877,6 @@ Continue with admin rights?</value>
   </data>
   <data name="UninstallerNoMatchHint" xml:space="preserve">
     <value>Try another name or publisher, or clear the search to see everything again.</value>
-  </data>
-  <data name="UninstallerSuggestTitle" xml:space="preserve">
-    <value>Suggestions</value>
-  </data>
-  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
-    <value>Installed twice ({0})</value>
-  </data>
-  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
-    <value>Installed {0} times ({1})</value>
-  </data>
-  <data name="UninstallerSuggestEmpty" xml:space="preserve">
-    <value>Entry without game files</value>
-  </data>
-  <data name="UninstallerSuggestUnused" xml:space="preserve">
-    <value>Not used since {0}</value>
-  </data>
-  <data name="UninstallerSuggestSelect" xml:space="preserve">
-    <value>Select</value>
-  </data>
-  <data name="UninstallerSuggestShow" xml:space="preserve">
-    <value>Show</value>
-  </data>
-  <data name="UninstallerSuggestDismiss" xml:space="preserve">
-    <value>Dismiss</value>
-  </data>
-  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
-    <value>Select {0}</value>
-  </data>
-  <data name="UninstallerSuggestShowFor" xml:space="preserve">
-    <value>Show {0}</value>
-  </data>
-  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
-    <value>Dismiss the suggestion for {0}</value>
   </data>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Game: removing it deletes the installed files; saves usually stay in the cloud or your user folder.</value>
@@ -3132,5 +3135,50 @@ Continue with admin rights?</value>
   </data>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Copy failed. Describe the problem yourself.</value>
+  </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>Show system entries ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>Show system entries</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{0} in {1} (hidden)</value>
+  </data>
+  <data name="UninstallerFilterSuggested" xml:space="preserve">
+    <value>Suggested ({0})</value>
+  </data>
+  <data name="UninstallerSuggestCleanups" xml:space="preserve">
+    <value>Suggested clean-ups</value>
+  </data>
+  <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
+    <value>Same program twice ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindEmpty" xml:space="preserve">
+    <value>Folder empty ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindUnused" xml:space="preserve">
+    <value>Unused for a long time ({0})</value>
+  </data>
+  <data name="UninstallerSuggestSelectKind" xml:space="preserve">
+    <value>Tick all of this kind</value>
+  </data>
+  <data name="UninstallerSuggestHideKind" xml:space="preserve">
+    <value>Hide this kind</value>
+  </data>
+  <data name="UninstallerSuggestedNote" xml:space="preserve">
+    <value>Showing suggestions only. Each one is a program you may not need any more.</value>
+  </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Sensitivity of suggestions</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Careful (unused for a year, 1 GB or more)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normal (6 months, 500 MB or more)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>Eager (3 months, 200 MB or more)</value>
   </data>
 </root>

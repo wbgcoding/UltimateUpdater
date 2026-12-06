@@ -62,8 +62,7 @@ public class XamlBindingTests
             typeof(UninstallSectionViewModel),
             typeof(UninstallRowViewModel),
             typeof(UninstallLeftoverGroupViewModel),
-            typeof(UninstallLeftoverItemViewModel),
-            typeof(UninstallSuggestionViewModel));
+            typeof(UninstallLeftoverItemViewModel));
 
     [Fact]
     public void CleanupHistoryWindow_bindings_all_exist() =>

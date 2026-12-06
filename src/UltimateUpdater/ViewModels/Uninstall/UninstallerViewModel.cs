@@ -194,9 +194,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
 
     private bool _loadFailed;
 
-    /// <summary>True when the active tab is empty only because the filter hides its rows.</summary>
-    public bool EmptyBecauseFiltered => _all.Count > 0 && ActiveSection.Rows.Count == 0 && HiddenUnavailableCount > 0
-                                        && SearchText.Trim().Length == 0;
+    /// <summary>Whether filters hide all matching rows in the active tab.</summary>
+    public bool EmptyBecauseFiltered => EmptyBecauseFilterCriteria || EmptyBecauseUnavailable;
+
+    public bool EmptyBecauseUnavailable => !EmptyBecauseFilterCriteria && ActiveSection.Rows.Count == 0
+                                          && HiddenUnavailableCount > 0 && SearchText.Trim().Length == 0;
 
     /// <summary>True when the active tab is empty only because "Hide games" hides its rows (everything the search leaves in the tab is a hidden game).</summary>
     public bool EmptyBecauseGamesHidden => _all.Count > 0 && ActiveSection.Rows.Count == 0 && OnlyHiddenGamesInActiveTab;
@@ -205,8 +207,9 @@ public sealed partial class UninstallerViewModel : ObservableObject
 
     public string EmptyText => Loc[
         _all.Count == 0 ? (_loadFailed ? "UninstallerLoadFailed" : "UninstallerEmpty")
+        : EmptyBecauseFilterCriteria ? "EmptyStateFiltered"
         : EmptyBecauseGamesHidden ? "UninstallerOnlyGamesHidden"
-        : EmptyBecauseFiltered ? "UninstallerAllUnavailable"
+        : EmptyBecauseUnavailable ? "UninstallerAllUnavailable"
         : "UninstallerNoMatch"];
 
     /// <summary>The short explanation under the empty line: what would fill the table, or how to get the rows back; none after a failed read (that line already says to reload).</summary>
@@ -221,7 +224,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     public IReadOnlyList<UninstallSectionViewModel> OtherMatches =>
         _all.Count == 0 || ActiveSection.Rows.Count > 0
             ? []
-            : Sections.Where(section => !ReferenceEquals(section, ActiveSection) && section.HasRows).ToList();
+            : Sections.Where(section => !ReferenceEquals(section, ActiveSection) && (section.HasRows || section.HiddenMatchCount > 0)).ToList();
 
     public bool HasOtherMatches => OtherMatches.Count > 0;
 
@@ -238,8 +241,14 @@ public sealed partial class UninstallerViewModel : ObservableObject
     [RelayCommand]
     private void ShowSection(UninstallSectionViewModel? section)
     {
-        if (section is not null)
-            ActiveSection = section;
+        if (section is null)
+            return;
+
+        // A hidden system tab is offered by the search hint: the button turns the switch on, then goes there.
+        if (section.IsSystemSection && section.HiddenMatchCount > 0)
+            ShowSystemEntries = true;
+
+        ActiveSection = section;
     }
 
     /// <summary>The empty table's button when the filter hides every row of the tab.</summary>
@@ -486,10 +495,12 @@ public sealed partial class UninstallerViewModel : ObservableObject
         _ => UninstallSection.Programs,
     };
 
-    /// <summary>Whether a filter keeps the row out: it cannot be removed (and is not part of a run), or it is a game that is neither ticked nor part of a run.</summary>
-    private bool FilteredOut(UninstallRowViewModel row) =>
-        (HideUnavailable && !row.Selectable && row.State == UninstallRowState.Idle)
-        || (HideGames && row.Entry.IsGame && !row.IsSelected && row.State == UninstallRowState.Idle);
+    private bool FilteredOut(UninstallRowViewModel row, DateOnly today) =>
+        row.State == UninstallRowState.Idle && !row.IsSelected && (IsSystemHidden(row) || HiddenByFilters(row, today));
+
+    /// <summary>The filters other than the system switch: unavailable, games and the filter menu's criteria.</summary>
+    private bool HiddenByFilters(UninstallRowViewModel row, DateOnly today) =>
+        (HideUnavailable && !row.Selectable) || (HideGames && row.Entry.IsGame) || !Filter.Passes(row, today, SuggestedKeys);
 
     /// <summary>A game that only the games filter keeps out: showing games would bring it back.</summary>
     private bool IsHiddenByGamesFilterOnly(UninstallRowViewModel row) =>
@@ -501,13 +512,16 @@ public sealed partial class UninstallerViewModel : ObservableObject
     {
         var query = SearchText.Trim();
         var matching = _matching = _all.Where(row => Matches(row, query)).ToList();
-        var visible = matching.Where(row => !FilteredOut(row)).ToList();
+        var today = FilterToday;
+        var visible = matching.Where(row => !FilteredOut(row, today)).ToList();
         MarkSharedNames(visible);
 
         foreach (var section in Sections)
         {
+            section.SetSystemVisible(Filter.ShowSystemEntries);
             section.SetTotalCount(_all.Count(row => SectionOf(row) == section.Kind));
             section.Replace(Sort(visible.Where(row => SectionOf(row) == section.Kind)));
+            section.SetHiddenMatchCount(CountHiddenSystemMatches(section, matching, query, today));
         }
 
         CountUnavailable();
@@ -524,7 +538,9 @@ public sealed partial class UninstallerViewModel : ObservableObject
         UnavailableInActiveTab = inTab.Count(row => !row.Selectable && row.State == UninstallRowState.Idle);
         GamesInActiveTab = inTab.Count(row => row.Entry.IsGame);
         HiddenUnavailableCount = HideUnavailable ? UnavailableInActiveTab : 0;
-        OnlyHiddenGamesInActiveTab = HideGames && inTab.Count > 0 && inTab.All(IsHiddenByGamesFilterOnly);
+        var today = FilterToday;
+        EmptyBecauseFilterCriteria = ActiveSection.Rows.Count == 0 && inTab.Any(row => IsExcludedByFilter(row, today));
+        OnlyHiddenGamesInActiveTab = !EmptyBecauseFilterCriteria && HideGames && inTab.Count > 0 && inTab.All(IsHiddenByGamesFilterOnly);
     }
 
     private void RaiseTableState()
@@ -533,6 +549,12 @@ public sealed partial class UninstallerViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsLoadingText));
         OnPropertyChanged(nameof(ShowsEmptyText));
         OnPropertyChanged(nameof(EmptyBecauseFiltered));
+        OnPropertyChanged(nameof(EmptyBecauseUnavailable));
+        OnPropertyChanged(nameof(EmptyBecauseFilterCriteria));
+        OnPropertyChanged(nameof(FilterActiveCount));
+        OnPropertyChanged(nameof(HasActiveFilters));
+        OnPropertyChanged(nameof(FilterActiveTip));
+        ClearFilterCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(EmptyBecauseGamesHidden));
         OnPropertyChanged(nameof(EmptyText));
         OnPropertyChanged(nameof(EmptyHint));
@@ -542,8 +564,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
         OnPropertyChanged(nameof(HiddenUnavailableCount));
         OnPropertyChanged(nameof(HideUnavailableText));
         OnPropertyChanged(nameof(HideGamesText));
+        OnPropertyChanged(nameof(ShowSystemEntries));
+        OnPropertyChanged(nameof(ShowSystemEntriesText));
         OnPropertyChanged(nameof(HeaderCheckState));
-        OnPropertyChanged(nameof(ShowsSuggestions));
+        OnPropertyChanged(nameof(CanUseHeaderCheck));
+        OnPropertyChanged(nameof(ShowsSuggestedNote));
     }
 
     /// <summary>Tells every row whether another visible row has its name, so look-alike entries always show where they come from.</summary>

@@ -2650,6 +2650,42 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Tutaj nic nie można usunąć, więc filtr ukrywa wszystkie pozycje.</value>
   </data>
+  <data name="UninstallerFilter" xml:space="preserve">
+    <value>Filtry</value>
+  </data>
+  <data name="UninstallerFilterRisk" xml:space="preserve">
+    <value>Ryzyko</value>
+  </data>
+  <data name="UninstallerFilterKind" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="UninstallerFilterKindProgram" xml:space="preserve">
+    <value>Programy</value>
+  </data>
+  <data name="UninstallerFilterKindStore" xml:space="preserve">
+    <value>Aplikacje ze sklepu</value>
+  </data>
+  <data name="UninstallerFilterLast30" xml:space="preserve">
+    <value>Zainstalowane w ciągu ostatnich 30 dni</value>
+  </data>
+  <data name="UninstallerFilterMinSize" xml:space="preserve">
+    <value>Większe niż</value>
+  </data>
+  <data name="UninstallerFilterSizeOff" xml:space="preserve">
+    <value>Dowolny rozmiar</value>
+  </data>
+  <data name="UninstallerFilterSizeMb" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="UninstallerFilterSizeGb" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="UninstallerFilterActiveTip" xml:space="preserve">
+    <value>Liczba aktywnych filtrów: {0}</value>
+  </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>Wyczyść filtry</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>Pokaż je</value>
   </data>
@@ -2841,39 +2877,6 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="UninstallerNoMatchHint" xml:space="preserve">
     <value>Spróbuj innej nazwy lub wydawcy albo wyczyść wyszukiwanie, aby znów zobaczyć wszystko.</value>
-  </data>
-  <data name="UninstallerSuggestTitle" xml:space="preserve">
-    <value>Sugestie</value>
-  </data>
-  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
-    <value>Zainstalowano dwukrotnie ({0})</value>
-  </data>
-  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
-    <value>Zainstalowano {0} razy ({1})</value>
-  </data>
-  <data name="UninstallerSuggestEmpty" xml:space="preserve">
-    <value>Wpis bez plików gry</value>
-  </data>
-  <data name="UninstallerSuggestUnused" xml:space="preserve">
-    <value>Nieużywane od {0}</value>
-  </data>
-  <data name="UninstallerSuggestSelect" xml:space="preserve">
-    <value>Zaznacz</value>
-  </data>
-  <data name="UninstallerSuggestShow" xml:space="preserve">
-    <value>Pokaż</value>
-  </data>
-  <data name="UninstallerSuggestDismiss" xml:space="preserve">
-    <value>Ukryj</value>
-  </data>
-  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
-    <value>Zaznacz {0}</value>
-  </data>
-  <data name="UninstallerSuggestShowFor" xml:space="preserve">
-    <value>Pokaż {0}</value>
-  </data>
-  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
-    <value>Ukryj sugestię dla {0}</value>
   </data>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>Gra: usunięcie kasuje zainstalowane pliki; zapisy gry zwykle zostają w chmurze lub w folderze użytkownika.</value>
@@ -3132,5 +3135,50 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Nie udało się skopiować raportu. Opisz problem własnymi słowami w zgłoszeniu.</value>
+  </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>Pokaż wpisy systemowe ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>Pokaż wpisy systemowe</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{0} w: {1} (ukryte)</value>
+  </data>
+  <data name="UninstallerFilterSuggested" xml:space="preserve">
+    <value>Sugerowane ({0})</value>
+  </data>
+  <data name="UninstallerSuggestCleanups" xml:space="preserve">
+    <value>Sugerowane porządki</value>
+  </data>
+  <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
+    <value>Program dwa razy ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindEmpty" xml:space="preserve">
+    <value>Pusty folder ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindUnused" xml:space="preserve">
+    <value>Dawno nieużywane ({0})</value>
+  </data>
+  <data name="UninstallerSuggestSelectKind" xml:space="preserve">
+    <value>Zaznacz wszystkie tego rodzaju</value>
+  </data>
+  <data name="UninstallerSuggestHideKind" xml:space="preserve">
+    <value>Ukryj ten rodzaj</value>
+  </data>
+  <data name="UninstallerSuggestedNote" xml:space="preserve">
+    <value>Pokazano tylko sugestie. Każda to program, który może być już niepotrzebny.</value>
+  </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>Czułość sugestii</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>Ostrożnie (rok nieużywane, od 1 GB)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>Normalnie (6 miesięcy, od 500 MB)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>Gorliwie (3 miesiące, od 200 MB)</value>
   </data>
 </root>

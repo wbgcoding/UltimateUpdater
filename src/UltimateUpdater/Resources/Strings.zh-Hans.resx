@@ -2650,6 +2650,42 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>此处没有可删除的条目，因此筛选器隐藏了全部条目。</value>
   </data>
+  <data name="UninstallerFilter" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="UninstallerFilterRisk" xml:space="preserve">
+    <value>风险</value>
+  </data>
+  <data name="UninstallerFilterKind" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="UninstallerFilterKindProgram" xml:space="preserve">
+    <value>程序</value>
+  </data>
+  <data name="UninstallerFilterKindStore" xml:space="preserve">
+    <value>商店应用</value>
+  </data>
+  <data name="UninstallerFilterLast30" xml:space="preserve">
+    <value>过去 30 天内安装</value>
+  </data>
+  <data name="UninstallerFilterMinSize" xml:space="preserve">
+    <value>大于</value>
+  </data>
+  <data name="UninstallerFilterSizeOff" xml:space="preserve">
+    <value>不限大小</value>
+  </data>
+  <data name="UninstallerFilterSizeMb" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="UninstallerFilterSizeGb" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="UninstallerFilterActiveTip" xml:space="preserve">
+    <value>已启用 {0} 个筛选条件</value>
+  </data>
+  <data name="UninstallerFilterClear" xml:space="preserve">
+    <value>清除筛选条件</value>
+  </data>
   <data name="UninstallerShowUnavailable" xml:space="preserve">
     <value>仍然显示</value>
   </data>
@@ -2841,39 +2877,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="UninstallerNoMatchHint" xml:space="preserve">
     <value>请尝试其他名称或发布者，或清除搜索以重新显示全部内容。</value>
-  </data>
-  <data name="UninstallerSuggestTitle" xml:space="preserve">
-    <value>建议</value>
-  </data>
-  <data name="UninstallerSuggestDuplicate" xml:space="preserve">
-    <value>已安装两次 ({0})</value>
-  </data>
-  <data name="UninstallerSuggestDuplicateMany" xml:space="preserve">
-    <value>已安装 {0} 次 ({1})</value>
-  </data>
-  <data name="UninstallerSuggestEmpty" xml:space="preserve">
-    <value>没有游戏文件的条目</value>
-  </data>
-  <data name="UninstallerSuggestUnused" xml:space="preserve">
-    <value>自 {0} 起未使用</value>
-  </data>
-  <data name="UninstallerSuggestSelect" xml:space="preserve">
-    <value>选择</value>
-  </data>
-  <data name="UninstallerSuggestShow" xml:space="preserve">
-    <value>显示</value>
-  </data>
-  <data name="UninstallerSuggestDismiss" xml:space="preserve">
-    <value>隐藏</value>
-  </data>
-  <data name="UninstallerSuggestSelectFor" xml:space="preserve">
-    <value>选择 {0}</value>
-  </data>
-  <data name="UninstallerSuggestShowFor" xml:space="preserve">
-    <value>显示 {0}</value>
-  </data>
-  <data name="UninstallerSuggestDismissFor" xml:space="preserve">
-    <value>隐藏 {0} 的建议</value>
   </data>
   <data name="UninstallRiskGame" xml:space="preserve">
     <value>游戏：卸载会删除已安装的文件；存档通常保存在云端或你的用户文件夹中。</value>
@@ -3132,5 +3135,50 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>无法复制报告。请在问题中用你自己的话描述该问题。</value>
+  </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>显示系统条目 ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>显示系统条目</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{1}中有 {0} 项 (已隐藏)</value>
+  </data>
+  <data name="UninstallerFilterSuggested" xml:space="preserve">
+    <value>建议 ({0})</value>
+  </data>
+  <data name="UninstallerSuggestCleanups" xml:space="preserve">
+    <value>建议的清理</value>
+  </data>
+  <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
+    <value>重复安装的程序 ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindEmpty" xml:space="preserve">
+    <value>文件夹为空 ({0})</value>
+  </data>
+  <data name="UninstallerSuggestKindUnused" xml:space="preserve">
+    <value>长期未使用 ({0})</value>
+  </data>
+  <data name="UninstallerSuggestSelectKind" xml:space="preserve">
+    <value>勾选此类全部</value>
+  </data>
+  <data name="UninstallerSuggestHideKind" xml:space="preserve">
+    <value>隐藏此类</value>
+  </data>
+  <data name="UninstallerSuggestedNote" xml:space="preserve">
+    <value>仅显示建议项。每一项都是你可能不再需要的程序。</value>
+  </data>
+  <data name="UninstallerSensitivity" xml:space="preserve">
+    <value>建议的灵敏度</value>
+  </data>
+  <data name="UninstallerSensitivityCareful" xml:space="preserve">
+    <value>谨慎 (一年未使用，1 GB 及以上)</value>
+  </data>
+  <data name="UninstallerSensitivityNormal" xml:space="preserve">
+    <value>正常 (6 个月，500 MB 及以上)</value>
+  </data>
+  <data name="UninstallerSensitivityEager" xml:space="preserve">
+    <value>积极 (3 个月，200 MB 及以上)</value>
   </data>
 </root>

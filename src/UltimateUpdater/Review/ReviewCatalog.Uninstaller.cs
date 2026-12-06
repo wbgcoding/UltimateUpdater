@@ -188,7 +188,18 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
-        Add(list, "uninstaller.suggestions", UninstallerArea, "Uninstaller with the suggestions card: a duplicate install, an entry without files and a large program unused for over a year", s =>
+        Add(list, "uninstaller.filter-active", UninstallerArea, "Uninstaller filtered by risk and minimum size, with two filters active", s =>
+        {
+            var viewModel = s.NewUninstallerViewModel(UninstallerInventory(), showUnavailable: false);
+            viewModel.ApplyFilter(new UninstallFilter
+            {
+                Risks = new HashSet<CleanupRiskLevel> { CleanupRiskLevel.Safe },
+                MinSizeMegabytes = 100,
+            });
+            return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
+        });
+
+        Add(list, "uninstaller.suggestions", UninstallerArea, "Uninstaller with the Suggested filter on: a duplicate install, an entry without files and a large program unused for over a year", s =>
         {
             IReadOnlyList<UninstallListing> listings =
             [
@@ -199,6 +210,7 @@ internal static partial class ReviewCatalog
                 listings,
                 showUnavailable: false,
                 (entries, _) => entries.Where(entry => entry.Name == "Old Game Collection").ToDictionary(entry => entry.Key, _ => DateTime.UtcNow.AddDays(-420)));
+            viewModel.ApplyFilter(viewModel.Filter with { SuggestedOnly = true });
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
@@ -208,7 +220,7 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });
         });
 
-        Add(list, "uninstaller.hide-games", UninstallerArea, "Uninstaller with the games filter on: the game rows are gone, the chip counts them", s =>
+        Add(list, "uninstaller.hide-games", UninstallerArea, "Uninstaller with games hidden and one filter active", s =>
         {
             var viewModel = s.NewUninstallerViewModel(UninstallerLookalikes(), showUnavailable: false, hideGames: true);
             return Task.FromResult(new ReviewScene { Window = new UninstallerWindow(viewModel) });

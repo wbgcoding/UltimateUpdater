@@ -12,6 +12,7 @@ namespace UltimateUpdater.ViewModels.Uninstall;
 public sealed partial class UninstallerViewModel
 {
     private bool _bulkChange;
+    private bool _filterNeedsRefresh;
 
     /// <summary>The ticked rows, in table order, across every tab.</summary>
     public IReadOnlyList<UninstallRowViewModel> SelectedRows =>
@@ -71,8 +72,11 @@ public sealed partial class UninstallerViewModel
 
     private void OnRowSelectionChanged(UninstallRowViewModel row)
     {
+        if (row.State == UninstallRowState.Idle && Filter.IsActive && !Filter.Passes(row, FilterToday, SuggestedKeys))
+            _filterNeedsRefresh = true;
+
         if (!_bulkChange)
-            UpdateSelectionState();
+            FinishSelectionChange();
     }
 
     private void UpdateSelectionState()
@@ -101,6 +105,17 @@ public sealed partial class UninstallerViewModel
         finally
         {
             _bulkChange = false;
+        }
+
+        FinishSelectionChange();
+    }
+
+    private void FinishSelectionChange()
+    {
+        if (_filterNeedsRefresh)
+        {
+            _filterNeedsRefresh = false;
+            Refresh();
         }
 
         UpdateSelectionState();

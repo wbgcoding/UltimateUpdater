@@ -18,6 +18,8 @@ public enum UninstallSection
 /// <summary>
 /// One tab of the uninstaller table: its rows as the search and the filter leave them, and how many it holds in all.
 /// The tab is hidden while its kind has no entry on the machine at all; a search that empties it keeps it, with 0.
+/// A system tab (drivers, Windows updates) also stays hidden until the system entries are shown, unless a row that is
+/// ticked or part of a run still sits in it.
 /// </summary>
 public sealed partial class UninstallSectionViewModel : ObservableObject
 {
@@ -41,8 +43,22 @@ public sealed partial class UninstallSectionViewModel : ObservableObject
     /// <summary>Every entry of this kind, before search and filter. Set by the owner.</summary>
     public int TotalCount { get; private set; }
 
-    /// <summary>Whether the tab shows at all: the machine has entries of this kind.</summary>
-    public bool IsVisible => TotalCount > 0;
+    /// <summary>Drivers and Windows updates: the tabs the "show system entries" switch controls.</summary>
+    public bool IsSystemSection => Kind is UninstallSection.Drivers or UninstallSection.Updates;
+
+    private bool _systemVisible;
+    private bool _wasVisible;
+
+    /// <summary>Whether the tab shows at all: the machine has entries of this kind, and a system tab is switched on or still holds a row in use.</summary>
+    public bool IsVisible => TotalCount > 0 && (!IsSystemSection || _systemVisible || Rows.Count > 0);
+
+    /// <summary>Entries of this tab the search matches but the hidden system switch keeps out; offered as a hint, never shown silently.</summary>
+    public int HiddenMatchCount { get; private set; }
+
+    /// <summary>The label of this tab's "matches in" button: the shown rows, or the rows the system switch hides.</summary>
+    public string OtherMatchText => HiddenMatchCount > 0
+        ? string.Format(System.Globalization.CultureInfo.CurrentCulture, LocalizationService.Instance["UninstallerSectionHiddenMatches"], HiddenMatchCount, Title)
+        : Header;
 
     /// <summary>The number on the tab: the rows on show.</summary>
     public string CountText => Rows.Count.ToString(System.Globalization.CultureInfo.CurrentCulture);
@@ -82,6 +98,35 @@ public sealed partial class UninstallSectionViewModel : ObservableObject
 
         TotalCount = count;
         OnPropertyChanged(nameof(TotalCount));
+        RaiseVisibility();
+    }
+
+    /// <summary>Tells a system tab whether the system entries are switched on; other tabs ignore it.</summary>
+    internal void SetSystemVisible(bool visible)
+    {
+        if (_systemVisible == visible)
+            return;
+
+        _systemVisible = visible;
+        RaiseVisibility();
+    }
+
+    internal void SetHiddenMatchCount(int count)
+    {
+        if (HiddenMatchCount == count)
+            return;
+
+        HiddenMatchCount = count;
+        OnPropertyChanged(nameof(HiddenMatchCount));
+        OnPropertyChanged(nameof(OtherMatchText));
+    }
+
+    private void RaiseVisibility()
+    {
+        if (_wasVisible == IsVisible)
+            return;
+
+        _wasVisible = IsVisible;
         OnPropertyChanged(nameof(IsVisible));
     }
 
@@ -121,12 +166,15 @@ public sealed partial class UninstallSectionViewModel : ObservableObject
         OnPropertyChanged(nameof(Header));
         OnPropertyChanged(nameof(TotalSizeText));
         OnPropertyChanged(nameof(HasTotalSize));
+        OnPropertyChanged(nameof(OtherMatchText));
+        RaiseVisibility();
     }
 
     public void RefreshText()
     {
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(Header));
+        OnPropertyChanged(nameof(OtherMatchText));
         OnPropertyChanged(nameof(CountText));
         OnPropertyChanged(nameof(TotalSizeText));
     }
