@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
-using static UltimateUpdater.Services.Sources.Windows.WindowsUpdateSource;
+using UltimateUpdater.Services.Platform;
+using static UltimateUpdater.Services.Platform.ComLateBound;
 
 namespace UltimateUpdater.Services.Sources.Windows;
 
@@ -101,7 +102,7 @@ internal sealed class ComWindowsUpdateApi(LoggingService logging) : IWindowsUpda
         // Install and surface as a misleading install-stage code instead of the download's own HRESULT.
         var downloadResult = com.Track(RunOperation(downloader, "BeginDownload", "EndDownload", "Download", com, cancellationToken))
             ?? throw new InvalidOperationException("Windows Update download returned no result.");
-        VerifySucceeded(downloadResult, com, "download");
+        WindowsUpdateSource.VerifySucceeded(downloadResult, com, "download");
     }
 
     public WuInstallOutcome Install(WuUpdateRef update, CancellationToken cancellationToken)
@@ -117,7 +118,7 @@ internal sealed class ComWindowsUpdateApi(LoggingService logging) : IWindowsUpda
             ?? throw new InvalidOperationException("Windows Update installer unavailable.");
         SetProperty(installer, "Updates", collection);
 
-        WaitWhileBusy(installer, cancellationToken);
+        WindowsUpdateSource.WaitWhileBusy(installer, cancellationToken);
 
         if (GetProperty(installer, "RebootRequiredBeforeInstallation") is true)
             throw new InvalidOperationException("A restart is pending before this update can install.");
@@ -125,7 +126,7 @@ internal sealed class ComWindowsUpdateApi(LoggingService logging) : IWindowsUpda
         var installResult = com.Track(RunOperation(installer, "BeginInstall", "EndInstall", "Install", com, cancellationToken))
             ?? throw new InvalidOperationException("Windows Update install returned no result.");
 
-        VerifySucceeded(installResult, com, "install");
+        WindowsUpdateSource.VerifySucceeded(installResult, com, "install");
 
         return new WuInstallOutcome(GetProperty(installResult, "RebootRequired") is true);
     }
