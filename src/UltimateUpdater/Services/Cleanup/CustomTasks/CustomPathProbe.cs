@@ -26,6 +26,9 @@ internal interface ICustomPathProbe
     IReadOnlyList<string> GetOwnDataRoots() =>
         new[] { GetFolder(CustomProtectedFolder.AppData), GetFolder(CustomProtectedFolder.AppLocalData) }
             .Where(path => !string.IsNullOrWhiteSpace(path)).Select(path => path!).ToList();
+
+    /// <summary>The Store package volume roots (each volume's package folder), or null when they cannot be read.</summary>
+    IReadOnlyList<string>? ReadPackageVolumeRoots() => null;
 }
 
 internal enum CustomProtectedFolder
@@ -138,6 +141,29 @@ internal sealed class CustomPathProbe : ICustomPathProbe
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             AppContext.BaseDirectory);
+    }
+
+    public IReadOnlyList<string>? ReadPackageVolumeRoots()
+    {
+        try
+        {
+            using var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\PackageVolumes");
+            if (key is null)
+                return null;
+
+            var roots = new List<string>();
+            foreach (var name in key.GetSubKeyNames())
+            {
+                using var volume = key.OpenSubKey(name);
+                if (volume?.GetValue("SISPath") is string path && Path.IsPathFullyQualified(path))
+                    roots.Add(path);
+            }
+            return roots;
+        }
+        catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
+        {
+            return null;
+        }
     }
 
     public IReadOnlyList<string>? ReadProfileRoots(string windows) => ReadProfiles(windows, skipSid: null);

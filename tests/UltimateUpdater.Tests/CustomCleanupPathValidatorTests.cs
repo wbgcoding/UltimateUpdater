@@ -63,6 +63,50 @@ public class CustomCleanupPathValidatorTests
             CustomTaskFilterKind.OlderThan, CustomTaskAction.Delete, Probe).Allowed);
 
     [Theory]
+    [InlineData(@"D:\Program Files\App")]
+    [InlineData(@"D:\Program Files (x86)")]
+    [InlineData(@"E:\WindowsApps")]
+    [InlineData(@"D:\WindowsApps\Package")]
+    [InlineData(@"D:\WpSystem\S-1-5-21")]
+    [InlineData(@"D:\Windows\Temp")]
+    [InlineData(@"D:\ProgramData\Tool")]
+    [InlineData(@"D:\Users\Someone")]
+    [InlineData(@"E:\Store\Apps\Package")]
+    public void Elevated_reach_folders_are_refused_on_every_drive(string path)
+    {
+        var probe = new VolumeProbe(@"E:\Store\Apps");
+
+        var result = CustomCleanupPathValidator.Validate(path, CustomPathRole.Source,
+            CustomTaskFilterKind.All, CustomTaskAction.Delete, probe, runElevated: true);
+
+        Assert.Equal("CustomTaskPathBlocked", result.ReasonKey);
+    }
+
+    [Fact]
+    public void An_unreadable_package_volume_list_adds_nothing()
+    {
+        Assert.True(CustomCleanupPathValidator.Validate(@"E:\Store\Apps\Package", CustomPathRole.Source,
+            CustomTaskFilterKind.All, CustomTaskAction.Delete, new VolumeProbe(null), runElevated: true).Allowed);
+    }
+
+    /// <summary>The fake probe plus a fixed answer for the Store package volume roots.</summary>
+    private sealed class VolumeProbe(string? volume) : ICustomPathProbe
+    {
+        private readonly FakeProbe _inner = new();
+        public FileAttributes? ReadAttributes(string path) => _inner.ReadAttributes(path);
+        public DriveType DriveType(string root) => _inner.DriveType(root);
+        public string? LongPath(string path) => _inner.LongPath(path);
+        public bool HasLink(string path) => _inner.HasLink(path);
+        public bool CanListAndDelete(string path) => _inner.CanListAndDelete(path);
+        public bool CanCreateDirectory(string path) => _inner.CanCreateDirectory(path);
+        public bool IsOwnPath(string path) => _inner.IsOwnPath(path);
+        public string? GetFolder(CustomProtectedFolder folder) => _inner.GetFolder(folder);
+        public IReadOnlyList<string>? ReadProfileRoots(string windows) => _inner.ReadProfileRoots(windows);
+        public IReadOnlyList<string>? ReadOtherAccountProfileRoots(string windows) => _inner.ReadOtherAccountProfileRoots(windows);
+        public IReadOnlyList<string>? ReadPackageVolumeRoots() => volume is null ? null : [volume];
+    }
+
+    [Theory]
     [InlineData(@"D:\Archive\Target", @"D:\Archive")]
     [InlineData(@"D:\Archive", @"D:\Archive\Target")]
     [InlineData(@"d:\ARCHIVE\", @"D:\Archive")]

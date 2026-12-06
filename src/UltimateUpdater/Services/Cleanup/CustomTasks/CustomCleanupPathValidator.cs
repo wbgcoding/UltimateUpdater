@@ -12,7 +12,9 @@ public static class CustomCleanupPathValidator
     private static readonly string[] DriveProtectedNames =
     [
         "$Recycle.Bin", "System Volume Information", "Recovery", "Boot", "EFI", "PerfLogs",
-        "$WinREAgent", "Windows.old", "$Windows.~BT", "$Windows.~WS"
+        "$WinREAgent", "Windows.old", "$Windows.~BT", "$Windows.~WS",
+        // Reachable with administrator rights on any drive: a second Windows, a program or Store package volume.
+        "Program Files", "Program Files (x86)", "WindowsApps", "WpSystem", "Windows"
     ];
 
     public static CustomPathVerdict Validate(string? path, CustomPathRole role,
@@ -41,6 +43,12 @@ public static class CustomCleanupPathValidator
         Add(driveRoot);
         foreach (var name in DriveProtectedNames)
             Add(Path.Combine(driveRoot, name), below: true);
+
+        // On the system drive ProgramData and Users have exact rules of their own below (the root itself, other
+        // accounts); on any other drive the whole folder is out of reach.
+        if (!string.Equals(Path.GetPathRoot(windows), driveRoot, StringComparison.OrdinalIgnoreCase))
+            foreach (var name in new[] { "ProgramData", "Users" })
+                Add(Path.Combine(driveRoot, name), below: true);
 
         Add(windows, below: true);
         Add(programFiles, below: true);
@@ -72,6 +80,8 @@ public static class CustomCleanupPathValidator
             Add(probe.GetFolder(folder), below: true);
         foreach (var ownData in probe.GetOwnDataRoots())
             Add(ownData, below: true);
+        foreach (var volume in probe.ReadPackageVolumeRoots() ?? [])
+            Add(volume, below: true);
         return roots;
     }
 
