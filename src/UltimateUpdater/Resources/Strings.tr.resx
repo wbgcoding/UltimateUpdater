@@ -2584,6 +2584,15 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Listeyi yeniden oku (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>{0} program işaretli ve henüz hiçbir program kaldırılmadı. Pencere yine de kapatılsın mı?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>{0} program işaretli ve henüz hiçbir program kaldırılmadı. Pencere yine de kapatılsın mı?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} seçili</value>
   </data>

@@ -2584,6 +2584,15 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Volver a leer la lista (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Hay {0} programas marcados y aún no se ha desinstalado ninguno. ¿Cerrar la ventana de todos modos?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Hay {0} programa marcado y aún no se ha desinstalado ninguno. ¿Cerrar la ventana de todos modos?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} seleccionados</value>
   </data>

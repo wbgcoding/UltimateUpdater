@@ -2584,6 +2584,15 @@ Continue with admin rights?</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Read the list again (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>{0} programs are ticked and nothing has been removed yet. Close the window anyway?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>{0} program is ticked and nothing has been removed yet. Close the window anyway?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Close</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} selected</value>
   </data>

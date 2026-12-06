@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -17,7 +18,7 @@ public partial class UninstallerWindow
         _viewModel = viewModel;
 
         SourceInitialized += (_, _) => RestoreWindowSize();
-        Closing += (_, _) => SaveWindowSize();
+        Closing += OnWindowClosing;
 
         void OnLanguageChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => viewModel.RefreshText();
         LocalizationService.Instance.PropertyChanged += OnLanguageChanged;
@@ -40,8 +41,22 @@ public partial class UninstallerWindow
         viewModel.RowsRevealRequested += OnRowsReveal;
         Closed += (_, _) => viewModel.RowsRevealRequested -= OnRowsReveal;
 
-        DialogKeyboard.CloseOnEscape(this);
+        DialogKeyboard.CloseOnEscape(this, viewModel.TryClearSearchOnEscape);
         PreviewKeyDown += OnWindowKeyDown;
+    }
+
+    private void OnWindowClosing(object? sender, CancelEventArgs e)
+    {
+        if (e.Cancel)
+            return;
+
+        if (Application.Current is not App { IsExiting: true } && !_viewModel.CanCloseWindow())
+        {
+            e.Cancel = true;
+            return;
+        }
+
+        SaveWindowSize();
     }
 
     private void OnHeaderSizeChanged(object sender, SizeChangedEventArgs e)

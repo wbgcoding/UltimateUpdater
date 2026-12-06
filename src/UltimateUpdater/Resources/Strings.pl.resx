@@ -2584,6 +2584,15 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Wczytaj listę ponownie (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Liczba zaznaczonych programów: {0}. Żaden program nie został jeszcze odinstalowany. Czy mimo to zamknąć okno?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Zaznaczono {0} program i niczego jeszcze nie odinstalowano. Czy mimo to zamknąć okno?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>Zaznaczono: {0}</value>
   </data>

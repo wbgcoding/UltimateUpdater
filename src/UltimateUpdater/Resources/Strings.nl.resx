@@ -2584,6 +2584,15 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Lijst opnieuw inlezen (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Er zijn {0} programma’s aangevinkt en er is nog niets verwijderd. Wil je het venster toch sluiten?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Er is {0} programma aangevinkt en er is nog niets verwijderd. Wil je het venster toch sluiten?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} geselecteerd</value>
   </data>

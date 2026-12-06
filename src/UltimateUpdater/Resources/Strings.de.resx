@@ -2584,6 +2584,15 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Liste neu einlesen (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>{0} Programme sind angehakt, und es wurde noch nichts entfernt. Fenster trotzdem schließen?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>{0} Programm ist angehakt, und es wurde noch nichts entfernt. Fenster trotzdem schließen?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} ausgewählt</value>
   </data>

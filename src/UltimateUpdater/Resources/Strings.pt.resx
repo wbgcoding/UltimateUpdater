@@ -2584,6 +2584,15 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Ler a lista novamente (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Estão selecionados {0} programas e ainda não foi desinstalado nenhum. Fechar a janela mesmo assim?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Está selecionado {0} programa e ainda não foi desinstalado nenhum. Fechar a janela mesmo assim?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} selecionados</value>
   </data>

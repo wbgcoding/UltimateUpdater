@@ -2584,6 +2584,15 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Rileggi l'elenco (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Hai selezionato {0} programmi e non ne hai ancora disinstallato nessuno. Vuoi chiudere comunque la finestra?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Hai selezionato {0} programma e non ne hai ancora disinstallato nessuno. Vuoi chiudere comunque la finestra?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} selezionati</value>
   </data>

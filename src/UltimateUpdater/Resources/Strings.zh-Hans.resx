@@ -2584,6 +2584,15 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>重新读取列表 (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>已勾选 {0} 个程序，尚未卸载任何程序。仍要关闭窗口吗？</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>已勾选 {0} 个程序，尚未卸载任何程序。仍要关闭窗口吗？</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>关闭</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>已选择 {0} 项</value>
   </data>

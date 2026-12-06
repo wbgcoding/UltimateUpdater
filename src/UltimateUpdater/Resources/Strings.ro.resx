@@ -2584,6 +2584,15 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Recitește lista (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>Număr de programe bifate: {0}. Încă nu a fost dezinstalat niciunul. Închizi oricum fereastra?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>Este bifat {0} program și încă nu a fost dezinstalat nimic. Închizi oricum fereastra?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Închide</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} selectate</value>
   </data>

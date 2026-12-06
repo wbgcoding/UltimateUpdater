@@ -2584,6 +2584,15 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerRefreshTip" xml:space="preserve">
     <value>Relire la liste (F5)</value>
   </data>
+  <data name="UninstallerCloseWithTicks" xml:space="preserve">
+    <value>{0} programmes sont cochés et aucun n’a encore été désinstallé. Fermer la fenêtre quand même ?</value>
+  </data>
+  <data name="UninstallerCloseWithTicksOne" xml:space="preserve">
+    <value>{0} programme est coché et aucun n’a encore été désinstallé. Fermer la fenêtre quand même ?</value>
+  </data>
+  <data name="UninstallerCloseAnyway" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
   <data name="UninstallerSelectedCount" xml:space="preserve">
     <value>{0} sélectionnés</value>
   </data>
