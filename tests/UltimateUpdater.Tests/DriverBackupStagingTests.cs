@@ -338,6 +338,10 @@ public sealed class DriverBackupStagingTests : IDisposable
     private string MakeBackup(string name, DateTime? created = null, bool withContent = true)
     {
         var path = Path.Combine(BackupsRoot, name);
+
+        // The two parents are made the protected way an elevated run makes them: a plain CreateDirectory under the
+        // temp folder would inherit its entries for other accounts, which the staging check refuses.
+        Services.Security.AdminOnlyDirectory.EnsureAll([Path.Combine(_root, "UltimateUpdater"), BackupsRoot], usersCanRead: true);
         Directory.CreateDirectory(path);
         if (withContent)
             File.WriteAllText(Path.Combine(path, "driver.inf"), "inf");
