@@ -1,0 +1,202 @@
+<UserControl x:Class="UltimateUpdater.Views.Settings.ScanSection"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SettingsStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- Scan -->
+        <TextBlock x:Name="ScanHeader" Text="{Binding Loc[SettingsScanGroup]}" Style="{StaticResource SectionHeader}" Margin="2,4,0,6"/>
+
+        <!-- One card for everything that decides when a scan runs by itself: the interval, a scan
+             at every start, and whether mobile data pauses the automatic ones. -->
+        <Border x:Name="AutoScanCard" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource CardTitle}" FontWeight="SemiBold" Margin="0,0,0,10"
+                           Text="{Binding Loc[SettingsAutoScanTitle]}"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Timer24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsIntervalDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsIntervalLabel]}"/>
+                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsIntervalDesc]}"/>
+                    </StackPanel>
+                    <!-- ItemTemplate, not DisplayMemberPath, and MinWidth/alignment set HERE, not only in
+                         the style; a MinWidth rather than a fixed Width so a long localized option is
+                         never clipped. -->
+                    <ComboBox x:Name="IntervalCombo" AutomationProperties.Name="{Binding Loc[SettingsIntervalLabel]}" Grid.Column="2" Style="{StaticResource CardCombo}"
+                              MinWidth="120" HorizontalAlignment="Right"
+                              ItemsSource="{Binding IntervalOptions}"
+                              SelectedValuePath="Minutes"
+                              SelectedValue="{Binding ScanIntervalMinutes}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Display}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </Grid>
+
+                <Border Style="{StaticResource CardSeparator}"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Flash24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsScanOnStartDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsScanOnStart]}"/>
+                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsScanOnStartDesc]}"/>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="ScanOnStartToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding ScanOnStart}"
+                                     AutomationProperties.Name="{Binding Loc[SettingsScanOnStart]}"/>
+                </Grid>
+
+                <Border Style="{StaticResource CardSeparator}"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="DataUsage24" Style="{StaticResource CardIcon}"/>
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                               Text="{Binding Loc[SettingsMeteredTitle]}"/>
+                    <ui:ToggleSwitch x:Name="ScanMeteredToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding ScanRespectMetered}"
+                                     AutomationProperties.Name="{Binding Loc[SettingsMeteredTitle]}"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- How many sources may scan at once; the hardware auto-tune at startup picks the
+             starting value until this (or the matching install slider below) is moved by hand. -->
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Grid.Column="0" Symbol="ArrowSort24" Style="{StaticResource CardIcon}"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsParallelScansDesc]}">
+                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsParallelScans]}"/>
+                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsParallelAuto]}"
+                               Visibility="{Binding ShowParallelismAutoNote, Converter={StaticResource BoolToVisibility}}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Slider x:Name="ParallelScansSlider" Width="140" VerticalAlignment="Center"
+                            Minimum="1" Maximum="16" IsSnapToTickEnabled="True" TickFrequency="1"
+                            Value="{Binding MaxParallelSources}"
+                            AutomationProperties.Name="{Binding Loc[SettingsParallelScans]}"/>
+                    <TextBlock Text="{Binding MaxParallelSources}" Width="20" Margin="8,0,0,0"
+                               TextAlignment="Right" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Sources: many switches, so a card that opens on demand -->
+        <Border Style="{StaticResource Card}" Margin="0,6,0,6">
+            <!-- Right margin keeps the collapse chevron off the card edge, in line with the
+                 controls on the other cards. -->
+            <Expander x:Name="SourcesExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
+                      Margin="0,0,16,0" HorizontalContentAlignment="Stretch">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ui:SymbolIcon Grid.Column="0" Symbol="Apps24" Style="{StaticResource CardIcon}"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsSourcesHint]}">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsSourcesGroup]}"/>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsSourcesHint]}"/>
+                        </StackPanel>
+                    </Grid>
+                </Expander.Header>
+                <!-- Symmetric inset: the same distance from the right edge as from the left. -->
+                <StackPanel Margin="34,10,34,2">
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- Turn every source on or off at once; tri-state when only some are on. -->
+                        <CheckBox Grid.Column="0" Content="{Binding Loc[SettingsSourcesSelectAll]}" IsThreeState="True"
+                                  IsChecked="{Binding AllSourcesEnabled, Mode=OneWay}"
+                                  Command="{Binding ToggleAllSourcesCommand}"
+                                  FontWeight="SemiBold" VerticalAlignment="Center"
+                                  AutomationProperties.Name="{Binding Loc[SettingsSourcesSelectAll]}"/>
+                        <!-- With over 100 sources planned, a plain scroll-and-scan list is unusable, so a
+                             live search narrows the chips below as it is typed, with the same
+                             delayed-binding pattern as the main table's search box so filtering never
+                             stutters mid-word. -->
+                        <ui:TextBox Grid.Column="1" Width="200"
+                                    PlaceholderText="{Binding Loc[SettingsSourcesSearchPlaceholder]}"
+                                    Text="{Binding SourceSearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}"
+                                    Icon="{ui:SymbolIcon Search24}"
+                                    AutomationProperties.Name="{Binding Loc[SettingsSourcesSearchPlaceholder]}"/>
+                    </Grid>
+                    <!-- The one switch for sources whose tool is not on this machine (the main window
+                         never shows their pills). Only shown once there is actually one to reveal. -->
+                    <ui:ToggleSwitch Margin="0,0,0,10" HorizontalAlignment="Left"
+                                     Visibility="{Binding HasHiddenSources, Converter={StaticResource BoolToVisibility}}"
+                                     IsChecked="{Binding ShowAllSources}"
+                                     Content="{Binding ShowAllSourcesText}"/>
+                    <!-- Opens the ignore-list management dialog: the one place to manage the list,
+                         entry by entry or all at once. -->
+                    <ui:Button HorizontalAlignment="Left" Margin="0,0,0,10" Appearance="Secondary"
+                               Icon="{ui:SymbolIcon EyeOff24}"
+                               Content="{Binding Loc[IgnoreListTitle]}"
+                               Command="{Binding ShowIgnoreListCommand}"/>
+                    <Border Style="{StaticResource CardSeparator}" Margin="-34,0,-34,10"/>
+                    <!-- The SAME FilterChip ToggleButton already used for history's own filters
+                         (App.xaml): one control, one "this is on" signal, and the whole pill is
+                         the click target, a checkbox glyph inside an already-clickable coloured
+                         pill would say the same thing twice and give the checkbox its own,
+                         smaller hit-target inside the larger one. -->
+                    <Border Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
+                            CornerRadius="6" Padding="10">
+                        <ItemsControl ItemsSource="{Binding SourceToggleView}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <ToggleButton Style="{StaticResource FilterChip}"
+                                                  Content="{Binding Display}"
+                                                  IsChecked="{Binding IsEnabled}"
+                                                  Margin="0,0,8,8"
+                                                  ToolTip="{Binding Description}" ToolTipService.ShowDuration="30000"
+                                                  AutomationProperties.Name="{Binding Display}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                    <!-- Shown only while a search narrows the chips to nothing, so an empty result
+                         does not read as "every source vanished". -->
+                    <TextBlock Text="{Binding Loc[SettingsSourcesSearchEmpty]}" Margin="2,4,0,0"
+                               FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                               Visibility="{Binding HasNoSourceMatches, Converter={StaticResource BoolToVisibility}}"/>
+                </StackPanel>
+            </Expander>
+        </Border>
+    </StackPanel>
+</UserControl>

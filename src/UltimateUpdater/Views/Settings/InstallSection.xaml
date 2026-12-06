@@ -1,0 +1,139 @@
+<UserControl x:Class="UltimateUpdater.Views.Settings.InstallSection"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:settingsModels="clr-namespace:UltimateUpdater.Models.Settings">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SettingsStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- Install: three switches, one card, hairline-separated rows. -->
+        <TextBlock x:Name="InstallHeader" Text="{Binding Loc[SettingsInstallGroup]}" Style="{StaticResource SectionHeader}"/>
+
+        <Border x:Name="InstallCard" Style="{StaticResource Card}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="ShieldTask24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsPreselectCriticalDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsPreselectCritical]}"/>
+                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsPreselectCriticalDesc]}"/>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="InstallPreselectToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding PreselectCritical}"
+                                     AutomationProperties.Name="{Binding Loc[SettingsPreselectCritical]}"/>
+                </Grid>
+
+                <Border Style="{StaticResource CardSeparator}"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="History24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRestorePointDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsRestorePoint]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsRestorePointDescShort]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[SettingsRestorePointDesc]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="InstallRestorePointToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding CreateRestorePoint}"
+                                     AutomationProperties.Name="{Binding Loc[SettingsRestorePoint]}"/>
+                </Grid>
+
+                <Border Style="{StaticResource CardSeparator}"/>
+
+                <!-- When the uninstall window makes a restore point; the option's tag is the enum value. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Delete24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsUninstallBackupDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsUninstallBackup]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsUninstallBackupDesc]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ComboBox x:Name="UninstallBackupCombo" AutomationProperties.Name="{Binding Loc[SettingsUninstallBackup]}" Grid.Column="2" Style="{StaticResource CardCombo}"
+                              MinWidth="120" HorizontalAlignment="Right"
+                              SelectedValue="{Binding UninstallBackup}" SelectedValuePath="Tag">
+                        <ComboBoxItem Tag="{x:Static settingsModels:UninstallBackupMode.Automatic}" Content="{Binding Loc[SettingsUninstallBackupAutomatic]}"/>
+                        <ComboBoxItem Tag="{x:Static settingsModels:UninstallBackupMode.Always}" Content="{Binding Loc[SettingsUninstallBackupAlways]}"/>
+                        <ComboBoxItem Tag="{x:Static settingsModels:UninstallBackupMode.Off}" Content="{Binding Loc[SettingsUninstallBackupOff]}"/>
+                    </ComboBox>
+                </Grid>
+
+                <Border Style="{StaticResource CardSeparator}"/>
+
+                <!-- Optional virus check on the files this app downloads itself. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="ShieldTask24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsScanDownloadsDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsScanDownloads]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsScanDownloadsDescShort]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[SettingsScanDownloadsDesc]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="InstallScanDownloadsToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding ScanDownloads}"
+                                     AutomationProperties.Name="{Binding Loc[SettingsScanDownloads]}"/>
+                </Grid>
+
+                <Border Style="{StaticResource CardSeparator}"/>
+
+                <!-- How many installs may run at once; winget among itself, and every
+                     source against every other source. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="ArrowSort24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[InstallParallelHint]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[InstallParallelLabel]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[InstallParallelHintShort]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[InstallParallelHint]}"/>
+                        </WrapPanel>
+                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsParallelAuto]}"
+                                   Visibility="{Binding ShowParallelismAutoNote, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Slider x:Name="InstallParallelSlider" Width="100" VerticalAlignment="Center"
+                                Minimum="1" Maximum="5" IsSnapToTickEnabled="True" TickFrequency="1"
+                                Value="{Binding MaxParallelInstalls}"
+                                AutomationProperties.Name="{Binding Loc[InstallParallelLabel]}"/>
+                        <TextBlock Text="{Binding MaxParallelInstalls}" Width="20" Margin="8,0,0,0"
+                                   TextAlignment="Right" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

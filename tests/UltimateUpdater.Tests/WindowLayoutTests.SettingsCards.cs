@@ -33,6 +33,13 @@ public partial class WindowLayoutTests
         return null;
     }
 
+    /// <summary>Whether the element wears the settings style of that key. Every section control of the page
+    /// merges its own copy of the style dictionary, so the style is the one the window holds or the one the
+    /// element finds from where it sits (the render harness lifts the page out of the window).</summary>
+    private static bool IsKeyedStyle(Window window, FrameworkElement element, string key) =>
+        element.Style is { } style
+        && (ReferenceEquals(style, window.TryFindResource(key)) || ReferenceEquals(style, element.TryFindResource(key)));
+
     private static IEnumerable<T> VisualDescendants<T>(DependencyObject root) where T : DependencyObject
     {
         var count = VisualTreeHelper.GetChildrenCount(root);
@@ -58,12 +65,10 @@ public partial class WindowLayoutTests
             var (window, root) = SettingsWindowForCards();
             AssertRendered(WpfHarness.RenderWindow(window, "settings-separators-de", (int)window.Width, 4000));
 
-            var separatorStyle = (Style)window.FindResource("CardSeparator");
-            var cardStyle = (Style)window.FindResource("Card");
             var divider = ((SolidColorBrush)window.FindResource("DividerStrokeColorDefaultBrush")).Color;
 
             var separators = VisualDescendants<Border>(root)
-                .Where(b => ReferenceEquals(b.Style, separatorStyle) && b.ActualWidth > 0)
+                .Where(b => b.ActualWidth > 0 && IsKeyedStyle(window, b, "CardSeparator"))
                 .ToList();
             Assert.True(separators.Count >= 10, $"expected the settings page to show its separators, found {separators.Count}");
 
@@ -72,7 +77,7 @@ public partial class WindowLayoutTests
                 Assert.Equal(1, separator.ActualHeight);
                 Assert.Equal(divider, ((SolidColorBrush)separator.Background).Color);
 
-                var card = AncestorOf<Border>(separator, b => ReferenceEquals(b.Style, cardStyle))!;
+                var card = AncestorOf<Border>(separator, b => IsKeyedStyle(window, b, "Card"))!;
                 var expander = AncestorOf<Expander>(separator, _ => true);
                 var reference = expander ?? (FrameworkElement)card;
                 var left = separator.TransformToAncestor(card).Transform(new Point(0, 0)).X;
@@ -98,9 +103,8 @@ public partial class WindowLayoutTests
             var (window, root) = SettingsWindowForCards();
             AssertRendered(WpfHarness.RenderWindow(window, "settings-info-icons-de", (int)window.Width, 4000));
 
-            var iconStyle = (Style)window.FindResource("CardInfoIcon");
             var icons = VisualDescendants<Wpf.Ui.Controls.SymbolIcon>(root)
-                .Where(icon => ReferenceEquals(icon.Style, iconStyle))
+                .Where(icon => IsKeyedStyle(window, icon, "CardInfoIcon"))
                 .ToList();
             Assert.True(icons.Count >= 8, $"expected the shortened settings to show info icons, found {icons.Count}");
 
