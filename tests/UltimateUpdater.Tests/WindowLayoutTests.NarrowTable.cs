@@ -41,6 +41,9 @@ public partial class WindowLayoutTests
         {
             var (viewModel, theme, settings) = CreateMainViewModel(language);
             Populate(viewModel);
+            // The fixture has no download sizes, so the Size column would hide itself as empty and leave Name
+            // 96 px more room (Date then rightly stays). Pinning it restores the crowded table this test is about.
+            viewModel.SetMainColumnHidden("size", false);
             var window = new MainWindow(viewModel, theme, settings);
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, $"main-table-narrow-{language}", (int)window.MinWidth, (int)window.MinHeight);
