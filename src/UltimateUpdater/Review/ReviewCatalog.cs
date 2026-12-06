@@ -26,6 +26,7 @@ internal static partial class ReviewCatalog
         AddSettings(list);
         AddCleanup(list);
         AddUninstaller(list);
+        AddTheme(list);
 
         var duplicate = list.GroupBy(s => s.Id).FirstOrDefault(g => g.Count() > 1);
         if (duplicate is not null)

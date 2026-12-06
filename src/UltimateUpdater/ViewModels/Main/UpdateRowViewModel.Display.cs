@@ -237,8 +237,9 @@ public partial class UpdateRowViewModel
         if (ThemeColor("CardBackgroundFillColorDefaultBrush") is not { } card)
             return null;
 
-        var page = ThemeColor("ApplicationBackgroundBrush") is { A: 255 } opaquePage ? opaquePage : Colors.White;
-        return BrandMark.Composite(card, page);
+        // Both themes paint an opaque page; the solid base brush is the page colour a translucent card is composited on.
+        var page = ThemeColor("ApplicationBackgroundBrush") is { A: 255 } opaquePage ? opaquePage : ThemeColor("SolidBackgroundFillColorBaseBrush");
+        return page is { } below ? BrandMark.Composite(card, below) : null;
     }
 
     /// <summary>The coloured tile is a stand-in and must not sit behind a real icon: round or transparent-cornered icons would show the square tile as a border.</summary>
