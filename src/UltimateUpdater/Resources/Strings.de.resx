@@ -615,11 +615,17 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Beenden</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>{0} Updates verfügbar</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>{0} {1} ist verfügbar</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>{0} Updates verfügbar ({1} kritisch)</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>{0} {1} ist verfügbar (kritisch)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>{0} {1} und {2} weitere</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>{0} {1} und {2} weitere ({3} kritisch)</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>Eine neue Version ist verfügbar</value>
@@ -795,12 +801,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>{0} kritisch</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>{0} Update verfügbar</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>{0} Update verfügbar ({1} kritisch)</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>Diese Quelle konnte nicht geprüft werden. Die Details zeigen den Grund.</value>

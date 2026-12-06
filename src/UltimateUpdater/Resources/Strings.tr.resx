@@ -615,11 +615,17 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Çıkış</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>{0} güncelleme mevcut</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>{0} {1} kullanılabilir</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>{0} güncelleme mevcut ({1} kritik)</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>{0} {1} kullanılabilir (kritik)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>{0} {1} ve {2} tane daha</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>{0} {1} ve {2} tane daha ({3} kritik)</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>Yeni bir sürüm mevcut</value>
@@ -795,12 +801,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>{0} kritik</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>{0} güncelleme mevcut</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>{0} güncelleme mevcut ({1} kritik)</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>Bu kaynak kontrol edilemedi. Nedeni için ayrıntıları açın.</value>

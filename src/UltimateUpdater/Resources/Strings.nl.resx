@@ -615,11 +615,17 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Afsluiten</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>{0} updates beschikbaar</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>{0} {1} is beschikbaar</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>{0} updates beschikbaar ({1} kritiek)</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>{0} {1} is beschikbaar (kritiek)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>{0} {1} en {2} meer</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>{0} {1} en {2} meer ({3} kritiek)</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>Er is een nieuwe versie beschikbaar</value>
@@ -795,12 +801,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>{0} kritiek</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>{0} update beschikbaar</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>{0} update beschikbaar ({1} kritiek)</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>Deze bron kon niet worden gecontroleerd. Open de details voor de oorzaak.</value>

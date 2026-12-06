@@ -615,11 +615,17 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="TrayExit" xml:space="preserve">
     <value>退出</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>有 {0} 个可用更新</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>{0} {1} 可用</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>有 {0} 个可用更新（{1} 个严重）</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>{0} {1} 可用(关键)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>{0} {1} 及另外 {2} 项</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>{0} {1} 及另外 {2} 项(其中 {3} 项为关键更新)</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>有可用的新版本</value>
@@ -795,12 +801,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>{0} 个严重</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>有 {0} 个可用更新</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>有 {0} 个可用更新（{1} 个严重）</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>无法检查此来源。打开详情查看原因。</value>

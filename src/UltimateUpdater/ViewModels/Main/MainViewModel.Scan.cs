@@ -218,9 +218,10 @@ public partial class MainViewModel
         if (_scanCompletedCleanly && _scanGeneration == generationBefore + 1)
         {
             // Only what can really be installed, like the headline: Tier C rows (Store, launchers) exist whenever the client is present and would make the balloon announce updates every interval.
-            var found = VisibleUpdateCount(u => u.CanInstall);
-            var critical = VisibleUpdateCount(u => u.IsCritical && u.CanInstall);
-            _notifications.NotifyUpdatesFound(found, critical);
+            var rows = VisibleUpdates(u => u.CanInstall)
+                .Select(u => ($"{PackageKey(u.Item)}:{u.Item.AvailableVersion}", u.Name, u.Item.AvailableVersion, u.IsCritical))
+                .ToList();
+            _notifications.NotifyUpdatesFound(rows);
         }
 
         // Same cadence as the update scan, so a machine left running still learns about a new app version.

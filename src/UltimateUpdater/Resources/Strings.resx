@@ -615,11 +615,17 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Exit</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>{0} updates available</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>{0} {1} is available</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>{0} updates available ({1} critical)</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>{0} {1} is available (critical)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>{0} {1} and {2} more</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>{0} {1} and {2} more ({3} critical)</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>A new version is available</value>
@@ -795,12 +801,6 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>{0} critical</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>{0} update available</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>{0} update available ({1} critical)</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>This source could not be checked. Open the details for the reason.</value>

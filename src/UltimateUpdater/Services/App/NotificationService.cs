@@ -15,6 +15,7 @@ public sealed class NotificationService
 {
     private readonly SettingsService _settings;
     private readonly LoggingService _logging;
+    private readonly AutomationStateStore _state;
     private readonly object _heldLock = new();
     private readonly List<(DateTimeOffset At, string Title, string Message)> _held = [];
 
@@ -27,38 +28,56 @@ public sealed class NotificationService
     /// <summary>Test seam: raise the event on the calling thread, since a Logic test has no WPF application.</summary>
     internal bool RaiseWithoutApplicationForTest { get; set; }
 
-    public NotificationService(SettingsService settings, LoggingService logging)
+    public NotificationService(SettingsService settings, LoggingService logging, AutomationStateStore? state = null)
     {
         _settings = settings;
         _logging = logging;
+        _state = state ?? new AutomationStateStore(logging);
     }
 
     /// <summary>Raised with (title, message) when something should be shown; the tray icon renders it.</summary>
     public event Action<string, string>? NotificationRequested;
 
-    public void NotifyUpdatesFound(int total, int critical)
+    /// <summary>
+    /// Tells about the installable updates the user has not been told about yet, naming the first one ("Firefox 134
+    /// and 2 more"). Every current row counts as told afterwards, so the next scan stays quiet about it.
+    /// </summary>
+    public void NotifyUpdatesFound(IReadOnlyList<(string Key, string Name, string? Version, bool Critical)> rows)
     {
         var notify = _settings.Current.Notify;
-        if (!notify.OnFound || total == 0)
+        if (!notify.OnFound || rows.Count == 0)
             return;
 
-        if (notify.CriticalOnly && critical == 0)
-            return;
-
-        var title = LocalizationService.Instance["AppTitle"];
-        var key = (critical > 0, total == 1) switch
+        var known = _state.LoadNotifiedKeys();
+        var fresh = rows.Where(row => !known.Contains(row.Key) && (!notify.CriticalOnly || row.Critical)).ToList();
+        if (fresh.Count == 0)
         {
-            (true, true) => "NotifyFoundOneWithCritical",
-            (true, false) => "NotifyFoundWithCritical",
-            (false, true) => "NotifyFoundOne",
-            (false, false) => "NotifyFound",
-        };
+            _logging.Info("Not notifying: nothing new since the last message.");
+            return;
+        }
 
-        var message = string.Format(LocalizationService.Instance[key], total, critical);
+        var ordered = fresh
+            .OrderByDescending(row => row.Critical)
+            .ThenBy(row => row.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+        var critical = ordered.Count(row => row.Critical);
+        var first = ordered[0];
+        var strings = LocalizationService.Instance;
 
-        _logging.Info($"Notifying about {total} update(s), {critical} critical.");
+        var message = ordered.Count == 1
+            ? string.Format(strings[first.Critical ? "NotifyNewOneCritical" : "NotifyNewOne"], first.Name, first.Version)
+            : string.Format(
+                strings[critical > 0 ? "NotifyNewManyWithCritical" : "NotifyNewMany"],
+                first.Name, first.Version, ordered.Count - 1, critical);
 
-        Raise(title, message);
+        // An empty version leaves a double space behind.
+        while (message.Contains("  ", StringComparison.Ordinal))
+            message = message.Replace("  ", " ", StringComparison.Ordinal);
+
+        _logging.Info($"Notifying about {ordered.Count} new update(s), {critical} critical.");
+
+        Raise(strings["AppTitle"], message.Trim());
+        _state.AddNotifiedKeys(rows.Select(row => row.Key));
     }
 
     /// <summary>

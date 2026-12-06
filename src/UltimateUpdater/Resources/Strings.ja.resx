@@ -615,11 +615,17 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="TrayExit" xml:space="preserve">
     <value>終了</value>
   </data>
-  <data name="NotifyFound" xml:space="preserve">
-    <value>{0} 件の更新があります</value>
+  <data name="NotifyNewOne" xml:space="preserve">
+    <value>{0} {1} が利用可能です</value>
   </data>
-  <data name="NotifyFoundWithCritical" xml:space="preserve">
-    <value>{0} 件の更新があります（重要 {1} 件）</value>
+  <data name="NotifyNewOneCritical" xml:space="preserve">
+    <value>{0} {1} が利用可能です(重要)</value>
+  </data>
+  <data name="NotifyNewMany" xml:space="preserve">
+    <value>{0} {1} ほか{2}件</value>
+  </data>
+  <data name="NotifyNewManyWithCritical" xml:space="preserve">
+    <value>{0} {1} ほか{2}件(うち重要{3}件)</value>
   </data>
   <data name="SelfUpdateTitle" xml:space="preserve">
     <value>新しいバージョンが利用可能です</value>
@@ -795,12 +801,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="HeadlineCritical" xml:space="preserve">
     <value>重要 {0} 件</value>
-  </data>
-  <data name="NotifyFoundOne" xml:space="preserve">
-    <value>{0} 件の更新があります</value>
-  </data>
-  <data name="NotifyFoundOneWithCritical" xml:space="preserve">
-    <value>{0} 件の更新があります（重要 {1} 件）</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
     <value>このソースを確認できませんでした。詳細を開いて原因を確認してください。</value>
