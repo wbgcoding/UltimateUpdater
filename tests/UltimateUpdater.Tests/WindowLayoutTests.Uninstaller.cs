@@ -55,6 +55,7 @@ public partial class WindowLayoutTests
         var viewModel = new UninstallerViewModel(new StaticUninstallerBackend(listings), new LoggingService());
         viewModel.LoadAsync().GetAwaiter().GetResult();
         viewModel.HideUnavailable = false;
+        viewModel.ShowSystemEntries = true;
 
         return viewModel;
     }

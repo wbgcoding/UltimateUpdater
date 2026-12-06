@@ -3169,4 +3169,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Het rapport kon niet worden gekopieerd. Beschrijf het probleem in je eigen woorden in de melding.</value>
   </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>Systeemitems tonen ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>Systeemitems tonen</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{0} in {1} (verborgen)</value>
+  </data>
 </root>

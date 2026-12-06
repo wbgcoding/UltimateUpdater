@@ -46,6 +46,7 @@ public partial class UninstallerWindow
         menu.Items.Add(new Separator());
         AddSettingToggle(menu, nameof(UninstallerViewModel.HideUnavailableText), nameof(UninstallerViewModel.HideUnavailable));
         AddSettingToggle(menu, nameof(UninstallerViewModel.HideGamesText), nameof(UninstallerViewModel.HideGames));
+        AddSettingToggle(menu, nameof(UninstallerViewModel.ShowSystemEntriesText), nameof(UninstallerViewModel.ShowSystemEntries));
         menu.Items.Add(new Separator());
         menu.Items.Add(new MenuItem { Header = loc["UninstallerFilterClear"], Command = _viewModel.ClearFilterCommand });
         return menu;

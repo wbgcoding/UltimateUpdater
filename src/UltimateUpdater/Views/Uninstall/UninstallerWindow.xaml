@@ -600,7 +600,7 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <ui:Button Appearance="Secondary" Margin="4" Content="{Binding Header}"
+                                <ui:Button Appearance="Secondary" Margin="4" Content="{Binding OtherMatchText}"
                                            Command="{Binding DataContext.ShowSectionCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                            CommandParameter="{Binding}"/>
                             </DataTemplate>

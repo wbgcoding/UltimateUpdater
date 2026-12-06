@@ -3169,4 +3169,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>レポートをコピーできませんでした。Issue に問題をご自身の言葉で書いてください。</value>
   </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>システム項目を表示 ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>システム項目を表示</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{1}に{0}件 (非表示)</value>
+  </data>
 </root>

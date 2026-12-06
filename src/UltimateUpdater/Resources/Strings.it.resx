@@ -3169,4 +3169,13 @@ Continuare con privilegi di amministratore?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Impossibile copiare il rapporto. Descrivi il problema con parole tue nella segnalazione.</value>
   </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>Mostra voci di sistema ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>Mostra voci di sistema</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{0} in {1} (nascosto)</value>
+  </data>
 </root>

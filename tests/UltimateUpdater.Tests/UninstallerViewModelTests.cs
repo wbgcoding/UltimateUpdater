@@ -213,6 +213,7 @@ public partial class UninstallerViewModelTests
         var (vm, _) = await LoadedAsync(
             Listing("A"), Listing("Pkg", kind: UninstallEntryKind.Package), Listing("Drv", kind: UninstallEntryKind.Driver),
             Listing("Upd", kind: UninstallEntryKind.WindowsUpdate), Listing("Store", kind: UninstallEntryKind.StoreApp));
+        vm.ShowSystemEntries = true;
 
         Assert.Equal(4, vm.Sections.Count);
         Assert.Equal(["A", "Store"], vm.Sections[0].Rows.Select(row => row.Name).Order());
@@ -231,6 +232,7 @@ public partial class UninstallerViewModelTests
     public async Task Picking_a_tab_shows_its_rows_and_a_kind_with_no_entry_has_no_tab()
     {
         var (vm, _) = await LoadedAsync(Listing("A"), Listing("Drv", kind: UninstallEntryKind.Driver));
+        vm.ShowSystemEntries = true;
 
         Assert.False(vm.Sections[1].IsVisible);
         Assert.False(vm.Sections[3].IsVisible);
@@ -246,6 +248,7 @@ public partial class UninstallerViewModelTests
     public async Task Without_any_program_the_first_tab_with_entries_is_shown()
     {
         var (vm, _) = await LoadedAsync(Listing("Upd", kind: UninstallEntryKind.WindowsUpdate));
+        vm.ShowSystemEntries = true;
 
         Assert.Equal(UninstallSection.Updates, vm.ActiveSection.Kind);
         Assert.False(vm.ShowsEmptyText);

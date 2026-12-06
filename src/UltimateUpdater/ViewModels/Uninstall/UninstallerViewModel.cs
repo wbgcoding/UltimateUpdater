@@ -224,7 +224,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     public IReadOnlyList<UninstallSectionViewModel> OtherMatches =>
         _all.Count == 0 || ActiveSection.Rows.Count > 0
             ? []
-            : Sections.Where(section => !ReferenceEquals(section, ActiveSection) && section.HasRows).ToList();
+            : Sections.Where(section => !ReferenceEquals(section, ActiveSection) && (section.HasRows || section.HiddenMatchCount > 0)).ToList();
 
     public bool HasOtherMatches => OtherMatches.Count > 0;
 
@@ -241,8 +241,14 @@ public sealed partial class UninstallerViewModel : ObservableObject
     [RelayCommand]
     private void ShowSection(UninstallSectionViewModel? section)
     {
-        if (section is not null)
-            ActiveSection = section;
+        if (section is null)
+            return;
+
+        // A hidden system tab is offered by the search hint: the button turns the switch on, then goes there.
+        if (section.IsSystemSection && section.HiddenMatchCount > 0)
+            ShowSystemEntries = true;
+
+        ActiveSection = section;
     }
 
     /// <summary>The empty table's button when the filter hides every row of the tab.</summary>
@@ -490,8 +496,11 @@ public sealed partial class UninstallerViewModel : ObservableObject
     };
 
     private bool FilteredOut(UninstallRowViewModel row, DateOnly today) =>
-        row.State == UninstallRowState.Idle && !row.IsSelected
-        && ((HideUnavailable && !row.Selectable) || (HideGames && row.Entry.IsGame) || !Filter.Passes(row, today, SuggestedKeys));
+        row.State == UninstallRowState.Idle && !row.IsSelected && (IsSystemHidden(row) || HiddenByFilters(row, today));
+
+    /// <summary>The filters other than the system switch: unavailable, games and the filter menu's criteria.</summary>
+    private bool HiddenByFilters(UninstallRowViewModel row, DateOnly today) =>
+        (HideUnavailable && !row.Selectable) || (HideGames && row.Entry.IsGame) || !Filter.Passes(row, today, SuggestedKeys);
 
     /// <summary>A game that only the games filter keeps out: showing games would bring it back.</summary>
     private bool IsHiddenByGamesFilterOnly(UninstallRowViewModel row) =>
@@ -509,8 +518,10 @@ public sealed partial class UninstallerViewModel : ObservableObject
 
         foreach (var section in Sections)
         {
+            section.SetSystemVisible(Filter.ShowSystemEntries);
             section.SetTotalCount(_all.Count(row => SectionOf(row) == section.Kind));
             section.Replace(Sort(visible.Where(row => SectionOf(row) == section.Kind)));
+            section.SetHiddenMatchCount(CountHiddenSystemMatches(section, matching, query, today));
         }
 
         CountUnavailable();
@@ -553,6 +564,8 @@ public sealed partial class UninstallerViewModel : ObservableObject
         OnPropertyChanged(nameof(HiddenUnavailableCount));
         OnPropertyChanged(nameof(HideUnavailableText));
         OnPropertyChanged(nameof(HideGamesText));
+        OnPropertyChanged(nameof(ShowSystemEntries));
+        OnPropertyChanged(nameof(ShowSystemEntriesText));
         OnPropertyChanged(nameof(HeaderCheckState));
         OnPropertyChanged(nameof(CanUseHeaderCheck));
         OnPropertyChanged(nameof(ShowsSuggestions));

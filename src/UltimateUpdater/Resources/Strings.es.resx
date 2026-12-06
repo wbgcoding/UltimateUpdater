@@ -3169,4 +3169,13 @@ Esto no se puede deshacer.</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>No se pudo copiar el informe. Describe el problema con tus propias palabras en la incidencia.</value>
   </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>Mostrar entradas del sistema ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>Mostrar entradas del sistema</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{0} en {1} (oculto)</value>
+  </data>
 </root>

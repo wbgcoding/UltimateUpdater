@@ -41,6 +41,7 @@ public class UninstallUpdatesViewModelTests
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(
             [UninstallerViewModelTests.Listing("Alpha"), .. UpdateListings()]);
         vm.HideUnavailable = false;   // one of the two cannot be removed; the filter would hide it
+        vm.ShowSystemEntries = true;  // the updates tab is a system tab
         var section = UpdatesOf(vm);
 
         Assert.Equal(1, backend.ListCalls);

@@ -3169,4 +3169,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Der Bericht konnte nicht kopiert werden. Beschreibe das Problem in der Meldung mit eigenen Worten.</value>
   </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>Systemeinträge zeigen ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>Systemeinträge zeigen</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{0} in {1} (ausgeblendet)</value>
+  </data>
 </root>

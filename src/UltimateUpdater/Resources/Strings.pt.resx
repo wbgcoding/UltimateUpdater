@@ -3169,4 +3169,13 @@ Continuar com direitos de administrador?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Não foi possível copiar o relatório. Descreva o problema com suas próprias palavras na ocorrência.</value>
   </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>Mostrar entradas do sistema ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>Mostrar entradas do sistema</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{0} em {1} (oculto)</value>
+  </data>
 </root>

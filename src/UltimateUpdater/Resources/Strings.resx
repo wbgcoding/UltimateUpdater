@@ -3169,4 +3169,13 @@ Continue with admin rights?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Could not copy the report. Describe the problem in the issue in your own words.</value>
   </data>
+  <data name="UninstallerShowSystemEntries" xml:space="preserve">
+    <value>Show system entries ({0})</value>
+  </data>
+  <data name="UninstallerShowSystemEntriesOn" xml:space="preserve">
+    <value>Show system entries</value>
+  </data>
+  <data name="UninstallerSectionHiddenMatches" xml:space="preserve">
+    <value>{0} in {1} (hidden)</value>
+  </data>
 </root>

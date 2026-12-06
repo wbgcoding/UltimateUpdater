@@ -111,6 +111,7 @@ internal sealed class ReviewSession : IDisposable
         var viewModel = new UninstallerViewModel(new ReviewUninstallerBackend(listings), Logging) { UsageReader = usageReader };
         viewModel.HideUnavailable = !showUnavailable;
         viewModel.HideGames = hideGames;
+        viewModel.ShowSystemEntries = tab is UninstallSection.Drivers or UninstallSection.Updates;
         ReviewPump.Wait(viewModel.LoadAsync());
         ReviewPump.Wait(viewModel.SuggestionsReady);
         if (viewModel.Sections.FirstOrDefault(section => section.Kind == tab && section.IsVisible) is { } picked)
