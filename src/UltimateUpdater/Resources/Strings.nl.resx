@@ -618,6 +618,24 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="TrayBackgroundRun" xml:space="preserve">
     <value>Ultimate Updater: geplande run</value>
   </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>Achtergrondservice instellen</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>Geplande updates en opschoningen lopen via een kleine Windows-service, ook als Ultimate Updater gesloten is. Windows vraagt eenmalig om beheerdersrechten om hem in te stellen. Hij geldt voor alle accounts op deze pc. Je kunt hem op elk moment uitzetten via Instellingen &gt; Automatisering.</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>Instellen</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>Nu niet</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>De achtergrondservice kon niet worden ingesteld. Geplande runs gebruiken in plaats daarvan de Windows-taakplanner.</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>De achtergrondservice kon niet worden verwijderd. Hij blijft aan.</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} is beschikbaar</value>
   </data>

@@ -618,6 +618,24 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="TrayBackgroundRun" xml:space="preserve">
     <value>Ultimate Updater: scheduled run</value>
   </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>Set up background service</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>Scheduled updates and cleanups run through a small Windows service, also when Ultimate Updater is closed. Windows asks once for admin rights to set it up. It applies to every account on this PC. You can turn it off any time in Settings &gt; Automation.</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>Set up</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>The background service could not be set up. Scheduled runs use the Windows Task Scheduler instead.</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>The background service could not be removed. It stays on.</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} is available</value>
   </data>

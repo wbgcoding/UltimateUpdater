@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Threading;
 using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Automation;
+using UltimateUpdater.Services.BackgroundService;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Sources;
 
@@ -24,6 +25,7 @@ public partial class App : Application
     private TrayIconService? _tray;
     private AutomationScheduler? _scheduler;
     private AutomationTaskSync? _taskSync;
+    private ServiceSetup? _serviceSetup;
     private ElevatedHost? _elevated;
     private BusySignal? _busySignal;
     private ExitRequestListener? _exitRequests;
@@ -459,8 +461,12 @@ public partial class App : Application
 
         var sync = _taskSync = new AutomationTaskSync(
             new TaskSchedulerClient(logging), () => settings.Current.Automation, () => settings.Current.StartupManager,
-            () => false, logging);
+            () => ServiceAvailability.Current(settings.Current.Automation).Route == BackgroundRoute.Service, logging);
         settings.SaveRequested += sync.RequestSync;
+
+        // The service is set up (after a question) once a plan needs it, and the task sync follows its outcome.
+        var serviceSetup = _serviceSetup = new ServiceSetup(settings, _elevated, logging, sync.RequestSync);
+        settings.SaveRequested += () => _ = Background.Run(serviceSetup.EvaluateAsync(), logging, "background service setup");
         settings.WasReset += () => _ = Background.Run(sync.RemoveAllAsync(), logging, "background task removal");
         _ = Background.Run(sync.SyncAsync(), logging, "background task sync");
     }

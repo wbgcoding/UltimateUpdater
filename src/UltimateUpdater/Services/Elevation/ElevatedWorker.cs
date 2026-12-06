@@ -92,7 +92,7 @@ public static partial class ElevatedWorker
     /// </summary>
     internal static bool IsRecognizedKind(string kind) =>
         kind is "install" or "uninstall-program" or "uninstall-restore" or "cleanup" or "cleanup-repair" or "cleanup-diskcleanup"
-            or "cleanup-defrag" or "cleanup-registry" or "control";
+            or "cleanup-defrag" or "cleanup-registry" or "control" || BackgroundService.ServiceWorker.IsServiceKind(kind);
 
     private static readonly ConcurrentDictionary<string, JobControl> Active = new();
 
@@ -414,6 +414,8 @@ public static partial class ElevatedWorker
                     job.Payload, writer, job.Id, logging, control.Cancellation.Token, stopWhenIdle: control.StopWhenIdle.Token);
             else if (job.Kind == "uninstall-restore")
                 await QuarantineRestoreWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
+            else if (BackgroundService.ServiceWorker.IsServiceKind(job.Kind))
+                await BackgroundService.ServiceWorker.RunJobAsync(job.Kind, job.Payload, writer, job.Id, logging);
             else
                 await RunCleanupAsync(job, writer, logging, control);
         }

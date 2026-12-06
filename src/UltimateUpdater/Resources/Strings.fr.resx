@@ -618,6 +618,24 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="TrayBackgroundRun" xml:space="preserve">
     <value>Ultimate Updater : exécution planifiée</value>
   </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>Configurer le service en arrière-plan</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>Les mises à jour et nettoyages planifiés passent par un petit service Windows, même quand Ultimate Updater est fermé. Windows demande une fois les droits d'administrateur pour le configurer. Il s'applique à tous les comptes de ce PC. Vous pouvez le désactiver à tout moment dans Paramètres &gt; Automatisation.</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>Configurer</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>Pas maintenant</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>Le service en arrière-plan n'a pas pu être configuré. Les exécutions planifiées utilisent à la place le Planificateur de tâches Windows.</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>Le service en arrière-plan n'a pas pu être supprimé. Il reste activé.</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} est disponible</value>
   </data>
