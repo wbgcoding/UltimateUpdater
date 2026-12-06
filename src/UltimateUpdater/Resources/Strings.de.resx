@@ -3127,6 +3127,36 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Diagnose speichern</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>Diagnose speichern</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>Das ist alles, was die Datei enthält. Sie bleibt auf deinem PC, bis du sie selbst verschickst. Dein Benutzername ist in jedem Pfad ersetzt.</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>Quellen</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>Als ZIP speichern</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Gespeichert: {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>Die Datei konnte nicht gespeichert werden: {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Hilfe (F1)</value>
   </data>

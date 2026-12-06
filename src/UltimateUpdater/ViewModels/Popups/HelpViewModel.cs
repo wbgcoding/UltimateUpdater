@@ -90,8 +90,8 @@ public sealed partial class HelpViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool reportCopyFailed;
 
-    /// <summary>The "save diagnostics" button: shown once the diagnostics file exists.</summary>
-    public bool SaveDiagnosticsAvailable => false;
+    /// <summary>The "save diagnostics" button.</summary>
+    public bool SaveDiagnosticsAvailable => true;
 
     /// <summary>Every shortcut section, the asking window's first.</summary>
     public ObservableCollection<HelpShortcutSectionViewModel> ShortcutSections { get; } = [];
@@ -109,6 +109,14 @@ public sealed partial class HelpViewModel : ObservableObject, IDisposable
         var outcome = ProblemReport.Report(ClipboardWriter, UrlOpener ?? (url => UriLauncher.LaunchDetached(url, _logging)));
         ReportCopied = outcome == ProblemReportOutcome.Copied;
         ReportCopyFailed = outcome == ProblemReportOutcome.CopyFailed;
+    }
+
+    /// <summary>Opens the diagnostics preview owned by <paramref name="owner"/>, this window; nothing is written until the user saves there.</summary>
+    [RelayCommand]
+    private void SaveDiagnostics(System.Windows.Window? owner)
+    {
+        if (owner is not null)
+            _ = Background.Run(DiagnosticsPreviewWindow.ShowForAsync(owner, _logging), _logging, "diagnostics preview");
     }
 
     [RelayCommand]

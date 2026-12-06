@@ -3127,6 +3127,36 @@ Continuați cu drepturi de administrator?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Salvează diagnosticul</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>Salvează diagnosticul</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>Acesta este tot ce va conține fișierul. Rămâne pe PC-ul tău până îl trimiți tu însuți. Numele tău de utilizator este înlocuit în fiecare cale.</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>Surse</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>Setări</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>Jurnal</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>Salvează ca zip</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Salvat: {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>Deschide folderul</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>Fișierul nu a putut fi salvat: {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Ajutor (F1)</value>
   </data>

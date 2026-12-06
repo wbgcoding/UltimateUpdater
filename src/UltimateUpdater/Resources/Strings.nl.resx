@@ -3127,6 +3127,36 @@ Doorgaan met beheerdersrechten?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Diagnose opslaan</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>Diagnose opslaan</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>Dit is alles wat het bestand bevat. Het blijft op je pc totdat je het zelf verstuurt. Je gebruikersnaam is in elk pad vervangen.</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>Systeem</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>Bronnen</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>Logboek</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>Opslaan als zip</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Opgeslagen: {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>Map openen</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>Het bestand kon niet worden opgeslagen: {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Help (F1)</value>
   </data>

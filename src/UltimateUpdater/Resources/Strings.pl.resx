@@ -3127,6 +3127,36 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Zapisz diagnostykę</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>Zapisz diagnostykę</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>To wszystko, co zawiera plik. Zostaje na Twoim komputerze, dopóki sam go nie wyślesz. Twoja nazwa użytkownika jest zastąpiona w każdej ścieżce.</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>Źródła</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>Dziennik</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>Zapisz jako zip</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Zapisano: {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>Otwórz folder</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>Nie można zapisać pliku: {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Pomoc (F1)</value>
   </data>

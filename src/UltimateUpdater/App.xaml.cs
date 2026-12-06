@@ -289,6 +289,7 @@ public partial class App : Application
         var iconCache = new IconCacheService(logging);
         var history = new HistoryService(logging);
         ProblemReport.Configure(settings, history, logging);
+        DiagnosticsBundle.Configure(settings, logging);
 
         // Fire-and-forget off the UI thread; HistoryService's own lock serialises it against a concurrent Append.
         _ = Background.Run(

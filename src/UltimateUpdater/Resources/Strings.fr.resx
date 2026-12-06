@@ -3127,6 +3127,36 @@ Continuer avec les droits administrateur ?</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>Enregistrer le diagnostic</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>Enregistrer le diagnostic</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>Voici tout ce que contiendra le fichier. Il reste sur votre PC jusqu'à ce que vous l'envoyiez vous-même. Votre nom d'utilisateur est remplacé dans chaque chemin.</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>Système</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>Journal</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>Enregistrer en zip</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>Enregistré : {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>Le fichier n'a pas pu être enregistré : {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>Aide (F1)</value>
   </data>

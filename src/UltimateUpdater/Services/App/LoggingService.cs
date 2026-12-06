@@ -175,6 +175,38 @@ public sealed class LoggingService
     }
 
     /// <summary>
+    /// The newest <paramref name="maxLines"/> lines of today's log and the <paramref name="days"/> - 1 days before it
+    /// (rolled-over archives included), oldest first, each led by its date. Pending lines are written out first. The
+    /// lines are returned as written (NOT redacted again here; the diagnostics bundle redacts). Read-only; a missing
+    /// or unreadable file is skipped.
+    /// </summary>
+    public IReadOnlyList<string> ReadRecentLines(int maxLines, int days = 2)
+    {
+        if (_sink is not null || maxLines <= 0)
+            return [];
+
+        Flush();
+
+        var window = new Queue<string>();
+        var today = DateTime.Now.Date;
+        for (var day = today.AddDays(1 - days); day <= today; day = day.AddDays(1))
+        {
+            var prefix = day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            foreach (var line in ReadDayLines(day))
+            {
+                if (line.Length == 0)
+                    continue;
+
+                window.Enqueue($"{prefix} {line}");
+                if (window.Count > maxLines)
+                    window.Dequeue();
+            }
+        }
+
+        return [.. window];
+    }
+
+    /// <summary>
     /// Every line written on <paramref name="day"/>, oldest first: the archives that day's file was rotated
     /// into (a size rollover, or the daily sweep that zips every earlier day), then the plain file itself.
     /// </summary>

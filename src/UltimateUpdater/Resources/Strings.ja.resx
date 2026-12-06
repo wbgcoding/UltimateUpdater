@@ -3127,6 +3127,36 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="HelpSaveDiagnostics" xml:space="preserve">
     <value>診断情報を保存</value>
   </data>
+  <data name="DiagnosticsTitle" xml:space="preserve">
+    <value>診断情報を保存</value>
+  </data>
+  <data name="DiagnosticsIntro" xml:space="preserve">
+    <value>ファイルに含まれる内容はこれがすべてです。ご自身で送信するまで、ファイルはこの PC から出ません。すべてのパスでユーザー名は置き換えられます。</value>
+  </data>
+  <data name="DiagnosticsPartSystem" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="DiagnosticsPartSources" xml:space="preserve">
+    <value>ソース</value>
+  </data>
+  <data name="DiagnosticsPartSettings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="DiagnosticsPartLog" xml:space="preserve">
+    <value>ログ</value>
+  </data>
+  <data name="DiagnosticsSave" xml:space="preserve">
+    <value>ZIP として保存</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>保存しました: {0}</value>
+  </data>
+  <data name="DiagnosticsOpenFolder" xml:space="preserve">
+    <value>フォルダーを開く</value>
+  </data>
+  <data name="DiagnosticsSaveFailed" xml:space="preserve">
+    <value>ファイルを保存できませんでした: {0}</value>
+  </data>
   <data name="HelpButtonTooltip" xml:space="preserve">
     <value>ヘルプ (F1)</value>
   </data>
