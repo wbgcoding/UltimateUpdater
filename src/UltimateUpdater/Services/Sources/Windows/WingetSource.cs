@@ -1,6 +1,7 @@
 using System.IO;
 using System.Runtime.CompilerServices;
 using UltimateUpdater.Models;
+using UltimateUpdater.Services.Elevation;
 
 namespace UltimateUpdater.Services.Sources.Windows;
 
@@ -886,9 +887,20 @@ public sealed class WingetSource : IUpdateSource, IFreshInstallSource, IScanNote
         "--interactive",
     ];
 
-    /// <summary>Returns null when the module path is unusable, so the caller can fall back.</summary>
-    private async Task<IReadOnlyList<WingetUpgradeEntry>?> ScanViaModuleAsync(CancellationToken cancellationToken)
+    /// <summary>Test seam for <see cref="ElevationService.IsElevatedWorkerProcess"/>, which is fixed per process.</summary>
+    internal bool RunsInElevatedWorker { get; init; } = ElevationService.IsElevatedWorkerProcess;
+
+    /// <summary>
+    /// Returns null when the module path is unusable, so the caller can fall back. Never used in the elevated worker:
+    /// Windows PowerShell appends the user's own module folder to its module path and would import
+    /// Microsoft.WinGet.Client from there with administrator rights (the service-started worker has no consent
+    /// prompt in front of it), so the worker reads winget through its verified CLI only.
+    /// </summary>
+    internal async Task<IReadOnlyList<WingetUpgradeEntry>?> ScanViaModuleAsync(CancellationToken cancellationToken)
     {
+        if (RunsInElevatedWorker)
+            return null;
+
         // Windows PowerShell writes to a redirected pipe in the OEM code page, which would garble any
         // non-ASCII package name before it reaches the UTF-8 reader.
         const string script =
