@@ -6,7 +6,7 @@ namespace UltimateUpdater.Tests;
 /// Guards the parts of the Inno script that no build error would ever catch, such as the autostart
 /// value, which must stay written by the app, not by Setup.
 /// </summary>
-public class InstallerScriptTests
+public partial class InstallerScriptTests
 {
     private static string Script()
     {

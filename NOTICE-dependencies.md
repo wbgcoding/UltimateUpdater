@@ -32,3 +32,8 @@ re-licenses a package.
 
 Brand marks shown in the update table are a separate matter, covered by
 [`NOTICE-brand-icons.md`](NOTICE-brand-icons.md).
+
+## Inno Setup translations
+
+- Romanian translation by Alexandru Bogdan Munteanu from the [Inno Setup unofficial translations page](https://jrsoftware.org/files/istrans/).
+- Simplified Chinese translation maintained by Zhenghan Yang (Kira) in the [Inno Setup Chinese Simplified Translation repository](https://github.com/kira-96/Inno-Setup-Chinese-Simplified-Translation).

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using UltimateUpdater.Services.Sources;
@@ -904,14 +905,18 @@ public sealed partial class SelfUpdateService
     /// </summary>
     private const string PortableAssetName = "UltimateUpdater.exe";
 
-    internal ReleaseAsset? SelectAssetForThisMachine(ReleaseInfo release)
+    // Both architectures use the same installer. An ARM64 portable copy accepts no download because
+    // the only portable release file is x64 and would replace the ARM64 executable.
+    internal ReleaseAsset? SelectAssetForThisMachine(ReleaseInfo release, Architecture? architecture = null)
     {
-        // Installed builds take the installer, portable builds the fixed-name portable exe. ONE installer
-        // carries both architectures and picks at install time, so its name has no architecture in it. The
-        // portable download is x64-only; an ARM64 machine running a portable copy is not a supported shape,
-        // ARM64 users take the installer. The names are tried in order, so the current name wins and the
-        // old one is only a fallback for a release that carries nothing else.
-        foreach (var name in AcceptedAssetNames(_isInstalled(), release.Version))
+        var names = AcceptedAssetNames(_isInstalled(), release.Version, architecture);
+        if (names.Count == 0)
+        {
+            _logging.EventFailed(ActivityLog.SelfUpdate, "check: portable copy on ARM64, no matching download; use the setup");
+            return null;
+        }
+
+        foreach (var name in names)
         {
             var asset = release.Assets.FirstOrDefault(a => string.Equals(a.Name, name, StringComparison.Ordinal));
             if (asset is not null)
@@ -931,10 +936,15 @@ public sealed partial class SelfUpdateService
     /// byte-identical copy under that name for the installed copies that look for it; the exact name is
     /// still required, never a pattern.
     /// </summary>
-    internal static IReadOnlyList<string> AcceptedAssetNames(bool installed, string version) =>
-        installed
-            ? [ExpectedAssetName(true, version), $"Setup-UltimateUpdater-{version}.exe"]
+    internal static IReadOnlyList<string> AcceptedAssetNames(bool installed, string version, Architecture? architecture = null)
+    {
+        if (installed)
+            return [ExpectedAssetName(true, version), $"Setup-UltimateUpdater-{version}.exe"];
+
+        return (architecture ?? RuntimeInformation.ProcessArchitecture) == Architecture.Arm64
+            ? []
             : [PortableAssetName];
+    }
 
     private static string ChooseUrl(ReleaseAsset asset) =>
         string.IsNullOrEmpty(asset.DownloadUrl) ? asset.ApiUrl : asset.DownloadUrl;
