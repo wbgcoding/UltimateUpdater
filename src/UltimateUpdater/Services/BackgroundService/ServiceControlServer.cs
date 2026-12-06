@@ -124,12 +124,17 @@ internal sealed class ServiceControlServer : IDisposable
             }
             catch (IOException)
             {
-                // a client that left before it was accepted; the same instance can wait again after a disconnect
+                // A client that left before it was accepted. The next instance is made BEFORE the broken one is closed:
+                // with no instance alive for a moment, another process could create the name and be served as the
+                // service. When no instance can be made, the loop stops (and says so) instead of waiting on a dead one.
+                var again = CreateInstance(first: false);
                 pipe.Dispose();
                 _serving.Release();
-                var again = CreateInstance(first: false);
                 if (again is null)
+                {
+                    _log.Error("The control pipe stopped accepting clients.");
                     return;
+                }
 
                 pipe = again;
                 continue;
