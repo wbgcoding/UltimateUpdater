@@ -1,0 +1,241 @@
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Windows.Data;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using UltimateUpdater.Services.Cleanup;
+
+namespace UltimateUpdater.ViewModels.Cleanup;
+
+// The elevated half of a cleanup run: targets handed to the admin worker, its restore point and job kinds.
+public partial class CleanupViewModel
+{
+    /// <summary>One target through the elevated helper. Returns null when the session broke, so the caller can fall back to a local pass.</summary>
+    private async Task<CleanupOutcome?> CleanElevatedAsync(
+        CleanupItemViewModel item, IProgress<CleanupProgress> progress, CancellationToken cancellationToken)
+    {
+        // Once "result" arrives for this target, later "progress" messages are ignored: progress callbacks run on pool threads, so a late one could move a finished figure back. ApplySingleTargetMessage carries the rule and is directly testable.
+        var state = SingleTargetCleanupState.Initial;
+
+        // Kept for as long as this target runs, so Pause and Stop can reach the elevated half of it.
+        var handle = new ElevatedJobHandle();
+        _cleanJobs.Add(handle);
+
+        // A run that was already held before this target started has to hold this one too.
+        if (IsPaused)
+            _ = handle.PauseAsync();
+
+        try
+        {
+            var completed = await RunElevatedAsync(
+                "clean",
+                [item],
+                message =>
+                {
+                    var (nextState, progressToApply) = ApplySingleTargetMessage(state, message);
+                    state = nextState;
+
+                    if (progressToApply is { } applied)
+                        progress.Report(applied);
+                },
+                cancellationToken,
+                handle);
+
+            return completed ? state.Outcome : null;
+        }
+        finally
+        {
+            // Out of the list as soon as this target is done, so a later Pause does not talk to a finished job.
+            _cleanJobs.Remove(handle);
+        }
+    }
+
+    /// <summary>One target's small state machine: "progress" updates the ring until "result" arrives, after which further "progress" is dropped. The handler serves one target at a time, so a plain sequence of calls reproduces the race without an elevated worker.</summary>
+    internal static (SingleTargetCleanupState State, CleanupProgress? ProgressToApply) ApplySingleTargetMessage(
+        SingleTargetCleanupState state, CleanupWorkerMessage message)
+    {
+        if (message.Type == "result")
+        {
+            var outcome = new CleanupOutcome(
+                message.Freed, message.Files, message.Skipped, message.SkippedBytes,
+                WasStopped: message.Stopped, DriverBackupFolderName: message.DriverBackupFolderName,
+                TimedOut: message.TimedOut, ProtectedFiles: message.ProtectedFiles, ProtectedBytes: message.ProtectedBytes,
+                RepairResult: message.RepairResult, Failed: message.Failed, ExitCode: message.ExitCode);
+            return (state with { Finished = true, Outcome = outcome }, null);
+        }
+
+        if (message.Type == "progress" && !state.Finished)
+            return (state, new CleanupProgress(message.Current ?? string.Empty, message.Percent, message.Freed));
+
+        return (state, null);
+    }
+
+    internal readonly record struct SingleTargetCleanupState(bool Finished, CleanupOutcome? Outcome)
+    {
+        public static readonly SingleTargetCleanupState Initial = new(false, null);
+    }
+
+    /// <summary>One command to the shared elevated helper, replies decoded into cleanup messages. The helper belongs to the app, never shut down from here.</summary>
+    private async Task<bool> RunElevatedAsync(
+        string command,
+        IReadOnlyList<CleanupItemViewModel> targets,
+        Action<CleanupWorkerMessage> onMessage,
+        CancellationToken cancellationToken,
+        ElevatedJobHandle? handle = null,
+        bool forceRestorePoint = false,
+        bool allowStart = true,
+        bool backgroundPriority = false)
+    {
+        if (_elevated is null)
+            return false;
+
+        var payload = new CleanupCommand
+        {
+            Command = command,
+            TargetIds = targets.Select(i => i.Target.Id).ToList(),
+            Language = LocalizationService.Instance.CurrentLanguage,
+            CreateRestorePoint = forceRestorePoint,
+            BackgroundPriority = command == "scan" && backgroundPriority,
+            RegistryBackupFolder = _settings.Current.RegistryCleanup.BackupFolder,
+            RegistryBackupRetentionCount = _settings.Current.RegistryCleanup.RetentionCount,
+            // A "clean" command targets one item at a time; a scan needs no selection.
+            SelectedLeftoverPaths = command == "clean" && targets is [{ Target.Kind: CleanupKind.LeftoverInstalls } only]
+                ? SelectionFor(only).LeftoverPaths.ToList()
+                : [],
+            RegistryFindings = command == "clean" && targets is [{ Target.Kind: CleanupKind.RegistryCleanup } onlyRegistry]
+                ? SelectionFor(onlyRegistry).RegistryFindings.Select(f => new RegistryFindingDto
+                {
+                    Category = f.Category,
+                    KeyPath = f.KeyPath,
+                    ValueName = f.ValueName,
+                    DisplayName = f.DisplayName,
+                    BrokenTarget = f.BrokenTarget,
+                }).ToList()
+                : [],
+            // Not kind-restricted: a detail list can exist on a Directories, AppCacheSweep or RegistryCleanup row, so a single-item "clean" carries that row's deselections.
+            ExcludedEntryPaths = command == "clean" && targets is [{ } onlyItem]
+                ? SelectionFor(onlyItem).ExcludedPaths.ToList()
+                : [],
+            ConfirmedEntryPaths = command == "clean" && targets is [{ Target.Kind: CleanupKind.RecycleBin } onlyBin]
+                ? SelectionFor(onlyBin).ConfirmedEntryPaths?.ToList()
+                : null,
+            SelectedDriverDeviceInstanceIds = command == "clean" && targets is [{ Target.Kind: CleanupKind.DriverCleanup } onlyDriver]
+                ? SelectionFor(onlyDriver).DriverDeviceInstanceIds.ToList()
+                : [],
+            SelectedDriverPackageNames = command == "clean" && targets is [{ Target.Kind: CleanupKind.DriverCleanup } onlyDriverPkg]
+                ? SelectionFor(onlyDriverPkg).DriverPackageNames.ToList()
+                : [],
+            SelectedPythonVersionPaths = command == "clean" && targets is [{ Target.Kind: CleanupKind.OldPythonVersions } onlyPython]
+                ? SelectionFor(onlyPython).PythonVersionPaths.ToList()
+                : [],
+            CallerTempPaths = CleanupCatalog.OwnTempPaths().ToList(),
+            CallerProfilePath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+            CallerProtectedFolders = CleanupSafety.ResolveOwnFolders().Protected.ToList(),
+            CallerUserDataFolders = CleanupSafety.ResolveOwnFolders().UserData.ToList(),
+            CallerSid = RecycleBinScanner.TryGetOwnSid(),
+            CallerPythonOnPath = targets.Any(t => t.Target.Kind == CleanupKind.OldPythonVersions)
+                ? new[] { "python", "pip" }.Select(ProcessRunner.Resolve).OfType<string>().ToList()
+                : [],
+        };
+
+        // "cleanup" for a scan and for file-deletion "clean"; "cleanup-repair", "cleanup-diskcleanup", "cleanup-defrag" and "cleanup-registry" only for a single-target "clean" of that kind, so each gets its own lane in the elevated worker.
+        var jobKind = command == "clean" && targets is [{ } onlyTarget]
+            ? ElevatedJobKindFor(onlyTarget.Target.Kind)
+            : "cleanup";
+
+        return await _elevated.RunAsync(jobKind, payload, line =>
+        {
+            CleanupWorkerMessage? message;
+            try
+            {
+                message = System.Text.Json.JsonSerializer.Deserialize<CleanupWorkerMessage>(
+                    line, WorkerJson);
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                return true;    // a malformed line is ignored, never fatal
+            }
+
+            if (message is null)
+                return true;
+
+            if (message.Type == "done")
+                return false;
+
+            if (message.Type == "log")
+            {
+                _logging.Info($"cleanup worker: {message.Text}");
+                return true;
+            }
+
+            if (message.Type == "restorePointCreated")
+            {
+                RestorePointThrottle.TryWriteCreated(_logging, message.RestorePointCreatedAt ?? DateTimeOffset.UtcNow);
+                return true;
+            }
+
+            // Onto the UI thread, synchronously: the "result" message assigns the outcome the caller reads after RunAsync returns. The UI thread awaits a TCS, so Invoke cannot deadlock.
+            if (_dispatcher.CheckAccess())
+                onMessage(message);
+            else
+                _dispatcher.Invoke(() => onMessage(message));
+
+            return true;
+        },
+        cancellationToken,
+        // Measuring only reads, so "scan" and "analyze" run alongside other work; treating them as exclusive would queue silently behind a cleanup and look like a hang. Cleaning takes the exclusive slot.
+        exclusive: command is not ("scan" or "analyze"),
+        handle,
+        allowStart);
+    }
+
+    /// <summary>Whether this run as a whole warrants a restore point, checked once before any lane starts against the 24-hour throttle shared with the install page's toggle.</summary>
+    private bool NeedsRestorePointForRun(IReadOnlyList<CleanupItemViewModel> selected, bool elevationRefused)
+    {
+        // Only a row with something to change asks: otherwise a no-op run would use up the 24-hour allowance, maybe with a UAC prompt and a minute's wait.
+        var wantsRestorePoint = _settings.Current.Install.CreateRestorePoint
+            && selected.Any(i => i.Target.Kind switch
+            {
+                CleanupKind.SystemRepair => true,
+                CleanupKind.RegistryCleanup => SelectionFor(i).RegistryFindings.Count > 0,
+                CleanupKind.DriverCleanup => SelectionFor(i).DriverDeviceInstanceIds.Count > 0
+                    || SelectionFor(i).DriverPackageNames.Count > 0,
+                CleanupKind.OldPythonVersions => SelectionFor(i).PythonVersionPaths.Count > 0,
+                _ => false,
+            });
+        // A restore point needs administrator rights; asking again would raise the UAC prompt the user just declined.
+        if (wantsRestorePoint && elevationRefused)
+        {
+            _logging.Info("Restore point skipped: administrator rights were declined for this run.");
+            return false;
+        }
+
+        var shouldCreate = wantsRestorePoint
+            && RestorePointThrottle.ShouldCreate(RestorePointThrottle.TryReadLastCreated(_logging), DateTimeOffset.UtcNow);
+        if (wantsRestorePoint && !shouldCreate)
+            _logging.Info("Restore point skipped: one was already created within the last 24 hours.");
+
+        return shouldCreate;
+    }
+
+    /// <summary>Test seam: replaces the real elevated call with a fake awaitable.</summary>
+    internal Func<CancellationToken, Task<bool>>? CreateRestorePointOverride { get; set; }
+
+    /// <summary>Its own tiny elevated job (an empty "clean" command with <see cref="CleanupCommand.CreateRestorePoint"/> forced true), so it runs beside every lane. It uses the plain "cleanup" job kind, the same lane the file targets use, which gives the ordering the file lane needs.</summary>
+    private Task<bool> CreateRestorePointAsync(CancellationToken cancellationToken) =>
+        CreateRestorePointOverride?.Invoke(cancellationToken)
+        ?? RunElevatedAsync("clean", [], _ => { }, cancellationToken, forceRestorePoint: true);
+
+    private static readonly System.Text.Json.JsonSerializerOptions WorkerJson =
+        new() { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase };
+
+    /// <summary>The elevated job kind a single "clean" target's kind maps to; pure so it is directly testable. Repair, DiskCleanup, Defragmentation and RegistryCleanup get their own lane; every other kind shares "cleanup", which lets file targets run together. Registry cleanup has its own kind so it neither serialises against the file lane nor blocks installs in <see cref="ElevatedWorker"/>.</summary>
+    internal static string ElevatedJobKindFor(CleanupKind kind) => kind switch
+    {
+        CleanupKind.SystemRepair => "cleanup-repair",
+        CleanupKind.DiskCleanup => "cleanup-diskcleanup",
+        CleanupKind.Defragmentation => "cleanup-defrag",
+        CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions => "cleanup-registry",
+        _ => "cleanup",
+    };
+}
