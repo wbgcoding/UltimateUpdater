@@ -57,6 +57,8 @@ public class HardwiredTextTests
         "CleanupWindow.xaml: Text=\"…\"",
         // The middle dot between a row's publisher, source and version, a separator glyph read the same in every locale.
         "UninstallerWindow.xaml: Text=\"&#183;\"",
+        // The bullet in front of each help list item, a glyph read the same in every locale.
+        "HelpWindow.xaml: Text=\"&#x2022;\"",
     ];
 
     [Fact]

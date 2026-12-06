@@ -605,11 +605,22 @@ public class RebootDialogTests
                     rebootDialogs++;
                     return false;
                 };
+                // A program of a mock row can really be open on the test machine (git.exe while builds run):
+                // "try anyway" keeps the run independent of the host, and no pre-flight window ever shows.
+                viewModel.InstallPreflightOverride = preflight =>
+                {
+                    if (!preflight.HasBlockers)
+                        return true;
+                    preflight.StartTryingAnywayCommand.Execute(null);
+                    return preflight.Started;
+                };
 
                 Pump(viewModel.ScanCommand.ExecuteAsync(null));
                 Assert.NotEmpty(viewModel.Updates);
+                // Git's row ends Cancelled whenever a Git shell runs on the test machine (those are never closed),
+                // which would make every after-run outcome depend on the host.
                 foreach (var row in viewModel.Updates)
-                    row.IsSelected = true;
+                    row.IsSelected = row.Name != "Git";
 
                 viewModel.AfterRunAction = choice;
                 viewModel.InstallSelectedCommand.Execute(null);
@@ -652,7 +663,8 @@ public class RebootDialogTests
 
         Assert.All(viewModel.Updates, r => Assert.False(r.NeedsReboot));
         Assert.Empty(prompts);
-        Assert.False(viewModel.HasAfterRunNote);
+        Assert.False(viewModel.HasAfterRunNote,
+            string.Join(", ", viewModel.Updates.Select(r => $"{r.Name}: {r.InstallState}")));
     }
 
     [Fact]

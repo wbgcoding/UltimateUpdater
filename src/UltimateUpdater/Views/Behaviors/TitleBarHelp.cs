@@ -47,8 +47,18 @@ public static class TitleBarHelp
         bar.Loaded += (_, _) => Label(bar);
         bar.Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => Label(bar));
 
-        // The name follows the language: it is set in code, so it is renewed on a change.
-        System.ComponentModel.PropertyChangedEventHandler onLanguage = (_, _) => Label(bar);
+        // The name follows the language: it is set in code, so it is renewed on a change. The change can be raised
+        // on any thread (the elevated worker applies the language off the UI thread), so the bar's own thread renames it.
+        System.ComponentModel.PropertyChangedEventHandler? onLanguage = null;
+        onLanguage = (_, _) =>
+        {
+            if (bar.Dispatcher.HasShutdownStarted)
+                LocalizationService.Instance.PropertyChanged -= onLanguage;
+            else if (bar.Dispatcher.CheckAccess())
+                Label(bar);
+            else
+                bar.Dispatcher.BeginInvoke(DispatcherPriority.Background, () => Label(bar));
+        };
         LocalizationService.Instance.PropertyChanged += onLanguage;
         bar.Unloaded += (_, _) => LocalizationService.Instance.PropertyChanged -= onLanguage;
     }

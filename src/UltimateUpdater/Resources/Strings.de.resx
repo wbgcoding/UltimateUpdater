@@ -3128,9 +3128,9 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Hilfe (F1)</value>
   </data>
   <data name="ReportProblemCopied" xml:space="preserve">
-    <value>Ein kurzer Bericht liegt in der Zwischenablage. Füge ihn in die Meldung ein.</value>
+    <value>Bericht kopiert. Füge ihn in die Meldung ein.</value>
   </data>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
-    <value>Der Bericht konnte nicht kopiert werden. Beschreibe das Problem in der Meldung mit eigenen Worten.</value>
+    <value>Kopieren fehlgeschlagen. Beschreibe das Problem selbst.</value>
   </data>
 </root>
