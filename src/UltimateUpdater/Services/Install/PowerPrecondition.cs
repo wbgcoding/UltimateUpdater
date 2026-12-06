@@ -2,7 +2,7 @@ namespace UltimateUpdater.Services.Install;
 
 /// <summary>
 /// Pre-install check: should the pre-flight window warn about the battery? Reads the same
-/// <c>SystemInformation.PowerStatus</c> source <see cref="ScanScheduler"/>'s own AC check already uses.
+/// <c>SystemInformation.PowerStatus</c> source <see cref="Automation.AutomationScheduler"/>'s own AC check already uses.
 /// Warns only when the line status is genuinely Offline AND the percent is a real reading below 20:
 /// unknown on either side (line status Unknown, or a percent above 1.0, the sentinel for "not
 /// reported") means no warning, never a guess.
