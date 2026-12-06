@@ -45,7 +45,8 @@ internal static class ServiceProgram
             };
 
             scheduler = new ServiceScheduler(
-                new ServiceConfigStore(folders, log), new NoSessionLauncher(), new ServiceStateStore(folders, log), log);
+                new ServiceConfigStore(folders, log), new SessionLauncher(new WtsApi(), Environment.ProcessPath ?? string.Empty, log),
+                new ServiceStateStore(folders, log), log);
         }
         else
         {
@@ -57,13 +58,5 @@ internal static class ServiceProgram
 
         ServiceBase.Run(new AutomationService(scheduler, log));
         return 0;
-    }
-
-    // Stand-in until the session launcher exists.
-    private sealed class NoSessionLauncher : ISessionLauncher
-    {
-        public ServiceSession? FindSession(string sid) => null;
-
-        public bool Launch(string sid, string jobId) => false;
     }
 }
