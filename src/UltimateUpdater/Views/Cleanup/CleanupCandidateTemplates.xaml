@@ -1,0 +1,333 @@
+<ResourceDictionary x:Class="UltimateUpdater.Views.Cleanup.CleanupCandidateTemplates"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="CleanupStyles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- One leftover install of a program, one selectable row. -->
+    <DataTemplate x:Key="LeftoverCandidateTemplate">
+        <!-- Checkbox centred on the name line, not on name+last-touched
+             together, same two-row split as the card above. -->
+        <Grid Margin="0,3" ToolTip="{Binding Path}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <CheckBox Grid.Row="0" Grid.Column="0" Style="{StaticResource CleanupCandidateCheckBox}"
+                      IsChecked="{Binding IsSelected}"
+                      AutomationProperties.Name="{Binding DisplayName}"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"
+                       Text="{Binding DisplayName}" FontSize="12"
+                       TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayName}"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding SizeText}"
+                       FontSize="12" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                       Text="{Binding LastTouchedText}" FontSize="10"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+        </Grid>
+    </DataTemplate>
+
+    <!-- One disconnected device of the driver cleanup row. -->
+    <DataTemplate x:Key="DriverDeviceCandidateTemplate">
+        <Grid Margin="0,3" ToolTip="{Binding DetailTooltipText}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <CheckBox Grid.Row="0" Grid.Column="0" Style="{StaticResource CleanupCandidateCheckBox}"
+                      IsChecked="{Binding IsSelected}"
+                      AutomationProperties.Name="{Binding DisplayName}"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"
+                       Text="{Binding DisplayName}" FontSize="12"
+                       TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayName}"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="1"
+                       Text="{Binding LastConnectedText}" FontSize="10"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+
+            <!-- Same empty-line guard as the run-state capsule: a version/date
+                 line with nothing in it must never render at all. -->
+            <TextBlock Grid.Row="2" Grid.Column="1"
+                       Text="{Binding VersionDateText}" FontSize="10"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                       Visibility="{Binding HasVersionDateText, Converter={StaticResource BoolToVisibility}}"/>
+        </Grid>
+    </DataTemplate>
+
+    <!-- One unused or replaced driver package of the driver cleanup row. -->
+    <DataTemplate x:Key="DriverPackageCandidateTemplate">
+        <Grid Margin="0,3" ToolTip="{Binding DetailTooltipText}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <CheckBox Grid.Row="0" Grid.Column="0" Style="{StaticResource CleanupCandidateCheckBox}"
+                      IsChecked="{Binding IsSelected}"
+                      AutomationProperties.Name="{Binding DisplayName}"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"
+                       Text="{Binding DisplayName}" FontSize="12"
+                       TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayName}"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding SizeText}"
+                       FontSize="12" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+            <!-- Why this package is offered: replaced by a newer version (the
+                 only rows that start checked) or used by no device. -->
+            <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                       Text="{Binding ReasonText}" FontSize="10"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+
+            <!-- Same empty-line guard as the run-state capsule: a version/date
+                 line with nothing in it must never render at all. -->
+            <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                       Text="{Binding VersionDateText}" FontSize="10"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                       Visibility="{Binding HasVersionDateText, Converter={StaticResource BoolToVisibility}}"/>
+        </Grid>
+    </DataTemplate>
+
+    <!-- One interpreter of the old-Python-versions row. -->
+    <DataTemplate x:Key="PythonVersionCandidateTemplate">
+        <Grid Margin="0,3" ToolTip="{Binding SitePackages}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <CheckBox Grid.Row="0" Grid.Column="0" Style="{StaticResource CleanupCandidateCheckBox}"
+                      IsChecked="{Binding IsSelected}"
+                      AutomationProperties.Name="{Binding DisplayLabel}"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"
+                       Text="{Binding DisplayLabel}" FontSize="12"
+                       TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayLabel}"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding SizeText}"
+                       FontSize="12" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                       Text="{Binding DetailText}" FontSize="10"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                       Text="{Binding VenvUseText}" FontSize="10"
+                       ToolTip="{Binding VenvUseTip}"
+                       Visibility="{Binding HasVenvUses, Converter={StaticResource BoolToVisibility}}"
+                       Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
+        </Grid>
+    </DataTemplate>
+
+    <!-- A group heading of the entries list (the recycle bin, by drive). -->
+    <DataTemplate x:Key="CleanupEntryGroupHeaderTemplate">
+        <StackPanel Margin="0,6,0,2">
+            <TextBlock Text="{Binding Name}" FontSize="10" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+            <!-- What this drive's bin holds beyond the rows shown for
+                 it. Read off the group's first row: WPF builds the
+                 group itself and gives it nowhere else to keep it,
+                 and every row of a drive carries the same note. -->
+            <TextBlock Text="{Binding Items[0].GroupNoteText}" FontSize="10"
+                       TextWrapping="Wrap"
+                       Visibility="{Binding Items[0].HasGroupNote, Converter={StaticResource BoolToVisibility}}"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- One detail row of a target's entries list. Its context menu handlers live in the
+         code-behind of this dictionary, since a template's event handlers resolve against the dictionary that
+         holds it. -->
+    <DataTemplate x:Key="CleanupEntryTemplate">
+        <!-- Same two-row split, checkbox centres on the name line, the
+             date moves to its own row underneath. -->
+        <Grid Margin="0,3" ToolTip="{Binding PathText}">
+            <!-- A row that is done steps back a little; what it freed is
+                 struck through below. Nothing else about the row changes,
+                 so the list still reads as the same list. -->
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding State}" Value="Cleaned">
+                            <Setter Property="Opacity" Value="0.6"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Open folder / copy path / permanently exclude. A
+                 ContextMenu sits outside the visual tree, so it
+                 takes its DataContext from the row it was opened on, same
+                 pattern the main table's own row menu already uses. Open
+                 folder is hidden for a registry finding (HasDate false,
+                 same guard the size/date cells already use, its Path is a
+                 key, not a folder). -->
+            <Grid.ContextMenu>
+                <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                    <MenuItem Header="{Binding OpenFolderHeader}" Click="OnEntryOpenFolderClick"
+                              Visibility="{Binding HasOpenablePath, Converter={StaticResource BoolToVisibility}}"/>
+                    <MenuItem Header="{Binding CopyPathHeader}" Click="OnEntryCopyPathClick"/>
+                    <!-- Hidden for a recycled file: its $R path in the bin is
+                         gone the moment the bin is emptied, so remembering it
+                         forever would only clutter the settings. -->
+                    <MenuItem Header="{Binding PermanentlyExcludeHeader}"
+                              Visibility="{Binding CanPermanentlyExclude, Converter={StaticResource BoolToVisibility}}"
+                              Command="{Binding PermanentlyExcludeCommand}"/>
+                </ContextMenu>
+            </Grid.ContextMenu>
+
+            <!-- The run mark shares the checkbox's OWN cell, centered on it, since the two are never
+                 shown at once: the checkbox is only meaningful before a run
+                 starts (selection can't change once it's running or done), and
+                 the mark only appears once it has. The name starts a flat 8px
+                 from the checkbox (its own right margin) either way. -->
+            <CheckBox Grid.Row="0" Grid.Column="0" Style="{StaticResource CleanupCandidateCheckBox}"
+                      Visibility="{Binding IsCheckboxVisible, Converter={StaticResource BoolToHiddenVisibility}}"
+                      IsChecked="{Binding IsSelected}"
+                      AutomationProperties.Name="{Binding DisplayName}"/>
+
+            <Border Grid.Row="0" Grid.Column="0" Width="6" Height="6" CornerRadius="3"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Visibility="{Binding ShowsStateDot, Converter={StaticResource BoolToVisibility}}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding State}" Value="Skipped">
+                                <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+            </Border>
+            <ui:SymbolIcon Grid.Row="0" Grid.Column="0" Symbol="Checkmark24" FontSize="12"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SystemFillColorSuccessBrush}"
+                           Visibility="{Binding IsCleaned, Converter={StaticResource BoolToVisibility}}"/>
+
+            <!-- A Grid, not a horizontal StackPanel: a StackPanel measures its
+                 children with unlimited width, so the trimming never engaged and a
+                 long name pushed the risk dot (red for Risky) out of view. -->
+            <Grid Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left"
+                  VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding DisplayName}" FontSize="12"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                <!-- Same 8x8 dot the category row uses, same two colours
+                     (red for Risky, caution amber for
+                     Considered): a safety statement about THIS row, not a
+                     "kind of file" label, so it never adds a column - it
+                     sits beside the name, like the category dot sits beside
+                     the target title. -->
+                <Border Grid.Column="1" Width="8" Height="8" CornerRadius="4" Margin="8,0,0,0"
+                        VerticalAlignment="Center"
+                        ToolTip="{Binding RiskTooltip}"
+                        AutomationProperties.Name="{Binding RiskTooltip}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource SystemFillColorSuccessBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding RiskLevel}" Value="Considered">
+                                    <Setter Property="Background" Value="{DynamicResource SystemFillColorCautionBrush}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding RiskLevel}" Value="Risky">
+                                    <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                </Border>
+            </Grid>
+
+            <!-- Hidden either when this particular entry has no
+                 size to show (HasSize, unchanged) OR the window's own Size
+                 column is hidden from the chooser; two independent
+                 DataTriggers rather than one combined condition, since both
+                 collapse to the exact same Visibility value. -->
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding ChosenSizeText}"
+                       FontSize="12" VerticalAlignment="Center"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasSize}" Value="False">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding State}" Value="Cleaned">
+                                <Setter Property="TextDecorations" Value="Strikethrough"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.IsSizeColumnHidden}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <!-- The folder a recycled file was deleted from: trimmed to the row's
+                 width, the whole path is on the row's own tooltip. -->
+            <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                       Text="{Binding OriginalFolder}" FontSize="10"
+                       TextTrimming="CharacterEllipsis"
+                       Visibility="{Binding HasOriginalFolder, Converter={StaticResource BoolToVisibility}}"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
+                       Text="{Binding DateText}" FontSize="10"
+                       Visibility="{Binding HasDate, Converter={StaticResource BoolToVisibility}}"
+                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

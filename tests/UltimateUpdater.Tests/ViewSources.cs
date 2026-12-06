@@ -58,4 +58,42 @@ internal static class ViewSources
     /// <summary>The window's markup as one text: its own file plus every split part.</summary>
     public static string ReadWindow(string viewsDirectory, string windowFile) =>
         string.Join(Environment.NewLine, WindowFiles(viewsDirectory, windowFile).Select(File.ReadAllText));
+
+    /// <summary>The stems of every part of the cleanup window's templates (the entry dictionary and the files merged into it).</summary>
+    public static readonly string[] CleanupTemplateStems = ["CleanupTemplates", "CleanupStyles", "CleanupCandidateTemplates"];
+
+    /// <summary>The Views directory of the source tree, found from the test output path.</summary>
+    public static string FindViewsDirectory()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null)
+        {
+            var candidate = System.IO.Path.Combine(directory.FullName, "src", "UltimateUpdater", "Views");
+            if (Directory.Exists(candidate))
+                return candidate;
+            directory = directory.Parent;
+        }
+
+        throw new DirectoryNotFoundException("Could not locate the Views directory from the test output path.");
+    }
+
+    /// <summary>Every file of one control below <paramref name="viewsDirectory"/>: <c>&lt;stem&gt;.xaml</c> and its split parts <c>&lt;stem&gt;.*.xaml</c>.</summary>
+    public static IEnumerable<string> ControlFiles(string viewsDirectory, string stem) =>
+        Directory.EnumerateFiles(viewsDirectory, "*.xaml", SearchOption.AllDirectories)
+            .Where(file =>
+            {
+                var name = System.IO.Path.GetFileName(file);
+                return name.Equals(stem + ".xaml", StringComparison.OrdinalIgnoreCase)
+                       || (name.StartsWith(stem + ".", StringComparison.OrdinalIgnoreCase)
+                           && name.EndsWith(".xaml", StringComparison.OrdinalIgnoreCase));
+            })
+            .OrderBy(file => file, StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>All elements of every file of one control, see <see cref="ControlFiles"/>.</summary>
+    public static IEnumerable<System.Xml.Linq.XElement> ControlElements(string viewsDirectory, string stem) =>
+        ControlFiles(viewsDirectory, stem).SelectMany(file => System.Xml.Linq.XDocument.Load(file).Descendants());
+
+    /// <summary>All elements of every file of several controls, for example <see cref="CleanupTemplateStems"/>.</summary>
+    public static IEnumerable<System.Xml.Linq.XElement> ControlElements(string viewsDirectory, IEnumerable<string> stems) =>
+        stems.SelectMany(stem => ControlElements(viewsDirectory, stem));
 }
