@@ -73,9 +73,8 @@ internal sealed class ServiceControlClient(
             await pipe.WriteAsync(Encoding.UTF8.GetBytes(request + "\n"), answerTimeout.Token);
             await pipe.FlushAsync(answerTimeout.Token);
 
-            using var reader = new StreamReader(pipe, new UTF8Encoding(false), false, 1024, leaveOpen: true);
-            var line = await reader.ReadLineAsync(answerTimeout.Token);
-            return line is { Length: > 0 and <= ServiceControlProtocol.MaxLineBytes } ? ServiceControlProtocol.ParseAnswer(line) : null;
+            var line = await ServiceControlProtocol.ReadLineAsync(pipe, answerTimeout.Token);
+            return line is { Length: > 0 } ? ServiceControlProtocol.ParseAnswer(line) : null;
         }
         catch (Exception ex) when (ex is IOException or OperationCanceledException or TimeoutException
                                       or UnauthorizedAccessException or ObjectDisposedException or InvalidOperationException)

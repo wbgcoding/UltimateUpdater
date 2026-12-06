@@ -1,3 +1,4 @@
+using System.IO;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
@@ -139,6 +140,32 @@ internal static partial class ServiceControlProtocol
             return scope.CleanupRowIds.Count > 0;
 
         return jobId.StartsWith("task-", StringComparison.Ordinal) && scope.CustomTasks.Count > 0;
+    }
+
+    /// <summary>
+    /// One line from a pipe, at most <see cref="MaxLineBytes"/> bytes: null for none, an empty one or a longer one (the
+    /// read stops as soon as the limit is passed, whatever the peer keeps sending). Both ends read this way.
+    /// </summary>
+    internal static async Task<string?> ReadLineAsync(Stream stream, CancellationToken cancellation)
+    {
+        var collected = new List<byte>();
+        var buffer = new byte[512];
+        while (true)
+        {
+            var read = await stream.ReadAsync(buffer, cancellation);
+            if (read == 0)
+                return null;
+
+            for (var i = 0; i < read; i++)
+            {
+                if (buffer[i] == (byte)'\n')
+                    return collected.Count == 0 ? null : Encoding.UTF8.GetString([.. collected]).TrimEnd('\r');
+
+                collected.Add(buffer[i]);
+                if (collected.Count > MaxLineBytes)
+                    return null;
+            }
+        }
     }
 
     internal static string Serialize(Answer answer) => JsonSerializer.Serialize(answer, Json);

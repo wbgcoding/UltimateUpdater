@@ -188,7 +188,7 @@ internal sealed class ServiceControlServer : IDisposable
 
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(stop);
                 timeout.CancelAfter(ServiceControlProtocol.ReadTimeout);
-                var line = await ReadLineAsync(pipe, timeout.Token);
+                var line = await ServiceControlProtocol.ReadLineAsync(pipe, timeout.Token);
                 if (line is null)
                 {
                     _log.Warn($"Control pipe: the request of process {pid} was closed, it was too long, empty or late.");
@@ -249,29 +249,6 @@ internal sealed class ServiceControlServer : IDisposable
         string? sid = null;
         pipe.RunAsClient(() => sid = WindowsIdentity.GetCurrent().User?.Value);
         return sid;
-    }
-
-    /// <summary>One line, at most <see cref="ServiceControlProtocol.MaxLineBytes"/> bytes; null for none, an empty one or a longer one.</summary>
-    private static async Task<string?> ReadLineAsync(Stream stream, CancellationToken cancellation)
-    {
-        var collected = new List<byte>();
-        var buffer = new byte[512];
-        while (true)
-        {
-            var read = await stream.ReadAsync(buffer, cancellation);
-            if (read == 0)
-                return null;
-
-            for (var i = 0; i < read; i++)
-            {
-                if (buffer[i] == (byte)'\n')
-                    return collected.Count == 0 ? null : Encoding.UTF8.GetString([.. collected]).TrimEnd('\r');
-
-                collected.Add(buffer[i]);
-                if (collected.Count > ServiceControlProtocol.MaxLineBytes)
-                    return null;
-            }
-        }
     }
 
     public void Dispose()
