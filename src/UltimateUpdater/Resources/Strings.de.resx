@@ -3139,4 +3139,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="SelectionSummaryAdminOne" xml:space="preserve">
     <value>1 braucht Admin-Rechte</value>
   </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Mehrere Zeilen auf einmal anhaken</value>
+  </data>
 </root>

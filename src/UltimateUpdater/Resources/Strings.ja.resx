@@ -3139,4 +3139,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SelectionSummaryAdminOne" xml:space="preserve">
     <value>1 件に管理者権限が必要です</value>
   </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>複数の行をまとめてオンにする</value>
+  </data>
 </root>

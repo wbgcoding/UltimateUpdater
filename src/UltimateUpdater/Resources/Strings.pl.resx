@@ -3139,4 +3139,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="SelectionSummaryAdminOne" xml:space="preserve">
     <value>1 wymaga uprawnień administratora</value>
   </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Zaznacz zakres wierszy</value>
+  </data>
 </root>

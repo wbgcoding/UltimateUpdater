@@ -37,6 +37,7 @@ public static class KeyboardShortcuts
     public static readonly HelpLine[] TableRowKeys =
     [
         new("Space", "HelpKeyRowSpace"),
+        new("Shift+Click", "HelpKeyRowShiftClick"),
         new("Enter", "HelpKeyRowEnter"),
         new("Delete", "IgnoreButton"),
         new("Alt+Up / Alt+Down", "HelpKeyQueueReorder"),

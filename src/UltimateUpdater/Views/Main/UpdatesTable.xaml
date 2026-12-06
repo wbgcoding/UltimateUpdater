@@ -321,6 +321,9 @@
                         <!-- Double-clicking a manual-open row (a store, a launcher) runs its Open
                              action, since those rows have no checkbox to act on. -->
                         <EventSetter Event="MouseDoubleClick" Handler="OnRowDoubleClick"/>
+                        <!-- A click on the row's body ticks it, Shift+click ticks a range (like the
+                             uninstaller). Double-click keeps its own action above. -->
+                        <EventSetter Event="MouseLeftButtonUp" Handler="OnRowMouseUp"/>
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="ListBoxItem">

@@ -3139,4 +3139,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="SelectionSummaryAdminOne" xml:space="preserve">
     <value>1 tanesi yönetici hakları gerektiriyor</value>
   </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Bir satır aralığını işaretle</value>
+  </data>
 </root>

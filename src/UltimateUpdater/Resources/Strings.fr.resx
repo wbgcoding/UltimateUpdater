@@ -3139,4 +3139,7 @@ Continuer avec les droits administrateur ?</value>
   <data name="SelectionSummaryAdminOne" xml:space="preserve">
     <value>1 demande des droits administrateur</value>
   </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Cocher une plage de lignes</value>
+  </data>
 </root>

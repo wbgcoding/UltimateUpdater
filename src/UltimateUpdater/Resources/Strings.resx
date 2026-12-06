@@ -3139,4 +3139,7 @@ Continue with admin rights?</value>
   <data name="SelectionSummaryAdminOne" xml:space="preserve">
     <value>1 needs admin rights</value>
   </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Tick a range of rows</value>
+  </data>
 </root>

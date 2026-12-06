@@ -3139,4 +3139,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="SelectionSummaryAdminOne" xml:space="preserve">
     <value>1 necesită drepturi de administrator</value>
   </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Bifează un interval de rânduri</value>
+  </data>
 </root>

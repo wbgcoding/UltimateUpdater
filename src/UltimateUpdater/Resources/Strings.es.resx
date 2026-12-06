@@ -3139,4 +3139,7 @@ Esto no se puede deshacer.</value>
   <data name="SelectionSummaryAdminOne" xml:space="preserve">
     <value>1 necesita derechos de administrador</value>
   </data>
+  <data name="HelpKeyRowShiftClick" xml:space="preserve">
+    <value>Marcar un rango de filas</value>
+  </data>
 </root>
