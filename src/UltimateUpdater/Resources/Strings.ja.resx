@@ -3274,4 +3274,25 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows ではこの更新プログラムはオプションの更新として扱われます。必要な場合にのみインストールしてください。</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>新しいバージョンを保留</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>これより新しいバージョンは表示されますが、自動では選択されず、通知もされません。提供元がリリース日を把握している場合にのみ機能します。</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} 日</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 日</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>新着</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>{0} にリリース。{1} まで保留中。</value>
+  </data>
 </root>

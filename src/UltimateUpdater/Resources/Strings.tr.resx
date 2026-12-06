@@ -3274,4 +3274,25 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows bu güncelleştirmeyi isteğe bağlı güncelleştirmeler arasında listeler. Yalnızca gerekiyorsa yükleyin.</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Yeni sürümleri beklet</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Bu süreden yeni sürümler gösterilir, ancak önceden seçilmez ve bildirilmez. Yalnızca kaynağın yayın tarihini bildiği yerlerde çalışır.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} gün</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 gün</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>{0} tarihinde yayımlandı. {1} tarihine kadar bekletiliyor.</value>
+  </data>
 </root>

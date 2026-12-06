@@ -3274,4 +3274,25 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows 将此更新列在可选更新中。仅在需要时再安装。</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>暂缓新版本</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>发布时间短于此期限的版本会显示，但不会被预先勾选或提醒。仅在来源知道发布日期时有效。</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 天</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>新</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>发布于 {0}。暂缓至 {1}。</value>
+  </data>
 </root>

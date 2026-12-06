@@ -7,6 +7,7 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Models.Settings;
+using UltimateUpdater.Services.Scan;
 
 namespace UltimateUpdater.ViewModels.Settings;
 
@@ -46,6 +47,9 @@ public partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     private int maxParallelInstalls;
+
+    [ObservableProperty]
+    private int holdBackDays;
 
     /// <summary>How many sources' scans may run at once, the scan side of the same pair.</summary>
     [ObservableProperty]
@@ -136,6 +140,9 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>How long an install-history row is kept; the same offered values as the log, in a separate list for a separate setting.</summary>
     public IReadOnlyList<DayOption> HistoryRetentionOptions { get; } =
         [new(3), new(7), new(30), new(365)];
+
+    /// <summary>How long a new version is held back: shown, but not preselected or announced.</summary>
+    public IReadOnlyList<HoldBackOption> HoldBackOptions { get; } = HoldBack.AllowedDays.Select(days => new HoldBackOption(days)).ToList();
 
     /// <summary>Where the log files are, shown beside the button that opens them.</summary>
     public string LogFolder => AppPaths.LogsDirectory;
@@ -244,6 +251,7 @@ public partial class SettingsViewModel : ObservableObject
         createRestorePoint = current.Install.CreateRestorePoint;
         uninstallBackup = current.Install.UninstallBackup;
         maxParallelInstalls = current.Install.MaxParallelInstalls;
+        holdBackDays = current.Install.HoldBackDays;
         maxParallelSources = current.Scan.MaxParallelSources;
         parallelismChosenByUser = current.ParallelismChosenByUser;
         registryBackupFolder = current.RegistryCleanup.BackupFolder;
@@ -281,6 +289,8 @@ public partial class SettingsViewModel : ObservableObject
     partial void OnCreateRestorePointChanged(bool value) => Apply(s => s.Install.CreateRestorePoint = value);
 
     partial void OnUninstallBackupChanged(UninstallBackupMode value) => Apply(s => s.Install.UninstallBackup = value);
+
+    partial void OnHoldBackDaysChanged(int value) => Apply(s => s.Install.HoldBackDays = value);
 
     partial void OnMaxParallelInstallsChanged(int value) => ApplyParallelismChange(s => s.Install.MaxParallelInstalls = value);
 
@@ -398,6 +408,9 @@ public partial class SettingsViewModel : ObservableObject
         foreach (var option in RetentionCountOptions)
             option.RefreshDisplay();
 
+        foreach (var option in HoldBackOptions)
+            option.RefreshDisplay();
+
         foreach (var option in LogRetentionOptions)
             option.RefreshDisplay();
 
@@ -483,6 +496,7 @@ public partial class SettingsViewModel : ObservableObject
         PreselectCritical = current.Install.PreselectCritical;
         CreateRestorePoint = current.Install.CreateRestorePoint;
         UninstallBackup = current.Install.UninstallBackup;
+        HoldBackDays = current.Install.HoldBackDays;
 
         _suppressParallelismPin = true;
         try

@@ -462,6 +462,7 @@ public partial class WindowLayoutTests
             foreach (var option in viewModel.RetentionCountOptions) option.RefreshDisplay();
             foreach (var option in viewModel.LogRetentionOptions) option.RefreshDisplay();
             foreach (var option in viewModel.HistoryRetentionOptions) option.RefreshDisplay();
+            foreach (var option in viewModel.HoldBackOptions) option.RefreshDisplay();
 
             // Select the widest German option on every combo, so its closed box actually measures
             // that text once rendered below - a ComboBox's closed box only ever measures its SELECTED
@@ -470,6 +471,7 @@ public partial class WindowLayoutTests
             viewModel.RegistryBackupRetentionCount = Widest(viewModel.RetentionCountOptions, o => o.Display, o => o.Count);
             viewModel.LogRetentionDays = Widest(viewModel.LogRetentionOptions, o => o.Display, o => o.Days);
             viewModel.HistoryRetentionDays = Widest(viewModel.HistoryRetentionOptions, o => o.Display, o => o.Days);
+            viewModel.HoldBackDays = Widest(viewModel.HoldBackOptions, o => o.Display, o => o.Days);
 
             var themeTags = new[] { "system", "light", "dark" };
             viewModel.SelectedTheme = Widest(themeTags, tag => viewModel.Loc[$"ThemeOption{Cap(tag)}"], tag => tag);
@@ -485,6 +487,7 @@ public partial class WindowLayoutTests
             AssertComboFitsSelection("CleanupRetentionCombo", viewModel.RetentionCountOptions.First(o => o.Count == viewModel.RegistryBackupRetentionCount).Display);
             AssertComboFitsSelection("LogRetentionCombo", viewModel.LogRetentionOptions.First(o => o.Days == viewModel.LogRetentionDays).Display);
             AssertComboFitsSelection("HistoryRetentionCombo", viewModel.HistoryRetentionOptions.First(o => o.Days == viewModel.HistoryRetentionDays).Display);
+            AssertComboFitsSelection("HoldBackCombo", viewModel.HoldBackOptions.First(o => o.Days == viewModel.HoldBackDays).Display);
             AssertComboFitsSelection("AppearanceThemeCombo", viewModel.Loc[$"ThemeOption{Cap(viewModel.SelectedTheme)}"]);
             AssertComboFitsSelection("AppearanceLanguageCombo", languageTags.First(t => t.Tag == viewModel.SelectedLanguage).Text);
 
@@ -702,7 +705,8 @@ public partial class WindowLayoutTests
             AssertRightEdgesAlign(installCard!,
                 FindByName<FrameworkElement>(installCard!, "InstallPreselectToggle"),
                 FindByName<FrameworkElement>(installCard!, "InstallRestorePointToggle"),
-                FindByName<FrameworkElement>(installCard!, "InstallScanDownloadsToggle"));
+                FindByName<FrameworkElement>(installCard!, "InstallScanDownloadsToggle"),
+                FindByName<FrameworkElement>(installCard!, "HoldBackCombo"));
 
             var cleanupCard = FindByName<Border>(content!, "CleanupCard");
             Assert.NotNull(cleanupCard);

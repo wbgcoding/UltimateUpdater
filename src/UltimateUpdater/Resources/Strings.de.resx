@@ -3274,4 +3274,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows führt dieses Update unter den optionalen Updates. Installiere es nur, wenn du es brauchst.</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Neue Versionen zurückhalten</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Jüngere Versionen werden angezeigt, aber weder vorausgewählt noch gemeldet. Wirkt nur, wo die Quelle das Erscheinungsdatum kennt.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} Tage</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 Tag</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Erschienen am {0}. Zurückgehalten bis {1}.</value>
+  </data>
 </root>

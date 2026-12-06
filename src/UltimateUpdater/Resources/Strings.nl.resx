@@ -3274,4 +3274,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows toont deze update onder de optionele updates. Installeer hem alleen als je hem nodig hebt.</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Nieuwe versies tegenhouden</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Versies die jonger zijn dan dit worden getoond, maar niet vooraf aangevinkt of gemeld. Werkt alleen waar de bron de releasedatum kent.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} dagen</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 dag</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nieuw</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Uitgebracht op {0}. Tegengehouden tot {1}.</value>
+  </data>
 </root>

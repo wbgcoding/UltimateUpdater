@@ -34,6 +34,9 @@ public partial class MainViewModel : ObservableObject, IRowActions
     private readonly EnrichmentCache _enrichmentCache;
     private readonly Func<string, CancellationToken, Task<string?>> _changelogFetcher;
 
+    /// <summary>The clock for the hold-back rule; swappable so a test can set the day.</summary>
+    private readonly TimeProvider _clock;
+
     /// <summary>The click-triggered `npm view` lookup; a swappable seam like <see cref="_changelogFetcher"/> so a test can pass a fake without shelling out to npm.</summary>
     private readonly Func<string, CancellationToken, Task<NpmChangelogLookup.NpmChangelogSource>> _npmChangelogLookup;
     private readonly InstallLocationResolver _installLocations =
@@ -95,8 +98,10 @@ public partial class MainViewModel : ObservableObject, IRowActions
         Func<string, CancellationToken, Task<NpmChangelogLookup.NpmChangelogSource>>? npmChangelogLookup = null,
         WingetBootstrapService? wingetBootstrap = null,
         Services.Install.InstallBlockers? installBlockers = null,
-        Func<bool>? canShowWingetOffer = null)
+        Func<bool>? canShowWingetOffer = null,
+        TimeProvider? timeProvider = null)
     {
+        _clock = timeProvider ?? TimeProvider.System;
         _elevated = elevated;
         _wingetBootstrap = wingetBootstrap;
         _canShowWingetOffer = canShowWingetOffer

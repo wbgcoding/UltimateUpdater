@@ -1267,12 +1267,15 @@ public partial class MainViewModelTests
         Services.Install.InstallBlockers? installBlockers = null,
         Services.SelfUpdate.SelfUpdateService? selfUpdate = null,
         WingetBootstrapService? wingetBootstrap = null,
-        Func<bool>? canShowWingetOffer = null)
+        Func<bool>? canShowWingetOffer = null,
+        Action<UltimateUpdater.Models.Settings.AppSettings>? configureSettings = null,
+        TimeProvider? timeProvider = null)
     {
         var logging = new LoggingService();
         var settings = new SettingsService(logging, Path.Combine(
             Directory.CreateDirectory(Path.Combine(AppPaths.DataDirectory, "wu-vm-test-" + Guid.NewGuid().ToString("N"))).FullName, "settings.json"));
         settings.Current.Ui.Language = "en";
+        configureSettings?.Invoke(settings.Current);
 
         var allSources = sources ?? MockUpdateSource.CreateAll();
         var history = new HistoryService(logging);
@@ -1283,7 +1286,7 @@ public partial class MainViewModelTests
             new AutostartService(logging), new NotificationService(settings, logging),
             selfUpdate ?? new SelfUpdateService(new HttpClient(), logging, new PublicUpdateChannel(logging)), allSources,
             changelogFetcher: changelogFetcher, npmChangelogLookup: npmChangelogLookup, wingetBootstrap: wingetBootstrap,
-            installBlockers: installBlockers, canShowWingetOffer: canShowWingetOffer);
+            installBlockers: installBlockers, canShowWingetOffer: canShowWingetOffer, timeProvider: timeProvider);
     }
 
     /// <summary>Answers the self-update check with a fixed releases payload, so a test can drive the real

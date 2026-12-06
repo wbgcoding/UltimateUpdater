@@ -1,3 +1,4 @@
+using System.Globalization;
 using UltimateUpdater.Services.App;
 using UltimateUpdater.Services.Scan;
 
@@ -20,11 +21,30 @@ public partial class UpdateRowViewModel
 
     public string OptionalTagTooltip => LocalizationService.Instance["RowTagOptionalTooltip"];
 
+    /// <summary>How many days a new version is held back (the setting when the row was created); 0 is off.</summary>
+    public int HoldBackDays { get; init; }
+
+    internal TimeProvider HoldBackClock { get; init; } = TimeProvider.System;
+
+    /// <summary>Released fewer than <see cref="HoldBackDays"/> days ago: shown, but not preselected or announced. Never true without a known release date.</summary>
+    public bool IsHeldBack => HoldBack.IsHeldBack(EffectivePublishDate, HoldBackDays, HoldBackClock.GetUtcNow());
+
+    public string HeldBackTagLabel => LocalizationService.Instance["RowTagHeldBack"];
+
+    public string HeldBackTagTooltip =>
+        EffectivePublishDate is { } released && HoldBack.Until(released, HoldBackDays) is { } until
+            ? string.Format(LocalizationService.Instance["RowTagHeldBackTooltip"],
+                released.ToLocalTime().ToString("d", CultureInfo.CurrentUICulture),
+                until.ToLocalTime().ToString("d", CultureInfo.CurrentUICulture))
+            : string.Empty;
+
     private void RefreshTagText()
     {
         OnPropertyChanged(nameof(MajorTagLabel));
         OnPropertyChanged(nameof(MajorTagTooltip));
         OnPropertyChanged(nameof(OptionalTagLabel));
         OnPropertyChanged(nameof(OptionalTagTooltip));
+        OnPropertyChanged(nameof(HeldBackTagLabel));
+        OnPropertyChanged(nameof(HeldBackTagTooltip));
     }
 }

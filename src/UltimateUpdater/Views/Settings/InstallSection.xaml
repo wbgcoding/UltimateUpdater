@@ -133,6 +133,33 @@
                                    TextAlignment="Right" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Grid>
+
+                <Border Style="{StaticResource CardSeparator}"/>
+
+                <!-- New versions stay unticked and unannounced for a few days; only where the source knows the release date. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="CalendarClock24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsHoldBackDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsHoldBack]}"/>
+                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsHoldBackDesc]}"/>
+                    </StackPanel>
+                    <ComboBox x:Name="HoldBackCombo" Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="120" HorizontalAlignment="Right"
+                              AutomationProperties.Name="{Binding Loc[SettingsHoldBack]}"
+                              ItemsSource="{Binding HoldBackOptions}"
+                              SelectedValuePath="Days"
+                              SelectedValue="{Binding HoldBackDays}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Display}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </Grid>
             </StackPanel>
         </Border>
     </StackPanel>

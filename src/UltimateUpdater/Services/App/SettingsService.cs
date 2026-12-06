@@ -5,6 +5,7 @@ using System.Threading;
 using UltimateUpdater.Models;
 using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Automation;
+using UltimateUpdater.Services.Scan;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Services.App;
@@ -473,6 +474,7 @@ public sealed partial class SettingsService
 
         // A hand-edited or out-of-range value must never reach the elevated worker unchecked.
         settings.Install.MaxParallelInstalls = Math.Clamp(settings.Install.MaxParallelInstalls, 1, 5);
+        settings.Install.HoldBackDays = HoldBack.Normalize(settings.Install.HoldBackDays);
         // A number outside the enum (hand edit) falls back to the default instead of silently meaning "never".
         if (!Enum.IsDefined(settings.Install.UninstallBackup))
             settings.Install.UninstallBackup = defaults.Install.UninstallBackup;

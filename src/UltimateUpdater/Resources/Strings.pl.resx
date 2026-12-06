@@ -3274,4 +3274,25 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows wyświetla tę aktualizację wśród aktualizacji opcjonalnych. Zainstaluj ją tylko wtedy, gdy jest potrzebna.</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Wstrzymaj nowe wersje</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Wersje młodsze niż ta wartość są pokazywane, ale nie są zaznaczane z góry ani zgłaszane. Działa tylko tam, gdzie źródło zna datę wydania.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Wyłączone</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} dni</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 dzień</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nowa</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Wydana {0}. Wstrzymana do {1}.</value>
+  </data>
 </root>

@@ -3274,4 +3274,25 @@ Continuar com direitos de administrador?</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>O Windows lista esta atualização entre as opcionais. Instale-a apenas se precisar dela.</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Reter novas versões</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Versões mais recentes que este prazo são mostradas, mas não são pré-selecionadas nem anunciadas. Só funciona onde a origem conhece a data de lançamento.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Desativado</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} dias</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 dia</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nova</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Lançada em {0}. Retida até {1}.</value>
+  </data>
 </root>

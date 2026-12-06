@@ -3274,4 +3274,25 @@ Esto no se puede deshacer.</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows muestra esta actualización entre las opcionales. Instálala solo si la necesitas.</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Retener versiones nuevas</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Las versiones más recientes que este plazo se muestran, pero no se preseleccionan ni se anuncian. Solo funciona donde el origen conoce la fecha de publicación.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} días</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 día</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nueva</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Publicada el {0}. Retenida hasta el {1}.</value>
+  </data>
 </root>

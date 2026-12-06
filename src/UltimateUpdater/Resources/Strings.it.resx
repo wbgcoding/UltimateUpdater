@@ -3274,4 +3274,25 @@ Continuare con privilegi di amministratore?</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows elenca questo aggiornamento tra quelli facoltativi. Installalo solo se ti serve.</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Trattieni le nuove versioni</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Le versioni più recenti di questo limite vengono mostrate, ma non preselezionate né segnalate. Funziona solo dove la fonte conosce la data di rilascio.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} giorni</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 giorno</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nuova</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Rilasciata il {0}. Trattenuta fino al {1}.</value>
+  </data>
 </root>

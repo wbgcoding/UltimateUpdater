@@ -3274,4 +3274,25 @@ Continue with admin rights?</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows lists this update under optional updates. Install it only if you need it.</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Hold back new versions</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Versions younger than this are shown but not preselected or announced. Only works where the source knows the release date.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Released {0}. Held back until {1}.</value>
+  </data>
 </root>

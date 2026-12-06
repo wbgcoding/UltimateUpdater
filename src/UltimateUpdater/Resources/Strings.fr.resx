@@ -3274,4 +3274,25 @@ Continuer avec les droits administrateur ?</value>
   <data name="RowTagOptionalTooltip" xml:space="preserve">
     <value>Windows classe cette mise à jour parmi les mises à jour facultatives. Installez-la uniquement si vous en avez besoin.</value>
   </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Retenir les nouvelles versions</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Les versions plus récentes que cette durée sont affichées, mais ni présélectionnées ni signalées. Ne fonctionne que là où la source connaît la date de publication.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} jours</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 jour</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nouvelle</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Publiée le {0}. Retenue jusqu'au {1}.</value>
+  </data>
 </root>

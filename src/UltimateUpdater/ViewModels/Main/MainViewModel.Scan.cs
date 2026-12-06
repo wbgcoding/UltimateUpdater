@@ -98,6 +98,8 @@ public partial class MainViewModel
             {
                 IsIgnored = IsIgnored(item),
                 IsIgnoredAllVersions = _settings.Current.Excludes.Contains(key),
+                HoldBackDays = _settings.Current.Install.HoldBackDays,
+                HoldBackClock = _clock,
             };
             // The same states a live row gets on creation. Without them a package flagged NeedsManualWork would come back Idle and installable after a restart, switching the three-strikes protection off.
             ApplySnoozeState(row);
@@ -218,7 +220,8 @@ public partial class MainViewModel
         if (_scanCompletedCleanly && _scanGeneration == generationBefore + 1)
         {
             // Only what can really be installed, like the headline: Tier C rows (Store, launchers) exist whenever the client is present and would make the balloon announce updates every interval.
-            var rows = VisibleUpdates(u => u.CanInstall)
+            // A version still held back is not announced either; it stays in the table.
+            var rows = VisibleUpdates(u => u.CanInstall && !u.IsHeldBack)
                 .Select(u => ($"{PackageKey(u.Item)}:{u.Item.AvailableVersion}", u.Name, u.Item.AvailableVersion, u.IsCritical))
                 .ToList();
             _notifications.NotifyUpdatesFound(rows);
@@ -595,6 +598,8 @@ public partial class MainViewModel
                 IsIgnored = ignored,
                 IsIgnoredAllVersions = _settings.Current.Excludes.Contains(PackageKey(item)),
                 IsSelected = ShouldPreselect(item, ignored),
+                HoldBackDays = _settings.Current.Install.HoldBackDays,
+                HoldBackClock = _clock,
             };
             // Also sets IsSnoozed, which clears IsSelected again for a snoozed critical row.
             ApplySnoozeState(row);

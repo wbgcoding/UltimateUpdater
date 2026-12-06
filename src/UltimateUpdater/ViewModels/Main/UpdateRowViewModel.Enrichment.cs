@@ -119,6 +119,8 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(PublishDateText));
         OnPropertyChanged(nameof(HasPublishDate));
         OnPropertyChanged(nameof(SortDate));
+        OnPropertyChanged(nameof(IsHeldBack));
+        OnPropertyChanged(nameof(HeldBackTagTooltip));
     }
 
     partial void OnEnrichedDownloadSizeChanged(long? value)

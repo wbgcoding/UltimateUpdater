@@ -197,6 +197,12 @@ public sealed class InstallSettings
     /// never trusts a job field blindly.
     /// </summary>
     public int MaxParallelInstalls { get; set; } = 3;
+
+    /// <summary>
+    /// Versions released fewer days ago than this are shown but neither preselected nor announced; 0 is off.
+    /// One of 0, 1, 3, 7, 14 (snapped in <see cref="SettingsService"/>'s Normalize). Only works where the source knows the release date.
+    /// </summary>
+    public int HoldBackDays { get; set; }
 }
 
 /// <summary>theme/language: "system" or an explicit code (a theme name, or one of LocalizationService.SupportedLanguages).</summary>
