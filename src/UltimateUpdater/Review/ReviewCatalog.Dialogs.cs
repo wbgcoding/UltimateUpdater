@@ -82,6 +82,12 @@ internal static partial class ReviewCatalog
                 Window = new ChangelogWindow(new ChangelogViewModel("Git", "2.54.0", null, "https://example.invalid/releases/2.54.0", s.Logging)),
             }));
 
+        Add(list, "dialog.whats-new", DialogArea, "Window shown once after the app was updated", s =>
+            Task.FromResult(new ReviewScene
+            {
+                Window = new WhatsNewWindow(new WhatsNewViewModel(new Version(1, 1, 2), new Version(1, 2, 0), s.Logging)),
+            }));
+
         Add(list, "dialog.ignorelist.empty", DialogArea, "Ignore list with no entries", s =>
         {
             var settings = s.NewSettings();

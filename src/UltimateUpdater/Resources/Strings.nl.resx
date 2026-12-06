@@ -3256,4 +3256,52 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Het bestand kon niet worden opgeslagen: {0}</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Korte rondleiding</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Vink de gewenste updates aan en druk dan op Selectie bijwerken.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Rijen met Zelf openen openen in hun store, launcher of webpagina.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>De pillen onder de tabel zijn de bronnen. Klik op een pil om alleen die rijen te tonen.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Klik met rechts op een rij om hem te negeren of om later herinnerd te worden.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Meer in de help (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Begrepen</value>
+  </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Af en toe controleren op nieuwe versies van deze app?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>Nee, bedankt</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Bijgewerkt naar {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater is bijgewerkt van {0} naar {1}.</value>
+  </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Versie {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Versie {0}</value>
+  </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Nieuwe versie van Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>Versie {0} is klaar. Open de app om hem te installeren.</value>
+  </data>
 </root>

@@ -69,6 +69,11 @@
 
 
   <ItemGroup>
+    <!-- The changelog travels inside the exe: the in-app "what is new" and About > Changelog read it. -->
+    <EmbeddedResource Include="..\..\CHANGELOG.md" LogicalName="UltimateUpdater.CHANGELOG.md" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- embedded so the title bar can reference it via a pack:// URI -->
     <Resource Include="Assets/icon.png" />
   </ItemGroup>

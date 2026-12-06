@@ -3256,4 +3256,52 @@ Esto no se puede deshacer.</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>No se pudo guardar el archivo: {0}</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Guía rápida</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Marca las actualizaciones que quieras y pulsa Actualizar selección.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Las filas marcadas con Abrir tú mismo se abren en su tienda, lanzador o página web.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Las píldoras bajo la tabla son los orígenes. Haz clic en una para ver solo sus filas.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Haz clic derecho en una fila para ignorarla o para que te lo recuerde más tarde.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Más en la ayuda (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>¿Buscar de vez en cuando nuevas versiones de esta aplicación?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Sí</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>No, gracias</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Actualizado a {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater se ha actualizado de {0} a {1}.</value>
+  </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Versión {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Versión {0}</value>
+  </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Nueva versión de Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>La versión {0} está lista. Abre la aplicación para instalarla.</value>
+  </data>
 </root>

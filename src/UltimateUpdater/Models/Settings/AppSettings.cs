@@ -202,6 +202,11 @@ public sealed class InstallSettings
 /// <summary>theme/language: "system" or an explicit code (a theme name, or one of LocalizationService.SupportedLanguages).</summary>
 public sealed class UiSettings
 {
+    public bool TutorialDone { get; set; }
+
+    /// <summary>The newest app version this install has started as ("1.2.0"); null until the first start. A higher running version opens the "Updated" window once.</summary>
+    public string? LastSeenVersion { get; set; }
+
     public string Theme { get; set; } = "system";
 
     /// <summary>Off: the app's own blue (#0078D4). On: the accent colour from the Windows settings.</summary>
@@ -263,6 +268,12 @@ public sealed class SelfUpdateSettings
 {
     public bool Enabled { get; set; } = false;
     public bool CheckOnStart { get; set; } = true;
+
+    /// <summary>True once the one-time "check for new versions now and then?" question has been answered (either way), or the check was already on. A factory reset asks again.</summary>
+    public bool OfferAnswered { get; set; }
+
+    /// <summary>The newest app version the tray balloon already announced, so one release is announced once. A factory reset forgets it.</summary>
+    public string? LastNotifiedVersion { get; set; }
 }
 
 /// <summary>

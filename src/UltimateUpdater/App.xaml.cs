@@ -353,6 +353,7 @@ public partial class App : Application
         var mainWindow = new MainWindow(mainViewModel, themeService, settings, logging);
 
         MainWindow = mainWindow;
+        ArrangeWhatsNew(mainWindow, mainViewModel, settings);
 
         _tray = new TrayIconService(logging);
         _tray.OpenRequested += () => Dispatcher.Invoke(mainWindow.BringToFront);

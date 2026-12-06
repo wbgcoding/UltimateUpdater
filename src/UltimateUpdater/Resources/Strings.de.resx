@@ -3256,4 +3256,52 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Die Datei konnte nicht gespeichert werden: {0}</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Kurz erklärt</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Hake die gewünschten Updates an und drücke dann auf Auswahl aktualisieren.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Zeilen mit Selbst öffnen öffnen sich in ihrem Store, Launcher oder auf ihrer Webseite.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Die Pillen unter der Tabelle sind die Quellen. Ein Klick auf eine zeigt nur ihre Zeilen.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Ein Rechtsklick auf eine Zeile ignoriert sie oder erinnert dich später daran.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Mehr in der Hilfe (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Verstanden</value>
+  </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Ab und zu nach neuen Versionen dieser App suchen?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>Nein, danke</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Aktualisiert auf {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater wurde von {0} auf {1} aktualisiert.</value>
+  </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Version {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Neue Version von Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>Version {0} ist bereit. Öffne die App, um sie zu installieren.</value>
+  </data>
 </root>

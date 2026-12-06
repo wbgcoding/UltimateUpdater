@@ -3256,4 +3256,52 @@ Continue with admin rights?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>The file could not be saved: {0}</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Quick tour</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Tick the updates you want, then press Update selected.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Rows marked Open yourself open in their store, launcher or web page.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>The pills below the table are the sources. Click one to show only its rows.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Right-click a row to ignore it or to be reminded later.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>More in the help (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Check for new versions of this app now and then?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>No, thanks</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Updated to {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater was updated from {0} to {1}.</value>
+  </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Version {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>New version of Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>Version {0} is ready. Open the app to install it.</value>
+  </data>
 </root>

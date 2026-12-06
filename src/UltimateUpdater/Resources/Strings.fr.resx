@@ -3256,4 +3256,52 @@ Continuer avec les droits administrateur ?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Le fichier n'a pas pu être enregistré : {0}</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Visite rapide</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Coche les mises à jour voulues, puis appuie sur Mettre à jour la sélection.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Les lignes marquées Ouvrir soi-même s’ouvrent dans leur boutique, leur lanceur ou leur page web.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Les pastilles sous le tableau sont les sources. Clique sur l’une d’elles pour n’afficher que ses lignes.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Fais un clic droit sur une ligne pour l’ignorer ou pour un rappel plus tard.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Plus d’infos dans l’aide (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Compris</value>
+  </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Rechercher de temps en temps de nouvelles versions de cette application ?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>Non merci</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Mis à jour vers {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater a été mis à jour de {0} vers {1}.</value>
+  </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Version {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Nouvelle version d'Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>La version {0} est prête. Ouvrez l'application pour l'installer.</value>
+  </data>
 </root>

@@ -3256,4 +3256,52 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Dosya kaydedilemedi: {0}</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Kısa tur</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>İstediğin güncellemeleri işaretle, sonra Seçilenleri güncelle düğmesine bas.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Kendin aç olarak işaretli satırlar kendi mağazasında, başlatıcısında veya web sayfasında açılır.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Tablonun altındaki haplar kaynaklardır. Yalnızca o kaynağın satırlarını görmek için birine tıkla.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Bir satırı yok saymak veya daha sonra hatırlatılmak için sağ tıkla.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Yardımda daha fazlası (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Anladım</value>
+  </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Bu uygulamanın yeni sürümleri ara sıra denetlensin mi?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Evet</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>Hayır, teşekkürler</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>{0} sürümüne güncellendi</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater, {0} sürümünden {1} sürümüne güncellendi.</value>
+  </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Sürüm {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Sürüm {0}</value>
+  </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Ultimate Updater'ın yeni sürümü</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>{0} sürümü hazır. Yüklemek için uygulamayı aç.</value>
+  </data>
 </root>

@@ -3256,4 +3256,52 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>ファイルを保存できませんでした: {0}</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>かんたんガイド</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>必要な更新にチェックを入れて、［選択項目を更新］を押します。</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>［自分で開く］の行は、それぞれのストア、ランチャー、または Web ページで開きます。</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>表の下のピルは取得元です。クリックするとその取得元の行だけを表示します。</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>行を右クリックすると、無視したり後で通知したりできます。</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>詳しくはヘルプへ (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>このアプリの新しいバージョンを、ときどき確認しますか？</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>{0} に更新しました</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater を {0} から {1} に更新しました。</value>
+  </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>バージョン {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Ultimate Updater の新しいバージョン</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>バージョン {0} の準備ができました。アプリを開いてインストールしてください。</value>
+  </data>
 </root>

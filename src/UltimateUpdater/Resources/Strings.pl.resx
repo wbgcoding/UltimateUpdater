@@ -3256,4 +3256,52 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Nie udało się zapisać pliku: {0}</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Krótki przewodnik</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Zaznacz wybrane aktualizacje, a potem naciśnij Aktualizuj zaznaczone.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Wiersze oznaczone Otwórz samodzielnie otwierają się w swoim sklepie, launcherze lub na stronie.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Pigułki pod tabelą to źródła. Kliknij jedną, aby pokazać tylko jej wiersze.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Kliknij wiersz prawym przyciskiem, aby go zignorować lub otrzymać przypomnienie później.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Więcej w pomocy (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Rozumiem</value>
+  </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Sprawdzać od czasu do czasu, czy jest nowa wersja tej aplikacji?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Tak</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>Nie, dziękuję</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Zaktualizowano do wersji {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater został zaktualizowany z wersji {0} do {1}.</value>
+  </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Wersja {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Wersja {0}</value>
+  </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Nowa wersja Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>Wersja {0} jest gotowa. Otwórz aplikację, aby ją zainstalować.</value>
+  </data>
 </root>

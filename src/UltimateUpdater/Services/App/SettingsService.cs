@@ -112,6 +112,10 @@ public sealed partial class SettingsService
             Current.StartupManager = defaults.StartupManager;
             Current.Notify = defaults.Notify;
             Current.Install = defaults.Install;
+            // A factory reset does not replay the introduction.
+            defaults.Ui.TutorialDone = Current.Ui.TutorialDone;
+            // Nor does it replay "updated to x.y.z".
+            defaults.Ui.LastSeenVersion = Current.Ui.LastSeenVersion;
             Current.Ui = defaults.Ui;
             Current.Autostart = defaults.Autostart;
             Current.SelfUpdate = defaults.SelfUpdate;
@@ -589,6 +593,13 @@ public sealed partial class SettingsService
                 main.HiddenColumns.Add("publisher");
 
             main.ShownColumns.Remove("publisher");
+        }
+
+        if (settings.SchemaVersion < 3)
+        {
+            settings.Ui.TutorialDone = true;
+            // Someone who already switched the self-update check on has answered the offer.
+            settings.SelfUpdate.OfferAnswered |= settings.SelfUpdate.Enabled;
         }
 
         AutomationSettingsNormalizer.MigrateLegacyScanFields(settings, apply: settings.SchemaVersion < 3);

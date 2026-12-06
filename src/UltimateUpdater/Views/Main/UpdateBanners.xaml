@@ -4,6 +4,56 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:behaviors="clr-namespace:UltimateUpdater.Views.Behaviors">
     <StackPanel>
+    <Border x:Name="TutorialCard" Margin="24,0,24,8" Padding="14,10"
+            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1" CornerRadius="8"
+            behaviors:GlassCardHighlight.Show="True"
+            AutomationProperties.Name="{Binding Loc[TutorialTitle]}"
+            Visibility="{Binding ShowTutorial, Converter={StaticResource BoolToVisibility}}">
+        <StackPanel>
+            <TextBlock Text="{Binding Loc[TutorialTitle]}" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+            <TextBlock x:Name="TutorialStep1Text" Text="{Binding Loc[TutorialStep1], StringFormat='1. {0}'}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+            <TextBlock x:Name="TutorialStep2Text" Text="{Binding Loc[TutorialStep2], StringFormat='2. {0}'}" TextWrapping="Wrap"/>
+            <TextBlock x:Name="TutorialStep3Text" Text="{Binding Loc[TutorialStep3], StringFormat='3. {0}'}" TextWrapping="Wrap"/>
+            <TextBlock x:Name="TutorialStep4Text" Text="{Binding Loc[TutorialStep4], StringFormat='4. {0}'}" TextWrapping="Wrap"/>
+            <WrapPanel Margin="0,8,0,0">
+                <TextBlock Margin="0,0,12,0" VerticalAlignment="Center">
+                    <Hyperlink Command="{Binding OpenHelpFromTutorialCommand}"><Run Text="{Binding Loc[TutorialMore], Mode=OneWay}"/></Hyperlink>
+                </TextBlock>
+                <ui:Button Content="{Binding Loc[TutorialDismiss]}" Appearance="Primary"
+                           Command="{Binding DismissTutorialCommand}"/>
+            </WrapPanel>
+        </StackPanel>
+    </Border>
+    <!-- One-time question whether the app may check for its own new versions. Never in the session that showed
+         the tour above (one new thing at a time); the view model decides, this card only follows ShowSelfUpdateOffer. -->
+    <Border x:Name="SelfUpdateOfferCard" Margin="24,0,24,8" Padding="14,10"
+            Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1" CornerRadius="8"
+            behaviors:GlassCardHighlight.Show="True"
+            AutomationProperties.Name="{Binding Loc[SelfUpdateOfferText]}"
+            Visibility="{Binding ShowSelfUpdateOffer, Converter={StaticResource BoolToVisibility}}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ui:SymbolIcon Grid.Column="0" Symbol="ArrowDownload24" FontSize="18" VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <TextBlock x:Name="SelfUpdateOfferTextBlock" Grid.Column="1" Text="{Binding Loc[SelfUpdateOfferText]}"
+                       Margin="12,0,12,0" VerticalAlignment="Center" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+            <ui:Button Grid.Column="2" Content="{Binding Loc[SelfUpdateOfferYes]}" Appearance="Primary"
+                       Command="{Binding AcceptSelfUpdateOfferCommand}"/>
+            <ui:Button Grid.Column="3" Content="{Binding Loc[SelfUpdateOfferNo]}" Appearance="Secondary" Margin="8,0,0,0"
+                       Command="{Binding DeclineSelfUpdateOfferCommand}"/>
+        </Grid>
+    </Border>
     <!-- Self-update offer: a quiet banner, never a modal. Built by hand because ui:InfoBar's template does
          not present its Content here, which would leave no way to accept the update. -->
     <Border Margin="24,0,24,8" Padding="14,10"

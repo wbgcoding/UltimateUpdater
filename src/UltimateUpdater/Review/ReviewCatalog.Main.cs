@@ -28,6 +28,20 @@ internal static partial class ReviewCatalog
                 await WaitUntilAsync(() => !vm.IsScanning, 20);
             }));
 
+        Add(list, "main.tutorial", MainArea, "First start introduction", s =>
+            MainScene(s, MockUpdateSource.CreateAll(), async (vm, _, _) =>
+            {
+                vm.SetTutorialForReview();
+                await ScanAsync(vm);
+            }));
+
+        Add(list, "main.selfupdate-offer", MainArea, "One-time question about checking for new app versions", s =>
+            MainScene(s, MockUpdateSource.CreateAll(), async (vm, _, _) =>
+            {
+                vm.SetSelfUpdateOfferForReview();
+                await ScanAsync(vm);
+            }));
+
         Add(list, "main.results", MainArea, "Scan finished with update rows and a failing source", s =>
             MainScene(s, MockUpdateSource.CreateAll(), async (vm, _, _) => await ScanAsync(vm)));
 
@@ -137,6 +151,9 @@ internal static partial class ReviewCatalog
     {
         session.ThemeService.Apply(session.Theme);
         var viewModel = session.NewMain(sources, out var settings);
+        settings.Current.Ui.TutorialDone = true;
+        // The offer has its own scene (main.selfupdate-offer); the others show the plain window.
+        settings.Current.SelfUpdate.OfferAnswered = true;
         var window = new MainWindow(viewModel, session.ThemeService, settings, session.Logging);
         var scene = new ReviewScene { Window = window };
         scene.AfterShown = prepare is null ? null : () => prepare(viewModel, window, scene);

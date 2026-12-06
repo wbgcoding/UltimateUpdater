@@ -3256,4 +3256,52 @@ Continuați cu drepturi de administrator?</value>
   <data name="ExportCsvFailed" xml:space="preserve">
     <value>Fișierul nu a putut fi salvat: {0}</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Tur rapid</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Bifează actualizările dorite, apoi apasă Actualizează selecția.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Rândurile marcate Deschide singur se deschid în magazinul, lansatorul sau pagina lor web.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Pastilele de sub tabel sunt sursele. Apasă pe una ca să vezi doar rândurile ei.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Clic dreapta pe un rând ca să-l ignori sau să ți se amintească mai târziu.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Mai multe în ajutor (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Am înțeles</value>
+  </data>
+  <data name="SelfUpdateOfferText" xml:space="preserve">
+    <value>Să caut din când în când versiuni noi ale acestei aplicații?</value>
+  </data>
+  <data name="SelfUpdateOfferYes" xml:space="preserve">
+    <value>Da</value>
+  </data>
+  <data name="SelfUpdateOfferNo" xml:space="preserve">
+    <value>Nu, mulțumesc</value>
+  </data>
+  <data name="WhatsNewTitle" xml:space="preserve">
+    <value>Actualizat la {0}</value>
+  </data>
+  <data name="WhatsNewBody" xml:space="preserve">
+    <value>Ultimate Updater a fost actualizat de la {0} la {1}.</value>
+  </data>
+  <data name="AboutChangelogHeader" xml:space="preserve">
+    <value>Versiunea {0} ({1})</value>
+  </data>
+  <data name="AboutChangelogHeaderNoDate" xml:space="preserve">
+    <value>Versiunea {0}</value>
+  </data>
+  <data name="NotifySelfUpdateTitle" xml:space="preserve">
+    <value>Versiune nouă Ultimate Updater</value>
+  </data>
+  <data name="NotifySelfUpdateBody" xml:space="preserve">
+    <value>Versiunea {0} este gata. Deschide aplicația pentru a o instala.</value>
+  </data>
 </root>

@@ -190,6 +190,7 @@ public partial class MainViewModel
                 _pendingSelfUpdate = update;
                 SelfUpdateVersion = update.Version;
                 SelfUpdateAvailable = true;
+                _notifications.NotifySelfUpdateAvailable(update.Version, IsMainWindowVisible());
             }
 
             return result.Outcome;

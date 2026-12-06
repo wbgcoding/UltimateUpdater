@@ -57,6 +57,9 @@
                             <ui:Button HorizontalAlignment="Stretch"
                                        Content="{Binding Loc[AboutRepository]}"
                                        Command="{Binding OpenRepositoryCommand}"/>
+                            <ui:Button x:Name="AboutChangelogButton" HorizontalAlignment="Stretch" Margin="0,8,0,0"
+                                       Content="{Binding Loc[ChangelogTitle]}"
+                                       Command="{Binding ShowAppChangelogCommand}"/>
                             <ui:Button x:Name="AboutReportProblemButton" HorizontalAlignment="Stretch" Margin="0,8,0,0"
                                        Content="{Binding Loc[HelpReportProblem]}"
                                        Command="{Binding ReportProblemCommand}"/>
