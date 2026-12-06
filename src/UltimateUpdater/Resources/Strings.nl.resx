@@ -2605,6 +2605,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerColumnLastUsed" xml:space="preserve">
     <value>Laatst gebruikt</value>
   </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Geeft aan wanneer Windows voor het laatst heeft gezien dat dit programma werd gestart. Bij programma’s die via een launcher of script zijn gestart, kan de datum onbekend zijn.</value>
+  </data>
   <data name="UninstallerLastUsedUnknown" xml:space="preserve">
     <value>onbekend</value>
   </data>

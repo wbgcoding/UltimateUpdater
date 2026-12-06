@@ -2605,6 +2605,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerColumnLastUsed" xml:space="preserve">
     <value>Ultimo utilizzo</value>
   </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Indica l’ultima volta in cui Windows ha rilevato l’avvio del programma. La data può risultare sconosciuta se il programma è stato avviato da un launcher o da uno script.</value>
+  </data>
   <data name="UninstallerLastUsedUnknown" xml:space="preserve">
     <value>sconosciuto</value>
   </data>

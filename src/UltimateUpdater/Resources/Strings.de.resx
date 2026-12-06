@@ -2605,6 +2605,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerColumnLastUsed" xml:space="preserve">
     <value>Zuletzt benutzt</value>
   </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Wann Windows dieses Programm zuletzt gestartet gesehen hat. Programme, die ein Launcher oder Skript startet, können als unbekannt erscheinen.</value>
+  </data>
   <data name="UninstallerLastUsedUnknown" xml:space="preserve">
     <value>unbekannt</value>
   </data>

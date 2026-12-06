@@ -41,6 +41,12 @@ public partial class UninstallerWindow
         PreviewKeyDown += OnWindowKeyDown;
     }
 
+    private void OnHeaderSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.WidthChanged && DataContext is UninstallerViewModel viewModel)
+            viewModel.SetTableWidth(e.NewSize.Width);
+    }
+
     /// <summary>Ctrl+F puts the cursor in the search box, from anywhere in the window.</summary>
     private void OnWindowKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {

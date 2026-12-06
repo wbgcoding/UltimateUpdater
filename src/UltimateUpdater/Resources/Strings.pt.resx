@@ -2605,6 +2605,9 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerColumnLastUsed" xml:space="preserve">
     <value>Última utilização</value>
   </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Indica quando o Windows detetou pela última vez o arranque deste programa. A data pode aparecer como desconhecida se o programa tiver sido iniciado por um lançador ou script.</value>
+  </data>
   <data name="UninstallerLastUsedUnknown" xml:space="preserve">
     <value>desconhecida</value>
   </data>

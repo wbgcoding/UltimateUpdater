@@ -2605,6 +2605,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerColumnLastUsed" xml:space="preserve">
     <value>上次使用</value>
   </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>显示 Windows 上次检测到此程序启动的时间。通过启动器或脚本启动的程序可能显示为未知。</value>
+  </data>
   <data name="UninstallerLastUsedUnknown" xml:space="preserve">
     <value>未知</value>
   </data>

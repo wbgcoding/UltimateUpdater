@@ -2605,6 +2605,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerColumnLastUsed" xml:space="preserve">
     <value>最終使用日</value>
   </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Windows がこのプログラムの起動を最後に検出した日時です。ランチャーやスクリプトから起動した場合は、不明と表示されることがあります。</value>
+  </data>
   <data name="UninstallerLastUsedUnknown" xml:space="preserve">
     <value>不明</value>
   </data>

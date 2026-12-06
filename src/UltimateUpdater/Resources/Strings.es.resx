@@ -2605,6 +2605,9 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerColumnLastUsed" xml:space="preserve">
     <value>Último uso</value>
   </data>
+  <data name="UninstallerLastUsedTip" xml:space="preserve">
+    <value>Indica cuándo Windows detectó por última vez que se inició este programa. Si se inició con un lanzador o un script, la fecha puede aparecer como desconocida.</value>
+  </data>
   <data name="UninstallerLastUsedUnknown" xml:space="preserve">
     <value>desconocido</value>
   </data>
