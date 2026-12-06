@@ -71,6 +71,13 @@ public sealed partial class UninstallRowViewModel : ObservableObject
 
     public string InstalledText => InstallDate?.ToString("d", CultureInfo.CurrentCulture) ?? string.Empty;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LastUsedText))]
+    private DateTime? lastUsedUtc;
+
+    public string LastUsedText => LastUsedUtc?.ToLocalTime().ToString("d", CultureInfo.CurrentCulture)
+        ?? LocalizationService.Instance["UninstallerLastUsedUnknown"];
+
     public CleanupRiskLevel RiskLevel => Listing.Risk.Level;
 
     /// <summary>False for the entries the window shows with a lock (this app itself, entries with no safe way to remove): they never can be removed.</summary>
@@ -262,6 +269,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     [
         nameof(Listing), nameof(Entry), nameof(Name), nameof(KindSymbol), nameof(Publisher), nameof(Version), nameof(SizeBytes), nameof(InstallDate),
         nameof(SizeText), nameof(InstalledText), nameof(RiskLevel), nameof(Removable), nameof(IsLocked), nameof(Selectable), nameof(IsRisky), nameof(RiskLevelText),
+        nameof(LastUsedUtc), nameof(LastUsedText),
         nameof(ReasonText), nameof(RiskTooltip), nameof(MethodText), nameof(NoteText), nameof(HasNote), nameof(UnavailableReason), nameof(SortName),
         nameof(SourceLabel), nameof(FolderText), nameof(FolderPath), nameof(OriginText), nameof(HasOrigin),
         nameof(DetailText), nameof(HasDetail), nameof(ShowsMethodTag), nameof(RowTooltip), nameof(InfoText), nameof(HasInfo),
@@ -282,6 +290,8 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         OnPropertyChanged(nameof(StateShortText));
         OnPropertyChanged(nameof(SizeText));
         OnPropertyChanged(nameof(InstalledText));
+        OnPropertyChanged(nameof(LastUsedUtc));
+        OnPropertyChanged(nameof(LastUsedText));
     }
 }
 

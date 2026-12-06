@@ -41,6 +41,8 @@ public sealed partial class UninstallerViewModel : ObservableObject
 
     public LocalizationService Loc => LocalizationService.Instance;
 
+    public string LastUsedColumnText => Loc["UninstallerColumnLastUsed"];
+
     internal LoggingService Logging => _logging;
 
     public ObservableCollection<UninstallSectionViewModel> Sections { get; }
@@ -588,6 +590,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         "version" => !string.IsNullOrWhiteSpace(row.Version),
         "size" => row.SizeBytes is > 0,
         "installed" => row.InstallDate is not null,
+        "lastused" => row.LastUsedUtc is not null,
         _ => true,
     };
 
@@ -597,6 +600,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         "version" => VersionSortKey.For(row.Version),
         "size" => row.SizeBytes ?? 0L,
         "installed" => row.InstallDate ?? DateOnly.MinValue,
+        "lastused" => row.LastUsedUtc ?? DateTime.MinValue,
         "risk" => (int)row.RiskLevel,
         _ => row.SortName,
     };
@@ -604,6 +608,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// <summary>Re-reads every text after a language change.</summary>
     public void RefreshText()
     {
+        OnPropertyChanged(nameof(LastUsedColumnText));
         foreach (var row in _all)
             row.RefreshText();
 

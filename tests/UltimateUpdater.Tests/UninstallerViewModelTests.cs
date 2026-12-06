@@ -7,7 +7,7 @@ namespace UltimateUpdater.Tests;
 
 /// <summary>The uninstaller window's logic: selection rules around Risky rows, the confirmation, search, sort and the run's row states, all against a fake backend.</summary>
 [Collection("UiLanguage")]
-public class UninstallerViewModelTests
+public partial class UninstallerViewModelTests
 {
     private static readonly TimeSpan Patience = TimeSpan.FromSeconds(10);
 

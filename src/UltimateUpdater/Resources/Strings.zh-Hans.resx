@@ -2602,6 +2602,12 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>安装日期</value>
   </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>上次使用</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>风险</value>
   </data>

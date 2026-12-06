@@ -2602,6 +2602,12 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Yüklendi</value>
   </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Son kullanım</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>bilinmiyor</value>
+  </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Risk</value>
   </data>

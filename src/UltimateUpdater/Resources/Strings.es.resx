@@ -2602,6 +2602,12 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Instalado</value>
   </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Último uso</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>desconocido</value>
+  </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Riesgo</value>
   </data>

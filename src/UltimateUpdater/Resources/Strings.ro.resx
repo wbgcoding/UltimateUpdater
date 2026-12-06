@@ -2602,6 +2602,12 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Instalat</value>
   </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Ultima utilizare</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>necunoscută</value>
+  </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Risc</value>
   </data>

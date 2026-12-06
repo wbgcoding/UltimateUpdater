@@ -2602,6 +2602,12 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Installato</value>
   </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Ultimo utilizzo</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>sconosciuto</value>
+  </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Rischio</value>
   </data>

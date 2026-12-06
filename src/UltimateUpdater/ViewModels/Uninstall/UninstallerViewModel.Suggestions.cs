@@ -88,7 +88,17 @@ public sealed partial class UninstallerViewModel
 
         _suggestionListings = listings;
         _usage = usage;
+        ApplyLastUsed();
         RebuildSuggestions();
+    }
+
+    private void ApplyLastUsed()
+    {
+        foreach (var row in _all)
+            row.LastUsedUtc = _usage.TryGetValue(row.Entry.Key, out var lastUsed) ? lastUsed : null;
+
+        if (SortColumn == "lastused")
+            Refresh();
     }
 
     private void RebuildSuggestions()

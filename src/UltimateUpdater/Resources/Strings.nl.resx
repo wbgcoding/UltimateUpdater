@@ -2602,6 +2602,12 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerColInstalled" xml:space="preserve">
     <value>Geïnstalleerd</value>
   </data>
+  <data name="UninstallerColumnLastUsed" xml:space="preserve">
+    <value>Laatst gebruikt</value>
+  </data>
+  <data name="UninstallerLastUsedUnknown" xml:space="preserve">
+    <value>onbekend</value>
+  </data>
   <data name="UninstallerColRisk" xml:space="preserve">
     <value>Risico</value>
   </data>
