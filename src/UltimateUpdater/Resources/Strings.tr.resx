@@ -3046,4 +3046,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>Bu klasör mevcut değil.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Uygulama yönetici haklarıyla çalışırken özel temizleme görevleri çalıştırılamaz.</value>
+  </data>
 </root>

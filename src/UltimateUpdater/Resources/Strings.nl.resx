@@ -3046,4 +3046,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>Deze map bestaat niet.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Aangepaste opschoontaken kunnen niet worden uitgevoerd zolang de app met administratorrechten draait.</value>
+  </data>
 </root>

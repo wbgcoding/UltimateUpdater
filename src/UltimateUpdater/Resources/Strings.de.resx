@@ -3046,4 +3046,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>Diesen Ordner gibt es nicht.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Eigene Bereinigungsaufgaben können nicht ausgeführt werden, solange die App mit Admin-Rechten läuft.</value>
+  </data>
 </root>

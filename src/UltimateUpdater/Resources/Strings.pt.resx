@@ -3046,4 +3046,7 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>Esta pasta não existe.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>As tarefas de limpeza personalizadas não podem ser executadas enquanto a aplicação estiver a ser executada com direitos de administrador.</value>
+  </data>
 </root>

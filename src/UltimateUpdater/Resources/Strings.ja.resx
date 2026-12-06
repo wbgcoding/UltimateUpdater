@@ -3046,4 +3046,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>このフォルダーは存在しません。</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>アプリが管理者権限で実行されている間は、カスタムクリーンアップタスクを実行できません。</value>
+  </data>
 </root>

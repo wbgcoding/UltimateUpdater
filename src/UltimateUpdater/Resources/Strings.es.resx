@@ -3046,4 +3046,7 @@ Esto no se puede deshacer.</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>Esta carpeta no existe.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Las tareas de limpieza personalizadas no se pueden ejecutar mientras la aplicación se ejecuta con derechos de administrador.</value>
+  </data>
 </root>

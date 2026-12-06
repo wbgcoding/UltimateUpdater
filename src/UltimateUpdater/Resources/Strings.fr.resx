@@ -3046,4 +3046,7 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>Ce dossier n’existe pas.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Les tâches de nettoyage personnalisées ne peuvent pas s’exécuter tant que l’application dispose de droits administrateur.</value>
+  </data>
 </root>

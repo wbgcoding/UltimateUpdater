@@ -3046,4 +3046,7 @@ Continue with admin rights?</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>This folder does not exist.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Custom cleanup tasks cannot run while the app is running with admin rights.</value>
+  </data>
 </root>

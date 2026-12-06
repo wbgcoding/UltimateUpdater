@@ -3046,4 +3046,7 @@ Continuare con privilegi di amministratore?</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>Questa cartella non esiste.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Le attività di pulizia personalizzate non possono essere eseguite mentre l’app è in esecuzione con diritti di amministratore.</value>
+  </data>
 </root>

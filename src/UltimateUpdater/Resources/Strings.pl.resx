@@ -3046,4 +3046,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>Ten folder nie istnieje.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Nie można uruchamiać niestandardowych zadań czyszczenia, gdy aplikacja działa z uprawnieniami administratora.</value>
+  </data>
 </root>

@@ -3046,4 +3046,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>此文件夹不存在。</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>应用以管理员权限运行时，无法运行自定义清理任务。</value>
+  </data>
 </root>

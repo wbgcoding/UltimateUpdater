@@ -3046,4 +3046,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="CustomTaskPathMissing" xml:space="preserve">
     <value>Acest folder nu există.</value>
   </data>
+  <data name="CustomTaskRunRequiresUnelevated" xml:space="preserve">
+    <value>Sarcinile de curățare personalizate nu pot rula cât timp aplicația rulează cu drepturi de administrator.</value>
+  </data>
 </root>
