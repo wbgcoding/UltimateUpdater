@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HelpStartTitle" xml:space="preserve">
+    <value>Erste Schritte</value>
+  </data>
+  <data name="HelpStartBody" xml:space="preserve">
+    <value>Drücke auf Nach Updates suchen. Die Tabelle zeigt jedes gefundene Update, nach Art gruppiert. Hake die gewünschten Zeilen an und drücke auf Auswahl aktualisieren. Ohne deinen Klick wird nichts installiert.</value>
+  </data>
+  <data name="HelpTableTitle" xml:space="preserve">
+    <value>Die Tabelle</value>
+  </data>
+  <data name="HelpTableBody" xml:space="preserve">
+    <value>Ein Schild kennzeichnet ein Update, das Administratorrechte braucht; alle zusammen teilen sich eine Windows-Abfrage. Zeilen mit Selbst öffnen stammen aus einem Store, einem Launcher oder von einer Webseite: ihr Knopf öffnet sie dort. Ein Rechtsklick auf eine Zeile zeigt mehr: Versionshinweise, Ignorieren, Später erinnern.</value>
+  </data>
+  <data name="HelpSourcesTitle" xml:space="preserve">
+    <value>Quellen</value>
+  </data>
+  <data name="HelpSourcesBody" xml:space="preserve">
+    <value>Die Pillen unter der Tabelle sind die Orte, die die App prüft, etwa winget oder Steam. Eine rote Pille konnte nicht geprüft werden: zeig mit der Maus darauf, um den Grund zu lesen.</value>
+  </data>
+  <data name="HelpTipsTitle" xml:space="preserve">
+    <value>Tipps</value>
+  </data>
+  <data name="HelpTip1" xml:space="preserve">
+    <value>Entf auf einer Zeile ignoriert ihre Version. Die Leiste, die dann erscheint, macht es rückgängig.</value>
+  </data>
+  <data name="HelpTip2" xml:space="preserve">
+    <value>Fehlgeschlagene Updates bleiben im Verlauf. Öffne einen Eintrag, um die Meldung des Werkzeugs zu lesen und im Web nach dem Fehlercode zu suchen.</value>
+  </data>
+  <data name="HelpTip3" xml:space="preserve">
+    <value>Bereinigen schafft Platz auf dem Laufwerk. Deinstallieren entfernt Programme samt ihren Resten. Beide öffnen ein eigenes Fenster.</value>
+  </data>
+  <data name="HelpTip4" xml:space="preserve">
+    <value>Mit In den Infobereich schließen in den Einstellungen sucht die App im Hintergrund weiter und meldet, wenn Updates warten.</value>
+  </data>
+  <data name="HelpKeysTitle" xml:space="preserve">
+    <value>Tastenkürzel</value>
+  </data>
+  <data name="HelpProblemTitle" xml:space="preserve">
+    <value>Etwas funktioniert nicht?</value>
+  </data>
+  <data name="HelpProblemBody" xml:space="preserve">
+    <value>Problem melden öffnet eine neue Meldung auf der Projektseite und legt einen kurzen Bericht ohne persönliche Daten in die Zwischenablage: füge ihn in die Meldung ein. Diagnose speichern erstellt eine Datei mit Protokoll und Einstellungen für eine genauere Prüfung; du siehst ihren Inhalt, bevor sie gespeichert wird.</value>
+  </data>
+  <data name="HelpOpenManual" xml:space="preserve">
+    <value>Handbuch öffnen (Englisch)</value>
+  </data>
+</root>

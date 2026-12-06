@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>更新日志</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>键盘快捷键</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>打开发布页面</value>
   </data>
@@ -3045,5 +3042,95 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>找不到目标文件。</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>即将重启</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>即将关机</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>电脑将在 {0} 后重启。请立即保存打开的工作。</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>电脑将在 {0} 后关机。请立即保存打开的工作。</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>原因：{0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>立即关机</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows 未接受该请求。请自行重启或关闭电脑。</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>完成后</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>不执行任何操作</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>需要时重启</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>关机</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>已完成 {0} 个更新</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>部分更新失败，因此电脑保持开机。</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>另一项任务仍在运行，因此电脑保持开机。</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>帮助</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>主窗口</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>在表格中</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>勾选或取消勾选该行</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>执行该行的主要操作</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>在队列中上移或下移更新</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>复制红色来源的原因</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>关闭窗口</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>打开此帮助</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>报告问题</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>保存诊断信息</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>帮助 (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>简短的报告已复制到剪贴板。请将其粘贴到问题中。</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>无法复制报告。请在问题中用你自己的话描述该问题。</value>
   </data>
 </root>

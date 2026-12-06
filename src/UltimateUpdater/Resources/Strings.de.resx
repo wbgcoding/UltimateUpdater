@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Änderungsprotokoll</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Tastenkürzel</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Release-Seite öffnen</value>
   </data>
@@ -3045,5 +3042,95 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>Die Zieldatei wurde nicht gefunden.</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Neustart in Kürze</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Herunterfahren in Kürze</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Der PC startet in {0} neu. Speichere jetzt deine offene Arbeit.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Der PC fährt in {0} herunter. Speichere jetzt deine offene Arbeit.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Grund: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Jetzt neu starten</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Jetzt herunterfahren</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows hat die Anfrage nicht angenommen. Starte den PC selbst neu oder fahre ihn herunter.</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Danach</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Nichts tun</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Bei Bedarf neu starten</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Herunterfahren</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} Updates abgeschlossen</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Einige Updates sind fehlgeschlagen, deshalb bleibt der PC an.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Eine andere Aufgabe läuft noch, deshalb bleibt der PC an.</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Hilfe</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Hauptfenster</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>In der Tabelle</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Zeile an- oder abhaken</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Hauptaktion der Zeile ausführen</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Update in der Warteschlange nach oben oder unten schieben</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Grund einer roten Quelle kopieren</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Fenster schließen</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Diese Hilfe öffnen</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Problem melden</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Diagnose speichern</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Hilfe (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Ein kurzer Bericht liegt in der Zwischenablage. Füge ihn in die Meldung ein.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Der Bericht konnte nicht kopiert werden. Beschreibe das Problem in der Meldung mit eigenen Worten.</value>
   </data>
 </root>

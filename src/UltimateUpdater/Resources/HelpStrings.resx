@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HelpStartTitle" xml:space="preserve">
+    <value>Getting started</value>
+  </data>
+  <data name="HelpStartBody" xml:space="preserve">
+    <value>Press Check for updates. The table lists every update the app found, grouped by kind. Tick the rows you want and press Update selected. Nothing is installed without your click.</value>
+  </data>
+  <data name="HelpTableTitle" xml:space="preserve">
+    <value>The table</value>
+  </data>
+  <data name="HelpTableBody" xml:space="preserve">
+    <value>A shield marks an update that needs administrator rights; all of them share one Windows prompt. Rows marked Open yourself come from a store, a launcher or a web page: their button opens it there. Right-click a row for more: release notes, ignore, remind me later.</value>
+  </data>
+  <data name="HelpSourcesTitle" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="HelpSourcesBody" xml:space="preserve">
+    <value>The pills under the table are the places the app checks, such as winget or Steam. A red pill could not be checked: point at it to read why.</value>
+  </data>
+  <data name="HelpTipsTitle" xml:space="preserve">
+    <value>Tips</value>
+  </data>
+  <data name="HelpTip1" xml:space="preserve">
+    <value>Press Delete on a row to ignore its version. The bar that appears lets you undo it.</value>
+  </data>
+  <data name="HelpTip2" xml:space="preserve">
+    <value>Failed updates stay in History. Open an entry to read what the tool reported and to search the web for its error code.</value>
+  </data>
+  <data name="HelpTip3" xml:space="preserve">
+    <value>Clean up frees disk space. Uninstall removes programs together with their leftovers. Both open in a window of their own.</value>
+  </data>
+  <data name="HelpTip4" xml:space="preserve">
+    <value>With Close to tray instead of exiting in Settings, the app keeps checking in the background and tells you when updates are waiting.</value>
+  </data>
+  <data name="HelpKeysTitle" xml:space="preserve">
+    <value>Keyboard shortcuts</value>
+  </data>
+  <data name="HelpProblemTitle" xml:space="preserve">
+    <value>Something not working?</value>
+  </data>
+  <data name="HelpProblemBody" xml:space="preserve">
+    <value>Report a problem opens a new issue on the project page and copies a short report without personal data to the clipboard: paste it into the issue. Save diagnostics creates one file with the log and the settings for a closer look; you see its content before it is saved.</value>
+  </data>
+  <data name="HelpOpenManual" xml:space="preserve">
+    <value>Open the manual (English)</value>
+  </data>
+</root>

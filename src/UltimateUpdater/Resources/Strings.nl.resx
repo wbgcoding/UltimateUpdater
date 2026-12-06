@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Wijzigingslogboek</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Sneltoetsen</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Releasepagina openen</value>
   </data>
@@ -3045,5 +3042,95 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>Het doelbestand is niet gevonden.</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Herstart binnenkort</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Afsluiten binnenkort</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>De pc herstart over {0}. Sla nu je openstaande werk op.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>De pc sluit over {0} af. Sla nu je openstaande werk op.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Reden: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Nu herstarten</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Nu afsluiten</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows heeft het verzoek niet geaccepteerd. Herstart of sluit de pc zelf af.</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Daarna</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Niets doen</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Herstarten indien nodig</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} updates voltooid</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Sommige updates zijn mislukt, dus de pc blijft aan.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Een andere taak loopt nog, dus de pc blijft aan.</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Hoofdvenster</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>In de tabel</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>De rij aan- of uitvinken</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>De hoofdactie van de rij uitvoeren</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Een update in de wachtrij omhoog of omlaag verplaatsen</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>De reden van een rode bron kopiëren</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Het venster sluiten</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Deze help openen</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Probleem melden</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Diagnose opslaan</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Help (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Een kort rapport staat op het klembord. Plak het in de melding.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Het rapport kon niet worden gekopieerd. Beschrijf het probleem in je eigen woorden in de melding.</value>
   </data>
 </root>

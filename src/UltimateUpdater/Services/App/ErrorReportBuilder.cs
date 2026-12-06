@@ -96,7 +96,7 @@ public static class ErrorReportBuilder
     /// own UBR value. Best-effort: a locked-down
     /// machine that refuses the read still gets a report, just without the last ".UBR" segment.
     /// </summary>
-    private static string WindowsVersionText()
+    internal static string WindowsVersionText()
     {
         var version = Environment.OSVersion.Version;
         var ubr = ReadUbr();

@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Registro de alterações</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Atalhos de teclado</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Abrir página da versão</value>
   </data>
@@ -3045,5 +3042,95 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>O arquivo de destino não foi encontrado.</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Reinício em breve</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Desligamento em breve</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>O PC reinicia em {0}. Guarde agora o seu trabalho aberto.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>O PC desliga em {0}. Guarde agora o seu trabalho aberto.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motivo: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Reiniciar agora</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Desligar agora</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>O Windows não aceitou o pedido. Reinicie ou desligue o PC você mesmo.</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Ao terminar</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Não fazer nada</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Reiniciar se necessário</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Desligar</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} atualizações concluídas</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Algumas atualizações falharam, por isso o PC continua ligado.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Outra tarefa ainda está em execução, por isso o PC continua ligado.</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Janela principal</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>Na tabela</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Marcar ou desmarcar a linha</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Executar a ação principal da linha</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Mover uma atualização da fila para cima ou para baixo</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copiar o motivo de uma fonte vermelha</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Fechar a janela</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Abrir esta ajuda</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Relatar um problema</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Salvar diagnóstico</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Ajuda (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Um relatório curto está na área de transferência. Cole-o na ocorrência.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Não foi possível copiar o relatório. Descreva o problema com suas próprias palavras na ocorrência.</value>
   </data>
 </root>

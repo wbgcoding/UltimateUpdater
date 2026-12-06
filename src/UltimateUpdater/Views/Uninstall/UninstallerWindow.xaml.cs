@@ -42,6 +42,7 @@ public partial class UninstallerWindow
         Closed += (_, _) => viewModel.RowsRevealRequested -= OnRowsReveal;
 
         DialogKeyboard.CloseOnEscape(this, viewModel.TryClearSearchOnEscape);
+        TitleBarHelp.BindF1(this, HelpTopic.Uninstaller);
         PreviewKeyDown += OnWindowKeyDown;
     }
 

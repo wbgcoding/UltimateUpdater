@@ -100,8 +100,27 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new IgnoreListWindow(new IgnoreListViewModel(settings, names)) });
         });
 
-        Add(list, "dialog.shortcuts", DialogArea, "Keyboard shortcuts list", s =>
-            Task.FromResult(new ReviewScene { Window = new ShortcutsWindow() }));
+        Add(list, "dialog.poweraction.restart", DialogArea, "Restart countdown at the full five minutes", s =>
+        {
+            var clock = new FrozenTimeProvider(DateTimeOffset.UnixEpoch);
+            var viewModel = new PowerActionCountdownViewModel(PowerAction.Restart, "Git", clock);
+            return Task.FromResult(new ReviewScene { Window = new PowerActionCountdownWindow(viewModel) });
+        });
+
+        Add(list, "dialog.poweraction.shutdown.long", DialogArea, "Shutdown countdown near the end with a very long reason", s =>
+        {
+            var clock = new FrozenTimeProvider(DateTimeOffset.UnixEpoch);
+            var viewModel = new PowerActionCountdownViewModel(PowerAction.Shutdown, LongBody + " " + LongBody, clock);
+            clock.Advance(PowerActionPrompt.Countdown - TimeSpan.FromSeconds(59));
+            viewModel.Tick();
+            return Task.FromResult(new ReviewScene { Window = new PowerActionCountdownWindow(viewModel) });
+        });
+
+        Add(list, "dialog.help", DialogArea, "Help with the main window's shortcuts open", s =>
+            Task.FromResult(new ReviewScene { Window = new HelpWindow(new HelpViewModel(HelpTopic.Main, new LoggingService())) }));
+
+        Add(list, "dialog.help-uninstaller", DialogArea, "Help with the uninstaller's shortcuts first", s =>
+            Task.FromResult(new ReviewScene { Window = new HelpWindow(new HelpViewModel(HelpTopic.Uninstaller, new LoggingService())) }));
 
         Add(list, "dialog.history.empty", DialogArea, "Update history with no entries", s =>
         {

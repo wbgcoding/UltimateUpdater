@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Journal des modifications</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Raccourcis clavier</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Ouvrir la page de la version</value>
   </data>
@@ -3045,5 +3042,95 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>Le fichier cible est introuvable.</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Redémarrage imminent</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Arrêt imminent</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Le PC redémarre dans {0}. Enregistrez dès maintenant votre travail en cours.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Le PC s'éteint dans {0}. Enregistrez dès maintenant votre travail en cours.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motif : {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Redémarrer maintenant</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Éteindre maintenant</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows n'a pas accepté la demande. Redémarrez ou éteignez le PC vous-même.</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Ensuite</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Ne rien faire</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Redémarrer si nécessaire</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Éteindre</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} mises à jour terminées</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Certaines mises à jour ont échoué, le PC reste donc allumé.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Une autre tâche est encore en cours, le PC reste donc allumé.</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Aide</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Fenêtre principale</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>Dans le tableau</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Cocher ou décocher la ligne</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Lancer l'action principale de la ligne</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Monter ou descendre une mise à jour de la file</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copier la raison d'une source en rouge</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Fermer la fenêtre</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Ouvrir cette aide</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Signaler un problème</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Enregistrer le diagnostic</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Aide (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Un court rapport est dans le presse-papiers. Collez-le dans le ticket.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Impossible de copier le rapport. Décrivez le problème avec vos propres mots dans le ticket.</value>
   </data>
 </root>

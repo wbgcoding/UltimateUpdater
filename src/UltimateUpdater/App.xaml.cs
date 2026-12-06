@@ -177,6 +177,8 @@ public partial class App : Application
 
         // Wired once so every drive's WMI read reaches the real log.
         Services.Cleanup.DriveMediaTypeReader.Log = logging.Info;
+        PowerActionPrompt.Log = logging.Info;
+        HelpWindow.Logging = logging;
 
         InstallCrashHandlers(logging);
 
@@ -286,6 +288,7 @@ public partial class App : Application
         themeService.SetUseSystemAccent(settings.Current.Ui.UseSystemAccent);
         var iconCache = new IconCacheService(logging);
         var history = new HistoryService(logging);
+        ProblemReport.Configure(settings, history, logging);
 
         // Fire-and-forget off the UI thread; HistoryService's own lock serialises it against a concurrent Append.
         _ = Background.Run(

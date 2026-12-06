@@ -5,6 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Help;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Tests;
@@ -1148,23 +1149,30 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
-    /// <summary>The F1 overview: every entry in <see cref="KeyboardShortcuts.All"/> rendered once, in both
-    /// languages, so a missing localization or an overflowing gesture pill would show up here rather than
-    /// only on the host.</summary>
+    /// <summary>The restart/shutdown countdown with a very long reason: the reason stops at six lines, nothing is clipped, in both themes and the longest language.</summary>
     [Theory]
-    [InlineData("de")]
-    [InlineData("en")]
-    public void Shortcuts_window_renders(string language)
+    [InlineData("light")]
+    [InlineData("dark")]
+    public void Power_action_window_fits_in_light_and_dark(string theme)
     {
         RenderResult? result = null;
 
         WpfHarness.OnUiThread(() =>
         {
-            LocalizationService.Instance.Apply(language);
-            ApplyTheme("light");
+            LocalizationService.Instance.Apply("de");
+            ApplyTheme(theme);
 
-            var window = new ShortcutsWindow();
-            result = WpfHarness.RenderWindow(window, $"shortcuts-{language}", (int)window.Width, (int)window.MaxHeight);
+            var clock = new HandDrivenTimeProvider(new DateTimeOffset(2026, 12, 6, 20, 0, 0, TimeSpan.Zero));
+            var viewModel = new PowerActionCountdownViewModel(PowerAction.Shutdown, string.Join(' ', Enumerable.Repeat("Ein sehr langer Grund, der weit ueber die Zeilen hinausgeht.", 12)), clock);
+            clock.Advance(TimeSpan.FromSeconds(241));
+            viewModel.Tick();
+
+            var window = new PowerActionCountdownWindow(viewModel);
+            result = WpfHarness.RenderWindow(window, $"power-action-{theme}-de", (int)window.Width, (int)window.MaxHeight);
+
+            var reason = (System.Windows.Controls.TextBlock)window.FindName("ReasonBlock");
+            Assert.True(reason.ActualHeight <= 108.5, $"The reason grew to {reason.ActualHeight}px, past six lines.");
+            Assert.Equal("0:59", ((System.Windows.Controls.TextBlock)window.FindName("CountdownText")).Text);
 
             window.Close();
         });
@@ -1380,9 +1388,11 @@ public partial class WindowLayoutTests
                 window.Close();
             }
             {
-                var window = new ShortcutsWindow();
-                results.Add(("shortcuts", WpfHarness.RenderWindow(window,
-                    "shortcuts-scale150-de", (int)(window.Width * 1.5), (int)(window.MaxHeight * 1.5), scale: 1.5)));
+                var viewModel = new HelpViewModel(HelpTopic.Main, new LoggingService());
+                var window = new HelpWindow(viewModel);
+                results.Add(("help", WpfHarness.RenderWindow(window,
+                    "help-scale150-de", (int)(window.Width * 1.5), (int)(window.Height * 1.5), scale: 1.5)));
+                viewModel.Dispose();
                 window.Close();
             }
 

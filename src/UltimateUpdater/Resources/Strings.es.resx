@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Registro de cambios</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Atajos de teclado</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Abrir página de la versión</value>
   </data>
@@ -3045,5 +3042,95 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>No se encontró el archivo de destino.</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Reinicio en breve</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Apagado en breve</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>El PC se reiniciará en {0}. Guarda ahora tu trabajo abierto.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>El PC se apagará en {0}. Guarda ahora tu trabajo abierto.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motivo: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Reiniciar ahora</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Apagar ahora</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows no aceptó la solicitud. Reinicia o apaga el PC tú mismo.</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Al terminar</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>No hacer nada</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Reiniciar si hace falta</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Apagar</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} actualizaciones terminadas</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Algunas actualizaciones fallaron, así que el PC sigue encendido.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Otra tarea sigue en curso, así que el PC sigue encendido.</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Ayuda</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Ventana principal</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>En la tabla</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Marcar o desmarcar la fila</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Ejecutar la acción principal de la fila</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Subir o bajar una actualización en la cola</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copiar el motivo de una fuente en rojo</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Cerrar la ventana</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Abrir esta ayuda</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Informar de un problema</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Guardar diagnóstico</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Ayuda (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Hay un informe breve en el portapapeles. Pégalo en la incidencia.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>No se pudo copiar el informe. Describe el problema con tus propias palabras en la incidencia.</value>
   </data>
 </root>

@@ -523,7 +523,7 @@ public partial class MainViewModel
             var released = EndInstallActivity();
 
             // Surface "installed, reboot pending" results once the batch is done.
-            ReportRebootsFor(InstallBatch);
+            FinishRun(InstallBatch, stopped);
 
             // Held open by a running uninstall: that one hands the pending rows on when it ends.
             if (stopped && released)

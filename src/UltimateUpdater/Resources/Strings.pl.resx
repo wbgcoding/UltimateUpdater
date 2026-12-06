@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Dziennik zmian</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Skróty klawiszowe</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Otwórz stronę wydania</value>
   </data>
@@ -3045,5 +3042,95 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>Nie znaleziono pliku docelowego.</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Wkrótce restart</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Wkrótce wyłączenie</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Komputer uruchomi się ponownie za {0}. Zapisz teraz otwartą pracę.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Komputer wyłączy się za {0}. Zapisz teraz otwartą pracę.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Powód: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Uruchom ponownie teraz</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Wyłącz teraz</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>System Windows nie przyjął żądania. Uruchom ponownie lub wyłącz komputer samodzielnie.</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Po zakończeniu</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Nic nie rób</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Uruchom ponownie w razie potrzeby</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>Zakończono aktualizacje: {0}</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Niektóre aktualizacje się nie powiodły, więc komputer pozostaje włączony.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Inne zadanie nadal trwa, więc komputer pozostaje włączony.</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Pomoc</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Okno główne</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>W tabeli</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Zaznacz lub odznacz wiersz</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Wykonaj główną akcję wiersza</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Przesuń aktualizację w kolejce w górę lub w dół</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Skopiuj powód czerwonego źródła</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Zamknij okno</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Otwórz tę pomoc</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Zgłoś problem</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Zapisz diagnostykę</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Pomoc (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Krótki raport jest w schowku. Wklej go do zgłoszenia.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Nie udało się skopiować raportu. Opisz problem własnymi słowami w zgłoszeniu.</value>
   </data>
 </root>

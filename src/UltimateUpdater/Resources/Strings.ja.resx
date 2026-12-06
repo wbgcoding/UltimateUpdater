@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>変更履歴</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>キーボードショートカット</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>リリースページを開く</value>
   </data>
@@ -3045,5 +3042,95 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>対象ファイルが見つかりませんでした。</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>まもなく再起動します</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>まもなくシャットダウンします</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>PC は {0} 後に再起動します。今すぐ作業中の内容を保存してください。</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>PC は {0} 後にシャットダウンします。今すぐ作業中の内容を保存してください。</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>理由: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>今すぐ再起動</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>今すぐシャットダウン</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows が要求を受け付けませんでした。PC を自分で再起動またはシャットダウンしてください。</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>完了後</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>何もしない</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>必要なら再起動</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>シャットダウン</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} 件の更新が完了しました</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>一部の更新に失敗したため、PC はそのままです。</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>別の作業がまだ実行中のため、PC はそのままです。</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>ヘルプ</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>メインウィンドウ</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>表の中</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>行にチェックを入れる、または外す</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>行のメイン操作を実行する</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>キュー内の更新を上下に移動する</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>赤いソースの理由をコピーする</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>ウィンドウを閉じる</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>このヘルプを開く</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>問題を報告</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>診断情報を保存</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>ヘルプ (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>短いレポートをクリップボードにコピーしました。Issue に貼り付けてください。</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>レポートをコピーできませんでした。Issue に問題をご自身の言葉で書いてください。</value>
   </data>
 </root>

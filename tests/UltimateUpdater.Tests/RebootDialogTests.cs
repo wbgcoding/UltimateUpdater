@@ -101,6 +101,67 @@ public class RebootDialogTests
         });
     }
 
+    /// <summary>"Restart now" no longer starts the restart itself: it opens the countdown, with every package name as the reason.</summary>
+    [Fact]
+    public void Restart_now_opens_the_countdown_with_the_package_names()
+    {
+        var before = PowerActionPrompt.PromptOverride;
+        try
+        {
+            WpfHarness.OnUiThread(() =>
+            {
+                var calls = new List<(PowerAction Action, string Reason)>();
+                PowerActionPrompt.PromptOverride = (action, reason, _) =>
+                {
+                    calls.Add((action, reason));
+                    return Task.FromResult(false);
+                };
+
+                var viewModel = Create();
+                viewModel.MainWindowVisibleOverride = () => true;
+                viewModel.RebootDialogOverride = _ => true;
+
+                viewModel.ShowRebootDialogIfNeeded(["Git", "Node.js"]);
+
+                Assert.Equal([(PowerAction.Restart, "Git, Node.js")], calls);
+            });
+        }
+        finally
+        {
+            PowerActionPrompt.PromptOverride = before;
+        }
+    }
+
+    /// <summary>Cancelling the countdown leaves the restart banner exactly as it was.</summary>
+    [Fact]
+    public void Cancelled_countdown_keeps_the_reboot_notice()
+    {
+        var before = PowerActionPrompt.PromptOverride;
+        try
+        {
+            WpfHarness.OnUiThread(() =>
+            {
+                PowerActionPrompt.PromptOverride = (_, _, _) => Task.FromResult(false);
+
+                var viewModel = Create();
+                viewModel.MainWindowVisibleOverride = () => true;
+                viewModel.RebootDialogOverride = _ => true;
+                viewModel.ShowRebootNotice(1);
+                var infoBefore = viewModel.RebootInfoText;
+
+                viewModel.ShowRebootDialogIfNeeded(["Git"]);
+
+                Assert.True(viewModel.RebootRequiredNotice);
+                Assert.Equal(infoBefore, viewModel.RebootInfoText);
+                Assert.NotEmpty(viewModel.RebootInfoText);
+            });
+        }
+        finally
+        {
+            PowerActionPrompt.PromptOverride = before;
+        }
+    }
+
     private static NotificationService GetNotificationService(MainViewModel viewModel)
     {
         var field = typeof(MainViewModel).GetField("_notifications",
@@ -497,5 +558,121 @@ public class RebootDialogTests
 
             await Task.Delay(2);
         }
+    }
+
+    /// <summary>
+    /// One real batch over a single mock source with the "when done" choice set, every row selected.
+    /// Returns what the countdown was asked for and how often the restart dialog came up; the prompt itself
+    /// never opens (the override answers "cancelled").
+    /// </summary>
+    private static (MainViewModel ViewModel, List<(PowerAction Action, string Reason)> Prompts, int RebootDialogs) RunBatch(string sourceId, AfterRunChoice choice)
+    {
+        var before = PowerActionPrompt.PromptOverride;
+        var prompts = new List<(PowerAction Action, string Reason)>();
+        var rebootDialogs = 0;
+        MainViewModel? viewModel = null;
+        try
+        {
+            PowerActionPrompt.PromptOverride = (action, reason, _) =>
+            {
+                prompts.Add((action, reason));
+                return Task.FromResult(false);
+            };
+
+            WpfHarness.OnUiThread(() =>
+            {
+                var logging = new LoggingService();
+                var settings = new SettingsService(logging, Path.Combine(
+                    ScratchFolder("wu-afterrun-test-"), "settings.json"));
+                settings.Current.Ui.Language = "en";
+
+                var sources = MockUpdateSource.CreateAll().Where(s => s.Id == sourceId).ToList();
+                var history = new HistoryService(logging);
+                var installQueue = new InstallQueue(sources, settings, history, logging, isMockSession: true);
+
+                viewModel = new MainViewModel(
+                    settings, logging, new ThemeService(), new ScanOrchestrator(sources, logging),
+                    new IconCacheService(logging), installQueue, history,
+                    new AutostartService(logging), new NotificationService(settings, logging),
+                    new Services.SelfUpdate.SelfUpdateService(
+                        new System.Net.Http.HttpClient(), logging, new Services.SelfUpdate.PublicUpdateChannel(logging)),
+                    sources)
+                {
+                    MainWindowVisibleOverride = () => true,
+                };
+                viewModel.RebootDialogOverride = _ =>
+                {
+                    rebootDialogs++;
+                    return false;
+                };
+
+                Pump(viewModel.ScanCommand.ExecuteAsync(null));
+                Assert.NotEmpty(viewModel.Updates);
+                foreach (var row in viewModel.Updates)
+                    row.IsSelected = true;
+
+                viewModel.AfterRunAction = choice;
+                viewModel.InstallSelectedCommand.Execute(null);
+                Pump(WaitForFullInstallCycleAsync(viewModel, TimeSpan.FromSeconds(30)));
+            });
+        }
+        finally
+        {
+            PowerActionPrompt.PromptOverride = before;
+        }
+
+        return (viewModel!, prompts, rebootDialogs);
+    }
+
+    [Fact]
+    public void Shutdown_after_a_clean_run_opens_the_countdown()
+    {
+        var (viewModel, prompts, rebootDialogs) = RunBatch("windowsupdate", AfterRunChoice.Shutdown);
+
+        Assert.Equal([(PowerAction.Shutdown, "2 updates finished")], prompts);
+        Assert.Equal(0, rebootDialogs);
+        Assert.Equal(AfterRunChoice.Nothing, viewModel.AfterRunAction);
+        Assert.False(viewModel.HasAfterRunNote);
+    }
+
+    [Fact]
+    public void Failure_skips_the_power_action_and_shows_the_note()
+    {
+        var (viewModel, prompts, _) = RunBatch("pip", AfterRunChoice.Shutdown);
+
+        Assert.Empty(prompts);
+        Assert.True(viewModel.HasAfterRunNote);
+        Assert.Equal(viewModel.Loc["AfterRunSkipped"], viewModel.AfterRunNote);
+    }
+
+    [Fact]
+    public void Restart_if_needed_without_a_restart_request_does_nothing()
+    {
+        var (viewModel, prompts, _) = RunBatch("winget", AfterRunChoice.RestartIfNeeded);
+
+        Assert.All(viewModel.Updates, r => Assert.False(r.NeedsReboot));
+        Assert.Empty(prompts);
+        Assert.False(viewModel.HasAfterRunNote);
+    }
+
+    [Fact]
+    public void Restart_if_needed_with_a_restart_request_opens_the_countdown_instead_of_the_dialog()
+    {
+        var (_, prompts, rebootDialogs) = RunBatch("windowsupdate", AfterRunChoice.RestartIfNeeded);
+
+        var prompt = Assert.Single(prompts);
+        Assert.Equal(PowerAction.Restart, prompt.Action);
+        Assert.Equal(0, rebootDialogs);
+    }
+
+    [Theory]
+    [InlineData("windowsupdate")]
+    [InlineData("pip")]
+    public void Choice_resets_after_every_run(string sourceId)
+    {
+        var (viewModel, _, _) = RunBatch(sourceId, AfterRunChoice.Shutdown);
+
+        Assert.Equal(AfterRunChoice.Nothing, viewModel.AfterRunAction);
+        Assert.Equal(0, viewModel.AfterRunIndex);
     }
 }

@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Registro modifiche</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Scorciatoie da tastiera</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Apri pagina della versione</value>
   </data>
@@ -3045,5 +3042,95 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>Il file di destinazione non è stato trovato.</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Riavvio imminente</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Spegnimento imminente</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Il PC si riavvia tra {0}. Salva subito il lavoro aperto.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Il PC si spegne tra {0}. Salva subito il lavoro aperto.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motivo: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Riavvia ora</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Spegni ora</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows non ha accettato la richiesta. Riavvia o spegni il PC da solo.</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Al termine</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Non fare nulla</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Riavvia se necessario</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Spegni</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} aggiornamenti completati</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Alcuni aggiornamenti non sono riusciti, quindi il PC resta acceso.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Un'altra attività è ancora in corso, quindi il PC resta acceso.</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Aiuto</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Finestra principale</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>Nella tabella</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Selezionare o deselezionare la riga</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Eseguire l'azione principale della riga</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Spostare un aggiornamento in coda su o giù</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copiare il motivo di una fonte rossa</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Chiudere la finestra</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Aprire questa guida</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Segnala un problema</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Salva diagnostica</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Guida (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Un breve rapporto è negli appunti. Incollalo nella segnalazione.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Impossibile copiare il rapporto. Descrivi il problema con parole tue nella segnalazione.</value>
   </data>
 </root>

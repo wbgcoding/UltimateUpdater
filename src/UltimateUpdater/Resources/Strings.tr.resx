@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Sürüm notları</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Klavye kısayolları</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Sürüm sayfasını aç</value>
   </data>
@@ -3045,5 +3042,95 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>Hedef dosya bulunamadı.</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Yakında yeniden başlatılacak</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Yakında kapatılacak</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>Bilgisayar {0} sonra yeniden başlatılacak. Açık çalışmanı şimdi kaydet.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>Bilgisayar {0} sonra kapatılacak. Açık çalışmanı şimdi kaydet.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Neden: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Şimdi yeniden başlat</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Şimdi kapat</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows isteği kabul etmedi. Bilgisayarı kendin yeniden başlat veya kapat.</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>Bitince</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Hiçbir şey yapma</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Gerekirse yeniden başlat</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} güncelleme tamamlandı</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Bazı güncellemeler başarısız oldu, bu yüzden bilgisayar açık kalıyor.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>Başka bir görev hâlâ çalışıyor, bu yüzden bilgisayar açık kalıyor.</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Yardım</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Ana pencere</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>Tabloda</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Satırı işaretle veya işaretini kaldır</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Satırın ana eylemini çalıştır</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Kuyruktaki bir güncellemeyi yukarı veya aşağı taşı</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Kırmızı bir kaynağın nedenini kopyala</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Pencereyi kapat</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Bu yardımı aç</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Sorun bildir</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Tanılamayı kaydet</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Yardım (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Kısa bir rapor panoda. Bunu bildirime yapıştır.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Rapor kopyalanamadı. Sorunu bildirimde kendi sözlerinle anlat.</value>
   </data>
 </root>

@@ -374,9 +374,6 @@
   <data name="ChangelogTitle" xml:space="preserve">
     <value>Jurnal de modificări</value>
   </data>
-  <data name="ShortcutsTitle" xml:space="preserve">
-    <value>Comenzi rapide de la tastatură</value>
-  </data>
   <data name="ChangelogOpenRelease" xml:space="preserve">
     <value>Deschide pagina versiunii</value>
   </data>
@@ -3045,5 +3042,95 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="StartupRiskBrokenTarget" xml:space="preserve">
     <value>Fișierul țintă nu a fost găsit.</value>
+  </data>
+  <data name="PowerActionTitleRestart" xml:space="preserve">
+    <value>Repornire în curând</value>
+  </data>
+  <data name="PowerActionTitleShutdown" xml:space="preserve">
+    <value>Oprire în curând</value>
+  </data>
+  <data name="PowerActionBodyRestart" xml:space="preserve">
+    <value>PC-ul repornește în {0}. Salvează acum lucrul deschis.</value>
+  </data>
+  <data name="PowerActionBodyShutdown" xml:space="preserve">
+    <value>PC-ul se oprește în {0}. Salvează acum lucrul deschis.</value>
+  </data>
+  <data name="PowerActionReason" xml:space="preserve">
+    <value>Motiv: {0}</value>
+  </data>
+  <data name="PowerActionRestartNow" xml:space="preserve">
+    <value>Repornește acum</value>
+  </data>
+  <data name="PowerActionShutdownNow" xml:space="preserve">
+    <value>Oprește acum</value>
+  </data>
+  <data name="PowerActionCancel" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
+  <data name="PowerActionFailed" xml:space="preserve">
+    <value>Windows nu a acceptat cererea. Repornește sau oprește singur PC-ul.</value>
+  </data>
+  <data name="AfterRunLabel" xml:space="preserve">
+    <value>La final</value>
+  </data>
+  <data name="AfterRunNothing" xml:space="preserve">
+    <value>Nu face nimic</value>
+  </data>
+  <data name="AfterRunRestartIfNeeded" xml:space="preserve">
+    <value>Repornește dacă e nevoie</value>
+  </data>
+  <data name="AfterRunShutdown" xml:space="preserve">
+    <value>Oprește</value>
+  </data>
+  <data name="AfterRunReasonUpdates" xml:space="preserve">
+    <value>{0} actualizări finalizate</value>
+  </data>
+  <data name="AfterRunSkipped" xml:space="preserve">
+    <value>Unele actualizări au eșuat, deci PC-ul rămâne pornit.</value>
+  </data>
+  <data name="AfterRunSkippedBusy" xml:space="preserve">
+    <value>O altă sarcină încă rulează, deci PC-ul rămâne pornit.</value>
+  </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Ajutor</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Fereastra principală</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>În tabel</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Bifează sau debifează rândul</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Rulează acțiunea principală a rândului</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Mută o actualizare din coadă în sus sau în jos</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copiază motivul unei surse roșii</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Închide fereastra</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Deschide acest ajutor</value>
+  </data>
+  <data name="HelpReportProblem" xml:space="preserve">
+    <value>Raportează o problemă</value>
+  </data>
+  <data name="HelpSaveDiagnostics" xml:space="preserve">
+    <value>Salvează diagnosticul</value>
+  </data>
+  <data name="HelpButtonTooltip" xml:space="preserve">
+    <value>Ajutor (F1)</value>
+  </data>
+  <data name="ReportProblemCopied" xml:space="preserve">
+    <value>Un raport scurt se află în clipboard. Lipește-l în raportul de problemă.</value>
+  </data>
+  <data name="ReportProblemCopyFailed" xml:space="preserve">
+    <value>Raportul nu a putut fi copiat. Descrie problema cu propriile cuvinte în raportul de problemă.</value>
   </data>
 </root>
