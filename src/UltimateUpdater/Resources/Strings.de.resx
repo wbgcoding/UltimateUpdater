@@ -3133,4 +3133,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Der Bericht konnte nicht kopiert werden. Beschreibe das Problem in der Meldung mit eigenen Worten.</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Kurz erklärt</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Hake die gewünschten Updates an und drücke dann auf Auswahl aktualisieren.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Zeilen mit Selbst öffnen öffnen sich in ihrem Store, Launcher oder auf ihrer Webseite.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Die Pillen unter der Tabelle sind die Quellen. Ein Klick auf eine zeigt nur ihre Zeilen.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Ein Rechtsklick auf eine Zeile ignoriert sie oder erinnert dich später daran.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Mehr in der Hilfe (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Verstanden</value>
+  </data>
 </root>

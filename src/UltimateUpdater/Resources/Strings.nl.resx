@@ -3133,4 +3133,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Het rapport kon niet worden gekopieerd. Beschrijf het probleem in je eigen woorden in de melding.</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Korte rondleiding</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Vink de gewenste updates aan en druk dan op Selectie bijwerken.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Rijen met Zelf openen openen in hun store, launcher of webpagina.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>De pillen onder de tabel zijn de bronnen. Klik op een pil om alleen die rijen te tonen.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Klik met rechts op een rij om hem te negeren of om later herinnerd te worden.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Meer in de help (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Begrepen</value>
+  </data>
 </root>

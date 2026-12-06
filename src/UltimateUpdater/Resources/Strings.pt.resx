@@ -3133,4 +3133,25 @@ Continuar com direitos de administrador?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Não foi possível copiar o relatório. Descreva o problema com suas próprias palavras na ocorrência.</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Visita rápida</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Marca as atualizações que queres e prime Atualizar seleção.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>As linhas marcadas Abrir tu mesmo abrem na sua loja, launcher ou página web.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>As pílulas abaixo da tabela são as origens. Clica numa para ver só as suas linhas.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Clica com o botão direito numa linha para a ignorar ou para ser lembrado mais tarde.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Mais na ajuda (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
 </root>

@@ -648,7 +648,10 @@ public partial class SettingsServiceTests : IDisposable
 
         var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
         var actual = JsonSerializer.Serialize(service.Current, options);
-        var expected = JsonSerializer.Serialize(new AppSettings(), options);
+        // A factory reset keeps the first-start tour dismissed (see SettingsService.Reset).
+        var fresh = new AppSettings();
+        fresh.Ui.TutorialDone = true;
+        var expected = JsonSerializer.Serialize(fresh, options);
 
         Assert.Equal(expected, actual);
     }

@@ -3133,4 +3133,25 @@ Esto no se puede deshacer.</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>No se pudo copiar el informe. Describe el problema con tus propias palabras en la incidencia.</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Guía rápida</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Marca las actualizaciones que quieras y pulsa Actualizar selección.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Las filas marcadas con Abrir tú mismo se abren en su tienda, lanzador o página web.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Las píldoras bajo la tabla son los orígenes. Haz clic en una para ver solo sus filas.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Haz clic derecho en una fila para ignorarla o para que te lo recuerde más tarde.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Más en la ayuda (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
 </root>

@@ -3133,4 +3133,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Raportul nu a putut fi copiat. Descrie problema cu propriile cuvinte în raportul de problemă.</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Tur rapid</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Bifează actualizările dorite, apoi apasă Actualizează selecția.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Rândurile marcate Deschide singur se deschid în magazinul, lansatorul sau pagina lor web.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Pastilele de sub tabel sunt sursele. Apasă pe una ca să vezi doar rândurile ei.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Clic dreapta pe un rând ca să-l ignori sau să ți se amintească mai târziu.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Mai multe în ajutor (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Am înțeles</value>
+  </data>
 </root>

@@ -3133,4 +3133,25 @@ Continuer avec les droits administrateur ?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Impossible de copier le rapport. Décrivez le problème avec vos propres mots dans le ticket.</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Visite rapide</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Coche les mises à jour voulues, puis appuie sur Mettre à jour la sélection.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Les lignes marquées Ouvrir soi-même s’ouvrent dans leur boutique, leur lanceur ou leur page web.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Les pastilles sous le tableau sont les sources. Clique sur l’une d’elles pour n’afficher que ses lignes.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Fais un clic droit sur une ligne pour l’ignorer ou pour un rappel plus tard.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Plus d’infos dans l’aide (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Compris</value>
+  </data>
 </root>

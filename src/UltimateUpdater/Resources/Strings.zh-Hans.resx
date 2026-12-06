@@ -3133,4 +3133,25 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>无法复制报告。请在问题中用你自己的话描述该问题。</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>快速导览</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>勾选需要的更新，然后点击“更新所选项”。</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>标记为“自行打开”的行会在其商店、启动器或网页中打开。</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>表格下方的标签是更新来源。点击其中一个，只显示该来源的行。</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>右键单击某一行，可以忽略它或稍后提醒。</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>在帮助中了解更多 (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>知道了</value>
+  </data>
 </root>

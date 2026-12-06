@@ -3133,4 +3133,25 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Nie udało się skopiować raportu. Opisz problem własnymi słowami w zgłoszeniu.</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Krótki przewodnik</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Zaznacz wybrane aktualizacje, a potem naciśnij Aktualizuj zaznaczone.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Wiersze oznaczone Otwórz samodzielnie otwierają się w swoim sklepie, launcherze lub na stronie.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Pigułki pod tabelą to źródła. Kliknij jedną, aby pokazać tylko jej wiersze.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Kliknij wiersz prawym przyciskiem, aby go zignorować lub otrzymać przypomnienie później.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Więcej w pomocy (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Rozumiem</value>
+  </data>
 </root>

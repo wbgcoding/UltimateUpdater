@@ -3133,4 +3133,25 @@ Continue with admin rights?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Could not copy the report. Describe the problem in the issue in your own words.</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Quick tour</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>Tick the updates you want, then press Update selected.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Rows marked Open yourself open in their store, launcher or web page.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>The pills below the table are the sources. Click one to show only its rows.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Right-click a row to ignore it or to be reminded later.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>More in the help (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Got it</value>
+  </data>
 </root>

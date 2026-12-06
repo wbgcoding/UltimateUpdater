@@ -354,6 +354,7 @@ public partial class MainViewModel
         // A clean scan removes rows nothing found; a cancelled one keeps the partial table, since its seen-set is incomplete.
         if (completedCleanly)
         {
+            ShowFirstRunTutorial();
             _scanResultKnown = true;
             RemoveStaleRows();
 

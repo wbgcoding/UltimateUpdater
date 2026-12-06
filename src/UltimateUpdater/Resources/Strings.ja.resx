@@ -3133,4 +3133,25 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>レポートをコピーできませんでした。Issue に問題をご自身の言葉で書いてください。</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>かんたんガイド</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>必要な更新にチェックを入れて、［選択項目を更新］を押します。</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>［自分で開く］の行は、それぞれのストア、ランチャー、または Web ページで開きます。</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>表の下のピルは取得元です。クリックするとその取得元の行だけを表示します。</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>行を右クリックすると、無視したり後で通知したりできます。</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>詳しくはヘルプへ (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>OK</value>
+  </data>
 </root>

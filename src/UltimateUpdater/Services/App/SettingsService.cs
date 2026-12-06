@@ -112,6 +112,8 @@ public sealed class SettingsService
             Current.StartupManager = defaults.StartupManager;
             Current.Notify = defaults.Notify;
             Current.Install = defaults.Install;
+            // A factory reset does not replay the introduction.
+            defaults.Ui.TutorialDone = Current.Ui.TutorialDone;
             Current.Ui = defaults.Ui;
             Current.Autostart = defaults.Autostart;
             Current.SelfUpdate = defaults.SelfUpdate;
@@ -583,6 +585,9 @@ public sealed class SettingsService
 
             main.ShownColumns.Remove("publisher");
         }
+
+        if (settings.SchemaVersion < 3)
+            settings.Ui.TutorialDone = true;
 
         AutomationSettingsNormalizer.MigrateLegacyScanFields(settings, apply: settings.SchemaVersion < 3);
 

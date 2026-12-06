@@ -3133,4 +3133,25 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="ReportProblemCopyFailed" xml:space="preserve">
     <value>Rapor kopyalanamadı. Sorunu bildirimde kendi sözlerinle anlat.</value>
   </data>
+  <data name="TutorialTitle" xml:space="preserve">
+    <value>Kısa tur</value>
+  </data>
+  <data name="TutorialStep1" xml:space="preserve">
+    <value>İstediğin güncellemeleri işaretle, sonra Seçilenleri güncelle düğmesine bas.</value>
+  </data>
+  <data name="TutorialStep2" xml:space="preserve">
+    <value>Kendin aç olarak işaretli satırlar kendi mağazasında, başlatıcısında veya web sayfasında açılır.</value>
+  </data>
+  <data name="TutorialStep3" xml:space="preserve">
+    <value>Tablonun altındaki haplar kaynaklardır. Yalnızca o kaynağın satırlarını görmek için birine tıkla.</value>
+  </data>
+  <data name="TutorialStep4" xml:space="preserve">
+    <value>Bir satırı yok saymak veya daha sonra hatırlatılmak için sağ tıkla.</value>
+  </data>
+  <data name="TutorialMore" xml:space="preserve">
+    <value>Yardımda daha fazlası (F1)</value>
+  </data>
+  <data name="TutorialDismiss" xml:space="preserve">
+    <value>Anladım</value>
+  </data>
 </root>
