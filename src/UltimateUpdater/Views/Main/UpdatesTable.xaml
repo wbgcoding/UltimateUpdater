@@ -6,138 +6,87 @@
              xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls"
              xmlns:converters="clr-namespace:UltimateUpdater.Views.Converters">
     <UserControl.Resources>
-        <converters:ShortcutTooltipConverter x:Key="ShortcutTooltip"/>
-        <converters:UpperCaseConverter x:Key="UpperCase"/>
-        <!-- The table's row buttons: outline only, no grey fill, so a column of them reads as quiet controls on
-             the table surface. Hover and pressed fills come from the stock template. -->
-        <Style x:Key="RowOutlineButton" TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="UpdatesTable.Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
-        <!-- The sort mark beside a sortable column title: only the active direction, in the accent. Fixed width
-             so the mark never nudges the label. -->
-        <Style x:Key="SortGlyphText" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="Width" Value="14"/>
-            <Setter Property="TextAlignment" Value="Left"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-        </Style>
-
-        <!-- Same tone as the app-wide "PanelSurfaceBorder" (App.xaml): the updates table sits directly under the
-             hint banner, which uses that style, so the two must match. -->
-        <Style x:Key="SectionCard" TargetType="Border" BasedOn="{StaticResource PanelSurfaceBorder}"/>
-
-        <!-- The available version as a link: accent text, underlined on hover and keyboard focus. The label lives
-             in the template (not in Content) so the triggers can underline it. Used where a row has a changelog
-             to open. -->
-        <Style x:Key="VersionLinkButton" TargetType="Button">
-            <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Focusable" Value="True"/>
-            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <TextBlock x:Name="Label" Text="{TemplateBinding Content}" FontSize="12" FontWeight="SemiBold"
-                                   Foreground="{TemplateBinding Foreground}"
-                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                   VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
-                                   Style="{StaticResource TabularNumberText}"/>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Label" Property="TextDecorations" Value="Underline"/>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Label" Property="TextDecorations" Value="Underline"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Shared by every row with the full action set (main table rows and manual-open rows). A ContextMenu is
-             outside the visual tree, so it takes its DataContext from the row that opened it
-             (PlacementTarget.DataContext below). The Steam sub-row's smaller 3-item menu is deliberately its own
-             ContextMenu. -->
-        <ContextMenu x:Key="RowActionsMenu" Style="{StaticResource RowContextMenu}" Opened="RowActionsMenu_Opened"
-                     DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding StartHeader}" Command="{Binding StartCommand}"
-                      Visibility="{Binding CanStart, Converter={StaticResource BoolToVisibility}}"/>
-            <!-- Names what will open (a web page, or the plain word for a
-                 launcher); the shared "Open" is the tray menu's and the folder
-                 action's and must not be renamed under them. -->
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding OpenTargetHeader}" Command="{Binding OpenCommand}"
-                      Visibility="{Binding CanOpen, Converter={StaticResource BoolToVisibility}}"/>
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding RetryHeader}" Command="{Binding RetryCommand}"
-                      Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding UninstallHeader}" Command="{Binding UninstallCommand}"
-                      Visibility="{Binding CanUninstall, Converter={StaticResource BoolToVisibility}}"/>
-            <!-- "back to the previous version", offered only once a successful install on
-                 record can actually be undone (ShowDowngradeButton on the row). -->
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding DowngradeHeader}" Command="{Binding DowngradeCommand}"
-                      Visibility="{Binding ShowDowngradeButton, Converter={StaticResource BoolToVisibility}}"/>
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding OpenFolderHeader}" Command="{Binding OpenFolderCommand}"
-                      Visibility="{Binding CanOpenFolder, Converter={StaticResource BoolToVisibility}}"/>
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding InfoLinkHeader}" Command="{Binding OpenInfoLinkCommand}"
-                      Visibility="{Binding HasInfoLink, Converter={StaticResource BoolToVisibility}}"/>
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding IgnoreHeader}" Command="{Binding IgnoreCommand}"
-                      Visibility="{Binding ShowIgnoreVersionEntry, Converter={StaticResource BoolToVisibility}}"/>
-            <!-- hidden once the whole package is already ignored, it would say
-                 nothing the row is not already doing -->
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding IgnoreAllHeader}" Command="{Binding IgnoreAllVersionsCommand}"
-                      Visibility="{Binding ShowIgnoreAllEntry, Converter={StaticResource BoolToVisibility}}"/>
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding IgnoreSimpleHeader}" Command="{Binding IgnoreCommand}"
-                      Visibility="{Binding IsManualOnly, Converter={StaticResource BoolToVisibility}}"/>
-            <!-- "Remind me later": hidden once the row is already ignored (no snooze concept until
-                 un-ignored) or already snoozed (the "show again now" entry below takes over instead). -->
-            <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding SnoozeHeader}"
-                      Visibility="{Binding ShowSnoozeMenu, Converter={StaticResource BoolToVisibility}}">
+            <!-- Shared by every row with the full action set (main table rows and manual-open rows). A ContextMenu is
+                 outside the visual tree, so it takes its DataContext from the row that opened it
+                 (PlacementTarget.DataContext below). The Steam sub-row's smaller 3-item menu is deliberately its own
+                 ContextMenu. -->
+            <ContextMenu x:Key="RowActionsMenu" Style="{StaticResource RowContextMenu}" Opened="RowActionsMenu_Opened"
+                         DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                 <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding SnoozeOneDayHeader}" Command="{Binding SnoozeCommand}" CommandParameter="day"/>
+                          Header="{Binding StartHeader}" Command="{Binding StartCommand}"
+                          Visibility="{Binding CanStart, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- Names what will open (a web page, or the plain word for a
+                     launcher); the shared "Open" is the tray menu's and the folder
+                     action's and must not be renamed under them. -->
                 <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding SnoozeOneWeekHeader}" Command="{Binding SnoozeCommand}" CommandParameter="week"/>
+                          Header="{Binding OpenTargetHeader}" Command="{Binding OpenCommand}"
+                          Visibility="{Binding CanOpen, Converter={StaticResource BoolToVisibility}}"/>
                 <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding SnoozeOneMonthHeader}" Command="{Binding SnoozeCommand}" CommandParameter="month"/>
-            </MenuItem>
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding UnsnoozeHeader}" Command="{Binding UnsnoozeCommand}"
-                      Visibility="{Binding ShowUnsnoozeEntry, Converter={StaticResource BoolToVisibility}}"/>
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding DetailsHeader}" Command="{Binding ShowErrorDetailCommand}"
-                      Visibility="{Binding HasInstallError, Converter={StaticResource BoolToVisibility}}"/>
-            <!-- Only for a failure classified as interactively maybe fixable, never for
-                 "restart needed" or "no applicable package". -->
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding RetryInteractiveHeader}" Command="{Binding RetryInteractiveCommand}"
-                      Visibility="{Binding ShowRetryInteractiveButton, Converter={StaticResource BoolToVisibility}}"/>
-            <!-- Only for winget's different-install-technology refusal. -->
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding ReinstallHeader}" Command="{Binding ReinstallCommand}"
-                      ToolTip="{Binding ReinstallTooltip}"
-                      Visibility="{Binding ShowReinstallButton, Converter={StaticResource BoolToVisibility}}"/>
-            <!-- The only way out of NeedsManualWork, Install/Retry stay hidden until this is used. -->
-            <MenuItem Style="{StaticResource RowMenuItem}"
-                      Header="{Binding ResetPersistentFailureHeader}" Command="{Binding ResetPersistentFailureCommand}"
-                      Visibility="{Binding ShowResetPersistentFailureEntry, Converter={StaticResource BoolToVisibility}}"/>
-        </ContextMenu>
+                          Header="{Binding RetryHeader}" Command="{Binding RetryCommand}"
+                          Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding UninstallHeader}" Command="{Binding UninstallCommand}"
+                          Visibility="{Binding CanUninstall, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- "back to the previous version", offered only once a successful install on
+                     record can actually be undone (ShowDowngradeButton on the row). -->
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding DowngradeHeader}" Command="{Binding DowngradeCommand}"
+                          Visibility="{Binding ShowDowngradeButton, Converter={StaticResource BoolToVisibility}}"/>
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding OpenFolderHeader}" Command="{Binding OpenFolderCommand}"
+                          Visibility="{Binding CanOpenFolder, Converter={StaticResource BoolToVisibility}}"/>
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding InfoLinkHeader}" Command="{Binding OpenInfoLinkCommand}"
+                          Visibility="{Binding HasInfoLink, Converter={StaticResource BoolToVisibility}}"/>
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding IgnoreHeader}" Command="{Binding IgnoreCommand}"
+                          Visibility="{Binding ShowIgnoreVersionEntry, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- hidden once the whole package is already ignored, it would say
+                     nothing the row is not already doing -->
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding IgnoreAllHeader}" Command="{Binding IgnoreAllVersionsCommand}"
+                          Visibility="{Binding ShowIgnoreAllEntry, Converter={StaticResource BoolToVisibility}}"/>
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding IgnoreSimpleHeader}" Command="{Binding IgnoreCommand}"
+                          Visibility="{Binding IsManualOnly, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- "Remind me later": hidden once the row is already ignored (no snooze concept until
+                     un-ignored) or already snoozed (the "show again now" entry below takes over instead). -->
+                <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding SnoozeHeader}"
+                          Visibility="{Binding ShowSnoozeMenu, Converter={StaticResource BoolToVisibility}}">
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding SnoozeOneDayHeader}" Command="{Binding SnoozeCommand}" CommandParameter="day"/>
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding SnoozeOneWeekHeader}" Command="{Binding SnoozeCommand}" CommandParameter="week"/>
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding SnoozeOneMonthHeader}" Command="{Binding SnoozeCommand}" CommandParameter="month"/>
+                </MenuItem>
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding UnsnoozeHeader}" Command="{Binding UnsnoozeCommand}"
+                          Visibility="{Binding ShowUnsnoozeEntry, Converter={StaticResource BoolToVisibility}}"/>
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding DetailsHeader}" Command="{Binding ShowErrorDetailCommand}"
+                          Visibility="{Binding HasInstallError, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- Only for a failure classified as interactively maybe fixable, never for
+                     "restart needed" or "no applicable package". -->
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding RetryInteractiveHeader}" Command="{Binding RetryInteractiveCommand}"
+                          Visibility="{Binding ShowRetryInteractiveButton, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- Only for winget's different-install-technology refusal. -->
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding ReinstallHeader}" Command="{Binding ReinstallCommand}"
+                          ToolTip="{Binding ReinstallTooltip}"
+                          Visibility="{Binding ShowReinstallButton, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- The only way out of NeedsManualWork, Install/Retry stay hidden until this is used. -->
+                <MenuItem Style="{StaticResource RowMenuItem}"
+                          Header="{Binding ResetPersistentFailureHeader}" Command="{Binding ResetPersistentFailureCommand}"
+                          Visibility="{Binding ShowResetPersistentFailureEntry, Converter={StaticResource BoolToVisibility}}"/>
+            </ContextMenu>
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <!-- Results. Same 24px page margin on the right as on the left, so the card is
