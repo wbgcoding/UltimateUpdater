@@ -42,12 +42,16 @@ internal sealed class ServiceControlServer : IDisposable
     private readonly PipeSecurity _security;
     private readonly CancellationTokenSource _stop = new();
     private readonly SemaphoreSlim _serving = new(MaxServing, MaxServing);
+    private readonly WorkerStartLimiter _limiter;
     private Task? _loop;
 
-    internal ServiceControlServer(Hooks hooks, ServiceLog log, string pipeName = ServiceControlProtocol.PipeName, PipeSecurity? security = null)
+    internal ServiceControlServer(
+        Hooks hooks, ServiceLog log, string pipeName = ServiceControlProtocol.PipeName, PipeSecurity? security = null,
+        WorkerStartLimiter? limiter = null)
     {
         _hooks = hooks;
         _log = log;
+        _limiter = limiter ?? new WorkerStartLimiter();
         _pipeName = pipeName;
         _security = security ?? DefaultSecurity();
     }
@@ -210,7 +214,7 @@ internal sealed class ServiceControlServer : IDisposable
                 }
 
                 var caller = new ServiceControlProtocol.Caller(
-                    config, pid, (pipeName, clientPid) => Started(_hooks.StartWorker(session, sid, pipeName, clientPid), pid));
+                    config, pid, (pipeName, clientPid) => Started(StartLimited(session, sid, pipeName, clientPid), pid));
                 var answer = ServiceControlProtocol.Respond(line, caller);
                 if (answer is null)
                 {
@@ -228,6 +232,25 @@ internal sealed class ServiceControlServer : IDisposable
         {
             _log.Warn("Control pipe: a client was closed after an error.");
         }
+    }
+
+    /// <summary>One live worker per account and a pause between starts, so a request loop cannot pile up elevated processes.</summary>
+    private LaunchResult StartLimited(uint session, string sid, string pipeName, int clientPid)
+    {
+        if (!_limiter.TryReserve(sid))
+            return LaunchResult.Refused(NotStarted.Busy);
+
+        var result = LaunchResult.Refused(NotStarted.Failed);
+        try
+        {
+            result = _hooks.StartWorker(session, sid, pipeName, clientPid);
+        }
+        finally
+        {
+            _limiter.Complete(sid, result);
+        }
+
+        return result;
     }
 
     private LaunchResult Started(LaunchResult result, int clientPid)

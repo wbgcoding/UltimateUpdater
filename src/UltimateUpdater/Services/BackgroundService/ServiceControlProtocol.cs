@@ -33,6 +33,7 @@ internal static partial class ServiceControlProtocol
     internal const string ErrorUnsafeEnvironment = "unsafe-environment";
     internal const string ErrorNoSession = "no-session";
     internal const string ErrorFailed = "failed";
+    internal const string ErrorBusy = "busy";
     internal const string ErrorNotAvailable = "not-available";
 
     private static readonly JsonSerializerOptions Json = new()
@@ -119,6 +120,7 @@ internal static partial class ServiceControlProtocol
         NotStarted.NoAdmin => ErrorNoAdmin,
         NotStarted.UnsafeEnvironment => ErrorUnsafeEnvironment,
         NotStarted.NoSession => ErrorNoSession,
+        NotStarted.Busy => ErrorBusy,
         _ => ErrorFailed,
     };
 

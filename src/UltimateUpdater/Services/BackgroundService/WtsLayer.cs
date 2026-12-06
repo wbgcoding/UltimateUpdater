@@ -13,6 +13,9 @@ internal enum NotStarted
     UnsafeEnvironment,
     NoAdmin,
     Failed,
+
+    /// <summary>The account already has a worker running, or started one a moment ago (<see cref="WorkerStartLimiter"/>).</summary>
+    Busy,
 }
 
 /// <summary>Outcome of one start: the new process id, or the reason nothing was started.</summary>
