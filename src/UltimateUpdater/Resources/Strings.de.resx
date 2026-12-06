@@ -3181,4 +3181,16 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>Eifrig (3 Monate, ab 200 MB)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Installationsordner öffnen</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Namen kopieren</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Deinstallationsbefehl kopieren</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Im Web suchen</value>
+  </data>
 </root>

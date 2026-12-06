@@ -371,7 +371,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// <summary>Shows the saved rows; they can be ticked at once, the run waits for the full read.</summary>
     private void ShowPreview(UninstallCachedListing cached, Stopwatch timer)
     {
-        _all = cached.Listings.Select(listing => new UninstallRowViewModel(listing, OnRowSelectionChanged).AsUnverified()).ToList();
+        _all = cached.Listings.Select(listing => NewRow(listing).AsUnverified()).ToList();
         PreviewSavedAt = cached.SavedAt;
         _logging.Info($"uninstaller preview: {_all.Count} rows from cache");
         Refresh();
@@ -432,7 +432,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
             }
             else
             {
-                merged.Add(new UninstallRowViewModel(listing, OnRowSelectionChanged));
+                merged.Add(NewRow(listing));
             }
         }
 
@@ -480,7 +480,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     /// <summary>Replaces the table's content. Ticks do not survive: the rows are new.</summary>
     internal void SetListings(IReadOnlyList<UninstallListing> listings)
     {
-        _all = listings.Select(listing => new UninstallRowViewModel(listing, OnRowSelectionChanged)).ToList();
+        _all = listings.Select(listing => NewRow(listing)).ToList();
         Refresh();
         UpdateSelectionState();
         ResolveIcons();

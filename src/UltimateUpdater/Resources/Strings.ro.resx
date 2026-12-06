@@ -3181,4 +3181,16 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>Zelos (3 luni, de la 200 MB)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Deschide folderul de instalare</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Copiază numele</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Copiază comanda de dezinstalare</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Caută pe web</value>
+  </data>
 </root>

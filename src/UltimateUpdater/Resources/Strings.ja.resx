@@ -3181,4 +3181,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>積極的 (3か月、200 MB以上)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>インストール フォルダーを開く</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>名前をコピー</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>アンインストール コマンドをコピー</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Web で検索</value>
+  </data>
 </root>

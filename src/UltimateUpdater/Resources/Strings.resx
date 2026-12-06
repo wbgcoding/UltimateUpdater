@@ -3181,4 +3181,16 @@ Continue with admin rights?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>Eager (3 months, 200 MB or more)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Open install folder</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Copy name</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Copy uninstall command</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Search the web</value>
+  </data>
 </root>

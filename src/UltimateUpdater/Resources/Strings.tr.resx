@@ -3181,4 +3181,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>İsteli (3 ay, 200 MB ve üzeri)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Yükleme klasörünü aç</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Adı kopyala</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Kaldırma komutunu kopyala</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Web'de ara</value>
+  </data>
 </root>

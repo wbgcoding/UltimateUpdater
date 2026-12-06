@@ -3181,4 +3181,16 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>IJverig (3 maanden, vanaf 200 MB)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Installatiemap openen</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Naam kopiëren</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Verwijderopdracht kopiëren</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Zoeken op het web</value>
+  </data>
 </root>

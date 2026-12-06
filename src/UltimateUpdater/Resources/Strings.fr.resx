@@ -3181,4 +3181,16 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>Zélé (3 mois, à partir de 200 Mo)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier d'installation</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Copier le nom</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Copier la commande de désinstallation</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Rechercher sur le web</value>
+  </data>
 </root>

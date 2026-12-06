@@ -279,6 +279,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         nameof(ReasonText), nameof(RiskTooltip), nameof(MethodText), nameof(NoteText), nameof(HasNote), nameof(UnavailableReason), nameof(SortName),
         nameof(SourceLabel), nameof(FolderText), nameof(FolderPath), nameof(OriginText), nameof(HasOrigin),
         nameof(DetailText), nameof(HasDetail), nameof(ShowsMethodTag), nameof(RowTooltip), nameof(InfoText), nameof(HasInfo),
+        nameof(HasFolder), nameof(UninstallCommandText), nameof(HasUninstallCommand), nameof(SearchWebUrl),
     ];
 
     /// <summary>Re-reads every localized text after a language change.</summary>
@@ -298,6 +299,7 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         OnPropertyChanged(nameof(InstalledText));
         OnPropertyChanged(nameof(LastUsedUtc));
         OnPropertyChanged(nameof(LastUsedText));
+        RefreshMenuText();
     }
 }
 

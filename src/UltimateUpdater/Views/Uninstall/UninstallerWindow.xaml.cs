@@ -105,6 +105,13 @@ public partial class UninstallerWindow
         _viewModel.ClickRow(row, list.Items.OfType<UninstallRowViewModel>().ToList(), (Keyboard.Modifiers & ModifierKeys.Shift) != 0);
     }
 
+    /// <summary>The row menu is about to open: the row re-checks what it can offer (the install folder).</summary>
+    private void OnRowMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: UninstallRowViewModel row })
+            row.RefreshMenuState();
+    }
+
     /// <summary>Space ticks or unticks the focused row; Ctrl+A works like the header box.</summary>
     private void OnRowListKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
     {

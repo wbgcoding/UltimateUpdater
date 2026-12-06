@@ -3181,4 +3181,16 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>Zelante (3 mesi, da 200 MB)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Apri cartella di installazione</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Copia nome</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Copia comando di disinstallazione</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Cerca sul web</value>
+  </data>
 </root>

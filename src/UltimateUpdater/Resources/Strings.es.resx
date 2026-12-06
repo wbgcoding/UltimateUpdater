@@ -3181,4 +3181,16 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>Atento (3 meses, desde 200 MB)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Abrir carpeta de instalación</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Copiar nombre</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Copiar comando de desinstalación</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Buscar en la web</value>
+  </data>
 </root>

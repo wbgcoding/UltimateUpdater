@@ -135,7 +135,28 @@
 
             <DataTemplate x:Key="UninstallRowTemplate">
                 <Grid MinHeight="52" Background="Transparent"
-                      ToolTip="{Binding RowTooltip, Converter={StaticResource EmptyToNull}}">
+                      ToolTip="{Binding RowTooltip, Converter={StaticResource EmptyToNull}}"
+                      ContextMenuOpening="OnRowMenuOpening">
+                    <Grid.ContextMenu>
+                        <!-- Same themed card surface as the update table's row menu. Nothing in it runs a command. -->
+                        <ContextMenu Style="{StaticResource RowContextMenu}"
+                                     DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                            <MenuItem Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding OpenFolderHeader}"
+                                      Command="{Binding OpenFolderCommand}"
+                                      Visibility="{Binding HasFolder, Converter={StaticResource BoolToVisibility}}"/>
+                            <MenuItem Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding CopyNameHeader}"
+                                      Command="{Binding CopyNameCommand}"/>
+                            <MenuItem Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding CopyCommandHeader}"
+                                      Command="{Binding CopyUninstallCommandCommand}"
+                                      Visibility="{Binding HasUninstallCommand, Converter={StaticResource BoolToVisibility}}"/>
+                            <MenuItem Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding SearchWebHeader}"
+                                      Command="{Binding SearchWebCommand}"/>
+                        </ContextMenu>
+                    </Grid.ContextMenu>
                     <!-- A ticked row is tinted with the accent, so the choice reads from across the list in both themes. -->
                     <Border Background="{DynamicResource AccentFillColorDefaultBrush}" Opacity="0.13" IsHitTestVisible="False"
                             Visibility="{Binding IsSelected, Converter={StaticResource BoolToVisibility}}"/>

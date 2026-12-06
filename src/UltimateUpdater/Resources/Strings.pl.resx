@@ -3181,4 +3181,16 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>Gorliwie (3 miesiące, od 200 MB)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Otwórz folder instalacji</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Kopiuj nazwę</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Kopiuj polecenie odinstalowania</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Szukaj w sieci</value>
+  </data>
 </root>

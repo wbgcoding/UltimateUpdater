@@ -3181,4 +3181,16 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerSensitivityEager" xml:space="preserve">
     <value>积极 (3 个月，200 MB 及以上)</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>打开安装文件夹</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>复制名称</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>复制卸载命令</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>在网络上搜索</value>
+  </data>
 </root>
