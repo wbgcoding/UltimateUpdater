@@ -27,6 +27,19 @@ public static class KeyboardShortcuts
         new("UninstallerTitle", "Ctrl+U", Key.U, ModifierKeys.Control),
         new("HistoryButton", "Ctrl+H", Key.H, ModifierKeys.Control),
         new("SettingsButton", "Ctrl+,", Key.OemComma, ModifierKeys.Control),
-        new("ShortcutsTitle", "F1", Key.F1, ModifierKeys.None),
+        new("HelpTitle", "F1", Key.F1, ModifierKeys.None),
+    ];
+
+    /// <summary>One line of the help window's shortcut list: the keys as shown, and the localization key of what they do.</summary>
+    public sealed record HelpLine(string Keys, string DescriptionKey);
+
+    /// <summary>The keys that work on a focused row or its neighbours, handled where the control lives (the table's list, the install band, the source pills) rather than as window key bindings.</summary>
+    public static readonly HelpLine[] TableRowKeys =
+    [
+        new("Space", "HelpKeyRowSpace"),
+        new("Enter", "HelpKeyRowEnter"),
+        new("Delete", "IgnoreButton"),
+        new("Alt+Up / Alt+Down", "HelpKeyQueueReorder"),
+        new("Ctrl+C", "HelpKeyCopyPillError"),
     ];
 }

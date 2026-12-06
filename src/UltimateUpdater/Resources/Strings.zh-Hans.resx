@@ -3040,4 +3040,31 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>另一项任务仍在运行，因此电脑保持开机。</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>帮助</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>主窗口</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>在表格中</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>勾选或取消勾选该行</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>执行该行的主要操作</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>在队列中上移或下移更新</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>复制红色来源的原因</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>关闭窗口</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>打开此帮助</value>
+  </data>
 </root>

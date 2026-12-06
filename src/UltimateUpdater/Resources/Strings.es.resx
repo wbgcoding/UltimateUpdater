@@ -3040,4 +3040,31 @@ Esto no se puede deshacer.</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>Otra tarea sigue en curso, así que el PC sigue encendido.</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Ayuda</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Ventana principal</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>En la tabla</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Marcar o desmarcar la fila</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Ejecutar la acción principal de la fila</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Subir o bajar una actualización en la cola</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copiar el motivo de una fuente en rojo</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Cerrar la ventana</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Abrir esta ayuda</value>
+  </data>
 </root>

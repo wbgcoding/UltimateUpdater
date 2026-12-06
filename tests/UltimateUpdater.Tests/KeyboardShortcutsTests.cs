@@ -82,7 +82,7 @@ public class KeyboardShortcutsTests
 
         foreach (var entry in KeyboardShortcuts.All)
         {
-            if (entry.LabelKey == "ShortcutsTitle")
+            if (entry.LabelKey == "HelpTitle")
                 continue;
 
             if (!xaml.Contains($"ConverterParameter={entry.LabelKey}"))

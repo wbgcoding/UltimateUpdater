@@ -3040,4 +3040,31 @@ Continue with admin rights?</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>Another task is still running, so the PC stays on.</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Main window</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>In the table</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Tick or untick the row</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Run the row's main action</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Move a queued update up or down</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copy the reason of a red source</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Close the window</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Open this help</value>
+  </data>
 </root>

@@ -3040,4 +3040,31 @@ Continuare con privilegi di amministratore?</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>Un'altra attività è ancora in corso, quindi il PC resta acceso.</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Aiuto</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Finestra principale</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>Nella tabella</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Selezionare o deselezionare la riga</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Eseguire l'azione principale della riga</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Spostare un aggiornamento in coda su o giù</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copiare il motivo di una fonte rossa</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Chiudere la finestra</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Aprire questa guida</value>
+  </data>
 </root>

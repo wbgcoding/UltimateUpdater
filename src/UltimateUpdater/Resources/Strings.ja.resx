@@ -3040,4 +3040,31 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>別の作業がまだ実行中のため、PC はそのままです。</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>ヘルプ</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>メインウィンドウ</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>表の中</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>行にチェックを入れる、または外す</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>行のメイン操作を実行する</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>キュー内の更新を上下に移動する</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>赤いソースの理由をコピーする</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>ウィンドウを閉じる</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>このヘルプを開く</value>
+  </data>
 </root>

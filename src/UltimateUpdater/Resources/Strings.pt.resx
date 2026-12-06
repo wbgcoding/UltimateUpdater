@@ -3040,4 +3040,31 @@ Continuar com direitos de administrador?</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>Outra tarefa ainda está em execução, por isso o PC continua ligado.</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Ajuda</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Janela principal</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>Na tabela</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Marcar ou desmarcar a linha</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Executar a ação principal da linha</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Mover uma atualização da fila para cima ou para baixo</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copiar o motivo de uma fonte vermelha</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Fechar a janela</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Abrir esta ajuda</value>
+  </data>
 </root>

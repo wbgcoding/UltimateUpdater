@@ -3040,4 +3040,31 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>Een andere taak loopt nog, dus de pc blijft aan.</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Hoofdvenster</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>In de tabel</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>De rij aan- of uitvinken</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>De hoofdactie van de rij uitvoeren</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Een update in de wachtrij omhoog of omlaag verplaatsen</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>De reden van een rode bron kopiëren</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Het venster sluiten</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Deze help openen</value>
+  </data>
 </root>

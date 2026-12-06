@@ -3040,4 +3040,31 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>Eine andere Aufgabe läuft noch, deshalb bleibt der PC an.</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Hilfe</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Hauptfenster</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>In der Tabelle</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Zeile an- oder abhaken</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Hauptaktion der Zeile ausführen</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Update in der Warteschlange nach oben oder unten schieben</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Grund einer roten Quelle kopieren</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Fenster schließen</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Diese Hilfe öffnen</value>
+  </data>
 </root>

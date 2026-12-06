@@ -3040,4 +3040,31 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>Başka bir görev hâlâ çalışıyor, bu yüzden bilgisayar açık kalıyor.</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Yardım</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Ana pencere</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>Tabloda</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Satırı işaretle veya işaretini kaldır</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Satırın ana eylemini çalıştır</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Kuyruktaki bir güncellemeyi yukarı veya aşağı taşı</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Kırmızı bir kaynağın nedenini kopyala</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Pencereyi kapat</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Bu yardımı aç</value>
+  </data>
 </root>

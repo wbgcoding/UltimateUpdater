@@ -3040,4 +3040,31 @@ Continuați cu drepturi de administrator?</value>
   <data name="AfterRunSkippedBusy" xml:space="preserve">
     <value>O altă sarcină încă rulează, deci PC-ul rămâne pornit.</value>
   </data>
+  <data name="HelpTitle" xml:space="preserve">
+    <value>Ajutor</value>
+  </data>
+  <data name="HelpKeysMain" xml:space="preserve">
+    <value>Fereastra principală</value>
+  </data>
+  <data name="HelpKeysTable" xml:space="preserve">
+    <value>În tabel</value>
+  </data>
+  <data name="HelpKeyRowSpace" xml:space="preserve">
+    <value>Bifează sau debifează rândul</value>
+  </data>
+  <data name="HelpKeyRowEnter" xml:space="preserve">
+    <value>Rulează acțiunea principală a rândului</value>
+  </data>
+  <data name="HelpKeyQueueReorder" xml:space="preserve">
+    <value>Mută o actualizare din coadă în sus sau în jos</value>
+  </data>
+  <data name="HelpKeyCopyPillError" xml:space="preserve">
+    <value>Copiază motivul unei surse roșii</value>
+  </data>
+  <data name="HelpKeyCloseWindow" xml:space="preserve">
+    <value>Închide fereastra</value>
+  </data>
+  <data name="HelpKeyHelp" xml:space="preserve">
+    <value>Deschide acest ajutor</value>
+  </data>
 </root>
