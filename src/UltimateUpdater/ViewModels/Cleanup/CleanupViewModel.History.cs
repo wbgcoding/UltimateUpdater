@@ -29,6 +29,7 @@ public partial class CleanupViewModel
                 SkippedFiles = SkippedFiles,
                 SkippedBytes = SkippedBytes,
                 Stopped = stopped,
+                Origin = RunOrigin,
                 // An area the run never put on its list (folded into another one) is not part of the run.
                 Areas = ran.Where(i => i.RunState != CleanupTargetState.Idle).Select(i => new CleanupHistoryArea
                 {

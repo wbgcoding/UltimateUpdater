@@ -3001,4 +3001,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupProfileMigratedName" xml:space="preserve">
     <value>自分の選択</value>
   </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>自動クリーンアップが実行中です。完了してからもう一度お試しください。</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>自動ではクリーンアップしませんでした。この項目は先に内容を確認する必要があります。</value>
+  </data>
 </root>

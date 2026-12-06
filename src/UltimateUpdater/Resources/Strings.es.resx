@@ -3001,4 +3001,10 @@ Esto no se puede deshacer.</value>
   <data name="CleanupProfileMigratedName" xml:space="preserve">
     <value>Mi selección</value>
   </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>Ahora mismo se está ejecutando una limpieza automática. Inténtalo de nuevo cuando termine.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>No se limpió automáticamente: esta área requiere que la revises antes.</value>
+  </data>
 </root>

@@ -3001,4 +3001,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupProfileMigratedName" xml:space="preserve">
     <value>Mijn selectie</value>
   </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>Er loopt nu een automatische opruiming. Probeer het opnieuw als die klaar is.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Niet automatisch opgeruimd: dit onderdeel moet je eerst zelf bekijken.</value>
+  </data>
 </root>

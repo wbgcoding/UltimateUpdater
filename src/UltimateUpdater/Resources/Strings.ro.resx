@@ -3001,4 +3001,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupProfileMigratedName" xml:space="preserve">
     <value>Selecția mea</value>
   </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>O curățare automată rulează chiar acum. Încearcă din nou după ce se termină.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Nu a fost curățat automat: această zonă trebuie verificată mai întâi de tine.</value>
+  </data>
 </root>

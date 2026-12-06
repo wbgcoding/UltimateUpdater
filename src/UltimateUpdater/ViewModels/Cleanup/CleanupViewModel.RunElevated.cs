@@ -186,7 +186,8 @@ public partial class CleanupViewModel
         // Measuring only reads, so "scan" and "analyze" run alongside other work; treating them as exclusive would queue silently behind a cleanup and look like a hang. Cleaning takes the exclusive slot.
         exclusive: command is not ("scan" or "analyze"),
         handle,
-        allowStart);
+        // An unattended run never raises UAC on its own: only the policy PromptAllowed may start the helper.
+        allowStart && AllowHelperStart);
     }
 
     /// <summary>Whether this run as a whole warrants a restore point, checked once before any lane starts against the 24-hour throttle shared with the install page's toggle.</summary>

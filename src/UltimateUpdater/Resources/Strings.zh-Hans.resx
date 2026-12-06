@@ -3001,4 +3001,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupProfileMigratedName" xml:space="preserve">
     <value>我的选择</value>
   </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>自动清理正在运行。请在它完成后再试。</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>未自动清理：此项需要你先查看。</value>
+  </data>
 </root>

@@ -3001,4 +3001,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupProfileMigratedName" xml:space="preserve">
     <value>Ma sélection</value>
   </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>Un nettoyage automatique est en cours. Réessaie quand il sera terminé.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Non nettoyé automatiquement : cette zone demande que tu la regardes d'abord.</value>
+  </data>
 </root>

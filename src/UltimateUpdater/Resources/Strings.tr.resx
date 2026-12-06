@@ -3001,4 +3001,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupProfileMigratedName" xml:space="preserve">
     <value>Seçimim</value>
   </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>Şu anda otomatik bir temizlik çalışıyor. Bittiğinde tekrar dene.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Otomatik olarak temizlenmedi: bu alana önce senin göz atman gerekiyor.</value>
+  </data>
 </root>

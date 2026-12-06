@@ -158,6 +158,16 @@ public partial class CleanupViewModel
         if (Phase != CleanupPhase.Choosing || _runClaimed)
             return;
 
+        // One cleanup at a time in the whole process. An unattended runner already holds the gate and passes its lease on; the window takes its own and says so when an automatic run holds it.
+        var ownLease = RunGateLease is null ? CleanupRunGate.TryEnter("window") : null;
+        if (RunGateLease is null && ownLease is null)
+        {
+            if (!Unattended)
+                Dialogs.Info(Loc["CleanupBusyAutomatic"]);
+
+            return;
+        }
+
         _runClaimed = true;
         OnRunClaimChanged();
 
@@ -175,6 +185,7 @@ public partial class CleanupViewModel
             _runSnapshot = null;
             _runClaimed = false;
             OnRunClaimChanged();
+            ownLease?.Dispose();
         }
     }
 
@@ -243,7 +254,7 @@ public partial class CleanupViewModel
         // Read once at run start; the Settings window can change it while the dialog is open.
         _recycleInsteadOfDeleteForRun = _settings.Current.CleanupRecycleInsteadOfDelete;
 
-        _cleanCts = new CancellationTokenSource();
+        _cleanCts = CancellationTokenSource.CreateLinkedTokenSource(RunCancellation);
         _stopRequested = false;
         _startedRepairs.Clear();
 
@@ -375,6 +386,7 @@ public partial class CleanupViewModel
                 ActivityLog.CleanupFinished(FreedBytes, SkippedFiles, cancelled, runTime.Elapsed));
 
             RecordRun(selected, cancelled);
+            RaiseRunCompleted(selected, cancelled, runTime.Elapsed);
         }
     }
 

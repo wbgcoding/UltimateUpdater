@@ -3001,4 +3001,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupProfileMigratedName" xml:space="preserve">
     <value>La mia selezione</value>
   </data>
+  <data name="CleanupBusyAutomatic" xml:space="preserve">
+    <value>È in corso una pulizia automatica. Riprova quando sarà terminata.</value>
+  </data>
+  <data name="CleanupNotDoneNotAutomatic" xml:space="preserve">
+    <value>Non pulita automaticamente: quest'area richiede che tu la controlli prima.</value>
+  </data>
 </root>

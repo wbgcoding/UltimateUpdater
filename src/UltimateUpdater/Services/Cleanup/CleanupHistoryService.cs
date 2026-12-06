@@ -53,6 +53,10 @@ public sealed class CleanupHistoryEntry
     /// <summary>True when the user stopped the run before it finished.</summary>
     public bool Stopped { get; set; }
 
+    /// <summary>Who started the run when it was not the cleanup window (for example <c>cli</c> or
+    /// <c>schedule:&lt;id&gt;</c>); null for a run from the window.</summary>
+    public string? Origin { get; set; }
+
     public List<CleanupHistoryArea> Areas { get; set; } = [];
 }
 
