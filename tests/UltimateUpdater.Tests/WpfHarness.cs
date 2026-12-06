@@ -340,7 +340,7 @@ internal static class WpfHarness
         if (theme == ApplicationTheme.Dark)
             ThemeService.ApplyDarkPaletteOverrides();
         else
-            ThemeService.RemoveDarkPaletteOverrides();
+            ThemeService.ApplyLightPaletteOverrides();
     }
 
     /// <summary>

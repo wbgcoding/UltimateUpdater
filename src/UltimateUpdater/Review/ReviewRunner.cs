@@ -95,7 +95,8 @@ internal static class ReviewRunner
 
     private static string SizeName(ReviewSize size) => size == ReviewSize.Min ? "min" : "default";
 
-    /// <summary>Same sequence the render tests use, so the harness and the tests agree on what a theme looks like.</summary>
+    /// <summary>Same sequence the render tests use, so the harness and the tests agree on what a theme looks like. The
+    /// backdrop is None, exactly as the live app applies it in both themes, so harness shots are representative.</summary>
     private static void ApplyTheme(string name)
     {
         var theme = name == "dark" ? ApplicationTheme.Dark : ApplicationTheme.Light;
@@ -105,7 +106,7 @@ internal static class ReviewRunner
         if (theme == ApplicationTheme.Dark)
             ThemeService.ApplyDarkPaletteOverrides();
         else
-            ThemeService.RemoveDarkPaletteOverrides();
+            ThemeService.ApplyLightPaletteOverrides();
     }
 
     private static async Task RunOneAsync(

@@ -48,7 +48,7 @@ public class ThemeIsolationTests
     }
 
     [Fact]
-    public void The_dark_palette_writes_the_zinc_page_and_text_colours_and_removes_them_again()
+    public void The_dark_palette_writes_the_zinc_page_and_text_colours_and_the_light_palette_overwrites_them()
     {
         WpfHarness.OnUiThread(() =>
         {
@@ -64,12 +64,13 @@ public class ThemeIsolationTests
             }
             finally
             {
-                ThemeService.RemoveDarkPaletteOverrides();
+                ThemeService.ApplyLightPaletteOverrides();
             }
 
-            // Removed means the lookup falls back to the Fluent theme's own entry, never the dark override.
-            // The page shares its colour with the Fluent dark page on purpose, so the brush itself is compared.
+            // The key stays in place and now owns the light colour, never the dark override.
+            Assert.True(resources.Contains("ApplicationBackgroundBrush"));
             Assert.NotSame(overriddenPage, resources["ApplicationBackgroundBrush"]);
+            Assert.Equal(Color.FromRgb(0xFA, 0xFA, 0xFA), ((SolidColorBrush)resources["ApplicationBackgroundBrush"]).Color);
             Assert.NotEqual(Color.FromRgb(0xF4, 0xF4, 0xF5), ((SolidColorBrush)resources["TextFillColorPrimaryBrush"]).Color);
         });
     }

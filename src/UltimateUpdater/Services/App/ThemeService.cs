@@ -31,12 +31,12 @@ public sealed class ThemeService
     private (SystemTheme Theme, Color Accent) _lastSystemAppearance;
 
     /// <summary>The <see cref="WindowBackdropType"/> the last <see cref="ApplyCore"/> pass applied to every
-    /// open window (Mica in the light theme, None in the dark theme and under high contrast).</summary>
-    public WindowBackdropType CurrentBackdrop { get; private set; } = WindowBackdropType.Mica;
+    /// open window: always None, since every theme paints an opaque page.</summary>
+    public WindowBackdropType CurrentBackdrop { get; private set; } = WindowBackdropType.None;
 
     /// <summary>The backdrop the latest apply pass chose, readable without a service instance: windows opened
     /// after the pass set it in their constructor, since the pass only reaches windows already open.</summary>
-    public static WindowBackdropType ActiveBackdrop { get; private set; } = WindowBackdropType.Mica;
+    public static WindowBackdropType ActiveBackdrop { get; private set; } = WindowBackdropType.None;
 
     /// <summary>True once <see cref="ApplyHighContrastSurfaceOverrides"/> has written its own keys (the ones
     /// <see cref="ApplyAccentContrast"/> does not own) into <c>Application.Resources</c>, so leaving high
@@ -306,7 +306,7 @@ public sealed class ThemeService
     }
 
     /// <summary>The keys <see cref="ApplyDarkPaletteOverrides"/> writes, with the colour each one gets.
-    /// Removed when the dark theme is left, so nothing here leaks into the light theme's own brushes.</summary>
+    /// Overwritten by <see cref="ApplyLightPaletteOverrides"/> when the dark theme is left, so nothing here leaks into the light theme.</summary>
     private static readonly (string Key, Color Color)[] DarkPaletteSurfaceKeys =
     [
         ("ApplicationBackgroundBrush", DarkPageBackground),
@@ -343,15 +343,57 @@ public sealed class ThemeService
         application.Resources[GlassTopHighlightKey] = Frozen(System.Windows.Media.Colors.White, 0.06);
     }
 
-    /// <summary>Removes every <see cref="DarkPaletteSurfaceKeys"/> override (each falls back to the Fluent theme dictionary's own
-    /// light-mode entry) and resets the highlight brush to transparent rather than removing it: that key has
-    /// no dictionary to fall back to, so absence would leave a dangling DynamicResource.</summary>
-    internal static void RemoveDarkPaletteOverrides()
+    /// <summary>
+    /// The light theme's surface keys: the same ten as <see cref="DarkPaletteSurfaceKeys"/> with the colours
+    /// WPF-UI's own light theme dictionary gives them (page #FAFAFA, translucent white cards and controls,
+    /// near-black text). Written as the dark palette is, never removed, so a dark to light switch overwrites
+    /// every key instead of leaving a dark brush behind (a removed key resolves to whatever the merged
+    /// dictionary offers, which the hand-resolved lookups never refreshed).
+    /// </summary>
+    private static readonly (string Key, Color Color)[] LightPaletteSurfaceKeys =
+    [
+        ("ApplicationBackgroundBrush", Color.FromRgb(0xFA, 0xFA, 0xFA)),
+        ("CardBackgroundFillColorDefaultBrush", Color.FromArgb(0xB3, 0xFF, 0xFF, 0xFF)),
+        ("ControlFillColorDefaultBrush", Color.FromArgb(0xB3, 0xFF, 0xFF, 0xFF)),
+        ("ControlStrokeColorDefaultBrush", Color.FromArgb(0x0F, 0x00, 0x00, 0x00)),
+        ("CardStrokeColorDefaultBrush", Color.FromArgb(0x0F, 0x00, 0x00, 0x00)),
+        ("TextFillColorPrimaryBrush", Color.FromArgb(0xE4, 0x00, 0x00, 0x00)),
+        ("TextFillColorSecondaryBrush", Color.FromArgb(0x9E, 0x00, 0x00, 0x00)),
+        ("TextFillColorTertiaryBrush", Color.FromArgb(0x72, 0x00, 0x00, 0x00)),
+        ("SolidBackgroundFillColorBaseBrush", Color.FromRgb(0xF3, 0xF3, 0xF3)),
+        ("LayerFillColorDefaultBrush", Color.FromArgb(0x80, 0xFF, 0xFF, 0xFF)),
+    ];
+
+    /// <summary>
+    /// The light counterpart of <see cref="ApplyDarkPaletteOverrides"/>: overwrites every
+    /// <see cref="LightPaletteSurfaceKeys"/> entry with a new frozen brush and sets the glass highlight
+    /// transparent. Static and internal for the same reason as the dark one.
+    /// </summary>
+    internal static void ApplyLightPaletteOverrides()
+    {
+        if (Application.Current is not { } application)
+            return;
+
+        foreach (var (key, color) in LightPaletteSurfaceKeys)
+            application.Resources[key] = Frozen(color, 1.0);
+
+        application.Resources[GlassTopHighlightKey] = Frozen(System.Windows.Media.Colors.Transparent, 1.0);
+    }
+
+    /// <summary>Removes the keys of both palettes. Only the high contrast branch calls it: high contrast writes
+    /// system colours over the same keys right after, and every brush removed here is this class's own
+    /// (never one borrowed from another dictionary), so the "a theme never removes a borrowed brush" rule
+    /// holds. The highlight brush is reset to transparent rather than removed: that key has no dictionary to
+    /// fall back to, so absence would leave a dangling DynamicResource.</summary>
+    internal static void RemovePaletteOverrides()
     {
         if (Application.Current is not { } application)
             return;
 
         foreach (var (key, _) in DarkPaletteSurfaceKeys)
+            application.Resources.Remove(key);
+
+        foreach (var (key, _) in LightPaletteSurfaceKeys)
             application.Resources.Remove(key);
 
         application.Resources[GlassTopHighlightKey] = Frozen(System.Windows.Media.Colors.Transparent, 1.0);
@@ -405,7 +447,9 @@ public sealed class ThemeService
 
         // High contrast overrides theme and accent alike: none of this app's own colour choices may compete with
         // a scheme the user turned on because the system's choices are the ones they can read.
-        var backdrop = highContrast || applicationTheme == ApplicationTheme.Dark ? WindowBackdropType.None : WindowBackdropType.Mica;
+        // Light and dark both paint an opaque page, so no window depends on DWM drawing a backdrop (Mica made the
+        // client area black wherever DWM drew none).
+        const WindowBackdropType backdrop = WindowBackdropType.None;
         CurrentBackdrop = ActiveBackdrop = backdrop;
 
         if (highContrast)
@@ -468,15 +512,15 @@ public sealed class ThemeService
     /// The final surface step of every apply pass, separate so a test can drive the live ordering without a
     /// real high-contrast session. High contrast and the dark palette share several keys, so under high
     /// contrast the dark palette is removed first and the high-contrast keys written after it; the other way
-    /// round the removal would delete the brushes just written. Outside high contrast the dark palette
-    /// follows the resolved theme, so the accented dark themes get the same deep surfaces, and it is always
-    /// applied or removed, never left over.
+    /// round the removal would delete the brushes just written. Outside high contrast the dark or the light
+    /// palette follows the resolved theme, so the accented dark themes get the same deep surfaces, and one of
+    /// the two is always written over the other, never removed and never left over.
     /// </summary>
     internal static void ApplySurfaceOverrides(bool highContrast, bool dark)
     {
         if (highContrast)
         {
-            RemoveDarkPaletteOverrides();
+            RemovePaletteOverrides();
             ApplyHighContrastSurfaceOverrides();
         }
         else if (dark)
@@ -485,7 +529,7 @@ public sealed class ThemeService
         }
         else
         {
-            RemoveDarkPaletteOverrides();
+            ApplyLightPaletteOverrides();
         }
     }
 
