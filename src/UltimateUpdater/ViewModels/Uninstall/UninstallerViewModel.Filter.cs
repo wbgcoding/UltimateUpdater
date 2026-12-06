@@ -1,4 +1,5 @@
 using System.Collections.Frozen;
+using System.Globalization;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Cleanup;
@@ -43,7 +44,12 @@ public sealed partial class UninstallerViewModel
 
     private UninstallFilter _filter = new();
 
-    public int FilterActiveCount => Filter.ActiveCount;
+    // The two visibility switches count when they differ from the default view.
+    public int FilterActiveCount => Filter.ActiveCount + (HideUnavailable ? 0 : 1) + (HideGames ? 1 : 0);
+
+    public bool HasActiveFilters => FilterActiveCount > 0;
+
+    public string FilterActiveTip => string.Format(CultureInfo.CurrentUICulture, Loc["UninstallerFilterActiveTip"], FilterActiveCount);
 
     public bool EmptyBecauseFilterCriteria { get; private set; }
 
@@ -74,8 +80,13 @@ public sealed partial class UninstallerViewModel
         Refresh();
     }
 
-    [RelayCommand]
-    private void ClearFilter() => ApplyFilter(new UninstallFilter());
+    [RelayCommand(CanExecute = nameof(HasActiveFilters))]
+    private void ClearFilter()
+    {
+        HideUnavailable = true;
+        HideGames = false;
+        ApplyFilter(new UninstallFilter());
+    }
 
     private static long? NormalizeMinimumSize(long? megabytes) =>
         megabytes is > 0 ? Math.Min(megabytes.Value, AppSettings.MaxUninstallerFilterMegabytes) : null;

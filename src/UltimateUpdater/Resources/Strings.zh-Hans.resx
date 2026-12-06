@@ -2650,6 +2650,39 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>此处没有可删除的条目，因此筛选器隐藏了全部条目。</value>
   </data>
+  <data name="UninstallerFilter" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="UninstallerFilterRisk" xml:space="preserve">
+    <value>风险</value>
+  </data>
+  <data name="UninstallerFilterKind" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="UninstallerFilterKindProgram" xml:space="preserve">
+    <value>程序</value>
+  </data>
+  <data name="UninstallerFilterKindStore" xml:space="preserve">
+    <value>商店应用</value>
+  </data>
+  <data name="UninstallerFilterLast30" xml:space="preserve">
+    <value>过去 30 天内安装</value>
+  </data>
+  <data name="UninstallerFilterMinSize" xml:space="preserve">
+    <value>大于</value>
+  </data>
+  <data name="UninstallerFilterSizeOff" xml:space="preserve">
+    <value>不限大小</value>
+  </data>
+  <data name="UninstallerFilterSizeMb" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="UninstallerFilterSizeGb" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="UninstallerFilterActiveTip" xml:space="preserve">
+    <value>已启用 {0} 个筛选条件</value>
+  </data>
   <data name="UninstallerFilterClear" xml:space="preserve">
     <value>清除筛选条件</value>
   </data>

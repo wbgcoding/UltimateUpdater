@@ -2650,6 +2650,39 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Qui non si può rimuovere nulla, quindi il filtro nasconde tutte le voci.</value>
   </data>
+  <data name="UninstallerFilter" xml:space="preserve">
+    <value>Filtri</value>
+  </data>
+  <data name="UninstallerFilterRisk" xml:space="preserve">
+    <value>Rischio</value>
+  </data>
+  <data name="UninstallerFilterKind" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="UninstallerFilterKindProgram" xml:space="preserve">
+    <value>Programmi</value>
+  </data>
+  <data name="UninstallerFilterKindStore" xml:space="preserve">
+    <value>App dello Store</value>
+  </data>
+  <data name="UninstallerFilterLast30" xml:space="preserve">
+    <value>Installati negli ultimi 30 giorni</value>
+  </data>
+  <data name="UninstallerFilterMinSize" xml:space="preserve">
+    <value>Più di</value>
+  </data>
+  <data name="UninstallerFilterSizeOff" xml:space="preserve">
+    <value>Qualsiasi dimensione</value>
+  </data>
+  <data name="UninstallerFilterSizeMb" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="UninstallerFilterSizeGb" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="UninstallerFilterActiveTip" xml:space="preserve">
+    <value>{0} filtri attivi</value>
+  </data>
   <data name="UninstallerFilterClear" xml:space="preserve">
     <value>Azzera i filtri</value>
   </data>

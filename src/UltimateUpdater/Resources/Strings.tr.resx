@@ -2650,6 +2650,39 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Burada hiçbir şey kaldırılamıyor, bu yüzden filtre tüm girdileri gizliyor.</value>
   </data>
+  <data name="UninstallerFilter" xml:space="preserve">
+    <value>Filtre</value>
+  </data>
+  <data name="UninstallerFilterRisk" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="UninstallerFilterKind" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="UninstallerFilterKindProgram" xml:space="preserve">
+    <value>Programlar</value>
+  </data>
+  <data name="UninstallerFilterKindStore" xml:space="preserve">
+    <value>Mağaza uygulamaları</value>
+  </data>
+  <data name="UninstallerFilterLast30" xml:space="preserve">
+    <value>Son 30 günde yüklenenler</value>
+  </data>
+  <data name="UninstallerFilterMinSize" xml:space="preserve">
+    <value>Daha büyük</value>
+  </data>
+  <data name="UninstallerFilterSizeOff" xml:space="preserve">
+    <value>Her boyut</value>
+  </data>
+  <data name="UninstallerFilterSizeMb" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="UninstallerFilterSizeGb" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="UninstallerFilterActiveTip" xml:space="preserve">
+    <value>{0} etkin filtre</value>
+  </data>
   <data name="UninstallerFilterClear" xml:space="preserve">
     <value>Filtreleri temizle</value>
   </data>

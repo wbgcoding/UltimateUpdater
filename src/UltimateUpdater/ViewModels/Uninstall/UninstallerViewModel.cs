@@ -541,6 +541,9 @@ public sealed partial class UninstallerViewModel : ObservableObject
         OnPropertyChanged(nameof(EmptyBecauseUnavailable));
         OnPropertyChanged(nameof(EmptyBecauseFilterCriteria));
         OnPropertyChanged(nameof(FilterActiveCount));
+        OnPropertyChanged(nameof(HasActiveFilters));
+        OnPropertyChanged(nameof(FilterActiveTip));
+        ClearFilterCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(EmptyBecauseGamesHidden));
         OnPropertyChanged(nameof(EmptyText));
         OnPropertyChanged(nameof(EmptyHint));

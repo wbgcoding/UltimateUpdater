@@ -293,26 +293,34 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <ui:TextBox x:Name="SearchBox" Grid.Column="0" MinWidth="170"
                         PlaceholderText="{Binding Loc[UninstallerSearchPlaceholder]}"
                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
                         AutomationProperties.Name="{Binding Loc[UninstallerSearchPlaceholder]}"
                         Icon="{ui:SymbolIcon Search24}"/>
-            <CheckBox x:Name="HideUnavailableBox" Grid.Column="2" VerticalAlignment="Center" Margin="16,0,0,0"
-                      IsChecked="{Binding HideUnavailable}" Content="{Binding HideUnavailableText}"
-                      AutomationProperties.Name="{Binding HideUnavailableText}"/>
-            <CheckBox x:Name="HideGamesBox" Grid.Column="3" VerticalAlignment="Center" Margin="16,0,0,0"
-                      IsChecked="{Binding HideGames}" Content="{Binding HideGamesText}"
-                      AutomationProperties.Name="{Binding HideGamesText}"/>
-            <ui:Button x:Name="SearchLeftoversButton" Grid.Column="4" Command="{Binding SearchLeftoversCommand}" Appearance="Secondary" Margin="16,0,0,0"
+            <ui:Button x:Name="FilterButton" Grid.Column="2" Appearance="Secondary" Margin="16,0,0,0"
+                       Click="OnFilterButtonClick" ToolTip="{Binding FilterActiveTip}"
+                       AutomationProperties.Name="{Binding Loc[UninstallerFilter]}"
+                       AutomationProperties.HelpText="{Binding FilterActiveTip}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Loc[UninstallerFilter]}" VerticalAlignment="Center"/>
+                    <Border Margin="6,0,0,0" Padding="5,0" CornerRadius="7" MinWidth="18" VerticalAlignment="Center"
+                            Background="{DynamicResource AccentFillColorDefaultBrush}"
+                            Visibility="{Binding HasActiveFilters, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding FilterActiveCount}" FontSize="11" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
+                    </Border>
+                </StackPanel>
+            </ui:Button>
+            <ui:Button x:Name="SearchLeftoversButton" Grid.Column="3" Command="{Binding SearchLeftoversCommand}" Appearance="Secondary" Margin="16,0,0,0"
                        Icon="{ui:SymbolIcon FolderSearch24}"
                        ToolTip="{Binding Loc[UninstallerSearchLeftoversTip]}" AutomationProperties.Name="{Binding Loc[UninstallerSearchLeftovers]}">
                 <TextBlock Text="{Binding Loc[UninstallerSearchLeftovers]}"
                            Visibility="{Binding ShowsLastUsedColumn, Converter={StaticResource BoolToVisibility}}"/>
             </ui:Button>
-            <ui:Button x:Name="RefreshButton" Grid.Column="5" Command="{Binding ReloadCommand}" Appearance="Secondary" Margin="16,0,0,0"
+            <ui:Button x:Name="RefreshButton" Grid.Column="4" Command="{Binding ReloadCommand}" Appearance="Secondary" Margin="16,0,0,0"
                        Icon="{ui:SymbolIcon ArrowClockwise24}" Content="{Binding Loc[UninstallerRefresh]}"
                        ToolTip="{Binding Loc[UninstallerRefreshTip]}" AutomationProperties.Name="{Binding Loc[UninstallerRefresh]}"/>
         </Grid>

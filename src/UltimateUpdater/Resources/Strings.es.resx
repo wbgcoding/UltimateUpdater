@@ -2650,6 +2650,39 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerAllUnavailable" xml:space="preserve">
     <value>Aquí no se puede quitar nada, por eso el filtro oculta todas las entradas.</value>
   </data>
+  <data name="UninstallerFilter" xml:space="preserve">
+    <value>Filtros</value>
+  </data>
+  <data name="UninstallerFilterRisk" xml:space="preserve">
+    <value>Riesgo</value>
+  </data>
+  <data name="UninstallerFilterKind" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="UninstallerFilterKindProgram" xml:space="preserve">
+    <value>Programas</value>
+  </data>
+  <data name="UninstallerFilterKindStore" xml:space="preserve">
+    <value>Aplicaciones de la tienda</value>
+  </data>
+  <data name="UninstallerFilterLast30" xml:space="preserve">
+    <value>Instalados en los últimos 30 días</value>
+  </data>
+  <data name="UninstallerFilterMinSize" xml:space="preserve">
+    <value>Más de</value>
+  </data>
+  <data name="UninstallerFilterSizeOff" xml:space="preserve">
+    <value>Cualquier tamaño</value>
+  </data>
+  <data name="UninstallerFilterSizeMb" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="UninstallerFilterSizeGb" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="UninstallerFilterActiveTip" xml:space="preserve">
+    <value>{0} filtros activos</value>
+  </data>
   <data name="UninstallerFilterClear" xml:space="preserve">
     <value>Borrar filtros</value>
   </data>

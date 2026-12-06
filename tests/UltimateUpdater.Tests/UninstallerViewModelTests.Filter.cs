@@ -44,6 +44,25 @@ public partial class UninstallerViewModelTests
     }
 
     [Fact]
+    public void Clear_filters_restores_the_default_visibility_switches()
+    {
+        var vm = new UninstallerViewModel(new FakeBackend(), new LoggingService());
+        Assert.False(vm.ClearFilterCommand.CanExecute(null));
+
+        vm.HideUnavailable = false;
+        vm.HideGames = true;
+        Assert.Equal(2, vm.FilterActiveCount);
+        Assert.True(vm.ClearFilterCommand.CanExecute(null));
+
+        vm.ClearFilterCommand.Execute(null);
+
+        Assert.True(vm.HideUnavailable);
+        Assert.False(vm.HideGames);
+        Assert.Equal(0, vm.FilterActiveCount);
+        Assert.False(vm.ClearFilterCommand.CanExecute(null));
+    }
+
+    [Fact]
     public void Clearing_filters_brings_back_rows_hidden_by_the_filter_without_clearing_search()
     {
         var vm = new UninstallerViewModel(new FakeBackend(), new LoggingService());

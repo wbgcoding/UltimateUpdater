@@ -1,0 +1,114 @@
+using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Uninstall;
+using Binding = System.Windows.Data.Binding;
+using ContextMenu = System.Windows.Controls.ContextMenu;
+using MenuItem = System.Windows.Controls.MenuItem;
+using Separator = System.Windows.Controls.Separator;
+
+namespace UltimateUpdater.Views.Uninstall;
+
+public partial class UninstallerWindow
+{
+    private void OnFilterButtonClick(object sender, RoutedEventArgs e) =>
+        ColumnChooser.ShowMenu(FilterButton, BuildFilterMenu);
+
+    private ContextMenu BuildFilterMenu()
+    {
+        var menu = new ContextMenu { Style = (Style)FindResource("RowContextMenu") };
+        var loc = _viewModel.Loc;
+
+        var risk = AddFilterSubmenu(menu, loc["UninstallerFilterRisk"]);
+        AddRisk(risk, loc["CleanupRiskSafe"], CleanupRiskLevel.Safe);
+        AddRisk(risk, loc["CleanupRiskConsidered"], CleanupRiskLevel.Considered);
+        AddRisk(risk, loc["CleanupRiskRisky"], CleanupRiskLevel.Risky);
+
+        var kind = AddFilterSubmenu(menu, loc["UninstallerFilterKind"]);
+        AddKind(kind, loc["UninstallerFilterKindProgram"], UninstallEntryKind.Program);
+        AddKind(kind, loc["UninstallerFilterKindStore"], UninstallEntryKind.StoreApp);
+
+        AddCheck(menu, loc["UninstallerFilterLast30"], _viewModel.Filter.InstalledLast30Days,
+            ticked => _viewModel.ApplyFilter(_viewModel.Filter with { InstalledLast30Days = ticked }));
+
+        var size = AddFilterSubmenu(menu, loc["UninstallerFilterMinSize"]);
+        var culture = CultureInfo.CurrentUICulture;
+        var megabytes = loc["UninstallerFilterSizeMb"];
+        var gigabytes = loc["UninstallerFilterSizeGb"];
+        AddSizeChoice(size, loc["UninstallerFilterSizeOff"], null);
+        AddSizeChoice(size, string.Format(culture, megabytes, 100), 100);
+        AddSizeChoice(size, string.Format(culture, megabytes, 500), 500);
+        AddSizeChoice(size, string.Format(culture, gigabytes, 1), 1024);
+        AddSizeChoice(size, string.Format(culture, gigabytes, 5), 5120);
+
+        menu.Items.Add(new Separator());
+        AddSettingToggle(menu, nameof(UninstallerViewModel.HideUnavailableText), nameof(UninstallerViewModel.HideUnavailable));
+        AddSettingToggle(menu, nameof(UninstallerViewModel.HideGamesText), nameof(UninstallerViewModel.HideGames));
+        menu.Items.Add(new Separator());
+        menu.Items.Add(new MenuItem { Header = loc["UninstallerFilterClear"], Command = _viewModel.ClearFilterCommand });
+        return menu;
+    }
+
+    private MenuItem AddFilterSubmenu(ContextMenu menu, string title)
+    {
+        var item = new MenuItem { Header = title, Style = (Style)FindResource("RowSubmenuItem") };
+        menu.Items.Add(item);
+        return item;
+    }
+
+    private void AddRisk(MenuItem menu, string label, CleanupRiskLevel risk) =>
+        AddCheck(menu, label, _viewModel.Filter.Risks.Contains(risk),
+            ticked => _viewModel.ApplyFilter(_viewModel.Filter with { Risks = WithCheck(_viewModel.Filter.Risks, risk, ticked) }));
+
+    private void AddKind(MenuItem menu, string label, UninstallEntryKind kind) =>
+        AddCheck(menu, label, _viewModel.Filter.Kinds.Contains(kind),
+            ticked => _viewModel.ApplyFilter(_viewModel.Filter with { Kinds = WithCheck(_viewModel.Filter.Kinds, kind, ticked) }));
+
+    private void AddSizeChoice(MenuItem menu, string label, long? megabytes)
+    {
+        var item = NewCheckItem();
+        item.Header = label;
+        item.IsChecked = _viewModel.Filter.MinSizeMegabytes == megabytes;
+        item.Click += (_, _) =>
+        {
+            if (_viewModel.Filter.MinSizeMegabytes != megabytes)
+                _viewModel.ApplyFilter(_viewModel.Filter with { MinSizeMegabytes = megabytes });
+
+            foreach (var choice in menu.Items.OfType<MenuItem>())
+                choice.IsChecked = ReferenceEquals(choice, item);
+        };
+        menu.Items.Add(item);
+    }
+
+    private void AddSettingToggle(ContextMenu menu, string headerPath, string valuePath)
+    {
+        var item = NewCheckItem();
+        item.SetBinding(HeaderedItemsControl.HeaderProperty, new Binding(headerPath) { Source = _viewModel });
+        item.SetBinding(MenuItem.IsCheckedProperty, new Binding(valuePath) { Source = _viewModel, Mode = BindingMode.TwoWay });
+        menu.Items.Add(item);
+    }
+
+    private static void AddCheck(ItemsControl menu, string label, bool isChecked, Action<bool> apply)
+    {
+        var item = NewCheckItem();
+        item.Header = label;
+        item.IsChecked = isChecked;
+        item.Click += (_, _) => apply(item.IsChecked);
+        menu.Items.Add(item);
+    }
+
+    private static MenuItem NewCheckItem() => new() { IsCheckable = true, StaysOpenOnClick = true };
+
+    private static IReadOnlySet<T> WithCheck<T>(IReadOnlySet<T> current, T value, bool ticked)
+    {
+        var updated = new HashSet<T>(current);
+        if (ticked)
+            updated.Add(value);
+        else
+            updated.Remove(value);
+
+        return updated;
+    }
+}
