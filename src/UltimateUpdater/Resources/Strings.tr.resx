@@ -3295,4 +3295,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>{0} tarihinde yayımlandı. {1} tarihine kadar bekletiliyor.</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Her zaman işaretle</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Bu paketi her aramadan sonra işaretler. Yine de yalnızca Seçilenleri güncelle düğmesine bastığınızda yüklenir.</value>
+  </data>
 </root>

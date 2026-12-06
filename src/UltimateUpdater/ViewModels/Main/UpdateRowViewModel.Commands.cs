@@ -35,6 +35,10 @@ public partial class UpdateRowViewModel : ObservableObject
     [RelayCommand]
     private void IgnoreAllVersions() => _actions?.IgnoreAllVersions(this);
 
+    /// <summary>"Always tick": adds or removes this package on the list that is ticked after every search.</summary>
+    [RelayCommand]
+    private void ToggleAlwaysSelect() => _actions?.ToggleAlwaysSelect(this);
+
     /// <summary>The submenu's three fixed durations: "day"/"week"/"month" as the CommandParameter.</summary>
     [RelayCommand]
     private void Snooze(string? duration) => _actions?.Snooze(this, duration ?? "day");

@@ -57,6 +57,11 @@ public interface IRowActions
     {
     }
 
+    /// <summary>Adds the row's package to, or removes it from, the list ticked after every search.</summary>
+    void ToggleAlwaysSelect(UpdateRowViewModel row)
+    {
+    }
+
     /// <summary>Ignores every version of this one package (not just the current one).</summary>
     void IgnoreAllVersions(UpdateRowViewModel row)
     {

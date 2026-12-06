@@ -3295,4 +3295,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>Erschienen am {0}. Zurückgehalten bis {1}.</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Immer anhaken</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Dieses Paket nach jeder Suche anhaken. Installiert wird es trotzdem erst, wenn du auf Auswahl aktualisieren drückst.</value>
+  </data>
 </root>

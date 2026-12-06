@@ -3295,4 +3295,10 @@ Esto no se puede deshacer.</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>Publicada el {0}. Retenida hasta el {1}.</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Marcar siempre</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Marca este paquete después de cada búsqueda. Aun así, solo se instala cuando pulsas Actualizar seleccionados.</value>
+  </data>
 </root>

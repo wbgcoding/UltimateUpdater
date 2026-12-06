@@ -98,6 +98,7 @@ public partial class MainViewModel
             {
                 IsIgnored = IsIgnored(item),
                 IsIgnoredAllVersions = _settings.Current.Excludes.Contains(key),
+                IsAlwaysSelected = _settings.Current.AlwaysSelect.Contains(key),
                 HoldBackDays = _settings.Current.Install.HoldBackDays,
                 HoldBackClock = _clock,
             };
@@ -597,6 +598,7 @@ public partial class MainViewModel
             {
                 IsIgnored = ignored,
                 IsIgnoredAllVersions = _settings.Current.Excludes.Contains(PackageKey(item)),
+                IsAlwaysSelected = IsAlwaysSelected(item),
                 IsSelected = ShouldPreselect(item, ignored),
                 HoldBackDays = _settings.Current.Install.HoldBackDays,
                 HoldBackClock = _clock,

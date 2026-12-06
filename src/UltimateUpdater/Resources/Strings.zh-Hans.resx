@@ -3295,4 +3295,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>发布于 {0}。暂缓至 {1}。</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>始终勾选</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>每次搜索后都勾选此软件包。只有点击“更新所选”后才会安装。</value>
+  </data>
 </root>

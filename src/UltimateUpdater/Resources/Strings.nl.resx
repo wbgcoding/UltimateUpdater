@@ -3295,4 +3295,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>Uitgebracht op {0}. Tegengehouden tot {1}.</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Altijd aanvinken</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Vink dit pakket na elke zoekopdracht aan. Het wordt nog steeds pas geïnstalleerd als je op Selectie bijwerken drukt.</value>
+  </data>
 </root>

@@ -3295,4 +3295,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>Wydana {0}. Wstrzymana do {1}.</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Zawsze zaznaczaj</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Zaznacza ten pakiet po każdym wyszukiwaniu. Zostanie zainstalowany dopiero po kliknięciu Aktualizuj zaznaczone.</value>
+  </data>
 </root>

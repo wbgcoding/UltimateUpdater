@@ -79,6 +79,12 @@
                     <MenuItem Style="{StaticResource RowMenuItem}"
                               Header="{Binding IgnoreAllHeader}" Command="{Binding IgnoreAllVersionsCommand}"
                               Visibility="{Binding ShowIgnoreAllEntry, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Ticked after every search from now on; only for a row that can be installed at all. -->
+                    <MenuItem Style="{StaticResource RowCheckMenuItem}"
+                              Header="{Binding AlwaysSelectHeader}" Command="{Binding ToggleAlwaysSelectCommand}"
+                              IsChecked="{Binding IsAlwaysSelected, Mode=OneWay}"
+                              ToolTip="{Binding AlwaysSelectTooltip}"
+                              Visibility="{Binding CanInstall, Converter={StaticResource BoolToVisibility}}"/>
                     <MenuItem Style="{StaticResource RowMenuItem}"
                               Header="{Binding UnsnoozeHeader}" Command="{Binding UnsnoozeCommand}"
                               Visibility="{Binding ShowUnsnoozeEntry, Converter={StaticResource BoolToVisibility}}"/>

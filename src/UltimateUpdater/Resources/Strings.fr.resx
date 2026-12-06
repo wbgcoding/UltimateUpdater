@@ -3295,4 +3295,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>Publiée le {0}. Retenue jusqu'au {1}.</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Toujours cocher</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Coche ce paquet après chaque recherche. Il n'est installé que lorsque vous cliquez sur Mettre à jour la sélection.</value>
+  </data>
 </root>

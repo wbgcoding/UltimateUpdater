@@ -3295,4 +3295,10 @@ Continue with admin rights?</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>Released {0}. Held back until {1}.</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Always tick</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Tick this package after every search. It is still only installed when you press Update selected.</value>
+  </data>
 </root>

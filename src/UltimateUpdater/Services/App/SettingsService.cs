@@ -139,6 +139,7 @@ public sealed partial class SettingsService
             Current.ParallelismChosenByUser = defaults.ParallelismChosenByUser;
             Current.Sources.Clear();
             Current.Excludes.Clear();
+            Current.AlwaysSelect.Clear();
             Current.Snoozed.Clear();
             Current.PersistentFailures.Clear();
             Current.CleanupSelection.Clear();
@@ -467,6 +468,7 @@ public sealed partial class SettingsService
         settings.SelfUpdate ??= defaults.SelfUpdate;
         settings.Security ??= defaults.Security;
         settings.Excludes ??= defaults.Excludes;
+        settings.AlwaysSelect ??= defaults.AlwaysSelect;
         settings.Snoozed ??= defaults.Snoozed;
         settings.PersistentFailures ??= defaults.PersistentFailures;
         settings.Logs ??= defaults.Logs;
@@ -543,6 +545,8 @@ public sealed partial class SettingsService
 
         // A JSON array may hold nulls; every reader of this list treats an entry as a key.
         settings.Excludes.RemoveAll(string.IsNullOrWhiteSpace);
+        settings.AlwaysSelect.RemoveAll(string.IsNullOrWhiteSpace);
+        settings.AlwaysSelect = settings.AlwaysSelect.Distinct(StringComparer.Ordinal).ToList();
 
         // Same reasoning: a blank entry is compared against a real path on every scan and can never match.
         settings.CleanupPermanentlyExcludedPaths.RemoveAll(string.IsNullOrWhiteSpace);

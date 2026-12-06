@@ -29,6 +29,10 @@ public sealed class AppSettings
     public SecuritySettings Security { get; set; } = new();
     public List<string> Excludes { get; set; } = new();
 
+    /// <summary>Package keys (<c>PackageKey</c>, never a version key) the user wants ticked after every search.
+    /// Ticking only selects: nothing installs before "Update selected". Ignored, snoozed and held-back rows stay unticked.</summary>
+    public List<string> AlwaysSelect { get; set; } = new();
+
     /// <summary>"Remind me later"; key is the same <c>PackageKey</c>/<c>VersionKey</c> form as
     /// <see cref="Excludes"/>, value is the UTC due date. Mutually exclusive with Excludes for a given key:
     /// setting one clears the other. An expired entry is dropped lazily wherever it is looked up, and swept

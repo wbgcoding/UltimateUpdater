@@ -3295,4 +3295,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>Lansată pe {0}. Reținută până pe {1}.</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Bifează întotdeauna</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Bifează acest pachet după fiecare căutare. Se instalează totuși doar când apeși Actualizează selecția.</value>
+  </data>
 </root>

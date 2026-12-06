@@ -3295,4 +3295,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="RowTagHeldBackTooltip" xml:space="preserve">
     <value>{0} にリリース。{1} まで保留中。</value>
   </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>常にチェック</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>検索のたびにこのパッケージにチェックを入れます。インストールされるのは、「選択項目を更新」を押したときだけです。</value>
+  </data>
 </root>
