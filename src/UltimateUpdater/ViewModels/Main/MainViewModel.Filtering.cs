@@ -188,6 +188,8 @@ public partial class MainViewModel
         OnPropertyChanged(nameof(HasScanResult));
         OnPropertyChanged(nameof(ShowNotCheckedPrompt));
         OnPropertyChanged(nameof(IsFilterHidingEverything));
+        OnPropertyChanged(nameof(HasResettableFilter));
+        OnPropertyChanged(nameof(ShowResetFilters));
     }
 
     /// <summary>Test-only counter, incremented once per <see cref="RefreshHeader"/> run.</summary>
@@ -226,30 +228,33 @@ public partial class MainViewModel
         }
     }
 
-    /// <summary>Each pill's sort and filter keys as <see cref="PillView"/> last applied them, and the scanning flag its filter reads.</summary>
-    private Dictionary<ProviderStatusViewModel, (int RunningRank, bool IsNoteworthy, string DisplayName)> _pillViewKeys = [];
+    /// <summary>Each pill's sort and filter keys as <see cref="PillView"/> last applied them.</summary>
+    private Dictionary<ProviderStatusViewModel, (int RunningRank, bool ShowsAsOwnPill, string DisplayName)> _pillViewKeys = [];
 
-    private bool _pillViewAppliedWhileScanning;
-
-    /// <summary>A Refresh raises a Reset and the pills' ItemsControl rebuilds every pill button, closing an open tooltip or menu and dropping a click in progress, which on the flush tick would happen several times a second. The view needs one only when a key it sorts or filters by changed (<see cref="ProviderStatusViewModel.RunningRank"/>, IsNoteworthy, the name, <see cref="IsScanning"/>). A pill is added before its first status is applied, so one not seen here yet counts as a change.</summary>
+    /// <summary>A Refresh raises a Reset and the pills' ItemsControl rebuilds every pill button, closing an open tooltip or menu and dropping a click in progress, which on the flush tick would happen several times a second. The view needs one only when a key it sorts or filters by changed (<see cref="ProviderStatusViewModel.RunningRank"/>, whether the pill stands on its own, the name). A pill is added before its first status is applied, so one not seen here yet counts as a change. The summary pill's wording is cheap and is updated every time.</summary>
     private void RefreshPillViewIfKeysChanged()
     {
-        var keys = new Dictionary<ProviderStatusViewModel, (int RunningRank, bool IsNoteworthy, string DisplayName)>(ProviderStatuses.Count);
-        var changed = _pillViewAppliedWhileScanning != IsScanning;
+        UpdatePillsSummary();
+
+        var keys = new Dictionary<ProviderStatusViewModel, (int RunningRank, bool ShowsAsOwnPill, string DisplayName)>(ProviderStatuses.Count);
+        var changed = false;
         foreach (var pill in ProviderStatuses)
         {
-            var key = (pill.RunningRank, pill.IsNoteworthy, pill.DisplayName);
+            var key = (pill.RunningRank, ShowsAsOwnPill(pill), pill.DisplayName);
             keys[pill] = key;
             if (!_pillViewKeys.TryGetValue(pill, out var applied) || applied != key)
                 changed = true;
         }
+
+        // A pill that left the list changed the row too.
+        if (keys.Count != _pillViewKeys.Count)
+            changed = true;
 
         // Recorded only once the view really applied them: a failed refresh is retried next time.
         if (changed && !RefreshViewSafely(PillView, nameof(PillView)))
             return;
 
         _pillViewKeys = keys;
-        _pillViewAppliedWhileScanning = IsScanning;
     }
 
     /// <summary>Grouped and filtered view the table binds to; Updates stays the unfiltered source.</summary>
@@ -257,23 +262,6 @@ public partial class MainViewModel
 
     /// <summary>The manual-open rows' compact block: a second, independent <see cref="ListCollectionView"/> over the same visible collection, not a GroupStyleSelector.</summary>
     public ICollectionView ManualOnlyView { get; }
-
-    /// <summary>Which category groups the user collapsed, keyed by <see cref="UpdateRowViewModel.CategoryKey"/>, never the translated name.</summary>
-    private readonly HashSet<string> _collapsedGroups = new();
-
-    public bool IsGroupExpanded(string? groupName) =>
-        string.IsNullOrEmpty(groupName) || !_collapsedGroups.Contains(groupName);
-
-    public void SetGroupExpanded(string? groupName, bool expanded)
-    {
-        if (string.IsNullOrEmpty(groupName))
-            return;
-
-        if (expanded)
-            _collapsedGroups.Remove(groupName);
-        else
-            _collapsedGroups.Add(groupName);
-    }
 
     partial void OnShowOnlyCriticalChanged(bool value) => ApplyFilter();
 
@@ -311,6 +299,10 @@ public partial class MainViewModel
 
         // A source switched off from its pill drops out of the table at once.
         if (!IsSourceEnabled(row.Item.SourceId))
+            return false;
+
+        // The pill filter: one source's rows only.
+        if (SourceFilter is not null && !IsSourceFilterFor(row.Item.SourceId))
             return false;
 
         if (ShowOnlyCritical && !row.IsCritical)
@@ -533,13 +525,14 @@ public partial class MainViewModel
             "date" => nameof(UpdateRowViewModel.SortDate),
             "size" => nameof(UpdateRowViewModel.SortSize),
             "version" => nameof(UpdateRowViewModel.SortVersion),
+            "publisher" => nameof(UpdateRowViewModel.SortPublisher),
             _ => nameof(UpdateRowViewModel.Name),
         };
         var direction = SortDescending ? ListSortDirection.Descending : ListSortDirection.Ascending;
 
         UpdatesView.SortDescriptions.Clear();
         UpdatesView.SortDescriptions.Add(
-            new SortDescription(nameof(UpdateRowViewModel.CategoryOrder), ListSortDirection.Ascending));
+            new SortDescription(GroupSortKey, ListSortDirection.Ascending));
         // Ignored rows sink to the bottom of their category (false sorts before true), whatever the column.
         UpdatesView.SortDescriptions.Add(
             new SortDescription(nameof(UpdateRowViewModel.IsIgnored), ListSortDirection.Ascending));
@@ -548,17 +541,22 @@ public partial class MainViewModel
             "date" => nameof(UpdateRowViewModel.HasPublishDate),
             "size" => nameof(UpdateRowViewModel.HasDownloadSize),
             "version" => nameof(UpdateRowViewModel.HasVersions),
+            "publisher" => nameof(UpdateRowViewModel.HasPublisher),
             _ => null,
         };
         if (hasValue is not null)
             UpdatesView.SortDescriptions.Add(new SortDescription(hasValue, ListSortDirection.Descending));
         UpdatesView.SortDescriptions.Add(new SortDescription(key, direction));
+        // Many rows share a publisher: the name orders them within it.
+        if (SortColumn == "publisher")
+            UpdatesView.SortDescriptions.Add(new SortDescription(nameof(UpdateRowViewModel.Name), ListSortDirection.Ascending));
     }
 
     private void RefreshSortGlyphs()
     {
         OnPropertyChanged(nameof(NameSortGlyph));
         OnPropertyChanged(nameof(DateSortGlyph));
+        OnPropertyChanged(nameof(PublisherSortGlyph));
         OnPropertyChanged(nameof(SizeSortGlyph));
         OnPropertyChanged(nameof(VersionSortGlyph));
     }
@@ -569,6 +567,7 @@ public partial class MainViewModel
 
     public string NameSortTooltip => SortTooltip("ColumnName");
     public string DateSortTooltip => SortTooltip("ColumnDate");
+    public string PublisherSortTooltip => SortTooltip("ColumnPublisher");
     public string VersionSortTooltip => SortTooltip("ColumnVersion");
     public string SizeSortTooltip => SortTooltip("ColumnSize");
 
@@ -577,6 +576,7 @@ public partial class MainViewModel
 
     public string NameSortGlyph => GlyphFor("name");
     public string DateSortGlyph => GlyphFor("date");
+    public string PublisherSortGlyph => GlyphFor("publisher");
     public string SizeSortGlyph => GlyphFor("size");
     public string VersionSortGlyph => GlyphFor("version");
 

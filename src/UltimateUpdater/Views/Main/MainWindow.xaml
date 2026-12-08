@@ -8,6 +8,7 @@
         xmlns:converters="clr-namespace:UltimateUpdater.Views.Converters"
         xmlns:scan="clr-namespace:UltimateUpdater.Services.Scan"
         xmlns:main="clr-namespace:UltimateUpdater.Views.Main"
+        xmlns:vm="clr-namespace:UltimateUpdater.ViewModels.Main"
         mc:Ignorable="d"
         Title="{Binding Loc[AppTitle]}"
         Height="820" Width="1160"
@@ -48,15 +49,15 @@
 
         <converters:ShortcutTooltipConverter x:Key="ShortcutTooltip"/>
 
-        <!-- Source pill: a contained chip that is also a toggle. Clicking it switches the source off
-             (dimmed) and back on. The bottom margin keeps wrapped rows of pills from touching. -->
+        <!-- Source pill: a contained chip that filters the table to its source on a click (a second click
+             clears it). Switching the source off or on lives in its right-click menu. The bottom margin keeps
+             wrapped rows of pills from touching. -->
         <DataTemplate x:Key="SourcePillTemplate">
             <!-- Error pills open their tooltip fast (150 ms vs WPF's ~1000 ms default): a "!" pill is exactly
-                 when someone wants the reason right now. Right-click copies the raw reason through a
-                 MouseRightButtonUp handler (the copy needs the clipboard guard in code-behind); Ctrl+C on the
-                 focused pill does the same. -->
-            <Border x:Name="PillBorder" Background="{DynamicResource ControlFillColorSecondaryBrush}"
-                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                 when someone wants the reason right now. The right-click menu's copy entry goes through a
+                 Click handler (the copy needs the clipboard guard in code-behind); Ctrl+C on the focused pill
+                 does the same. The menu takes the window's view model from the pill's Tag. -->
+            <Border x:Name="PillBorder"
                     BorderThickness="1"
                     CornerRadius="12" Padding="10,3" Margin="0,0,6,6"
                     HorizontalAlignment="Left" Cursor="Hand"
@@ -65,24 +66,54 @@
                     ToolTipService.InitialShowDelay="150"
                     ToolTipService.ShowDuration="60000"
                     Focusable="True" KeyDown="OnClickTargetKeyDown"
-                    MouseRightButtonUp="OnErrorPillRightClick"
-                    AutomationProperties.Name="{Binding DisplayName}">
+                    Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                    AutomationProperties.Name="{Binding DisplayName}"
+                    AutomationProperties.ItemStatus="{Binding ItemStatusText}">
                 <!-- A pill whose tool is not on this machine is simply not there, rather than dimmed
                      like a switched-off source; the settings list is where such sources can be revealed. -->
                 <Border.Style>
                     <Style TargetType="Border">
+                        <!-- In the style, not on the element, so the active-filter trigger below can override them. -->
+                        <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding State}" Value="{x:Static scan:ProviderScanState.NotInstalled}">
                                 <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <!-- The pill the table is filtered to wears the accent border. -->
+                            <DataTrigger Binding="{Binding IsFilterActive}" Value="True">
+                                <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+                                <Setter Property="Background" Value="{DynamicResource ControlFillColorTertiaryBrush}"/>
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
                 </Border.Style>
                 <Border.InputBindings>
                     <MouseBinding MouseAction="LeftClick"
-                                  Command="{Binding DataContext.ToggleSourceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                  Command="{Binding DataContext.FilterBySourceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                   CommandParameter="{Binding SourceId}"/>
                 </Border.InputBindings>
+                <Border.ContextMenu>
+                    <ContextMenu Style="{StaticResource RowContextMenu}"
+                                 DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}">
+                        <MenuItem x:Name="PillMenuFilter" Style="{StaticResource RowMenuItem}"
+                                  Header="{Binding Loc[PillFilter]}"
+                                  Command="{Binding FilterBySourceCommand}"
+                                  CommandParameter="{Binding PlacementTarget.DataContext.SourceId, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <MenuItem x:Name="PillMenuRescan" Style="{StaticResource RowMenuItem}"
+                                  Header="{Binding Loc[PillRescan]}"
+                                  Command="{Binding RescanSourceCommand}"
+                                  CommandParameter="{Binding PlacementTarget.DataContext.SourceId, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <MenuItem x:Name="PillMenuToggle" Style="{StaticResource RowMenuItem}"
+                                  Header="{Binding PlacementTarget.DataContext.ToggleMenuText, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                  ToolTip="{Binding PlacementTarget.DataContext.ToggleMenuTooltip, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                  Command="{Binding ToggleSourceCommand}"
+                                  CommandParameter="{Binding PlacementTarget.DataContext.SourceId, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <MenuItem x:Name="PillMenuCopy" Style="{StaticResource RowMenuItem}"
+                                  Header="{Binding Loc[PillCopyError]}" Click="OnPillCopyErrorClick"
+                                  Visibility="{Binding PlacementTarget.DataContext.HasCopyableError, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVisibility}}"/>
+                    </ContextMenu>
+                </Border.ContextMenu>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{Binding DisplayName}"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
@@ -239,8 +270,44 @@
                 <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
                     <!-- One flat wrapping row of pills, no category headers. Each pill
                          sizes to its own content. -->
-                    <ItemsControl ItemsSource="{Binding PillView}"
-                                  ItemTemplate="{StaticResource SourcePillTemplate}">
+                    <ItemsControl ItemsSource="{Binding PillItems}">
+                        <ItemsControl.Resources>
+                            <DataTemplate DataType="{x:Type vm:ProviderStatusViewModel}">
+                                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource SourcePillTemplate}"/>
+                            </DataTemplate>
+                            <!-- The one pill for every healthy source; a click shows or hides the single pills.
+                                 Hidden while there is nothing to fold. -->
+                            <DataTemplate DataType="{x:Type vm:PillsSummaryViewModel}">
+                                <Border x:Name="PillsSummaryBorder"
+                                        Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="12" Padding="10,3" Margin="0,0,6,6"
+                                        HorizontalAlignment="Left" Cursor="Hand"
+                                        ToolTip="{Binding Tooltip}"
+                                        ToolTipService.InitialShowDelay="150"
+                                        Focusable="True" KeyDown="OnClickTargetKeyDown"
+                                        AutomationProperties.Name="{Binding Text}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsVisible}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Border.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick"
+                                                      Command="{Binding DataContext.TogglePillsCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                    </Border.InputBindings>
+                                    <TextBlock Text="{Binding Text}"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                               FontSize="12" VerticalAlignment="Center"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.Resources>
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <WrapPanel Orientation="Horizontal"/>

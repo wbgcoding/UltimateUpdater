@@ -26,6 +26,7 @@ public partial class MainViewModel
 
     partial void OnIsInstallingChanged(bool value)
     {
+        RefreshRescanAvailability();
         RefreshSelectionState();
         InstallSelfUpdateCommand.NotifyCanExecuteChanged();
 

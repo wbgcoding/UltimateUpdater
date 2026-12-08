@@ -3815,4 +3815,79 @@ Esto no se puede deshacer.</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} archivos, {1}</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Mostrar solo esta fuente</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Desactivar esta fuente</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Activar esta fuente</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>La fuente permanece desactivada en futuras búsquedas hasta que la actives de nuevo.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Copiar el motivo</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Haz clic para ver solo sus filas. Clic derecho para más.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtro activo</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Actualizaciones encontradas: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Fuente: {0}</value>
+  </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Comprobado hoy a las {0}</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Comprobado ayer a las {0}</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Comprobado el {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Comprobado a las {0}</value>
+  </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>Duró {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>Comprobar de nuevo</value>
+  </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} fuentes comprobadas</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} fuentes comprobadas, {1} con problemas</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Mostrar todas las fuentes</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Menos</value>
+  </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Restablecer filtros</value>
+  </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Por tipo</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Por fuente</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Agrupar la tabla</value>
+  </data>
 </root>

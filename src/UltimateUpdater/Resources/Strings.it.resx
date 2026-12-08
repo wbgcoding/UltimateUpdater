@@ -3815,4 +3815,79 @@ Continuare con privilegi di amministratore?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} file, {1}</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Mostra solo questa fonte</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Disattiva questa fonte</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Attiva questa fonte</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>La fonte resta disattivata nelle ricerche future finché non la riattivi.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Copia il motivo</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Fai clic per vedere solo le sue righe. Clic destro per altro.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtro attivo</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Aggiornamenti trovati: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Fonte: {0}</value>
+  </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Controllato oggi alle {0}</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Controllato ieri alle {0}</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Controllato il {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Controllato alle {0}</value>
+  </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>Durata: {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>Controlla di nuovo</value>
+  </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} fonti controllate</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} fonti controllate, {1} con un problema</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Mostra tutte le fonti</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Meno</value>
+  </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Reimposta i filtri</value>
+  </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Per tipo</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Per fonte</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Raggruppa la tabella</value>
+  </data>
 </root>

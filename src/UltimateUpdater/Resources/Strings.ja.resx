@@ -3815,4 +3815,79 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} 個のファイル、{1}</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>このソースのみ表示</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>このソースをオフにする</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>このソースをオンにする</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>再びオンにするまで、今後の検索でもこのソースはオフのままです。</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>原因をコピー</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>クリックするとこのソースの行だけを表示します。右クリックでその他の操作。</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>フィルター適用中</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>見つかった更新: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>ソース: {0}</value>
+  </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>本日 {0} に確認</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>昨日 {0} に確認</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>{0} に確認</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>{0} に確認</value>
+  </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>所要時間: {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} 分 {1} 秒</value>
+  </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>もう一度確認</value>
+  </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} 件のソースを確認済み</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} 件のソースを確認済み、{1} 件に問題あり</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>すべてのソースを表示</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>少なく表示</value>
+  </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>フィルターをリセット</value>
+  </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>種類別</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>ソース別</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>表をグループ化</value>
+  </data>
 </root>

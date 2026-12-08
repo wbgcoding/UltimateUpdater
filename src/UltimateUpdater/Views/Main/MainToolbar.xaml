@@ -248,6 +248,19 @@
                         <TextBlock Text="{Binding Loc[FilterChipManual]}" Style="{StaticResource FilterChipLabel}"/>
                     </StackPanel>
                 </ToggleButton>
+                <!-- The pill filter: shown only while a source's pill is the active filter, always lit; a click
+                     removes the filter. The label carries the source name, so it never collapses to an icon. -->
+                <ToggleButton x:Name="FilterSourceChip" Style="{StaticResource ToolbarFilterChip}"
+                              IsChecked="{Binding SourceFilterChipOn, Mode=TwoWay}"
+                              ToolTip="{Binding SourceFilterChipLabel}"
+                              AutomationProperties.Name="{Binding SourceFilterChipLabel}"
+                              Visibility="{Binding HasSourceFilter, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Filter24" FontSize="16"/>
+                        <TextBlock Text="{Binding SourceFilterChipLabel}" Style="{StaticResource FilterChipLabel}"/>
+                        <ui:SymbolIcon Symbol="Dismiss12" FontSize="12" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </ToggleButton>
                 <ToggleButton x:Name="FilterFailuresChip" Style="{StaticResource ToolbarFilterChip}"
                               IsChecked="{Binding ShowOnlyPersistentFailures, Mode=TwoWay}"
                               ToolTip="{Binding PersistentFailureFilterLabel}"

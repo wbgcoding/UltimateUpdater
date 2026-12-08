@@ -3815,4 +3815,79 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} fichiers, {1}</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Afficher uniquement cette source</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Désactiver cette source</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Activer cette source</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>La source reste désactivée pour les prochaines recherches, jusqu'à sa réactivation.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Copier la raison</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Cliquer pour n'afficher que ses lignes. Clic droit pour plus d'options.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtre actif</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Mises à jour trouvées : {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Source : {0}</value>
+  </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Vérifié aujourd'hui à {0}</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Vérifié hier à {0}</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Vérifié le {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Vérifié à {0}</value>
+  </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>Durée : {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>Vérifier à nouveau</value>
+  </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} sources vérifiées</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} sources vérifiées, {1} avec un problème</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Afficher toutes les sources</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Moins</value>
+  </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Réinitialiser les filtres</value>
+  </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Par type</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Par source</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Grouper le tableau</value>
+  </data>
 </root>

@@ -3815,4 +3815,79 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} dosya, {1}</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Yalnızca bu kaynağı göster</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Bu kaynağı kapat</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Bu kaynağı aç</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>Kaynak, yeniden açana kadar sonraki aramalarda kapalı kalır.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Nedeni kopyala</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Yalnızca satırlarını göstermek için tıklayın. Daha fazlası için sağ tıklayın.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtre açık</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Bulunan güncellemeler: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Kaynak: {0}</value>
+  </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Bugün {0} saatinde denetlendi</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Dün {0} saatinde denetlendi</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>{0} tarihinde denetlendi</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>{0} saatinde denetlendi</value>
+  </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>Süre: {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} sn</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} dk {1} sn</value>
+  </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>Yeniden denetle</value>
+  </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} kaynak denetlendi</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} kaynak denetlendi, {1} sorunlu</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Tüm kaynakları göster</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Daha az</value>
+  </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Filtreleri sıfırla</value>
+  </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Türe göre</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Kaynağa göre</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Tabloyu grupla</value>
+  </data>
 </root>

@@ -3815,4 +3815,79 @@ Continue with admin rights?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} files, {1}</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Show only this source</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Switch this source off</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Switch this source on</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>The source stays off for future searches until you switch it on again.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Copy the reason</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Click to show only its rows. Right-click for more.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filter on</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Updates found: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Source: {0}</value>
+  </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Checked today at {0}</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Checked yesterday at {0}</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Checked on {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Checked at {0}</value>
+  </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>Took {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} sources checked</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} sources checked, {1} with a problem</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Show every source</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Fewer</value>
+  </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Reset filters</value>
+  </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>By kind</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>By source</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Group the table</value>
+  </data>
 </root>

@@ -3815,4 +3815,79 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} bestanden, {1}</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Alleen deze bron tonen</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Deze bron uitschakelen</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Deze bron inschakelen</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>De bron blijft uit bij toekomstige zoekopdrachten tot je hem weer inschakelt.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Reden kopiëren</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Klik om alleen de bijbehorende rijen te tonen. Rechtsklik voor meer.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filter aan</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Gevonden updates: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Bron: {0}</value>
+  </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Vandaag om {0} gecontroleerd</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Gisteren om {0} gecontroleerd</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Gecontroleerd op {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Gecontroleerd om {0}</value>
+  </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>Duurde {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>Opnieuw controleren</value>
+  </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} bronnen gecontroleerd</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} bronnen gecontroleerd, {1} met een probleem</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Alle bronnen tonen</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Minder</value>
+  </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Filters wissen</value>
+  </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Op soort</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Op bron</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Tabel groeperen</value>
+  </data>
 </root>

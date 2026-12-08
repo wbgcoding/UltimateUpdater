@@ -29,6 +29,14 @@ public partial class ProviderStatusViewModel : ObservableObject
     [ObservableProperty]
     private string? note;
 
+    /// <summary>When this source last finished, UTC; null until it has. Shown in the pill's tooltip.</summary>
+    [ObservableProperty]
+    private DateTimeOffset? checkedAt;
+
+    /// <summary>How long the last check of this source took; null until it finished. Shown in the pill's tooltip.</summary>
+    [ObservableProperty]
+    private TimeSpan? duration;
+
     /// <summary>Percent of a setup download running for this source (winget being installed), null when none. While set, the pill says so and stays visible.</summary>
     [ObservableProperty]
     private int? setupPercent;
@@ -80,7 +88,7 @@ public partial class ProviderStatusViewModel : ObservableObject
 
     public bool HasError => State == ProviderScanState.Error;
 
-    /// <summary>The tooltip: the translated one-liner plus the raw reason underneath where one is known (the hover is the deliberate "tell me more" that raw tool output is gated behind), and a copy hint when there is a raw reason to copy.</summary>
+    /// <summary>The tooltip: the translated one-liner plus the raw reason underneath where one is known (the hover is the deliberate "tell me more" that raw tool output is gated behind), and a copy hint when there is a raw reason to copy. A pill that finished without an error gets the facts about its check instead (<see cref="HealthyTooltip"/>).</summary>
     public string? TooltipText
     {
         get
@@ -89,12 +97,80 @@ public partial class ProviderStatusViewModel : ObservableObject
                 ? $"{ErrorMessage}\n{Detail}\n\n{LocalizationService.Instance["TooltipCopyHint"]}"
                 : ErrorMessage;
 
+            if (string.IsNullOrEmpty(text) && IsSettled)
+                text = HealthyTooltip();
+
             if (Note is not { Length: > 0 })
                 return text;
 
             return string.IsNullOrEmpty(text) ? Note : $"{text}\n\n{Note}";
         }
     }
+
+    /// <summary>Done, stopped by its own button, or switched off: nothing is running or waiting, so the pill can say what it found.</summary>
+    private bool IsSettled => State is ProviderScanState.Done or ProviderScanState.Cancelled
+        or ProviderScanState.NotInstalled;
+
+    /// <summary>Name, what the check found and the click hint, one fact per line.</summary>
+    private string HealthyTooltip()
+    {
+        var loc = LocalizationService.Instance;
+        var lines = new List<string> { DisplayName };
+        if (State == ProviderScanState.Done)
+            lines.Add(string.Format(loc["PillFound"], FoundCount));
+
+        if (CheckedAtLine() is { } checkedLine)
+            lines.Add(checkedLine);
+
+        if (DurationLine() is { } durationLine)
+            lines.Add(durationLine);
+
+        lines.Add(string.Empty);
+        lines.Add(loc["PillClickHint"]);
+        return string.Join("\n", lines);
+    }
+
+    /// <summary>"Checked at 14:32" in the local time zone, or null before the source finished.</summary>
+    private string? CheckedAtLine() => CheckedAt is { } at
+        ? string.Format(LocalizationService.Instance["PillCheckedAt"], at.ToLocalTime().ToString("t", System.Globalization.CultureInfo.CurrentUICulture))
+        : null;
+
+    /// <summary>"Took 3.2 s" (below a minute) or "Took 1 min 5 s", or null before the source finished.</summary>
+    private string? DurationLine() => Duration is { } took
+        ? string.Format(LocalizationService.Instance["PillDuration"], FormatDuration(took))
+        : null;
+
+    /// <summary>Seconds below a minute (one decimal under ten seconds, so a quick check does not read as "0 s"), minutes plus seconds above.</summary>
+    internal static string FormatDuration(TimeSpan took)
+    {
+        var loc = LocalizationService.Instance;
+        var culture = System.Globalization.CultureInfo.CurrentUICulture;
+        if (took < TimeSpan.FromMinutes(1))
+        {
+            var seconds = took.TotalSeconds;
+            return string.Format(loc["DurationSeconds"], seconds < 10 ? seconds.ToString("0.#", culture) : Math.Round(seconds).ToString(culture));
+        }
+
+        var whole = (int)took.TotalMinutes;
+        return string.Format(loc["DurationMinutes"], whole, (int)(took.TotalSeconds - whole * 60));
+    }
+
+    /// <summary>Whether this pill's source is the one the table is filtered to. Set by the main view model.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ItemStatusText))]
+    private bool isFilterActive;
+
+    /// <summary>The state a screen reader announces after the pill's name: empty unless the pill is the active filter.</summary>
+    public string ItemStatusText => IsFilterActive ? LocalizationService.Instance["PillFilterOn"] : string.Empty;
+
+    /// <summary>The right-click menu's switch entry: "Switch this source off" while it is on, "on" while it is off.</summary>
+    public string ToggleMenuText => LocalizationService.Instance[IsEnabled ? "PillDisable" : "PillEnable"];
+
+    /// <summary>Under the "switch off" entry only: the source stays off for later searches too.</summary>
+    public string? ToggleMenuTooltip => IsEnabled ? LocalizationService.Instance["PillDisableTooltip"] : null;
+
+    /// <summary>The menu's copy entry shows only for a pill that has a reason to copy.</summary>
+    public bool HasCopyableError => CopyableErrorText is { Length: > 0 };
 
     /// <summary>What right-clicking the pill copies: the raw reason alone, without the summary or the hint.</summary>
     public string? CopyableErrorText => Detail is { Length: > 0 } ? Detail : ErrorMessage;
@@ -158,6 +234,8 @@ public partial class ProviderStatusViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(PillOpacity));
         OnPropertyChanged(nameof(IsNoteworthy));
+        OnPropertyChanged(nameof(ToggleMenuText));
+        OnPropertyChanged(nameof(ToggleMenuTooltip));
     }
 
     /// <summary>The language changed: both labels are read from the resources in code, not through a binding.</summary>
@@ -167,6 +245,9 @@ public partial class ProviderStatusViewModel : ObservableObject
         OnPropertyChanged(nameof(GroupName));
         // TooltipText carries a translated copy-hint suffix, so it is re-raised too.
         OnPropertyChanged(nameof(TooltipText));
+        OnPropertyChanged(nameof(ItemStatusText));
+        OnPropertyChanged(nameof(ToggleMenuText));
+        OnPropertyChanged(nameof(ToggleMenuTooltip));
         // An Error or Cancelled pill keeps its state word after the scan, so it follows too.
         OnPropertyChanged(nameof(StateText));
     }
@@ -209,9 +290,12 @@ public partial class ProviderStatusViewModel : ObservableObject
         ErrorMessage = status.ErrorMessage;
         Detail = status.Detail;
         Note = status.Note;
+        CheckedAt = status.CheckedAt;
+        Duration = status.Duration;
 
         OnPropertyChanged(nameof(HasFindings));
         OnPropertyChanged(nameof(HasError));
+        OnPropertyChanged(nameof(HasCopyableError));
         OnPropertyChanged(nameof(IsNoteworthy));
         OnPropertyChanged(nameof(TooltipText));
     }

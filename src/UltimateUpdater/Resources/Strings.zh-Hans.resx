@@ -3815,4 +3815,79 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} 个文件,{1}</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>仅显示此来源</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>关闭此来源</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>开启此来源</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>此来源在以后的搜索中保持关闭，直到你再次开启。</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>复制原因</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>单击仅显示其行。右键单击查看更多。</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>筛选已开启</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>找到的更新：{0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>来源：{0}</value>
+  </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>今天 {0} 已检查</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>昨天 {0} 已检查</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>检查于 {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>检查于 {0}</value>
+  </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>耗时 {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} 分 {1} 秒</value>
+  </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>重新检查</value>
+  </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>已检查 {0} 个来源</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>已检查 {0} 个来源，{1} 个有问题</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>显示所有来源</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>收起</value>
+  </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>重置筛选</value>
+  </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>按类型</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>按来源</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>对表格分组</value>
+  </data>
 </root>

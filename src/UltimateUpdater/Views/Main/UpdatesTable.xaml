@@ -164,6 +164,12 @@
             <TextBlock x:Name="EmptyStateTextBlock" Text="{Binding EmptyStateText}" Margin="0,12,0,0"
                        HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <!-- A filter emptied the table: one click lifts them all. -->
+            <ui:Button x:Name="ResetFiltersButton" HorizontalAlignment="Center" Margin="0,16,0,0"
+                       Padding="16,8"
+                       Content="{Binding Loc[ResetFiltersButton]}"
+                       Command="{Binding ResetFiltersCommand}"
+                       Visibility="{Binding ShowResetFilters, Converter={StaticResource BoolToVisibility}}"/>
             <!-- Before any result exists the empty table is not an answer: the empty state carries the scan. -->
             <ui:Button x:Name="EmptyStateScanButton" HorizontalAlignment="Center" Margin="0,16,0,0"
                        Appearance="Primary" Padding="16,8"
@@ -260,11 +266,33 @@
                     <TextBlock Text="{Binding NameSortGlyph}" Style="{StaticResource SortGlyphText}"/>
                 </StackPanel>
 
-                <!-- Publisher, hidden by default; a plain label, not clickable, there is
-                     no per-row sort key for it. -->
-                <TextBlock Grid.Column="3" Text="{Binding Loc[ColumnPublisher]}" FontSize="12" FontWeight="SemiBold"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                <!-- Grouping toggle: two states, one always checked (radio buttons, so a click on the
+                     active one cannot leave neither lit). Right edge of the name lane, clear of the title. -->
+                <StackPanel x:Name="GroupByToggle" Grid.Column="2" Orientation="Horizontal"
+                            HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
+                            ToolTip="{Binding Loc[GroupByTooltip]}" AutomationProperties.Name="{Binding Loc[GroupByTooltip]}">
+                    <RadioButton x:Name="GroupByCategoryButton" GroupName="MainGroupBy" Style="{StaticResource FilterChip}"
+                                 Content="{Binding Loc[GroupByCategory]}"
+                                 IsChecked="{Binding IsGroupedByCategory, Mode=OneWay}"
+                                 Command="{Binding SetGroupByCommand}" CommandParameter="category"/>
+                    <RadioButton x:Name="GroupBySourceButton" GroupName="MainGroupBy" Style="{StaticResource FilterChip}"
+                                 Margin="0" Content="{Binding Loc[GroupBySource]}"
+                                 IsChecked="{Binding IsGroupedBySource, Mode=OneWay}"
+                                 Command="{Binding SetGroupByCommand}" CommandParameter="source"/>
+                </StackPanel>
+
+                <StackPanel x:Name="SortHeaderPublisher" Grid.Column="3" Orientation="Horizontal" Cursor="Hand" HorizontalAlignment="Center"
+                            VerticalAlignment="Center" Focusable="True" KeyDown="OnClickTargetKeyDown"
+                            AutomationProperties.Name="{Binding Loc[ColumnPublisher]}"
+                            ToolTip="{Binding PublisherSortTooltip}">
+                    <StackPanel.InputBindings>
+                        <MouseBinding MouseAction="LeftClick" Command="{Binding SortByCommand}" CommandParameter="publisher"/>
+                    </StackPanel.InputBindings>
+                    <TextBlock Text="{Binding Loc[ColumnPublisher]}" FontSize="12" FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock Text="{Binding PublisherSortGlyph}" Style="{StaticResource SortGlyphText}"/>
+                </StackPanel>
 
                 <StackPanel x:Name="SortHeaderDate" Grid.Column="4" Orientation="Horizontal" Cursor="Hand" HorizontalAlignment="Center"
                             VerticalAlignment="Center" Focusable="True" KeyDown="OnClickTargetKeyDown"
@@ -557,6 +585,7 @@
                                                              height next to the capitals. -->
                                                         <ui:SymbolIcon Symbol="{Binding Items[0].CategoryKey, Converter={StaticResource CategoryIcon}}"
                                                                        FontSize="20" Margin="0,0,9,0" VerticalAlignment="Center"
+                                                                       Visibility="{Binding DataContext.IsGroupedByCategory, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVisibility}}"
                                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                         <!-- A muted capitals label with its count, not a heading: the
                                                              rows under it are the content. -->

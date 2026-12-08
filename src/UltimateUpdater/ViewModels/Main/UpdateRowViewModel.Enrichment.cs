@@ -67,6 +67,7 @@ public partial class UpdateRowViewModel
     {
         OnPropertyChanged(nameof(Publisher));
         OnPropertyChanged(nameof(PublisherDisplay));
+        OnPropertyChanged(nameof(SortPublisher));
         OnPropertyChanged(nameof(HasPublisher));
         OnPropertyChanged(nameof(NameTooltip));
     }

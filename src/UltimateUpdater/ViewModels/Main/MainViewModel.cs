@@ -154,8 +154,10 @@ public partial class MainViewModel : ObservableObject, IRowActions
             if (_scanUiActive)
                 Flush();
         };
+        StartLastCheckedTimer();
 
         // The view is built over the visible rows, not over Updates with a filter callback: ICollectionView.Refresh() raises a Reset that discards every row container, so switching one filter would re-create and re-animate unchanged rows. Maintaining the visible set by hand turns a filter change into the few Add and Remove notifications it really is.
+        groupBy = NormalizeGroupBy(settings.Current.Ui.GroupBy);
         UpdatesView = CollectionViewSource.GetDefaultView(_visible);
         ApplyGrouping();
         // Set once, never reassigned; narrows the grouped and sorted table, leaving _visible and SyncVisible untouched. The compact-block rows it excludes appear in ManualOnlyView below.
@@ -183,8 +185,8 @@ public partial class MainViewModel : ObservableObject, IRowActions
 
         // The pills sit in one flat wrapping row with no category headers, only the noteworthy ones, ordered by category then name. A ListCollectionView of its own, never the View of a throwaway CollectionViewSource: nothing would keep that source alive, and once collected WPF's view manager detaches the view from the collection and every Refresh throws inside PrepareLocalArray.
         PillView = new ListCollectionView(ProviderStatuses);
-        // While a scan runs every source shows, so its wait, run, done or error state is visible; afterwards IsNoteworthy alone decides.
-        PillView.Filter = candidate => candidate is ProviderStatusViewModel vm && (IsScanning || vm.IsNoteworthy);
+        // Healthy sources fold into the summary pill; only a pill worth a look (or all of them, on request) is a single pill.
+        PillView.Filter = candidate => candidate is ProviderStatusViewModel vm && ShowsAsOwnPill(vm);
         // Running sources float to the top while scanning; once nothing runs this key is equal for everyone and the category order beneath it remains.
         PillView.SortDescriptions.Add(
             new SortDescription(nameof(ProviderStatusViewModel.RunningRank), ListSortDirection.Ascending));
@@ -192,6 +194,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
             new SortDescription(nameof(ProviderStatusViewModel.GroupOrder), ListSortDirection.Ascending));
         PillView.SortDescriptions.Add(
             new SortDescription(nameof(ProviderStatusViewModel.DisplayName), ListSortDirection.Ascending));
+        InitializePillItems();
 
         // Assign via the generated properties, not the backing fields, so the OnXChanged callbacks apply theme and localization on startup.
         SelectedLanguage = settings.Current.Ui.Language;
@@ -243,6 +246,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
     {
         OnPropertyChanged(nameof(ToolbarCleanupText));
         OnPropertyChanged(nameof(ToolbarUninstallerText));
+        OnPropertyChanged(nameof(LastCheckedText));
         OnPropertyChanged(nameof(HeadlineText));
         OnPropertyChanged(nameof(HeadlineCriticalText));
         OnPropertyChanged(nameof(SubheadlineText));
@@ -253,6 +257,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
         OnPropertyChanged(nameof(SelfUpdateDismissLabel));
         OnPropertyChanged(nameof(NameSortTooltip));
         OnPropertyChanged(nameof(DateSortTooltip));
+        OnPropertyChanged(nameof(PublisherSortTooltip));
         OnPropertyChanged(nameof(VersionSortTooltip));
         OnPropertyChanged(nameof(SizeSortTooltip));
         // Recomputed, not just re-raised: the summary is a cached string.
@@ -265,6 +270,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
         OnPropertyChanged(nameof(RebootInfoText));
         OnPropertyChanged(nameof(CleanupReminderText));
         OnPropertyChanged(nameof(CachedResultAgeText));
+        OnPropertyChanged(nameof(SourceFilterChipLabel));
         OnPropertyChanged(nameof(OfflineBannerText));
         OnPropertyChanged(nameof(InstallRunningCountText));
 
@@ -274,20 +280,11 @@ public partial class MainViewModel : ObservableObject, IRowActions
         foreach (var pill in ProviderStatuses)
             pill.RefreshLocalizedText();
 
+        UpdatePillsSummary();
         ApplyGrouping();
 
         _historyViewModel?.RefreshLocalizedText();
         _cleanupViewModel?.RefreshLocalizedText();
-    }
-
-    /// <summary>Groups by the translated category text. A group keeps the name it was created with, so a language switch rebuilds the description.</summary>
-    private void ApplyGrouping()
-    {
-        using (UpdatesView.DeferRefresh())
-        {
-            UpdatesView.GroupDescriptions.Clear();
-            UpdatesView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(UpdateRowViewModel.CategoryDisplay)));
-        }
     }
 
     partial void OnSelectedThemeChanged(string value)

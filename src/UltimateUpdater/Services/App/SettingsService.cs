@@ -546,6 +546,9 @@ public sealed partial class SettingsService
         if (settings.Ui.CleanupWindowPlacement is { } cleanup && !WindowPlacementRestore.IsUsable(cleanup))
             settings.Ui.CleanupWindowPlacement = null;
 
+        if (settings.Ui.GroupBy is not ("category" or "source"))
+            settings.Ui.GroupBy = "category";
+
         // The table layouts are read in MainViewModel's constructor: a null here ("tables": null, "main": null or
         // "hiddenColumns": null) would fail every launch with an error no UI could repair.
         settings.Ui.Tables ??= defaults.Ui.Tables;

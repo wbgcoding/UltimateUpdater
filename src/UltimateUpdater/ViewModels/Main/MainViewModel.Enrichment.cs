@@ -303,7 +303,7 @@ public partial class MainViewModel
                 _enrichmentCache.Save();
 
                 // Only a table sorted by a column enrichment just filled in needs re-ordering; once at the end of the pass, not per row.
-                if (SortColumn is "date" or "size" or "version")
+                if (SortColumn is "date" or "size" or "version" or "publisher")
                     await _dispatcher.InvokeAsync(() => RefreshViewSafely(UpdatesView, nameof(UpdatesView)), DispatcherPriority.Background);
             }
         }

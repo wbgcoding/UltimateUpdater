@@ -146,12 +146,13 @@ public class WingetShortenedIdTests
         var pill = new ProviderStatusViewModel("winget");
         pill.Apply(new ProviderStatus { SourceId = "winget", State = ProviderScanState.Done, Note = "A caveat." });
 
-        Assert.Equal("A caveat.", pill.TooltipText);
+        // A finished pill always has a tooltip now (its facts); the note sits under them.
+        Assert.EndsWith("A caveat.", pill.TooltipText);
         Assert.True(pill.IsNoteworthy);
 
         pill.Apply(new ProviderStatus { SourceId = "winget", State = ProviderScanState.Done });
 
-        Assert.Null(pill.TooltipText);
+        Assert.DoesNotContain("A caveat.", pill.TooltipText);
         Assert.False(pill.IsNoteworthy);
     }
 }

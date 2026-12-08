@@ -3815,4 +3815,79 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} ficheiros, {1}</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Mostrar apenas esta fonte</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Desativar esta fonte</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Ativar esta fonte</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>A fonte continua desativada nas próximas pesquisas até você ativá-la novamente.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Copiar o motivo</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Clique para mostrar só as linhas desta fonte. Clique com o botão direito para mais.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtro ativo</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Atualizações encontradas: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Fonte: {0}</value>
+  </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Verificado hoje às {0}</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Verificado ontem às {0}</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Verificado em {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Verificado às {0}</value>
+  </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>Levou {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>Verificar novamente</value>
+  </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} fontes verificadas</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} fontes verificadas, {1} com problema</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Mostrar todas as fontes</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Menos</value>
+  </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Redefinir filtros</value>
+  </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Por tipo</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Por fonte</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Agrupar a tabela</value>
+  </data>
 </root>

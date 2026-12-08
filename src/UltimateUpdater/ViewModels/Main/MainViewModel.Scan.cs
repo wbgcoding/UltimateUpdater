@@ -43,6 +43,7 @@ public partial class MainViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CachedResultAgeText))]
     [NotifyPropertyChangedFor(nameof(HasCachedResult))]
+    [NotifyPropertyChangedFor(nameof(ShowLastChecked))]
     private DateTimeOffset? cachedResultSavedAt;
 
     public bool HasCachedResult => CachedResultSavedAt is not null;
@@ -55,12 +56,14 @@ public partial class MainViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(OfflineBannerText))]
     [NotifyPropertyChangedFor(nameof(HasConnectionBanner))]
+    [NotifyPropertyChangedFor(nameof(ShowLastChecked))]
     private bool wasOffline;
 
     /// <summary>True right after a scan where the system reported a connection but every network source failed with a connection error, e.g. a firewall rule against this app. Mirrored from <see cref="ScanOrchestrator.AllOnlineSourcesFailed"/> in <see cref="FinishScanUiAsync"/>.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(OfflineBannerText))]
     [NotifyPropertyChangedFor(nameof(HasConnectionBanner))]
+    [NotifyPropertyChangedFor(nameof(ShowLastChecked))]
     private bool allOnlineSourcesFailed;
 
     /// <summary>"No connection at all" wins when both apply: it covers the offline case too, while a failing source on a reported connection is the more specific finding.</summary>
@@ -157,7 +160,7 @@ public partial class MainViewModel
         }
     }
 
-    /// <summary>Clicking a source pill toggles it. Off: its rows leave the table at once and the next scan skips it; the pill stays, dimmed. It writes the same setting the settings window shows.</summary>
+    /// <summary>The pill menu's switch for a source (a pill click only filters). Off: its rows leave the table at once and the next scan skips it; the pill stays, dimmed. It writes the same setting the settings window shows.</summary>
     [RelayCommand]
     private void ToggleSource(string? sourceId)
     {
@@ -167,10 +170,15 @@ public partial class MainViewModel
         var nowEnabled = !IsSourceEnabled(sourceId);
         ApplySourceEnabled(sourceId, nowEnabled);
 
+        // A switched-off source shows no rows, so a filter on it would only show an empty table.
+        if (!nowEnabled && IsSourceFilterFor(sourceId))
+            SourceFilter = null;
+
         if (_providerStatusById.TryGetValue(sourceId, out var pill))
             pill.IsEnabled = nowEnabled;
 
         Persist();
+        RefreshRescanAvailability();
         ApplyFilter();
         RefreshHeader();
         RefreshSelectionState();
@@ -369,6 +377,7 @@ public partial class MainViewModel
             ShowFirstRunTutorial();
             _scanResultKnown = true;
             RemoveStaleRows();
+            RecordScanCompleted();
 
             // File I/O, so off the UI thread; the snapshot is taken here first.
             var itemsToSave = Updates.Select(row => row.Item).ToList();
@@ -489,6 +498,7 @@ public partial class MainViewModel
 
     partial void OnIsScanningChanged(bool value)
     {
+        RefreshRescanAvailability();
         RefreshSelectionState();
         RefreshHeader();
         RefreshTaskbar();
@@ -752,6 +762,7 @@ public partial class MainViewModel
                 vm = new ProviderStatusViewModel(status.SourceId, category, tier)
                 {
                     IsEnabled = IsSourceEnabled(status.SourceId),
+                    IsFilterActive = IsSourceFilterFor(status.SourceId),
                 };
                 _providerStatusById[status.SourceId] = vm;
                 ProviderStatuses.Add(vm);
