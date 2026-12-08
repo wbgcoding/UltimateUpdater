@@ -188,6 +188,8 @@ public partial class MainViewModel
         OnPropertyChanged(nameof(HasScanResult));
         OnPropertyChanged(nameof(ShowNotCheckedPrompt));
         OnPropertyChanged(nameof(IsFilterHidingEverything));
+        OnPropertyChanged(nameof(HasResettableFilter));
+        OnPropertyChanged(nameof(ShowResetFilters));
     }
 
     /// <summary>Test-only counter, incremented once per <see cref="RefreshHeader"/> run.</summary>

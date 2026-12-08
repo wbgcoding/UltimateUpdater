@@ -3647,4 +3647,7 @@ Esto no se puede deshacer.</value>
   <data name="PillsCollapse" xml:space="preserve">
     <value>Menos</value>
   </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Restablecer filtros</value>
+  </data>
 </root>

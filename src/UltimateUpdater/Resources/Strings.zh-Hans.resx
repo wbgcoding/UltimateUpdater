@@ -3647,4 +3647,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="PillsCollapse" xml:space="preserve">
     <value>收起</value>
   </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>重置筛选</value>
+  </data>
 </root>

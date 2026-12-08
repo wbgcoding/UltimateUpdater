@@ -3647,4 +3647,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="PillsCollapse" xml:space="preserve">
     <value>Daha az</value>
   </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Filtreleri sıfırla</value>
+  </data>
 </root>

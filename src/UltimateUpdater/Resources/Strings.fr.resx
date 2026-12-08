@@ -3647,4 +3647,7 @@ Continuer avec les droits administrateur ?</value>
   <data name="PillsCollapse" xml:space="preserve">
     <value>Moins</value>
   </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>Réinitialiser les filtres</value>
+  </data>
 </root>

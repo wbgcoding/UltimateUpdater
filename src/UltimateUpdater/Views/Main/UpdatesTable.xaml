@@ -155,6 +155,12 @@
             <TextBlock x:Name="EmptyStateTextBlock" Text="{Binding EmptyStateText}" Margin="0,12,0,0"
                        HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <!-- A filter emptied the table: one click lifts them all. -->
+            <ui:Button x:Name="ResetFiltersButton" HorizontalAlignment="Center" Margin="0,16,0,0"
+                       Padding="16,8"
+                       Content="{Binding Loc[ResetFiltersButton]}"
+                       Command="{Binding ResetFiltersCommand}"
+                       Visibility="{Binding ShowResetFilters, Converter={StaticResource BoolToVisibility}}"/>
             <!-- Before any result exists the empty table is not an answer: the empty state carries the scan. -->
             <ui:Button x:Name="EmptyStateScanButton" HorizontalAlignment="Center" Margin="0,16,0,0"
                        Appearance="Primary" Padding="16,8"

@@ -3647,4 +3647,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="PillsCollapse" xml:space="preserve">
     <value>少なく表示</value>
   </data>
+  <data name="ResetFiltersButton" xml:space="preserve">
+    <value>フィルターをリセット</value>
+  </data>
 </root>
