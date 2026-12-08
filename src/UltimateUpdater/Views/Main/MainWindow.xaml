@@ -38,6 +38,10 @@
         <KeyBinding Key="F1" Command="{x:Static main:MainWindow.ShowHelpCommand}"/>
         <KeyBinding Key="Z" Modifiers="Control" Command="{Binding UndoCommand}"/>
     </ui:FluentWindow.InputBindings>
+    <!-- Install progress, scan activity and a failed run on the taskbar button; the states come from the view model. -->
+    <ui:FluentWindow.TaskbarItemInfo>
+        <TaskbarItemInfo ProgressState="{Binding TaskbarState, Mode=OneWay}" ProgressValue="{Binding TaskbarValue, Mode=OneWay}"/>
+    </ui:FluentWindow.TaskbarItemInfo>
 
     <ui:FluentWindow.Resources>
         <Thickness x:Key="PagePadding">24,0,24,0</Thickness>

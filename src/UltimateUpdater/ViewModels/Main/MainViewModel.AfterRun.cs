@@ -53,6 +53,10 @@ public partial class MainViewModel
     /// <summary>Called once when a run ends, in place of calling <see cref="ReportRebootsFor"/> directly. Reads and resets the choice, then either lets the usual reboot reporting run or hands the decision to the power prompt.</summary>
     private void FinishRun(IReadOnlyCollection<UpdateRowViewModel> batch, bool stopped)
     {
+        // Counts are final here; the notice comes before any power action the run chose.
+        ReportRunFinished(batch);
+        NoteTaskbarRunEnd(batch);
+
         var choice = AfterRunAction;
         AfterRunAction = AfterRunChoice.Nothing;
         AfterRunNote = string.Empty;

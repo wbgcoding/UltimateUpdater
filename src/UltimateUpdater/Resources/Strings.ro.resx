@@ -3674,4 +3674,31 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
     <value>Deschide în Explorer</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} actualizări disponibile</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 actualizare disponibilă</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} actualizări disponibile, {1} critice</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Totul este la zi</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Încă nu s-a verificat</value>
+  </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>Se instalează {0} din {1}</value>
+  </data>
+  <data name="NotifyRunFinishedTitle" xml:space="preserve">
+    <value>Actualizări finalizate</value>
+  </data>
+  <data name="NotifyRunFinishedBody" xml:space="preserve">
+    <value>{0} actualizate, {1} eșuate</value>
+  </data>
+  <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
+    <value>{0} actualizate</value>
+  </data>
 </root>

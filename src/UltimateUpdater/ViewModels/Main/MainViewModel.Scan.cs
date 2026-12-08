@@ -483,6 +483,7 @@ public partial class MainViewModel
     {
         RefreshSelectionState();
         RefreshHeader();
+        RefreshTaskbar();
     }
 
     /// <summary>Searches top-level rows and their children; see <see cref="OnInstallStatusChanged"/>.</summary>
@@ -636,6 +637,7 @@ public partial class MainViewModel
             {
                 OnPropertyChanged(nameof(HeadlineText));
                 OnPropertyChanged(nameof(HeadlineCriticalText));
+                RefreshTrayStatus();
                 RefreshPillOpenCounts();
             }
 

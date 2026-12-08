@@ -87,6 +87,23 @@ public partial class MainViewModel
     private bool IsMainWindowVisible() =>
         (MainWindowVisibleOverride ?? (() => Application.Current?.MainWindow?.IsVisible == true))();
 
+    /// <summary>True when nobody can see the main window: hidden to the tray or minimised. The same probe as <see cref="IsMainWindowVisible"/> (so the test seam drives both), plus the minimised state.</summary>
+    private bool IsMainWindowHiddenOrMinimized() =>
+        MainWindowVisibleOverride is { } probe
+            ? !probe()
+            : Application.Current?.MainWindow is not { IsVisible: true, WindowState: not WindowState.Minimized };
+
+    /// <summary>A run that ended while the window is hidden or minimised says so with one balloon: how many rows were updated and how many failed. Nothing for a stopped run that finished no row, and nothing while the window is up (it shows the rows itself). Called from <see cref="FinishRun"/> once the counts are final, before the after-run power action.</summary>
+    internal void ReportRunFinished(IReadOnlyCollection<UpdateRowViewModel> batch)
+    {
+        var updated = batch.Count(r => r.InstallState == RowInstallState.Succeeded);
+        var failed = batch.Count(r => r.InstallState == RowInstallState.Failed);
+        if (updated + failed == 0 || !IsMainWindowHiddenOrMinimized())
+            return;
+
+        _notifications.NotifyRunFinished(updated, failed);
+    }
+
     /// <summary>Once per batch or solo activity, called only from <see cref="ReportRebootsFor"/>, never mid-batch, and never onto a window nobody can see: hidden to tray gets the banner plus one balloon, with no reminder option and no automatic restart. Internal so a test can call it without driving a batch through a mock source that cannot report <c>RebootRequired</c>.</summary>
     internal void ShowRebootDialogIfNeeded(IReadOnlyList<string> names)
     {

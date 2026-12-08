@@ -3674,4 +3674,31 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
     <value>Im Explorer öffnen</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} Updates verfügbar</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 Update verfügbar</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} Updates verfügbar, davon {1} kritisch</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Alles aktuell</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Noch nicht geprüft</value>
+  </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>Installiere {0} von {1}</value>
+  </data>
+  <data name="NotifyRunFinishedTitle" xml:space="preserve">
+    <value>Updates fertig</value>
+  </data>
+  <data name="NotifyRunFinishedBody" xml:space="preserve">
+    <value>{0} aktualisiert, {1} fehlgeschlagen</value>
+  </data>
+  <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
+    <value>{0} aktualisiert</value>
+  </data>
 </root>

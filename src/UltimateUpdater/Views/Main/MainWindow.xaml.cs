@@ -34,6 +34,7 @@ public partial class MainWindow : FluentWindow
         WindowBackdropType = ThemeService.ActiveBackdrop;
         DataContext = viewModel;
         viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        viewModel.TaskbarFlashRequested += () => Behaviors.TaskbarProgress.Flash(this);
 
         // Sets the starting fill directly, without a glide: a window that opens mid-batch should show the real percentage at once.
         UpdateInstallBarFill(animate: false);
@@ -121,6 +122,9 @@ public partial class MainWindow : FluentWindow
     /// <summary>Measures the short stall after tabbing away and back: starts a Stopwatch on Activated and writes one Info line on the next composited frame, the number that matters. Only activations after the first are logged.</summary>
     private void OnMainWindowActivated(object? sender, EventArgs e)
     {
+        // Coming to the front means a red taskbar bar has been seen.
+        _viewModel.AcknowledgeTaskbarFailure();
+
         if (!_hadFirstActivation)
         {
             _hadFirstActivation = true;

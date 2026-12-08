@@ -3674,4 +3674,31 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
     <value>Openen in Verkenner</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} updates beschikbaar</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 update beschikbaar</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} updates beschikbaar, waarvan {1} kritiek</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Alles is up-to-date</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Nog niet gecontroleerd</value>
+  </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>{0} van {1} installeren</value>
+  </data>
+  <data name="NotifyRunFinishedTitle" xml:space="preserve">
+    <value>Updates voltooid</value>
+  </data>
+  <data name="NotifyRunFinishedBody" xml:space="preserve">
+    <value>{0} bijgewerkt, {1} mislukt</value>
+  </data>
+  <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
+    <value>{0} bijgewerkt</value>
+  </data>
 </root>

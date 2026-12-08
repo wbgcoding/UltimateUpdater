@@ -30,6 +30,7 @@ public partial class WindowLayoutTests
                 ApplyTheme(themeName);
 
                 using var tray = new TrayIconService(new LoggingService());
+                tray.SetStatus(new TrayStatus(true, 12, 2));
                 var trayMenu = tray.BuildMenu();
 
                 var mixed = new ContextMenu();

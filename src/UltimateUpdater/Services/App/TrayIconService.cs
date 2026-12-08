@@ -12,7 +12,7 @@ using WpfSeparator = System.Windows.Controls.Separator;
 namespace UltimateUpdater.Services.App;
 
 /// <summary>
-/// Tray presence: open / scan now / exit, plus the balloon used for interval-scan
+/// Tray presence: the count line, open / scan now, the windows (clean up, uninstall, history, settings, help) and exit, plus the balloon used for interval-scan
 /// results. Uses the icon embedded in the executable, so it follows whatever icon the build ships.
 /// </summary>
 [SupportedOSPlatform("windows")]
@@ -33,7 +33,35 @@ public sealed class TrayIconService : IDisposable
 
     public event Action? ScanRequested;
 
+    public event Action? CleanupRequested;
+
+    public event Action? UninstallerRequested;
+
+    public event Action? HistoryRequested;
+
+    public event Action? SettingsRequested;
+
+    public event Action? HelpRequested;
+
     public event Action? ExitRequested;
+
+    /// <summary>The numbers behind the menu's grey first line; the line itself is built per right-click, so it is always in the current language.</summary>
+    private TrayStatus _status = TrayStatus.NotChecked;
+
+    /// <summary>The menu's grey first line (the current <see cref="TrayStatus"/> in the current language).</summary>
+    internal string SummaryText => _status.Summary();
+
+    /// <summary>Stores what the menu's first line says about the machine. The menu reads it when it opens.</summary>
+    public void SetStatus(TrayStatus status)
+    {
+        _status = status;
+        RefreshLocalization();
+    }
+
+    /// <summary>The tooltip as <see cref="RefreshLocalization"/> sets it: the app's name with the count (or the install progress) under it, or the scheduled-run text.</summary>
+    internal string TooltipText => _backgroundRun
+        ? LocalizationService.Instance["TrayBackgroundRun"]
+        : _status.Tooltip(LocalizationService.Instance["AppTitle"]);
 
     public TrayIconService(LoggingService logging)
     {
@@ -48,7 +76,7 @@ public sealed class TrayIconService : IDisposable
             Text = LocalizationService.Instance["AppTitle"],
         };
 
-        _notifyIcon.DoubleClick += (_, _) => OpenRequested?.Invoke();
+        // A single left click opens the window (see HandleMouseUp), so there is no double-click handler.
         _notifyIcon.BalloonTipClicked += (_, _) => OpenRequested?.Invoke();
         _notifyIcon.MouseUp += OnNotifyIconMouseUp;
     }
@@ -91,7 +119,7 @@ public sealed class TrayIconService : IDisposable
     /// </summary>
     public void RefreshLocalization()
     {
-        _notifyIcon.Text = LocalizationService.Instance[_backgroundRun ? "TrayBackgroundRun" : "AppTitle"];
+        _notifyIcon.Text = TooltipText;
     }
 
     /// <summary>
@@ -100,9 +128,18 @@ public sealed class TrayIconService : IDisposable
     /// themes. A WinForms strip could only be rounded with a hard-edged window region laid over its own
     /// square border and the system's corner rounding, which showed as ragged double corners.
     /// </summary>
-    private void OnNotifyIconMouseUp(object? sender, MouseEventArgs e)
+    private void OnNotifyIconMouseUp(object? sender, MouseEventArgs e) => HandleMouseUp(e.Button);
+
+    /// <summary>A left click opens the window, a right click the menu; any other button does nothing. Internal so a test can drive the click without a real tray icon.</summary>
+    internal void HandleMouseUp(MouseButtons button)
     {
-        if (e.Button != MouseButtons.Right)
+        if (button == MouseButtons.Left)
+        {
+            OpenRequested?.Invoke();
+            return;
+        }
+
+        if (button != MouseButtons.Right)
             return;
 
         // A second right-click while the menu is still up replaces it instead of stacking a second one.
@@ -132,10 +169,26 @@ public sealed class TrayIconService : IDisposable
             StaysOpen = false,
         };
 
-        menu.Items.Add(CreateItem(LocalizationService.Instance["TrayOpen"], () => OpenRequested?.Invoke()));
-        menu.Items.Add(CreateItem(LocalizationService.Instance["TrayScan"], () => ScanRequested?.Invoke()));
+        var strings = LocalizationService.Instance;
+
+        // The grey first line: a label, not an action.
+        var summary = new WpfMenuItem { Header = SummaryText, IsEnabled = false, IsHitTestVisible = false, Opacity = 1 };
+        summary.SetResourceReference(System.Windows.Controls.Control.ForegroundProperty, "TextFillColorSecondaryBrush");
+        menu.Items.Add(summary);
         menu.Items.Add(new WpfSeparator());
-        menu.Items.Add(CreateItem(LocalizationService.Instance["TrayExit"], () => ExitRequested?.Invoke()));
+
+        menu.Items.Add(CreateItem(strings["TrayOpen"], () => OpenRequested?.Invoke()));
+        menu.Items.Add(CreateItem(strings["TrayScan"], () => ScanRequested?.Invoke()));
+
+        // No "install" or "update all" entry on purpose (decision of the owner): a tray click never installs anything.
+        menu.Items.Add(new WpfSeparator());
+        menu.Items.Add(CreateItem(strings["ToolbarCleanupLabel"], () => CleanupRequested?.Invoke()));
+        menu.Items.Add(CreateItem(strings["ToolbarUninstallerLabel"], () => UninstallerRequested?.Invoke()));
+        menu.Items.Add(CreateItem(strings["HistoryButton"], () => HistoryRequested?.Invoke()));
+        menu.Items.Add(CreateItem(strings["SettingsButton"], () => SettingsRequested?.Invoke()));
+        menu.Items.Add(CreateItem(strings["HelpTitle"], () => HelpRequested?.Invoke()));
+        menu.Items.Add(new WpfSeparator());
+        menu.Items.Add(CreateItem(strings["TrayExit"], () => ExitRequested?.Invoke()));
         return menu;
     }
 
