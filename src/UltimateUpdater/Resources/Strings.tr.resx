@@ -612,6 +612,33 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Çıkış</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: zamanlanmış çalıştırma</value>
+  </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>Arka plan hizmetini kur</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>Zamanlanmış güncellemeler ve temizlikler, Ultimate Updater kapalıyken de küçük bir Windows hizmeti üzerinden çalışır. Windows, hizmeti kurmak için bir kez yönetici hakları ister. Bu PC'deki tüm hesaplar için geçerlidir. İstediğin zaman Ayarlar &gt; Otomasyon bölümünden kapatabilirsin.</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>Kur</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>Şimdi değil</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>Arka plan hizmeti kurulamadı. Zamanlanmış çalıştırmalar bunun yerine Windows Görev Zamanlayıcı'yı kullanır.</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>Arka plan hizmeti kaldırılamadı. Açık kalır.</value>
+  </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Zamanlanmış çalıştırmalardaki değişiklikler henüz etkin değil. Uygulamak için Windows isteğini onayla.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} kullanılabilir</value>
   </data>

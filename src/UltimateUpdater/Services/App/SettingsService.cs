@@ -33,6 +33,20 @@ public sealed partial class SettingsService
     public AppSettings Current { get; }
     internal object CustomCleanupTasksLock { get; } = new();
 
+    /// <summary>Raised on every <see cref="SaveDeferred"/> (a setting changed), on the caller's thread. Listeners only
+    /// note it down; the background task sync debounces it.</summary>
+    internal event Action? SaveRequested;
+
+    /// <summary>Raised after <see cref="Reset"/> put every setting back to its default.</summary>
+    internal event Action? WasReset;
+
+    /// <summary>Raised when a window or editor that changes scheduled runs is done (the settings window closed, a plan
+    /// or task editor saved). Unlike <see cref="SaveRequested"/> this is the moment to push the protected service config.</summary>
+    internal event Action? EditingFinished;
+
+    /// <summary>Tells the listeners of <see cref="EditingFinished"/> that an editor is done.</summary>
+    internal void NotifyEditingFinished() => EditingFinished?.Invoke();
+
     public SettingsService(LoggingService logging)
         : this(logging, Path.Combine(AppPaths.DataDirectory, "settings.json"))
     {
@@ -156,6 +170,8 @@ public sealed partial class SettingsService
             Current.CleanupPermanentlyExcludedPaths.Clear();
             Current.UninstallSuggestionsDismissed.Clear();
         }
+
+        WasReset?.Invoke();
     }
 
     private const int MaxMoveAttempts = 5;
@@ -290,6 +306,8 @@ public sealed partial class SettingsService
             _savePending = true;
             _saveTimer.Change(SaveDelay, Timeout.InfiniteTimeSpan);
         }
+
+        SaveRequested?.Invoke();
     }
 
     /// <summary>

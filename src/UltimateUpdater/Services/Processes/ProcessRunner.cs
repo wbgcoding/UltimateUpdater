@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Text;
+using System.Text.RegularExpressions;
 using Microsoft.Win32.SafeHandles;
 
 namespace UltimateUpdater.Services.Processes;
@@ -394,7 +395,9 @@ public static class ProcessRunner
             StandardErrorEncoding = outputEncoding ?? Encoding.UTF8,
         };
 
-        foreach (var argument in arguments)
+        // An elevated Python never reads the user's site-packages, PYTHON* variables or the current directory
+        // (a .pth file there runs code with the worker's rights): isolated mode, on top of the environment below.
+        foreach (var argument in (scrubEnvironment ?? elevated) ? IsolatePython(executable.Path, arguments) : arguments)
             startInfo.ArgumentList.Add(argument);
 
         if (scrubEnvironment ?? elevated)
@@ -405,6 +408,10 @@ public static class ProcessRunner
             foreach (var (key, value) in environment)
                 startInfo.Environment[key] = value;
         }
+
+        // Also for a pip.exe launcher, which starts the interpreter without -I.
+        if (scrubEnvironment ?? elevated)
+            startInfo.Environment["PYTHONNOUSERSITE"] = "1";
 
         // Applied after the caller's variables: nothing may name the install root of a package manager
         // that runs scripts from it, whoever supplies it.
@@ -467,6 +474,19 @@ public static class ProcessRunner
         "NODE_OPTIONS", "NODE_PATH", "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUSERBASE",
         "PERL5OPT", "PERL5LIB", "RUBYOPT", "RUBYLIB", "JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS",
     };
+
+    private static readonly Regex PythonInterpreterName = new(
+        @"^pythonw?(\d+(\.\d+)*)?\.exe$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    /// <summary>
+    /// The arguments of a Python interpreter start with <c>-I</c> in front (isolated mode: no user site, no PYTHON*
+    /// variables, no current directory on the module path). Any other program, or arguments that already isolate,
+    /// come back unchanged.
+    /// </summary>
+    internal static IReadOnlyList<string> IsolatePython(string executablePath, IReadOnlyList<string> arguments) =>
+        PythonInterpreterName.IsMatch(Path.GetFileName(executablePath)) && !arguments.Contains("-I", StringComparer.Ordinal)
+            ? ["-I", .. arguments]
+            : arguments;
 
     internal static void RemoveCodeLoadingVariables(IDictionary<string, string?> environment)
     {

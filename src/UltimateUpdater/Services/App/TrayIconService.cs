@@ -27,6 +27,7 @@ public sealed class TrayIconService : IDisposable
     private readonly Icon? _ownIcon;
 
     private WpfContextMenu? _menu;
+    private bool _backgroundRun;
 
     public event Action? OpenRequested;
 
@@ -54,6 +55,23 @@ public sealed class TrayIconService : IDisposable
 
     public void Show() => _notifyIcon.Visible = true;
 
+    /// <summary>Takes the icon off the tray without disposing it; <see cref="Show"/> or a balloon brings it back.</summary>
+    public void Hide() => _notifyIcon.Visible = false;
+
+    /// <summary>A hidden scheduled run (<c>--background</c>): the tooltip says so instead of naming the app.</summary>
+    public void UseBackgroundRunTooltip()
+    {
+        _backgroundRun = true;
+        RefreshLocalization();
+    }
+
+    /// <summary>The window was opened by the user: the tooltip is the app's name again.</summary>
+    public void UseNormalTooltip()
+    {
+        _backgroundRun = false;
+        RefreshLocalization();
+    }
+
     public void ShowBalloon(string title, string message)
     {
         try
@@ -73,7 +91,7 @@ public sealed class TrayIconService : IDisposable
     /// </summary>
     public void RefreshLocalization()
     {
-        _notifyIcon.Text = LocalizationService.Instance["AppTitle"];
+        _notifyIcon.Text = LocalizationService.Instance[_backgroundRun ? "TrayBackgroundRun" : "AppTitle"];
     }
 
     /// <summary>

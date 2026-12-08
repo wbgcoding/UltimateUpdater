@@ -612,6 +612,33 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Sair</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: execução agendada</value>
+  </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>Configurar o serviço em segundo plano</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>As atualizações e limpezas agendadas são executadas por um pequeno serviço do Windows, também quando o Ultimate Updater está fechado. O Windows pede uma vez direitos de administrador para o configurar. Aplica-se a todas as contas deste PC. Pode desativá-lo a qualquer momento em Configurações &gt; Automação.</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>Configurar</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>Agora não</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>Não foi possível configurar o serviço em segundo plano. As execuções agendadas usam, em vez disso, o Agendador de Tarefas do Windows.</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>Não foi possível remover o serviço em segundo plano. Continua ativado.</value>
+  </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>As alterações às execuções agendadas ainda não estão ativas. Confirme o pedido do Windows para as aplicar.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} está disponível</value>
   </data>

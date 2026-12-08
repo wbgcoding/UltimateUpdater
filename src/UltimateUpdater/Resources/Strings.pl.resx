@@ -612,6 +612,33 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Zakończ</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: zaplanowane uruchomienie</value>
+  </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>Skonfiguruj usługę w tle</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>Zaplanowane aktualizacje i czyszczenia działają przez małą usługę systemu Windows, także gdy Ultimate Updater jest zamknięty. System Windows raz poprosi o prawa administratora, aby ją skonfigurować. Dotyczy wszystkich kont na tym komputerze. Możesz ją wyłączyć w dowolnej chwili w Ustawienia &gt; Automatyzacja.</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>Skonfiguruj</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>Nie teraz</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>Nie udało się skonfigurować usługi w tle. Zaplanowane uruchomienia korzystają zamiast niej z Harmonogramu zadań systemu Windows.</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>Nie udało się usunąć usługi w tle. Pozostaje włączona.</value>
+  </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Zmiany w zaplanowanych uruchomieniach nie są jeszcze aktywne. Potwierdź monit systemu Windows, aby je zastosować.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Zastosuj</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>Dostępne: {0} {1}</value>
   </data>

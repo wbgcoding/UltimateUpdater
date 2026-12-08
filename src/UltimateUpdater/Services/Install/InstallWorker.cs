@@ -376,6 +376,17 @@ public static class InstallWorker
             return;
         }
 
+        // A worker the service started has no consent prompt in front of it: a rollback pin (a downgrade) or a scope
+        // is never part of what it may do, whatever the pipe sends (the job was already rebuilt from its own listing).
+        if (ElevatedWorker.ViaServiceScope is not null && (jobItem.PinnedVersion is not null || jobItem.Scope is not null))
+        {
+            logging.Error($"Elevated worker: rejecting item '{jobItem.ItemId}', a worker started by the service never installs a pinned version or a scope.");
+            if (!Send(writer, jobId, Result(jobItem.SourceId, jobItem.ItemId, false, "Rejected: a pinned version or a scope is not allowed here.")))
+                MarkLostApp(state);
+
+            return;
+        }
+
         var source = state.Sources.FirstOrDefault(s => s.Id == jobItem.SourceId);
         if (source is null)
         {

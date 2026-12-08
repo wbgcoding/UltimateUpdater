@@ -156,6 +156,7 @@ public partial class App : Application
         _mainViewModel?.CancelUninstallPrefetch();
 
         _scheduler?.Dispose();
+        _taskSync?.Dispose();
         _tray?.Dispose();
         _busyTimer?.Stop();
         _busySignal?.Dispose();

@@ -612,6 +612,33 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="TrayExit" xml:space="preserve">
     <value>退出</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater：计划运行</value>
+  </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>设置后台服务</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>即使 Ultimate Updater 已关闭，计划的更新和清理也会通过一个小型 Windows 服务运行。设置时 Windows 会请求一次管理员权限。它适用于这台电脑上的所有账户。你可以随时在 设置 &gt; 自动化 中关闭它。</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>暂不</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>无法设置后台服务。计划运行改用 Windows 任务计划程序。</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>无法移除后台服务。它保持开启。</value>
+  </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>对计划运行的更改尚未生效。请确认 Windows 提示以应用更改。</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>应用</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} 可用</value>
   </data>

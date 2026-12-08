@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Threading;
 using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Automation;
+using UltimateUpdater.Services.BackgroundService;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Sources;
 
@@ -23,6 +24,9 @@ public partial class App : Application
     private SettingsService? _settings;
     private TrayIconService? _tray;
     private AutomationScheduler? _scheduler;
+    private AutomationTaskSync? _taskSync;
+    private ServiceSetup? _serviceSetup;
+    private ServiceConfigWriter? _serviceConfigWriter;
     private ElevatedHost? _elevated;
     private BusySignal? _busySignal;
     private ExitRequestListener? _exitRequests;
@@ -47,6 +51,10 @@ public partial class App : Application
         // The elevated worker writes nothing to disk: %TEMP% belongs to the unelevated user, who can
         // point it somewhere only administrators may write. It reports through the pipe instead.
         if (RunningAsWorker)
+            return;
+
+        // The service runs as SYSTEM: the last-resort note goes to the temp folder, which a user can plant links in.
+        if (Services.BackgroundService.ServiceArguments.IsRequested(Environment.GetCommandLineArgs().Skip(1)))
             return;
 
         // Installed first, before WPF loads its resources and before the real log exists: a crash this early writes one line to a place that always exists.
@@ -163,6 +171,10 @@ public partial class App : Application
         }
 #endif
 
+        // The Windows service decides first of all: as SYSTEM it must not reach the log, the crash handlers or AppPaths.
+        if (await TryRunAsServiceAsync(e.Args))
+            return;
+
         // Decided before anything else: the worker must stay headless even when it crashes, otherwise
         // a dialog nobody can see would block its shutdown, and it must not open a log file, because
         // every directory it could log into belongs to the unelevated user.
@@ -201,6 +213,15 @@ public partial class App : Application
                         return;
                     }
 
+                    // Started by the background service: limited to what the account's protected config allows, and
+                    // without that config it does nothing at all.
+                    if (e.Args.Length > 3 && e.Args[3] == ServiceControlProtocol.ViaServiceArgument
+                        && !ViaServiceWorkerScope.TryApply(logging))
+                    {
+                        Shutdown(7);
+                        return;
+                    }
+
                     logging.Info("Starting elevated worker.");
                     // The touch report is a test probe that never has a server to reach: a short connect
                     // timeout keeps that test from waiting out the full production timeout.
@@ -213,6 +234,13 @@ public partial class App : Application
                         Console.WriteLine($"AppPathsTouched={AppPathsTouchTracker.WasTouched}");
                 }
 
+                return;
+            }
+
+            // A hidden scheduled run names its job; a refused id ends here, before any window or lock.
+            if (!TryReadBackgroundLaunch(e.Args, logging))
+            {
+                Shutdown(BackgroundLaunch.BadArgumentExitCode);
                 return;
             }
 
@@ -232,6 +260,13 @@ public partial class App : Application
                     Services.SelfUpdate.SelfUpdateService.CleanupPreviousUpdate,
                     () => SingleInstanceService.TryAcquire(logging)))
             {
+                // The running app's own scheduler covers the job within a minute: nothing to send and nothing to log.
+                if (_backgroundLaunch is not null)
+                {
+                    Shutdown();
+                    return;
+                }
+
                 // Hand over to the running instance. If it cannot be reached, say so: an exit with no window reads as a failure to start.
                 if (await SingleInstanceService.NotifyExistingInstanceAsync())
                 {
@@ -266,6 +301,7 @@ public partial class App : Application
     private void StartUi(StartupEventArgs e, LoggingService logging)
     {
         var settings = _settings = new SettingsService(logging);
+        StartedInBackground = _backgroundLaunch is not null;
 
         // Retention sweeps for logs and history: housekeeping, fire-and-forget and off the UI thread so first paint is not delayed.
         _ = Background.Run(
@@ -278,7 +314,7 @@ public partial class App : Application
         logging.Event(
             ActivityLog.App,
             $"start {Services.SelfUpdate.SelfUpdateService.CurrentVersion} "
-            + $"{(AppPaths.IsInstalled ? "installed" : "portable")}{(e.Args.Contains(TrayArgument) ? " tray" : string.Empty)}");
+            + $"{(AppPaths.IsInstalled ? "installed" : "portable")}{(e.Args.Contains(TrayArgument) ? " tray" : string.Empty)}{(StartedInBackground ? " background" : string.Empty)}");
 
         // The sources are built by SourceRegistry, which has no settings, so the download virus scan
         // reads a static gate. Set it before anything can download.
@@ -349,8 +385,8 @@ public partial class App : Application
             settings, logging, themeService, scanOrchestrator, iconCache, installQueue, history, autostart,
             notifications, selfUpdate, sources, _elevated, wingetBootstrap: wingetBootstrap);
         _mainViewModel = mainViewModel;
-        mainViewModel.CleanupPrescanAllowed = !IsUnattended;
-        mainViewModel.UninstallPrefetchAllowed = !IsUnattended;
+        mainViewModel.CleanupPrescanAllowed = !IsUnattended && !StartedInBackground;
+        mainViewModel.UninstallPrefetchAllowed = !IsUnattended && !StartedInBackground;
         var mainWindow = new MainWindow(mainViewModel, themeService, settings, logging);
 
         MainWindow = mainWindow;
@@ -374,15 +410,21 @@ public partial class App : Application
             settings, logging, new AutomationStateStore(logging),
             () => [new DelegateAutomationJob("scan", settings.Current.Automation.ScanSchedule, _ => mainViewModel.RunScheduledScanAsync())],
             notifications, isOnline: NetworkAvailability.IsOnline);
-        _scheduler.Start(StartedInTray ? TimeSpan.FromMinutes(settings.Current.Automation.StartupDelayMinutes) : null);
+        if (StartedInBackground)
+            StartBackgroundRun(mainWindow, mainViewModel, notifications, settings, logging);
+        else
+            _scheduler.Start(StartedInTray ? TimeSpan.FromMinutes(settings.Current.Automation.StartupDelayMinutes) : null);
+
+        StartBackgroundTaskSync(settings, logging);
 
         StartInstallerSignals(mainWindow, mainViewModel);
 
         // So the installer can put this copy back after replacing it: started from
         // the tray, it comes back to the tray rather than throwing a window at the user.
-        RestartRegistration.Register(StartedInTray ? TrayArgument : null, logging);
+        if (!StartedInBackground)
+            RestartRegistration.Register(StartedInTray ? TrayArgument : null, logging);
 
-        if (!StartedInTray)
+        if (!StartedInTray && !StartedInBackground)
         {
             // Process start to the first painted frame; ContentRendered can fire again, so the handler detaches after the first hit.
             var processStart = System.Diagnostics.Process.GetCurrentProcess().StartTime;
@@ -405,7 +447,7 @@ public partial class App : Application
         }
 
         // An autostart (tray) launch has nobody looking at the window, so its scan goes the scheduled way and announces what it found.
-        if (settings.Current.Scan.OnStart)
+        if (settings.Current.Scan.OnStart && !StartedInBackground)
         {
             _ = StartedInTray
                 ? Background.Run(_scheduler.RunAtStartAsync("scan"), logging, "tray start scan")
@@ -418,7 +460,39 @@ public partial class App : Application
 
         // On a background thread so the release lookup and its first synchronous steps never hold up the
         // dispatcher during startup. WPF marshals the resulting property changes itself.
-        _ = Task.Run(() => mainViewModel.CheckForSelfUpdateAsync(CancellationToken.None));
+        if (!StartedInBackground)
+            _ = Task.Run(() => mainViewModel.CheckForSelfUpdateAsync(CancellationToken.None));
+    }
+
+    /// <summary>
+    /// Keeps the Task Scheduler tasks equal to the settings: at every start (which also follows a moved portable
+    /// folder), on every settings change (debounced) and on a reset. Never in an unattended run.
+    /// </summary>
+    private void StartBackgroundTaskSync(SettingsService settings, LoggingService logging)
+    {
+        // A task-started copy would rewrite the very task that started it.
+        if (IsUnattended || StartedInBackground)
+            return;
+
+        var sync = _taskSync = new AutomationTaskSync(
+            new TaskSchedulerClient(logging), () => settings.Current.Automation, () => settings.Current.StartupManager,
+            () => ServiceAvailability.Current(settings.Current.Automation).Route == BackgroundRoute.Service, logging);
+        settings.SaveRequested += sync.RequestSync;
+
+        // The service is set up (after a question) once a plan needs it, and the task sync follows its outcome.
+        // The protected config the service acts on follows the settings once the user is done editing, never at start.
+        var configWriter = _serviceConfigWriter = new ServiceConfigWriter(
+            settings, _elevated, logging, () => ServiceAvailability.Current(settings.Current.Automation).Route == BackgroundRoute.Service);
+        settings.EditingFinished += () => _ = Background.Run(configWriter.PushIfChangedAsync(), logging, "service config push");
+
+        var serviceSetup = _serviceSetup = new ServiceSetup(settings, _elevated, logging, () =>
+        {
+            sync.RequestSync();
+            _ = Background.Run(configWriter.PushIfChangedAsync(), logging, "service config push");
+        });
+        settings.SaveRequested += () => _ = Background.Run(serviceSetup.EvaluateAsync(), logging, "background service setup");
+        settings.WasReset += () => _ = Background.Run(sync.RemoveAllAsync(), logging, "background task removal");
+        _ = Background.Run(sync.SyncAsync(), logging, "background task sync");
     }
 
     /// <summary>

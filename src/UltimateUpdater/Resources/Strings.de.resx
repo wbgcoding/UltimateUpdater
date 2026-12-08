@@ -612,6 +612,33 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Beenden</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: geplanter Lauf</value>
+  </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>Hintergrunddienst einrichten</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>Geplante Updates und Bereinigungen laufen über einen kleinen Windows-Dienst, auch wenn Ultimate Updater geschlossen ist. Windows fragt einmal nach Admin-Rechten, um ihn einzurichten. Er gilt für alle Konten auf diesem PC. Du kannst ihn jederzeit unter Einstellungen &gt; Automatik ausschalten.</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>Einrichten</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>Jetzt nicht</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>Der Hintergrunddienst ließ sich nicht einrichten. Geplante Läufe nutzen stattdessen die Windows-Aufgabenplanung.</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>Der Hintergrunddienst ließ sich nicht entfernen. Er bleibt eingeschaltet.</value>
+  </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Änderungen an geplanten Läufen sind noch nicht aktiv. Bestätige die Windows-Abfrage, um sie zu übernehmen.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Übernehmen</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} ist verfügbar</value>
   </data>

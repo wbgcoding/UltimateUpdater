@@ -201,6 +201,69 @@ public sealed class AutomationScheduler : IDisposable
         }
     }
 
+    /// <summary>
+    /// The hidden start (<c>--background &lt;job&gt;</c>): runs the named job once, if its schedule says it is due. A
+    /// sign-in job first waits the startup delay. While a condition holds (battery, metered or missing connection, a busy
+    /// user, another run) it looks again every minute for at most <paramref name="maxWait"/>, then gives up and leaves
+    /// the job due. Returns whether the job ran.
+    /// </summary>
+    public async Task<bool> RunDueJobAsync(string jobId, TimeSpan maxWait)
+    {
+        try
+        {
+            var delay = _settings.Current.Automation.StartupDelayMinutes;
+            if (SafeJobs().FirstOrDefault(candidate => candidate.Id == jobId)?.Schedule.Kind == ScheduleKind.AtLogon && delay > 0)
+                await _delay(TimeSpan.FromMinutes(delay), _stop.Token);
+
+            var giveUp = _now() + maxWait;
+            while (true)
+            {
+                // Read again every round: the schedule or the last run may have changed while it waited.
+                var job = SafeJobs().FirstOrDefault(candidate => candidate.Id == jobId);
+                if (job is null)
+                {
+                    _logging.Info($"Background run: no job '{jobId}' is configured.");
+                    return false;
+                }
+
+                if (!AutomationScheduleCalculator.IsDue(job.Schedule, _state.GetLastRun(jobId), _now(), _logonTime()))
+                {
+                    _logging.Info($"Background run: job '{jobId}' is not due.");
+                    return false;
+                }
+
+                if (!_isRunning)
+                {
+                    _isRunning = true;
+                    try
+                    {
+                        var blocked = await BlockingReasonAsync();
+                        if (blocked is not null)
+                            LogSkip(jobId, blocked);
+                        else if (await RunJobAsync(job))
+                            return true;
+                    }
+                    finally
+                    {
+                        _isRunning = false;
+                    }
+                }
+
+                if (_now() >= giveUp)
+                {
+                    _logging.Info($"Background run: gave up on job '{jobId}'; it stays due.");
+                    return false;
+                }
+
+                await _delay(TimeSpan.FromMinutes(1), _stop.Token);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
+        }
+    }
+
     private void FlushHeldMessages()
     {
         try
@@ -271,7 +334,7 @@ public sealed class AutomationScheduler : IDisposable
 
     /// <summary>Runs one job and records it. A job that throws still counts as run, so a persistent failure is retried
     /// once per schedule step, not on every tick; one that stepped aside stays due.</summary>
-    private async Task RunJobAsync(IAutomationJob job)
+    private async Task<bool> RunJobAsync(IAutomationJob job)
     {
         _skipReasons.Remove(job.Id, out var previous);
         var wasSteppingAside = previous == SteppedAside;
@@ -284,7 +347,7 @@ public sealed class AutomationScheduler : IDisposable
         }
         catch (OperationCanceledException) when (_stop.IsCancellationRequested)
         {
-            return;
+            return false;
         }
         catch (Exception ex)
         {
@@ -295,7 +358,7 @@ public sealed class AutomationScheduler : IDisposable
         if (ran)
         {
             _state.SetLastRun(job.Id, _now());
-            return;
+            return true;
         }
 
         // Said once while it keeps stepping aside, not once a minute.
@@ -303,6 +366,7 @@ public sealed class AutomationScheduler : IDisposable
             _skipReasons[job.Id] = SteppedAside;
         else
             LogSkip(job.Id, SteppedAside);
+        return false;
     }
 
     public void Dispose()

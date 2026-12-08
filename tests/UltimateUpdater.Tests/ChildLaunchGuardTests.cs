@@ -6,12 +6,15 @@ namespace UltimateUpdater.Tests;
 /// <summary>
 /// Every launch that inherits handles must hold <c>ProcessRunner.ChildStartLock</c>, or a parallel launch
 /// can inherit the pipe ends of a suspended one. Only the two files that take the lock may start such a
-/// child, so a third launcher cannot appear unnoticed.
+/// child, so a third launcher cannot appear unnoticed. The service's session launcher is the one other start: it
+/// passes <c>bInheritHandles = false</c>, so it has no handles to leak and needs no lock (checked below).
 /// </summary>
 public class ChildLaunchGuardTests
 {
     private static readonly string[] Launchers =
         [Path.Combine("Processes", "ProcessRunner.cs"), Path.Combine("Elevation", "SuspendedChildProcess.cs")];
+
+    private static readonly string NoInheritLauncher = Path.Combine("BackgroundService", "SessionLauncher.cs");
 
     [Fact]
     public void No_other_source_file_starts_a_handle_inheriting_child()
@@ -20,7 +23,7 @@ public class ChildLaunchGuardTests
         var offenders = Directory.EnumerateFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories)
             .Where(file => !file.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")
                            && !file.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}"))
-            .Where(file => !Launchers.Any(launcher => file.EndsWith(Path.Combine("Services", launcher), StringComparison.OrdinalIgnoreCase)))
+            .Where(file => !Launchers.Append(NoInheritLauncher).Any(launcher => file.EndsWith(Path.Combine("Services", launcher), StringComparison.OrdinalIgnoreCase)))
             .SelectMany(file => FindUnlockedLaunches(Path.GetRelativePath(root, file), File.ReadAllText(file)))
             .ToList();
 
@@ -100,6 +103,14 @@ public class ChildLaunchGuardTests
 
         foreach (var name in Launchers)
             Assert.Contains("ChildStartLock", File.ReadAllText(Path.Combine(services, name)));
+    }
+
+    [Fact]
+    public void The_session_launcher_never_lets_the_child_inherit_handles()
+    {
+        var text = File.ReadAllText(Path.Combine(RepoRoot(), "src", "UltimateUpdater", "Services", NoInheritLauncher));
+
+        Assert.Matches(@"=>\s*CreateProcessAsUser\(\s*token, image, commandLine, IntPtr\.Zero, IntPtr\.Zero, false,", text);
     }
 
     private static string RepoRoot()

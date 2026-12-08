@@ -6,6 +6,7 @@ using System.Text.Json;
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Cleanup.CustomTasks;
+using UltimateUpdater.Services.Sources;
 using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Services.Elevation;
@@ -93,7 +94,8 @@ public static partial class ElevatedWorker
     /// </summary>
     internal static bool IsRecognizedKind(string kind) =>
         kind is "install" or "uninstall-program" or "uninstall-restore" or "cleanup" or "cleanup-repair" or "cleanup-diskcleanup"
-            or "cleanup-defrag" or "cleanup-registry" or CustomTaskWorker.JobKind or "control";
+            or "cleanup-defrag" or "cleanup-registry" or CustomTaskWorker.JobKind or "control"
+        || BackgroundService.ServiceWorker.IsServiceKind(kind);
 
     private static readonly ConcurrentDictionary<string, JobControl> Active = new();
 
@@ -214,6 +216,10 @@ public static partial class ElevatedWorker
                 Control(job, logging);
                 continue;
             }
+
+            // A worker the background service started runs only what the account's config allows.
+            if (RefuseOutsideServiceScope(job, writer, logging))
+                continue;
 
             // Logged from the derived answer, not the wire field, which is never read for the decision.
             logging.Info($"Elevated job '{job.Kind}' accepted (exclusive: {IsExclusiveJob(job)}).");
@@ -417,6 +423,8 @@ public static partial class ElevatedWorker
                 await QuarantineRestoreWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else if (job.Kind == CustomTaskWorker.JobKind)
                 await CustomTaskWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
+            else if (BackgroundService.ServiceWorker.IsServiceKind(job.Kind))
+                await BackgroundService.ServiceWorker.RunJobAsync(job.Kind, job.Payload, writer, job.Id, logging);
             else
                 await RunCleanupAsync(job, writer, logging, control);
         }
@@ -503,7 +511,10 @@ public static partial class ElevatedWorker
             file = null;
         }
 
-        await InstallWorker.RunJobAsync(file, writer, job.Id, logging, control.Cancellation.Token, itemCancellations: control.ItemCancellations);
+        IReadOnlyList<IUpdateSource>? sources;
+        (file, sources) = await LimitToOwnListingAsync(file, logging, control.Cancellation.Token);
+
+        await InstallWorker.RunJobAsync(file, writer, job.Id, logging, control.Cancellation.Token, sources, control.ItemCancellations);
     }
 
     private static async Task RunCleanupAsync(

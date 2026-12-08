@@ -612,6 +612,33 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Salir</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: ejecución programada</value>
+  </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>Configurar el servicio en segundo plano</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>Las actualizaciones y limpiezas programadas se ejecutan mediante un pequeño servicio de Windows, también cuando Ultimate Updater está cerrado. Windows pide una vez derechos de administrador para configurarlo. Se aplica a todas las cuentas de este PC. Puedes desactivarlo en cualquier momento en Configuración &gt; Automatización.</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>Configurar</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>Ahora no</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>No se pudo configurar el servicio en segundo plano. Las ejecuciones programadas usan en su lugar el Programador de tareas de Windows.</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>No se pudo quitar el servicio en segundo plano. Sigue activado.</value>
+  </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Los cambios en las ejecuciones programadas aún no están activos. Confirma el aviso de Windows para aplicarlos.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} está disponible</value>
   </data>

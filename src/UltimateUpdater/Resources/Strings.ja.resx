@@ -612,6 +612,33 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="TrayExit" xml:space="preserve">
     <value>終了</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: スケジュール実行</value>
+  </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>バックグラウンドサービスを設定</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>予定された更新とクリーンアップは、Ultimate Updater を閉じていても、小さな Windows サービスを通して実行されます。設定のために、Windows が一度だけ管理者権限を求めます。この PC のすべてのアカウントに適用されます。設定 &gt; 自動化でいつでもオフにできます。</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>設定する</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>今はしない</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>バックグラウンドサービスを設定できませんでした。予定された実行は代わりに Windows のタスク スケジューラを使います。</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>バックグラウンドサービスを削除できませんでした。オンのままです。</value>
+  </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>予定された実行への変更はまだ有効になっていません。Windows の確認を承認すると適用されます。</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>適用</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} が利用可能です</value>
   </data>

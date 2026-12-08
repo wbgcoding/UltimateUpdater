@@ -612,6 +612,33 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="TrayExit" xml:space="preserve">
     <value>Ieșire</value>
   </data>
+  <data name="TrayBackgroundRun" xml:space="preserve">
+    <value>Ultimate Updater: rulare programată</value>
+  </data>
+  <data name="ServiceConsentTitle" xml:space="preserve">
+    <value>Configurează serviciul din fundal</value>
+  </data>
+  <data name="ServiceConsentBody" xml:space="preserve">
+    <value>Actualizările și curățările programate rulează printr-un mic serviciu Windows, chiar și când Ultimate Updater este închis. Windows cere o singură dată drepturi de administrator pentru a-l configura. Se aplică tuturor conturilor de pe acest PC. Îl poți dezactiva oricând în Setări &gt; Automatizare.</value>
+  </data>
+  <data name="ServiceConsentOk" xml:space="preserve">
+    <value>Configurează</value>
+  </data>
+  <data name="ServiceConsentNo" xml:space="preserve">
+    <value>Nu acum</value>
+  </data>
+  <data name="ServiceInstallFailed" xml:space="preserve">
+    <value>Serviciul din fundal nu a putut fi configurat. Rulările programate folosesc în schimb Windows Task Scheduler.</value>
+  </data>
+  <data name="ServiceRemoveFailed" xml:space="preserve">
+    <value>Serviciul din fundal nu a putut fi eliminat. Rămâne activat.</value>
+  </data>
+  <data name="ServiceConfigPending" xml:space="preserve">
+    <value>Modificările rulărilor programate nu sunt încă active. Confirmă solicitarea Windows pentru a le aplica.</value>
+  </data>
+  <data name="ServiceConfigApply" xml:space="preserve">
+    <value>Aplică</value>
+  </data>
   <data name="NotifyNewOne" xml:space="preserve">
     <value>{0} {1} este disponibil</value>
   </data>

@@ -16,6 +16,12 @@ public static class ElevationService
     /// </summary>
     public const string WorkerArgument = "--elevated-worker";
 
+    /// <summary>
+    /// The argument the Windows service is registered with. It is not a worker mode: only the Service Control Manager
+    /// starts it, and <c>ServiceArguments.Decide</c> refuses it in every other combination.
+    /// </summary>
+    public const string ServiceArgument = "--service";
+
     /// <summary>Every mode that must stay headless and must not touch the user's data directory.</summary>
     public static readonly string[] WorkerArguments = [WorkerArgument];
 
