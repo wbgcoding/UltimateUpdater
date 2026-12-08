@@ -3908,4 +3908,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupOldDotnetConsequence" xml:space="preserve">
     <value>固定使用此 SDK 版本的项目需要重新安装它。</value>
   </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>较旧的还原点</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>仅保留最新的还原点，并删除较旧的还原点。显示它们大约占用的空间。</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>之后只能回到最新的还原点。</value>
+  </data>
 </root>

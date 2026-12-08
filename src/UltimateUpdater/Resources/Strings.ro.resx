@@ -3908,4 +3908,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupOldDotnetConsequence" xml:space="preserve">
     <value>Un proiect fixat exact pe această versiune de SDK are nevoie ca ea să fie instalată din nou.</value>
   </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Puncte de restaurare mai vechi</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Păstrează doar cel mai nou punct de restaurare și le elimină pe cele mai vechi. Arată aproximativ cât spațiu ocupă.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>După aceea vei putea reveni doar la cel mai nou punct de restaurare.</value>
+  </data>
 </root>

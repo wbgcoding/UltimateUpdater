@@ -351,6 +351,11 @@ public static partial class CleanupCatalog
                 CleanupKind.OldDotnetVersions, DefaultEnabled: false,
                 RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupOldDotnetConsequence"),
 
+            // Keeps only the newest restore point. Off by default: the older points are the way back to an earlier state.
+            new CleanupTarget("old-restore-points", "CleanupRestorePoints", "CleanupRestorePointsDesc",
+                CleanupKind.RestorePoints, DefaultEnabled: false,
+                RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupRestorePointsConsequence", NeedsElevation: true),
+
             .. DeveloperTargets(profile),
             .. LauncherTargets(logWarning),
             .. BrowserTargets(),

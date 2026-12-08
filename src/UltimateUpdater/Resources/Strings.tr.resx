@@ -3908,4 +3908,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupOldDotnetConsequence" xml:space="preserve">
     <value>Tam olarak bu SDK sürümüne sabitlenmiş bir proje, onun yeniden yüklenmesini gerektirir.</value>
   </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Eski geri yükleme noktaları</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Yalnızca en yeni geri yükleme noktasını tutar, eskilerini kaldırır. Ne kadar yer kapladıklarını yaklaşık olarak gösterir.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>Bundan sonra yalnızca en yeni geri yükleme noktasına dönebilirsin.</value>
+  </data>
 </root>

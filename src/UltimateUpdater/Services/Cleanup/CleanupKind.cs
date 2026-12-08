@@ -88,4 +88,11 @@ public enum CleanupKind
     /// itself), never a delete of the folder; unelevated in this app, refused in the elevated worker.
     /// </summary>
     OldDotnetVersions,
+
+    /// <summary>
+    /// The system restore points but the newest, removed one by one through the restore API (never the volume shadow copy
+    /// tool and never the shadow-copy classes, which would also hit backups). Runs in the elevated worker only; see
+    /// <see cref="RestorePointTrimmer"/>.
+    /// </summary>
+    RestorePoints,
 }

@@ -3908,4 +3908,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupOldDotnetConsequence" xml:space="preserve">
     <value>この SDK バージョンを厳密に指定しているプロジェクトでは、再インストールが必要になります。</value>
   </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>古い復元ポイント</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>最新の復元ポイントだけを残し、古いものを削除します。使用している容量のおおよその値を表示します。</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>その後は、最新の復元ポイントにしか戻せなくなります。</value>
+  </data>
 </root>

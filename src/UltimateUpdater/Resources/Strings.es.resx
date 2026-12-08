@@ -3908,4 +3908,13 @@ Esto no se puede deshacer.</value>
   <data name="CleanupOldDotnetConsequence" xml:space="preserve">
     <value>Un proyecto fijado exactamente a esta versión del SDK necesita volver a instalarla.</value>
   </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Puntos de restauración antiguos</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Conserva solo el punto de restauración más reciente y elimina los anteriores. Muestra aproximadamente cuánto espacio ocupan.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>Después solo podrás volver al punto de restauración más reciente.</value>
+  </data>
 </root>

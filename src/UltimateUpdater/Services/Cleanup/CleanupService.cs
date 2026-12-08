@@ -35,6 +35,7 @@ public partial class CleanupService(LoggingService logging)
                     CleanupKind.BrowserData => ScanBrowserData(target, cancellationToken),
                     CleanupKind.DockerBuildCache => ScanDockerBuildCache(cancellationToken),
                     CleanupKind.OldDotnetVersions => ScanOldDotnetVersions(cancellationToken),
+                    CleanupKind.RestorePoints => ScanRestorePoints(),
                     // Only the parts that sit in a known folder are measured; the rest of Disk Cleanup reports
                     // nothing before it runs, and guessing a figure would be a lie.
                     CleanupKind.DiskCleanup => target.RunsPreviousInstallations
@@ -130,6 +131,7 @@ public partial class CleanupService(LoggingService logging)
             CleanupKind.BrowserData => CleanBrowserData(target, progress, cancellationToken, pause, excludedEntryPaths),
             CleanupKind.DockerBuildCache => await CleanDockerBuildCacheAsync(target, excludedEntryPaths, cancellationToken),
             CleanupKind.OldDotnetVersions => await CleanOldDotnetVersionsAsync(confirmedEntryPaths, progress, cancellationToken),
+            CleanupKind.RestorePoints => TrimRestorePoints(progress, cancellationToken),
             _ => new CleanupOutcome(0, 0, 0),
         }, cancellationToken);
 
@@ -141,7 +143,7 @@ public partial class CleanupService(LoggingService logging)
     /// </summary>
     internal static bool SkipsWithoutAdmin(CleanupKind kind, bool processElevated) =>
         !processElevated && kind is CleanupKind.SystemRepair or CleanupKind.Defragmentation
-            or CleanupKind.DriverCleanup or CleanupKind.DiskCleanup;
+            or CleanupKind.DriverCleanup or CleanupKind.DiskCleanup or CleanupKind.RestorePoints;
 
     /// <summary>
     /// The target-level answer: the kinds above plus a folder an ordinary user cannot delete from at all

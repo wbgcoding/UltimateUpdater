@@ -3908,4 +3908,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupOldDotnetConsequence" xml:space="preserve">
     <value>Een project dat precies deze SDK-versie vastlegt, heeft haar opnieuw geïnstalleerd nodig.</value>
   </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Oudere herstelpunten</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Bewaart alleen het nieuwste herstelpunt en verwijdert de oudere. Toont ongeveer hoeveel ruimte ze innemen.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>Daarna kun je alleen nog terug naar het nieuwste herstelpunt.</value>
+  </data>
 </root>

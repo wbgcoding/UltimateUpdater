@@ -3908,4 +3908,13 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupOldDotnetConsequence" xml:space="preserve">
     <value>Un projet figé sur exactement cette version du SDK doit la réinstaller.</value>
   </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Anciens points de restauration</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Ne garde que le point de restauration le plus récent et supprime les plus anciens. Indique à peu près la place qu'ils occupent.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>Tu ne pourras alors revenir qu'au point de restauration le plus récent.</value>
+  </data>
 </root>
