@@ -143,9 +143,14 @@ internal sealed class ServiceConfigWriter(
         PendingChanged?.Invoke();
     }
 
-    /// <summary>The package keys the user ignored, and the ones snoozed and not yet due.</summary>
+    /// <summary>
+    /// The package keys the user ignored, the ones snoozed and not yet due, and the ones marked "never update
+    /// automatically", so the service's admin scope leaves out what the automatic run itself leaves out.
+    /// </summary>
     internal static IEnumerable<string> IgnoredKeys(Models.Settings.AppSettings current, DateTimeOffset now) =>
-        current.Excludes.Concat(current.Snoozed.Where(entry => entry.Value > now).Select(entry => entry.Key));
+        current.Excludes
+            .Concat(current.Snoozed.Where(entry => entry.Value > now).Select(entry => entry.Key))
+            .Concat(current.Automation.Update.ExcludedKeys);
 
     private ServiceConfig BuildFromSettings()
     {

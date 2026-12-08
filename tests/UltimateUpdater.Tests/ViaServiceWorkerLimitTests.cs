@@ -225,4 +225,13 @@ public class ViaServiceWorkerLimitTests
 
         Assert.Equal(["winget:A", "winget:B"], ServiceConfigWriter.IgnoredKeys(settings, now).Order());
     }
+
+    [Fact]
+    public void A_package_marked_never_update_automatically_is_left_out_of_the_service_scope()
+    {
+        var settings = new AppSettings();
+        settings.Automation.Update.ExcludedKeys.Add("winget:Never");
+
+        Assert.Contains("winget:Never", ServiceConfigWriter.IgnoredKeys(settings, DateTimeOffset.UtcNow));
+    }
 }
