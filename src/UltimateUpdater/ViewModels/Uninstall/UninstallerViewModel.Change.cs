@@ -24,7 +24,10 @@ public sealed partial class UninstallerViewModel
         Dialogs.Confirm(
             string.Format(LocalizationService.Instance["UninstallerChangeConfirm"], row.Name),
             string.Format(LocalizationService.Instance["UninstallerChangeConfirmProgram"], executable),
-            LocalizationService.Instance[method == UninstallMethod.Repair ? "UninstallerRepair" : "UninstallerChange"]);
+            LocalizationService.Instance[ConfirmButtonKey(method)]);
+
+    private static string ConfirmButtonKey(UninstallMethod method) =>
+        method == UninstallMethod.Repair ? "UninstallerRepair" : "UninstallerChange";
 
     /// <summary>The one ticked row the bottom bar's Repair and Change buttons act on; null with none or several ticked.</summary>
     private UninstallRowViewModel? SingleTickedRow => SelectedRows is [var only] ? only : null;
