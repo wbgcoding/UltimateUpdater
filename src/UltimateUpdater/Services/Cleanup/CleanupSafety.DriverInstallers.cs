@@ -153,7 +153,7 @@ public static partial class CleanupSafety
     /// <summary>The name and content rules per vendor. NVIDIA: the fixed <c>DisplayDriver</c> folder, or a
     /// <c>NVIDIA*</c> extract folder holding <c>setup.exe</c> and <c>ListDevices.txt</c> or <c>setup.cfg</c>.
     /// AMD: names starting <c>Radeon-</c>, <c>AMD-Software-</c>, <c>WU-</c>, <c>Chipset_Software</c> or
-    /// <c>Packages</c>. Intel: <c>gfx*</c> or <c>Intel_*Graphics*</c>, holding <c>Installer.exe</c> or
+    /// <c>Packages</c>, holding <c>Setup.exe</c>, <c>ATISetup.exe</c> or <c>AMDInstallManager.exe</c>. Intel: <c>gfx*</c> or <c>Intel_*Graphics*</c>, holding <c>Installer.exe</c> or
     /// <c>igxpin.exe</c>.</summary>
     private static bool MatchesInstallerLayout(string vendor, string name, string full)
     {
@@ -168,8 +168,11 @@ public static partial class CleanupSafety
                     || (StartsWith(name, "NVIDIA") && Has(full, "setup.exe") && (Has(full, "ListDevices.txt") || Has(full, "setup.cfg")));
 
             case "AMD":
-                return StartsWith(name, "Radeon-") || StartsWith(name, "AMD-Software-") || StartsWith(name, "WU-")
+                var amdNamed = StartsWith(name, "Radeon-") || StartsWith(name, "AMD-Software-") || StartsWith(name, "WU-")
                     || StartsWith(name, "Chipset_Software") || StartsWith(name, "Packages");
+                return amdNamed && (Has(full, "Setup.exe") || Has(full, @"Bin64\ATISetup.exe")
+                    || Has(full, @"Bin32\ATISetup.exe") || Has(full, "AMDInstallManager.exe")
+                    || Has(full, @"Bin64\AMDInstallManager.exe"));
 
             case "Intel":
                 var named = StartsWith(name, "gfx")
