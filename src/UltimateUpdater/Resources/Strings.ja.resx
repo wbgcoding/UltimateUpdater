@@ -3623,4 +3623,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="PillCheckedAt" xml:space="preserve">
     <value>{0} に確認</value>
   </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>所要時間: {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} 分 {1} 秒</value>
+  </data>
 </root>

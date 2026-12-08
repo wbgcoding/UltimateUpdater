@@ -3623,4 +3623,13 @@ Continuer avec les droits administrateur ?</value>
   <data name="PillCheckedAt" xml:space="preserve">
     <value>Vérifié à {0}</value>
   </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>Durée : {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
 </root>

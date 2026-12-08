@@ -41,6 +41,9 @@ public sealed class ProviderStatus
 
     /// <summary>When the source last finished (done, failed or found absent), UTC; null while it has not. Stamped by <see cref="ScanOrchestrator"/>.</summary>
     public DateTimeOffset? CheckedAt { get; set; }
+
+    /// <summary>How long the source's scan itself took once it started (queue time before it excluded); null until it finished. Shown in the pill's tooltip.</summary>
+    public TimeSpan? Duration { get; set; }
 }
 
 /// <summary>Runs all active providers in parallel; one provider's failure never kills the overall scan.</summary>
@@ -453,7 +456,7 @@ public sealed class ScanOrchestrator
 
                 // Started here, not at the top of the try: time spent waiting on the lane or global gate is queue time,
                 // not scan time.
-                var scanStopwatch = System.Diagnostics.Stopwatch.StartNew();
+                var scanStartedAt = _time.GetTimestamp();
 
                 await foreach (var item in source.ScanAsync(token))
                 {
@@ -490,6 +493,7 @@ public sealed class ScanOrchestrator
                 if (source is IScanNoteSource noteSource)
                     status.Note = noteSource.ScanNote;
 
+                status.Duration = _time.GetElapsedTime(scanStartedAt);
                 status.State = ProviderScanState.Done;
                 Report(status, generation);
 
@@ -497,7 +501,7 @@ public sealed class ScanOrchestrator
                 // guarded like Report(): an abandoned source must not add to a newer scan's total.
                 if (IsCurrent(generation))
                     Interlocked.Add(ref _foundThisRun, status.FoundCount);
-                _logging.Event(ActivityLog.Scan, $"{source.Id} {status.FoundCount} {scanStopwatch.ElapsedMilliseconds}ms");
+                _logging.Event(ActivityLog.Scan, $"{source.Id} {status.FoundCount} {(long)status.Duration.Value.TotalMilliseconds}ms");
             }
             catch (OperationCanceledException)
             {

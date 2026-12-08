@@ -3623,4 +3623,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="PillCheckedAt" xml:space="preserve">
     <value>检查于 {0}</value>
   </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>耗时 {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} 分 {1} 秒</value>
+  </data>
 </root>

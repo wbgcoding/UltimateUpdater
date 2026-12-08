@@ -3623,4 +3623,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="PillCheckedAt" xml:space="preserve">
     <value>{0} saatinde denetlendi</value>
   </data>
+  <data name="PillDuration" xml:space="preserve">
+    <value>Süre: {0}</value>
+  </data>
+  <data name="DurationSeconds" xml:space="preserve">
+    <value>{0} sn</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} dk {1} sn</value>
+  </data>
 </root>

@@ -33,6 +33,10 @@ public partial class ProviderStatusViewModel : ObservableObject
     [ObservableProperty]
     private DateTimeOffset? checkedAt;
 
+    /// <summary>How long the last check of this source took; null until it finished. Shown in the pill's tooltip.</summary>
+    [ObservableProperty]
+    private TimeSpan? duration;
+
     /// <summary>Percent of a setup download running for this source (winget being installed), null when none. While set, the pill says so and stays visible.</summary>
     [ObservableProperty]
     private int? setupPercent;
@@ -118,6 +122,9 @@ public partial class ProviderStatusViewModel : ObservableObject
         if (CheckedAtLine() is { } checkedLine)
             lines.Add(checkedLine);
 
+        if (DurationLine() is { } durationLine)
+            lines.Add(durationLine);
+
         lines.Add(string.Empty);
         lines.Add(loc["PillClickHint"]);
         return string.Join("\n", lines);
@@ -127,6 +134,26 @@ public partial class ProviderStatusViewModel : ObservableObject
     private string? CheckedAtLine() => CheckedAt is { } at
         ? string.Format(LocalizationService.Instance["PillCheckedAt"], at.ToLocalTime().ToString("t", System.Globalization.CultureInfo.CurrentUICulture))
         : null;
+
+    /// <summary>"Took 3.2 s" (below a minute) or "Took 1 min 5 s", or null before the source finished.</summary>
+    private string? DurationLine() => Duration is { } took
+        ? string.Format(LocalizationService.Instance["PillDuration"], FormatDuration(took))
+        : null;
+
+    /// <summary>Seconds below a minute (one decimal under ten seconds, so a quick check does not read as "0 s"), minutes plus seconds above.</summary>
+    internal static string FormatDuration(TimeSpan took)
+    {
+        var loc = LocalizationService.Instance;
+        var culture = System.Globalization.CultureInfo.CurrentUICulture;
+        if (took < TimeSpan.FromMinutes(1))
+        {
+            var seconds = took.TotalSeconds;
+            return string.Format(loc["DurationSeconds"], seconds < 10 ? seconds.ToString("0.#", culture) : Math.Round(seconds).ToString(culture));
+        }
+
+        var whole = (int)took.TotalMinutes;
+        return string.Format(loc["DurationMinutes"], whole, (int)(took.TotalSeconds - whole * 60));
+    }
 
     /// <summary>Whether this pill's source is the one the table is filtered to. Set by the main view model.</summary>
     [ObservableProperty]
@@ -264,6 +291,7 @@ public partial class ProviderStatusViewModel : ObservableObject
         Detail = status.Detail;
         Note = status.Note;
         CheckedAt = status.CheckedAt;
+        Duration = status.Duration;
 
         OnPropertyChanged(nameof(HasFindings));
         OnPropertyChanged(nameof(HasError));
