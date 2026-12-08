@@ -3602,4 +3602,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>Installiere {0} von {1}</value>
   </data>
+  <data name="NotifyRunFinishedTitle" xml:space="preserve">
+    <value>Updates fertig</value>
+  </data>
+  <data name="NotifyRunFinishedBody" xml:space="preserve">
+    <value>{0} aktualisiert, {1} fehlgeschlagen</value>
+  </data>
+  <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
+    <value>{0} aktualisiert</value>
+  </data>
 </root>

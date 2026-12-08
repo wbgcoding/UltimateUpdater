@@ -3602,4 +3602,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>正在安装第 {0} 个,共 {1} 个</value>
   </data>
+  <data name="NotifyRunFinishedTitle" xml:space="preserve">
+    <value>更新已完成</value>
+  </data>
+  <data name="NotifyRunFinishedBody" xml:space="preserve">
+    <value>已更新 {0} 个,失败 {1} 个</value>
+  </data>
+  <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
+    <value>已更新 {0} 个</value>
+  </data>
 </root>

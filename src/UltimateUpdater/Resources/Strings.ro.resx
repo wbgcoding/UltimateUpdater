@@ -3602,4 +3602,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>Se instalează {0} din {1}</value>
   </data>
+  <data name="NotifyRunFinishedTitle" xml:space="preserve">
+    <value>Actualizări finalizate</value>
+  </data>
+  <data name="NotifyRunFinishedBody" xml:space="preserve">
+    <value>{0} actualizate, {1} eșuate</value>
+  </data>
+  <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
+    <value>{0} actualizate</value>
+  </data>
 </root>

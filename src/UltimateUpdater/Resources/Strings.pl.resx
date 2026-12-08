@@ -3602,4 +3602,13 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>Instalowanie {0} z {1}</value>
   </data>
+  <data name="NotifyRunFinishedTitle" xml:space="preserve">
+    <value>Aktualizacje zakończone</value>
+  </data>
+  <data name="NotifyRunFinishedBody" xml:space="preserve">
+    <value>Zaktualizowano: {0}, niepowodzenia: {1}</value>
+  </data>
+  <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
+    <value>Zaktualizowano: {0}</value>
+  </data>
 </root>

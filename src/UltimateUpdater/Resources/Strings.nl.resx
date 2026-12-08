@@ -3602,4 +3602,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>{0} van {1} installeren</value>
   </data>
+  <data name="NotifyRunFinishedTitle" xml:space="preserve">
+    <value>Updates voltooid</value>
+  </data>
+  <data name="NotifyRunFinishedBody" xml:space="preserve">
+    <value>{0} bijgewerkt, {1} mislukt</value>
+  </data>
+  <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
+    <value>{0} bijgewerkt</value>
+  </data>
 </root>

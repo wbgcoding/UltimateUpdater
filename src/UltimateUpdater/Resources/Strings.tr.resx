@@ -3602,4 +3602,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>{0} / {1} yükleniyor</value>
   </data>
+  <data name="NotifyRunFinishedTitle" xml:space="preserve">
+    <value>Güncellemeler tamamlandı</value>
+  </data>
+  <data name="NotifyRunFinishedBody" xml:space="preserve">
+    <value>{0} güncellendi, {1} başarısız</value>
+  </data>
+  <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
+    <value>{0} güncellendi</value>
+  </data>
 </root>

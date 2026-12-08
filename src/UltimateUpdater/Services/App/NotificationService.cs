@@ -167,6 +167,21 @@ public sealed class NotificationService
     }
 
     /// <summary>
+    /// "7 updated, 1 failed": the one balloon at the end of a run the user started and cannot see. No visibility
+    /// check in here, the caller decides whether anybody is watching; a click on the balloon opens the window.
+    /// Without failures the body is just the count.
+    /// </summary>
+    public void NotifyRunFinished(int updated, int failed)
+    {
+        var strings = LocalizationService.Instance;
+        var body = failed > 0
+            ? string.Format(strings["NotifyRunFinishedBody"], updated, failed)
+            : string.Format(strings["NotifyRunFinishedBodyOk"], updated);
+
+        Raise(strings["NotifyRunFinishedTitle"], body);
+    }
+
+    /// <summary>
     /// A batch that finished while the window was hidden to tray never opens the restart dialog
     /// (nobody is watching for it); the banner still shows once the window is reopened, and this balloon
     /// is the one thing that reaches the user right away. Reuses the same sentence the banner itself
