@@ -327,6 +327,7 @@ public partial class CleanupViewModel
         CleanupGroupKey[] confirmationOrder =
         [
             CleanupGroupKey.RecycleBin, CleanupGroupKey.Registry, CleanupGroupKey.Drivers,
+            CleanupGroupKey.ProgramsAndLeftovers,
             CleanupGroupKey.TempFiles, CleanupGroupKey.Caches,
             CleanupGroupKey.WindowsMaintenance, CleanupGroupKey.SystemRepair,
         ];

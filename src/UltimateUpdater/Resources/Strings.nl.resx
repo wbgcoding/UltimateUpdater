@@ -1028,7 +1028,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Prullenbak</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Systeemreparatie</value>
+    <value>Onderhoud en herstel (maakt geen ruimte vrij)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Register</value>
@@ -1175,7 +1175,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Prullenbak legen</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Standaard uit, omdat items herstelbaar blijven totdat de prullenbak is geleegd.</value>
+    <value>Leegt de prullenbak definitief; standaard alleen items die ouder zijn dan {0} dagen.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Alleen bestanden ouder dan</value>
@@ -1187,7 +1187,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Schijfopruiming van Windows uitvoeren</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Opent de eigen tool van Windows; die bepaalt zelf wat wordt verwijderd, ook de bestanden van Delivery Optimization.</value>
+    <value>Voert Schijfopruiming van Windows op de achtergrond uit met een vaste, veilige keuze van de onderdelen, zoals oude updatebestanden en foutrapporten. Er opent niets.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Android SDK-pakketten via sdkmanager. Werkt verouderde onderdelen (platforms, buildtools) bij vanaf de standaardlocatie, ANDROID_HOME of PATH.</value>
@@ -1418,9 +1418,6 @@ Dit kan niet ongedaan worden gemaakt.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Verweesde verwijzingen</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Verwijdert App Paths-, Shared DLLs-, ActiveX/COM- en autostart-items waarvan het doel niet meer bestaat. Standaard uit; er wordt automatisch een back-up gemaakt voordat er iets wordt verwijderd.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Verweesde verwijderitems</value>
   </data>
@@ -1436,8 +1433,23 @@ Dit kan niet ongedaan worden gemaakt.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Het apparaat installeert het stuurprogramma opnieuw zodra het weer wordt aangesloten, als Windows er een kan vinden. De back-ups van de laatste vijf uitvoeringen blijven bewaard.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Om hetzelfde stuurprogramma later opnieuw te installeren, download je het opnieuw.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Uitgepakte installatiebestanden van grafische en chipsetdrivers in C:\NVIDIA, C:\AMD en C:\Intel. De geïnstalleerde drivers blijven staan.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Resten van driverinstallaties</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Stuurprogramma's</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Deze stappen houden Windows gezond. Ze maken geen ruimte vrij.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programma's en restanten</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Apparaten die niet meer zijn aangesloten</value>
@@ -1577,14 +1589,26 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Voert de eigen opschoning van Windows uit met de standaard, geverifieerde selectie en niets meer dan dat.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Hierna kun je niet meer terug naar de vorige Windows-versie.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>De map Windows.old die een functie-update achterlaat. Windows verwijdert hem zelf na ongeveer 10 dagen.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Vorige Windows-versie</value>
+  </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows-foutrapporten</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Bestanden voor Delivery Optimization</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Kan lang duren en repareert systeembestanden ter plekke, dus laat het na het starten bij voorkeur voltooien.</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repareert systeembestanden ter plekke, meestal snel, dus laat het na het starten bij voorkeur voltooien.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Verwijdert kapotte App Paths-snelkoppelingen, Shared DLLs-referentietellingen, ActiveX/COM-registraties en autostart-items; er wordt eerst een back-up gemaakt en niets dat nog werkt wordt aangeraakt.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Verwijdert een item uit de lijst Programma's en onderdelen waarvan het programma al weg is; er wordt eerst een back-up gemaakt.</value>

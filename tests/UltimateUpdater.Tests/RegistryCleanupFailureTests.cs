@@ -13,12 +13,12 @@ public class RegistryCleanupFailureTests
         "test-registry-target", "x", "y", CleanupKind.RegistryCleanup, DefaultEnabled: false,
         RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "x", NeedsElevation: true)
     {
-        RegistryCategories = [RegistryCleanupCategory.AppPaths],
+        RegistryCategories = [RegistryCleanupCategory.UninstallEntries],
     };
 
     private static RegistryFinding Finding(string name) => new(
-        RegistryCleanupCategory.AppPaths,
-        $@"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\{name}", null, name, @"C:\does-not-exist\x.exe");
+        RegistryCleanupCategory.UninstallEntries,
+        $@"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{name}", null, name, @"C:\does-not-exist\x.exe");
 
     [Fact]
     public async Task A_refused_backup_keeps_every_finding_and_fails_the_target()

@@ -244,7 +244,20 @@ public static class CleanupCatalog
             // is flagged like every other elevation target rather than failing quietly.
             new CleanupTarget("disk-cleanup", "CleanupDiskCleanup", "CleanupDiskCleanupDesc",
                 CleanupKind.DiskCleanup, DefaultEnabled: true,
-                RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupDiskCleanupConsequence", NeedsElevation: true),
+                RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupDiskCleanupConsequence", NeedsElevation: true)
+            {
+                DiskCleanupHandlers = CleanupService.SafeVolumeCaches,
+            },
+
+            // The folder a feature update leaves for "go back". Removed only through Windows' own handler
+            // (profile 4712 with that handler alone), never by deleting the folder ourselves. Off by default and
+            // red: afterwards the way back to the previous Windows version is gone.
+            new CleanupTarget("windows-old", "CleanupWindowsOld", "CleanupWindowsOldDesc",
+                CleanupKind.DiskCleanup, DefaultEnabled: false,
+                RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupWindowsOldConsequence", NeedsElevation: true)
+            {
+                DiskCleanupHandlers = [CleanupTarget.PreviousInstallationsHandler],
+            },
 
             // DISM comes FIRST, sfc restores from the component store DISM repairs. They are two separately
             // selectable rows, and catalogue order is run order. Both start OFF: they free no space and take a
@@ -299,6 +312,19 @@ public static class CleanupCatalog
             },
 
             .. RegistryCleanupCatalog.Build(),
+
+            // The unpacked setup files a graphics or chipset driver installer leaves in C:\NVIDIA, C:\AMD and
+            // C:\Intel. Not a temp or cache name, so CleanupSafety.IsSafeToEmpty refuses them; the target
+            // is gated by the exact allow-list CleanupSafety.IsDriverInstallerLeftover instead (scan, clean and
+            // the elevated worker all ask it). The installed driver is not in these folders.
+            new CleanupTarget("driver-installer-leftovers", "CleanupDriverInstallerLeftovers", "CleanupDriverInstallerLeftoversDesc",
+                CleanupKind.Directories, DefaultEnabled: true,
+                RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupDriverInstallerLeftoversConsequence", NeedsElevation: true)
+            {
+                MinFileAge = TempMinFileAge,
+                DriverInstallerFolders = true,
+                Directories = Distinct(CleanupSafety.FindDriverInstallerLeftovers()),
+            },
 
             // Security-critical: the elevated worker removes a device and deletes a driver package.
             // Off by default and red risk like the registry rows above; every row is individually

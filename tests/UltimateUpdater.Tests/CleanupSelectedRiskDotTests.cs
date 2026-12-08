@@ -149,7 +149,7 @@ public class CleanupSelectedRiskDotTests
         var considered = FirstWithTargetLevel(vm, CleanupRiskLevel.Considered);
         var group = GroupOf(vm, considered);
         var expected = group.Items
-            .Where(i => i.Target.Kind != CleanupKind.Defragmentation
+            .Where(i => i.Target.Kind != CleanupKind.Defragmentation && i.Target.RiskLevel != CleanupRiskLevel.Risky
                         && !CleanupService.SkipsWithoutAdmin(i.Target, processElevated: false))
             .Max(i => i.Target.RiskLevel);
 

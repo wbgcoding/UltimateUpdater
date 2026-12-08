@@ -13,22 +13,6 @@ namespace UltimateUpdater.Services.Cleanup;
 /// </summary>
 public static class RegistryCleanupScanner
 {
-    /// <summary>
-    /// HKCU as well as HKLM, everywhere a per-user copy of the key exists. Reading only the machine hive
-    /// would miss a program installed for the current user alone, while
-    /// <see cref="LauncherResolver"/> reads its App Paths from HKCU, so the two would disagree about
-    /// what is there (the "Anwendungspfade" and "ActiveX/COM" categories came back empty in practice).
-    /// </summary>
-    private static readonly string[] AppPathsRoots =
-    [
-        @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths",
-        @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths",
-        @"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths",
-        @"HKCU\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths",
-    ];
-
-    private const string SharedDllsKey = @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs";
-
     /// <summary>Every place a packed MSI product code is registered when the product is genuinely
     /// installed: per-machine (native and the WOW6432Node view for a 32-bit product) and per-user.</summary>
     private static readonly string[] MsiProductRoots =
@@ -38,32 +22,9 @@ public static class RegistryCleanupScanner
         @"HKCU\SOFTWARE\Microsoft\Installer\Products",
     ];
 
-    private static readonly string[] ClsidRoots =
-    [
-        @"HKLM\SOFTWARE\Classes\CLSID",
-        @"HKLM\SOFTWARE\WOW6432Node\Classes\CLSID",
-        @"HKCU\SOFTWARE\Classes\CLSID",
-        @"HKCU\SOFTWARE\Classes\WOW6432Node\CLSID",
-    ];
-
-    private static readonly string[] AutostartRoots =
-    [
-        @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run",
-        @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run",
-        @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce",
-        @"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\RunOnce",
-        @"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run",
-        @"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce",
-    ];
-
-
     /// <summary>Every root key a category's scan/delete could touch; exactly what gets backed up first.</summary>
     public static IReadOnlyList<string> RootKeys(RegistryCleanupCategory category) => category switch
     {
-        RegistryCleanupCategory.AppPaths => AppPathsRoots,
-        RegistryCleanupCategory.SharedDlls => [SharedDllsKey],
-        RegistryCleanupCategory.ActiveXCom => ClsidRoots,
-        RegistryCleanupCategory.Autostart => AutostartRoots,
         RegistryCleanupCategory.UninstallEntries => WindowsRegistryRoots.Uninstall,
         _ => [],
     };
@@ -72,43 +33,25 @@ public static class RegistryCleanupScanner
     /// Whether a key belongs to the category being cleaned right now. A finding carries its own category,
     /// but that says nothing about the target currently doing the deleting: the elevated worker gives every
     /// selected target the same flat finding list, so the key path itself is measured against the roots of
-    /// the target at hand. A root is matched whole; <see cref="RootKeys"/> holds both keys that carry the
-    /// findings as SUBKEYS and keys that are themselves the finding's key path (SharedDLLs, Run).
-    /// The root-equals-keyPath branch is legitimate ONLY for the two categories whose real findings live as
-    /// VALUES directly inside the root key (SharedDlls, Autostart/Run); for every other category a real
-    /// finding is a SUBKEY, and a bare-root KeyPath would mean "delete this whole root key"
-    /// (<c>ValueName</c> null). So <paramref name="valueName"/> is part of the judgment itself: the root
-    /// validates as "under roots" only together with a genuine, non-empty value name, and the
-    /// "delete the whole key" shape is refused here at the source, whatever produced it.
+    /// the target at hand. A finding is always a whole SUBKEY below a root: the root itself ("delete this
+    /// whole key") and any finding that names a value are refused here at the source, whatever produced them.
     /// </summary>
     public static bool IsUnderRoots(RegistryCleanupCategory category, string keyPath, string? valueName)
     {
-        if (string.IsNullOrWhiteSpace(keyPath))
+        if (string.IsNullOrWhiteSpace(keyPath) || valueName is not null)
             return false;
 
-        var rootItselfCanBeAFinding = category is RegistryCleanupCategory.SharedDlls or RegistryCleanupCategory.Autostart
-            && !string.IsNullOrEmpty(valueName);
-
-        return RootKeys(category).Any(root =>
-            keyPath.StartsWith(root + '\\', StringComparison.OrdinalIgnoreCase)
-            || (rootItselfCanBeAFinding && keyPath.Equals(root, StringComparison.OrdinalIgnoreCase)));
+        return RootKeys(category).Any(root => keyPath.StartsWith(root + '\\', StringComparison.OrdinalIgnoreCase));
     }
 
     public static IReadOnlyList<RegistryFinding> Scan(
         RegistryCleanupCategory category, CancellationToken cancellationToken, LoggingService? logging = null)
     {
-        var findings = category switch
-        {
-            RegistryCleanupCategory.AppPaths => ScanAppPaths(cancellationToken),
-            RegistryCleanupCategory.SharedDlls => ScanSharedDlls(cancellationToken),
-            RegistryCleanupCategory.ActiveXCom => ScanActiveXCom(cancellationToken),
-            RegistryCleanupCategory.Autostart => ScanAutostart(cancellationToken),
-            RegistryCleanupCategory.UninstallEntries => ScanUninstallEntries(cancellationToken),
-            _ => (List<RegistryFinding>)[],
-        };
+        var findings = category == RegistryCleanupCategory.UninstallEntries
+            ? ScanUninstallEntries(cancellationToken)
+            : [];
 
-        // A TrustedInstaller-owned key (several stock HKLM\SOFTWARE\WOW6432Node\Classes\CLSID
-        // entries, seen on every run) always fails to delete with "Attempted to perform an unauthorized
+        // A TrustedInstaller-owned key (a few stock entries) always fails to delete with "Attempted to perform an unauthorized
         // operation" once the user confirms. Never worth offering, and never worth taking ownership just
         // to make it deletable: dropped here, at scan time, so the row never shows up in the first place.
         // One summary line, not one per key: a normal machine has dozens of these and they buried the log.
@@ -139,15 +82,13 @@ public static class RegistryCleanupScanner
     }
 
     /// <summary>
-    /// True when this finding could actually be removed: a value needs write access on its containing key,
-    /// a whole key needs delete access on itself AND every subkey a real subtree delete would have to
-    /// remove (a TrustedInstaller ACE commonly sits on one nested key, not the CLSID root itself). Never
-    /// changes anything, purely a probe: opening with a right does not use it.
+    /// True when this finding could actually be removed: a whole key needs delete access on itself AND
+    /// every subkey a real subtree delete would have to remove (a TrustedInstaller ACE commonly sits on
+    /// one nested key, not the root of the entry). A finding that names a value is never deletable.
+    /// Never changes anything, purely a probe: opening with a right does not use it.
     /// </summary>
     private static bool CanDelete(RegistryFinding finding) =>
-        finding.ValueName is not null
-            ? OpenForRights(finding.KeyPath, RegistryRights.SetValue) is { } valueKey && Dispose(valueKey)
-            : CanDeleteKeyTree(finding.KeyPath);
+        finding.ValueName is null && CanDeleteKeyTree(finding.KeyPath);
 
     /// <summary>Test-only seam for the gate above: never a real UAC prompt, never a real elevated worker,
     /// just the same permission probe run against a scratch key the test itself owns.</summary>
@@ -240,6 +181,12 @@ public static class RegistryCleanupScanner
                 break;
             }
 
+            if (finding.ValueName is not null)
+            {
+                logging.Warn($"Registry cleanup: '{finding.DisplayName}' ({finding.KeyPath}) names a value; only whole keys are removed, skipping.");
+                continue;
+            }
+
             if (!IsStillBroken(finding))
             {
                 logging.Info($"Registry cleanup: '{finding.DisplayName}' ({finding.KeyPath}) no longer looks broken; skipping.");
@@ -248,46 +195,33 @@ public static class RegistryCleanupScanner
 
             try
             {
-                if (finding.ValueName is null)
+                var (parent, name) = SplitParentAndName(finding.KeyPath);
+                using var parentKey = OpenWritable(parent, logging);
+                if (parentKey is null)
+                    continue; // could not open it: nothing was actually deleted, do not count it
+
+                // Handle-based tree delete: no name is resolved twice, so a link planted after the check
+                // can never be followed into another hive (HKCU and HKLM alike).
+                var status = RegistryBackupService.DeleteKeyTreeLinkSafe(
+                    parentKey.Handle, name, out var ntStatus, BeforeDeleteForTest.Value);
+                switch (status)
                 {
-                    var (parent, name) = SplitParentAndName(finding.KeyPath);
-                    using var parentKey = OpenWritable(parent, logging);
-                    if (parentKey is null)
-                        continue; // could not open it: nothing was actually deleted, do not count it
-
-                    // Handle-based tree delete: no name is resolved twice, so a link planted after the check
-                    // can never be followed into another hive (HKCU and HKLM alike).
-                    var status = RegistryBackupService.DeleteKeyTreeLinkSafe(
-                        parentKey.Handle, name, out var ntStatus, BeforeDeleteForTest.Value);
-                    switch (status)
-                    {
-                        case RegistryBackupService.KeyTreeDeleteStatus.Deleted:
-                            deleted++;
-                            break;
-                        case RegistryBackupService.KeyTreeDeleteStatus.NotFound:
-                            logging.Info($"Registry cleanup: '{finding.DisplayName}' ({finding.KeyPath}) was already gone; not counted.");
-                            break;
-                        case RegistryBackupService.KeyTreeDeleteStatus.RefusedLink:
-                            logging.Warn($"Registry cleanup: '{finding.DisplayName}' ({finding.KeyPath}) contains a registry link; not deleting it.");
-                            break;
-                        case RegistryBackupService.KeyTreeDeleteStatus.OpenFailed:
-                            logging.Warn($"Registry cleanup: could not open '{finding.DisplayName}' ({finding.KeyPath}) for a safe delete; not deleting it.");
-                            break;
-                        default:
-                            logging.Warn($"Registry cleanup: could not remove '{finding.DisplayName}' ({finding.KeyPath}): status 0x{ntStatus:X8}; not counted.");
-                            break;
-                    }
-
-                    continue;
+                    case RegistryBackupService.KeyTreeDeleteStatus.Deleted:
+                        deleted++;
+                        break;
+                    case RegistryBackupService.KeyTreeDeleteStatus.NotFound:
+                        logging.Info($"Registry cleanup: '{finding.DisplayName}' ({finding.KeyPath}) was already gone; not counted.");
+                        break;
+                    case RegistryBackupService.KeyTreeDeleteStatus.RefusedLink:
+                        logging.Warn($"Registry cleanup: '{finding.DisplayName}' ({finding.KeyPath}) contains a registry link; not deleting it.");
+                        break;
+                    case RegistryBackupService.KeyTreeDeleteStatus.OpenFailed:
+                        logging.Warn($"Registry cleanup: could not open '{finding.DisplayName}' ({finding.KeyPath}) for a safe delete; not deleting it.");
+                        break;
+                    default:
+                        logging.Warn($"Registry cleanup: could not remove '{finding.DisplayName}' ({finding.KeyPath}): status 0x{ntStatus:X8}; not counted.");
+                        break;
                 }
-
-                BeforeDeleteForTest.Value?.Invoke();
-                using var key = OpenWritable(finding.KeyPath, logging);
-                if (key is null)
-                    continue;
-
-                key.DeleteValue(finding.ValueName, throwOnMissingValue: true);
-                deleted++;
             }
             catch (ArgumentException)
             {
@@ -462,111 +396,10 @@ public static class RegistryCleanupScanner
     /// says RIGHT NOW. False for anything that could not be re-confirmed: an entry the finding names that
     /// has vanished entirely is not "still broken", it is just gone, and there is nothing left to delete.
     /// </summary>
-    private static bool IsStillBroken(RegistryFinding finding) => finding.Category switch
-    {
-        RegistryCleanupCategory.AppPaths =>
-            RegistryCleanupSafety.IsBrokenFileReference(ReadValue(finding.KeyPath, string.Empty), ExistsInAnyView),
-
-        RegistryCleanupCategory.SharedDlls =>
-            finding.ValueName is { Length: > 0 } dllPath && !ExistsInAnyView(dllPath)
-                && string.Equals(finding.KeyPath, SharedDllsKey, StringComparison.OrdinalIgnoreCase)
-                && ValueExists(SharedDllsKey, dllPath),
-
-        RegistryCleanupCategory.ActiveXCom =>
-            RegistryCleanupSafety.TryGetAllBrokenPaths(
-                [ReadValue($@"{finding.KeyPath}\InprocServer32", string.Empty), ReadValue($@"{finding.KeyPath}\LocalServer32", string.Empty)],
-                ExistsInAnyView, out _),
-
-        RegistryCleanupCategory.Autostart =>
-            finding.ValueName is { } valueName
-                && RegistryCleanupSafety.IsBrokenFileReference(ReadValue(finding.KeyPath, valueName), ExistsInAnyView),
-
-        RegistryCleanupCategory.UninstallEntries =>
-            ReadDwordValue(finding.KeyPath, "SystemComponent") != 1
-                && TryJudgeUninstallEntryBroken(finding.KeyPath, out _),
-
-        _ => false,
-    };
-
-    private static List<RegistryFinding> ScanAppPaths(CancellationToken cancellationToken)
-    {
-        var findings = new List<RegistryFinding>();
-        foreach (var root in AppPathsRoots)
-        {
-            foreach (var subKeyName in SubKeyNames(root))
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                var keyPath = $@"{root}\{subKeyName}";
-                var target = ReadValue(keyPath, string.Empty);
-                if (RegistryCleanupSafety.IsBrokenFileReference(target, ExistsInAnyView))
-                    findings.Add(new RegistryFinding(RegistryCleanupCategory.AppPaths, keyPath, null, subKeyName, target!));
-            }
-        }
-
-        return findings;
-    }
-
-    private static List<RegistryFinding> ScanSharedDlls(CancellationToken cancellationToken)
-    {
-        var findings = new List<RegistryFinding>();
-        foreach (var dllPath in ValueNames(SharedDllsKey))
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-
-            // The value NAME is itself the DLL path here: the value data is only a refcount, nothing to
-            // extract or unquote.
-            if (!string.IsNullOrWhiteSpace(dllPath) && !ExistsInAnyView(dllPath))
-                findings.Add(new RegistryFinding(
-                    RegistryCleanupCategory.SharedDlls, SharedDllsKey, dllPath, Path.GetFileName(dllPath), dllPath));
-        }
-
-        return findings;
-    }
-
-    private static List<RegistryFinding> ScanActiveXCom(CancellationToken cancellationToken)
-    {
-        var findings = new List<RegistryFinding>();
-        foreach (var root in ClsidRoots)
-        {
-            foreach (var clsid in SubKeyNames(root))
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                var keyPath = $@"{root}\{clsid}";
-
-                // A CLSID can carry BOTH an in-proc and a local server; only checking whichever comes
-                // first missed the case where that one is a stale leftover but the other still works and
-                // would have kept the class activatable: the whole CLSID got deleted anyway. Broken only
-                // when every server registration this CLSID actually has is confidently dead.
-                var servers = new[]
-                {
-                    ReadValue($@"{keyPath}\InprocServer32", string.Empty),
-                    ReadValue($@"{keyPath}\LocalServer32", string.Empty),
-                };
-
-                if (RegistryCleanupSafety.TryGetAllBrokenPaths(servers, ExistsInAnyView, out var brokenServers))
-                    findings.Add(new RegistryFinding(RegistryCleanupCategory.ActiveXCom, keyPath, null, clsid, brokenServers[0]));
-            }
-        }
-
-        return findings;
-    }
-
-    private static List<RegistryFinding> ScanAutostart(CancellationToken cancellationToken)
-    {
-        var findings = new List<RegistryFinding>();
-        foreach (var root in AutostartRoots)
-        {
-            foreach (var valueName in ValueNames(root))
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                var command = ReadValue(root, valueName);
-                if (RegistryCleanupSafety.IsBrokenFileReference(command, ExistsInAnyView))
-                    findings.Add(new RegistryFinding(RegistryCleanupCategory.Autostart, root, valueName, valueName, command!));
-            }
-        }
-
-        return findings;
-    }
+    private static bool IsStillBroken(RegistryFinding finding) =>
+        finding is { Category: RegistryCleanupCategory.UninstallEntries, ValueName: null }
+        && ReadDwordValue(finding.KeyPath, "SystemComponent") != 1
+        && TryJudgeUninstallEntryBroken(finding.KeyPath, out _);
 
     private static List<RegistryFinding> ScanUninstallEntries(CancellationToken cancellationToken)
     {
@@ -657,32 +490,6 @@ public static class RegistryCleanupScanner
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
         {
             return [];
-        }
-    }
-
-    private static IReadOnlyList<string> ValueNames(string keyPath)
-    {
-        try
-        {
-            using var key = OpenReadable(keyPath);
-            return key?.GetValueNames() ?? [];
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
-        {
-            return [];
-        }
-    }
-
-    private static bool ValueExists(string keyPath, string valueName)
-    {
-        try
-        {
-            using var key = OpenReadable(keyPath);
-            return key?.GetValue(valueName) is not null;
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
-        {
-            return false;
         }
     }
 

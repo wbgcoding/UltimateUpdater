@@ -1028,7 +1028,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>回收站</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>系统修复</value>
+    <value>维护与修复（不释放空间）</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>注册表</value>
@@ -1175,7 +1175,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>清空回收站</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>默认关闭，因为项目在回收站清空前仍可恢复。</value>
+    <value>永久清空回收站；默认只清理超过 {0} 天的项目。</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>仅限早于以下天数的文件</value>
@@ -1187,7 +1187,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>运行 Windows 磁盘清理</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>打开 Windows 自带工具；由它决定删除的内容，包括传递优化文件。</value>
+    <value>在后台运行 Windows 磁盘清理，使用固定且安全的清理项目，例如旧的更新文件和错误报告。不会打开任何窗口。</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>通过 sdkmanager 管理的 Android SDK 软件包。从标准位置、ANDROID_HOME 或 PATH 更新过时的组件（平台、构建工具）。</value>
@@ -1418,9 +1418,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>孤立引用</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>移除目标已不存在的应用路径、共享 DLL、ActiveX/COM 和自启动条目。默认关闭；删除任何内容前会自动创建备份。</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>孤立的卸载条目</value>
   </data>
@@ -1436,8 +1433,23 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>下次连接该设备时，如果 Windows 能找到驱动程序，会重新安装。最近五次运行的备份会被保留。</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>以后要重新安装同一驱动程序，需要重新下载。</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>C:\NVIDIA、C:\AMD 和 C:\Intel 中已解压的显卡和芯片组驱动程序安装文件。已安装的驱动程序会保留。</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>驱动程序安装残留文件</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>驱动程序</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>这些步骤让 Windows 保持健康，但不会释放空间。</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>程序及残留文件</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>不再连接的设备</value>
@@ -1577,14 +1589,26 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>使用 Windows 自身经过验证的标准选项运行其自带清理，不会超出此范围。</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>此后将无法再回到以前的 Windows 版本。</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>功能更新后留下的 Windows.old 文件夹。Windows 会在大约 10 天后自行将其删除。</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>以前的 Windows 版本</value>
+  </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows 错误报告</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>传递优化文件</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>可能耗时较长，会就地修复系统文件，因此一旦开始，最好让其完成。</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>就地修复系统文件，通常较快；一旦开始，最好让其完成。</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>移除失效的应用路径快捷方式、共享 DLL 引用计数、ActiveX/COM 注册和自启动条目；会先创建备份，且不会触及仍在使用的内容。</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>从“程序和功能”列表中移除对应程序已不存在的条目；会先创建备份。</value>

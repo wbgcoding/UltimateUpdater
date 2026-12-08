@@ -823,6 +823,13 @@
                                             <ui:SymbolIcon Symbol="FolderOpen24" FontSize="12"/>
                                         </ui:Button>
                                     </DockPanel>
+
+                                    <!-- The maintenance and repair section frees no space: the line says so. -->
+                                    <TextBlock x:Name="NoSpaceHintText" Margin="28,4,0,0"
+                                               Text="{Binding NoSpaceHintText}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Visibility="{Binding ShowsNoSpaceHint, Converter={StaticResource BoolToVisibility}}"
+                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                     </StackPanel>
                                 </Expander.Header>
 

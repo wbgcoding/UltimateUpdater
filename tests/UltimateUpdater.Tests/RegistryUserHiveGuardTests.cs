@@ -16,15 +16,14 @@ public class RegistryUserHiveGuardTests
     private static CleanupTarget Registry(string id) =>
         RegistryCleanupCatalog.Build().Single(t => t.Id == id);
 
-    private static CleanupTarget SharedDllsOnly() => new(
-        "test-shared", "x", "y", CleanupKind.RegistryCleanup, DefaultEnabled: false,
+    private static CleanupTarget MachineWideOnly() => new(
+        "test-machine-wide", "x", "y", CleanupKind.RegistryCleanup, DefaultEnabled: false,
         RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "x", NeedsElevation: true)
     {
-        RegistryCategories = [RegistryCleanupCategory.SharedDlls],
+        RegistryCategories = [],
     };
 
     [Theory]
-    [InlineData("registry-orphaned-references")]
     [InlineData("registry-orphaned-uninstall")]
     public void A_per_user_registry_target_is_skipped_for_another_account(string id)
     {
@@ -32,7 +31,6 @@ public class RegistryUserHiveGuardTests
     }
 
     [Theory]
-    [InlineData("registry-orphaned-references")]
     [InlineData("registry-orphaned-uninstall")]
     public void A_per_user_registry_target_runs_for_the_same_account(string id)
     {
@@ -52,7 +50,7 @@ public class RegistryUserHiveGuardTests
     [Fact]
     public void A_machine_wide_only_target_and_file_targets_are_never_held_back()
     {
-        Assert.Null(CleanupWorker.UserHiveMismatchReason(SharedDllsOnly(), UserSid, AdminSid));
+        Assert.Null(CleanupWorker.UserHiveMismatchReason(MachineWideOnly(), UserSid, AdminSid));
 
         var directories = new CleanupTarget(
             "test-dirs", "x", "y", CleanupKind.Directories, DefaultEnabled: true,

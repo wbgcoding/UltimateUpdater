@@ -49,7 +49,7 @@ public class PythonCleanupCatalogTests
         var oldVersions = CleanupCatalog.Build().Single(t => t.Id == "old-python-versions");
 
         Assert.Equal(CleanupGroupKey.Caches, CleanupGroups.For(pip));
-        Assert.Equal(CleanupGroupKey.Drivers, CleanupGroups.For(oldVersions));
+        Assert.Equal(CleanupGroupKey.ProgramsAndLeftovers, CleanupGroups.For(oldVersions));
     }
 
     /// <summary>The "none found" line binds to a computed property; it only appears if the end of the

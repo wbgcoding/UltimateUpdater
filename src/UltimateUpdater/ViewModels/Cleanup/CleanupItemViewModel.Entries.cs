@@ -18,6 +18,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     /// <summary>Set while <see cref="ToggleAllEntries"/> drives every row's <c>IsSelected</c>: <see cref="OnEntryToggled"/> then skips its per-entry work so the totals adjust once at the end.</summary>
     private bool _suppressEntryToggle;
 
+    /// <summary>False for the Disk Cleanup row: its parts are measured for information only, Windows' own cleanup still removes all of them, so no row can be left out.</summary>
+    public bool EntriesSelectable => Target.Kind != CleanupKind.DiskCleanup;
+
     /// <summary>Tri-state for the details header checkbox: every entry ticked, none, or a mix.</summary>
     public bool? AllEntriesSelected => Entries.Count(e => e.IsSelected) switch
     {
@@ -30,6 +33,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     [RelayCommand]
     private void ToggleAllEntries()
     {
+        if (!EntriesSelectable)
+            return;
+
         var turnOn = AllEntriesSelected != true;
         long deltaBytes = 0;
         int deltaFiles = 0;
@@ -275,7 +281,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
             // Built as a plain list and added in one go: one notification for the whole scan.
             Entries.AddRange(entries
                 .Select(entry => new CleanupEntryViewModel(
-                    entry, OnEntryToggled, OnEntryPermanentlyExcluded, Target.RiskLevel, () => ConsequenceText)
+                    entry, OnEntryToggled, OnEntryPermanentlyExcluded, Target.RiskLevel, () => ConsequenceText,
+                    readOnly: !EntriesSelectable)
                 {
                     DriveLabel = DriveLabelFor(entry),
                 })
@@ -285,6 +292,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         ApplyGrouping();
         RefreshSelectedEntryRisk();
         OnPropertyChanged(nameof(HasEntries));
+        OnPropertyChanged(nameof(HasUnknownSize));
+        RaiseSizeCell();
         OnPropertyChanged(nameof(DetailsHeaderText));
         OnPropertyChanged(nameof(HasOmittedEntries));
         OnPropertyChanged(nameof(OmittedEntriesText));

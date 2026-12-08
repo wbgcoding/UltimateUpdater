@@ -1028,7 +1028,7 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
     <value>Lixeira</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Reparo do sistema</value>
+    <value>Manutenção e reparo (não libera espaço)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registro</value>
@@ -1175,7 +1175,7 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
     <value>Esvaziar a Lixeira</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Desativado por padrão, porque os itens podem ser restaurados até a Lixeira ser esvaziada.</value>
+    <value>Esvazia a Lixeira de forma permanente; por padrão, apenas os itens com mais de {0} dias.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Apenas arquivos com mais de</value>
@@ -1187,7 +1187,7 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
     <value>Executar a Limpeza de Disco do Windows</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Abre a ferramenta do próprio Windows; ela decide o que remove, inclusive os arquivos da Otimização de Entrega.</value>
+    <value>Executa a Limpeza de Disco do Windows em segundo plano com uma escolha fixa e segura das suas partes, como arquivos de atualização antigos e relatórios de erros. Nada é aberto.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Pacotes do Android SDK via sdkmanager. Atualiza componentes desatualizados (plataformas, ferramentas de compilação) da localização padrão, ANDROID_HOME ou PATH.</value>
@@ -1418,9 +1418,6 @@ Isso não pode ser desfeito.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Referências órfãs</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Remove entradas de App Paths, Shared DLLs, ActiveX/COM e de inicialização automática cujo destino não existe mais. Desativado por padrão; um backup é feito automaticamente antes de qualquer exclusão.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Entradas de desinstalação órfãs</value>
   </data>
@@ -1436,8 +1433,23 @@ Isso não pode ser desfeito.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>O Windows instalará novamente o driver do dispositivo na próxima vez que ele for conectado, se encontrar um. Os backups das últimas cinco execuções são mantidos.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Para reinstalar o mesmo driver mais tarde, baixe-o novamente.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Arquivos de instalação descompactados de drivers gráficos e de chipset em C:\NVIDIA, C:\AMD e C:\Intel. Os drivers instalados permanecem.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Restos de instaladores de drivers</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Drivers</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Estas etapas mantêm o Windows saudável. Elas não liberam espaço.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programas e restos</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Dispositivos que já não estão ligados</value>
@@ -1577,14 +1589,26 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Executa a limpeza do próprio Windows com a seleção padrão validada e nada além disso.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Depois disso, não será mais possível voltar à versão anterior do Windows.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>A pasta Windows.old que uma atualização de recursos deixa para trás. O próprio Windows a remove após cerca de 10 dias.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Versão anterior do Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Relatórios de erros do Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Arquivos da Otimização de Entrega</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Pode demorar bastante e repara os arquivos do sistema no local; depois de iniciado, é melhor deixá-lo terminar.</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repara os arquivos do sistema no local, geralmente com rapidez; depois de iniciado, é melhor deixá-lo terminar.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Remove atalhos App Paths quebrados, contagens de referência de Shared DLLs, registros ActiveX/COM e entradas de inicialização automática; um backup é feito primeiro e nada que ainda funciona é tocado.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Remove uma entrada da lista Programas e Funcionalidades cujo programa já desapareceu; é criada uma cópia de segurança primeiro.</value>

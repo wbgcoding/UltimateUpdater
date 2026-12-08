@@ -1028,7 +1028,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Geri dönüşüm kutusu</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Sistem onarımı</value>
+    <value>Bakım ve onarım (yer açmaz)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Kayıt defteri</value>
@@ -1175,7 +1175,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Geri dönüşüm kutusunu boşalt</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Öğeler kutu boşaltılana kadar kurtarılabilir kaldığından varsayılan olarak kapalıdır.</value>
+    <value>Geri dönüşüm kutusunu kalıcı olarak boşaltır; varsayılan olarak yalnızca {0} günden eski öğeleri.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Yalnızca şundan eski dosyalar</value>
@@ -1187,7 +1187,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Windows Disk Temizleme'yi çalıştır</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Windows'un kendi aracını açar; neyi kaldıracağına kendisi karar verir, Delivery Optimization dosyaları dahil.</value>
+    <value>Windows Disk Temizleme'yi arka planda, eski güncelleme dosyaları ve hata raporları gibi bölümlerinin sabit ve güvenli bir seçimiyle çalıştırır. Hiçbir şey açılmaz.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>sdkmanager üzerinden Android SDK paketleri. Standart konumdan, ANDROID_HOME veya PATH'ten eski bileşenleri (platformlar, derleme araçları) günceller.</value>
@@ -1418,9 +1418,6 @@ Bu işlem geri alınamaz.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Sahipsiz başvurular</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Hedefi artık var olmayan App Paths, Shared DLLs, ActiveX/COM ve otomatik başlatma girişlerini kaldırır. Varsayılan olarak kapalıdır; herhangi bir şey silinmeden önce otomatik olarak bir yedek alınır.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Sahipsiz kaldırma girişleri</value>
   </data>
@@ -1436,8 +1433,23 @@ Bu işlem geri alınamaz.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Aygıt bir dahaki sefere bağlandığında, Windows bulabilirse sürücüsünü yeniden yükler. Son beş çalıştırmanın yedekleri saklanır.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Aynı sürücüyü daha sonra yeniden yüklemek için tekrar indirmen gerekir.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>C:\NVIDIA, C:\AMD ve C:\Intel içindeki grafik ve yonga seti sürücülerinin açılmış kurulum dosyaları. Yüklü sürücüler kalır.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Sürücü yükleyicisi kalıntıları</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Sürücüler</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Bu adımlar Windows'u sağlıklı tutar. Yer açmazlar.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programlar ve kalıntılar</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Artık bağlı olmayan aygıtlar</value>
@@ -1577,14 +1589,26 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Windows'un kendi temizliğini, standart, onaylanmış seçimiyle ve bundan fazlası olmadan çalıştırır.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Bundan sonra önceki Windows sürümüne geri dönemezsin.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>Bir özellik güncelleştirmesinin geride bıraktığı Windows.old klasörü. Windows bunu yaklaşık 10 gün sonra kendisi kaldırır.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Önceki Windows sürümü</value>
+  </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows hata raporları</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Teslim İyileştirme dosyaları</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Uzun sürebilir ve sistem dosyalarını yerinde onarır, bu yüzden başladıktan sonra bitmesine izin vermek en iyisidir.</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Sistem dosyalarını yerinde onarır, genellikle hızlıdır ve başladıktan sonra bitmesine izin vermek en iyisidir.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Bozuk App Paths kısayollarını, Shared DLLs başvuru sayılarını, ActiveX/COM kayıtlarını ve otomatik başlatma girişlerini kaldırır; önce bir yedek alınır ve hâlâ çalışan hiçbir şeye dokunulmaz.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Programı Ekle veya Kaldır listesinden, programı zaten kaldırılmış bir girişi kaldırır; önce bir yedek alınır.</value>

@@ -8,6 +8,103 @@ public class DiskCleanupProfileTests
 {
     private static readonly string[] Allowed = ["Temporary Files", "Thumbnail Cache"];
 
+    private static CleanupTarget Row(string id) => CleanupCatalog.Build().Single(t => t.Id == id);
+
+    [Fact]
+    public void Writing_either_profile_first_clears_the_other_slots_flag_on_every_handler()
+    {
+        string[] handlers = ["Temporary Files", "Previous Installations", "Thumbnail Cache"];
+
+        var cleared = new List<(int Slot, string Handler)>();
+        Assert.Equal(0, CleanupService.ClearOtherSlotFlags(4712, handlers, (slot, handler) => { cleared.Add((slot, handler)); return true; }));
+        Assert.Equal(handlers.Select(h => (4711, h)), cleared);
+
+        cleared.Clear();
+        Assert.Equal(0, CleanupService.ClearOtherSlotFlags(4711, handlers, (slot, handler) => { cleared.Add((slot, handler)); return true; }));
+        Assert.Equal(handlers.Select(h => (4712, h)), cleared);
+    }
+
+    [Fact]
+    public void A_stale_flag_that_cannot_be_cleared_is_counted_and_never_stops_the_others()
+    {
+        string[] handlers = ["A", "B", "C"];
+        var tried = new List<string>();
+
+        var failed = CleanupService.ClearOtherSlotFlags(4711, handlers, (_, handler) => { tried.Add(handler); return handler != "B"; });
+
+        Assert.Equal(1, failed);
+        Assert.Equal(handlers, tried);
+    }
+
+    [Fact]
+    public void The_allow_list_cannot_be_changed_through_any_reference_to_it()
+    {
+        var list = CleanupService.SafeVolumeCaches;
+
+        Assert.IsNotType<string[]>(list);
+        Assert.Throws<NotSupportedException>(() => ((IList<string>)list)[0] = CleanupTarget.PreviousInstallationsHandler);
+        Assert.DoesNotContain(CleanupTarget.PreviousInstallationsHandler, list, StringComparer.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void The_4711_profile_never_contains_previous_installations()
+    {
+        Assert.DoesNotContain(CleanupTarget.PreviousInstallationsHandler, CleanupService.SafeVolumeCaches, StringComparer.OrdinalIgnoreCase);
+
+        var (number, handlers) = CleanupService.ProfileFor(Row("disk-cleanup"));
+        Assert.Equal(4711, number);
+        Assert.Equal(CleanupService.SafeVolumeCaches, handlers);
+        Assert.DoesNotContain(CleanupTarget.PreviousInstallationsHandler, handlers, StringComparer.OrdinalIgnoreCase);
+
+        // A handler list that merely mentions the handler (or names others next to it) never earns profile 4712.
+        var mixed = new CleanupTarget("forged", "x", "y", CleanupKind.DiskCleanup, true, CleanupRiskLevel.Safe, "x", true)
+        {
+            DiskCleanupHandlers = ["Downloads Folder", CleanupTarget.PreviousInstallationsHandler],
+        };
+        Assert.False(mixed.RunsPreviousInstallations);
+        Assert.Equal(4711, CleanupService.ProfileFor(mixed).Number);
+        Assert.Equal(CleanupService.SafeVolumeCaches, CleanupService.ProfileFor(mixed).Handlers);
+
+        // The catalogue's allow-list row hands the allow-list on, nothing else.
+        Assert.Equal(CleanupService.SafeVolumeCaches, Row("disk-cleanup").DiskCleanupHandlers);
+    }
+
+    [Fact]
+    public void The_4712_profile_contains_only_previous_installations()
+    {
+        var target = Row("windows-old");
+        Assert.True(target.RunsPreviousInstallations);
+
+        var (number, handlers) = CleanupService.ProfileFor(target);
+
+        Assert.Equal(4712, number);
+        Assert.Equal(CleanupService.SagesetNumberPreviousInstallations, number);
+        Assert.Equal([CleanupTarget.PreviousInstallationsHandler], handlers);
+
+        // Every other handler that carries the 4712 flag is cleared before the run; this handler keeps it.
+        var cleared = new List<string>();
+        var ok = CleanupService.ClearForeignHandlerFlags(
+            [("Previous Installations", true), ("Temporary Files", true), ("Recycle Bin", true), ("Thumbnail Cache", false)],
+            handlers, handler => { cleared.Add(handler); return true; }, out var failed);
+
+        Assert.True(ok);
+        Assert.Null(failed);
+        Assert.Equal(["Temporary Files", "Recycle Bin"], cleared);
+    }
+
+    [Fact]
+    public void The_previous_windows_row_is_red_off_by_default_and_admin_only()
+    {
+        var target = Row("windows-old");
+
+        Assert.Equal(CleanupKind.DiskCleanup, target.Kind);
+        Assert.False(target.DefaultEnabled);
+        Assert.Equal(CleanupRiskLevel.Risky, target.RiskLevel);
+        Assert.True(target.NeedsElevation);
+        Assert.Equal(CleanupGroupKey.WindowsMaintenance, CleanupGroups.For(target));
+        Assert.False(Row("disk-cleanup").RunsPreviousInstallations);
+    }
+
     [Fact]
     public void A_foreign_handler_carrying_the_flag_is_cleared()
     {

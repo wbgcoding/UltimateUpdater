@@ -81,8 +81,13 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     public override string ToString() => Title;
 
-    /// <summary>A key lookup for ordinary targets. A drive row resolves each of <see cref="CleanupTarget.DescriptionWordKeys"/>, appends its byte size as the last argument and formats <see cref="CleanupTarget.DescriptionKey"/> with those.</summary>
-    public string Description => Target.DescriptionWordKeys.Count == 0
+    /// <summary>A key lookup for ordinary targets. A drive row resolves each of <see cref="CleanupTarget.DescriptionWordKeys"/>, appends its byte size as the last argument and formats <see cref="CleanupTarget.DescriptionKey"/> with those. The recycle bin row names the age limit in force, so its text follows the setting.</summary>
+    public string Description => Target.Kind == CleanupKind.RecycleBin
+        ? string.Format(
+            System.Globalization.CultureInfo.CurrentUICulture,
+            LocalizationService.Instance[Target.DescriptionKey],
+            RecycleBinMinAgeDays > 0 ? RecycleBinMinAgeDays : _lastPositiveRecycleBinMinAgeDays)
+        : Target.DescriptionWordKeys.Count == 0
         ? LocalizationService.Instance[Target.DescriptionKey]
         : string.Format(
             System.Globalization.CultureInfo.CurrentUICulture,
@@ -275,7 +280,11 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     partial void OnRecycleBinMinAgeDaysChanged(int value)
     {
+        if (value > 0)
+            _lastPositiveRecycleBinMinAgeDays = value;
+
         OnPropertyChanged(nameof(RecycleBinAgeFilterEnabled));
+        OnPropertyChanged(nameof(Description));
         _onRecycleBinMinAgeDaysChanged?.Invoke(value);
     }
 
@@ -301,8 +310,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     /// <summary>Whether the size column has anything to show: a figure, "nothing found", the measuring dots or the wait spinner. Otherwise the column collapses so its MinWidth is not reserved as an empty box.</summary>
     public bool HasSizeCell => ShowsSize || ShowsNothingFound || IsScanning || IsWaiting || IsAnalyzingComponentStore;
 
-    /// <summary>Targets that cannot report a size in advance: Disk Cleanup decides for itself what it removes, and a repair pass deletes nothing. Their cell stays empty.</summary>
-    public bool HasUnknownSize => Target.Kind is CleanupKind.DiskCleanup or CleanupKind.SystemRepair or CleanupKind.Defragmentation;
+    /// <summary>Targets that cannot report a size in advance: a repair pass deletes nothing, and Disk Cleanup decides for itself what it removes, so it only has a size once at least one of its parts (a handler with a known folder) was measured. The previous-Windows row measures its own folders, so it always has a figure (or says nothing found). Their cell stays empty.</summary>
+    public bool HasUnknownSize => Target.Kind is CleanupKind.SystemRepair or CleanupKind.Defragmentation
+        || (Target.Kind == CleanupKind.DiskCleanup && !Target.RunsPreviousInstallations && !HasEntries);
 
     /// <summary>Marks the target as needing admin, which explains why some of it may be skipped.</summary>
     public bool NeedsElevation => Target.NeedsElevation;

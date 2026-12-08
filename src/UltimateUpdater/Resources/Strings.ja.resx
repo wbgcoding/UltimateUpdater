@@ -1028,7 +1028,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>ごみ箱</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>システム修復</value>
+    <value>メンテナンスと修復（容量は空きません）</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>レジストリ</value>
@@ -1175,7 +1175,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>ごみ箱を空にする</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>既定ではオフです。ごみ箱を空にするまでアイテムは復元可能なままだからです。</value>
+    <value>ごみ箱を完全に空にします。既定では {0} 日より古いアイテムだけが対象です。</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>次より古いファイルのみ</value>
@@ -1187,7 +1187,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>Windows ディスク クリーンアップを実行</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Windows 自体のツールを開きます。削除する内容はそのツールが判断し、配信の最適化ファイルも含まれます。</value>
+    <value>Windows ディスク クリーンアップを、古い更新ファイルやエラー レポートなど、安全な項目に固定してバックグラウンドで実行します。画面は開きません。</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>sdkmanager 経由の Android SDK パッケージです。標準の場所、ANDROID_HOME、または PATH から古くなったコンポーネント（プラットフォーム、ビルドツール）を更新します。</value>
@@ -1418,9 +1418,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>孤立した参照</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>対象が存在しなくなった App Paths、Shared DLLs、ActiveX/COM、および自動起動の項目を削除します。既定ではオフです。削除前に自動的にバックアップが作成されます。</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>孤立したアンインストール項目</value>
   </data>
@@ -1436,8 +1433,23 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>次に接続したとき、Windows が見つけられればドライバーが再インストールされます。直近 5 回の実行分のバックアップが保持されます。</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>同じドライバーを後で再インストールするには、もう一度ダウンロードしてください。</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>C:\NVIDIA、C:\AMD、C:\Intel にある、グラフィックスおよびチップセット ドライバーの展開済みセットアップ ファイルです。インストール済みのドライバーはそのまま残ります。</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>ドライバー インストーラーの残りファイル</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>ドライバー</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>これらの手順は Windows を健全に保ちます。空き容量は増えません。</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>プログラムと残りファイル</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>接続されなくなったデバイス</value>
@@ -1577,14 +1589,26 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Windows 自体のクリーンアップを、標準の検証済み選択内容のみで実行します。それ以上のことは行いません。</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>この後は、以前のバージョンの Windows に戻すことはできなくなります。</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>機能更新プログラムの後に残る Windows.old フォルダーです。Windows は約 10 日後に自動で削除します。</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>以前のバージョンの Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows エラー報告</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>配信の最適化ファイル</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>時間がかかる場合があり、システムファイルをその場で修復するため、開始したら完了させるのが最善です。</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>システムファイルをその場で修復します。通常は速く、開始したら完了させるのが最善です。</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>壊れた App Paths のショートカット、Shared DLLs の参照カウント、ActiveX/COM の登録、自動起動項目を削除します。まずバックアップが作成され、まだ機能しているものには触れません。</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>対応するプログラムがすでに存在しない「プログラムと機能」の項目を削除します。まずバックアップが作成されます。</value>

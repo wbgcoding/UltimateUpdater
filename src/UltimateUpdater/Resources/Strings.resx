@@ -1028,7 +1028,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Recycle bin</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>System repair</value>
+    <value>Maintenance and repair (frees no space)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registry</value>
@@ -1175,7 +1175,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Empty the recycle bin</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Off by default, because items stay restorable until the bin is emptied.</value>
+    <value>Empties the recycle bin permanently; by default only items older than {0} days.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Only files older than</value>
@@ -1187,7 +1187,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Run Windows Disk Cleanup</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Opens Windows' own tool; it decides what it removes, including Delivery Optimization files.</value>
+    <value>Runs Windows Disk Cleanup in the background with a fixed, safe choice of its parts, such as old update files and error reports. Nothing opens.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Android SDK packages via sdkmanager. Updates outdated components (platforms, build tools) from the standard location, ANDROID_HOME or PATH.</value>
@@ -1418,9 +1418,6 @@ This cannot be undone.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Orphaned references</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Removes App Paths, Shared DLLs, ActiveX/COM and Autostart entries whose target no longer exists. Off by default; a backup is made automatically before anything is deleted.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Orphaned uninstall entries</value>
   </data>
@@ -1436,8 +1433,23 @@ This cannot be undone.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>The device installs its driver again when it is connected next time, if Windows can find one. Backups of the last five runs are kept.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>To reinstall the same driver later, download it again.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Unpacked setup files of graphics and chipset drivers in C:\NVIDIA, C:\AMD and C:\Intel. The installed drivers stay.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Driver installer leftovers</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Drivers</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>These steps keep Windows healthy. They do not free space.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programs and leftovers</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Devices no longer connected</value>
@@ -1577,14 +1589,26 @@ Continue with admin rights?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Runs Windows' own cleanup with its standard, vetted selection and nothing beyond that.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>After this you can no longer go back to the previous Windows version.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>The Windows.old folder a feature update leaves behind. Windows itself removes it after about 10 days.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Previous Windows version</value>
+  </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows error reports</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Delivery Optimization files</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Can take a long time and repairs system files in place, so it is best left to finish once started.</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repairs system files in place, usually quick, and best left to finish once started.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Removes broken App Paths shortcuts, Shared DLLs reference counts, ActiveX/COM registrations and autostart entries; a backup is made first and nothing still working is touched.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Removes an entry from the Programs and Features list whose program is already gone; a backup is made first.</value>

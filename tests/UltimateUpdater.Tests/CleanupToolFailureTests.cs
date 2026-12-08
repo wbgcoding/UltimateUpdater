@@ -188,6 +188,77 @@ public class CleanupToolFailureTests : IDisposable
     }
 
     [Fact]
+    public async Task A_disk_cleanup_run_reports_what_its_measured_parts_lost()
+    {
+        var folder = Path.Combine(_root, "do-run");
+        Directory.CreateDirectory(folder);
+        File.WriteAllBytes(Path.Combine(folder, "a.bin"), new byte[1000]);
+        File.WriteAllBytes(Path.Combine(folder, "b.bin"), new byte[500]);
+        var script = Script("cleanmgr-del.cmd", $"del \"{Path.Combine(folder, "b.bin")}\"");
+
+        var outcome = await new CleanupService(_logging)
+        {
+            CleanmgrExecutable = script,
+            SagesetProfileWriter = () => true,
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [folder] : [],
+        }.CleanAsync(DiskCleanupTarget(), null, CancellationToken.None);
+
+        Assert.False(outcome.Failed);
+        Assert.Equal(500, outcome.FreedBytes);
+    }
+
+    [Fact]
+    public async Task The_previous_windows_row_runs_profile_4712_with_that_handler_alone_and_reports_what_it_freed()
+    {
+        var folder = Path.Combine(_root, "Windows.old");
+        Directory.CreateDirectory(folder);
+        File.WriteAllBytes(Path.Combine(folder, "a.bin"), new byte[1200]);
+        var args = Path.Combine(_root, "args.txt");
+        var script = Script("cleanmgr-old.cmd", $"echo %* > \"{args}\"\r\ndel \"{Path.Combine(folder, "a.bin")}\"");
+        var written = new List<(int Number, string[] Handlers)>();
+
+        var outcome = await new CleanupService(_logging)
+        {
+            CleanmgrExecutable = script,
+            SagesetProfileWriterFor = (number, handlers) => { written.Add((number, handlers.ToArray())); return true; },
+            WindowsOldFolders = () => [folder],
+            PreviousInstallationOwner = _ => FakeSystemDrive.InstallerOwner,
+        }.CleanAsync(
+            new CleanupTarget("windows-old", "x", "y", CleanupKind.DiskCleanup, false, CleanupRiskLevel.Risky, "x", true)
+            {
+                DiskCleanupHandlers = [CleanupTarget.PreviousInstallationsHandler],
+            },
+            null, CancellationToken.None);
+
+        Assert.False(outcome.Failed);
+        Assert.Equal(1200, outcome.FreedBytes);
+        Assert.Contains("/sagerun:4712", File.ReadAllText(args), StringComparison.Ordinal);
+        var profile = Assert.Single(written);
+        Assert.Equal(4712, profile.Number);
+        Assert.Equal([CleanupTarget.PreviousInstallationsHandler], profile.Handlers);
+    }
+
+    [Fact]
+    public async Task The_allow_list_row_still_runs_profile_4711()
+    {
+        var args = Path.Combine(_root, "args2.txt");
+        var script = Script("cleanmgr-4711.cmd", $"echo %* > \"{args}\"");
+        var written = new List<(int Number, string[] Handlers)>();
+
+        await new CleanupService(_logging)
+        {
+            CleanmgrExecutable = script,
+            SagesetProfileWriterFor = (number, handlers) => { written.Add((number, handlers.ToArray())); return true; },
+            DiskCleanupHandlerPresent = _ => false,
+        }.CleanAsync(DiskCleanupTarget(), null, CancellationToken.None);
+
+        Assert.Contains("/sagerun:4711", File.ReadAllText(args), StringComparison.Ordinal);
+        Assert.Equal(4711, Assert.Single(written).Number);
+        Assert.DoesNotContain(CleanupTarget.PreviousInstallationsHandler, written[0].Handlers, StringComparer.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void The_failure_travels_in_the_worker_result_message()
     {
         var message = new CleanupWorkerMessage { Type = "result", Id = "x", Failed = true, ExitCode = 9 };

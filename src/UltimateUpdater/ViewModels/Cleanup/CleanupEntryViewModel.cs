@@ -71,9 +71,11 @@ public sealed partial class CleanupEntryViewModel : ObservableObject
 
     public CleanupEntryViewModel(
         CleanupEntry model, Action<CleanupEntryViewModel> onToggled, Action<CleanupEntryViewModel>? onPermanentlyExclude = null,
-        CleanupRiskLevel targetRiskLevel = CleanupRiskLevel.Safe, Func<string>? consequenceTextProvider = null)
+        CleanupRiskLevel targetRiskLevel = CleanupRiskLevel.Safe, Func<string>? consequenceTextProvider = null,
+        bool readOnly = false)
     {
         Model = model;
+        IsReadOnly = readOnly;
         _onToggled = onToggled;
         _onPermanentlyExclude = onPermanentlyExclude;
         _consequenceTextProvider = consequenceTextProvider;
@@ -117,8 +119,14 @@ public sealed partial class CleanupEntryViewModel : ObservableObject
     /// <summary>Which drive this row sits on ("C:\ (System)"), set from the scan's per-drive summary; the path's root is the fallback.</summary>
     public string DriveLabel { get; set; }
 
-    /// <summary>A permanent exclusion remembers a path, and a recycled file's <c>$R</c> path is gone once the bin is emptied, so the menu item is hidden for it.</summary>
-    public bool CanPermanentlyExclude => !IsRecycled;
+    /// <summary>A row shown for information only (the measured parts of Disk Cleanup): always included, its box cannot be changed.</summary>
+    public bool IsReadOnly { get; }
+
+    /// <summary>The box can be changed unless the row is read-only.</summary>
+    public bool CanToggle => !IsReadOnly;
+
+    /// <summary>A permanent exclusion remembers a path, and a recycled file's <c>$R</c> path is gone once the bin is emptied, so the menu item is hidden for it. A read-only row cannot be left out at all.</summary>
+    public bool CanPermanentlyExclude => !IsRecycled && !IsReadOnly;
 
     /// <summary>A registry finding has no real size or timestamp, so its row hides both cells.</summary>
     public bool HasDate => Model.NewestWriteTime != DateTimeOffset.MinValue;

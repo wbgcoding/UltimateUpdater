@@ -24,45 +24,40 @@ public class RegistryDeleteVanishedEntryTests : IDisposable
     {
         var keyPath = @"HKCU\" + _relativeRoot + @"\app.exe";
         using (var key = Registry.CurrentUser.CreateSubKey(_relativeRoot + @"\app.exe"))
-            key.SetValue(string.Empty, Broken);
+            key.SetValue("UninstallString", Broken);
 
         RegistryCleanupScanner.BeforeDeleteForTest.Value = () =>
             Registry.CurrentUser.DeleteSubKeyTree(_relativeRoot + @"\app.exe");
 
-        var finding = new RegistryFinding(RegistryCleanupCategory.AppPaths, keyPath, null, "app.exe", Broken);
+        var finding = new RegistryFinding(RegistryCleanupCategory.UninstallEntries, keyPath, null, "app.exe", Broken);
 
         Assert.Equal(0, RegistryCleanupScanner.Delete([finding], new LoggingService()));
     }
 
+    /// <summary>Only whole keys are ever removed: a finding that names a value is refused and the value stays.</summary>
     [Fact]
-    public void A_value_that_vanishes_before_the_delete_is_not_counted()
+    public void A_finding_that_names_a_value_deletes_nothing()
     {
         using (var key = Registry.CurrentUser.OpenSubKey(_relativeRoot, writable: true)!)
             key.SetValue("entry", Broken);
 
-        RegistryCleanupScanner.BeforeDeleteForTest.Value = () =>
-        {
-            using var key = Registry.CurrentUser.OpenSubKey(_relativeRoot, writable: true)!;
-            key.DeleteValue("entry");
-        };
-
-        var finding = new RegistryFinding(
-            RegistryCleanupCategory.Autostart, @"HKCU\" + _relativeRoot, "entry", "entry", Broken);
+        var finding = new RegistryFinding(RegistryCleanupCategory.UninstallEntries, @"HKCU\" + _relativeRoot, "entry", "entry", Broken);
 
         Assert.Equal(0, RegistryCleanupScanner.Delete([finding], new LoggingService()));
+        using var check = Registry.CurrentUser.OpenSubKey(_relativeRoot)!;
+        Assert.Equal(Broken, check.GetValue("entry"));
     }
 
     [Fact]
     public void An_entry_that_is_still_there_is_deleted_and_counted()
     {
-        using (var key = Registry.CurrentUser.OpenSubKey(_relativeRoot, writable: true)!)
-            key.SetValue("entry", Broken);
+        var keyPath = @"HKCU\" + _relativeRoot + @"\app.exe";
+        using (var key = Registry.CurrentUser.CreateSubKey(_relativeRoot + @"\app.exe"))
+            key.SetValue("UninstallString", Broken);
 
-        var finding = new RegistryFinding(
-            RegistryCleanupCategory.Autostart, @"HKCU\" + _relativeRoot, "entry", "entry", Broken);
+        var finding = new RegistryFinding(RegistryCleanupCategory.UninstallEntries, keyPath, null, "app.exe", Broken);
 
         Assert.Equal(1, RegistryCleanupScanner.Delete([finding], new LoggingService()));
-        using var check = Registry.CurrentUser.OpenSubKey(_relativeRoot)!;
-        Assert.Null(check.GetValue("entry"));
+        Assert.False(RegistryCleanupScanner.KeyExists(keyPath));
     }
 }

@@ -1028,7 +1028,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Coș de reciclare</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Reparație de sistem</value>
+    <value>Întreținere și reparare (nu eliberează spațiu)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registru</value>
@@ -1175,7 +1175,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Golește coșul de reciclare</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Dezactivat implicit, deoarece elementele rămân restaurabile până când coșul este golit.</value>
+    <value>Golește definitiv coșul de reciclare; implicit doar elementele mai vechi de {0} zile.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Doar fișiere mai vechi de</value>
@@ -1187,7 +1187,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Rulează Curățarea de disc Windows</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Deschide propriul instrument al Windows; el decide ce elimină, inclusiv fișierele Delivery Optimization.</value>
+    <value>Rulează Curățarea de disc Windows în fundal, cu o alegere fixă și sigură a componentelor sale, cum ar fi fișierele de actualizare vechi și rapoartele de erori. Nu se deschide nimic.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Pachete Android SDK prin sdkmanager. Actualizează componentele învechite (platforme, instrumente de build) din locația standard, ANDROID_HOME sau PATH.</value>
@@ -1418,9 +1418,6 @@ Această acțiune nu poate fi anulată.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Referințe orfane</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Elimină intrările App Paths, Shared DLLs, ActiveX/COM și de pornire automată a căror țintă nu mai există. Dezactivat implicit; se face automat un backup înainte de a șterge ceva.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Intrări de dezinstalare orfane</value>
   </data>
@@ -1436,8 +1433,23 @@ Această acțiune nu poate fi anulată.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Dispozitivul își va instala din nou driverul data viitoare când este conectat, dacă Windows găsește unul. Copiile de rezervă ale ultimelor cinci rulări sunt păstrate.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Pentru a reinstala mai târziu același driver, descarcă-l din nou.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Fișiere de instalare dezarhivate ale driverelor grafice și de chipset din C:\NVIDIA, C:\AMD și C:\Intel. Driverele instalate rămân.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Resturi ale instalărilor de drivere</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Drivere</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Acești pași mențin Windows sănătos. Nu eliberează spațiu.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programe și resturi</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Dispozitive care nu mai sunt conectate</value>
@@ -1577,14 +1589,26 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Rulează propria curățare a Windows cu selecția sa standard, verificată, și nimic în plus.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>După aceasta nu te vei mai putea întoarce la versiunea anterioară de Windows.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>Folderul Windows.old pe care îl lasă o actualizare de funcționalități. Windows îl elimină singur după aproximativ 10 zile.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Versiunea anterioară de Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Rapoarte de eroare Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Fișiere Optimizare livrare</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Poate dura mult și repară fișierele de sistem pe loc, așa că este bine să lăsați procesul să se termine odată pornit.</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repară fișierele de sistem pe loc, de obicei rapid, și este bine să lăsați procesul să se termine odată pornit.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Elimină comenzile rapide App Paths defecte, numărătorile de referință Shared DLLs, înregistrările ActiveX/COM și intrările de pornire automată; se face mai întâi un backup și nimic care încă funcționează nu este atins.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Elimină o intrare din lista Programe și caracteristici al cărei program a dispărut deja; se face mai întâi un backup.</value>

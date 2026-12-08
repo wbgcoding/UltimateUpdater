@@ -1028,7 +1028,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Papierkorb</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Systemreparatur</value>
+    <value>Wartung und Reparatur (schafft keinen Platz)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registry</value>
@@ -1175,7 +1175,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Papierkorb leeren</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Standardmäßig aus, denn bis zum Leeren bleibt alles wiederherstellbar.</value>
+    <value>Leert den Papierkorb endgültig; standardmäßig nur Dinge, die älter als {0} Tage sind.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Nur Dateien älter als</value>
@@ -1187,7 +1187,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Windows-Datenträgerbereinigung ausführen</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Öffnet das Windows-eigene Tool; es entscheidet selbst, was es entfernt, auch die Dateien der Übermittlungsoptimierung.</value>
+    <value>Startet die Windows-Datenträgerbereinigung im Hintergrund mit einer festen, sicheren Auswahl ihrer Teile, etwa alter Update-Dateien und Fehlerberichte. Es öffnet sich nichts.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Android-SDK-Pakete über sdkmanager. Aktualisiert veraltete Komponenten (Plattformen, Build-Tools) vom Standardort, aus ANDROID_HOME oder PATH.</value>
@@ -1418,9 +1418,6 @@ Das kann nicht rückgängig gemacht werden.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Verwaiste Verweise</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Entfernt App-Paths-, Shared-DLLs-, ActiveX/COM- und Autostart-Einträge, deren Ziel nicht mehr existiert. Standardmäßig aus; vor jeder Löschung wird automatisch eine Sicherung angelegt.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Verwaiste Deinstallationseinträge</value>
   </data>
@@ -1436,8 +1433,23 @@ Das kann nicht rückgängig gemacht werden.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Wird das Gerät wieder angeschlossen, installiert Windows den Treiber neu, sofern es einen findet. Die Sicherungen der letzten fünf Läufe bleiben erhalten.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Um denselben Treiber später neu zu installieren, lädst du ihn erneut herunter.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Entpackte Setup-Dateien von Grafik- und Chipsatztreibern in C:\NVIDIA, C:\AMD und C:\Intel. Die installierten Treiber bleiben.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Reste von Treiber-Installationen</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Treiber</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Diese Schritte halten Windows gesund. Platz schaffen sie nicht.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programme und Reste</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Geräte, die nicht mehr angeschlossen sind</value>
@@ -1577,14 +1589,26 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Führt Windows' eigene Bereinigung mit ihrer üblichen, geprüften Auswahl aus, mehr nicht.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Danach kannst du nicht mehr zur vorherigen Windows-Version zurückkehren.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>Der Ordner Windows.old, den ein Funktionsupdate zurücklässt. Windows entfernt ihn selbst nach etwa 10 Tagen.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Vorherige Windows-Version</value>
+  </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows-Fehlerberichte</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Dateien der Übermittlungsoptimierung</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Kann lange dauern und repariert Systemdateien direkt; einmal gestartet besser durchlaufen lassen.</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repariert Systemdateien direkt, meist schnell, einmal gestartet besser durchlaufen lassen.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Entfernt defekte App-Paths-Verknüpfungen, Shared-DLLs-Referenzzähler, ActiveX/COM-Registrierungen und Autostart-Einträge; vorher wird gesichert, funktionierende Einträge bleiben unberührt.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Entfernt Einträge unter Programme und Features, deren Programm bereits fehlt; vorher wird gesichert.</value>

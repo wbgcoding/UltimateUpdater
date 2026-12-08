@@ -178,11 +178,84 @@ public class CleanupSafetyTests
         Assert.False(CleanupSafety.IsDeletableFile(explorer, Path.Combine(explorer, "Something else.dat")));
     }
 
+    /// <summary>
+    /// The driver installer folders in the system drive root: only a child of NVIDIA, AMD or Intel in the
+    /// known installer layout is accepted. The vendor folder itself, its other children, anything deeper,
+    /// a folder without the layout's files and a link at any level are refused.
+    /// </summary>
+    [Fact]
+    public void Driver_installer_leftover_accepts_only_the_known_layouts()
+    {
+        using var drive = new FakeSystemDrive();
+
+        var accepted = new[]
+        {
+            drive.Folder(@"NVIDIA\DisplayDriver"),
+            drive.Folder(@"NVIDIA\NVIDIA-552.44", "setup.exe", "ListDevices.txt"),
+            drive.Folder(@"NVIDIA\NVIDIA-cfg", "setup.exe", "setup.cfg"),
+            drive.Folder(@"AMD\Radeon-Software-24.1", "Setup.exe"),
+            drive.Folder(@"AMD\AMD-Software-Adrenalin", @"Bin64\ATISetup.exe"),
+            drive.Folder(@"AMD\WU-1234", "AMDInstallManager.exe"),
+            drive.Folder(@"AMD\Chipset_Software", "Setup.exe"),
+            drive.Folder(@"AMD\Packages", "Setup.exe"),
+            drive.Folder(@"Intel\gfx_win_101", "igxpin.exe"),
+            drive.Folder(@"Intel\Intel_Arc_Graphics_31", "Installer.exe"),
+        };
+        foreach (var path in accepted)
+            Assert.True(CleanupSafety.IsDriverInstallerLeftover(path), path);
+
+        // A trailing separator and other casing name the same folder.
+        Assert.True(CleanupSafety.IsDriverInstallerLeftover(accepted[0] + @"\"));
+        Assert.True(CleanupSafety.IsDriverInstallerLeftover(accepted[0].ToUpperInvariant()));
+
+        var refused = new[]
+        {
+            Path.Combine(drive.Root, "NVIDIA"),
+            Path.Combine(drive.Root, "AMD"),
+            Path.Combine(drive.Root, "Intel"),
+            drive.Root,
+            drive.Folder(@"NVIDIA\Shared", "setup.exe", "ListDevices.txt"),
+            drive.Folder(@"Intel\Logs", "Installer.exe"),
+            drive.Folder(@"AMD\Other"),
+            drive.Folder(@"AMD\Radeon-Planted", "readme.txt"),
+            drive.Folder(@"AMD\WU-empty"),
+            drive.Folder(@"NVIDIA\NVIDIA-nolayout", "readme.txt"),
+            drive.Folder(@"NVIDIA\NVIDIA-setuponly", "setup.exe"),
+            drive.Folder(@"Intel\gfx_nolayout", "driver.inf"),
+            drive.Folder(@"Intel\Intel_Other", "Installer.exe"),
+            drive.Folder(@"Other\DisplayDriver"),
+            drive.Folder(@"NVIDIA\DisplayDriver\552.44"),
+            Path.Combine(drive.Root, "NVIDIA", "MissingFolder"),
+            @"NVIDIA\DisplayDriver",
+            string.Empty,
+        };
+        foreach (var path in refused)
+            Assert.False(CleanupSafety.IsDriverInstallerLeftover(path), path);
+
+        // A junction at the child, and a junction in place of the vendor folder, lead out of the root.
+        File.WriteAllText(Path.Combine(drive.Outside, "setup.exe"), "x");
+        File.WriteAllText(Path.Combine(drive.Outside, "igxpin.exe"), "x");
+        Directory.CreateDirectory(Path.Combine(drive.Outside, "gfx_inside"));
+        File.WriteAllText(Path.Combine(drive.Outside, "gfx_inside", "igxpin.exe"), "x");
+        var childLink = drive.Junction(@"AMD\Radeon-Link", drive.Outside);
+        Assert.False(CleanupSafety.IsDriverInstallerLeftover(childLink));
+        Directory.Delete(Path.Combine(drive.Root, "Intel"), recursive: true);
+        var vendorLink = drive.Junction("Intel", drive.Outside);
+        Assert.False(CleanupSafety.IsDriverInstallerLeftover(Path.Combine(vendorLink, "gfx_inside")));
+    }
+
     [Fact]
     public void Every_catalogue_directory_passes_the_guard_or_does_not_exist()
     {
         foreach (var target in CleanupCatalog.Build())
         {
+            // The driver installer row is gated by IsDriverInstallerLeftover, not by the temp or cache rule.
+            if (target.DriverInstallerFolders)
+            {
+                Assert.All(target.Directories, d => Assert.True(CleanupSafety.IsDriverInstallerLeftover(d), d));
+                continue;
+            }
+
             foreach (var directory in target.Directories)
             {
                 // The catalogue is hard-coded, so anything it lists that DOES exist must be acceptable,
@@ -205,7 +278,7 @@ public class CleanupSafetyTests
     [Fact]
     public void Only_the_targets_someone_might_still_want_start_switched_off()
     {
-        // The 2 registry-cleanup rows join this list too: a registry writer earns no
+        // The registry-cleanup row joins this list too: a registry writer earns no
         // default trust the way an obviously-safe temp folder does. So does the app-cache
         // sweep, broader and less individually reviewed than the rest of this table.
         string[] offByDefault =
@@ -216,7 +289,7 @@ public class CleanupSafetyTests
             // The component store cleanup belongs to the Thorough profile only (the Standard profile has no
             // component store in the normal safe preset), so it starts off like the repair rows.
             "component-cleanup",
-            "registry-orphaned-references", "registry-orphaned-uninstall",
+            "registry-orphaned-uninstall",
             "driver-cleanup",
             "old-python-versions",
             "app-cache-sweep",
@@ -224,6 +297,8 @@ public class CleanupSafetyTests
             // ResetBase removes the ability to uninstall an installed Windows update, the most
             // consequential single row in the whole catalogue; it must be a deliberate opt-in.
             "component-resetbase",
+            // Removing the previous Windows version ends the way back to it: red, never part of a default run.
+            "windows-old",
         ];
 
         var targets = CleanupCatalog.Build();
@@ -655,7 +730,7 @@ public class CleanupSafetyTests
     [Fact]
     public void Every_catalogued_directory_passes_the_safety_gate()
     {
-        foreach (var target in CleanupCatalog.Build())
+        foreach (var target in CleanupCatalog.Build().Where(t => !t.DriverInstallerFolders))
         {
             // A folder this machine simply does not have is refused for that reason alone, which says
             // nothing about the catalogue entry. Same "Default User"/"All Users" exception as the sibling
@@ -783,6 +858,7 @@ public class CleanupAdversarialAuditTests : IDisposable
         var targets = CleanupWorker.ResolveElevatedTargets(
         [
             "not-a-real-catalogue-id",
+            "registry-orphaned-references",
             @"C:\Windows\System32",
             @"C:\Users\someone\Documents\report.docx",
             "windows-temp",

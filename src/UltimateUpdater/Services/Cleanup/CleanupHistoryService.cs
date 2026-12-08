@@ -70,6 +70,12 @@ public sealed class CleanupHistoryEntry
 /// </summary>
 public sealed class CleanupHistoryService
 {
+    /// <summary>Title keys of catalogue rows that no longer exist. Older history files still name them
+    /// (<see cref="CleanupHistoryArea.TitleKey"/>), so the texts stay in the resource files and such a
+    /// record keeps rendering in the user's language. "CleanupRegistryOrphans" was the merged registry row
+    /// for App Paths, Shared DLLs, ActiveX/COM and Run entries.</summary>
+    internal static readonly IReadOnlyList<string> CleanupHistoryLegacyTitles = ["CleanupRegistryOrphans"];
+
     /// <summary>Enough to cover months of ordinary use without the file ever needing attention.</summary>
     private const int MaxEntries = 50;
 

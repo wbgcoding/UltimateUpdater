@@ -507,24 +507,24 @@ public class RegistryBackupServiceTests
     /// </summary>
     [Trait("Layer", "Integration")]
     [Fact]
-    public void Delete_skips_an_App_Paths_entry_that_was_repaired_since_the_scan()
+    public void Delete_skips_an_uninstall_entry_that_was_repaired_since_the_scan()
     {
         const string name = "wu-test-repaired.exe";
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        var keyPath = $@"HKCU\{appPathsRoot}\{name}";
+        const string uninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+        var keyPath = $@"HKCU\{uninstallRoot}\{name}";
 
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{name}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-anymore.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{name}"))
+            key!.SetValue("UninstallString", @"C:\this-path-does-not-exist-anymore.exe");
 
         try
         {
             // The finding as the SCAN would have recorded it, broken at the time.
             var finding = new RegistryFinding(
-                RegistryCleanupCategory.AppPaths, keyPath, null, name, @"C:\this-path-does-not-exist-anymore.exe");
+                RegistryCleanupCategory.UninstallEntries, keyPath, null, name, @"C:\this-path-does-not-exist-anymore.exe");
 
             // The entry gets fixed before the delete actually runs.
-            using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey($@"{appPathsRoot}\{name}", writable: true))
-                key!.SetValue(string.Empty, Environment.GetFolderPath(Environment.SpecialFolder.System) + @"\notepad.exe");
+            using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey($@"{uninstallRoot}\{name}", writable: true))
+                key!.SetValue("UninstallString", Environment.GetFolderPath(Environment.SpecialFolder.System) + @"\notepad.exe");
 
             var deleted = RegistryCleanupScanner.Delete([finding], new LoggingService());
 
@@ -533,25 +533,25 @@ public class RegistryBackupServiceTests
         }
         finally
         {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{name}", throwOnMissingSubKey: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{name}", throwOnMissingSubKey: false);
         }
     }
 
     [Trait("Layer", "Integration")]
     [Fact]
-    public void Delete_removes_an_App_Paths_entry_that_is_still_broken()
+    public void Delete_removes_an_uninstall_entry_that_is_still_broken()
     {
         const string name = "wu-test-stillbroken.exe";
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        var keyPath = $@"HKCU\{appPathsRoot}\{name}";
+        const string uninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+        var keyPath = $@"HKCU\{uninstallRoot}\{name}";
 
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{name}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-either.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{name}"))
+            key!.SetValue("UninstallString", @"C:\this-path-does-not-exist-either.exe");
 
         try
         {
             var finding = new RegistryFinding(
-                RegistryCleanupCategory.AppPaths, keyPath, null, name, @"C:\this-path-does-not-exist-either.exe");
+                RegistryCleanupCategory.UninstallEntries, keyPath, null, name, @"C:\this-path-does-not-exist-either.exe");
 
             var deleted = RegistryCleanupScanner.Delete([finding], new LoggingService());
 
@@ -560,7 +560,7 @@ public class RegistryBackupServiceTests
         }
         finally
         {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{name}", throwOnMissingSubKey: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{name}", throwOnMissingSubKey: false);
         }
     }
 
@@ -569,16 +569,16 @@ public class RegistryBackupServiceTests
     public void Delete_with_a_cancelled_token_deletes_nothing_and_does_not_throw()
     {
         const string name = "wu-test-cancelled.exe";
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        var keyPath = $@"HKCU\{appPathsRoot}\{name}";
+        const string uninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+        var keyPath = $@"HKCU\{uninstallRoot}\{name}";
 
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{name}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-cancelled.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{name}"))
+            key!.SetValue("UninstallString", @"C:\this-path-does-not-exist-cancelled.exe");
 
         try
         {
             var finding = new RegistryFinding(
-                RegistryCleanupCategory.AppPaths, keyPath, null, name, @"C:\this-path-does-not-exist-cancelled.exe");
+                RegistryCleanupCategory.UninstallEntries, keyPath, null, name, @"C:\this-path-does-not-exist-cancelled.exe");
             using var cts = new CancellationTokenSource();
             cts.Cancel();
 
@@ -589,7 +589,7 @@ public class RegistryBackupServiceTests
         }
         finally
         {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{name}", throwOnMissingSubKey: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{name}", throwOnMissingSubKey: false);
         }
     }
 }
@@ -597,7 +597,7 @@ public class RegistryBackupServiceTests
 /// <summary>
 /// The MSI-specific half of <see cref="RegistryCleanupScanner.TryJudgeUninstallEntryBroken"/> (item 8.3):
 /// an entry whose UninstallString is a MsiExec command is judged by whether its product code is still
-/// registered, not by file existence. Uses the same real-HKCU-test-key pattern as the App Paths tests above
+/// registered, not by file existence. Uses the same real-HKCU-test-key pattern as the uninstall-entry tests above
 ///, the product-code judgment reads the actual registry, there is no fake registry seam for it.
 /// </summary>
 public class RegistryCleanupScannerMsiEntryTests
@@ -881,48 +881,39 @@ public class RegistryCleanupInstallLocationTests
 }
 
 /// <summary>
-/// <see cref="RegistryCleanupScanner.IsUnderRoots"/> is the one check standing between a finding
-/// and CleanupService actually deleting it. A finding whose KeyPath equals the bare root, with no
-/// ValueName, means "delete this whole root key" - legitimate ONLY for the two categories whose real
-/// findings ARE values living directly inside the root (SharedDlls, Autostart); for every other category a
-/// real finding is always a genuine subkey, and the equals branch must not validate one. This fix: the
-/// equals branch itself now also requires a genuine, non-empty ValueName even for those two categories,
-/// closing the one shape that check used to wave through on the key path alone.
+/// <see cref="RegistryCleanupScanner.IsUnderRoots"/> accepts only a whole SUBKEY below an Uninstall root:
+/// the root itself ("delete this whole key") and any finding that names a value are refused, and a number
+/// of a removed category has no roots at all.
 /// </summary>
 public class RegistryCleanupScannerIsUnderRootsTests
 {
-    private const string SomeValueName = "some-value";
-
     [Theory]
-    [InlineData(RegistryCleanupCategory.AppPaths, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\notepad.exe", null, true)]
-    [InlineData(RegistryCleanupCategory.AppPaths, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths", null, false)]
-    [InlineData(RegistryCleanupCategory.ActiveXCom, @"HKLM\SOFTWARE\Classes\CLSID\{00000000-0000-0000-0000-000000000000}", null, true)]
-    [InlineData(RegistryCleanupCategory.ActiveXCom, @"HKLM\SOFTWARE\Classes\CLSID", null, false)]
-    [InlineData(RegistryCleanupCategory.UninstallEntries, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\SomeApp", null, true)]
-    [InlineData(RegistryCleanupCategory.UninstallEntries, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall", null, false)]
-    [InlineData(RegistryCleanupCategory.SharedDlls, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs", SomeValueName, true)]
-    [InlineData(RegistryCleanupCategory.Autostart, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", SomeValueName, true)]
-    // The "delete the whole key" shape (root key path, no value name) must never validate, not
-    // even for the two categories whose ordinary findings ARE the root key plus a value name.
-    [InlineData(RegistryCleanupCategory.SharedDlls, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs", null, false)]
-    [InlineData(RegistryCleanupCategory.SharedDlls, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs", "", false)]
-    [InlineData(RegistryCleanupCategory.Autostart, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", null, false)]
-    [InlineData(RegistryCleanupCategory.Autostart, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "", false)]
-    [InlineData(RegistryCleanupCategory.AppPaths, "", null, false)]
-    [InlineData(RegistryCleanupCategory.AppPaths, @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App PathsButNotReally\x", null, false)]
-    public void IsUnderRoots_requires_a_real_child_key_except_where_the_root_itself_is_a_value_holder(
-        RegistryCleanupCategory category, string keyPath, string? valueName, bool expected) =>
-        Assert.Equal(expected, RegistryCleanupScanner.IsUnderRoots(category, keyPath, valueName));
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\SomeApp", null, true)]
+    [InlineData(@"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\SomeApp", null, true)]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall", null, false)]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall", "", false)]
+    // A finding that names a value is never a whole-key finding.
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\SomeApp", "DisplayName", false)]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall", "some-value", false)]
+    [InlineData("", null, false)]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\UninstallButNotReally\x", null, false)]
+    // The keys of the removed categories are not roots any more.
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\notepad.exe", null, false)]
+    [InlineData(@"HKLM\SOFTWARE\Classes\CLSID\{00000000-0000-0000-0000-000000000000}", null, false)]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run", "some-value", false)]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs", "some-value", false)]
+    public void IsUnderRoots_requires_a_real_child_key_of_an_uninstall_root(string keyPath, string? valueName, bool expected) =>
+        Assert.Equal(expected, RegistryCleanupScanner.IsUnderRoots(RegistryCleanupCategory.UninstallEntries, keyPath, valueName));
 
     [Fact]
     public void Undeletable_findings_are_logged_as_one_summary_line_with_a_short_sample()
     {
-        var one = RegistryCleanupScanner.NotOfferedSummary(RegistryCleanupCategory.AppPaths, [@"HKLM\A"]);
+        var one = RegistryCleanupScanner.NotOfferedSummary(RegistryCleanupCategory.UninstallEntries, [@"HKLM\A"]);
         Assert.Contains("1 entry cannot be deleted", one);
         Assert.Contains(@"is not offered: HKLM\A.", one);
 
         var five = RegistryCleanupScanner.NotOfferedSummary(
-            RegistryCleanupCategory.AppPaths, [@"HKLM\A", @"HKLM\B", @"HKLM\C", @"HKLM\D", @"HKLM\E"]);
+            RegistryCleanupCategory.UninstallEntries, [@"HKLM\A", @"HKLM\B", @"HKLM\C", @"HKLM\D", @"HKLM\E"]);
         Assert.Contains("5 entries cannot be deleted", five);
         Assert.Contains(@"are not offered: HKLM\A, HKLM\B, HKLM\C and 2 more.", five);
         Assert.DoesNotContain(@"HKLM\D", five);

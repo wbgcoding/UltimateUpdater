@@ -231,6 +231,7 @@
             <CheckBox Grid.Row="0" Grid.Column="0" Style="{StaticResource CleanupCandidateCheckBox}"
                       Visibility="{Binding IsCheckboxVisible, Converter={StaticResource BoolToHiddenVisibility}}"
                       IsChecked="{Binding IsSelected}"
+                      IsEnabled="{Binding CanToggle, Mode=OneWay}"
                       AutomationProperties.Name="{Binding DisplayName}"/>
 
             <Border Grid.Row="0" Grid.Column="0" Width="6" Height="6" CornerRadius="3"

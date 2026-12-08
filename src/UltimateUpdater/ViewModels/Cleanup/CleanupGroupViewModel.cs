@@ -99,6 +99,11 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     /// <summary>The one group whose rows report a count rather than bytes: every member is a <see cref="CleanupKind.RegistryCleanup"/> target.</summary>
     public bool IsRegistryGroup => Key == CleanupGroupKey.Registry;
 
+    /// <summary>The maintenance and repair section frees no space, so its header says so under the title instead of a size.</summary>
+    public bool ShowsNoSpaceHint => Key == CleanupGroupKey.SystemRepair;
+
+    public string NoSpaceHintText => LocalizationService.Instance["CleanupGroupNoSpaceHint"];
+
     /// <summary>The registry group header's inline note: there is no switch for the backup, only a sentence saying where it goes. Read live from <see cref="Models.Settings.RegistryCleanupSettings"/>, since another window may change it.</summary>
     public string RegistryBackupNoteText => _registrySettings is { } settings
         ? string.Format(LocalizationService.Instance["CleanupRegistryBackupNote"],
@@ -146,7 +151,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
 
     public string FreedText => $"+{ByteSize.Format(FreedBytes)}";
 
-    /// <summary>Members eligible for a group-wide toggle; scopes the header checkbox's tri-state and toggle. A drive optimisation row is swept in only by ticking its own row.</summary>
+    /// <summary>Members eligible for a group-wide toggle; scopes the header checkbox's tri-state and toggle. A drive optimisation row and a Risky row (red) are swept in only by ticking their own row.</summary>
     private int VisibleCount => Items.Count(i => IsEligibleForGroupToggle(i) && i.IsVisibleUnderFilter);
 
     /// <summary>Counted over the same eligible rows as <see cref="VisibleCount"/>, or the header would read "8 of 6".</summary>
@@ -168,7 +173,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     public string SelectedRiskHint => CleanupItemViewModel.SelectedRiskHint(SelectedRiskLevel);
 
     private static bool IsEligibleForGroupToggle(CleanupItemViewModel item) =>
-        item.Target.Kind != CleanupKind.Defragmentation;
+        item.Target.Kind != CleanupKind.Defragmentation && item.Target.RiskLevel != CleanupRiskLevel.Risky;
 
     /// <summary>Tri-state for the header checkbox, bound one-way; the toggle is <see cref="ToggleSelectionCommand"/>.</summary>
     public bool? IsSelected => SelectedCount switch
@@ -178,7 +183,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         _ => null,
     };
 
-    /// <summary>Ticks every eligible row when fewer than all are selected, clears them when all are, so one click always resolves to a definite state. A drive optimisation row is left as it was.</summary>
+    /// <summary>Ticks every eligible row when fewer than all are selected, clears them when all are, so one click always resolves to a definite state. A drive optimisation row and a Risky row are left as they were.</summary>
     [RelayCommand]
     private void ToggleSelection()
     {
@@ -223,6 +228,10 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
             case nameof(CleanupItemViewModel.IsWaiting):
                 OnPropertyChanged(nameof(IsEmpty));
                 break;
+            case nameof(CleanupItemViewModel.HasUnknownSize):
+                OnPropertyChanged(nameof(ShowsSize));
+                OnPropertyChanged(nameof(IsEmpty));
+                break;
             case nameof(CleanupItemViewModel.FreedBytes):
                 OnPropertyChanged(nameof(FreedBytes));
                 OnPropertyChanged(nameof(FreedText));
@@ -251,5 +260,6 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         OnPropertyChanged(nameof(ChosenSizeText));
         OnPropertyChanged(nameof(FreedText));
         OnPropertyChanged(nameof(RegistryBackupNoteText));
+        OnPropertyChanged(nameof(NoSpaceHintText));
     }
 }

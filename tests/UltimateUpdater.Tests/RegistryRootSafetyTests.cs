@@ -116,10 +116,10 @@ public class RegistryRootSafetyTests : IDisposable
     [Fact]
     public void Findings_outside_every_exported_root_are_dropped_and_the_rest_kept()
     {
-        var inside = new RegistryFinding(RegistryCleanupCategory.AppPaths, @"HKCU\Software\A\sub", null, "a", "x");
-        var onRoot = new RegistryFinding(RegistryCleanupCategory.Autostart, @"HKCU\Software\A", "v", "v", "x");
-        var outside = new RegistryFinding(RegistryCleanupCategory.AppPaths, @"HKCU\Software\B\sub", null, "b", "x");
-        var lookalike = new RegistryFinding(RegistryCleanupCategory.AppPaths, @"HKCU\Software\AB\sub", null, "c", "x");
+        var inside = new RegistryFinding(RegistryCleanupCategory.UninstallEntries, @"HKCU\Software\A\sub", null, "a", "x");
+        var onRoot = new RegistryFinding(RegistryCleanupCategory.UninstallEntries, @"HKCU\Software\A", null, "v", "x");
+        var outside = new RegistryFinding(RegistryCleanupCategory.UninstallEntries, @"HKCU\Software\B\sub", null, "b", "x");
+        var lookalike = new RegistryFinding(RegistryCleanupCategory.UninstallEntries, @"HKCU\Software\AB\sub", null, "c", "x");
 
         var (kept, dropped) = CleanupService.SplitByExportedRoots(
             [inside, onRoot, outside, lookalike], [@"hkcu\software\a"]);

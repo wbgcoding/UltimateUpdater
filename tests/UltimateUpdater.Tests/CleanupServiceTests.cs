@@ -359,12 +359,12 @@ public class CleanupServiceTests : IDisposable
         "test-registry-target", "x", "y", CleanupKind.RegistryCleanup, DefaultEnabled: false,
         RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "x", NeedsElevation: true)
     {
-        RegistryCategories = [RegistryCleanupCategory.AppPaths],
+        RegistryCategories = [RegistryCleanupCategory.UninstallEntries],
     };
 
     /// <summary>
     /// A target with nothing to clean must return instantly without ever touching the registry, even
-    /// with a real broken App Paths entry present that a live scan of this exact category WOULD find,
+    /// with a real broken uninstall entry present that a live scan of this exact category WOULD find,
     /// proving CleanAsync never falls back to scanning for itself.
     /// </summary>
     [Trait("Layer", "Integration")]
@@ -372,11 +372,11 @@ public class CleanupServiceTests : IDisposable
     public async Task CleanAsync_with_no_registry_findings_touches_nothing_even_if_a_live_scan_would_find_something()
     {
         const string name = "wu-test-punkt9-untouched.exe";
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        var keyPath = $@"HKCU\{appPathsRoot}\{name}";
+        const string uninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+        var keyPath = $@"HKCU\{uninstallRoot}\{name}";
 
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{name}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-punkt9.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{name}"))
+            key!.SetValue("UninstallString", @"C:\this-path-does-not-exist-punkt9.exe");
 
         try
         {
@@ -393,7 +393,7 @@ public class CleanupServiceTests : IDisposable
         }
         finally
         {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{name}", throwOnMissingSubKey: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{name}", throwOnMissingSubKey: false);
         }
     }
 
@@ -407,19 +407,19 @@ public class CleanupServiceTests : IDisposable
     {
         const string givenName = "wu-test-punkt9-given.exe";
         const string otherName = "wu-test-punkt9-other.exe";
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        var givenKeyPath = $@"HKCU\{appPathsRoot}\{givenName}";
-        var otherKeyPath = $@"HKCU\{appPathsRoot}\{otherName}";
+        const string uninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+        var givenKeyPath = $@"HKCU\{uninstallRoot}\{givenName}";
+        var otherKeyPath = $@"HKCU\{uninstallRoot}\{otherName}";
 
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{givenName}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-punkt9-a.exe");
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{otherName}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-punkt9-b.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{givenName}"))
+            key!.SetValue("UninstallString", @"C:\this-path-does-not-exist-punkt9-a.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{otherName}"))
+            key!.SetValue("UninstallString", @"C:\this-path-does-not-exist-punkt9-b.exe");
 
         try
         {
             var given = new RegistryFinding(
-                RegistryCleanupCategory.AppPaths, givenKeyPath, null, givenName, @"C:\this-path-does-not-exist-punkt9-a.exe");
+                RegistryCleanupCategory.UninstallEntries, givenKeyPath, null, givenName, @"C:\this-path-does-not-exist-punkt9-a.exe");
 
             var service = new CleanupService(_logging);
             var outcome = await service.CleanAsync(
@@ -435,41 +435,43 @@ public class CleanupServiceTests : IDisposable
         }
         finally
         {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{givenName}", throwOnMissingSubKey: false);
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{otherName}", throwOnMissingSubKey: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{givenName}", throwOnMissingSubKey: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{otherName}", throwOnMissingSubKey: false);
         }
     }
 
     /// <summary>
     /// The elevated worker loops over every selected target and hands each one the SAME flat finding list,
     /// while the backup only ever covers the roots of the target being cleaned right now. Cleaning one
-    /// category must therefore never touch a finding that belongs to another one, it would be gone before
+    /// target must therefore never touch a finding that belongs to another category, it would be gone before
     /// its own target had a chance to back it up, and which of the two lost is decided by catalogue order.
     /// </summary>
     [Trait("Layer", "Integration")]
     [Fact]
     public async Task CleanAsync_never_deletes_a_registry_finding_belonging_to_another_category()
     {
+        // A finding of a category the target does not cover (here a number of a removed one).
+        var removedCategory = (RegistryCleanupCategory)2;
         var ownName = "wu-test-scope-own-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        var ownKeyPath = $@"HKCU\{appPathsRoot}\{ownName}";
+        const string uninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+        var ownKeyPath = $@"HKCU\{uninstallRoot}\{ownName}";
 
         var clsid = $"{{{Guid.NewGuid()}}}";
         var clsidSubPath = $@"SOFTWARE\Classes\CLSID\{clsid}";
         var clsidKeyPath = $@"HKCU\{clsidSubPath}";
         const string brokenServer = @"C:\this-dll-does-not-exist-scope.dll";
 
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{ownName}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-scope.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{ownName}"))
+            key!.SetValue("UninstallString", @"C:\this-path-does-not-exist-scope.exe");
         using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{clsidSubPath}\InprocServer32"))
-            key!.SetValue(string.Empty, brokenServer);
+            key!.SetValue("UninstallString", brokenServer);
 
         try
         {
             var own = new RegistryFinding(
-                RegistryCleanupCategory.AppPaths, ownKeyPath, null, ownName, @"C:\this-path-does-not-exist-scope.exe");
+                RegistryCleanupCategory.UninstallEntries, ownKeyPath, null, ownName, @"C:\this-path-does-not-exist-scope.exe");
             var foreign = new RegistryFinding(
-                RegistryCleanupCategory.ActiveXCom, clsidKeyPath, null, clsid, brokenServer);
+                removedCategory, clsidKeyPath, null, clsid, brokenServer);
 
             var service = new CleanupService(_logging);
             var outcome = await service.CleanAsync(
@@ -488,101 +490,44 @@ public class CleanupServiceTests : IDisposable
         }
         finally
         {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{ownName}", throwOnMissingSubKey: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{ownName}", throwOnMissingSubKey: false);
             Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(clsidSubPath, throwOnMissingSubKey: false);
         }
     }
 
     /// <summary>
-    /// "orphaned references" merges 4 real scanners (App Paths, Shared DLLs, ActiveX/COM,
-    /// Autostart) into one catalogue row and one settings id. Plants a real broken entry in two of the
-    /// four (App Paths and Autostart, both writable under HKCU without admin; Shared DLLs lives under HKLM
-    /// and is exercised the same way it always was, unchanged by this merge) and scans the REAL catalogue
-    /// entry end to end, proving a single scan of the merged row genuinely aggregates more than one
-    /// underlying category rather than only ever reporting whichever came first.
+    /// A real scan of the one catalogue row finds a planted broken uninstall entry (HKCU, writable without
+    /// admin) end to end and carries the actual finding (not just a count) back, so the caller has
+    /// something to hand to CleanAsync later; it is a whole-key finding.
     /// </summary>
     [Trait("Layer", "Integration")]
     [Fact]
-    public async Task ScanAsync_on_the_merged_orphaned_references_target_reports_findings_from_more_than_one_category()
+    public async Task ScanAsync_on_the_uninstall_entries_target_reports_a_planted_broken_entry()
     {
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        const string autostartRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
-        var exeName = "wu-test-item95-apppaths-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
-        var valueName = "wu-test-item95-autostart-" + Guid.NewGuid().ToString("N")[..8];
+        const string uninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+        var name = "wu-test-scan-uninstall-" + Guid.NewGuid().ToString("N")[..8];
 
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{exeName}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-item95-a.exe");
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(autostartRoot))
-            key!.SetValue(valueName, @"C:\this-path-does-not-exist-item95-b.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{name}"))
+        {
+            key!.SetValue("DisplayName", name);
+            key.SetValue("UninstallString", @"C:\this-path-does-not-exist-scan-uninstall.exe");
+        }
 
         try
         {
-            var target = RegistryCleanupCatalog.Build().Single(t => t.Id == "registry-orphaned-references");
-            Assert.Equal(
-                [RegistryCleanupCategory.AppPaths, RegistryCleanupCategory.SharedDlls,
-                 RegistryCleanupCategory.ActiveXCom, RegistryCleanupCategory.Autostart],
-                target.RegistryCategories);
+            var target = RegistryCleanupCatalog.Build().Single(t => t.Id == "registry-orphaned-uninstall");
 
             var service = new CleanupService(_logging);
             var result = await service.ScanAsync(target, CancellationToken.None);
 
-            Assert.Contains(
-                result.RegistryFindings!,
-                f => f.Category == RegistryCleanupCategory.AppPaths && f.DisplayName == exeName);
-            Assert.Contains(
-                result.RegistryFindings!,
-                f => f.Category == RegistryCleanupCategory.Autostart && f.DisplayName == valueName);
+            var finding = Assert.Single(result.RegistryFindings!, f => f.DisplayName == name);
+            Assert.Equal(RegistryCleanupCategory.UninstallEntries, finding.Category);
+            Assert.Null(finding.ValueName);
+            Assert.Equal($@"HKCU\{uninstallRoot}\{name}", finding.KeyPath);
         }
         finally
         {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{exeName}", throwOnMissingSubKey: false);
-            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(autostartRoot, writable: true);
-            key?.DeleteValue(valueName, throwOnMissingValue: false);
-        }
-    }
-
-    /// <summary>Cleaning the merged row must delete findings from every category it covers in one pass,
-    /// backed up together, never just the first category it happens to see.</summary>
-    [Trait("Layer", "Integration")]
-    [Fact]
-    public async Task CleanAsync_on_the_merged_orphaned_references_target_deletes_findings_from_more_than_one_category()
-    {
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        const string autostartRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
-        var exeName = "wu-test-item95-clean-apppaths-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
-        var valueName = "wu-test-item95-clean-autostart-" + Guid.NewGuid().ToString("N")[..8];
-        var appPathsKeyPath = $@"HKCU\{appPathsRoot}\{exeName}";
-
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{exeName}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-item95-clean-a.exe");
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(autostartRoot))
-            key!.SetValue(valueName, @"C:\this-path-does-not-exist-item95-clean-b.exe");
-
-        try
-        {
-            var target = RegistryCleanupCatalog.Build().Single(t => t.Id == "registry-orphaned-references");
-            var appPathsFinding = new RegistryFinding(
-                RegistryCleanupCategory.AppPaths, appPathsKeyPath, null, exeName, @"C:\this-path-does-not-exist-item95-clean-a.exe");
-            var autostartFinding = new RegistryFinding(
-                RegistryCleanupCategory.Autostart, $@"HKCU\{autostartRoot}", valueName, valueName,
-                @"C:\this-path-does-not-exist-item95-clean-b.exe");
-
-            var service = new CleanupService(_logging);
-            var outcome = await service.CleanAsync(
-                target, progress: null, CancellationToken.None,
-                registrySettings: RegistrySettings(), registryFindings: [appPathsFinding, autostartFinding]);
-
-            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(autostartRoot);
-
-            Assert.Equal(2, outcome.DeletedFiles);
-            Assert.False(RegistryCleanupScanner.KeyExists(appPathsKeyPath), "the App Paths finding must be deleted");
-            Assert.True(key?.GetValue(valueName) is null, "the Autostart finding must be deleted");
-        }
-        finally
-        {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{exeName}", throwOnMissingSubKey: false);
-            using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(autostartRoot, writable: true);
-            key?.DeleteValue(valueName, throwOnMissingValue: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{name}", throwOnMissingSubKey: false);
         }
     }
 
@@ -596,21 +541,21 @@ public class CleanupServiceTests : IDisposable
     {
         var keptName = "wu-test-excluded-kept-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
         var cleanedName = "wu-test-excluded-cleaned-" + Guid.NewGuid().ToString("N")[..8] + ".exe";
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        var keptKeyPath = $@"HKCU\{appPathsRoot}\{keptName}";
-        var cleanedKeyPath = $@"HKCU\{appPathsRoot}\{cleanedName}";
+        const string uninstallRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+        var keptKeyPath = $@"HKCU\{uninstallRoot}\{keptName}";
+        var cleanedKeyPath = $@"HKCU\{uninstallRoot}\{cleanedName}";
 
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{keptName}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-excluded-a.exe");
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{cleanedName}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-excluded-b.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{keptName}"))
+            key!.SetValue("UninstallString", @"C:\this-path-does-not-exist-excluded-a.exe");
+        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{uninstallRoot}\{cleanedName}"))
+            key!.SetValue("UninstallString", @"C:\this-path-does-not-exist-excluded-b.exe");
 
         try
         {
             var kept = new RegistryFinding(
-                RegistryCleanupCategory.AppPaths, keptKeyPath, null, keptName, @"C:\this-path-does-not-exist-excluded-a.exe");
+                RegistryCleanupCategory.UninstallEntries, keptKeyPath, null, keptName, @"C:\this-path-does-not-exist-excluded-a.exe");
             var cleaned = new RegistryFinding(
-                RegistryCleanupCategory.AppPaths, cleanedKeyPath, null, cleanedName, @"C:\this-path-does-not-exist-excluded-b.exe");
+                RegistryCleanupCategory.UninstallEntries, cleanedKeyPath, null, cleanedName, @"C:\this-path-does-not-exist-excluded-b.exe");
 
             var service = new CleanupService(_logging);
             var outcome = await service.CleanAsync(
@@ -628,8 +573,8 @@ public class CleanupServiceTests : IDisposable
         }
         finally
         {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{keptName}", throwOnMissingSubKey: false);
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{cleanedName}", throwOnMissingSubKey: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{keptName}", throwOnMissingSubKey: false);
+            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{uninstallRoot}\{cleanedName}", throwOnMissingSubKey: false);
         }
     }
 
@@ -1123,31 +1068,223 @@ public class CleanupServiceTests : IDisposable
         return buffer;
     }
 
-    /// <summary>The scan side of the same rule: ScanAsync's result must carry the actual registry findings,
-    /// not just their count, so the caller has something to hand back to CleanAsync later.</summary>
-    [Trait("Layer", "Integration")]
-    [Fact]
-    public async Task ScanAsync_carries_the_actual_registry_findings_not_just_a_count()
-    {
-        const string name = "wu-test-punkt9-scan.exe";
-        const string appPathsRoot = @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
-        var keyPath = $@"HKCU\{appPathsRoot}\{name}";
+    // ---- Disk Cleanup parts: measured only, deleting stays with cleanmgr ----
 
-        using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey($@"{appPathsRoot}\{name}"))
-            key!.SetValue(string.Empty, @"C:\this-path-does-not-exist-punkt9-scan.exe");
+    private static CleanupTarget DiskCleanupRow() => new(
+        "disk-cleanup", "x", "y", CleanupKind.DiskCleanup, DefaultEnabled: true,
+        RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "x", NeedsElevation: true);
+
+    private string PartFolder(string name, params (string File, int Size)[] files)
+    {
+        var folder = Path.Combine(_root, "parts", name);
+        Directory.CreateDirectory(folder);
+        foreach (var (file, size) in files)
+            File.WriteAllBytes(Path.Combine(folder, file), new byte[size]);
+
+        return folder;
+    }
+
+    [Fact]
+    public async Task Disk_cleanup_parts_are_measured_only_for_allow_listed_handlers()
+    {
+        // The table itself: a part exists only for a handler the unattended profile really runs.
+        Assert.NotEmpty(CleanupService.DiskCleanupParts);
+        foreach (var part in CleanupService.DiskCleanupParts)
+            Assert.Contains(part.Handler, CleanupService.SafeVolumeCaches, StringComparer.OrdinalIgnoreCase);
+
+        var delivery = PartFolder("do", ("a.bin", 1000), ("sub-b.bin", 500));
+        var archive = PartFolder("wer-archive", ("report1.wer", 200));
+        var queue = PartFolder("wer-queue", ("report2.wer", 300));
+        var missing = Path.Combine(_root, "parts", "gone");
+        var outside = PartFolder("outside-target", ("secret.bin", 9999));
+        var link = Path.Combine(_root, "parts", "link");
+        TestLinks.CreateJunction(link, outside);
+
+        IReadOnlyList<string> FoldersOf(DiskCleanupPart part) => part.Handler switch
+        {
+            "Delivery Optimization Files" => [delivery],
+            "Windows Error Reporting Files" => [archive, queue, missing, link],
+            _ => [],
+        };
 
         try
         {
-            var service = new CleanupService(_logging);
-            var result = await service.ScanAsync(RegistryTarget(), CancellationToken.None);
+            var service = new CleanupService(_logging)
+            {
+                DiskCleanupHandlerPresent = _ => true,
+                DiskCleanupFolders = FoldersOf,
+            };
 
-            Assert.NotNull(result.RegistryFindings);
-            Assert.Contains(result.RegistryFindings!, f => f.KeyPath == keyPath);
+            var scan = await service.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+
+            Assert.Equal(2, scan.Entries!.Count);
+            var deliveryEntry = scan.Entries.Single(e => e.Type == CleanupEntryType.Cache);
+            Assert.Equal(1500, deliveryEntry.Bytes);
+            Assert.Equal(2, deliveryEntry.Files);
+            var reports = scan.Entries.Single(e => e.Type == CleanupEntryType.Other);
+            Assert.Equal(500, reports.Bytes);
+            Assert.Equal(2, reports.Files);
+            Assert.Equal(2000, scan.Bytes);
+            Assert.Equal(4, scan.Files);
+            Assert.All(scan.Entries, e => Assert.False(string.IsNullOrWhiteSpace(e.DisplayName)));
+
+            // A handler this Windows build does not have is not run, so it is not measured either.
+            var withoutReports = new CleanupService(_logging)
+            {
+                DiskCleanupHandlerPresent = handler => handler != "Windows Error Reporting Files",
+                DiskCleanupFolders = FoldersOf,
+            };
+            var partial = await withoutReports.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+            Assert.Equal(CleanupEntryType.Cache, Assert.Single(partial.Entries!).Type);
+
+            // Nothing in a known folder: no entry, no figure (the row then stays unmeasured).
+            var empty = new CleanupService(_logging) { DiskCleanupHandlerPresent = _ => true, DiskCleanupFolders = _ => [missing] };
+            var none = await empty.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+            Assert.Empty(none.Entries!);
+            Assert.Equal(0, none.Bytes);
+
+            // The scan only reads.
+            Assert.True(File.Exists(Path.Combine(delivery, "a.bin")));
+            Assert.True(File.Exists(Path.Combine(outside, "secret.bin")));
         }
         finally
         {
-            Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree($@"{appPathsRoot}\{name}", throwOnMissingSubKey: false);
+            if (Directory.Exists(link))
+                Directory.Delete(link);
         }
+    }
+
+    [Fact]
+    public void Disk_cleanup_freed_is_before_minus_after()
+    {
+        var delivery = PartFolder("do2", ("a.bin", 1000), ("b.bin", 500));
+        var reports = PartFolder("wer2", ("r.wer", 400));
+        var service = new CleanupService(_logging)
+        {
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [delivery] : [reports],
+        };
+
+        var before = service.MeasureDiskCleanupParts(CancellationToken.None);
+        Assert.Equal(1900, before.Sum(e => e.Bytes));
+
+        // cleanmgr removes one file of the first part and everything of the second; a third thing it cleans
+        // elsewhere is not in any part and so is not in the figure.
+        File.Delete(Path.Combine(delivery, "b.bin"));
+        File.Delete(Path.Combine(reports, "r.wer"));
+
+        var outcome = service.FreedByParts(before, CancellationToken.None);
+
+        Assert.Equal(900, outcome.FreedBytes);
+        Assert.Equal(2, outcome.DeletedFiles);
+        Assert.False(outcome.Failed);
+        Assert.Equal(0, outcome.SkippedFiles);
+    }
+
+    [Fact]
+    public void Disk_cleanup_freed_never_goes_below_zero_for_a_part_that_grew()
+    {
+        var delivery = PartFolder("do3", ("a.bin", 1000));
+        var reports = PartFolder("wer3", ("r.wer", 400));
+        var service = new CleanupService(_logging)
+        {
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [delivery] : [reports],
+        };
+
+        var before = service.MeasureDiskCleanupParts(CancellationToken.None);
+        File.WriteAllBytes(Path.Combine(delivery, "new.bin"), new byte[5000]);
+        File.Delete(Path.Combine(reports, "r.wer"));
+
+        Assert.Equal(400, service.FreedByParts(before, CancellationToken.None).FreedBytes);
+    }
+
+    [Fact]
+    public void Disk_cleanup_with_no_measured_part_reports_nothing_freed()
+    {
+        var service = new CleanupService(_logging);
+
+        var outcome = service.FreedByParts([], CancellationToken.None);
+
+        Assert.Equal(0, outcome.FreedBytes);
+        Assert.False(outcome.Failed);
+    }
+
+    // ---- Windows.old: measured read only ----
+
+    private static CleanupTarget WindowsOldRow() => new(
+        "windows-old", "x", "y", CleanupKind.DiskCleanup, DefaultEnabled: false,
+        RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "x", NeedsElevation: true)
+    {
+        DiskCleanupHandlers = [CleanupTarget.PreviousInstallationsHandler],
+    };
+
+    [Fact]
+    public async Task Windows_old_is_measured_from_the_folders_that_exist_and_never_through_a_link()
+    {
+        var old = PartFolder("Windows.old", ("a.bin", 1000), ("b.bin", 500));
+        Directory.CreateDirectory(Path.Combine(old, "sub"));
+        File.WriteAllBytes(Path.Combine(old, "sub", "c.bin"), new byte[250]);
+        var bt = PartFolder("$Windows.~BT", ("d.bin", 300));
+        var gone = Path.Combine(_root, "parts", "$Windows.~WS");
+        var outside = PartFolder("outside-old", ("secret.bin", 9999));
+        var link = Path.Combine(_root, "parts", "link-old");
+        TestLinks.CreateJunction(link, outside);
+
+        try
+        {
+            var service = new CleanupService(_logging)
+            {
+                WindowsOldFolders = () => [old, bt, gone, link],
+                PreviousInstallationOwner = _ => FakeSystemDrive.InstallerOwner,
+            };
+
+            var scan = await service.ScanAsync(WindowsOldRow(), CancellationToken.None);
+
+            Assert.Equal(2, scan.Entries!.Count);
+            Assert.Equal(1750, scan.Entries.Single(e => e.Path == old).Bytes);
+            Assert.Equal(300, scan.Entries.Single(e => e.Path == bt).Bytes);
+            Assert.Equal(2050, scan.Bytes);
+            Assert.Equal("Windows.old", scan.Entries.Single(e => e.Path == old).DisplayName);
+            Assert.True(File.Exists(Path.Combine(old, "a.bin")));
+            Assert.True(File.Exists(Path.Combine(outside, "secret.bin")));
+        }
+        finally
+        {
+            if (Directory.Exists(link))
+                Directory.Delete(link);
+        }
+    }
+
+    [Fact]
+    public async Task Without_a_previous_installation_the_row_finds_nothing()
+    {
+        var service = new CleanupService(_logging) { WindowsOldFolders = () => [Path.Combine(_root, "parts", "no-such-windows-old")] };
+
+        var scan = await service.ScanAsync(WindowsOldRow(), CancellationToken.None);
+
+        Assert.Empty(scan.Entries!);
+        Assert.Equal(0, scan.Bytes);
+    }
+
+    [Fact]
+    public void The_previous_windows_row_is_measured_by_its_own_scan_and_not_by_the_disk_cleanup_parts()
+    {
+        var old = PartFolder("Windows.old2", ("a.bin", 700));
+        var service = new CleanupService(_logging)
+        {
+            WindowsOldFolders = () => [old],
+            PreviousInstallationOwner = _ => FakeSystemDrive.InstallerOwner,
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = _ => [],
+        };
+
+        var before = service.MeasureWindowsOld(CancellationToken.None);
+        File.Delete(Path.Combine(old, "a.bin"));
+        var freed = service.FreedByParts(before, CancellationToken.None, service.MeasureWindowsOld);
+
+        Assert.Equal(700, freed.FreedBytes);
+        Assert.Empty(service.MeasureDiskCleanupParts(CancellationToken.None));
     }
 
     private sealed class SyncProgress<T> : IProgress<T>

@@ -1028,7 +1028,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Kosz</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Naprawa systemu</value>
+    <value>Konserwacja i naprawa (nie zwalnia miejsca)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Rejestr</value>
@@ -1175,7 +1175,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Opróżnij kosz</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Domyślnie wyłączone, ponieważ elementy można przywrócić, dopóki kosz nie zostanie opróżniony.</value>
+    <value>Trwale opróżnia kosz; domyślnie tylko elementy starsze niż {0} dni.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Tylko pliki starsze niż</value>
@@ -1187,7 +1187,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Uruchom Windows Disk Cleanup</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Otwiera własne narzędzie Windows; ono decyduje, co usuwa, także pliki optymalizacji dostarczania.</value>
+    <value>Uruchamia Oczyszczanie dysku systemu Windows w tle ze stałym, bezpiecznym wyborem jego części, takich jak stare pliki aktualizacji i raporty o błędach. Nic się nie otwiera.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Pakiety Android SDK przez sdkmanager. Aktualizuje nieaktualne składniki (platformy, narzędzia kompilacji) ze standardowej lokalizacji, ANDROID_HOME lub PATH.</value>
@@ -1418,9 +1418,6 @@ Nie można tego cofnąć.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Osierocone odwołania</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Usuwa wpisy App Paths, Shared DLLs, ActiveX/COM i autostartu, których cel już nie istnieje. Domyślnie wyłączone; kopia zapasowa jest tworzona automatycznie przed usunięciem czegokolwiek.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Osierocone wpisy odinstalowania</value>
   </data>
@@ -1436,8 +1433,23 @@ Nie można tego cofnąć.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Po ponownym podłączeniu urządzenia Windows zainstaluje sterownik ponownie, jeśli go znajdzie. Kopie zapasowe z ostatnich pięciu uruchomień są przechowywane.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Aby później ponownie zainstalować ten sam sterownik, pobierz go jeszcze raz.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Rozpakowane pliki instalacyjne sterowników grafiki i chipsetu w C:\NVIDIA, C:\AMD i C:\Intel. Zainstalowane sterowniki pozostają.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Pozostałości po instalatorach sterowników</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Sterowniki</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Te kroki utrzymują system Windows w dobrej kondycji. Nie zwalniają miejsca.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programy i pozostałości</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Urządzenia, które nie są już podłączone</value>
@@ -1577,14 +1589,26 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Uruchamia własne czyszczenie Windows ze standardowym, sprawdzonym wyborem i bez niczego więcej.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Potem nie będzie już można wrócić do poprzedniej wersji systemu Windows.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>Folder Windows.old, który pozostaje po aktualizacji funkcji. System Windows sam usuwa go po około 10 dniach.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Poprzednia wersja systemu Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Raporty o błędach systemu Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Pliki optymalizacji dostarczania</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Może trwać długo i naprawia pliki systemowe na miejscu, dlatego po uruchomieniu najlepiej pozwolić mu zakończyć pracę.</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Naprawia pliki systemowe na miejscu, zwykle szybko, i po uruchomieniu najlepiej pozwolić mu zakończyć pracę.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Usuwa uszkodzone skróty App Paths, liczniki odwołań Shared DLLs, rejestracje ActiveX/COM i wpisy autostartu; kopia zapasowa jest tworzona najpierw, a nic, co wciąż działa, nie jest ruszane.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Usuwa wpis z listy Programy i funkcje, którego program już nie istnieje; najpierw tworzy kopię zapasową.</value>
