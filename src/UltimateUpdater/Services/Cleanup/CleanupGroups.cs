@@ -7,9 +7,11 @@ public enum CleanupGroupKey
     Caches,
     WindowsMaintenance,
     RecycleBin,
+    /// <summary>Shown as "Maintenance and repair (frees no space)": DISM, sfc and drive optimisation. The member keeps its old name (saved section state and tests use it).</summary>
     SystemRepair,
     Registry,
     Drivers,
+    ProgramsAndLeftovers,
 }
 
 /// <summary>
@@ -42,7 +44,9 @@ public static class CleanupGroups
         ["build-tool-cache"] = CleanupGroupKey.Caches,
         ["app-cache-sweep"] = CleanupGroupKey.Caches,
         ["pip-install-leftovers"] = CleanupGroupKey.Caches,
-        ["leftover-programs"] = CleanupGroupKey.Caches,
+
+        // Program folders nothing explains any more: a program's own leftovers, not a cache.
+        ["leftover-programs"] = CleanupGroupKey.ProgramsAndLeftovers,
 
         ["windows-update-cache"] = CleanupGroupKey.WindowsMaintenance,
         ["windows-logs"] = CleanupGroupKey.WindowsMaintenance,
@@ -67,9 +71,12 @@ public static class CleanupGroups
         CleanupGroupKey.Caches,
         CleanupGroupKey.WindowsMaintenance,
         CleanupGroupKey.RecycleBin,
-        CleanupGroupKey.SystemRepair,
-        CleanupGroupKey.Registry,
+        CleanupGroupKey.ProgramsAndLeftovers,
         CleanupGroupKey.Drivers,
+        CleanupGroupKey.Registry,
+
+        // Last: nothing in it frees space.
+        CleanupGroupKey.SystemRepair,
     ];
 
     /// <summary>Null when nothing here knows this target's group: the caller must never guess and fall
@@ -79,15 +86,12 @@ public static class CleanupGroups
         CleanupKind.RegistryCleanup => CleanupGroupKey.Registry,
         CleanupKind.DriverCleanup => CleanupGroupKey.Drivers,
 
-        // No section of its own was given for this either; it shares the driver row's own shape
-        // exactly (off by default, red risk, elevated, individually selectable rows), so it sits
-        // beside it rather than inventing a new heading nobody asked for.
-        CleanupKind.OldPythonVersions => CleanupGroupKey.Drivers,
+        // An installed program (and its removal), so it sits with the program leftovers.
+        CleanupKind.OldPythonVersions => CleanupGroupKey.ProgramsAndLeftovers,
 
         // One dynamic id per fixed drive, same reason RegistryCleanup is trusted by kind above
-        // rather than by id; grouped with Disk Cleanup and the other Windows-owned maintenance targets
-        // rather than a new section of its own, since no new group header copy was given for one.
-        CleanupKind.Defragmentation => CleanupGroupKey.WindowsMaintenance,
+        // rather than by id; it frees no space, so it sits with the repair steps.
+        CleanupKind.Defragmentation => CleanupGroupKey.SystemRepair,
 
         _ => ByTargetId.GetValueOrDefault(target.Id),
     };
@@ -101,6 +105,7 @@ public static class CleanupGroups
         CleanupGroupKey.SystemRepair => "CleanupGroupSystemRepair",
         CleanupGroupKey.Registry => "CleanupGroupRegistry",
         CleanupGroupKey.Drivers => "CleanupGroupDrivers",
+        CleanupGroupKey.ProgramsAndLeftovers => "CleanupGroupProgramsAndLeftovers",
         _ => throw new ArgumentOutOfRangeException(nameof(key)),
     };
 }

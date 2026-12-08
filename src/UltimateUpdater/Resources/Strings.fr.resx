@@ -1028,7 +1028,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Corbeille</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Réparation du système</value>
+    <value>Maintenance et réparation (ne libère pas d'espace)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registre</value>
@@ -1438,6 +1438,12 @@ Cette action est irréversible.</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Pilotes</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Ces étapes maintiennent Windows en bonne santé. Elles ne libèrent pas d'espace.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programmes et restes</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Appareils qui ne sont plus connectés</value>

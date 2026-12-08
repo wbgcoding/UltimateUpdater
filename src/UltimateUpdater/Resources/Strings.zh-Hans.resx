@@ -1028,7 +1028,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>回收站</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>系统修复</value>
+    <value>维护与修复（不释放空间）</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>注册表</value>
@@ -1438,6 +1438,12 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>驱动程序</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>这些步骤让 Windows 保持健康，但不会释放空间。</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>程序及残留文件</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>不再连接的设备</value>

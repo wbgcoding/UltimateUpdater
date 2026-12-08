@@ -421,7 +421,7 @@ public partial class CleanupViewModelTests : IDisposable
         if (defragRows.Count == 0)
             return; // this machine's own drives never resolved a media type; nothing to prove here
 
-        var group = viewModel.Groups.First(g => g.Key == CleanupGroupKey.WindowsMaintenance);
+        var group = viewModel.Groups.First(g => g.Key == CleanupGroupKey.SystemRepair);
         group.ToggleSelectionCommand.Execute(null);
         Assert.All(defragRows, row => Assert.False(row.IsSelected));
     }

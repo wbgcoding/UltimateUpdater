@@ -1028,7 +1028,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Papierkorb</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Systemreparatur</value>
+    <value>Wartung und Reparatur (schafft keinen Platz)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registry</value>
@@ -1438,6 +1438,12 @@ Das kann nicht rückgängig gemacht werden.</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Treiber</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Diese Schritte halten Windows gesund. Platz schaffen sie nicht.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programme und Reste</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Geräte, die nicht mehr angeschlossen sind</value>

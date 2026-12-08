@@ -1028,7 +1028,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Papelera de reciclaje</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Reparación del sistema</value>
+    <value>Mantenimiento y reparación (no libera espacio)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registro</value>
@@ -1438,6 +1438,12 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Controladores</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Estos pasos mantienen Windows en buen estado. No liberan espacio.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programas y restos</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Dispositivos que ya no están conectados</value>

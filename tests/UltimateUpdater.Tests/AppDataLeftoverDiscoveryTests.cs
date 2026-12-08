@@ -218,7 +218,7 @@ public sealed class AppDataLeftoverDiscoveryTests : IDisposable
         Assert.False(row.DefaultEnabled);
         Assert.Equal(CleanupRiskLevel.Risky, row.RiskLevel);
         Assert.Empty(row.Directories);
-        Assert.Equal(CleanupGroupKey.Caches, CleanupGroups.For(row));
+        Assert.Equal(CleanupGroupKey.ProgramsAndLeftovers, CleanupGroups.For(row));
     }
 
     [Fact]

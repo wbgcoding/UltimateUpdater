@@ -1028,7 +1028,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Coș de reciclare</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Reparație de sistem</value>
+    <value>Întreținere și reparare (nu eliberează spațiu)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registru</value>
@@ -1438,6 +1438,12 @@ Această acțiune nu poate fi anulată.</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Drivere</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Acești pași mențin Windows sănătos. Nu eliberează spațiu.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programe și resturi</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Dispozitive care nu mai sunt conectate</value>

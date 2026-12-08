@@ -47,14 +47,14 @@ public class DriveDefragTests
     }
 
     [Fact]
-    public void CleanupGroups_places_defragmentation_targets_with_the_other_windows_maintenance_rows()
+    public void CleanupGroups_places_defragmentation_targets_with_the_maintenance_and_repair_rows()
     {
         var target = new CleanupTarget(
             "defrag-x", "CleanupDefragRowHdd", "MediaTypeHdd", CleanupKind.Defragmentation,
             DefaultEnabled: false, RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupDefragConsequence",
             NeedsElevation: true);
 
-        Assert.Equal(CleanupGroupKey.WindowsMaintenance, CleanupGroups.For(target));
+        Assert.Equal(CleanupGroupKey.SystemRepair, CleanupGroups.For(target));
     }
 
     /// <summary>The row's own title carries the action and a single display string (volume label plus

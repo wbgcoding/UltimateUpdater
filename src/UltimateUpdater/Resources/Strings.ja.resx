@@ -1028,7 +1028,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>ごみ箱</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>システム修復</value>
+    <value>メンテナンスと修復（容量は空きません）</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>レジストリ</value>
@@ -1438,6 +1438,12 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>ドライバー</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>これらの手順は Windows を健全に保ちます。空き容量は増えません。</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>プログラムと残りファイル</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>接続されなくなったデバイス</value>

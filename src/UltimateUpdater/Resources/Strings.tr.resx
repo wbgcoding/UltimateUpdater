@@ -1028,7 +1028,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Geri dönüşüm kutusu</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Sistem onarımı</value>
+    <value>Bakım ve onarım (yer açmaz)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Kayıt defteri</value>
@@ -1438,6 +1438,12 @@ Bu işlem geri alınamaz.</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Sürücüler</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Bu adımlar Windows'u sağlıklı tutar. Yer açmazlar.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programlar ve kalıntılar</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Artık bağlı olmayan aygıtlar</value>

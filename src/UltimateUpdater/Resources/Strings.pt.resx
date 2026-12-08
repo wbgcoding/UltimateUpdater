@@ -1028,7 +1028,7 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
     <value>Lixeira</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Reparo do sistema</value>
+    <value>Manutenção e reparo (não libera espaço)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registro</value>
@@ -1438,6 +1438,12 @@ Isso não pode ser desfeito.</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Drivers</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Estas etapas mantêm o Windows saudável. Elas não liberam espaço.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programas e restos</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Dispositivos que já não estão ligados</value>

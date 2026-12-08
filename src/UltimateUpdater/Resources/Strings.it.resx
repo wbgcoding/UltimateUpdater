@@ -1028,7 +1028,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Cestino</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Riparazione del sistema</value>
+    <value>Manutenzione e riparazione (non libera spazio)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Registro di sistema</value>
@@ -1438,6 +1438,12 @@ Questa operazione non può essere annullata.</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Driver</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Questi passaggi mantengono Windows in salute. Non liberano spazio.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programmi e residui</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Dispositivi non più collegati</value>

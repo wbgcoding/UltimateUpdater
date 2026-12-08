@@ -23,6 +23,7 @@ public sealed class CleanupGroupIconConverter : IValueConverter
         CleanupGroupKey.SystemRepair => SymbolRegular.Wrench24,
         CleanupGroupKey.Registry => SymbolRegular.Settings24,
         CleanupGroupKey.Drivers => SymbolRegular.DeveloperBoard24,
+        CleanupGroupKey.ProgramsAndLeftovers => SymbolRegular.AppGeneric24,
         _ => SymbolRegular.Broom24,
     };
 

@@ -99,6 +99,11 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     /// <summary>The one group whose rows report a count rather than bytes: every member is a <see cref="CleanupKind.RegistryCleanup"/> target.</summary>
     public bool IsRegistryGroup => Key == CleanupGroupKey.Registry;
 
+    /// <summary>The maintenance and repair section frees no space, so its header says so under the title instead of a size.</summary>
+    public bool ShowsNoSpaceHint => Key == CleanupGroupKey.SystemRepair;
+
+    public string NoSpaceHintText => LocalizationService.Instance["CleanupGroupNoSpaceHint"];
+
     /// <summary>The registry group header's inline note: there is no switch for the backup, only a sentence saying where it goes. Read live from <see cref="Models.Settings.RegistryCleanupSettings"/>, since another window may change it.</summary>
     public string RegistryBackupNoteText => _registrySettings is { } settings
         ? string.Format(LocalizationService.Instance["CleanupRegistryBackupNote"],
@@ -251,5 +256,6 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         OnPropertyChanged(nameof(ChosenSizeText));
         OnPropertyChanged(nameof(FreedText));
         OnPropertyChanged(nameof(RegistryBackupNoteText));
+        OnPropertyChanged(nameof(NoSpaceHintText));
     }
 }

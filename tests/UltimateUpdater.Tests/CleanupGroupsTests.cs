@@ -237,4 +237,41 @@ public class CleanupGroupsTests
         foreach (var key in CleanupGroups.Order)
             Assert.Contains(key, byKey);
     }
+
+    [Fact]
+    public void Leftover_programs_and_old_python_are_in_programs_and_leftovers()
+    {
+        var byId = CleanupCatalog.Build().ToDictionary(t => t.Id);
+
+        Assert.Equal(CleanupGroupKey.ProgramsAndLeftovers, CleanupGroups.For(byId["leftover-programs"]));
+        Assert.Equal(CleanupGroupKey.ProgramsAndLeftovers, CleanupGroups.For(byId["old-python-versions"]));
+        Assert.Equal(CleanupGroupKey.Caches, CleanupGroups.For(byId["pip-install-leftovers"]));
+    }
+
+    [Fact]
+    public void Drive_optimisation_is_in_maintenance_and_repair()
+    {
+        var defrag = new CleanupTarget(
+            "defrag-x", "x", "y", CleanupKind.Defragmentation, DefaultEnabled: false,
+            RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "x", NeedsElevation: true);
+
+        Assert.Equal(CleanupGroupKey.SystemRepair, CleanupGroups.For(defrag));
+    }
+
+    /// <summary>The section that frees no space is last, and says so instead of showing a size.</summary>
+    [Fact]
+    public void Maintenance_and_repair_is_last_and_carries_the_no_space_hint()
+    {
+        Assert.Equal(CleanupGroupKey.SystemRepair, CleanupGroups.Order[^1]);
+        Assert.True(
+            CleanupGroups.Order.ToList().IndexOf(CleanupGroupKey.ProgramsAndLeftovers)
+            < CleanupGroups.Order.ToList().IndexOf(CleanupGroupKey.Drivers));
+
+        var repair = new CleanupGroupViewModel(CleanupGroupKey.SystemRepair, [Item("defrag-C", CleanupKind.Defragmentation)]);
+        var temp = new CleanupGroupViewModel(CleanupGroupKey.TempFiles, [Item("user-temp")]);
+        Assert.True(repair.ShowsNoSpaceHint);
+        Assert.False(repair.ShowsSize);
+        Assert.False(temp.ShowsNoSpaceHint);
+        Assert.False(string.IsNullOrWhiteSpace(repair.NoSpaceHintText));
+    }
 }

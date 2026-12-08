@@ -1028,7 +1028,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Prullenbak</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Systeemreparatie</value>
+    <value>Onderhoud en herstel (maakt geen ruimte vrij)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Register</value>
@@ -1438,6 +1438,12 @@ Dit kan niet ongedaan worden gemaakt.</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Stuurprogramma's</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Deze stappen houden Windows gezond. Ze maken geen ruimte vrij.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programma's en restanten</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Apparaten die niet meer zijn aangesloten</value>

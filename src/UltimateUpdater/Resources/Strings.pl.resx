@@ -1028,7 +1028,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Kosz</value>
   </data>
   <data name="CleanupGroupSystemRepair" xml:space="preserve">
-    <value>Naprawa systemu</value>
+    <value>Konserwacja i naprawa (nie zwalnia miejsca)</value>
   </data>
   <data name="CleanupGroupRegistry" xml:space="preserve">
     <value>Rejestr</value>
@@ -1438,6 +1438,12 @@ Nie można tego cofnąć.</value>
   </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Sterowniki</value>
+  </data>
+  <data name="CleanupGroupNoSpaceHint" xml:space="preserve">
+    <value>Te kroki utrzymują system Windows w dobrej kondycji. Nie zwalniają miejsca.</value>
+  </data>
+  <data name="CleanupGroupProgramsAndLeftovers" xml:space="preserve">
+    <value>Programy i pozostałości</value>
   </data>
   <data name="CleanupDriverGroupDisconnected" xml:space="preserve">
     <value>Urządzenia, które nie są już podłączone</value>
