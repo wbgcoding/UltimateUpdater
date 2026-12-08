@@ -233,6 +233,10 @@ public partial class MainViewModel
                 row.BeginInstall();
                 row.IsSelected = false;
                 _installPending.Add(row);
+                if (automaticRun)
+                    _automaticRunRows.Add(row);
+                else
+                    _automaticRunRows.Remove(row);
                 // Queued again after a removal from an admin job: its reports count again.
                 lock (_removedFromElevatedJob)
                     _removedFromElevatedJob.Remove($"{row.Item.SourceId}:{row.Item.Id}");

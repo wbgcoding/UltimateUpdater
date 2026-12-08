@@ -84,6 +84,9 @@ public partial class MainViewModel
     /// <summary>Test seam for whether the main window is visible. A real <see cref="Window"/> against the shared test <see cref="Application"/> corrupts later tests' windows, so this is a plain probe.</summary>
     internal Func<bool>? MainWindowVisibleOverride { get; set; }
 
+    /// <summary>Rows queued by an automatic update run, whose end message covers them; the generic end-of-run balloon leaves them out.</summary>
+    private readonly HashSet<UpdateRowViewModel> _automaticRunRows = [];
+
     private bool IsMainWindowVisible() =>
         (MainWindowVisibleOverride ?? (() => Application.Current?.MainWindow?.IsVisible == true))();
 
@@ -96,8 +99,10 @@ public partial class MainViewModel
     /// <summary>A run that ended while the window is hidden or minimised says so with one balloon: how many rows were updated and how many failed. Nothing for a stopped run that finished no row, and nothing while the window is up (it shows the rows itself). Called from <see cref="FinishRun"/> once the counts are final, before the after-run power action.</summary>
     internal void ReportRunFinished(IReadOnlyCollection<UpdateRowViewModel> batch)
     {
-        var updated = batch.Count(r => r.InstallState == RowInstallState.Succeeded);
-        var failed = batch.Count(r => r.InstallState == RowInstallState.Failed);
+        // Rows an automatic run queued are reported by that run's own message; counting them here would say it twice.
+        var reported = batch.Where(row => !_automaticRunRows.Remove(row)).ToList();
+        var updated = reported.Count(r => r.InstallState == RowInstallState.Succeeded);
+        var failed = reported.Count(r => r.InstallState == RowInstallState.Failed);
         if (updated + failed == 0 || !IsMainWindowHiddenOrMinimized())
             return;
 
