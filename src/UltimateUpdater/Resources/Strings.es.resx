@@ -3611,4 +3611,16 @@ Esto no se puede deshacer.</value>
   <data name="FilterChipSource" xml:space="preserve">
     <value>Fuente: {0}</value>
   </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Comprobado hoy a las {0}</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Comprobado ayer a las {0}</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Comprobado el {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Comprobado a las {0}</value>
+  </data>
 </root>

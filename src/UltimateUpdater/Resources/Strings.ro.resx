@@ -3611,4 +3611,16 @@ Continuați cu drepturi de administrator?</value>
   <data name="FilterChipSource" xml:space="preserve">
     <value>Sursă: {0}</value>
   </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Verificat azi la {0}</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Verificat ieri la {0}</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Verificat la {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Verificat la {0}</value>
+  </data>
 </root>

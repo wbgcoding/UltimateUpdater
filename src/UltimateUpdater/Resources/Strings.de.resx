@@ -3611,4 +3611,16 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="FilterChipSource" xml:space="preserve">
     <value>Quelle: {0}</value>
   </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Geprüft heute um {0}</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Geprüft gestern um {0}</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Geprüft am {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Geprüft um {0}</value>
+  </data>
 </root>

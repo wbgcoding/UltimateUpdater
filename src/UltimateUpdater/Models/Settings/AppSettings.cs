@@ -250,6 +250,9 @@ public sealed class UiSettings
     public bool ShowIgnored { get; set; }
     public bool HideManual { get; set; }
 
+    /// <summary>When the last scan that ran to the end finished (UTC); null until one has. Drives the "Checked today at ..." line, so it survives a restart. A factory reset clears it.</summary>
+    public DateTimeOffset? LastScanCompleted { get; set; }
+
     /// <summary>Per-table column visibility and sort, keyed by table id ("main", "history",
     /// "cleanup", "uninstaller"). Column widths are deliberately not part of this: none of these tables has a
     /// resize handle, so there is never a dragged width to remember.</summary>

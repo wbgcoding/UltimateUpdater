@@ -3611,4 +3611,16 @@ Continuer avec les droits administrateur ?</value>
   <data name="FilterChipSource" xml:space="preserve">
     <value>Source : {0}</value>
   </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Vérifié aujourd'hui à {0}</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Vérifié hier à {0}</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Vérifié le {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Vérifié à {0}</value>
+  </data>
 </root>

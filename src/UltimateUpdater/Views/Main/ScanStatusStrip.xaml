@@ -7,6 +7,7 @@
          all). Same muted-surface style as the install/queue band above it, no red, no icon beyond the
          app's ordinary hint glyph. Collapsed (no reserved row height) when neither case applies; when
          both do, the connection banner explains the cached one too, so it wins. -->
+    <StackPanel>
     <Border x:Name="ScanStatusBanner" Margin="24,0,24,8" Padding="12,7" CornerRadius="8"
             Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
             BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
@@ -50,4 +51,21 @@
             </TextBlock>
         </Grid>
     </Border>
+
+    <!-- When the last complete scan ended; borderless, so no card is shown permanently. Hidden while the banner above already talks about the age of the table. -->
+    <TextBlock x:Name="LastCheckedLine" Margin="26,0,24,8" FontSize="12"
+               Text="{Binding LastCheckedText, Mode=OneWay}"
+               Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+        <TextBlock.Style>
+            <Style TargetType="TextBlock">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding ShowLastChecked}" Value="True">
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </TextBlock.Style>
+    </TextBlock>
+    </StackPanel>
 </UserControl>

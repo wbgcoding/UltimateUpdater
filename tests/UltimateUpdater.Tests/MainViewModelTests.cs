@@ -1281,7 +1281,7 @@ public partial class MainViewModelTests
         var history = new HistoryService(logging);
 
         return new MainViewModel(
-            settings, logging, new ThemeService(), new ScanOrchestrator(allSources, logging),
+            settings, logging, new ThemeService(), new ScanOrchestrator(allSources, logging, timeProvider: timeProvider),
             new IconCacheService(logging), new InstallQueue(allSources, settings, history, logging), history,
             new AutostartService(logging), new NotificationService(settings, logging),
             selfUpdate ?? new SelfUpdateService(new HttpClient(), logging, new PublicUpdateChannel(logging)), allSources,

@@ -38,6 +38,9 @@ public sealed class ProviderStatus
     /// <summary>A localized caveat about a scan that still ended Done (rows the source had to leave out),
     /// shown under the pill's tooltip text. Not an error.</summary>
     public string? Note { get; set; }
+
+    /// <summary>When the source last finished (done, failed or found absent), UTC; null while it has not. Stamped by <see cref="ScanOrchestrator"/>.</summary>
+    public DateTimeOffset? CheckedAt { get; set; }
 }
 
 /// <summary>Runs all active providers in parallel; one provider's failure never kills the overall scan.</summary>
@@ -48,6 +51,7 @@ public sealed class ScanOrchestrator
     private readonly Func<string, bool>? _isEnabled;
     private readonly Func<bool> _isOnline;
     private readonly Func<int>? _maxParallelSources;
+    private readonly TimeProvider _time;
 
     public event Action<UpdateItem>? ItemFound;
 
@@ -66,11 +70,13 @@ public sealed class ScanOrchestrator
     /// <c>() => settings.Current.Scan.MaxParallelSources</c>. Clamped to 1 to 16 here regardless of what it
     /// returns.
     /// </param>
+    /// <param name="timeProvider">Clock for the per-source check time; a test injects its own.</param>
     public ScanOrchestrator(
         IReadOnlyList<IUpdateSource> sources, LoggingService logging,
         Func<string, bool>? isEnabled = null, Func<bool>? isOnline = null,
-        Func<int>? maxParallelSources = null)
+        Func<int>? maxParallelSources = null, TimeProvider? timeProvider = null)
     {
+        _time = timeProvider ?? TimeProvider.System;
         _sources = sources;
         _logging = logging;
         _isEnabled = isEnabled;
@@ -307,6 +313,8 @@ public sealed class ScanOrchestrator
 
             ReportSeamForTest?.Invoke("locked");
             _lastKnownStates[status.SourceId] = status.State;
+            if (status.State is ProviderScanState.Done or ProviderScanState.Error or ProviderScanState.NotInstalled)
+                status.CheckedAt = _time.GetUtcNow();
         }
 
         ReportSeamForTest?.Invoke("released");

@@ -29,6 +29,10 @@ public partial class ProviderStatusViewModel : ObservableObject
     [ObservableProperty]
     private string? note;
 
+    /// <summary>When this source last finished, UTC; null until it has. Shown in the pill's tooltip.</summary>
+    [ObservableProperty]
+    private DateTimeOffset? checkedAt;
+
     /// <summary>Percent of a setup download running for this source (winget being installed), null when none. While set, the pill says so and stays visible.</summary>
     [ObservableProperty]
     private int? setupPercent;
@@ -111,10 +115,18 @@ public partial class ProviderStatusViewModel : ObservableObject
         if (State == ProviderScanState.Done)
             lines.Add(string.Format(loc["PillFound"], FoundCount));
 
+        if (CheckedAtLine() is { } checkedLine)
+            lines.Add(checkedLine);
+
         lines.Add(string.Empty);
         lines.Add(loc["PillClickHint"]);
         return string.Join("\n", lines);
     }
+
+    /// <summary>"Checked at 14:32" in the local time zone, or null before the source finished.</summary>
+    private string? CheckedAtLine() => CheckedAt is { } at
+        ? string.Format(LocalizationService.Instance["PillCheckedAt"], at.ToLocalTime().ToString("t", System.Globalization.CultureInfo.CurrentUICulture))
+        : null;
 
     /// <summary>Whether this pill's source is the one the table is filtered to. Set by the main view model.</summary>
     [ObservableProperty]
@@ -251,6 +263,7 @@ public partial class ProviderStatusViewModel : ObservableObject
         ErrorMessage = status.ErrorMessage;
         Detail = status.Detail;
         Note = status.Note;
+        CheckedAt = status.CheckedAt;
 
         OnPropertyChanged(nameof(HasFindings));
         OnPropertyChanged(nameof(HasError));

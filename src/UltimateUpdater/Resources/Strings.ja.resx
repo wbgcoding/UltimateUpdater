@@ -3611,4 +3611,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="FilterChipSource" xml:space="preserve">
     <value>ソース: {0}</value>
   </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>本日 {0} に確認</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>昨日 {0} に確認</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>{0} に確認</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>{0} に確認</value>
+  </data>
 </root>

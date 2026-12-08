@@ -3611,4 +3611,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="FilterChipSource" xml:space="preserve">
     <value>Kaynak: {0}</value>
   </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Bugün {0} saatinde denetlendi</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Dün {0} saatinde denetlendi</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>{0} tarihinde denetlendi</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>{0} saatinde denetlendi</value>
+  </data>
 </root>

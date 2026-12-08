@@ -43,6 +43,7 @@ public partial class MainViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CachedResultAgeText))]
     [NotifyPropertyChangedFor(nameof(HasCachedResult))]
+    [NotifyPropertyChangedFor(nameof(ShowLastChecked))]
     private DateTimeOffset? cachedResultSavedAt;
 
     public bool HasCachedResult => CachedResultSavedAt is not null;
@@ -55,12 +56,14 @@ public partial class MainViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(OfflineBannerText))]
     [NotifyPropertyChangedFor(nameof(HasConnectionBanner))]
+    [NotifyPropertyChangedFor(nameof(ShowLastChecked))]
     private bool wasOffline;
 
     /// <summary>True right after a scan where the system reported a connection but every network source failed with a connection error, e.g. a firewall rule against this app. Mirrored from <see cref="ScanOrchestrator.AllOnlineSourcesFailed"/> in <see cref="FinishScanUiAsync"/>.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(OfflineBannerText))]
     [NotifyPropertyChangedFor(nameof(HasConnectionBanner))]
+    [NotifyPropertyChangedFor(nameof(ShowLastChecked))]
     private bool allOnlineSourcesFailed;
 
     /// <summary>"No connection at all" wins when both apply: it covers the offline case too, while a failing source on a reported connection is the more specific finding.</summary>
@@ -365,6 +368,7 @@ public partial class MainViewModel
             ShowFirstRunTutorial();
             _scanResultKnown = true;
             RemoveStaleRows();
+            RecordScanCompleted();
 
             // File I/O, so off the UI thread; the snapshot is taken here first.
             var itemsToSave = Updates.Select(row => row.Item).ToList();

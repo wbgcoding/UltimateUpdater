@@ -3611,4 +3611,16 @@ Doorgaan met beheerdersrechten?</value>
   <data name="FilterChipSource" xml:space="preserve">
     <value>Bron: {0}</value>
   </data>
+  <data name="LastCheckedToday" xml:space="preserve">
+    <value>Vandaag om {0} gecontroleerd</value>
+  </data>
+  <data name="LastCheckedYesterday" xml:space="preserve">
+    <value>Gisteren om {0} gecontroleerd</value>
+  </data>
+  <data name="LastCheckedDate" xml:space="preserve">
+    <value>Gecontroleerd op {0}</value>
+  </data>
+  <data name="PillCheckedAt" xml:space="preserve">
+    <value>Gecontroleerd om {0}</value>
+  </data>
 </root>

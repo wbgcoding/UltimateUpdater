@@ -153,6 +153,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
             if (_scanUiActive)
                 Flush();
         };
+        StartLastCheckedTimer();
 
         // The view is built over the visible rows, not over Updates with a filter callback: ICollectionView.Refresh() raises a Reset that discards every row container, so switching one filter would re-create and re-animate unchanged rows. Maintaining the visible set by hand turns a filter change into the few Add and Remove notifications it really is.
         UpdatesView = CollectionViewSource.GetDefaultView(_visible);
@@ -242,6 +243,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
     {
         OnPropertyChanged(nameof(ToolbarCleanupText));
         OnPropertyChanged(nameof(ToolbarUninstallerText));
+        OnPropertyChanged(nameof(LastCheckedText));
         OnPropertyChanged(nameof(HeadlineText));
         OnPropertyChanged(nameof(HeadlineCriticalText));
         OnPropertyChanged(nameof(SubheadlineText));
