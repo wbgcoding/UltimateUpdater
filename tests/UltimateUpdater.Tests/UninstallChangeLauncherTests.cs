@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater.Tests;
@@ -11,6 +12,7 @@ public class UninstallChangeLauncherTests
     [InlineData("C:\\Program Files\\Foo\\")]
     [InlineData("C:\\dir with space\\\\")]
     [InlineData("tail\\\\\"quote")]
+    [InlineData("x　y")]
     [InlineData("")]
     public void The_arguments_survive_a_round_trip_through_the_windows_split(string argument)
     {
@@ -19,6 +21,33 @@ public class UninstallChangeLauncherTests
         var line = UninstallChangeLauncher.JoinArguments(arguments);
 
         Assert.Equal(arguments, UninstallCommandLine.SplitArguments(line));
+
+        // The program that is started splits the line with the real shell32 routine; the first entry is the dummy program name.
+        Assert.Equal(["prog", .. arguments], ShellSplit("prog " + line));
+    }
+
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern IntPtr CommandLineToArgvW(string commandLine, out int argumentCount);
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr LocalFree(IntPtr memory);
+
+    private static string[] ShellSplit(string commandLine)
+    {
+        var list = CommandLineToArgvW(commandLine, out var count);
+        Assert.NotEqual(IntPtr.Zero, list);
+        try
+        {
+            var result = new string[count];
+            for (var i = 0; i < count; i++)
+                result[i] = Marshal.PtrToStringUni(Marshal.ReadIntPtr(list, i * IntPtr.Size)) ?? string.Empty;
+
+            return result;
+        }
+        finally
+        {
+            LocalFree(list);
+        }
     }
 
     [Fact]
