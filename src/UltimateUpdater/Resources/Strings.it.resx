@@ -597,9 +597,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Avvisa quando la pulizia è in ritardo</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Avanzate</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Apri</value>
   </data>

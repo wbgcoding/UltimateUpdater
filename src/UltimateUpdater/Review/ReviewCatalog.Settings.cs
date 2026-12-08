@@ -21,7 +21,6 @@ internal static partial class ReviewCatalog
         ("AppearanceHeader", "appearance"),
         ("StartupHeader", "startup"),
         ("UpdatesHeader", "updates"),
-        ("AdvancedHeader", "advanced"),
         ("AboutExpander", "about"),
     ];
 

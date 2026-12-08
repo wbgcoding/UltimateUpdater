@@ -597,9 +597,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Me rappeler quand un nettoyage est en retard</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Avancé</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Ouvrir</value>
   </data>

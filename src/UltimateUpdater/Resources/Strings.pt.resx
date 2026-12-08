@@ -597,9 +597,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Avisar quando a limpeza estiver atrasada</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Avançado</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Abrir</value>
   </data>

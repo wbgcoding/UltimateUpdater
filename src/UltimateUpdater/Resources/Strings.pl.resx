@@ -597,9 +597,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Przypomnij, gdy czyszczenie jest zaległe</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Zaawansowane</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Otwórz</value>
   </data>

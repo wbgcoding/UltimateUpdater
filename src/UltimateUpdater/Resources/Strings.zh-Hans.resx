@@ -597,9 +597,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>清理逾期时提醒我</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>高级</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>打开</value>
   </data>

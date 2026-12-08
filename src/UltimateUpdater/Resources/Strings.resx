@@ -597,9 +597,6 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Remind me when cleanup is overdue</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Advanced</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Open</value>
   </data>

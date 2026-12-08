@@ -597,9 +597,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>クリーンアップの期限を過ぎたときに通知する</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>詳細設定</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>開く</value>
   </data>

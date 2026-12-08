@@ -53,7 +53,6 @@
             <ListBoxItem Tag="AppearanceHeader" Content="{Binding Loc[SettingsAppearanceGroup]}"/>
             <ListBoxItem Tag="StartupHeader" Content="{Binding Loc[SettingsStartupGroup]}"/>
             <ListBoxItem Tag="UpdatesHeader" Content="{Binding Loc[SettingsUpdatesGroup]}"/>
-            <ListBoxItem Tag="AdvancedHeader" Content="{Binding Loc[SettingsAdvancedGroup]}"/>
             <ListBoxItem Tag="AboutExpander" Content="{Binding Loc[AboutTitle]}"/>
         </ListBox>
 
@@ -78,8 +77,6 @@
                 <local:StartupSection/>
 
                 <local:AppUpdatesSection/>
-
-                <local:AdvancedSection/>
 
                 <local:AboutSection/>
             </StackPanel>

@@ -597,9 +597,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Temizlik geciktiğinde hatırlat</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Gelişmiş</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Aç</value>
   </data>

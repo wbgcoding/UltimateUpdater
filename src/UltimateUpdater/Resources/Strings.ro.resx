@@ -597,9 +597,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Amintește-mi când curățarea întârzie</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Avansat</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Deschide</value>
   </data>

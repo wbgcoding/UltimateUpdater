@@ -597,9 +597,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Erinnern, wenn lange nicht bereinigt wurde</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Erweitert</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Öffnen</value>
   </data>
