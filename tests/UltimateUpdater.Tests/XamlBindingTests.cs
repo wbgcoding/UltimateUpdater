@@ -23,7 +23,8 @@ public class XamlBindingTests
             "MainWindow.xaml",
             typeof(MainViewModel),
             typeof(UpdateRowViewModel),
-            typeof(ProviderStatusViewModel));
+            typeof(ProviderStatusViewModel),
+            typeof(PillsSummaryViewModel));
 
     [Fact]
     public void SettingsWindow_bindings_all_exist() =>
