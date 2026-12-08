@@ -11,6 +11,9 @@ public enum CleanupElevationPolicy
 
     /// <summary>Never uses the elevated helper: the areas that need administrator rights are skipped.</summary>
     Never,
+
+    /// <summary>Starts the elevated helper only through the background service, which needs no prompt: the caller has set the helper's service route first. Without a route the areas that need administrator rights are skipped, so this never raises a prompt.</summary>
+    ServiceOnly,
 }
 
 /// <summary>

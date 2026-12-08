@@ -28,7 +28,12 @@ public partial class CleanupViewModel
     public event EventHandler<CleanupRunReport>? RunCompleted;
 
     /// <summary>The elevated helper may be started (which raises the UAC prompt): always for the window, only on <see cref="CleanupElevationPolicy.PromptAllowed"/> for an unattended run.</summary>
-    private bool AllowHelperStart => !Unattended || UnattendedElevation == CleanupElevationPolicy.PromptAllowed;
+    private bool AllowHelperStart =>
+        !Unattended || UnattendedElevation == CleanupElevationPolicy.PromptAllowed || ServiceOnlyReady;
+
+    /// <summary>The policy is <see cref="CleanupElevationPolicy.ServiceOnly"/> and the helper has a service route, so starting it never shows a prompt.</summary>
+    private bool ServiceOnlyReady =>
+        UnattendedElevation == CleanupElevationPolicy.ServiceOnly && _elevated is { ServiceRoute: not null };
 
     /// <summary>The running elevated helper can take rows: it runs, and an unattended run is not under <see cref="CleanupElevationPolicy.Never"/>.</summary>
     private bool HelperUsable =>
@@ -41,6 +46,7 @@ public partial class CleanupViewModel
         {
             CleanupElevationPolicy.PromptAllowed => _elevated is not null,
             CleanupElevationPolicy.OnlyIfHelperRunning => _elevated is { IsRunning: true },
+            CleanupElevationPolicy.ServiceOnly => ServiceOnlyReady,
             _ => false,
         };
 

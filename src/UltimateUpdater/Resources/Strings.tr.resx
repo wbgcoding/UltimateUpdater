@@ -3776,4 +3776,19 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>Yoksay</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>Temizlik tamamlandı</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0}: {1} boşaltıldı.</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>Zamanlanmış bir temizlik, profili artık var olmadığı için çalışmadı. Ayarlardan başka bir profil seç.</value>
+  </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>{0} görevi tamamlandı: {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>{0} dosya, {1}</value>
+  </data>
 </root>

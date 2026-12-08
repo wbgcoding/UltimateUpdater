@@ -212,6 +212,12 @@ public sealed class NotificationService
     }
 
     /// <summary>
+    /// A balloon for a scheduled job that did something on the user's behalf (a cleanup plan freed space, a task ran). Not
+    /// tied to the "notify when updates are found" switch, and held back like every other message while the user is busy.
+    /// </summary>
+    public void NotifyMessage(string title, string message) => Raise(title, message);
+
+    /// <summary>
     /// A batch that finished while the window was hidden to tray never opens the restart dialog
     /// (nobody is watching for it); the banner still shows once the window is reopened, and this balloon
     /// is the one thing that reaches the user right away. Reuses the same sentence the banner itself
