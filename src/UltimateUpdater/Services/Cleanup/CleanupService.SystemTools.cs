@@ -643,6 +643,29 @@ public partial class CleanupService
         return failedHandler is null;
     }
 
+    /// <summary>
+    /// Takes the OTHER profile slot's flag off every handler before this slot's profile is written. A worker
+    /// that was killed mid-run never reached the removal in its <c>finally</c>, so the previous-installations
+    /// flag (4712) or the allow-list flag (4711) can still sit in the registry; a later <c>cleanmgr /sagerun</c>
+    /// of that number, by hand or from another tool, would then run it. Best effort: a flag that cannot be
+    /// cleared does not change what this run executes. Returns how many could not be cleared.
+    /// </summary>
+    /// <param name="number">The slot about to be written; the other one is cleared.</param>
+    /// <param name="handlerNames">Every subkey name under VolumeCaches.</param>
+    /// <param name="tryClear">Removes the flag of one slot from one handler; true when it is gone.</param>
+    internal static int ClearOtherSlotFlags(int number, IEnumerable<string> handlerNames, Func<int, string, bool> tryClear)
+    {
+        var other = number == SagesetNumberPreviousInstallations ? SagesetNumber : SagesetNumberPreviousInstallations;
+        var failed = 0;
+        foreach (var handler in handlerNames)
+        {
+            if (!tryClear(other, handler))
+                failed++;
+        }
+
+        return failed;
+    }
+
     private bool TryWriteSagesetProfile(int number, IReadOnlyList<string> profileHandlers)
     {
         const string root = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches";
@@ -668,6 +691,22 @@ public partial class CleanupService
                     return (Name: name, HasFlag: true);
                 }
             }).ToList();
+
+            var stale = ClearOtherSlotFlags(number, handlers.Select(h => h.Name), (slot, handler) =>
+            {
+                try
+                {
+                    using var key = caches.OpenSubKey(handler, writable: true);
+                    key?.DeleteValue($"StateFlags{slot:0000}", throwOnMissingValue: false);
+                    return true;
+                }
+                catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or IOException)
+                {
+                    return false;
+                }
+            });
+            if (stale > 0)
+                logging.Info($"Cleanup: {stale} stale Disk Cleanup selection(s) of the other profile could not be cleared.");
 
             var clean = ClearForeignHandlerFlags(handlers, profileHandlers, handler =>
             {

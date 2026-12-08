@@ -11,6 +11,32 @@ public class DiskCleanupProfileTests
     private static CleanupTarget Row(string id) => CleanupCatalog.Build().Single(t => t.Id == id);
 
     [Fact]
+    public void Writing_either_profile_first_clears_the_other_slots_flag_on_every_handler()
+    {
+        string[] handlers = ["Temporary Files", "Previous Installations", "Thumbnail Cache"];
+
+        var cleared = new List<(int Slot, string Handler)>();
+        Assert.Equal(0, CleanupService.ClearOtherSlotFlags(4712, handlers, (slot, handler) => { cleared.Add((slot, handler)); return true; }));
+        Assert.Equal(handlers.Select(h => (4711, h)), cleared);
+
+        cleared.Clear();
+        Assert.Equal(0, CleanupService.ClearOtherSlotFlags(4711, handlers, (slot, handler) => { cleared.Add((slot, handler)); return true; }));
+        Assert.Equal(handlers.Select(h => (4712, h)), cleared);
+    }
+
+    [Fact]
+    public void A_stale_flag_that_cannot_be_cleared_is_counted_and_never_stops_the_others()
+    {
+        string[] handlers = ["A", "B", "C"];
+        var tried = new List<string>();
+
+        var failed = CleanupService.ClearOtherSlotFlags(4711, handlers, (_, handler) => { tried.Add(handler); return handler != "B"; });
+
+        Assert.Equal(1, failed);
+        Assert.Equal(handlers, tried);
+    }
+
+    [Fact]
     public void The_allow_list_cannot_be_changed_through_any_reference_to_it()
     {
         var list = CleanupService.SafeVolumeCaches;
