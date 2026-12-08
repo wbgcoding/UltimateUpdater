@@ -602,8 +602,7 @@ public partial class CleanupService
     /// here is a cache or a temporary file. Anything that could remove user data or a rollback path is
     /// absent on purpose, and absence is the safe default: an unlisted handler simply does not run.
     /// </summary>
-    internal static readonly string[] SafeVolumeCaches =
-    [
+    internal static readonly IReadOnlyList<string> SafeVolumeCaches = System.Collections.Immutable.ImmutableArray.Create(
         "Temporary Files",
         "Temporary Setup Files",
         "Downloaded Program Files",
@@ -615,8 +614,7 @@ public partial class CleanupService
         "Windows Error Reporting System Queue Files",
         "Old ChkDsk Files",
         "Setup Log Files",
-        "Update Cleanup",
-    ];
+        "Update Cleanup");
 
     /// <summary>
     /// Makes the profile slot belong to the allow-list alone: a handler outside it that already carries our

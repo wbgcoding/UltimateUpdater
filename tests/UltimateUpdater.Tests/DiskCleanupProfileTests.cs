@@ -11,6 +11,16 @@ public class DiskCleanupProfileTests
     private static CleanupTarget Row(string id) => CleanupCatalog.Build().Single(t => t.Id == id);
 
     [Fact]
+    public void The_allow_list_cannot_be_changed_through_any_reference_to_it()
+    {
+        var list = CleanupService.SafeVolumeCaches;
+
+        Assert.IsNotType<string[]>(list);
+        Assert.Throws<NotSupportedException>(() => ((IList<string>)list)[0] = CleanupTarget.PreviousInstallationsHandler);
+        Assert.DoesNotContain(CleanupTarget.PreviousInstallationsHandler, list, StringComparer.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void The_4711_profile_never_contains_previous_installations()
     {
         Assert.DoesNotContain(CleanupTarget.PreviousInstallationsHandler, CleanupService.SafeVolumeCaches, StringComparer.OrdinalIgnoreCase);
