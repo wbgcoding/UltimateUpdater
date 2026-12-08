@@ -229,6 +229,7 @@ public partial class MainViewModel
         RefreshSelectionState();
         OnPropertyChanged(nameof(HeadlineText));
         OnPropertyChanged(nameof(HeadlineCriticalText));
+        RefreshTrayStatus();
 
         _ = Background.Run(RunInstallLoopAsync(), _logging, "install loop");
     }

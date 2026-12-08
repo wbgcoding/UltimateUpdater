@@ -3584,4 +3584,19 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Bu alanı yeniden denetle</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} güncelleme var</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 güncelleme var</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} güncelleme var, {1} tanesi kritik</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Her şey güncel</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Henüz denetlenmedi</value>
+  </data>
 </root>

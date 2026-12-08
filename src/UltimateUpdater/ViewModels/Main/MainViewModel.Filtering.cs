@@ -208,6 +208,7 @@ public partial class MainViewModel
             RefreshViewSafely(ManualOnlyView, nameof(ManualOnlyView));
         OnPropertyChanged(nameof(ScanProgressDone));
         OnPropertyChanged(nameof(ScanProgressTotal));
+        RefreshTrayStatus();
     }
 
     /// <summary>Refreshes a view and swallows the failure. Under CPU contention a WPF <see cref="ListCollectionView"/> can throw a bare <see cref="NullReferenceException"/> from its own refresh code, a framework timing hazard rather than a bug in the call order. <see cref="RefreshHeader"/> runs from <see cref="FinishScanUiAsync"/> right before <see cref="RemoveStaleRows"/>, the cache save and clearing <see cref="IsScanning"/>: an escaping exception would skip those and ScanAsync's <c>_scanGate.Release()</c>, wedging every later scan. A missed repaint is cosmetic and heals on the next tick.</summary>

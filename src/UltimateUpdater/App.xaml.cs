@@ -395,7 +395,24 @@ public partial class App : Application
         _tray = new TrayIconService(logging);
         _tray.OpenRequested += () => Dispatcher.Invoke(mainWindow.BringToFront);
         _tray.ScanRequested += () => Dispatcher.Invoke(() => mainViewModel.ScanCommand.Execute(null));
+        // The same actions as the toolbar buttons and their shortcuts. Cleanup and uninstaller are independent windows;
+        // history and settings are owned dialogs, so the main window comes up first to be their owner.
+        _tray.CleanupRequested += () => Dispatcher.Invoke(() => mainViewModel.ShowCleanupCommand.Execute(null));
+        _tray.UninstallerRequested += () => Dispatcher.Invoke(() => mainViewModel.ShowUninstallerCommand.Execute(null));
+        _tray.HistoryRequested += () => Dispatcher.Invoke(() =>
+        {
+            mainWindow.BringToFront();
+            mainViewModel.ShowHistoryCommand.Execute(null);
+        });
+        _tray.SettingsRequested += () => Dispatcher.Invoke(() =>
+        {
+            mainWindow.BringToFront();
+            mainViewModel.ShowSettingsCommand.Execute(null);
+        });
+        _tray.HelpRequested += () => Dispatcher.Invoke(() => HelpWindow.ShowFor(HelpTopic.Main));
         _tray.ExitRequested += () => Dispatcher.Invoke(ExitApplication);
+        _tray.SetStatus(mainViewModel.CurrentTrayStatus());
+        mainViewModel.TrayStatusChanged += status => Dispatcher.Invoke(() => _tray.SetStatus(status));
         _tray.Show();
 
         notifications.NotificationRequested += (title, message) => _tray.ShowBalloon(title, message);

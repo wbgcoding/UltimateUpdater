@@ -3584,4 +3584,19 @@ Continue with admin rights?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Check this area again</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} updates available</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 update available</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} updates available, {1} critical</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Everything is up to date</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Not checked yet</value>
+  </data>
 </root>

@@ -3584,4 +3584,19 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>この項目を再確認</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} 件の更新があります</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 件の更新があります</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} 件の更新があります(うち重要 {1} 件)</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>すべて最新です</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>まだ確認していません</value>
+  </data>
 </root>

@@ -636,6 +636,7 @@ public partial class MainViewModel
             {
                 OnPropertyChanged(nameof(HeadlineText));
                 OnPropertyChanged(nameof(HeadlineCriticalText));
+                RefreshTrayStatus();
                 RefreshPillOpenCounts();
             }
 

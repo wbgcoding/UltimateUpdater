@@ -3584,4 +3584,19 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Verifică din nou această zonă</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} actualizări disponibile</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 actualizare disponibilă</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} actualizări disponibile, {1} critice</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Totul este la zi</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Încă nu s-a verificat</value>
+  </data>
 </root>

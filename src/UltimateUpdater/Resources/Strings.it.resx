@@ -3584,4 +3584,19 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Ricontrolla quest'area</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} aggiornamenti disponibili</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 aggiornamento disponibile</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} aggiornamenti disponibili, {1} critici</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Tutto aggiornato</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Non ancora controllato</value>
+  </data>
 </root>

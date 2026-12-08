@@ -3584,4 +3584,19 @@ Esto no se puede deshacer.</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Volver a comprobar esta área</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} actualizaciones disponibles</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 actualización disponible</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} actualizaciones disponibles, {1} críticas</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Todo está actualizado</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Aún no comprobado</value>
+  </data>
 </root>

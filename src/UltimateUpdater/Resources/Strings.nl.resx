@@ -3584,4 +3584,19 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Dit onderdeel opnieuw controleren</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>{0} updates beschikbaar</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>1 update beschikbaar</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>{0} updates beschikbaar, waarvan {1} kritiek</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Alles is up-to-date</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Nog niet gecontroleerd</value>
+  </data>
 </root>

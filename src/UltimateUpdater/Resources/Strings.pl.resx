@@ -3584,4 +3584,19 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Sprawdź ponownie ten obszar</value>
   </data>
+  <data name="TrayCountLine" xml:space="preserve">
+    <value>Dostępne aktualizacje: {0}</value>
+  </data>
+  <data name="TrayCountLineOne" xml:space="preserve">
+    <value>Dostępna 1 aktualizacja</value>
+  </data>
+  <data name="TrayCountCritical" xml:space="preserve">
+    <value>Dostępne aktualizacje: {0}, w tym krytyczne: {1}</value>
+  </data>
+  <data name="TrayCountNone" xml:space="preserve">
+    <value>Wszystko jest aktualne</value>
+  </data>
+  <data name="TrayCountNotChecked" xml:space="preserve">
+    <value>Jeszcze nie sprawdzono</value>
+  </data>
 </root>
