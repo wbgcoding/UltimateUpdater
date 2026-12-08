@@ -49,6 +49,26 @@ public class ProgramListExportTests
         Assert.Equal("'=a", CsvWriter.Row(["=a"]));
     }
 
+    [Theory]
+    [InlineData("a;=1+1", "\"a;'=1+1\"")]
+    [InlineData("a,=1+1", "\"a,'=1+1\"")]
+    [InlineData("a; =HYPERLINK(\"x\")", "\"a; '=HYPERLINK(\"\"x\"\")\"")]
+    [InlineData("a;\"-2\"", "\"a;\"\"'-2\"\"\"")]
+    public void Csv_neutralises_a_formula_after_a_separator_in_any_column(string value, string expected)
+    {
+        Assert.Equal("x," + expected, CsvWriter.Row(["x", value]));
+    }
+
+    [Theory]
+    [InlineData("Tool - Pro")]
+    [InlineData("A+B Suite")]
+    [InlineData("mail@host")]
+    [InlineData("a=b")]
+    public void Csv_leaves_a_normal_name_with_inner_operators_unchanged(string value)
+    {
+        Assert.Equal("x," + value, CsvWriter.Row(["x", value]));
+    }
+
     [Fact]
     public void Csv_never_contains_the_folder_or_the_command()
     {
