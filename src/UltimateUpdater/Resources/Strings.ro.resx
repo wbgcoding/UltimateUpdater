@@ -3635,4 +3635,16 @@ Continuați cu drepturi de administrator?</value>
   <data name="PillRescan" xml:space="preserve">
     <value>Verifică din nou</value>
   </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} surse verificate</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} surse verificate, {1} cu o problemă</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Afișează toate sursele</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Mai puține</value>
+  </data>
 </root>

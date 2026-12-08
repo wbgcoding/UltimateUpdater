@@ -3635,4 +3635,16 @@ Continuare con privilegi di amministratore?</value>
   <data name="PillRescan" xml:space="preserve">
     <value>Controlla di nuovo</value>
   </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} fonti controllate</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} fonti controllate, {1} con un problema</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Mostra tutte le fonti</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Meno</value>
+  </data>
 </root>

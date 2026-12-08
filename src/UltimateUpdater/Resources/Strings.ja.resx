@@ -3635,4 +3635,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="PillRescan" xml:space="preserve">
     <value>もう一度確認</value>
   </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} 件のソースを確認済み</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} 件のソースを確認済み、{1} 件に問題あり</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>すべてのソースを表示</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>少なく表示</value>
+  </data>
 </root>

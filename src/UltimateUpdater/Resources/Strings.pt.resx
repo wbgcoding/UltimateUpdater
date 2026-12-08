@@ -3635,4 +3635,16 @@ Continuar com direitos de administrador?</value>
   <data name="PillRescan" xml:space="preserve">
     <value>Verificar novamente</value>
   </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} fontes verificadas</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} fontes verificadas, {1} com problema</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Mostrar todas as fontes</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Menos</value>
+  </data>
 </root>

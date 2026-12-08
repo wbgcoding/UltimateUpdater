@@ -3635,4 +3635,16 @@ Doorgaan met beheerdersrechten?</value>
   <data name="PillRescan" xml:space="preserve">
     <value>Opnieuw controleren</value>
   </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} bronnen gecontroleerd</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} bronnen gecontroleerd, {1} met een probleem</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Alle bronnen tonen</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Minder</value>
+  </data>
 </root>

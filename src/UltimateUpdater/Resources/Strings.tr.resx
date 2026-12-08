@@ -3635,4 +3635,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="PillRescan" xml:space="preserve">
     <value>Yeniden denetle</value>
   </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} kaynak denetlendi</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} kaynak denetlendi, {1} sorunlu</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Tüm kaynakları göster</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Daha az</value>
+  </data>
 </root>

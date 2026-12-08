@@ -8,6 +8,7 @@
         xmlns:converters="clr-namespace:UltimateUpdater.Views.Converters"
         xmlns:scan="clr-namespace:UltimateUpdater.Services.Scan"
         xmlns:main="clr-namespace:UltimateUpdater.Views.Main"
+        xmlns:vm="clr-namespace:UltimateUpdater.ViewModels.Main"
         mc:Ignorable="d"
         Title="{Binding Loc[AppTitle]}"
         Height="820" Width="1160"
@@ -265,8 +266,44 @@
                 <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
                     <!-- One flat wrapping row of pills, no category headers. Each pill
                          sizes to its own content. -->
-                    <ItemsControl ItemsSource="{Binding PillView}"
-                                  ItemTemplate="{StaticResource SourcePillTemplate}">
+                    <ItemsControl ItemsSource="{Binding PillItems}">
+                        <ItemsControl.Resources>
+                            <DataTemplate DataType="{x:Type vm:ProviderStatusViewModel}">
+                                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource SourcePillTemplate}"/>
+                            </DataTemplate>
+                            <!-- The one pill for every healthy source; a click shows or hides the single pills.
+                                 Hidden while there is nothing to fold. -->
+                            <DataTemplate DataType="{x:Type vm:PillsSummaryViewModel}">
+                                <Border x:Name="PillsSummaryBorder"
+                                        Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="12" Padding="10,3" Margin="0,0,6,6"
+                                        HorizontalAlignment="Left" Cursor="Hand"
+                                        ToolTip="{Binding Tooltip}"
+                                        ToolTipService.InitialShowDelay="150"
+                                        Focusable="True" KeyDown="OnClickTargetKeyDown"
+                                        AutomationProperties.Name="{Binding Text}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsVisible}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Border.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick"
+                                                      Command="{Binding DataContext.TogglePillsCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
+                                    </Border.InputBindings>
+                                    <TextBlock Text="{Binding Text}"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                               FontSize="12" VerticalAlignment="Center"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.Resources>
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <WrapPanel Orientation="Horizontal"/>

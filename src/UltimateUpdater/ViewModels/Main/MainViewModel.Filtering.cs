@@ -225,30 +225,33 @@ public partial class MainViewModel
         }
     }
 
-    /// <summary>Each pill's sort and filter keys as <see cref="PillView"/> last applied them, and the scanning flag its filter reads.</summary>
-    private Dictionary<ProviderStatusViewModel, (int RunningRank, bool IsNoteworthy, bool IsFilterActive, string DisplayName)> _pillViewKeys = [];
+    /// <summary>Each pill's sort and filter keys as <see cref="PillView"/> last applied them.</summary>
+    private Dictionary<ProviderStatusViewModel, (int RunningRank, bool ShowsAsOwnPill, string DisplayName)> _pillViewKeys = [];
 
-    private bool _pillViewAppliedWhileScanning;
-
-    /// <summary>A Refresh raises a Reset and the pills' ItemsControl rebuilds every pill button, closing an open tooltip or menu and dropping a click in progress, which on the flush tick would happen several times a second. The view needs one only when a key it sorts or filters by changed (<see cref="ProviderStatusViewModel.RunningRank"/>, IsNoteworthy, the name, <see cref="IsScanning"/>). A pill is added before its first status is applied, so one not seen here yet counts as a change.</summary>
+    /// <summary>A Refresh raises a Reset and the pills' ItemsControl rebuilds every pill button, closing an open tooltip or menu and dropping a click in progress, which on the flush tick would happen several times a second. The view needs one only when a key it sorts or filters by changed (<see cref="ProviderStatusViewModel.RunningRank"/>, whether the pill stands on its own, the name). A pill is added before its first status is applied, so one not seen here yet counts as a change. The summary pill's wording is cheap and is updated every time.</summary>
     private void RefreshPillViewIfKeysChanged()
     {
-        var keys = new Dictionary<ProviderStatusViewModel, (int RunningRank, bool IsNoteworthy, bool IsFilterActive, string DisplayName)>(ProviderStatuses.Count);
-        var changed = _pillViewAppliedWhileScanning != IsScanning;
+        UpdatePillsSummary();
+
+        var keys = new Dictionary<ProviderStatusViewModel, (int RunningRank, bool ShowsAsOwnPill, string DisplayName)>(ProviderStatuses.Count);
+        var changed = false;
         foreach (var pill in ProviderStatuses)
         {
-            var key = (pill.RunningRank, pill.IsNoteworthy, pill.IsFilterActive, pill.DisplayName);
+            var key = (pill.RunningRank, ShowsAsOwnPill(pill), pill.DisplayName);
             keys[pill] = key;
             if (!_pillViewKeys.TryGetValue(pill, out var applied) || applied != key)
                 changed = true;
         }
+
+        // A pill that left the list changed the row too.
+        if (keys.Count != _pillViewKeys.Count)
+            changed = true;
 
         // Recorded only once the view really applied them: a failed refresh is retried next time.
         if (changed && !RefreshViewSafely(PillView, nameof(PillView)))
             return;
 
         _pillViewKeys = keys;
-        _pillViewAppliedWhileScanning = IsScanning;
     }
 
     /// <summary>Grouped and filtered view the table binds to; Updates stays the unfiltered source.</summary>

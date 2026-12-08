@@ -3635,4 +3635,16 @@ Esto no se puede deshacer.</value>
   <data name="PillRescan" xml:space="preserve">
     <value>Comprobar de nuevo</value>
   </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>{0} fuentes comprobadas</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>{0} fuentes comprobadas, {1} con problemas</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Mostrar todas las fuentes</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Menos</value>
+  </data>
 </root>

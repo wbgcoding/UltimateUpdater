@@ -3635,4 +3635,16 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="PillRescan" xml:space="preserve">
     <value>Sprawdź ponownie</value>
   </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>Sprawdzono źródeł: {0}</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>Sprawdzono źródeł: {0}, z problemem: {1}</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>Pokaż wszystkie źródła</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>Mniej</value>
+  </data>
 </root>

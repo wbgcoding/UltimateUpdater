@@ -183,8 +183,8 @@ public partial class MainViewModel : ObservableObject, IRowActions
 
         // The pills sit in one flat wrapping row with no category headers, only the noteworthy ones, ordered by category then name. A ListCollectionView of its own, never the View of a throwaway CollectionViewSource: nothing would keep that source alive, and once collected WPF's view manager detaches the view from the collection and every Refresh throws inside PrepareLocalArray.
         PillView = new ListCollectionView(ProviderStatuses);
-        // While a scan runs every source shows, so its wait, run, done or error state is visible; afterwards IsNoteworthy alone decides.
-        PillView.Filter = candidate => candidate is ProviderStatusViewModel vm && (IsScanning || vm.IsNoteworthy || vm.IsFilterActive);
+        // Healthy sources fold into the summary pill; only a pill worth a look (or all of them, on request) is a single pill.
+        PillView.Filter = candidate => candidate is ProviderStatusViewModel vm && ShowsAsOwnPill(vm);
         // Running sources float to the top while scanning; once nothing runs this key is equal for everyone and the category order beneath it remains.
         PillView.SortDescriptions.Add(
             new SortDescription(nameof(ProviderStatusViewModel.RunningRank), ListSortDirection.Ascending));
@@ -192,6 +192,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
             new SortDescription(nameof(ProviderStatusViewModel.GroupOrder), ListSortDirection.Ascending));
         PillView.SortDescriptions.Add(
             new SortDescription(nameof(ProviderStatusViewModel.DisplayName), ListSortDirection.Ascending));
+        InitializePillItems();
 
         // Assign via the generated properties, not the backing fields, so the OnXChanged callbacks apply theme and localization on startup.
         SelectedLanguage = settings.Current.Ui.Language;
@@ -276,6 +277,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
         foreach (var pill in ProviderStatuses)
             pill.RefreshLocalizedText();
 
+        UpdatePillsSummary();
         ApplyGrouping();
 
         _historyViewModel?.RefreshLocalizedText();

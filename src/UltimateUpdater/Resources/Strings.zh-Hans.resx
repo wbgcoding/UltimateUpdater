@@ -3635,4 +3635,16 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="PillRescan" xml:space="preserve">
     <value>重新检查</value>
   </data>
+  <data name="PillsSummary" xml:space="preserve">
+    <value>已检查 {0} 个来源</value>
+  </data>
+  <data name="PillsSummaryProblems" xml:space="preserve">
+    <value>已检查 {0} 个来源，{1} 个有问题</value>
+  </data>
+  <data name="PillsExpandTooltip" xml:space="preserve">
+    <value>显示所有来源</value>
+  </data>
+  <data name="PillsCollapse" xml:space="preserve">
+    <value>收起</value>
+  </data>
 </root>

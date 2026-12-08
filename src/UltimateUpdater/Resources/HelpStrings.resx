@@ -57,7 +57,7 @@
     <value>Sources</value>
   </data>
   <data name="HelpSourcesBody" xml:space="preserve">
-    <value>The pills under the table are the places the app checks, such as winget or Steam. Click a pill to show only its rows. Right-click it to check it again or to switch the source off. A red pill could not be checked: point at it to read why.</value>
+    <value>The pills under the table are the places the app checks, such as winget or Steam. Click a pill to show only its rows. Right-click it to check it again or to switch the source off. A red pill could not be checked: point at it to read why. Sources without anything to report are folded into one pill; click it to show them all.</value>
   </data>
   <data name="HelpTipsTitle" xml:space="preserve">
     <value>Tips</value>
