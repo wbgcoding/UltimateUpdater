@@ -3899,4 +3899,13 @@ Esto no se puede deshacer.</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker no se está ejecutando, por lo que no se puede medir su caché de compilación.</value>
   </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Versiones antiguas de .NET</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>SDK y runtimes que una revisión más reciente de la misma serie ha sustituido. La más reciente de cada serie siempre se conserva.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Un proyecto fijado exactamente a esta versión del SDK necesita volver a instalarla.</value>
+  </data>
 </root>

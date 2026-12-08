@@ -3899,4 +3899,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker çalışmıyor, bu yüzden derleme önbelleği ölçülemiyor.</value>
   </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Eski .NET sürümleri</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>Aynı serinin daha yeni bir yaması tarafından değiştirilen SDK'lar ve çalışma zamanları. Her serinin en yenisi her zaman kalır.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Tam olarak bu SDK sürümüne sabitlenmiş bir proje, onun yeniden yüklenmesini gerektirir.</value>
+  </data>
 </root>

@@ -3899,4 +3899,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker が実行されていないため、ビルドキャッシュのサイズを測定できません。</value>
   </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>古い .NET バージョン</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>同じシリーズの新しいパッチに置き換えられた SDK とランタイムです。各シリーズの最新版は常に残ります。</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>この SDK バージョンを厳密に指定しているプロジェクトでは、再インストールが必要になります。</value>
+  </data>
 </root>

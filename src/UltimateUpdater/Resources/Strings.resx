@@ -3899,4 +3899,13 @@ Continue with admin rights?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker is not running, so its build cache cannot be measured.</value>
   </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Older .NET versions</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>SDKs and runtimes that a newer patch of the same series has replaced. The newest of each series always stays.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>A project pinned to exactly this SDK version needs it installed again.</value>
+  </data>
 </root>

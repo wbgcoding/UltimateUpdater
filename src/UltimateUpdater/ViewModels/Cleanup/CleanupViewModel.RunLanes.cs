@@ -32,7 +32,8 @@ public partial class CleanupViewModel
             or CleanupKind.AppCacheSweep or CleanupKind.LeftoverInstalls
             or CleanupKind.PipInstallLeftovers or CleanupKind.BrowserData
             or CleanupKind.DockerBuildCache => CleanupLane.File,
-        CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions => CleanupLane.Registry,
+        CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions
+            or CleanupKind.OldDotnetVersions => CleanupLane.Registry,
         CleanupKind.SystemRepair => CleanupLane.Repair,
         CleanupKind.DiskCleanup => CleanupLane.DiskCleanup,
         CleanupKind.Defragmentation => CleanupLane.Defrag,

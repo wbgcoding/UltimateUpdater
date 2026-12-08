@@ -80,4 +80,12 @@ public enum CleanupKind
     /// stopped Docker is "not available", never started by the cleanup. See <c>CleanupService.Docker</c>.
     /// </summary>
     DockerBuildCache,
+
+    /// <summary>
+    /// Installed .NET SDKs and runtimes a newer patch of the same series has replaced; see
+    /// <see cref="DotnetVersionDiscovery"/>. Every row is individually selectable and none is pre-selected. Removal runs
+    /// the installation's own registered uninstaller through the uninstaller's runner (which elevates a machine-wide setup
+    /// itself), never a delete of the folder; unelevated in this app, refused in the elevated worker.
+    /// </summary>
+    OldDotnetVersions,
 }

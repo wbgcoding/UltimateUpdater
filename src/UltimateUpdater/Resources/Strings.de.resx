@@ -3899,4 +3899,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker läuft nicht, deshalb lässt sich sein Build-Cache nicht messen.</value>
   </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Ältere .NET-Versionen</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>SDKs und Laufzeiten, die ein neuerer Patch derselben Reihe ersetzt hat. Die neueste jeder Reihe bleibt immer.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Ein Projekt, das genau diese SDK-Version festlegt, braucht sie dann neu installiert.</value>
+  </data>
 </root>

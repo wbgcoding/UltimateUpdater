@@ -3899,4 +3899,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker draait niet, daarom kan de buildcache niet worden gemeten.</value>
   </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Oudere .NET-versies</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>SDK's en runtimes die een nieuwere patch van dezelfde reeks heeft vervangen. De nieuwste van elke reeks blijft altijd staan.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Een project dat precies deze SDK-versie vastlegt, heeft haar opnieuw geïnstalleerd nodig.</value>
+  </data>
 </root>

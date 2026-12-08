@@ -90,6 +90,7 @@ public class CleanupLaneTests
     [InlineData(CleanupKind.DriverCleanup, CleanupViewModel.CleanupLane.Registry)]
     [InlineData(CleanupKind.PipInstallLeftovers, CleanupViewModel.CleanupLane.File)]
     [InlineData(CleanupKind.OldPythonVersions, CleanupViewModel.CleanupLane.Registry)]
+    [InlineData(CleanupKind.OldDotnetVersions, CleanupViewModel.CleanupLane.Registry)]
     public void LaneFor_assigns_every_real_kind_to_a_real_lane_none_of_them_nowhere(CleanupKind kind, CleanupViewModel.CleanupLane expectedLane)
     {
         Assert.Equal(expectedLane, CleanupViewModel.LaneFor(kind));

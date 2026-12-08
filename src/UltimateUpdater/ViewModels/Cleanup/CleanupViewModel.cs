@@ -92,6 +92,7 @@ public partial class CleanupViewModel : ObservableObject
         CleanupHistoryService? history = null, Func<Action<string>?, IReadOnlyList<CleanupTarget>>? catalogBuilder = null)
     {
         _service = service;
+        service.UninstallHost ??= elevated;
         _logging = logging;
         _settings = settings;
         _elevated = elevated;

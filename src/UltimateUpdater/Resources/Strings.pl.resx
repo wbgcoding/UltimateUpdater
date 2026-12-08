@@ -3899,4 +3899,13 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker nie jest uruchomiony, więc nie można zmierzyć jego pamięci podręcznej kompilacji.</value>
   </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Starsze wersje .NET</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>Zestawy SDK i środowiska uruchomieniowe, które zastąpiła nowsza poprawka z tej samej serii. Najnowsza wersja każdej serii zawsze zostaje.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Projekt przypięty dokładnie do tej wersji SDK wymaga jej ponownej instalacji.</value>
+  </data>
 </root>

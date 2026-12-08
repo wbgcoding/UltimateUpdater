@@ -3899,4 +3899,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker 未运行,因此无法测量其构建缓存。</value>
   </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>旧版 .NET</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>已被同一系列较新补丁取代的 SDK 和运行时。每个系列的最新版本始终保留。</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>固定使用此 SDK 版本的项目需要重新安装它。</value>
+  </data>
 </root>

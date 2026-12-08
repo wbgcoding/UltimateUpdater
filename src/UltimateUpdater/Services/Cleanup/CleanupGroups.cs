@@ -104,7 +104,7 @@ public static class CleanupGroups
         CleanupKind.DockerBuildCache => CleanupGroupKey.Caches,
 
         // An installed program (and its removal), so it sits with the program leftovers.
-        CleanupKind.OldPythonVersions => CleanupGroupKey.ProgramsAndLeftovers,
+        CleanupKind.OldPythonVersions or CleanupKind.OldDotnetVersions => CleanupGroupKey.ProgramsAndLeftovers,
 
         // One dynamic id per fixed drive, same reason RegistryCleanup is trusted by kind above
         // rather than by id; it frees no space, so it sits with the repair steps.

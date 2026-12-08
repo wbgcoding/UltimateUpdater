@@ -292,6 +292,7 @@ public class CleanupSafetyTests
             "registry-orphaned-uninstall",
             "driver-cleanup",
             "old-python-versions",
+            "old-dotnet-versions",
             "app-cache-sweep",
             "leftover-programs",
             // ResetBase removes the ability to uninstall an installed Windows update, the most

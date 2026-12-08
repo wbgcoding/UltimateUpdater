@@ -345,6 +345,12 @@ public static partial class CleanupCatalog
                 CleanupKind.OldPythonVersions, DefaultEnabled: false,
                 RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupOldPythonVersionsConsequence", NeedsElevation: true),
 
+            // The setup of each superseded SDK or runtime removes itself through the uninstaller's own runner, which asks
+            // for administrator rights per machine-wide setup; the row itself runs unelevated and ticks nothing by default.
+            new CleanupTarget("old-dotnet-versions", "CleanupOldDotnet", "CleanupOldDotnetDesc",
+                CleanupKind.OldDotnetVersions, DefaultEnabled: false,
+                RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupOldDotnetConsequence"),
+
             .. DeveloperTargets(profile),
             .. LauncherTargets(logWarning),
             .. BrowserTargets(),

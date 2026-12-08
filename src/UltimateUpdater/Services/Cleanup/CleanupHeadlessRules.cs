@@ -7,13 +7,13 @@ namespace UltimateUpdater.Services.Cleanup;
 /// </summary>
 public static class CleanupHeadlessRules
 {
-    /// <summary>False for a red area and for leftover installs, driver cleanup, old Python versions and registry cleanup.</summary>
+    /// <summary>False for a red area and for leftover installs, driver cleanup, old Python and .NET versions and registry cleanup.</summary>
     public static bool AllowsUnattended(CleanupTarget target)
     {
         ArgumentNullException.ThrowIfNull(target);
 
         return target.RiskLevel != CleanupRiskLevel.Risky
             && target.Kind is not (CleanupKind.LeftoverInstalls or CleanupKind.DriverCleanup
-                or CleanupKind.OldPythonVersions or CleanupKind.RegistryCleanup);
+                or CleanupKind.OldPythonVersions or CleanupKind.OldDotnetVersions or CleanupKind.RegistryCleanup);
     }
 }

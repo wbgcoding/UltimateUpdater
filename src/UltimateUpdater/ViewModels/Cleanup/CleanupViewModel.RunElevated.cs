@@ -202,6 +202,7 @@ public partial class CleanupViewModel
                 CleanupKind.DriverCleanup => SelectionFor(i).DriverDeviceInstanceIds.Count > 0
                     || SelectionFor(i).DriverPackageNames.Count > 0,
                 CleanupKind.OldPythonVersions => SelectionFor(i).PythonVersionPaths.Count > 0,
+                CleanupKind.OldDotnetVersions => SelectionFor(i).ConfirmedEntryPaths is { Count: > 0 },
                 _ => false,
             });
         // A restore point needs administrator rights; asking again would raise the UAC prompt the user just declined.

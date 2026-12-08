@@ -3899,4 +3899,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker nu rulează, de aceea cache-ul de build nu poate fi măsurat.</value>
   </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Versiuni .NET mai vechi</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>SDK-uri și runtime-uri înlocuite de un patch mai nou din aceeași serie. Cea mai nouă din fiecare serie rămâne mereu.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Un proiect fixat exact pe această versiune de SDK are nevoie ca ea să fie instalată din nou.</value>
+  </data>
 </root>
