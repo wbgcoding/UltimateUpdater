@@ -111,10 +111,12 @@ public sealed partial class HelpViewModel : ObservableObject, IDisposable
         ReportCopyFailed = outcome == ProblemReportOutcome.CopyFailed;
     }
 
-    /// <summary>Opens the diagnostics preview owned by <paramref name="owner"/>, this window; nothing is written until the user saves there.</summary>
+    /// <summary>Opens the diagnostics preview owned by the help window; nothing is written until the user saves there.</summary>
     [RelayCommand]
-    private void SaveDiagnostics(System.Windows.Window? owner)
+    private void SaveDiagnostics()
     {
+        var owner = Application.Current?.Windows.OfType<Views.Popups.HelpWindow>().FirstOrDefault(open => open.IsLoaded)
+                    ?? Application.Current?.MainWindow;
         if (owner is not null)
             _ = Background.Run(DiagnosticsPreviewWindow.ShowForAsync(owner, _logging), _logging, "diagnostics preview");
     }

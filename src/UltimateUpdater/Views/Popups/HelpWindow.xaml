@@ -117,7 +117,6 @@
                                Margin="0,0,8,8" Visibility="{Binding ReportProblemAvailable, Converter={StaticResource BoolToVisibility}}"/>
                     <ui:Button x:Name="SaveDiagnosticsButton" Content="{Binding SaveDiagnosticsText}"
                                Command="{Binding SaveDiagnosticsCommand}"
-                               CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                                Margin="0,0,8,8" Visibility="{Binding SaveDiagnosticsAvailable, Converter={StaticResource BoolToVisibility}}"/>
                     <ui:Button x:Name="OpenManualButton" Content="{Binding OpenManualText}" Command="{Binding OpenManualCommand}"
                                Margin="0,0,8,8"/>

@@ -65,8 +65,7 @@
                                        Command="{Binding ReportProblemCommand}"/>
                             <ui:Button x:Name="AboutSaveDiagnosticsButton" HorizontalAlignment="Stretch" Margin="0,8,0,0"
                                        Content="{Binding Loc[HelpSaveDiagnostics]}"
-                                       Command="{Binding SaveDiagnosticsCommand}"
-                                       CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                       Command="{Binding SaveDiagnosticsCommand}"/>
                         </StackPanel>
                     </Grid>
                     <WrapPanel Margin="0,12,0,0" ToolTip="{Binding AboutLegalFull}">

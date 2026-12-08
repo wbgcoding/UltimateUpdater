@@ -59,10 +59,12 @@ public partial class SettingsViewModel : ObservableObject
         ReportCopyFailed = outcome == ProblemReportOutcome.CopyFailed;
     }
 
-    /// <summary>Opens the diagnostics preview owned by <paramref name="owner"/>, the settings window; nothing is written until the user saves there.</summary>
+    /// <summary>Opens the diagnostics preview owned by the settings window; nothing is written until the user saves there.</summary>
     [RelayCommand]
-    private void SaveDiagnostics(System.Windows.Window? owner)
+    private void SaveDiagnostics()
     {
+        var owner = Application.Current?.Windows.OfType<SettingsWindow>().FirstOrDefault(open => open.IsLoaded)
+                    ?? Application.Current?.MainWindow;
         if (owner is not null)
             _ = Background.Run(DiagnosticsPreviewWindow.ShowForAsync(owner, _logging), _logging, "diagnostics preview");
     }
