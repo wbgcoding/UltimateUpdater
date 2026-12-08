@@ -151,7 +151,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
 
     public string FreedText => $"+{ByteSize.Format(FreedBytes)}";
 
-    /// <summary>Members eligible for a group-wide toggle; scopes the header checkbox's tri-state and toggle. A drive optimisation row is swept in only by ticking its own row.</summary>
+    /// <summary>Members eligible for a group-wide toggle; scopes the header checkbox's tri-state and toggle. A drive optimisation row and a Risky row (red) are swept in only by ticking their own row.</summary>
     private int VisibleCount => Items.Count(i => IsEligibleForGroupToggle(i) && i.IsVisibleUnderFilter);
 
     /// <summary>Counted over the same eligible rows as <see cref="VisibleCount"/>, or the header would read "8 of 6".</summary>
@@ -173,7 +173,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     public string SelectedRiskHint => CleanupItemViewModel.SelectedRiskHint(SelectedRiskLevel);
 
     private static bool IsEligibleForGroupToggle(CleanupItemViewModel item) =>
-        item.Target.Kind != CleanupKind.Defragmentation;
+        item.Target.Kind != CleanupKind.Defragmentation && item.Target.RiskLevel != CleanupRiskLevel.Risky;
 
     /// <summary>Tri-state for the header checkbox, bound one-way; the toggle is <see cref="ToggleSelectionCommand"/>.</summary>
     public bool? IsSelected => SelectedCount switch
@@ -183,7 +183,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         _ => null,
     };
 
-    /// <summary>Ticks every eligible row when fewer than all are selected, clears them when all are, so one click always resolves to a definite state. A drive optimisation row is left as it was.</summary>
+    /// <summary>Ticks every eligible row when fewer than all are selected, clears them when all are, so one click always resolves to a definite state. A drive optimisation row and a Risky row are left as they were.</summary>
     [RelayCommand]
     private void ToggleSelection()
     {

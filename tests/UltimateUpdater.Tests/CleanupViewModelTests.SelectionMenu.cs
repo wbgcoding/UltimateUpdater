@@ -21,6 +21,25 @@ public partial class CleanupViewModelTests
     }
 
     [Fact]
+    public void A_group_header_toggle_never_ticks_a_risky_row()
+    {
+        var viewModel = Create(CreateSettings());
+        ElevationService.IsElevatedForTest.Value = true;
+        var group = viewModel.Groups.First(g => g.Items.Any(i => i.Target.RiskLevel == CleanupRiskLevel.Risky && i.Target.DefaultVisible));
+        var risky = group.Items.Where(i => i.Target.RiskLevel == CleanupRiskLevel.Risky).ToList();
+        foreach (var item in group.Items)
+            item.IsSelected = false;
+
+        group.ToggleSelectionCommand.Execute(null);
+
+        Assert.All(risky, row => Assert.False(row.IsSelected, row.Target.Id));
+        Assert.Contains(group.Items, i => i.Target.RiskLevel != CleanupRiskLevel.Risky && i.Target.Kind != CleanupKind.Defragmentation && i.IsSelected);
+
+        group.ToggleSelectionCommand.Execute(null);
+        Assert.All(risky, row => Assert.False(row.IsSelected, row.Target.Id));
+    }
+
+    [Fact]
     public void SelectAllExceptRisky_replaces_a_hand_made_tick_on_a_red_row()
     {
         var viewModel = Create(CreateSettings());
