@@ -3235,6 +3235,9 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerChangeConfirm" xml:space="preserve">
     <value>¿Abrir la ventana propia del programa para cambiar o reparar {0}? No se elimina nada.</value>
   </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Programa: {0}</value>
+  </data>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>No se pudo iniciar {0}.</value>
   </data>

@@ -3235,6 +3235,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerChangeConfirm" xml:space="preserve">
     <value>Het eigen venster van het programma openen om {0} te wijzigen of te herstellen? Er wordt niets verwijderd.</value>
   </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Programma: {0}</value>
+  </data>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} kon niet worden gestart.</value>
   </data>

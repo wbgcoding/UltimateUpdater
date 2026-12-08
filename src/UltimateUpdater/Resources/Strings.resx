@@ -3235,6 +3235,9 @@ Continue with admin rights?</value>
   <data name="UninstallerChangeConfirm" xml:space="preserve">
     <value>Open the program's own window to change or repair {0}? Nothing is removed.</value>
   </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Program: {0}</value>
+  </data>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} could not be started.</value>
   </data>

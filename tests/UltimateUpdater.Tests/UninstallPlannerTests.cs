@@ -560,6 +560,26 @@ public class UninstallPlannerTests
     }
 
     [Fact]
+    public void Change_of_a_user_entry_is_refused_for_a_program_in_temp_or_downloads()
+    {
+        var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var inTemp = Path.Combine(Path.GetTempPath(), "setup-x", "setup.exe");
+        var inDownloads = Path.Combine(profile, "Downloads", "setup.exe");
+        var fine = Path.Combine(profile, "AppData", "Local", "Programs", "Foo", "setup.exe");
+
+        foreach (var setup in new[] { inTemp, inDownloads })
+        {
+            var plan = UninstallPlanner.PlanChange(
+                Entry(scope: UninstallScope.User) with { ModifyPath = $@"""{setup}""" }, new FakeProbe().With(setup));
+            Assert.False(plan.IsRunnable);
+            Assert.Equal(UninstallRefusal.UntrustedLocation, plan.Refusal);
+        }
+
+        Assert.True(UninstallPlanner.PlanChange(
+            Entry(scope: UninstallScope.User) with { ModifyPath = $@"""{fine}""" }, new FakeProbe().With(fine)).IsRunnable);
+    }
+
+    [Fact]
     public void Repair_builds_msiexec_f_with_the_product_code_only()
     {
         var plan = UninstallPlanner.PlanRepair(Entry(msi: Msi, uninstall: "evil.exe /x"));

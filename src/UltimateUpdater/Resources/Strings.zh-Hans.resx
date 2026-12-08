@@ -3235,6 +3235,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerChangeConfirm" xml:space="preserve">
     <value>打开程序自己的窗口来更改或修复 {0}?不会删除任何内容。</value>
   </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>程序: {0}</value>
+  </data>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>无法启动 {0}。</value>
   </data>

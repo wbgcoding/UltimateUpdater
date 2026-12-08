@@ -32,7 +32,25 @@ public static partial class UninstallPlanner
             UninstallMethod.Change, entry.ModifyPath, extraArguments: [], elevated: entry.Scope == UninstallScope.Machine,
             interactive: true, probe);
 
-        return plan.IsRunnable ? plan with { Elevated = false } : plan;
+        if (!plan.IsRunnable)
+            return plan;
+
+        // A user-scope value can be written by any program running as the user, so a setup that sits in the places such
+        // programs drop files (the temp folder, Downloads) is never started from here.
+        if (entry.Scope != UninstallScope.Machine && IsInUserDropFolder(plan.Executable))
+            return Refuse(UninstallRefusal.UntrustedLocation);
+
+        return plan with { Elevated = false };
+    }
+
+    /// <summary>True for a file under the user's temp folder or Downloads folder.</summary>
+    internal static bool IsInUserDropFolder(string executable)
+    {
+        var profile = System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile);
+        string[] folders = [Path.GetTempPath(), string.IsNullOrEmpty(profile) ? string.Empty : Path.Combine(profile, "Downloads")];
+        var full = Path.GetFullPath(executable);
+        return folders.Any(folder => folder.Length > 0
+            && full.StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>

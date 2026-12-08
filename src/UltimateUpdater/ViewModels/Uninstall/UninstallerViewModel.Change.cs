@@ -16,10 +16,14 @@ public sealed partial class UninstallerViewModel
 
     partial void OnIsChangingChanged(bool value) => OnBusyChanged();
 
-    /// <summary>Asks before the program's window opens. Replaced by tests; the default is the themed confirm dialog.</summary>
-    internal Func<UninstallRowViewModel, UninstallMethod, bool> ConfirmChange { get; set; } = (row, method) =>
+    /// <summary>
+    /// Asks before the program's window opens; the third argument is the program that would start, shown in the dialog
+    /// so a person sees what a registry value points at. Replaced by tests; the default is the themed confirm dialog.
+    /// </summary>
+    internal Func<UninstallRowViewModel, UninstallMethod, string, bool> ConfirmChange { get; set; } = (row, method, executable) =>
         Dialogs.Confirm(
-            string.Format(LocalizationService.Instance["UninstallerChangeConfirm"], row.Name), string.Empty,
+            string.Format(LocalizationService.Instance["UninstallerChangeConfirm"], row.Name),
+            string.Format(LocalizationService.Instance["UninstallerChangeConfirmProgram"], executable),
             LocalizationService.Instance[method == UninstallMethod.Repair ? "UninstallerRepair" : "UninstallerChange"]);
 
     /// <summary>The one ticked row the bottom bar's Repair and Change buttons act on; null with none or several ticked.</summary>
@@ -39,7 +43,7 @@ public sealed partial class UninstallerViewModel
         if (!plan.IsRunnable || plan.Method != method)
             return;
 
-        if (!ConfirmChange(row, method))
+        if (!ConfirmChange(row, method, plan.Executable))
             return;
 
         SelectionNote = string.Empty;

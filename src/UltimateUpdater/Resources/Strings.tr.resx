@@ -3235,6 +3235,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerChangeConfirm" xml:space="preserve">
     <value>{0} programını değiştirmek veya onarmak için programın kendi penceresi açılsın mı? Hiçbir şey kaldırılmaz.</value>
   </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Program: {0}</value>
+  </data>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} başlatılamadı.</value>
   </data>

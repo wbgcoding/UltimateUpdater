@@ -3235,6 +3235,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerChangeConfirm" xml:space="preserve">
     <value>Das eigene Fenster von {0} zum Ändern oder Reparieren öffnen? Es wird nichts entfernt.</value>
   </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Programm: {0}</value>
+  </data>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} ließ sich nicht starten.</value>
   </data>

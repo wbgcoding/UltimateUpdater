@@ -3235,6 +3235,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerChangeConfirm" xml:space="preserve">
     <value>{0} を変更または修復するため、プログラム自身のウィンドウを開きますか? 何も削除されません。</value>
   </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>プログラム: {0}</value>
+  </data>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} を起動できませんでした。</value>
   </data>

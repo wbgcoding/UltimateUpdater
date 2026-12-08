@@ -3235,6 +3235,9 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerChangeConfirm" xml:space="preserve">
     <value>Abrir a janela do próprio programa para alterar ou reparar {0}? Nada é removido.</value>
   </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Programa: {0}</value>
+  </data>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>Não foi possível iniciar {0}.</value>
   </data>

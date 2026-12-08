@@ -3235,6 +3235,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerChangeConfirm" xml:space="preserve">
     <value>Aprire la finestra del programma per modificare o riparare {0}? Non viene rimosso nulla.</value>
   </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Programma: {0}</value>
+  </data>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>Impossibile avviare {0}.</value>
   </data>

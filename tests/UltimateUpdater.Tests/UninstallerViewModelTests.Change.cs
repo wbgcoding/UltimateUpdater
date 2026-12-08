@@ -23,9 +23,9 @@ public partial class UninstallerViewModelTests
         var asked = new List<string>();
         var started = new List<UninstallPlan>();
         vm.RowActions.PlanChange = _ => ChangePlanFor(UninstallMethod.Change);
-        vm.ConfirmChange = (row, method) =>
+        vm.ConfirmChange = (row, method, executable) =>
         {
-            asked.Add($"{row.Name}:{method}");
+            asked.Add($"{row.Name}:{method}:{executable}");
             return true;
         };
         vm.RowActions.RunChange = (plan, _) =>
@@ -42,7 +42,7 @@ public partial class UninstallerViewModelTests
 
         await vm.ChangeSelectedCommand.ExecuteAsync(null);
 
-        Assert.Equal(["Alpha:Change"], asked);
+        Assert.Equal([$"Alpha:Change:{ChangeSetup}"], asked);
         Assert.Equal(UninstallMethod.Change, Assert.Single(started).Method);
         Assert.Equal(0, backend.RestorePointCalls);
         Assert.Empty(backend.Recorded);
@@ -68,11 +68,11 @@ public partial class UninstallerViewModelTests
         };
         Row(vm, "Alpha").IsSelected = true;
 
-        vm.ConfirmChange = (_, _) => false;
+        vm.ConfirmChange = (_, _, _) => false;
         await vm.ChangeSelectedCommand.ExecuteAsync(null);
         Assert.Equal(0, started);
 
-        vm.ConfirmChange = (_, _) => true;
+        vm.ConfirmChange = (_, _, _) => true;
         await vm.ChangeSelectedCommand.ExecuteAsync(null);
         Assert.Equal(1, started);
         Assert.Contains("Alpha", vm.SelectionNote);
