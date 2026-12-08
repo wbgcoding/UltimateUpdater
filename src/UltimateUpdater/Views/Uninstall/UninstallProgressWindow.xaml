@@ -183,23 +183,39 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Grid MinHeight="26">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" MinHeight="26"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="104"/>
                                                         <ColumnDefinition Width="*"/>
                                                         <ColumnDefinition Width="Auto" MinWidth="64"/>
+                                                        <ColumnDefinition Width="Auto"/>
                                                     </Grid.ColumnDefinitions>
                                                     <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" MinWidth="0"
-                                                              HorizontalAlignment="Left" AutomationProperties.Name="{Binding Path}"/>
+                                                              HorizontalAlignment="Left" AutomationProperties.Name="{Binding Path}"
+                                                              ToolTip="{Binding WhyUntickedText, Mode=OneWay}"/>
                                                     <TextBlock Grid.Column="1" Text="{Binding KindText}" FontSize="12" VerticalAlignment="Center"
                                                                TextTrimming="CharacterEllipsis" ToolTip="{Binding KindText}" Margin="0,0,8,0"
                                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                                    <TextBlock Grid.Column="2" Text="{Binding Path}" FontSize="12" VerticalAlignment="Center"
+                                                    <TextBlock x:Name="LeftoverPathLine" Grid.Column="2" Text="{Binding Path}" FontSize="12" VerticalAlignment="Center"
                                                                TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" Margin="0,0,10,0"
                                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                    <!-- Why the item is listed, wrapped so the whole sentence is readable at the narrowest window. -->
+                                                    <TextBlock x:Name="LeftoverReasonLine" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"
+                                                               Text="{Binding ReasonText, Mode=OneWay}" FontSize="11" TextWrapping="Wrap"
+                                                               Margin="0,0,10,6" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                     <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontSize="12" VerticalAlignment="Center"
                                                                HorizontalAlignment="Right" Style="{StaticResource TabularNumberText}"
                                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                    <ui:Button x:Name="LeftoverOpenButton" Grid.Column="4" Appearance="Transparent" Padding="6,4" Margin="6,0,0,0"
+                                                               VerticalAlignment="Center" Command="{Binding OpenInExplorerCommand}"
+                                                               ToolTip="{Binding OpenInExplorerText, Mode=OneWay}"
+                                                               AutomationProperties.Name="{Binding OpenInExplorerText, Mode=OneWay}"
+                                                               Icon="{ui:SymbolIcon FolderOpen24}"
+                                                               Visibility="{Binding CanOpenInExplorer, Converter={StaticResource BoolToVisibility}}"/>
                                                 </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>

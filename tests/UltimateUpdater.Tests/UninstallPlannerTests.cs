@@ -483,4 +483,121 @@ public class UninstallPlannerTests
 
         Assert.Equal(UninstallRefusal.OwnEntry, plan.Refusal);
     }
+
+    private const string ModifySetup = @"C:\Program Files\Foo\setup.exe";
+
+    [Fact]
+    public void Change_uses_the_modify_path_under_the_same_checks_as_uninstall()
+    {
+        var entry = Entry() with { ModifyPath = $@"""{ModifySetup}"" /modify ""a b""" };
+
+        var plan = UninstallPlanner.PlanChange(entry, new FakeProbe().With(ModifySetup));
+
+        Assert.True(plan.IsRunnable);
+        Assert.Equal(UninstallMethod.Change, plan.Method);
+        Assert.Equal(ModifySetup, plan.Executable);
+        Assert.Equal(["/modify", "a b"], plan.Arguments);
+        Assert.True(plan.Interactive);
+        Assert.False(plan.Elevated);
+
+        // A machine entry's program must sit where only administrators can change it, as for a removal.
+        var untrusted = new FakeProbe().With(ModifySetup);
+        untrusted.Untrusted.Add(ModifySetup);
+        Assert.Equal(UninstallRefusal.UntrustedLocation, UninstallPlanner.PlanChange(entry, untrusted).Refusal);
+
+        Assert.Equal(UninstallRefusal.MissingFile, UninstallPlanner.PlanChange(entry, new FakeProbe()).Refusal);
+
+        // Never a bare name that would be looked up on PATH, never a relative or UNC path, never no value at all.
+        foreach (var bad in new[] { "setup.exe /modify", @"..\setup.exe", @"\\host\share\setup.exe", string.Empty })
+        {
+            var refused = UninstallPlanner.PlanChange(Entry() with { ModifyPath = bad }, new FakeProbe().With("setup.exe", @"\\host\share\setup.exe"));
+            Assert.False(refused.IsRunnable);
+        }
+
+        Assert.False(UninstallPlanner.PlanChange(entry with { NoModify = true }, new FakeProbe().With(ModifySetup)).IsRunnable);
+    }
+
+    [Fact]
+    public void Change_is_refused_for_a_script_host()
+    {
+        var probe = new FakeProbe().With(@"C:\Windows\System32\cmd.exe", @"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe", @"C:\Windows\System32\msiexec.exe");
+
+        foreach (var command in new[]
+        {
+            @"C:\Windows\System32\cmd.exe /c del x",
+            @"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -File x.ps1",
+            @"C:\Windows\System32\msiexec.exe /i {00000000-0000-0000-0000-000000000000}",
+        })
+        {
+            var plan = UninstallPlanner.PlanChange(Entry() with { ModifyPath = command }, probe);
+            Assert.Equal(UninstallRefusal.ScriptHost, plan.Refusal);
+        }
+
+        // A package's own "msiexec /I{its code}" is rebuilt from the product code; another code stays refused.
+        var own = UninstallPlanner.PlanChange(Entry(msi: Msi) with { ModifyPath = "MsiExec.exe /I" + Msi }, probe);
+        Assert.True(own.IsRunnable);
+        Assert.Equal(["/i", Msi], own.Arguments);
+        Assert.Equal(Path.Combine(Environment.SystemDirectory, "msiexec.exe"), own.Executable);
+
+        var other = UninstallPlanner.PlanChange(Entry(msi: Msi) with { ModifyPath = "MsiExec.exe /I{00000000-0000-0000-0000-000000000000}" }, probe);
+        Assert.False(other.IsRunnable);
+    }
+
+    [Fact]
+    public void Change_of_an_HKCU_entry_never_runs_elevated()
+    {
+        var userSetup = @"C:\Users\someone\AppData\Local\Foo\setup.exe";
+        var probe = new FakeProbe().With(userSetup);
+        probe.Untrusted.Add(userSetup);
+
+        var plan = UninstallPlanner.PlanChange(Entry(scope: UninstallScope.User) with { ModifyPath = $@"""{userSetup}""" }, probe);
+
+        Assert.True(plan.IsRunnable);
+        Assert.False(plan.Elevated);
+
+        // Not even a machine entry is planned elevated: the program asks for administrator rights itself.
+        Assert.False(UninstallPlanner.PlanChange(Entry() with { ModifyPath = $@"""{ModifySetup}""" }, new FakeProbe().With(ModifySetup)).Elevated);
+    }
+
+    [Fact]
+    public void Change_of_a_user_entry_is_refused_for_a_program_in_temp_or_downloads()
+    {
+        var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var inTemp = Path.Combine(Path.GetTempPath(), "setup-x", "setup.exe");
+        var inDownloads = Path.Combine(profile, "Downloads", "setup.exe");
+        var fine = Path.Combine(profile, "AppData", "Local", "Programs", "Foo", "setup.exe");
+
+        foreach (var setup in new[] { inTemp, inDownloads })
+        {
+            var plan = UninstallPlanner.PlanChange(
+                Entry(scope: UninstallScope.User) with { ModifyPath = $@"""{setup}""" }, new FakeProbe().With(setup));
+            Assert.False(plan.IsRunnable);
+            Assert.Equal(UninstallRefusal.UntrustedLocation, plan.Refusal);
+        }
+
+        Assert.True(UninstallPlanner.PlanChange(
+            Entry(scope: UninstallScope.User) with { ModifyPath = $@"""{fine}""" }, new FakeProbe().With(fine)).IsRunnable);
+    }
+
+    [Fact]
+    public void Repair_builds_msiexec_f_with_the_product_code_only()
+    {
+        var plan = UninstallPlanner.PlanRepair(Entry(msi: Msi, uninstall: "evil.exe /x"));
+
+        Assert.True(plan.IsRunnable);
+        Assert.Equal(UninstallMethod.Repair, plan.Method);
+        Assert.Equal(Path.Combine(Environment.SystemDirectory, "msiexec.exe"), plan.Executable);
+        Assert.Equal(["/f", Msi], plan.Arguments);
+        Assert.False(plan.Elevated);
+        Assert.True(plan.Interactive);
+    }
+
+    [Fact]
+    public void Repair_is_not_planned_without_a_product_code()
+    {
+        Assert.False(UninstallPlanner.PlanRepair(Entry()).IsRunnable);
+        Assert.False(UninstallPlanner.PlanRepair(Entry(msi: Msi) with { NoRepair = true }).IsRunnable);
+        Assert.False(UninstallPlanner.PlanRepair(Entry(msi: "{not-a-code} /qn")).IsRunnable);
+        Assert.False(UninstallPlanner.PlanRepair(Entry(msi: Msi) with { Kind = UninstallEntryKind.StoreApp }).IsRunnable);
+    }
 }

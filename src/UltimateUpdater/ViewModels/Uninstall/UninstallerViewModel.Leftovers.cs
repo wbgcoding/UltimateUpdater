@@ -63,8 +63,8 @@ public sealed partial class UninstallerViewModel
     [NotifyPropertyChangedFor(nameof(HasSummary), nameof(SummaryText))]
     private bool runFinished;
 
-    /// <summary>Anything is going on that the window must not be rebuilt over: the removals, the wrap-up after them, or the leftover scan or removal.</summary>
-    public bool IsBusy => IsRunning || IsFinishing || IsScanningLeftovers || IsRemovingLeftovers;
+    /// <summary>Anything is going on that the window must not be rebuilt over: the removals, the wrap-up after them, the leftover scan or removal, or a program's own change window.</summary>
+    public bool IsBusy => IsRunning || IsFinishing || IsScanningLeftovers || IsRemovingLeftovers || IsChanging;
 
     public bool HasLeftovers => LeftoverGroups.Count > 0;
 
@@ -172,7 +172,10 @@ public sealed partial class UninstallerViewModel
             var items = group.Items.Select(item =>
             {
                 var key = $"{item.Kind}|{item.Path}";
-                return new UninstallLeftoverItemViewModel(item, item.Preselected && unticked?.Contains(key) != true, OnLeftoverSelectionChanged);
+                return new UninstallLeftoverItemViewModel(item, item.Preselected && unticked?.Contains(key) != true, OnLeftoverSelectionChanged)
+                {
+                    Opener = RowActions.LaunchFolder,
+                };
             });
             LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(group.Entry, items));
         }

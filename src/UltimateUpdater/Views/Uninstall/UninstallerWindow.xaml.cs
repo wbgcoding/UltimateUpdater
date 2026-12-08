@@ -16,6 +16,7 @@ public partial class UninstallerWindow
         WindowBackdropType = ThemeService.ActiveBackdrop;
         DataContext = viewModel;
         _viewModel = viewModel;
+        viewModel.PickCsvPath = PickCsvPath;
 
         SourceInitialized += (_, _) => RestoreWindowSize();
         Closing += OnWindowClosing;
@@ -98,11 +99,39 @@ public partial class UninstallerWindow
         if (sender is not System.Windows.Controls.ListBox list || e.OriginalSource is not DependencyObject source)
             return;
 
+        // A button inside a row (open Windows Settings) is its own click, not a tick of the row.
+        if (IsInsideButton(source, list))
+            return;
+
         var item = ItemsControl.ContainerFromElement(list, source) as ListBoxItem;
         if (item?.DataContext is not UninstallRowViewModel row)
             return;
 
         _viewModel.ClickRow(row, list.Items.OfType<UninstallRowViewModel>().ToList(), (Keyboard.Modifiers & ModifierKeys.Shift) != 0);
+    }
+
+    /// <summary>True when the click started inside a push button (the row's check box is no push button) between <paramref name="source"/> and the list.</summary>
+    private static bool IsInsideButton(DependencyObject source, DependencyObject list)
+    {
+        for (DependencyObject? current = source; current is not null && !ReferenceEquals(current, list); current = Parent(current))
+        {
+            if (current is System.Windows.Controls.Button)
+                return true;
+        }
+
+        return false;
+
+        static DependencyObject? Parent(DependencyObject element) =>
+            element is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
+                ? System.Windows.Media.VisualTreeHelper.GetParent(element)
+                : LogicalTreeHelper.GetParent(element);
+    }
+
+    /// <summary>The row menu is about to open: the row re-checks what it can offer (the install folder).</summary>
+    private void OnRowMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: UninstallRowViewModel row })
+            row.RefreshMenuState();
     }
 
     /// <summary>Space ticks or unticks the focused row; Ctrl+A works like the header box.</summary>

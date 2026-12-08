@@ -21,6 +21,9 @@ internal sealed class QuarantineEntry
     public long SizeBytes { get; set; }
 
     public bool Restored { get; set; }
+
+    /// <summary>Why the item was found. Optional: a manifest written before reasons existed has none and reads as <see cref="LeftoverReason.None"/>.</summary>
+    public LeftoverReason Reason { get; set; }
 }
 
 /// <summary>The manifest.json of one quarantine folder: the program the leftovers belonged to, which lane
@@ -332,7 +335,7 @@ internal sealed class QuarantineSession : IDisposable
                 return false;
             }
 
-            var entry = new QuarantineEntry { Kind = item.Kind, OriginalPath = source, StoredAs = storedAs, SizeBytes = item.SizeBytes };
+            var entry = new QuarantineEntry { Kind = item.Kind, OriginalPath = source, StoredAs = storedAs, SizeBytes = item.SizeBytes, Reason = item.Reason };
             Manifest.Items.Add(entry);
             if (!Save())
             {
@@ -377,6 +380,7 @@ internal sealed class QuarantineSession : IDisposable
             Kind = LeftoverKind.RegistryKey,
             OriginalPath = key.Path,
             StoredAs = Path.GetRelativePath(Root, result.Path),
+            Reason = key.Reason,
         };
         Manifest.Items.Add(entry);
         if (Save())

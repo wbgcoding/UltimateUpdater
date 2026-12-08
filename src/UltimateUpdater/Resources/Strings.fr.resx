@@ -3587,4 +3587,91 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Vérifier cette zone à nouveau</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier d'installation</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Copier le nom</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Copier la commande de désinstallation</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Rechercher sur le web</value>
+  </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Copier la liste</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Enregistrer au format CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Copier ou enregistrer les programmes affichés</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} programmes copiés.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} programmes enregistrés.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>La liste n'a pas pu être copiée.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Le fichier n'a pas pu être enregistré.</value>
+  </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Paramètres Windows, Applications</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Ouvre la liste des applications installées dans les Paramètres Windows ; elle permet peut-être de supprimer celle-ci.</value>
+  </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Réparer</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Réparer...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Modifier...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Ouvrir la fenêtre propre au programme pour modifier ou réparer {0} ? Rien n'est supprimé.</value>
+  </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Programme : {0}</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} n'a pas pu être démarré.</value>
+  </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Dossier d'installation du programme supprimé</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Dossier nommé d'après l'éditeur et le programme</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Clé de registre nommée d'après l'éditeur et le programme</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Raccourci qui pointait vers le dossier d'installation</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Raccourci dont la cible n'existe plus</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Trouvé uniquement par le nom</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Ressemble à une trace du programme</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Non coché : la correspondance n'est pas certaine, c'est à vous de décider.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Ouvrir dans l'Explorateur</value>
+  </data>
 </root>

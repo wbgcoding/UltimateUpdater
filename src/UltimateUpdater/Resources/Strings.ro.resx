@@ -3587,4 +3587,91 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Verifică din nou această zonă</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Deschide folderul de instalare</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Copiază numele</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Copiază comanda de dezinstalare</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Caută pe web</value>
+  </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Copiază lista</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Salvează ca CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Copiază sau salvează programele afișate</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} programe copiate.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} programe salvate.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>Lista nu a putut fi copiată.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Fișierul nu a putut fi salvat.</value>
+  </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Setări Windows, Aplicații</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Deschide lista aplicațiilor instalate în Setări Windows; poate că acolo se poate elimina această intrare.</value>
+  </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Reparare</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Modificare</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Reparare...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Modificare...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Deschizi fereastra proprie a programului pentru a modifica sau repara {0}? Nu se șterge nimic.</value>
+  </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Program: {0}</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} nu a putut fi pornit.</value>
+  </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Folderul de instalare al programului eliminat</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Folder numit după editor și program</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Cheie de registry numită după editor și program</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Comandă rapidă care indica folderul de instalare</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Comandă rapidă a cărei țintă nu mai există</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Găsit doar după nume</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Pare o urmă a programului</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Nebifat: potrivirea nu este sigură, deci decizi tu.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Deschide în Explorer</value>
+  </data>
 </root>

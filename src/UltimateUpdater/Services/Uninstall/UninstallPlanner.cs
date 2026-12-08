@@ -36,6 +36,12 @@ public enum UninstallMethod
     /// <summary>This app's own entry: the app closes and starts its own uninstaller (<c>unins000.exe</c> beside the exe). Never run by the uninstall runner.</summary>
     SelfUninstall,
 
+    /// <summary>The entry's own change window (its ModifyPath). Never part of a removal run.</summary>
+    Change,
+
+    /// <summary>`msiexec /f {code}`: repairs an MSI package. Never part of a removal run.</summary>
+    Repair,
+
     /// <summary>No safe way: the row shows that it cannot be removed automatically.</summary>
     Refused,
 }

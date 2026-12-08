@@ -118,6 +118,7 @@ public sealed class InstalledProgramInventory
 
         var quiet = Text(registry.Value(keyPath, "QuietUninstallString"));
         var normal = Text(registry.Value(keyPath, "UninstallString"));
+        var modify = Text(registry.Value(keyPath, "ModifyPath"));
         if (quiet.Length == 0 && normal.Length == 0)
             return null;
 
@@ -142,6 +143,9 @@ public sealed class InstalledProgramInventory
             Scope = scope,
             QuietUninstallString = quiet,
             UninstallString = normal,
+            ModifyPath = modify,
+            NoModify = registry.DwordValue(keyPath, "NoModify") == 1,
+            NoRepair = registry.DwordValue(keyPath, "NoRepair") == 1,
             MsiProductCode = msiCode,
             DisplayIcon = Text(registry.Value(keyPath, "DisplayIcon")),
         };

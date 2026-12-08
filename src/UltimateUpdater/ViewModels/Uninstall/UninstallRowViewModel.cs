@@ -166,12 +166,12 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     public string SortName => Name;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StateText), nameof(StateShortText), nameof(StateSymbol), nameof(ShowsState), nameof(IsDone), nameof(Selectable), nameof(UnavailableReason), nameof(InfoText), nameof(HasInfo), nameof(RowTooltip))]
+    [NotifyPropertyChangedFor(nameof(StateText), nameof(StateShortText), nameof(StateSymbol), nameof(ShowsState), nameof(IsDone), nameof(Selectable), nameof(UnavailableReason), nameof(InfoText), nameof(HasInfo), nameof(RowTooltip), nameof(ShowsOpenWindowsApps))]
     private UninstallRowState state;
 
     /// <summary>Why a failed row failed, in the user's words.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(StateText), nameof(HasReason))]
+    [NotifyPropertyChangedFor(nameof(StateText), nameof(HasReason), nameof(ShowsOpenWindowsApps))]
     private string? reason;
 
     public bool HasReason => !string.IsNullOrWhiteSpace(Reason);
@@ -279,6 +279,8 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         nameof(ReasonText), nameof(RiskTooltip), nameof(MethodText), nameof(NoteText), nameof(HasNote), nameof(UnavailableReason), nameof(SortName),
         nameof(SourceLabel), nameof(FolderText), nameof(FolderPath), nameof(OriginText), nameof(HasOrigin),
         nameof(DetailText), nameof(HasDetail), nameof(ShowsMethodTag), nameof(RowTooltip), nameof(InfoText), nameof(HasInfo),
+        nameof(HasFolder), nameof(UninstallCommandText), nameof(HasUninstallCommand), nameof(SearchWebUrl), nameof(ShowsOpenWindowsApps),
+        nameof(HasModifyCommand), nameof(HasRepairCommand), nameof(HasChangePlan), nameof(HasRepairPlan),
     ];
 
     /// <summary>Re-reads every localized text after a language change.</summary>
@@ -298,6 +300,8 @@ public sealed partial class UninstallRowViewModel : ObservableObject
         OnPropertyChanged(nameof(InstalledText));
         OnPropertyChanged(nameof(LastUsedUtc));
         OnPropertyChanged(nameof(LastUsedText));
+        RefreshMenuText();
+        RefreshWindowsAppsText();
     }
 }
 

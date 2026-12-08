@@ -3587,4 +3587,91 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Dit onderdeel opnieuw controleren</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Installatiemap openen</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Naam kopiëren</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Verwijderopdracht kopiëren</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Zoeken op het web</value>
+  </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Lijst kopiëren</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>Opslaan als CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>De getoonde programma's kopiëren of opslaan</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} programma's gekopieerd.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} programma's opgeslagen.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>De lijst kon niet worden gekopieerd.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Het bestand kon niet worden opgeslagen.</value>
+  </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Windows-instellingen, Apps</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Opent de lijst met geïnstalleerde apps in de Windows-instellingen; daar kan dit item misschien worden verwijderd.</value>
+  </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Herstellen</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Wijzigen</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Herstellen...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Wijzigen...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>Het eigen venster van het programma openen om {0} te wijzigen of te herstellen? Er wordt niets verwijderd.</value>
+  </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Programma: {0}</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} kon niet worden gestart.</value>
+  </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Installatiemap van het verwijderde programma</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Map met de naam van de uitgever en het programma</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Registersleutel met de naam van de uitgever en het programma</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Snelkoppeling die naar de installatiemap wees</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Snelkoppeling waarvan het doel niet meer bestaat</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Alleen op naam gevonden</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Lijkt op een restant van het programma</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>Niet aangevinkt: de overeenkomst is niet zeker, dus jij beslist.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Openen in Verkenner</value>
+  </data>
 </root>

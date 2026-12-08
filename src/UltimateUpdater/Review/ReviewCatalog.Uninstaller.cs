@@ -150,14 +150,14 @@ internal static partial class ReviewCatalog
                 viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[0].Entry,
                 [
                     new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
-                        @"C:\Example\AppData\Roaming\Example\Profiles\a-long-profile-folder-name.default-release\storage\permanent", "profile", true, 48L * 1024 * 1024, true), true, null),
+                        @"C:\Example\AppData\Roaming\Example\Profiles\a-long-profile-folder-name.default-release\storage\permanent", "profile", true, 48L * 1024 * 1024, true, LeftoverReason.InstallFolder), true, null) { Opener = _ => { } },
                     new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.RegistryKey, LeftoverLane.User,
-                        @"HKCU\Software\Example\App", "App", false, 0), false, null),
+                        @"HKCU\Software\Example\App", "App", false, 0, Reason: LeftoverReason.PublisherAndNameKey), false, null),
                 ]));
                 viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[1].Entry,
                 [
                     new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Shortcut, LeftoverLane.Machine,
-                        @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Another Program.lnk", "Another", true, 2048), true, null),
+                        @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Another Program.lnk", "Another", true, 2048, Reason: LeftoverReason.ShortcutIntoInstallFolder), true, null) { Opener = _ => { } },
                 ]));
                 viewModel.UpdateLeftoverState();
             });
@@ -173,9 +173,9 @@ internal static partial class ReviewCatalog
                 viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(entry,
                 [
                     new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
-                        @"C:\Example\AppData\Roaming\A-Program-With-A-Rather-Long-Folder-Name\cache\temporary", "A-Program-With-A-Rather-Long-Folder-Name", false, 420L * 1024 * 1024), false, null),
+                        @"C:\Example\AppData\Roaming\A-Program-With-A-Rather-Long-Folder-Name\cache\temporary", "A-Program-With-A-Rather-Long-Folder-Name", false, 420L * 1024 * 1024, Reason: LeftoverReason.NameOnly), false, null) { Opener = _ => { } },
                     new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
-                        @"C:\Example\AppData\Local\OldTool", "OldTool", false, 12L * 1024 * 1024), false, null),
+                        @"C:\Example\AppData\Local\OldTool", "OldTool", false, 12L * 1024 * 1024, Reason: LeftoverReason.Other), false, null) { Opener = _ => { } },
                 ]));
                 viewModel.UpdateLeftoverState();
             });

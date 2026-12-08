@@ -153,7 +153,7 @@ public static class UninstallCommandLine
     }
 
     /// <summary>
-    /// CommandLineToArgvW's rules: whitespace separates, a double quote groups, backslashes double up only
+    /// CommandLineToArgvW's rules: only a space or a tab separates (not other Unicode whitespace), a double quote groups, backslashes double up only
     /// right before a quote. Null for an unterminated quote.
     /// </summary>
     public static IReadOnlyList<string>? SplitArguments(string text)
@@ -200,7 +200,7 @@ public static class UninstallCommandLine
                 continue;
             }
 
-            if (char.IsWhiteSpace(c) && !inQuotes)
+            if (c is ' ' or '\t' && !inQuotes)
             {
                 if (inToken)
                 {

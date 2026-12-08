@@ -3587,4 +3587,91 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Bu alanı yeniden denetle</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>Yükleme klasörünü aç</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>Adı kopyala</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>Kaldırma komutunu kopyala</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>Web'de ara</value>
+  </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>Listeyi kopyala</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>CSV olarak kaydet</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>Gösterilen programları kopyala veya kaydet</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>{0} program kopyalandı.</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>{0} program kaydedildi.</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>Liste kopyalanamadı.</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>Dosya kaydedilemedi.</value>
+  </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Windows Ayarları, Uygulamalar</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>Windows Ayarları'nda yüklü uygulamalar listesini açar; bu uygulama orada kaldırılabilir.</value>
+  </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>Onar</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>Onar...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>Değiştir...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>{0} programını değiştirmek veya onarmak için programın kendi penceresi açılsın mı? Hiçbir şey kaldırılmaz.</value>
+  </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>Program: {0}</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>{0} başlatılamadı.</value>
+  </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>Kaldırılan programın kurulum klasörü</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>Yayımcı ve program adını taşıyan klasör</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>Yayımcı ve program adını taşıyan kayıt defteri anahtarı</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>Kurulum klasörünü gösteren kısayol</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>Hedefi artık bulunmayan kısayol</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>Yalnızca adıyla bulundu</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>Programın bir izine benziyor</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>İşaretli değil: Eşleşme kesin değil, karar sizin.</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>Gezgin'de aç</value>
+  </data>
 </root>

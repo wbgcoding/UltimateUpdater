@@ -36,6 +36,15 @@ public sealed record InstalledProgramEntry
     /// <summary>The registry's UninstallString, verbatim.</summary>
     public string UninstallString { get; init; } = string.Empty;
 
+    /// <summary>The registry's ModifyPath, verbatim: the command that opens the program's own change or repair window. Empty when the entry has none (always for a Store app).</summary>
+    public string ModifyPath { get; init; } = string.Empty;
+
+    /// <summary>The registry's NoModify flag is 1: the program says it cannot be changed, whatever <see cref="ModifyPath"/> holds.</summary>
+    public bool NoModify { get; init; }
+
+    /// <summary>The registry's NoRepair flag is 1: the program says it cannot be repaired.</summary>
+    public bool NoRepair { get; init; }
+
     /// <summary>The MSI product code ("{GUID}") when one of the uninstall strings is an msiexec call.</summary>
     public string? MsiProductCode { get; init; }
 

@@ -26,12 +26,25 @@ public static class UriLauncher
     };
 
     /// <summary>
+    /// Whole URIs that are allowed although their scheme is not: a Windows Settings page the app points to. The
+    /// match is on the complete text (case-insensitive, trimmed), so no other page of the same scheme and no suffix
+    /// (<c>ms-settings:appsfeatures?x</c>) gets through; the scheme itself stays refused.
+    /// </summary>
+    private static readonly HashSet<string> AllowedExactUris = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "ms-settings:appsfeatures",     // UninstallerWindow: the installed apps list, for a row the app cannot remove itself
+    };
+
+    /// <summary>
     /// True when this URI may be handed to the shell. Public so a source can check a target read from a
     /// remote response at ingest time, rather than leaving it to the click.
     /// </summary>
     public static bool IsAllowedUri(string? target) =>
         !string.IsNullOrWhiteSpace(target)
-        && Uri.TryCreate(target.Trim(), UriKind.Absolute, out var uri)
+        && (AllowedExactUris.Contains(target.Trim()) || IsAllowedScheme(target.Trim()));
+
+    private static bool IsAllowedScheme(string target) =>
+        Uri.TryCreate(target, UriKind.Absolute, out var uri)
         && AllowedSchemes.Contains(uri.Scheme);
 
     /// <summary>
@@ -90,6 +103,54 @@ public static class UriLauncher
             // Runs inside a fire-and-forget Task.Run that nobody awaits, so any exception left uncaught would go to
             // the process-wide unobserved-task handler. Callers treat a false return as "could not open it" anyway.
             logging.Warn($"Could not open '{target}': {ex.Message}");
+            return false;
+        }
+    }
+
+    /// <summary>Fire-and-forget <see cref="LaunchFolder"/>, for the same reason as <see cref="LaunchDetached"/>.</summary>
+    public static void LaunchFolderDetached(string folder, LoggingService logging) =>
+        _ = Task.Run(() => LaunchFolder(folder, logging));
+
+    /// <summary>
+    /// Opens an existing local drive-letter folder in Explorer and nothing else. The folder is checked right before
+    /// ShellExecute, and the shell is told to <c>explore</c> it (path with a trailing backslash): a folder swapped for
+    /// a file between the caller's check and the click makes the call fail instead of running the file. The path is
+    /// never handed to explorer.exe as an argument. For a folder read from registry or disk data.
+    /// </summary>
+    public static bool LaunchFolder(string folder, LoggingService logging) => LaunchFolder(folder, logging, null);
+
+    internal static bool LaunchFolder(string folder, LoggingService logging, Action<ProcessStartInfo>? start)
+    {
+        if (string.IsNullOrWhiteSpace(folder) || !System.IO.Path.IsPathFullyQualified(folder)
+            || !IsDriveLetterPath(folder) || !System.IO.Directory.Exists(folder))
+        {
+            logging.Warn($"Refusing to open '{folder}': not an existing local folder.");
+            return false;
+        }
+
+        var info = new ProcessStartInfo
+        {
+            FileName = folder.EndsWith('\\') ? folder : folder + "\\",
+            Verb = "explore",
+            UseShellExecute = true,
+        };
+
+        try
+        {
+            if (start is null)
+            {
+                using var process = Process.Start(info);
+            }
+            else
+            {
+                start(info);
+            }
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            logging.Warn($"Could not open '{folder}': {ex.Message}");
             return false;
         }
     }

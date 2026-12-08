@@ -178,4 +178,21 @@ public sealed class UninstallCacheTests : IDisposable
 
         Assert.Equal("Still", Assert.Single(kept).Name);
     }
+
+    [Fact]
+    public void An_older_cache_version_is_ignored_and_the_new_one_round_trips_the_three_fields()
+    {
+        // A file the previous build wrote: right shape, but without the change and repair fields.
+        File.WriteAllText(FilePath, "{\"Version\":3,\"SavedAt\":\"2026-01-02T03:04:05+01:00\",\"Entries\":[{\"Key\":\"k\",\"Name\":\"Old\"}]}");
+        var cache = new UninstallCache(FilePath);
+        Assert.Null(cache.Load());
+
+        var entry = Entry("Alpha") with { ModifyPath = @"C:\Program Files\Alpha\setup.exe /modify", NoModify = true, NoRepair = true };
+        Assert.True(cache.Save([entry]));
+
+        var loaded = Assert.Single(cache.Load()!.Entries);
+        Assert.Equal(@"C:\Program Files\Alpha\setup.exe /modify", loaded.ModifyPath);
+        Assert.True(loaded.NoModify);
+        Assert.True(loaded.NoRepair);
+    }
 }

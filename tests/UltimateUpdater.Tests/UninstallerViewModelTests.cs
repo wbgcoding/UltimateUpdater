@@ -671,6 +671,46 @@ public partial class UninstallerViewModelTests
     }
 
     [Fact]
+    public async Task Copy_list_uses_the_shown_rows_in_the_shown_order()
+    {
+        var (vm, _) = await LoadedAsync(
+            Listing("Zeta", version: "9", publisher: "Z Corp"), Listing("Alpha", version: "1", publisher: "A Corp"),
+            Listing("Mid", version: "5", publisher: "M Corp"));
+        var copied = new List<string>();
+        vm.RowActions.SetClipboardText = copied.Add;
+
+        vm.SearchText = "Corp";
+        var shown = vm.ActiveSection.Rows.Select(row => row.Name).ToList();
+        vm.CopyListCommand.Execute(null);
+
+        var lines = Assert.Single(copied).Split(Environment.NewLine);
+        Assert.Equal(shown.Count, lines.Length);
+        for (var i = 0; i < shown.Count; i++)
+            Assert.StartsWith(shown[i], lines[i]);
+        Assert.Equal("3 programs copied.", vm.StatusText);
+
+        vm.SearchText = "Alpha";
+        copied.Clear();
+        vm.CopyListCommand.Execute(null);
+        Assert.Equal("Alpha (1), A Corp", Assert.Single(copied));
+    }
+
+    [Fact]
+    public async Task A_failed_copy_says_so_and_a_cancelled_save_changes_nothing()
+    {
+        var (vm, _) = await LoadedAsync(Listing("Alpha"));
+        vm.RowActions.SetClipboardText = _ => throw new System.Runtime.InteropServices.ExternalException("busy");
+
+        vm.CopyListCommand.Execute(null);
+        Assert.Equal("The list could not be copied.", vm.StatusText);
+
+        vm.ListNote = string.Empty;
+        vm.PickCsvPath = () => null;
+        await vm.ExportCsvCommand.ExecuteAsync(null);
+        Assert.Equal(string.Empty, vm.ListNote);
+    }
+
+    [Fact]
     public void The_listing_rating_plans_and_rates_every_entry()
     {
         var entries = new[]

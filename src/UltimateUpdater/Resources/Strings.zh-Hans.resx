@@ -3587,4 +3587,91 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>重新检查此区域</value>
   </data>
+  <data name="UninstallerMenuOpenFolder" xml:space="preserve">
+    <value>打开安装文件夹</value>
+  </data>
+  <data name="UninstallerMenuCopyName" xml:space="preserve">
+    <value>复制名称</value>
+  </data>
+  <data name="UninstallerMenuCopyCommand" xml:space="preserve">
+    <value>复制卸载命令</value>
+  </data>
+  <data name="UninstallerMenuSearchWeb" xml:space="preserve">
+    <value>在网络上搜索</value>
+  </data>
+  <data name="UninstallerListCopy" xml:space="preserve">
+    <value>复制列表</value>
+  </data>
+  <data name="UninstallerListCsv" xml:space="preserve">
+    <value>另存为 CSV</value>
+  </data>
+  <data name="UninstallerListTip" xml:space="preserve">
+    <value>复制或保存显示的程序</value>
+  </data>
+  <data name="UninstallerListCopied" xml:space="preserve">
+    <value>已复制 {0} 个程序。</value>
+  </data>
+  <data name="UninstallerListSaved" xml:space="preserve">
+    <value>已保存 {0} 个程序。</value>
+  </data>
+  <data name="UninstallerListCopyFailed" xml:space="preserve">
+    <value>无法复制列表。</value>
+  </data>
+  <data name="UninstallerListSaveFailed" xml:space="preserve">
+    <value>无法保存文件。</value>
+  </data>
+  <data name="UninstallerOpenWindowsApps" xml:space="preserve">
+    <value>Windows 设置:应用</value>
+  </data>
+  <data name="UninstallerOpenWindowsAppsTip" xml:space="preserve">
+    <value>在 Windows 设置中打开已安装应用列表;也许可以在那里卸载此项。</value>
+  </data>
+  <data name="UninstallerRepair" xml:space="preserve">
+    <value>修复</value>
+  </data>
+  <data name="UninstallerChange" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="UninstallerMenuRepair" xml:space="preserve">
+    <value>修复...</value>
+  </data>
+  <data name="UninstallerMenuChange" xml:space="preserve">
+    <value>更改...</value>
+  </data>
+  <data name="UninstallerChangeConfirm" xml:space="preserve">
+    <value>打开程序自己的窗口来更改或修复 {0}?不会删除任何内容。</value>
+  </data>
+  <data name="UninstallerChangeConfirmProgram" xml:space="preserve">
+    <value>程序: {0}</value>
+  </data>
+  <data name="UninstallerChangeFailed" xml:space="preserve">
+    <value>无法启动 {0}。</value>
+  </data>
+  <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
+    <value>已卸载程序的安装文件夹</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherFolder" xml:space="preserve">
+    <value>以发布者和程序命名的文件夹</value>
+  </data>
+  <data name="UninstallerLeftoverReasonPublisherKey" xml:space="preserve">
+    <value>以发布者和程序命名的注册表项</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutInstall" xml:space="preserve">
+    <value>指向安装文件夹的快捷方式</value>
+  </data>
+  <data name="UninstallerLeftoverReasonShortcutGone" xml:space="preserve">
+    <value>目标已不存在的快捷方式</value>
+  </data>
+  <data name="UninstallerLeftoverReasonNameOnly" xml:space="preserve">
+    <value>仅按名称找到</value>
+  </data>
+  <data name="UninstallerLeftoverReasonOther" xml:space="preserve">
+    <value>看起来是该程序的残留</value>
+  </data>
+  <data name="UninstallerLeftoverWhyUnticked" xml:space="preserve">
+    <value>未勾选：匹配并不确定，由你决定。</value>
+  </data>
+  <data name="UninstallerLeftoverOpenExplorer" xml:space="preserve">
+    <value>在资源管理器中打开</value>
+  </data>
 </root>
