@@ -1239,6 +1239,188 @@ begin
   end;
 end;
 
+{ Attributes of a path (0xFFFFFFFF when it does not exist); used to refuse links before a folder is removed. }
+function GetPurgeAttributes(const Path: String): DWORD;
+  external 'GetFileAttributesW@kernel32.dll stdcall';
+
+const
+  { The optional background service of a per-machine install. Setup never creates it (the app does, through its
+    elevated worker, when it is first needed); Setup only stops it while files are replaced and removes it with
+    the app. The name is fixed: nothing else is ever acted on. }
+  OwnServiceName = 'UltimateUpdaterService';
+  ErrorServiceCannotAcceptControl = 1061;
+  ErrorServiceNotActive = 1062;
+
+var
+  { True when the service ran when Setup stopped it, so it is started again after the files are in place. }
+  ServiceWasRunning: Boolean;
+
+{ The service belongs to a per-machine install only: a per-user install and a portable copy never get one. }
+function ServiceInScope: Boolean;
+begin
+  Result := IsAdminInstallMode and (not IsPortableMode);
+end;
+
+{ One call of sc.exe on the own service. The full System32 path, never a name looked up on %PATH%, because Setup
+  runs elevated here; the environment is reduced to Windows folders first like for PowerShell; no window; waited for. }
+function RunSc(const Verb: String; var ResultCode: Integer): Boolean;
+begin
+  PrepareElevatedPowerShell;
+  Result := Exec(ExpandConstant('{sys}\sc.exe'), Verb + ' ' + OwnServiceName, '', SW_HIDE,
+    ewWaitUntilTerminated, ResultCode);
+  if not Result then
+    Log('sc.exe ' + Verb + ' could not be started.');
+end;
+
+function OwnServiceExists: Boolean;
+var
+  Code: Integer;
+begin
+  Result := RunSc('query', Code) and (Code = 0);
+end;
+
+{ Stops the service and waits until it is gone, so the exe it holds open can be replaced. True when it was running.
+  A stop that does not finish is only logged: Setup goes on and reports a locked file the usual way. }
+function StopOwnService: Boolean;
+var
+  Code, I: Integer;
+begin
+  Result := False;
+  if not RunSc('stop', Code) then Exit;
+  if Code = ErrorServiceNotActive then Exit;
+  if (Code <> 0) and (Code <> ErrorServiceCannotAcceptControl) then
+  begin
+    Log('The service did not accept the stop request (code ' + IntToStr(Code) + ').');
+    Exit;
+  end;
+  Result := True;
+  { A repeated stop answers "not active" once the service has ended. }
+  for I := 1 to 40 do
+  begin
+    Sleep(500);
+    if RunSc('stop', Code) and (Code = ErrorServiceNotActive) then Exit;
+  end;
+  Log('The service was still stopping after 20 seconds.');
+end;
+
+procedure StartOwnServiceAgain;
+var
+  Code: Integer;
+begin
+  if ServiceWasRunning then
+  begin
+    ServiceWasRunning := False;
+    if (not RunSc('start', Code)) or (Code <> 0) then
+      Log('The service was not started again (code ' + IntToStr(Code) + ').');
+  end;
+end;
+
+{ Before files are replaced or deleted: the running service holds the exe open and would count as a running copy. }
+procedure StopOwnServiceForFiles;
+begin
+  ServiceWasRunning := False;
+  if ServiceInScope and OwnServiceExists then
+    ServiceWasRunning := StopOwnService;
+end;
+
+procedure DeleteOwnService;
+var
+  Code: Integer;
+begin
+  if OwnServiceExists then
+  begin
+    StopOwnService;
+    if (not RunSc('delete', Code)) or (Code <> 0) then
+      Log('The service could not be deleted (code ' + IntToStr(Code) + ').');
+  end;
+end;
+
+{ Only the service's own folder (its protected config, state and logs). Nothing else below the app's ProgramData
+  root goes: the machine quarantine and the driver backups stay. A folder that is a junction or a link is left. }
+procedure RemoveServiceFolder;
+var
+  Folder: String;
+  Attributes: DWORD;
+begin
+  Folder := ExpandConstant('{commonappdata}\UltimateUpdater\service');
+  Attributes := GetPurgeAttributes(Folder);
+  if (Attributes <> $FFFFFFFF) and ((Attributes and $10) <> 0) and ((Attributes and $400) = 0) then
+  begin
+    if not DelTree(Folder, True, True, True) then
+      Log('The service folder could not be removed completely.');
+  end;
+end;
+
+procedure RemoveOwnService;
+begin
+  if not ServiceInScope then Exit;
+  try
+    DeleteOwnService;
+    RemoveServiceFolder;
+  except
+    Log('Removing the service failed: ' + GetExceptionMessage);
+  end;
+end;
+
+{ The tasks the app's Task Scheduler route creates are removed here, through the Task Scheduler COM object, and
+  neither by [UninstallRun] nor by starting the app's own exe: an elevated .NET start would inherit the user's
+  environment (DOTNET_STARTUP_HOOKS and the like), which any program of that user can set. A task counts only when
+  its name starts with "UltimateUpdater " AND its first action starts exactly this installation's exe, so nothing of
+  another program or of a portable copy is touched. A per-user uninstall sees the user's own tasks; an elevated
+  (per-machine) one every user's tasks of this install folder. Names are collected first, then deleted one by one.
+  A failure is logged only: uninstalling never fails because of this. }
+function TaskRunsThisExe(const Task: Variant): Boolean;
+var
+  ActionPath, Own: String;
+begin
+  Result := False;
+  try
+    ActionPath := Task.Definition.Actions.Item(1).Path;
+    StringChangeEx(ActionPath, '"', '', True);
+    Own := ExpandConstant('{app}\{#AppExeName}');
+    Result := CompareText(Trim(ActionPath), Own) = 0;
+  except
+    Result := False;
+  end;
+end;
+
+procedure RemoveBackgroundTasks;
+var
+  TaskService, Folder, Tasks, Task: Variant;
+  Names: TArrayOfString;
+  TaskName: String;
+  I, Count: Integer;
+begin
+  try
+    TaskService := CreateOleObject('Schedule.Service');
+    TaskService.Connect();
+    Folder := TaskService.GetFolder('\');
+    Tasks := Folder.GetTasks(1);
+    Count := 0;
+    SetArrayLength(Names, Tasks.Count);
+    for I := 1 to Tasks.Count do
+    begin
+      Task := Tasks.Item(I);
+      TaskName := Task.Name;
+      if (Pos('UltimateUpdater ', TaskName) = 1) and TaskRunsThisExe(Task) then
+      begin
+        Names[Count] := TaskName;
+        Count := Count + 1;
+      end;
+    end;
+    for I := 0 to Count - 1 do
+    begin
+      try
+        Folder.DeleteTask(Names[I], 0);
+      except
+        Log('A background task could not be deleted: ' + GetExceptionMessage);
+      end;
+    end;
+  except
+    Log('The background tasks could not be listed: ' + GetExceptionMessage);
+  end;
+end;
+
 { Uninstalling while the app runs blocks on files that cannot be deleted, and a silent uninstall has
   nobody to ask. It would wait for ever. So the app is closed first, always.
   An interactive uninstall asks first when the app is installing or cleaning up (the same question
@@ -1271,8 +1453,11 @@ begin
     end;
   end;
 
+  { The service holds the exe open: it is stopped first (and started again when this uninstall is called off). }
+  StopOwnServiceForFiles;
   if not StopRunningCopies then
   begin
+    StartOwnServiceAgain;
     if StopFoundBusy then
     begin
       Log('Uninstall stopped: the app started working after the first check.');
@@ -1315,8 +1500,12 @@ begin
       Exit;
     end;
   end;
+  { The service holds the exe open and would count as a running copy: it is stopped first, and started again
+    after the files are in place (or here, when Setup is called off). }
+  StopOwnServiceForFiles;
   if not StopRunningCopies then
   begin
+    StartOwnServiceAgain;
     if StopFoundBusy then
     begin
       Log('Setup stopped: the app started working after the first check.');
@@ -1345,10 +1534,14 @@ begin
   SaveStringToFile(ExpandConstant('{app}\.installed'), '', False);
 end;
 
-{ User data is offered only for a per-user uninstall. An elevated uninstall may run under a different account. }
-function GetPurgeAttributes(const Path: String): DWORD;
-  external 'GetFileAttributesW@kernel32.dll stdcall';
+{ The service is started again only when it ran before Setup stopped it; Setup never creates or enables it. }
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    StartOwnServiceAgain;
+end;
 
+{ User data is offered only for a per-user uninstall. An elevated uninstall may run under a different account. }
 function SafeUserDataPath(const Path: String): Boolean;
 var
   I, Segments: Integer;
@@ -1414,6 +1607,12 @@ var
   SettingsPath, LogsPath, Sizes: String;
   HasSettings, HasLogs: Boolean;
 begin
+  { The service (per-machine) and the Task Scheduler tasks go first and never fail the uninstall. }
+  if CurUninstallStep = usUninstall then
+  begin
+    RemoveOwnService;
+    RemoveBackgroundTasks;
+  end;
   if (CurUninstallStep = usUninstall) and (not UninstallSilent) and (not IsAdminInstallMode) then
   begin
     SettingsPath := ExpandConstant('{userappdata}\UltimateUpdater');
