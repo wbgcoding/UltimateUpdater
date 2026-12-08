@@ -85,7 +85,7 @@ public partial class MainViewModel
         var confirmed = ReinstallConfirmOverride?.Invoke() ?? Dialogs.Confirm(
             string.Format(Loc["ReinstallConfirmTitle"], row.Name),
             string.Format(Loc["ReinstallConfirmBody"], row.Name),
-            confirmText: Loc["ReinstallButton"],
+            confirmText: Loc["TryAgainReinstall"],
             destructive: true);
         if (!confirmed)
         {

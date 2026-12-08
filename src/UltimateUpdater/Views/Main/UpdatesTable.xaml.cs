@@ -38,11 +38,14 @@ public partial class UpdatesTable
         }
     }
 
-    /// <summary>A row's menu opened: a row that could map to an installed program has it looked up now (once per scan), so "Uninstall" appears only when it fits.</summary>
+    /// <summary>A row's menu opened: a row that could map to an installed program has it looked up now (once per scan), so "Uninstall" appears only when it fits. A submenu left with no visible entry (and a separator left without a neighbour) is hidden.</summary>
     private void RowActionsMenu_Opened(object sender, RoutedEventArgs e)
     {
-        if (sender is System.Windows.Controls.ContextMenu { DataContext: UpdateRowViewModel row })
-            row.OnContextMenuOpened();
+        if (sender is not System.Windows.Controls.ContextMenu { DataContext: UpdateRowViewModel row } menu)
+            return;
+
+        row.OnContextMenuOpened();
+        RowMenuTidy.Tidy(menu);
     }
 
     /// <summary>Remembers a group's collapse state so the next rebuild keeps it.</summary>

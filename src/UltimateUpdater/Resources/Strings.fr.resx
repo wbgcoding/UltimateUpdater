@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Reporté jusqu'au {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Réessayer</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Échecs répétés ({0})</value>
   </data>
@@ -339,13 +336,13 @@
     <value>À ouvrir manuellement</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (manuel)</value>
+    <value>À ouvrir soi-même : GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Ouvrir dans un store</value>
+    <value>À ouvrir soi-même : store</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Ouvrir dans un lanceur</value>
+    <value>À ouvrir soi-même : lanceur</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>Terminées : {0} sur {1}</value>
@@ -863,7 +860,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Ce qu'a signalé l'outil</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Réessayer en mode interactif depuis le menu contextuel de la ligne</value>
+    <value>Réessayer avec la fenêtre d'installation depuis le menu contextuel de la ligne</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Que signifie ceci ?</value>
@@ -1287,9 +1284,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Arrêter celle-ci</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Réessayer normalement</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Le programme d'installation de l'éditeur a planté ({0}). Le paquet peut généralement être installé manuellement.</value>
@@ -1874,9 +1868,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Réessayez ; une connexion lente ou un ordinateur très sollicité en est généralement la cause.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Réessayer en mode interactif</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>en cours (interactif)…</value>
   </data>
@@ -2142,7 +2133,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Impossible de rechercher des mises à jour. Vérifiez la connexion.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Nouvelle tentative impossible pour le moment : une installation est en cours. Réessayez une fois qu'elle est terminée.</value>
+    <value>Nouvelle tentative impossible pour le moment : une installation est en cours. Attendez qu'elle soit terminée.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Copie impossible. Le rapport est enregistré dans le dossier des rapports.</value>
@@ -2375,9 +2366,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Encore utilisé par des environnements virtuels ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Réinstaller</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Supprime l’ancienne version et installe la nouvelle via winget.</value>
   </data>
@@ -2391,7 +2379,7 @@ Continuer avec les droits administrateur ?</value>
     <value>La nouvelle version est introuvable pour le moment. Rien n’a été modifié.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Supprimé, mais la nouvelle installation a échoué. Utilisez Réessayer pour recommencer.</value>
+    <value>La mise à jour a échoué. Réessayez avec Réinstaller complètement : le programme est d'abord supprimé, puis la nouvelle version est installée.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Ce nombre est un minimum. Il porte sur votre profil utilisateur et les dossiers d'outils habituels (pipx, Poetry) ; les environnements virtuels rangés ailleurs ne sont pas trouvés.</value>
@@ -2472,7 +2460,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Ignorés</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Manuel</value>
+    <value>À ouvrir soi-même</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>Échecs ({0})</value>
@@ -3421,5 +3409,83 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>et {0} autres</value>
+  </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Plus</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normalement</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Avec la fenêtre d'installation</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Réinstaller complètement</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Réinitialiser le compteur d'échecs</value>
+  </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Version majeure</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Un nouveau numéro de version principal. Ces mises à jour changent davantage de choses et cassent plus souvent quelque chose.</value>
+  </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Facultative</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows classe cette mise à jour parmi les mises à jour facultatives. Installez-la uniquement si vous en avez besoin.</value>
+  </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Retenir les nouvelles versions</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Les versions plus récentes que cette durée sont affichées, mais ni présélectionnées ni signalées. Ne fonctionne que là où la source connaît la date de publication.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} jours</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 jour</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nouvelle</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Publiée le {0}. Retenue jusqu'au {1}.</value>
+  </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Toujours cocher</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Coche ce paquet après chaque recherche. Il n'est installé que lorsque vous cliquez sur Mettre à jour la sélection.</value>
+  </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Exécuté</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update installe cette mise à jour.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Ouvre la page du Microsoft Store ; le Store l'installe.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Ouvre {0} ; la mise à jour s'y déroule.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Télécharge le programme d'installation de l'éditeur et l'exécute en mode silencieux.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Pour cet utilisateur uniquement</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Pour tous les utilisateurs de ce PC</value>
   </data>
 </root>

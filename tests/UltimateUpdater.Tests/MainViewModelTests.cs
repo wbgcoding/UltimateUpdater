@@ -526,7 +526,7 @@ public partial class MainViewModelTests
             ((IRowActions)viewModel).IgnoreAllVersions(first);
 
             // the next scan finds a newer version: a brand new row for the same, still ignored package
-            source.AvailableVersion = "3.0";
+            source.AvailableVersion = "1.2";
             Pump(viewModel.ScanCommand.ExecuteAsync(null));
             var again = Assert.Single(viewModel.Updates);
 
@@ -539,7 +539,7 @@ public partial class MainViewModelTests
     /// <summary>One critical item whose available version the test can change between scans.</summary>
     private sealed class VersionedCriticalSource : IUpdateSource
     {
-        public string AvailableVersion { get; set; } = "2.0";
+        public string AvailableVersion { get; set; } = "1.1";
 
         public string Id => "versioned";
 
@@ -1267,12 +1267,15 @@ public partial class MainViewModelTests
         Services.Install.InstallBlockers? installBlockers = null,
         Services.SelfUpdate.SelfUpdateService? selfUpdate = null,
         WingetBootstrapService? wingetBootstrap = null,
-        Func<bool>? canShowWingetOffer = null)
+        Func<bool>? canShowWingetOffer = null,
+        Action<UltimateUpdater.Models.Settings.AppSettings>? configureSettings = null,
+        TimeProvider? timeProvider = null)
     {
         var logging = new LoggingService();
         var settings = new SettingsService(logging, Path.Combine(
             Directory.CreateDirectory(Path.Combine(AppPaths.DataDirectory, "wu-vm-test-" + Guid.NewGuid().ToString("N"))).FullName, "settings.json"));
         settings.Current.Ui.Language = "en";
+        configureSettings?.Invoke(settings.Current);
 
         var allSources = sources ?? MockUpdateSource.CreateAll();
         var history = new HistoryService(logging);
@@ -1283,7 +1286,7 @@ public partial class MainViewModelTests
             new AutostartService(logging), new NotificationService(settings, logging),
             selfUpdate ?? new SelfUpdateService(new HttpClient(), logging, new PublicUpdateChannel(logging)), allSources,
             changelogFetcher: changelogFetcher, npmChangelogLookup: npmChangelogLookup, wingetBootstrap: wingetBootstrap,
-            installBlockers: installBlockers, canShowWingetOffer: canShowWingetOffer);
+            installBlockers: installBlockers, canShowWingetOffer: canShowWingetOffer, timeProvider: timeProvider);
     }
 
     /// <summary>Answers the self-update check with a fixed releases payload, so a test can drive the real

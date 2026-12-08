@@ -5,6 +5,7 @@ using System.Threading;
 using UltimateUpdater.Models;
 using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Automation;
+using UltimateUpdater.Services.Scan;
 using UltimateUpdater.Services.Sources;
 
 namespace UltimateUpdater.Services.App;
@@ -157,6 +158,7 @@ public sealed partial class SettingsService
             Current.ParallelismChosenByUser = defaults.ParallelismChosenByUser;
             Current.Sources.Clear();
             Current.Excludes.Clear();
+            Current.AlwaysSelect.Clear();
             Current.Snoozed.Clear();
             Current.PersistentFailures.Clear();
             Current.CleanupSelection.Clear();
@@ -502,6 +504,7 @@ public sealed partial class SettingsService
         settings.SelfUpdate ??= defaults.SelfUpdate;
         settings.Security ??= defaults.Security;
         settings.Excludes ??= defaults.Excludes;
+        settings.AlwaysSelect ??= defaults.AlwaysSelect;
         settings.Snoozed ??= defaults.Snoozed;
         settings.PersistentFailures ??= defaults.PersistentFailures;
         settings.Logs ??= defaults.Logs;
@@ -509,6 +512,7 @@ public sealed partial class SettingsService
 
         // A hand-edited or out-of-range value must never reach the elevated worker unchecked.
         settings.Install.MaxParallelInstalls = Math.Clamp(settings.Install.MaxParallelInstalls, 1, 5);
+        settings.Install.HoldBackDays = HoldBack.Normalize(settings.Install.HoldBackDays);
         // A number outside the enum (hand edit) falls back to the default instead of silently meaning "never".
         if (!Enum.IsDefined(settings.Install.UninstallBackup))
             settings.Install.UninstallBackup = defaults.Install.UninstallBackup;
@@ -589,6 +593,8 @@ public sealed partial class SettingsService
 
         // A JSON array may hold nulls; every reader of this list treats an entry as a key.
         settings.Excludes.RemoveAll(string.IsNullOrWhiteSpace);
+        settings.AlwaysSelect.RemoveAll(string.IsNullOrWhiteSpace);
+        settings.AlwaysSelect = settings.AlwaysSelect.Distinct(StringComparer.Ordinal).ToList();
 
         // Same reasoning: a blank entry is compared against a real path on every scan and can never match.
         settings.CleanupPermanentlyExcludedPaths.RemoveAll(string.IsNullOrWhiteSpace);

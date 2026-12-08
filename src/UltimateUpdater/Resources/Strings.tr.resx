@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>{0} tarihine ertelendi</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Yeniden dene</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Sürekli başarısız oluyor ({0})</value>
   </data>
@@ -339,13 +336,13 @@
     <value>Kendiniz açın</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (elle)</value>
+    <value>Kendiniz açın: GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Bir mağazada aç</value>
+    <value>Kendiniz açın: mağaza</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Bir başlatıcıda aç</value>
+    <value>Kendiniz açın: başlatıcı</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>{0}/{1} tamamlandı</value>
@@ -863,7 +860,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Aracın bildirdiği</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Satırın sağ tık menüsünden etkileşimli olarak yeniden deneyin</value>
+    <value>Satırın sağ tık menüsünden yükleyici penceresiyle yeniden deneyin</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Bu ne anlama geliyor?</value>
@@ -1287,9 +1284,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Bunu durdur</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Normal şekilde yeniden dene</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Üreticinin yükleyicisi çöktü ({0}). Paket genellikle elle yüklenebilir.</value>
@@ -1874,9 +1868,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Tekrar deneyin; yavaş bir bağlantı veya meşgul bir bilgisayar genellikle nedenidir.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Etkileşimli olarak yeniden dene</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>etkileşimli olarak çalışıyor…</value>
   </data>
@@ -2142,7 +2133,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Güncellemeler denetlenemedi. Bağlantıyı kontrol edin.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Şu anda yeniden denenemiyor: bir yükleme sürüyor. Bittikten sonra tekrar deneyin.</value>
+    <value>Şu anda yeniden denenemiyor: bir yükleme sürüyor. Bitmesini bekleyin.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Kopyalanamadı. Rapor, raporlar klasöründe kayıtlı.</value>
@@ -2375,9 +2366,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Hâlâ sanal ortamlar tarafından kullanılıyor ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Yeniden yükle</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Eski sürümü kaldırır ve yenisini winget ile yükler.</value>
   </data>
@@ -2391,7 +2379,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yeni sürüm şu anda alınamıyor. Hiçbir şey değiştirilmedi.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Kaldırıldı, ancak yeni kurulum başarısız oldu. Tekrar denemek için Yeniden dene'yi kullanın.</value>
+    <value>Güncelleme başarısız oldu. Baştan yeniden yükle ile tekrar deneyin: program önce kaldırılır, sonra yeni sürüm yüklenir.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Bu sayı en az değerdir. Kullanıcı profilinizde ve yaygın araç klasörlerinde (pipx, Poetry) sayılır; başka yerlerde tutulan sanal ortamlar bulunmaz.</value>
@@ -2472,7 +2460,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yoksayılan</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Elle</value>
+    <value>Kendiniz açın</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>Başarısız ({0})</value>
@@ -3421,5 +3409,83 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>ve {0} tane daha</value>
+  </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Daha fazla</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normal şekilde</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Yükleyici penceresiyle</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Baştan yeniden yükle</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Hata sayacını sıfırla</value>
+  </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Ana sürüm</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Yeni bir ana sürüm numarası. Bu tür güncellemeler daha çok şeyi değiştirir ve daha sık bir şeyleri bozar.</value>
+  </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>İsteğe bağlı</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows bu güncelleştirmeyi isteğe bağlı güncelleştirmeler arasında listeler. Yalnızca gerekiyorsa yükleyin.</value>
+  </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Yeni sürümleri beklet</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Bu süreden yeni sürümler gösterilir, ancak önceden seçilmez ve bildirilmez. Yalnızca kaynağın yayın tarihini bildiği yerlerde çalışır.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} gün</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 gün</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>{0} tarihinde yayımlandı. {1} tarihine kadar bekletiliyor.</value>
+  </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Her zaman işaretle</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Bu paketi her aramadan sonra işaretler. Yine de yalnızca Seçilenleri güncelle düğmesine bastığınızda yüklenir.</value>
+  </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Çalıştırılan</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Bu güncelleştirmeyi Windows Update yükler.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Microsoft Store sayfasını açar; yüklemeyi Store yapar.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>{0} uygulamasını açar; güncelleme orada çalışır.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Üreticinin yükleyicisini indirir ve sessizce çalıştırır.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Yalnızca bu kullanıcı için</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Bu bilgisayarın tüm kullanıcıları için</value>
   </data>
 </root>

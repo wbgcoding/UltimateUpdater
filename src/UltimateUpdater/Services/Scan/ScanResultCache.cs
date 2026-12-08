@@ -44,6 +44,7 @@ public sealed class ScanResultCache
         public string? InstalledVersion { get; set; }
         public string? AvailableVersion { get; set; }
         public bool IsCritical { get; set; }
+        public bool IsOptional { get; set; }
         public SourceTier Tier { get; set; }
         public string? OpenTarget { get; set; }
         public List<CachedChild> Children { get; set; } = [];
@@ -172,6 +173,7 @@ public sealed class ScanResultCache
         InstalledVersion = item.InstalledVersion,
         AvailableVersion = item.AvailableVersion,
         IsCritical = item.IsCritical,
+        IsOptional = item.IsOptional,
         Tier = item.Tier,
         OpenTarget = item.OpenTarget,
         Children = item.Children.Select(ToCached).ToList(),
@@ -189,6 +191,7 @@ public sealed class ScanResultCache
         InstalledVersion = cached.InstalledVersion,
         AvailableVersion = cached.AvailableVersion,
         IsCritical = cached.IsCritical,
+        IsOptional = cached.IsOptional,
         Tier = cached.Tier,
         OpenTarget = cached.OpenTarget,
         Children = cached.Children.Select(ToItem).ToList(),

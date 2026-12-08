@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Odroczono do {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Ponów</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Wciąż się nie udaje ({0})</value>
   </data>
@@ -339,13 +336,13 @@
     <value>Otwórz samodzielnie</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (ręcznie)</value>
+    <value>Otwórz samodzielnie: GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Otwórz w sklepie</value>
+    <value>Otwórz samodzielnie: sklep</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Otwórz w launcherze</value>
+    <value>Otwórz samodzielnie: launcher</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>Ukończono: {0} z {1}</value>
@@ -863,7 +860,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Dane zgłoszone przez narzędzie</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Ponów interaktywnie z menu kontekstowego wiersza</value>
+    <value>Ponów próbę z oknem instalatora z menu kontekstowego wiersza</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Co to oznacza?</value>
@@ -1287,9 +1284,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Zatrzymaj to</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Spróbuj ponownie normalnie</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Instalator producenta uległ awarii ({0}). Pakiet zwykle można zainstalować ręcznie.</value>
@@ -1874,9 +1868,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Spróbuj ponownie; zwykłą przyczyną jest wolne połączenie lub zajęty komputer.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Spróbuj ponownie interaktywnie</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>uruchamianie interaktywne…</value>
   </data>
@@ -2142,7 +2133,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Nie można sprawdzić aktualizacji. Sprawdź połączenie.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Nie można teraz ponowić próby: trwa instalacja. Spróbuj ponownie po jej zakończeniu.</value>
+    <value>Nie można teraz ponowić próby: trwa instalacja. Poczekaj na jej zakończenie.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Nie udało się skopiować. Raport jest zapisany w folderze raportów.</value>
@@ -2375,9 +2366,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Nadal używany przez środowiska wirtualne ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Zainstaluj ponownie</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Usuwa starą wersję i instaluje nową przez winget.</value>
   </data>
@@ -2391,7 +2379,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Nie można teraz pobrać nowej wersji. Nic nie zostało zmienione.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Usunięto, ale nowa instalacja się nie powiodła. Użyj opcji Ponów próbę, aby spróbować jeszcze raz.</value>
+    <value>Aktualizacja się nie powiodła. Spróbuj ponownie z opcją Zainstaluj od nowa: program jest najpierw usuwany, a potem instalowana jest nowa wersja.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Ta liczba to minimum. Obejmuje profil użytkownika i typowe foldery narzędzi (pipx, Poetry); środowiska wirtualne przechowywane gdzie indziej nie są wykrywane.</value>
@@ -2472,7 +2460,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Zignorowane</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Ręcznie</value>
+    <value>Otwórz samodzielnie</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>Błędy ({0})</value>
@@ -3421,5 +3409,83 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>i {0} więcej</value>
+  </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Więcej</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Ponów próbę</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normalnie</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Z oknem instalatora</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Zainstaluj od nowa</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Zresetuj licznik błędów</value>
+  </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Wersja główna</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Nowy główny numer wersji. Takie aktualizacje zmieniają więcej i częściej coś psują.</value>
+  </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Opcjonalna</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows wyświetla tę aktualizację wśród aktualizacji opcjonalnych. Zainstaluj ją tylko wtedy, gdy jest potrzebna.</value>
+  </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Wstrzymaj nowe wersje</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Wersje młodsze niż ta wartość są pokazywane, ale nie są zaznaczane z góry ani zgłaszane. Działa tylko tam, gdzie źródło zna datę wydania.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Wyłączone</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} dni</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 dzień</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nowa</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Wydana {0}. Wstrzymana do {1}.</value>
+  </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Zawsze zaznaczaj</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Zaznacza ten pakiet po każdym wyszukiwaniu. Zostanie zainstalowany dopiero po kliknięciu Aktualizuj zaznaczone.</value>
+  </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Uruchamiane</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Tę aktualizację instaluje Windows Update.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Otwiera stronę w sklepie Microsoft Store; instaluje go sklep.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Otwiera {0}; aktualizacja odbywa się tam.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Pobiera instalator producenta i uruchamia go po cichu.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Tylko dla tego użytkownika</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Dla wszystkich użytkowników tego komputera</value>
   </data>
 </root>

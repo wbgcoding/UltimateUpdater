@@ -49,6 +49,7 @@ public partial class UpdateRowViewModel
     partial void OnEnrichedAvailableVersionChanged(string? value)
     {
         OnPropertyChanged(nameof(AvailableVersion));
+        OnPropertyChanged(nameof(IsMajorJump));
         OnPropertyChanged(nameof(HasVersions));
         OnPropertyChanged(nameof(SortVersion));
         OnPropertyChanged(nameof(VersionChangeTooltip));
@@ -118,6 +119,8 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(PublishDateText));
         OnPropertyChanged(nameof(HasPublishDate));
         OnPropertyChanged(nameof(SortDate));
+        OnPropertyChanged(nameof(IsHeldBack));
+        OnPropertyChanged(nameof(HeldBackTagTooltip));
     }
 
     partial void OnEnrichedDownloadSizeChanged(long? value)

@@ -56,6 +56,8 @@ public sealed class WindowsUpdateSource : IUpdateSource, IScanNoteSource
 
     public string Id => "windowsupdate";
 
+    public string? DescribeInstall(UpdateItem item) => LocalizationService.Instance["WhatRunsWindowsUpdate"];
+
     public UpdateCategory Category => UpdateCategory.SystemAndDrivers;
 
     public SourceTier Tier => SourceTier.A;
@@ -235,7 +237,7 @@ public sealed class WindowsUpdateSource : IUpdateSource, IScanNoteSource
             if (title.Length == 0)
                 return null;
 
-            var (categoryIds, categoriesReadSuccessfully) = GetCategoryIds(update, com);
+            var (categoryIds, categoryNames, categoriesReadSuccessfully) = GetCategories(update, com);
 
             // Feature upgrades are explicitly out of scope; they are not what this tool installs.
             if (IsFeatureUpgrade(categoryIds, categoriesReadSuccessfully))
@@ -288,6 +290,7 @@ public sealed class WindowsUpdateSource : IUpdateSource, IScanNoteSource
                 // the KB number (the one identifier every title has) rather than showing nothing at all.
                 AvailableVersion = VersionFromTitle(title) ?? ExtractKbNumber(title),
                 IsCritical = isCritical,
+                IsOptional = IsOptionalUpdate(update, title, categoryNames),
                 // Windows Update is one of the few sources that knows the size and date up front.
                 DownloadSize = DownloadSizeFor(categoryIds, ReadDownloadSize(update)),
                 PublishDate = ReadDeploymentTime(update),
@@ -354,7 +357,7 @@ public sealed class WindowsUpdateSource : IUpdateSource, IScanNoteSource
     }
 
     /// <summary>MoreInfoUrls is a COM string collection; own try/catch so a malformed/empty collection
-    /// only loses the changelog link, not the whole row (same reasoning as GetCategoryIds below). Passed
+    /// only loses the changelog link, not the whole row (same reasoning as GetCategories below). Passed
     /// through <see cref="UrlSafety.SafeHttpUrl"/>; a WSUS server is a configurable update source, not
     /// something this app controls.</summary>
     private static string? ReadFirstMoreInfoUrl(object update, ComScope com)
@@ -373,9 +376,10 @@ public sealed class WindowsUpdateSource : IUpdateSource, IScanNoteSource
         }
     }
 
-    private static (HashSet<string> Ids, bool ReadSuccessfully) GetCategoryIds(object update, ComScope com)
+    private static (HashSet<string> Ids, List<string> Names, bool ReadSuccessfully) GetCategories(object update, ComScope com)
     {
         var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var names = new List<string>();
         try
         {
             var categories = com.Track(GetProperty(update, "Categories"));
@@ -385,15 +389,26 @@ public sealed class WindowsUpdateSource : IUpdateSource, IScanNoteSource
                 var category = com.Track(InvokeGetItem(categories, i));
                 if (GetProperty(category, "CategoryID") is string categoryId)
                     ids.Add(categoryId.Trim('{', '}'));
+                if (GetProperty(category, "Name") is string categoryName)
+                    names.Add(categoryName);
             }
 
-            return (ids, true);
+            return (ids, names, true);
         }
         catch (COMException)
         {
-            return (ids, false);
+            return (ids, names, false);
         }
     }
+
+    /// <summary>
+    /// Windows keeps these under "optional updates": flagged browse-only, filed in a category named "Preview",
+    /// or titled as a preview. Informational only; the row is treated like any other.
+    /// </summary>
+    private static bool IsOptionalUpdate(object update, string title, IReadOnlyList<string> categoryNames) =>
+        GetProperty(update, "BrowseOnly") is true
+        || categoryNames.Any(name => name.Trim().Equals("Preview", StringComparison.OrdinalIgnoreCase))
+        || title.Contains("Preview", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Matched by the Upgrades category id, which is not localized; unreadable categories count as an

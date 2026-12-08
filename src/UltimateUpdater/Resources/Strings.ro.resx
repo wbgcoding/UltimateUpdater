@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Amânat până la {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Reîncearcă</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Eșuează constant ({0})</value>
   </data>
@@ -339,13 +336,13 @@
     <value>De deschis manual</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (manual)</value>
+    <value>De deschis singur: GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Deschide într-un magazin</value>
+    <value>De deschis singur: magazin</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Deschide într-un launcher</value>
+    <value>De deschis singur: launcher</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>{0} din {1} finalizate</value>
@@ -863,7 +860,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Ce a raportat instrumentul</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Reîncercați interactiv din meniul de clic dreapta al rândului</value>
+    <value>Reîncearcă cu fereastra programului de instalare din meniul de clic dreapta al rândului</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Ce înseamnă asta?</value>
@@ -1287,9 +1284,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Oprește acesta</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Încearcă din nou normal</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Programul de instalare al furnizorului s-a blocat ({0}). Pachetul poate fi de obicei instalat manual.</value>
@@ -1874,9 +1868,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Cauza obișnuită este o conexiune lentă sau un computer ocupat; încercați din nou.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Reîncearcă interactiv</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>rulează interactiv…</value>
   </data>
@@ -2142,7 +2133,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Nu s-a putut verifica dacă există actualizări. Verifică conexiunea.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Nu se poate reîncerca acum: o instalare este în curs. Încearcă din nou după ce se termină.</value>
+    <value>Nu se poate reîncerca acum: o instalare este în curs. Așteaptă să se termine.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Nu s-a putut copia. Raportul este salvat în folderul de rapoarte.</value>
@@ -2375,9 +2366,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Încă folosit de medii virtuale ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Reinstalează</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Elimină versiunea veche și instalează versiunea nouă prin winget.</value>
   </data>
@@ -2391,7 +2379,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Versiunea nouă nu poate fi descărcată acum. Nu s-a schimbat nimic.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Eliminat, dar noua instalare a eșuat. Folosește Reîncearcă pentru a încerca din nou.</value>
+    <value>Actualizarea a eșuat. Încearcă din nou cu Reinstalează de la zero: programul este eliminat mai întâi, apoi se instalează noua versiune.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Acest număr este un minim. Se numără în profilul de utilizator și în folderele obișnuite ale instrumentelor (pipx, Poetry); mediile virtuale păstrate în altă parte nu sunt găsite.</value>
@@ -2472,7 +2460,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Ignorate</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Manual</value>
+    <value>De deschis singur</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>Eșuate ({0})</value>
@@ -3421,5 +3409,83 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>și încă {0}</value>
+  </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Mai multe</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Reîncearcă</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Cu fereastra programului de instalare</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Reinstalează de la zero</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Resetează contorul de erori</value>
+  </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Versiune majoră</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Un nou număr de versiune principală. Astfel de actualizări schimbă mai multe și strică mai des câte ceva.</value>
+  </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Opțională</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows listează această actualizare printre cele opționale. Instaleaz-o doar dacă ai nevoie de ea.</value>
+  </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Reține versiunile noi</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Versiunile mai noi decât această durată sunt afișate, dar nu sunt bifate în prealabil și nici anunțate. Funcționează doar acolo unde sursa cunoaște data lansării.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} zile</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 zi</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nouă</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Lansată pe {0}. Reținută până pe {1}.</value>
+  </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Bifează întotdeauna</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Bifează acest pachet după fiecare căutare. Se instalează totuși doar când apeși Actualizează selecția.</value>
+  </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Se execută</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update instalează această actualizare.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Deschide pagina din Microsoft Store; Store-ul o instalează.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Deschide {0}; actualizarea rulează acolo.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Descarcă programul de instalare al producătorului și îl rulează silențios.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Doar pentru acest utilizator</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Pentru toți utilizatorii acestui PC</value>
   </data>
 </root>

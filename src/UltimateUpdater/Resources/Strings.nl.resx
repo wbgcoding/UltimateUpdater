@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Uitgesteld tot {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Opnieuw</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Blijft mislukken ({0})</value>
   </data>
@@ -339,13 +336,13 @@
     <value>Zelf openen</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (handmatig)</value>
+    <value>Zelf openen: GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Openen in een store</value>
+    <value>Zelf openen: store</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Openen in een launcher</value>
+    <value>Zelf openen: launcher</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>{0} van {1} voltooid</value>
@@ -863,7 +860,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Wat de tool heeft gemeld</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Interactief opnieuw proberen via het rechtsklikmenu van de rij</value>
+    <value>Opnieuw proberen met het installatievenster via het rechtsklikmenu van de rij</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Wat betekent dit?</value>
@@ -1287,9 +1284,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Deze stoppen</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Normaal opnieuw proberen</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Het installatieprogramma van de leverancier is vastgelopen ({0}). Het pakket kan meestal handmatig worden geïnstalleerd.</value>
@@ -1874,9 +1868,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Probeer het opnieuw; een trage verbinding of een drukke computer is meestal de oorzaak.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Interactief opnieuw proberen</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>interactief bezig…</value>
   </data>
@@ -2142,7 +2133,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Zoeken naar updates mislukt. Controleer de verbinding.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Opnieuw proberen kan nu niet: er loopt een installatie. Probeer het opnieuw zodra die klaar is.</value>
+    <value>Opnieuw proberen kan nu niet: er loopt een installatie. Wacht tot die klaar is.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Kopiëren is niet gelukt. Het rapport staat in de map met rapporten.</value>
@@ -2375,9 +2366,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Nog in gebruik door virtuele omgevingen ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Opnieuw installeren</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Verwijdert de oude versie en installeert de nieuwe via winget.</value>
   </data>
@@ -2391,7 +2379,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>De nieuwe versie kan nu niet worden opgehaald. Er is niets gewijzigd.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Verwijderd, maar de nieuwe installatie is mislukt. Gebruik Opnieuw proberen om het nogmaals te proberen.</value>
+    <value>De update is mislukt. Probeer het opnieuw met Helemaal opnieuw installeren: het programma wordt eerst verwijderd en daarna wordt de nieuwe versie geïnstalleerd.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Dit aantal is een minimum. Er wordt geteld in uw gebruikersprofiel en de gebruikelijke toolmappen (pipx, Poetry); virtuele omgevingen op andere plekken worden niet gevonden.</value>
@@ -2472,7 +2460,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Genegeerd</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Handmatig</value>
+    <value>Zelf openen</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>Mislukt ({0})</value>
@@ -3421,5 +3409,83 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>en {0} meer</value>
+  </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Meer</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normaal</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Met het installatievenster</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Helemaal opnieuw installeren</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Foutenteller resetten</value>
+  </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Hoofdversie</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Een nieuw hoofdversienummer. Zulke updates veranderen meer en maken vaker iets kapot.</value>
+  </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Optioneel</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows toont deze update onder de optionele updates. Installeer hem alleen als je hem nodig hebt.</value>
+  </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Nieuwe versies tegenhouden</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Versies die jonger zijn dan dit worden getoond, maar niet vooraf aangevinkt of gemeld. Werkt alleen waar de bron de releasedatum kent.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} dagen</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 dag</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Nieuw</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Uitgebracht op {0}. Tegengehouden tot {1}.</value>
+  </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Altijd aanvinken</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Vink dit pakket na elke zoekopdracht aan. Het wordt nog steeds pas geïnstalleerd als je op Selectie bijwerken drukt.</value>
+  </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Uitgevoerd</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update installeert deze update.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Opent de pagina in de Microsoft Store; de Store installeert het.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Opent {0}; de update wordt daar uitgevoerd.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Downloadt het installatieprogramma van de fabrikant en voert het stil uit.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Alleen voor deze gebruiker</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Voor alle gebruikers van deze pc</value>
   </data>
 </root>

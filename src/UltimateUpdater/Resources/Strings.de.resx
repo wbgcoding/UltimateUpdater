@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Zurückgestellt bis {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Wiederholen</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Scheitert immer wieder ({0})</value>
   </data>
@@ -339,13 +336,13 @@
     <value>Selbst öffnen</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (manuell)</value>
+    <value>Selbst öffnen: GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Im Store öffnen</value>
+    <value>Selbst öffnen: Store</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Im Launcher öffnen</value>
+    <value>Selbst öffnen: Launcher</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>{0} von {1} fertig</value>
@@ -863,7 +860,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Meldung des Werkzeugs</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Interaktiv erneut versuchen über das Rechtsklickmenü der Zeile</value>
+    <value>Erneut versuchen mit Installationsfenster über das Rechtsklickmenü der Zeile</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>Was bedeutet das?</value>
@@ -1287,9 +1284,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Nur diesen stoppen</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Noch einmal normal versuchen</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>Das Installationsprogramm des Herstellers ist abgestürzt ({0}). Das Paket lässt sich meist manuell installieren.</value>
@@ -1874,9 +1868,6 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Einfach erneut versuchen; meist liegt es an einer langsamen Verbindung oder einem ausgelasteten Rechner.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Interaktiv erneut versuchen</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>läuft interaktiv…</value>
   </data>
@@ -2142,7 +2133,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Suche nach Updates nicht möglich. Prüfe die Verbindung.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Wiederholen geht gerade nicht: eine Installation läuft. Versuche es, sobald sie fertig ist.</value>
+    <value>Erneut versuchen geht gerade nicht: eine Installation läuft. Warte, bis sie fertig ist.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Kopieren nicht möglich. Der Bericht liegt im Ordner für Fehlerberichte.</value>
@@ -2375,9 +2366,6 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Noch von virtuellen Umgebungen genutzt ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Neu installieren</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Deinstalliert die alte Version und installiert die neue über winget.</value>
   </data>
@@ -2391,7 +2379,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Die neue Version ist gerade nicht abrufbar. Es wurde nichts geändert.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Deinstalliert, aber die Neuinstallation ist fehlgeschlagen. Mit „Wiederholen“ erneut versuchen.</value>
+    <value>Das Update ist fehlgeschlagen. Versuche es erneut mit Komplett neu installieren: das Programm wird zuerst entfernt und dann neu installiert.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>Diese Zahl ist ein Mindestwert. Gezählt wird in deinem Benutzerprofil und in den üblichen Werkzeugordnern (pipx, Poetry); virtuelle Umgebungen an anderen Orten werden nicht gefunden.</value>
@@ -2472,7 +2460,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Ignoriert</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Manuell</value>
+    <value>Selbst öffnen</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>Fehlerhaft ({0})</value>
@@ -3421,5 +3409,83 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>und {0} weitere</value>
+  </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>Mehr</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>Mit Installationsfenster</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Komplett neu installieren</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Fehlerzähler zurücksetzen</value>
+  </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Hauptversion</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>Eine neue Hauptversionsnummer. Solche Updates ändern mehr und machen öfter etwas kaputt.</value>
+  </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows führt dieses Update unter den optionalen Updates. Installiere es nur, wenn du es brauchst.</value>
+  </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Neue Versionen zurückhalten</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Jüngere Versionen werden angezeigt, aber weder vorausgewählt noch gemeldet. Wirkt nur, wo die Quelle das Erscheinungsdatum kennt.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} Tage</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 Tag</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Erschienen am {0}. Zurückgehalten bis {1}.</value>
+  </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Immer anhaken</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Dieses Paket nach jeder Suche anhaken. Installiert wird es trotzdem erst, wenn du auf Auswahl aktualisieren drückst.</value>
+  </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Ausgeführt wird</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update installiert dieses Update.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Öffnet die Seite im Microsoft Store; der Store installiert es.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Öffnet {0}; dort läuft das Update.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Lädt das Installationsprogramm des Herstellers herunter und führt es still aus.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>Nur für diesen Benutzer</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>Für alle Benutzer dieses PCs</value>
   </data>
 </root>

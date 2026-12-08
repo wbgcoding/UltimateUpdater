@@ -305,6 +305,7 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
                     <!-- One line, then an ellipsis. Wrapping made a long name push the source
@@ -316,8 +317,26 @@
                     <TextBlock Grid.Column="0" Text="{Binding Name}"
                                VerticalAlignment="Center"
                                TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
-                               ToolTip="{Binding NameTooltip}"
-                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+                        <!-- The facts, then (where the source can say) what an install runs: the command in a
+                             monospace face or one sentence, who it is for, and the admin line. -->
+                        <TextBlock.ToolTip>
+                            <StackPanel MaxWidth="460">
+                                <TextBlock Text="{Binding NameTooltip}" TextWrapping="Wrap"/>
+                                <StackPanel Margin="0,8,0,0"
+                                            Visibility="{Binding HasWhatRuns, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="{Binding WhatRunsTitle}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding WhatRunsCommand}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                               FontFamily="Cascadia Mono, Consolas"
+                                               Visibility="{Binding HasWhatRunsCommand, Converter={StaticResource BoolToVisibility}}"/>
+                                    <TextBlock Text="{Binding WhatRunsSentence}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                               Visibility="{Binding HasWhatRunsSentence, Converter={StaticResource BoolToVisibility}}"/>
+                                    <TextBlock Text="{Binding WhatRunsScope}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                               Opacity="0.8"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </TextBlock.ToolTip>
+                    </TextBlock>
                     <!-- Both marks sit to the RIGHT of the name: the
                          critical badge first, then the ignored mark. -->
                     <Border x:Name="RowCriticalBadge" Grid.Column="1" Margin="8,0,0,0" Padding="8,2" CornerRadius="5"
@@ -344,10 +363,34 @@
                         <TextBlock Text="{Binding SnoozedBadgeLabel}" FontSize="11" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                     </Border>
+                    <!-- Tags about the update itself (a new main version, optional, ...): quiet pills like the ignored mark. -->
+                    <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border x:Name="RowMajorTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                ToolTip="{Binding MajorTagTooltip}"
+                                Visibility="{Binding IsMajorJump, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding MajorTagLabel}" FontSize="11" FontWeight="SemiBold" TextWrapping="NoWrap"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+                        <Border x:Name="RowHeldBackTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                ToolTip="{Binding HeldBackTagTooltip}"
+                                Visibility="{Binding IsHeldBack, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding HeldBackTagLabel}" FontSize="11" FontWeight="SemiBold" TextWrapping="NoWrap"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+                        <Border x:Name="RowOptionalTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                ToolTip="{Binding OptionalTagTooltip}"
+                                Visibility="{Binding IsOptional, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding OptionalTagLabel}" FontSize="11" FontWeight="SemiBold" TextWrapping="NoWrap"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+                    </StackPanel>
                     <!-- The install will raise the admin prompt (the queue's own rule, NeedsAdmin).
                          It sits after the name's badges, in the column that already trims, so no
                          fixed lane has to give up width at the minimum window size. -->
-                    <ui:SymbolIcon x:Name="RowAdminShield" Grid.Column="4" Symbol="Shield16" FontSize="13" Margin="8,0,0,0"
+                    <ui:SymbolIcon x:Name="RowAdminShield" Grid.Column="5" Symbol="Shield16" FontSize="13" Margin="8,0,0,0"
                                    VerticalAlignment="Center"
                                    ToolTip="{Binding NeedsAdminLabel}"
                                    AutomationProperties.Name="{Binding NeedsAdminLabel}"
@@ -659,12 +702,12 @@
                     </ui:Button>
                     <!-- a failed row can be retried -->
                     <ui:Button Style="{StaticResource RowOutlineButton}" Margin="6,0,0,0" Padding="10,3" FontSize="12" Appearance="Secondary"
-                               Content="{Binding RetryHeader}" Command="{Binding RetryCommand}"
+                               Content="{Binding TryAgainHeader}" Command="{Binding RetryCommand}"
                                Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
                     <!-- a row that needs manual work gets the same retry, clearing the flag first -->
                     <ui:Button Style="{StaticResource RowOutlineButton}" Margin="6,0,0,0" Padding="10,3" FontSize="12" Appearance="Secondary"
                                AutomationProperties.AutomationId="RowResetAndRetry"
-                               Content="{Binding RetryHeader}" Command="{Binding ResetAndRetryCommand}"
+                               Content="{Binding TryAgainHeader}" Command="{Binding ResetAndRetryCommand}"
                                Visibility="{Binding ShowResetAndRetryButton, Converter={StaticResource BoolToVisibility}}"/>
                 </DockPanel>
 

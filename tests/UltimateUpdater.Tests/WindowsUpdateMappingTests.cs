@@ -1,3 +1,4 @@
+using UltimateUpdater.Models;
 using UltimateUpdater.Services.Platform;
 using System.Runtime.InteropServices;
 using UltimateUpdater.Services.Sources;
@@ -43,6 +44,50 @@ public class WindowsUpdateMappingTests
         Assert.ThrowsAny<Exception>(() => source.TryMapUpdate(new FakeUpdate { ThrowInvalidOnTitle = true }, com));
     }
 
+    [Fact]
+    public void Browse_only_update_is_optional()
+    {
+        var item = Map(new FakeUpdate { BrowseOnly = true });
+
+        Assert.True(item.IsOptional);
+    }
+
+    [Fact]
+    public void Preview_title_is_optional()
+    {
+        var item = Map(new FakeUpdate { TitleText = "2026-01 Cumulative Update Preview for Windows 11 (KB5009999)" });
+
+        Assert.True(item.IsOptional);
+    }
+
+    [Fact]
+    public void Preview_category_name_is_optional()
+    {
+        var item = Map(new FakeUpdate { CategoryNames = ["Preview"] });
+
+        Assert.True(item.IsOptional);
+    }
+
+    [Fact]
+    public void Security_update_is_not_optional()
+    {
+        var item = Map(new FakeUpdate { CategoryNames = ["Security Updates"] });
+
+        Assert.False(item.IsOptional);
+        Assert.True(item.IsCritical);
+    }
+
+    private static UpdateItem Map(FakeUpdate update)
+    {
+        var source = new WindowsUpdateSource(new LoggingService());
+        using var com = new ComScope();
+
+        var item = source.TryMapUpdate(update, com);
+
+        Assert.NotNull(item);
+        return item!;
+    }
+
     /// <summary>Shape of the WUA update object, as far as the mapper reads it.</summary>
     private sealed class FakeUpdate
     {
@@ -53,9 +98,15 @@ public class WindowsUpdateMappingTests
         public string Title =>
             ThrowOnTitle ? throw new COMException("unreadable", unchecked((int)0x80240016))
             : ThrowInvalidOnTitle ? throw new InvalidOperationException("not a COM error")
-            : "Security Update for Windows (KB5001234)";
+            : TitleText;
 
-        public object? Categories => null;
+        public string TitleText { get; init; } = "Security Update for Windows (KB5001234)";
+
+        public bool BrowseOnly { get; init; }
+
+        public string[]? CategoryNames { get; init; }
+
+        public object? Categories => CategoryNames is null ? null : new FakeCategories(CategoryNames);
 
         public object Identity { get; } = new FakeIdentity();
 
@@ -72,6 +123,23 @@ public class WindowsUpdateMappingTests
         public decimal MaxDownloadSize => 0;
 
         public DateTime LastDeploymentChangeTime => new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+    }
+
+    private sealed class FakeCategories(string[] names)
+    {
+        public int Count => names.Length;
+
+        public FakeCategory this[int index] => new(names[index]);
+    }
+
+    private sealed class FakeCategory(string name)
+    {
+        // the id of the Security Updates category when named so, otherwise an unrelated one
+        public string CategoryID => name == "Security Updates"
+            ? "{0FA1201D-4330-4FA8-8AE9-B877473B6441}"
+            : "{00000000-0000-0000-0000-0000000000AA}";
+
+        public string Name => name;
     }
 
     private sealed class FakeIdentity

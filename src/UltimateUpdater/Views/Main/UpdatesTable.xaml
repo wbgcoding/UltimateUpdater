@@ -15,7 +15,8 @@
             <!-- Shared by every row with the full action set (main table rows and manual-open rows). A ContextMenu is
                  outside the visual tree, so it takes its DataContext from the row that opened it
                  (PlacementTarget.DataContext below). The Steam sub-row's smaller 3-item menu is deliberately its own
-                 ContextMenu. -->
+                 ContextMenu. Top level: the frequent actions only (at most seven entries at once); the rest sits
+                 under "More". A submenu whose children are all hidden hides itself (RowActionsMenu_Opened). -->
             <ContextMenu x:Key="RowActionsMenu" Style="{StaticResource RowContextMenu}" Opened="RowActionsMenu_Opened"
                          DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                 <MenuItem Style="{StaticResource RowMenuItem}"
@@ -27,36 +28,38 @@
                 <MenuItem Style="{StaticResource RowMenuItem}"
                           Header="{Binding OpenTargetHeader}" Command="{Binding OpenCommand}"
                           Visibility="{Binding CanOpen, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- Try again: one way to repeat the failed run runs directly; several (normally, with the
+                     installer window, reinstall from scratch) open a submenu, each only where it applies. -->
                 <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding RetryHeader}" Command="{Binding RetryCommand}"
-                          Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
-                <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding UninstallHeader}" Command="{Binding UninstallCommand}"
-                          Visibility="{Binding CanUninstall, Converter={StaticResource BoolToVisibility}}"/>
-                <!-- "back to the previous version", offered only once a successful install on
-                     record can actually be undone (ShowDowngradeButton on the row). -->
-                <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding DowngradeHeader}" Command="{Binding DowngradeCommand}"
-                          Visibility="{Binding ShowDowngradeButton, Converter={StaticResource BoolToVisibility}}"/>
-                <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding OpenFolderHeader}" Command="{Binding OpenFolderCommand}"
-                          Visibility="{Binding CanOpenFolder, Converter={StaticResource BoolToVisibility}}"/>
+                          Header="{Binding TryAgainHeader}" Command="{Binding TryAgainCommand}"
+                          Visibility="{Binding ShowTryAgainEntry, Converter={StaticResource BoolToVisibility}}"/>
+                <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding TryAgainHeader}"
+                          Visibility="{Binding ShowTryAgainMenu, Converter={StaticResource BoolToVisibility}}">
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding TryAgainNormalHeader}" Command="{Binding RetryCommand}"
+                              Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Only for a failure classified as interactively maybe fixable, never for
+                         "restart needed" or "no applicable package". -->
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding TryAgainInteractiveHeader}" Command="{Binding RetryInteractiveCommand}"
+                              Visibility="{Binding ShowRetryInteractiveButton, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Only for winget's different-install-technology refusal. -->
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding TryAgainReinstallHeader}" Command="{Binding ReinstallCommand}"
+                              ToolTip="{Binding ReinstallTooltip}"
+                              Visibility="{Binding ShowReinstallButton, Converter={StaticResource BoolToVisibility}}"/>
+                </MenuItem>
                 <MenuItem Style="{StaticResource RowMenuItem}"
                           Header="{Binding InfoLinkHeader}" Command="{Binding OpenInfoLinkCommand}"
                           Visibility="{Binding HasInfoLink, Converter={StaticResource BoolToVisibility}}"/>
                 <MenuItem Style="{StaticResource RowMenuItem}"
                           Header="{Binding IgnoreHeader}" Command="{Binding IgnoreCommand}"
                           Visibility="{Binding ShowIgnoreVersionEntry, Converter={StaticResource BoolToVisibility}}"/>
-                <!-- hidden once the whole package is already ignored, it would say
-                     nothing the row is not already doing -->
-                <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding IgnoreAllHeader}" Command="{Binding IgnoreAllVersionsCommand}"
-                          Visibility="{Binding ShowIgnoreAllEntry, Converter={StaticResource BoolToVisibility}}"/>
                 <MenuItem Style="{StaticResource RowMenuItem}"
                           Header="{Binding IgnoreSimpleHeader}" Command="{Binding IgnoreCommand}"
                           Visibility="{Binding IsManualOnly, Converter={StaticResource BoolToVisibility}}"/>
                 <!-- "Remind me later": hidden once the row is already ignored (no snooze concept until
-                     un-ignored) or already snoozed (the "show again now" entry below takes over instead). -->
+                     un-ignored) or already snoozed (the "show again now" entry in "More" takes over instead). -->
                 <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding SnoozeHeader}"
                           Visibility="{Binding ShowSnoozeMenu, Converter={StaticResource BoolToVisibility}}">
                     <MenuItem Style="{StaticResource RowMenuItem}"
@@ -67,35 +70,50 @@
                               Header="{Binding SnoozeOneMonthHeader}" Command="{Binding SnoozeCommand}" CommandParameter="month"/>
                 </MenuItem>
                 <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding UnsnoozeHeader}" Command="{Binding UnsnoozeCommand}"
-                          Visibility="{Binding ShowUnsnoozeEntry, Converter={StaticResource BoolToVisibility}}"/>
-                <MenuItem Style="{StaticResource RowMenuItem}"
                           Header="{Binding DetailsHeader}" Command="{Binding ShowErrorDetailCommand}"
                           Visibility="{Binding HasInstallError, Converter={StaticResource BoolToVisibility}}"/>
-                <!-- Only for a failure classified as interactively maybe fixable, never for
-                     "restart needed" or "no applicable package". -->
-                <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding RetryInteractiveHeader}" Command="{Binding RetryInteractiveCommand}"
-                          Visibility="{Binding ShowRetryInteractiveButton, Converter={StaticResource BoolToVisibility}}"/>
-                <!-- Only for winget's different-install-technology refusal. -->
-                <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding ReinstallHeader}" Command="{Binding ReinstallCommand}"
-                          ToolTip="{Binding ReinstallTooltip}"
-                          Visibility="{Binding ShowReinstallButton, Converter={StaticResource BoolToVisibility}}"/>
-                <!-- The only way out of NeedsManualWork, Install/Retry stay hidden until this is used. -->
-                <MenuItem Style="{StaticResource RowMenuItem}"
-                          Header="{Binding ResetPersistentFailureHeader}" Command="{Binding ResetPersistentFailureCommand}"
-                          Visibility="{Binding ShowResetPersistentFailureEntry, Converter={StaticResource BoolToVisibility}}"/>
-                <!-- Copy name, package id or "Name: old -> new" to the clipboard. -->
-                <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding CopyMenuHeader}">
+                <Separator/>
+                <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding MoreMenuHeader}">
+                    <!-- hidden once the whole package is already ignored, it would say
+                         nothing the row is not already doing -->
                     <MenuItem Style="{StaticResource RowMenuItem}"
-                              Header="{Binding CopyNameHeader}" Command="{Binding CopyNameCommand}"/>
+                              Header="{Binding IgnoreAllHeader}" Command="{Binding IgnoreAllVersionsCommand}"
+                              Visibility="{Binding ShowIgnoreAllEntry, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Ticked after every search from now on; only for a row that can be installed at all. -->
+                    <MenuItem Style="{StaticResource RowCheckMenuItem}"
+                              Header="{Binding AlwaysSelectHeader}" Command="{Binding ToggleAlwaysSelectCommand}"
+                              IsChecked="{Binding IsAlwaysSelected, Mode=OneWay}"
+                              ToolTip="{Binding AlwaysSelectTooltip}"
+                              Visibility="{Binding CanInstall, Converter={StaticResource BoolToVisibility}}"/>
                     <MenuItem Style="{StaticResource RowMenuItem}"
-                              Header="{Binding CopyIdHeader}" Command="{Binding CopyIdCommand}"
-                              Visibility="{Binding CanCopyId, Converter={StaticResource BoolToVisibility}}"/>
+                              Header="{Binding UnsnoozeHeader}" Command="{Binding UnsnoozeCommand}"
+                              Visibility="{Binding ShowUnsnoozeEntry, Converter={StaticResource BoolToVisibility}}"/>
                     <MenuItem Style="{StaticResource RowMenuItem}"
-                              Header="{Binding CopyVersionChangeHeader}" Command="{Binding CopyVersionChangeCommand}"
-                              Visibility="{Binding CanCopyVersionChange, Converter={StaticResource BoolToVisibility}}"/>
+                              Header="{Binding UninstallHeader}" Command="{Binding UninstallCommand}"
+                              Visibility="{Binding CanUninstall, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- "back to the previous version", offered only once a successful install on
+                         record can actually be undone (ShowDowngradeButton on the row). -->
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding DowngradeHeader}" Command="{Binding DowngradeCommand}"
+                              Visibility="{Binding ShowDowngradeButton, Converter={StaticResource BoolToVisibility}}"/>
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding OpenFolderHeader}" Command="{Binding OpenFolderCommand}"
+                              Visibility="{Binding CanOpenFolder, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- Copy name, package id or "Name: old -> new" to the clipboard. -->
+                    <MenuItem Style="{StaticResource RowSubmenuItem}" Header="{Binding CopyMenuHeader}">
+                        <MenuItem Style="{StaticResource RowMenuItem}"
+                                  Header="{Binding CopyNameHeader}" Command="{Binding CopyNameCommand}"/>
+                        <MenuItem Style="{StaticResource RowMenuItem}"
+                                  Header="{Binding CopyIdHeader}" Command="{Binding CopyIdCommand}"
+                                  Visibility="{Binding CanCopyId, Converter={StaticResource BoolToVisibility}}"/>
+                        <MenuItem Style="{StaticResource RowMenuItem}"
+                                  Header="{Binding CopyVersionChangeHeader}" Command="{Binding CopyVersionChangeCommand}"
+                                  Visibility="{Binding CanCopyVersionChange, Converter={StaticResource BoolToVisibility}}"/>
+                    </MenuItem>
+                    <!-- The only way out of NeedsManualWork, Install/Retry stay hidden until this is used. -->
+                    <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding ResetPersistentFailureHeader}" Command="{Binding ResetPersistentFailureCommand}"
+                              Visibility="{Binding ShowResetPersistentFailureEntry, Converter={StaticResource BoolToVisibility}}"/>
                 </MenuItem>
             </ContextMenu>
         </ResourceDictionary>

@@ -13,6 +13,8 @@ public sealed class MicrosoftStoreSource(LoggingService logging) : LauncherSourc
 
     protected override string DisplayName => "Microsoft Store & Xbox";
 
+    public override string? DescribeInstall(UpdateItem item) => LocalizationService.Instance["WhatRunsStore"];
+
     // the Store is in-box on Win10/11, and this URI opens its downloads-and-updates page directly
     protected override string? ResolveOpenTarget() => "ms-windows-store://downloadsandupdates";
 }

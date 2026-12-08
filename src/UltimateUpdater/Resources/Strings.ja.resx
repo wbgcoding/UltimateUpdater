@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>{0} まで延期中</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>再試行</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>失敗が続いています（{0}）</value>
   </data>
@@ -339,13 +336,13 @@
     <value>手動で開く</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub（手動）</value>
+    <value>自分で開く：GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>ストアで開く</value>
+    <value>自分で開く：ストア</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>ランチャーで開く</value>
+    <value>自分で開く：ランチャー</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>{0}/{1} 件完了</value>
@@ -863,7 +860,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>ツールが報告した内容</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>この行の右クリックメニューから対話的に再試行</value>
+    <value>この行の右クリックメニューから、インストーラーの画面を表示して再試行</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>これはどういう意味ですか？</value>
@@ -1287,9 +1284,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>これを停止</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>通常の方法で再試行</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>提供元のインストーラーがクラッシュしました（{0}）。通常このパッケージは手動でインストールできます。</value>
@@ -1874,9 +1868,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>再試行してください。通常の原因は回線が遅いか、端末が高負荷になっていることです。</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>対話的に再試行</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>対話的に実行中…</value>
   </data>
@@ -2142,7 +2133,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>更新を確認できませんでした。接続を確認してください。</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>今は再試行できません。インストールを実行中です。完了してからもう一度お試しください。</value>
+    <value>今は再試行できません。インストールを実行中です。完了するまでお待ちください。</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>コピーできませんでした。レポートはレポートフォルダーに保存されています。</value>
@@ -2375,9 +2366,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>仮想環境がまだ使用中です ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>再インストール</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>古いバージョンを削除し、新しいバージョンを winget でインストールします。</value>
   </data>
@@ -2391,7 +2379,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>今は新しいバージョンを取得できません。何も変更していません。</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>削除しましたが、新しいインストールに失敗しました。「再試行」でもう一度お試しください。</value>
+    <value>更新に失敗しました。「最初から再インストール」でもう一度お試しください。先にプログラムを削除してから新しいバージョンをインストールします。</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>この数は最小値です。ユーザープロファイルと一般的なツールのフォルダー (pipx、Poetry) のみを調べるため、それ以外の場所にある仮想環境は検出されません。</value>
@@ -2472,7 +2460,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>無視</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>手動</value>
+    <value>自分で開く</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>失敗（{0}）</value>
@@ -3421,5 +3409,83 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>ほか {0} 件</value>
+  </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>通常どおり</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>インストーラーの画面を表示して</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>最初から再インストール</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>失敗回数をリセット</value>
+  </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>メジャー版</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>新しいメジャーバージョン番号です。このような更新は変更が大きく、不具合も起きやすくなります。</value>
+  </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows ではこの更新プログラムはオプションの更新として扱われます。必要な場合にのみインストールしてください。</value>
+  </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>新しいバージョンを保留</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>これより新しいバージョンは表示されますが、自動では選択されず、通知もされません。提供元がリリース日を把握している場合にのみ機能します。</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} 日</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 日</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>新着</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>{0} にリリース。{1} まで保留中。</value>
+  </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>常にチェック</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>検索のたびにこのパッケージにチェックを入れます。インストールされるのは、「選択項目を更新」を押したときだけです。</value>
+  </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>実行内容</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>この更新プログラムは Windows Update がインストールします。</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Microsoft Store のページを開きます。インストールは Store が行います。</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>{0} を開きます。更新はそこで実行されます。</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>提供元のインストーラーをダウンロードし、サイレントで実行します。</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>このユーザーのみ</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>この PC のすべてのユーザー</value>
   </data>
 </root>

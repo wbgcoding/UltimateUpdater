@@ -31,6 +31,9 @@ public abstract class LauncherSourceBase : IUpdateSource
 
     public SourceTier Tier => SourceTier.C;
 
+    public virtual string? DescribeInstall(UpdateItem item) =>
+        string.Format(LocalizationService.Instance["WhatRunsLauncher"], DisplayName);
+
     /// <summary>Human-facing row title.</summary>
     protected abstract string DisplayName { get; }
 

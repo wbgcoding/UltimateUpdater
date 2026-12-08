@@ -105,6 +105,24 @@ public partial class SettingsViewModel : ObservableObject
         public override string ToString() => Display;
     }
 
+    /// <summary>One choice of the hold-back setting: Off, 1 day, or N days.</summary>
+    public sealed class HoldBackOption(int days) : ObservableObject
+    {
+        public int Days => days;
+
+        public string Display => days switch
+        {
+            0 => LocalizationService.Instance["HoldBackOff"],
+            1 => LocalizationService.Instance["HoldBackOneDay"],
+            _ => string.Format(LocalizationService.Instance["HoldBackDays"], days),
+        };
+
+        internal void RefreshDisplay() => OnPropertyChanged(nameof(Display));
+
+        /// <summary>See <see cref="IntervalOption.ToString"/>.</summary>
+        public override string ToString() => Display;
+    }
+
     public sealed class DayOption(int days) : ObservableObject
     {
         public int Days => days;

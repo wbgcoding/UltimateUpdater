@@ -27,6 +27,9 @@ public interface IRowActions
     {
     }
 
+    /// <summary>What installing this row runs (command or sentence), asked of its source when the hover text opens; null when the source says nothing.</summary>
+    InstallDescription? DescribeInstall(UpdateItem item) => null;
+
     /// <summary>Queues just this one row for installation (joining any batch already running).</summary>
     void InstallSingle(UpdateRowViewModel row)
     {
@@ -54,6 +57,11 @@ public interface IRowActions
     /// <summary>The retry after a reinstall removed the old version but the install failed: repeats only the
     /// install, never the removal.</summary>
     void RetryFreshInstall(UpdateRowViewModel row)
+    {
+    }
+
+    /// <summary>Adds the row's package to, or removes it from, the list ticked after every search.</summary>
+    void ToggleAlwaysSelect(UpdateRowViewModel row)
     {
     }
 

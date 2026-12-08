@@ -158,7 +158,7 @@
             <WrapPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,-8">
                 <ui:Button x:Name="ReinstallButton" Command="{Binding ReinstallCommand}" Click="OnReinstallClicked" Margin="0,0,8,8"
                            Icon="{ui:SymbolIcon ArrowSync24}"
-                           Content="{Binding Loc[ReinstallButton]}"
+                           Content="{Binding Loc[TryAgainReinstall]}"
                            ToolTip="{Binding Loc[ReinstallTooltip]}"
                            Visibility="{Binding ShowReinstallButton, Converter={StaticResource BoolToVisibility}}"/>
                 <ui:Button x:Name="OpenLogFolderButton" Command="{Binding OpenLogFolderCommand}" Margin="0,0,8,8"

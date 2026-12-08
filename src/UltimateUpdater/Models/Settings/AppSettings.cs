@@ -30,6 +30,10 @@ public sealed class AppSettings
     public SecuritySettings Security { get; set; } = new();
     public List<string> Excludes { get; set; } = new();
 
+    /// <summary>Package keys (<c>PackageKey</c>, never a version key) the user wants ticked after every search.
+    /// Ticking only selects: nothing installs before "Update selected". Ignored, snoozed and held-back rows stay unticked.</summary>
+    public List<string> AlwaysSelect { get; set; } = new();
+
     /// <summary>"Remind me later"; key is the same <c>PackageKey</c>/<c>VersionKey</c> form as
     /// <see cref="Excludes"/>, value is the UTC due date. Mutually exclusive with Excludes for a given key:
     /// setting one clears the other. An expired entry is dropped lazily wherever it is looked up, and swept
@@ -201,6 +205,12 @@ public sealed class InstallSettings
     /// never trusts a job field blindly.
     /// </summary>
     public int MaxParallelInstalls { get; set; } = 3;
+
+    /// <summary>
+    /// Versions released fewer days ago than this are shown but neither preselected nor announced; 0 is off.
+    /// One of 0, 1, 3, 7, 14 (snapped in <see cref="SettingsService"/>'s Normalize). Only works where the source knows the release date.
+    /// </summary>
+    public int HoldBackDays { get; set; }
 }
 
 /// <summary>theme/language: "system" or an explicit code (a theme name, or one of LocalizationService.SupportedLanguages).</summary>

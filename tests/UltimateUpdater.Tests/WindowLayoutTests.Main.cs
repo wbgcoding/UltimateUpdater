@@ -2776,7 +2776,7 @@ public partial class WindowLayoutTests
             Assert.Equal(Visibility.Visible, retry.Visibility);
             Assert.True(retry.ActualWidth > 0, "a needs-manual-work row should show its retry button");
             Assert.False(vm2.ShowStateWord, "the state word moves into the caution icon's hover text");
-            Assert.Equal(LocalizationService.Instance["RetryButton"], retry.Content);
+            Assert.Equal(LocalizationService.Instance["TryAgain"], retry.Content);
             var left = retry.TransformToAncestor(row).Transform(new Point(0, 0)).X;
             Assert.True(left >= 0 && left + retry.ActualWidth <= row.ActualWidth + 0.5,
                 $"retry button runs outside the row: {left}+{retry.ActualWidth} of {row.ActualWidth}");

@@ -179,9 +179,6 @@
   <data name="SnoozedBadge" xml:space="preserve">
     <value>Snoozed until {0}</value>
   </data>
-  <data name="RetryButton" xml:space="preserve">
-    <value>Retry</value>
-  </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Keeps failing ({0})</value>
   </data>
@@ -339,13 +336,13 @@
     <value>Open yourself</value>
   </data>
   <data name="CategoryGitHubManual" xml:space="preserve">
-    <value>GitHub (manual)</value>
+    <value>Open yourself: GitHub</value>
   </data>
   <data name="CategoryOpenStore" xml:space="preserve">
-    <value>Open in a store</value>
+    <value>Open yourself: Store</value>
   </data>
   <data name="CategoryOpenGames" xml:space="preserve">
-    <value>Open in a launcher</value>
+    <value>Open yourself: launcher</value>
   </data>
   <data name="InstallProgressCount" xml:space="preserve">
     <value>{0} of {1} finished</value>
@@ -863,7 +860,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>What the tool reported</value>
   </data>
   <data name="ErrorDetailRetryInMenu" xml:space="preserve">
-    <value>Retry interactively from the row's right-click menu</value>
+    <value>Try again with the installer window from the row's right-click menu</value>
   </data>
   <data name="ErrorWhatDoesThisMean" xml:space="preserve">
     <value>What does this mean?</value>
@@ -1287,9 +1284,6 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="StopSingleTooltip" xml:space="preserve">
     <value>Stop this one</value>
-  </data>
-  <data name="TryNormallyAgainButton" xml:space="preserve">
-    <value>Try normally again</value>
   </data>
   <data name="WingetVendorInstallerCrashed" xml:space="preserve">
     <value>The vendor's installer crashed ({0}). The package can usually be installed manually.</value>
@@ -1874,9 +1868,6 @@ Continue with admin rights?</value>
   <data name="InstallErrorTimeoutNow" xml:space="preserve">
     <value>Try again; a slow connection or a busy machine is the usual cause.</value>
   </data>
-  <data name="RetryInteractiveHeader" xml:space="preserve">
-    <value>Retry interactively</value>
-  </data>
   <data name="RowRunningInteractive" xml:space="preserve">
     <value>running interactively…</value>
   </data>
@@ -2142,7 +2133,7 @@ Continue with admin rights?</value>
     <value>Could not check for updates. Check the connection.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
-    <value>Cannot retry right now: an installation is in progress. Try again once it has finished.</value>
+    <value>Cannot try again right now: an installation is in progress. Wait until it has finished.</value>
   </data>
   <data name="ErrorDetailCopyFailed" xml:space="preserve">
     <value>Could not copy. The report is saved in the reports folder.</value>
@@ -2375,9 +2366,6 @@ Continue with admin rights?</value>
   <data name="CleanupOldPythonVenvUses" xml:space="preserve">
     <value>Still used by virtual environments ({0})</value>
   </data>
-  <data name="ReinstallButton" xml:space="preserve">
-    <value>Reinstall</value>
-  </data>
   <data name="ReinstallTooltip" xml:space="preserve">
     <value>Removes the old version and installs the new one through winget.</value>
   </data>
@@ -2391,7 +2379,7 @@ Continue with admin rights?</value>
     <value>The new version cannot be fetched right now. Nothing was changed.</value>
   </data>
   <data name="ReinstallInstallFailed" xml:space="preserve">
-    <value>Removed, but the new install failed. Use Retry to try again.</value>
+    <value>The update failed. Try again with Reinstall from scratch: it removes the program first and installs the new version.</value>
   </data>
   <data name="CleanupOldPythonVenvUsesTip" xml:space="preserve">
     <value>This count is a minimum. It covers your user profile and the usual tool folders (pipx, Poetry); virtual environments kept anywhere else are not found.</value>
@@ -2472,13 +2460,13 @@ Continue with admin rights?</value>
     <value>Ignored</value>
   </data>
   <data name="FilterChipManual" xml:space="preserve">
-    <value>Manual</value>
+    <value>Open yourself</value>
   </data>
   <data name="FilterChipFailures" xml:space="preserve">
     <value>Failing ({0})</value>
   </data>
   <data name="FilterShowManual" xml:space="preserve">
-    <value>Show entries to open yourself</value>
+    <value>Show rows to open yourself</value>
   </data>
   <data name="SettingsAutoUpdateCheck" xml:space="preserve">
     <value>Check for new versions automatically</value>
@@ -3421,5 +3409,83 @@ Continue with admin rights?</value>
   </data>
   <data name="CleanupAdminBodyMore" xml:space="preserve">
     <value>and {0} more</value>
+  </data>
+  <data name="RowMenuMore" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="TryAgainNormal" xml:space="preserve">
+    <value>Normally</value>
+  </data>
+  <data name="TryAgainInteractive" xml:space="preserve">
+    <value>With the installer window</value>
+  </data>
+  <data name="TryAgainReinstall" xml:space="preserve">
+    <value>Reinstall from scratch</value>
+  </data>
+  <data name="ResetFailureCount" xml:space="preserve">
+    <value>Reset failure count</value>
+  </data>
+  <data name="RowTagMajor" xml:space="preserve">
+    <value>Major version</value>
+  </data>
+  <data name="RowTagMajorTooltip" xml:space="preserve">
+    <value>A new main version number. Such updates change more and break things more often.</value>
+  </data>
+  <data name="RowTagOptional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="RowTagOptionalTooltip" xml:space="preserve">
+    <value>Windows lists this update under optional updates. Install it only if you need it.</value>
+  </data>
+  <data name="SettingsHoldBack" xml:space="preserve">
+    <value>Hold back new versions</value>
+  </data>
+  <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Versions younger than this are shown but not preselected or announced. Only works where the source knows the release date.</value>
+  </data>
+  <data name="HoldBackOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="HoldBackDays" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="HoldBackOneDay" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="RowTagHeldBack" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="RowTagHeldBackTooltip" xml:space="preserve">
+    <value>Released {0}. Held back until {1}.</value>
+  </data>
+  <data name="AlwaysSelectMenu" xml:space="preserve">
+    <value>Always tick</value>
+  </data>
+  <data name="AlwaysSelectTooltip" xml:space="preserve">
+    <value>Tick this package after every search. It is still only installed when you press Update selected.</value>
+  </data>
+  <data name="WhatRunsTitle" xml:space="preserve">
+    <value>Runs</value>
+  </data>
+  <data name="WhatRunsWindowsUpdate" xml:space="preserve">
+    <value>Windows Update installs this update.</value>
+  </data>
+  <data name="WhatRunsStore" xml:space="preserve">
+    <value>Opens the Microsoft Store page; the Store installs it.</value>
+  </data>
+  <data name="WhatRunsLauncher" xml:space="preserve">
+    <value>Opens {0}; the update runs there.</value>
+  </data>
+  <data name="WhatRunsDownloadInstaller" xml:space="preserve">
+    <value>Downloads the vendor's installer and runs it silently.</value>
+  </data>
+  <data name="WhatRunsScopeUser" xml:space="preserve">
+    <value>For this user only</value>
+  </data>
+  <data name="WhatRunsScopeMachine" xml:space="preserve">
+    <value>For all users of this PC</value>
   </data>
 </root>

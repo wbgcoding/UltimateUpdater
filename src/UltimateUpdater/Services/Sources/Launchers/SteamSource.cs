@@ -37,6 +37,8 @@ public sealed class SteamSource : IUpdateSource
     /// named at the registry call site) so every existing positional call, none of which exercise
     /// EnrichAsync, keeps compiling unchanged; a null client just means enrichment reports nothing.
     /// </summary>
+    public string? DescribeInstall(UpdateItem item) => string.Format(LocalizationService.Instance["WhatRunsLauncher"], "Steam");
+
     public SteamSource(LoggingService logging, Action<string>? launch = null, HttpClient? httpClient = null)
     {
         _logging = logging;
