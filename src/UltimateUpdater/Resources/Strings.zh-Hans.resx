@@ -3599,4 +3599,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="TrayCountNotChecked" xml:space="preserve">
     <value>尚未检查</value>
   </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>正在安装第 {0} 个,共 {1} 个</value>
+  </data>
 </root>

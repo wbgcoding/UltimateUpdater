@@ -3599,4 +3599,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="TrayCountNotChecked" xml:space="preserve">
     <value>Henüz denetlenmedi</value>
   </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>{0} / {1} yükleniyor</value>
+  </data>
 </root>

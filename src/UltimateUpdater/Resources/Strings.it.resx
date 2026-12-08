@@ -3599,4 +3599,7 @@ Continuare con privilegi di amministratore?</value>
   <data name="TrayCountNotChecked" xml:space="preserve">
     <value>Non ancora controllato</value>
   </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>Installazione di {0} su {1}</value>
+  </data>
 </root>

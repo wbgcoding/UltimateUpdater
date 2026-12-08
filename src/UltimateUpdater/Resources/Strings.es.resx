@@ -3599,4 +3599,7 @@ Esto no se puede deshacer.</value>
   <data name="TrayCountNotChecked" xml:space="preserve">
     <value>Aún no comprobado</value>
   </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>Instalando {0} de {1}</value>
+  </data>
 </root>

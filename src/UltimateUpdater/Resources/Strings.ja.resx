@@ -3599,4 +3599,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="TrayCountNotChecked" xml:space="preserve">
     <value>まだ確認していません</value>
   </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>{1} 件中 {0} 件をインストール中</value>
+  </data>
 </root>

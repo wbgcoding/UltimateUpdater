@@ -17,7 +17,11 @@ public partial class MainViewModel
             && (u.CanInstall || u.InstallState is RowInstallState.Queued or RowInstallState.Running);
 
         var updates = VisibleUpdates(Counts);
-        return new TrayStatus(HasScanResult, updates.Count, updates.Count(u => u.IsCritical));
+        // While a run installs the tooltip shows its progress instead of the count.
+        var installing = IsInstalling && InstallTotalCount > 0;
+        return new TrayStatus(
+            HasScanResult, updates.Count, updates.Count(u => u.IsCritical),
+            installing ? InstallDoneCount : 0, installing ? InstallTotalCount : 0);
     }
 
     /// <summary>Recomputes the tray numbers and tells the tray only when they changed (the scan drain refreshes the header five times a second).</summary>

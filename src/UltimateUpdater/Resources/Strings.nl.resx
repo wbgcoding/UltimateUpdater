@@ -3599,4 +3599,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="TrayCountNotChecked" xml:space="preserve">
     <value>Nog niet gecontroleerd</value>
   </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>{0} van {1} installeren</value>
+  </data>
 </root>

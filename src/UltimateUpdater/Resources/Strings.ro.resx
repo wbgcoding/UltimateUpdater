@@ -3599,4 +3599,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="TrayCountNotChecked" xml:space="preserve">
     <value>Încă nu s-a verificat</value>
   </data>
+  <data name="TrayTooltipInstalling" xml:space="preserve">
+    <value>Se instalează {0} din {1}</value>
+  </data>
 </root>

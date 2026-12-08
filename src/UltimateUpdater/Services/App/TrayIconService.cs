@@ -52,7 +52,16 @@ public sealed class TrayIconService : IDisposable
     internal string SummaryText => _status.Summary();
 
     /// <summary>Stores what the menu's first line says about the machine. The menu reads it when it opens.</summary>
-    public void SetStatus(TrayStatus status) => _status = status;
+    public void SetStatus(TrayStatus status)
+    {
+        _status = status;
+        RefreshLocalization();
+    }
+
+    /// <summary>The tooltip as <see cref="RefreshLocalization"/> sets it: the app's name with the count (or the install progress) under it, or the scheduled-run text.</summary>
+    internal string TooltipText => _backgroundRun
+        ? LocalizationService.Instance["TrayBackgroundRun"]
+        : _status.Tooltip(LocalizationService.Instance["AppTitle"]);
 
     public TrayIconService(LoggingService logging)
     {
@@ -110,7 +119,7 @@ public sealed class TrayIconService : IDisposable
     /// </summary>
     public void RefreshLocalization()
     {
-        _notifyIcon.Text = LocalizationService.Instance[_backgroundRun ? "TrayBackgroundRun" : "AppTitle"];
+        _notifyIcon.Text = TooltipText;
     }
 
     /// <summary>
