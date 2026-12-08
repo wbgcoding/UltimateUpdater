@@ -3438,6 +3438,9 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Wstrzymaj nowe wersje</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Zaznaczaj nowe wersje dopiero po tym czasie oczekiwania.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Wersje młodsze niż ta wartość są pokazywane, ale nie są zaznaczane z góry ani zgłaszane. Działa tylko tam, gdzie źródło zna datę wydania.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

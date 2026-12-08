@@ -3438,6 +3438,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yeni sürümleri beklet</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Yeni sürümleri yalnızca bu bekleme süresinden sonra önceden seç.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Bu süreden yeni sürümler gösterilir, ancak önceden seçilmez ve bildirilmez. Yalnızca kaynağın yayın tarihini bildiği yerlerde çalışır.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

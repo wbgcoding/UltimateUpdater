@@ -144,7 +144,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="CalendarClock24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsHoldBackDesc]}">
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsHoldBackTip]}">
                         <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsHoldBack]}"/>
                         <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsHoldBackDesc]}"/>
                     </StackPanel>

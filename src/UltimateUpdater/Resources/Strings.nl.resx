@@ -3438,6 +3438,9 @@ Doorgaan met beheerdersrechten?</value>
     <value>Nieuwe versies tegenhouden</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Nieuwe versies pas na deze wachttijd vooraf selecteren.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Versies die jonger zijn dan dit worden getoond, maar niet vooraf aangevinkt of gemeld. Werkt alleen waar de bron de releasedatum kent.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

@@ -3438,6 +3438,9 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>暂缓新版本</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>新版本仅在此等待期后才预先选择。</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>发布时间短于此期限的版本会显示，但不会被预先勾选或提醒。仅在来源知道发布日期时有效。</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

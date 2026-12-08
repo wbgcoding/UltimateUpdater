@@ -3438,6 +3438,9 @@ Continue with admin rights?</value>
     <value>Hold back new versions</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Preselect new versions only after this waiting time.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Versions younger than this are shown but not preselected or announced. Only works where the source knows the release date.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

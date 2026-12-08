@@ -3438,6 +3438,9 @@ Continuar com direitos de administrador?</value>
     <value>Reter novas versões</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Pré-selecionar versões novas só após esta espera.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Versões mais recentes que este prazo são mostradas, mas não são pré-selecionadas nem anunciadas. Só funciona onde a origem conhece a data de lançamento.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

@@ -3438,6 +3438,9 @@ Esto no se puede deshacer.</value>
     <value>Retener versiones nuevas</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Preseleccionar versiones nuevas solo tras esta espera.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Las versiones más recientes que este plazo se muestran, pero no se preseleccionan ni se anuncian. Solo funciona donde el origen conoce la fecha de publicación.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

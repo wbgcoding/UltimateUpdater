@@ -3438,6 +3438,9 @@ Continuare con privilegi di amministratore?</value>
     <value>Trattieni le nuove versioni</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Preselezionare le nuove versioni solo dopo questa attesa.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Le versioni più recenti di questo limite vengono mostrate, ma non preselezionate né segnalate. Funziona solo dove la fonte conosce la data di rilascio.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

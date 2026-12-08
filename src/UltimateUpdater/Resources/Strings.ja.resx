@@ -3438,6 +3438,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>新しいバージョンを保留</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>新しいバージョンはこの待機期間後にのみ事前選択します。</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>これより新しいバージョンは表示されますが、自動では選択されず、通知もされません。提供元がリリース日を把握している場合にのみ機能します。</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

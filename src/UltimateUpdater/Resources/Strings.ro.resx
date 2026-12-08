@@ -3438,6 +3438,9 @@ Continuați cu drepturi de administrator?</value>
     <value>Reține versiunile noi</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Preselectează versiunile noi doar după această așteptare.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Versiunile mai noi decât această durată sunt afișate, dar nu sunt bifate în prealabil și nici anunțate. Funcționează doar acolo unde sursa cunoaște data lansării.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

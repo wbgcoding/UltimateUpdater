@@ -3438,6 +3438,9 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Neue Versionen zurückhalten</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Neue Versionen erst nach der Wartezeit vorauswählen.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Jüngere Versionen werden angezeigt, aber weder vorausgewählt noch gemeldet. Wirkt nur, wo die Quelle das Erscheinungsdatum kennt.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">

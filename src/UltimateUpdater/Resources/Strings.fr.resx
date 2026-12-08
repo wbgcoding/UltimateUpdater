@@ -3438,6 +3438,9 @@ Continuer avec les droits administrateur ?</value>
     <value>Retenir les nouvelles versions</value>
   </data>
   <data name="SettingsHoldBackDesc" xml:space="preserve">
+    <value>Présélectionner les nouvelles versions après ce délai.</value>
+  </data>
+  <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Les versions plus récentes que cette durée sont affichées, mais ni présélectionnées ni signalées. Ne fonctionne que là où la source connaît la date de publication.</value>
   </data>
   <data name="HoldBackOff" xml:space="preserve">
