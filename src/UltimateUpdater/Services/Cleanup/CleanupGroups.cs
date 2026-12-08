@@ -46,6 +46,7 @@ public static class CleanupGroups
         ["package-manager-cache"] = CleanupGroupKey.Caches,
         ["build-tool-cache"] = CleanupGroupKey.Caches,
         ["launcher-caches"] = CleanupGroupKey.Caches,
+        ["developer-caches-extra"] = CleanupGroupKey.Caches,
         ["app-cache-sweep"] = CleanupGroupKey.Caches,
         ["pip-install-leftovers"] = CleanupGroupKey.Caches,
 
@@ -98,6 +99,9 @@ public static class CleanupGroups
 
         // One dynamic id per installed browser and data kind (browser:<browser>:<kind>), so by kind like the registry rows.
         CleanupKind.BrowserData => CleanupGroupKey.Browser,
+
+        // Docker's build cache is a cache like the other developer ones; one fixed id, by kind for symmetry.
+        CleanupKind.DockerBuildCache => CleanupGroupKey.Caches,
 
         // An installed program (and its removal), so it sits with the program leftovers.
         CleanupKind.OldPythonVersions => CleanupGroupKey.ProgramsAndLeftovers,

@@ -76,6 +76,18 @@ public partial class CleanupService
     internal static DateTime? AgeCutoffUtc(CleanupTarget target, DateTime nowUtc) =>
         target.MinFileAge is { } age ? nowUtc - age : null;
 
+    /// <summary>The cutoff for one folder of the target: its own longer age when the target names one, otherwise
+    /// the row's. An own age shorter than the row's is ignored, so it can only ever protect more.</summary>
+    internal static DateTime? AgeCutoffUtc(CleanupTarget target, string directory, DateTime nowUtc)
+    {
+        var rowCutoff = AgeCutoffUtc(target, nowUtc);
+        if (target.DirectoryMinFileAge.Count == 0 || !target.DirectoryMinFileAge.TryGetValue(directory, out var own))
+            return rowCutoff;
+
+        var ownCutoff = nowUtc - own;
+        return rowCutoff is { } row && row < ownCutoff ? row : ownCutoff;
+    }
+
     /// <summary>True when a listed file lies inside the age window. A stamp that is unset (the FILETIME epoch
     /// of 1601) or lies in the future cannot be trusted and reads as young: keep it.</summary>
     internal static bool IsTooNew(DateTime creationUtc, DateTime lastWriteUtc, DateTime cutoffUtc) =>
@@ -102,6 +114,8 @@ public partial class CleanupService
             if (CleanupSafety.TryReadDirectoryIdentity(directory, out var identity) && !identities.Add(identity))
                 continue;
 
+            var directoryCutoff = AgeCutoffUtc(target, directory, DateTime.UtcNow);
+
             // Size and write time come out of the directory listing itself; asking each file again
             // (a FileInfo per file) was one more disk round trip per file on a tree of hundreds of thousands.
             foreach (var found in EnumerateFileDetails(directory, target.ExcludedDirectories, cancellationToken))
@@ -113,7 +127,7 @@ public partial class CleanupService
                     continue;
 
                 // Measured by the same rule the clean applies, so the figure is what a run would free.
-                if (cutoff is { } limit && IsTooNew(found.CreationUtc, found.LastWriteUtc, limit))
+                if (directoryCutoff is { } limit && IsTooNew(found.CreationUtc, found.LastWriteUtc, limit))
                 {
                     tooNew++;
                     continue;
@@ -313,6 +327,7 @@ public partial class CleanupService
 
             var thisDirectory = directoryIndex++;
             var directory = candidate;
+            var directoryCutoff = AgeCutoffUtc(target, directory, DateTime.UtcNow);
             var files = EnumerateFileDetails(candidate, target.ExcludedDirectories, cancellationToken).ToList();
             var filesDone = 0;
             var lastReport = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -339,7 +354,7 @@ public partial class CleanupService
                 try
                 {
                     BeforeFileDeleteForTest.Value?.Invoke(file);
-                    var outcome = DeleteVerified(rootFinalPath!, file, useRecycleBin, cutoff, cancellationToken, out size);
+                    var outcome = DeleteVerified(rootFinalPath!, file, useRecycleBin, directoryCutoff, cancellationToken, out size);
 
                     if (outcome == VerifiedDelete.Outcome.Deleted)
                     {
@@ -433,7 +448,7 @@ public partial class CleanupService
                     // Through a handle that is checked to lie inside the root, so a folder swapped for a
                     // junction since the listing cannot redirect this delete. A non-empty directory fails
                     // exactly like the non-recursive path delete did.
-                    if (VerifiedDelete.TryDeleteEmptyDirectory(rootFinalPath!, subdirectory, cutoff) == VerifiedDelete.Outcome.Refused)
+                    if (VerifiedDelete.TryDeleteEmptyDirectory(rootFinalPath!, subdirectory, directoryCutoff) == VerifiedDelete.Outcome.Refused)
                         logging.Warn($"Cleanup: '{subdirectory}' no longer lies inside '{directory}'; left alone.");
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -667,7 +682,6 @@ public partial class CleanupService
     {
         long freed = 0, skippedBytes = 0;
         int deleted = 0, skipped = 0;
-        var cutoff = AgeCutoffUtc(target, DateTime.UtcNow);
 
         foreach (var directory in target.Directories.Where(d => target.CleanCommands.ContainsKey(d)))
         {
@@ -681,7 +695,8 @@ public partial class CleanupService
             // uv hardlinks cache files into environments, so a name that vanishes can leave its data on disk.
             // Only a file nothing else links to frees its bytes; one that was already in use that way never does.
             var soleOwned = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
-            var (beforeBytes, beforeFiles, youngFiles) = MeasureFolder(directory, cutoff, cancellationToken, soleOwned);
+            var (beforeBytes, beforeFiles, youngFiles) = MeasureFolder(
+                directory, AgeCutoffUtc(target, directory, DateTime.UtcNow), cancellationToken, soleOwned);
             var notRun = await TryRunCleanCommandAsync(
                 target, directory, command, excludedEntryPaths, youngFiles, cancellationToken);
 

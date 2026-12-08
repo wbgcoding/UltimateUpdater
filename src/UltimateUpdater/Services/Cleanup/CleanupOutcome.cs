@@ -26,12 +26,14 @@ namespace UltimateUpdater.Services.Cleanup;
 /// <paramref name="TimedOut"/>, not Failed.
 /// <paramref name="BrowserRunning"/> is true when a browser row was not cleaned because that browser is open:
 /// nothing was touched, and the row must say so instead of reading "done".
+/// <paramref name="SkipKey"/> is the text key of the reason a row was left as it is without being a failure (a
+/// tool the row needs is not available right now); null otherwise. Never carried over the elevated pipe.
 /// </summary>
 public readonly record struct CleanupOutcome(
     long FreedBytes, int DeletedFiles, int SkippedFiles, long SkippedBytes = 0, bool WasStopped = false,
     string? DriverBackupFolderName = null, bool TimedOut = false, int ProtectedFiles = 0, long ProtectedBytes = 0,
     bool NeedsAdmin = false, RepairResult? RepairResult = null, bool Failed = false, int? ExitCode = null,
-    bool BrowserRunning = false)
+    bool BrowserRunning = false, string? SkipKey = null)
 {
     /// <summary>A run that could not do its job: the tool or its setup failed, nothing was freed.</summary>
     public static CleanupOutcome Failure(int? exitCode = null) => new(0, 0, 0, Failed: true, ExitCode: exitCode);

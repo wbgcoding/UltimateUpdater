@@ -3878,4 +3878,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
     <value>De eerste start van een game kan even haperen terwijl shaders opnieuw worden opgebouwd.</value>
   </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Meer ontwikkelaarscaches</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Downloads van Gradle en Maven en de pakketcache van conda. conda ruimt op met een eigen opdracht.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>De volgende build downloadt zijn bibliotheken opnieuw, wat tijd kost en internet vereist.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Docker-buildcache</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>De buildcache van Docker. Images, containers en volumes blijven onaangeroerd. Docker ruimt op met een eigen opdracht.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>De volgende image-build voert zijn stappen opnieuw uit in plaats van de cache te hergebruiken, wat langer duurt.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker draait niet, daarom kan de buildcache niet worden gemeten.</value>
+  </data>
 </root>

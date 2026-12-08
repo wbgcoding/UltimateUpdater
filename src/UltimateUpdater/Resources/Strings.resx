@@ -3878,4 +3878,25 @@ Continue with admin rights?</value>
   <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
     <value>The first start of a game can stutter briefly while shaders are rebuilt.</value>
   </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>More developer caches</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Gradle and Maven downloads and the conda package cache. conda cleans up with its own command.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>The next build downloads its libraries again, which takes time and needs internet.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Docker build cache</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>The build cache of Docker. Images, containers and volumes are never touched. Docker cleans up with its own command.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>The next image build runs its steps again instead of reusing the cache, which takes longer.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker is not running, so its build cache cannot be measured.</value>
+  </data>
 </root>

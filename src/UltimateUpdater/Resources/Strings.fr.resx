@@ -3878,4 +3878,25 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
     <value>Le premier lancement d'un jeu peut saccader brièvement pendant la reconstruction des shaders.</value>
   </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Autres caches de développement</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Téléchargements de Gradle et Maven et cache de paquets de conda. conda se nettoie avec sa propre commande.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>La prochaine compilation télécharge de nouveau ses bibliothèques, ce qui prend du temps et nécessite Internet.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Cache de build Docker</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Le cache de build de Docker. Les images, conteneurs et volumes ne sont jamais touchés. Docker se nettoie avec sa propre commande.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>La prochaine construction d'image réexécute ses étapes au lieu de réutiliser le cache, ce qui prend plus de temps.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker n'est pas en cours d'exécution, son cache de build ne peut donc pas être mesuré.</value>
+  </data>
 </root>

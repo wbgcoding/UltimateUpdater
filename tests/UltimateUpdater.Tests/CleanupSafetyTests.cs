@@ -299,6 +299,8 @@ public class CleanupSafetyTests
             "component-resetbase",
             // Removing the previous Windows version ends the way back to it: red, never part of a default run.
             "windows-old",
+            // Gradle and Maven downloads may need a network to come back, and Docker's build cache is rebuilt slowly: opt-in.
+            "developer-caches-extra", "docker-build-cache",
         ];
 
         var targets = CleanupCatalog.Build();

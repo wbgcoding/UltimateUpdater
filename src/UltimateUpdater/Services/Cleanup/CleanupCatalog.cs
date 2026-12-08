@@ -345,6 +345,7 @@ public static partial class CleanupCatalog
                 CleanupKind.OldPythonVersions, DefaultEnabled: false,
                 RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupOldPythonVersionsConsequence", NeedsElevation: true),
 
+            .. DeveloperTargets(profile),
             .. LauncherTargets(logWarning),
             .. BrowserTargets(),
 

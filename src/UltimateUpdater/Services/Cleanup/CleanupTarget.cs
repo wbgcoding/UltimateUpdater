@@ -129,6 +129,14 @@ public sealed record CleanupTarget(
     public TimeSpan? MinFileAge { get; init; }
 
     /// <summary>
+    /// A folder of <see cref="Directories"/> that needs a longer age than <see cref="MinFileAge"/> (keyed by the
+    /// folder path, case-insensitive): Gradle's downloaded distributions are only offered once a month old.
+    /// A folder without an entry keeps the row's own age; an entry never shortens it.
+    /// </summary>
+    public IReadOnlyDictionary<string, TimeSpan> DirectoryMinFileAge { get; init; } =
+        new Dictionary<string, TimeSpan>(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
     /// The folder is owned by SYSTEM or TrustedInstaller and an ordinary user cannot delete anything in it,
     /// so an unelevated run would free nothing and still read "done". Such a target is skipped and flagged
     /// "needs admin" without an elevated helper (see <see cref="CleanupService.SkipsWithoutAdmin(CleanupTarget, bool)"/>).

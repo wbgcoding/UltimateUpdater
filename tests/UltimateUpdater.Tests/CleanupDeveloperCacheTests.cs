@@ -8,7 +8,7 @@ namespace UltimateUpdater.Tests;
 /// The shader and developer cache locations of the catalogue, and the one folder (the uv cache) that is
 /// emptied by running the tool that owns it instead of deleting its files one by one.
 /// </summary>
-public class CleanupDeveloperCacheTests : IDisposable
+public partial class CleanupDeveloperCacheTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "wu-devcache-test-" + Guid.NewGuid());
     private readonly string _local;

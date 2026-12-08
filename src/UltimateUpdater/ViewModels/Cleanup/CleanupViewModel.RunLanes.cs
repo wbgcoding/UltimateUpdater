@@ -30,7 +30,8 @@ public partial class CleanupViewModel
     {
         CleanupKind.Directories or CleanupKind.RecycleBin
             or CleanupKind.AppCacheSweep or CleanupKind.LeftoverInstalls
-            or CleanupKind.PipInstallLeftovers or CleanupKind.BrowserData => CleanupLane.File,
+            or CleanupKind.PipInstallLeftovers or CleanupKind.BrowserData
+            or CleanupKind.DockerBuildCache => CleanupLane.File,
         CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions => CleanupLane.Registry,
         CleanupKind.SystemRepair => CleanupLane.Repair,
         CleanupKind.DiskCleanup => CleanupLane.DiskCleanup,

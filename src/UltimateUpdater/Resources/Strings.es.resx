@@ -3878,4 +3878,25 @@ Esto no se puede deshacer.</value>
   <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
     <value>El primer inicio de un juego puede ir a tirones un momento mientras se recrean los shaders.</value>
   </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Más cachés de desarrollo</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Descargas de Gradle y Maven y la caché de paquetes de conda. conda se limpia con su propio comando.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>La próxima compilación vuelve a descargar sus bibliotecas, lo que lleva tiempo y necesita internet.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Caché de compilación de Docker</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>La caché de compilación de Docker. Las imágenes, los contenedores y los volúmenes nunca se tocan. Docker se limpia con su propio comando.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>La próxima compilación de imagen ejecuta sus pasos de nuevo en lugar de reutilizar la caché, lo que tarda más.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker no se está ejecutando, por lo que no se puede medir su caché de compilación.</value>
+  </data>
 </root>

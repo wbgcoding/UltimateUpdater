@@ -3878,4 +3878,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
     <value>Der erste Start eines Spiels kann kurz ruckeln, während Shader neu erstellt werden.</value>
   </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Weitere Entwickler-Caches</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Downloads von Gradle und Maven und der Paket-Cache von conda. conda räumt mit seinem eigenen Befehl auf.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>Der nächste Build lädt seine Bibliotheken neu herunter, das dauert und braucht Internet.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Docker-Build-Cache</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Der Build-Cache von Docker. Images, Container und Volumes bleiben unberührt. Docker räumt mit seinem eigenen Befehl auf.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>Der nächste Image-Build führt seine Schritte erneut aus, statt den Cache zu nutzen, das dauert länger.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker läuft nicht, deshalb lässt sich sein Build-Cache nicht messen.</value>
+  </data>
 </root>

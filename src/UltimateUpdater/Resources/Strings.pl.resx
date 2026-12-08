@@ -3878,4 +3878,25 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
     <value>Pierwsze uruchomienie gry może chwilę się zacinać, gdy shadery są odbudowywane.</value>
   </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Więcej pamięci podręcznych programistów</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Pobrane pliki Gradle i Maven oraz pamięć podręczna pakietów conda. conda czyści się własnym poleceniem.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>Następna kompilacja pobierze biblioteki ponownie, co zajmie czas i wymaga internetu.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Pamięć podręczna kompilacji Dockera</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Pamięć podręczna kompilacji Dockera. Obrazy, kontenery i woluminy nigdy nie są ruszane. Docker czyści się własnym poleceniem.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>Następna budowa obrazu wykona kroki od nowa zamiast użyć pamięci podręcznej, co potrwa dłużej.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker nie jest uruchomiony, więc nie można zmierzyć jego pamięci podręcznej kompilacji.</value>
+  </data>
 </root>

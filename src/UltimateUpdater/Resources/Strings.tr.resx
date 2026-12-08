@@ -3878,4 +3878,25 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
     <value>Gölgelendiriciler yeniden oluşturulurken bir oyunun ilk açılışı kısa süre takılabilir.</value>
   </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Diğer geliştirici önbellekleri</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Gradle ve Maven indirmeleri ile conda paket önbelleği. conda kendi komutuyla temizlenir.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>Sonraki derleme kütüphanelerini yeniden indirir; bu zaman alır ve internet gerektirir.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Docker derleme önbelleği</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Docker'ın derleme önbelleği. İmajlara, kapsayıcılara ve birimlere hiç dokunulmaz. Docker kendi komutuyla temizlenir.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>Sonraki imaj derlemesi önbelleği yeniden kullanmak yerine adımlarını yeniden çalıştırır; bu daha uzun sürer.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker çalışmıyor, bu yüzden derleme önbelleği ölçülemiyor.</value>
+  </data>
 </root>

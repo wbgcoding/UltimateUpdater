@@ -3878,4 +3878,25 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
     <value>重新生成着色器时,游戏首次启动可能会短暂卡顿。</value>
   </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>更多开发者缓存</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Gradle 和 Maven 的下载内容以及 conda 的包缓存。conda 使用自己的命令清理。</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>下次构建会重新下载其库,这需要时间并且需要联网。</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Docker 构建缓存</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Docker 的构建缓存。镜像、容器和卷不会被触及。Docker 使用自己的命令清理。</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>下次构建镜像时会重新执行各步骤而不是复用缓存,耗时更长。</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker 未运行,因此无法测量其构建缓存。</value>
+  </data>
 </root>

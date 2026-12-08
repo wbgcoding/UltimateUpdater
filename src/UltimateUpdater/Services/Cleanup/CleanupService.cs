@@ -33,6 +33,7 @@ public partial class CleanupService(LoggingService logging)
                     CleanupKind.PipInstallLeftovers => ScanPipLeftovers(cancellationToken),
                     CleanupKind.OldPythonVersions => ScanOldPythonVersions(CallerProfilePath, cancellationToken, PythonCaller),
                     CleanupKind.BrowserData => ScanBrowserData(target, cancellationToken),
+                    CleanupKind.DockerBuildCache => ScanDockerBuildCache(cancellationToken),
                     // Only the parts that sit in a known folder are measured; the rest of Disk Cleanup reports
                     // nothing before it runs, and guessing a figure would be a lie.
                     CleanupKind.DiskCleanup => target.RunsPreviousInstallations
@@ -126,6 +127,7 @@ public partial class CleanupService(LoggingService logging)
             CleanupKind.PipInstallLeftovers => CleanPipLeftovers(excludedEntryPaths, cancellationToken),
             CleanupKind.OldPythonVersions => await CleanOldPythonVersionsAsync(selectedPythonVersionPaths, cancellationToken),
             CleanupKind.BrowserData => CleanBrowserData(target, progress, cancellationToken, pause, excludedEntryPaths),
+            CleanupKind.DockerBuildCache => await CleanDockerBuildCacheAsync(target, excludedEntryPaths, cancellationToken),
             _ => new CleanupOutcome(0, 0, 0),
         }, cancellationToken);
 

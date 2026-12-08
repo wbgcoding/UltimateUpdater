@@ -73,4 +73,11 @@ public enum CleanupKind
     /// the allow-list names: passwords, bookmarks, extensions and settings are never touched.
     /// </summary>
     BrowserData,
+
+    /// <summary>
+    /// Docker's build cache: measured by <c>docker system df</c> and emptied by <c>docker builder prune --force</c>
+    /// only, never <c>system prune</c> and never an image, container or volume. Unelevated, one row, and a
+    /// stopped Docker is "not available", never started by the cleanup. See <c>CleanupService.Docker</c>.
+    /// </summary>
+    DockerBuildCache,
 }

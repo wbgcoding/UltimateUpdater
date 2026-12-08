@@ -3878,4 +3878,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
     <value>Prima pornire a unui joc poate sacada scurt cât timp shaderele sunt reconstruite.</value>
   </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Mai multe cache-uri pentru dezvoltatori</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Descărcările Gradle și Maven și cache-ul de pachete conda. conda se curăță cu propria comandă.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>Următoarea compilare descarcă din nou bibliotecile, ceea ce durează și necesită internet.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Cache de build Docker</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Cache-ul de build al Docker. Imaginile, containerele și volumele nu sunt atinse niciodată. Docker se curăță cu propria comandă.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>Următoarea construire a unei imagini rulează din nou pașii în loc să refolosească cache-ul, ceea ce durează mai mult.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker nu rulează, de aceea cache-ul de build nu poate fi măsurat.</value>
+  </data>
 </root>
