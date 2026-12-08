@@ -481,10 +481,12 @@ public partial class WindowLayoutTests
             // invariant this file already relies on elsewhere) - not the case for any of these six today,
             // but rendering with everything open keeps the test honest against a future move.
             ((Expander)window.FindName("SourcesExpander")!).IsExpanded = true;
+            ((Expander)window.FindName("RetentionDetailsExpander")!).IsExpanded = true;
             _ = WpfHarness.RenderWindow(window, "settings-combo-widths-de", (int)window.Width, 2200);
 
             AssertComboFitsSelection("IntervalCombo", viewModel.IntervalOptions.First(o => o.Minutes == viewModel.ScanIntervalMinutes).Display);
             AssertComboFitsSelection("CleanupRetentionCombo", viewModel.RetentionCountOptions.First(o => o.Count == viewModel.RegistryBackupRetentionCount).Display);
+            AssertComboFitsSelection("KeepForRetentionCombo", viewModel.KeepForOptions.First(o => o.Days == viewModel.KeepForChoice).Display);
             AssertComboFitsSelection("LogRetentionCombo", viewModel.LogRetentionOptions.First(o => o.Days == viewModel.LogRetentionDays).Display);
             AssertComboFitsSelection("HistoryRetentionCombo", viewModel.HistoryRetentionOptions.First(o => o.Days == viewModel.HistoryRetentionDays).Display);
             AssertComboFitsSelection("HoldBackCombo", viewModel.HoldBackOptions.First(o => o.Days == viewModel.HoldBackDays).Display);
@@ -713,7 +715,6 @@ public partial class WindowLayoutTests
             // The folder box now has a browse button after it, so the lane holding both is what aligns.
             AssertRightEdgesAlign(cleanupCard!,
                 FindByName<FrameworkElement>(cleanupCard!, "CleanupBackupFolderLane"),
-                FindByName<FrameworkElement>(cleanupCard!, "CleanupRetentionCombo"),
                 FindByName<FrameworkElement>(cleanupCard!, "CleanupRecycleToggle"));
 
             var folderBox = FindByName<FrameworkElement>(cleanupCard!, "CleanupBackupFolderBox");
