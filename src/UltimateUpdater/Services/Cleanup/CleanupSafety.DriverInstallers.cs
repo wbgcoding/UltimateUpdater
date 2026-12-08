@@ -1,4 +1,7 @@
 using System.IO;
+using System.Security;
+using System.Security.AccessControl;
+using System.Security.Principal;
 
 namespace UltimateUpdater.Services.Cleanup;
 
@@ -141,20 +144,58 @@ public static partial class CleanupSafety
                 return false;
             }
 
+            // Anyone may create C:\AMD there and put a matching folder in it; what an installer leaves is
+            // owned by an administrator. A vendor folder or a child some other account owns was not made by one.
+            if (!IsOwnedByInstaller(vendorRoot) || !IsOwnedByInstaller(full))
+            {
+                reason = "not created by an installer (owned by another account)";
+                return false;
+            }
+
             return true;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException
+                                       or ArgumentException or InvalidOperationException)
         {
             reason = "could not be inspected";
             return false;
         }
     }
 
+    /// <summary>Test seam: the owner a folder counts as having (by its path), instead of the one on disk. Null in
+    /// production.</summary>
+    internal static readonly AsyncLocal<Func<string, SecurityIdentifier?>?> FolderOwnerForTest = new();
+
+    private static readonly SecurityIdentifier AdministratorsGroup = new(WellKnownSidType.BuiltinAdministratorsSid, null);
+
+    private static readonly SecurityIdentifier LocalSystem = new(WellKnownSidType.LocalSystemSid, null);
+
+    private static readonly SecurityIdentifier TrustedInstallerService =
+        new("S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464");
+
+    /// <summary>The accounts whose folders an installer leaves behind: Administrators, SYSTEM, TrustedInstaller.</summary>
+    internal static bool IsInstallerOwner(SecurityIdentifier owner) =>
+        owner.Equals(AdministratorsGroup) || owner.Equals(LocalSystem) || owner.Equals(TrustedInstallerService);
+
+    /// <summary>True when the folder, held open so it cannot be swapped meanwhile, is owned by an installer
+    /// account. Unreadable or unlockable counts as not owned.</summary>
+    private static bool IsOwnedByInstaller(string folder)
+    {
+        using var pin = TryLockForUse(folder);
+        if (pin is null)
+            return false;
+
+        var owner = FolderOwnerForTest.Value is { } seam
+            ? seam(folder)
+            : new DirectoryInfo(folder).GetAccessControl(AccessControlSections.Owner).GetOwner(typeof(SecurityIdentifier)) as SecurityIdentifier;
+        return owner is not null && IsInstallerOwner(owner);
+    }
+
     /// <summary>The name and content rules per vendor. NVIDIA: the fixed <c>DisplayDriver</c> folder, or a
     /// <c>NVIDIA*</c> extract folder holding <c>setup.exe</c> and <c>ListDevices.txt</c> or <c>setup.cfg</c>.
     /// AMD: names starting <c>Radeon-</c>, <c>AMD-Software-</c>, <c>WU-</c>, <c>Chipset_Software</c> or
-    /// <c>Packages</c>, holding <c>Setup.exe</c>, <c>ATISetup.exe</c> or <c>AMDInstallManager.exe</c>. Intel: <c>gfx*</c> or <c>Intel_*Graphics*</c>, holding <c>Installer.exe</c> or
-    /// <c>igxpin.exe</c>.</summary>
+    /// <c>Packages</c>, holding <c>Setup.exe</c>, <c>ATISetup.exe</c> or <c>AMDInstallManager.exe</c>.
+    /// Intel: <c>gfx*</c> or <c>Intel_*Graphics*</c>, holding <c>Installer.exe</c> or <c>igxpin.exe</c>.</summary>
     private static bool MatchesInstallerLayout(string vendor, string name, string full)
     {
         static bool StartsWith(string value, string prefix) => value.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);

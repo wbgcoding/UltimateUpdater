@@ -1,3 +1,4 @@
+using System.Security.Principal;
 using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
@@ -17,7 +18,14 @@ internal sealed class FakeSystemDrive : IDisposable
         Directory.CreateDirectory(Root);
         Directory.CreateDirectory(Outside);
         CleanupSafety.SystemDriveRootForTest.Value = Root;
+        CleanupSafety.FolderOwnerForTest.Value = _ => InstallerOwner;
     }
+
+    /// <summary>The owner every folder in the fake drive counts as having unless a test says otherwise.</summary>
+    public static SecurityIdentifier InstallerOwner { get; } = new(WellKnownSidType.BuiltinAdministratorsSid, null);
+
+    /// <summary>An ordinary account, as a standard user who planted a folder would own it.</summary>
+    public static SecurityIdentifier PlainUser { get; } = new("S-1-5-21-1111111111-2222222222-3333333333-1001");
 
     /// <summary>Creates a folder below the fake root with the given files (written old, so the age rule
     /// takes them) and returns its path.</summary>
@@ -55,6 +63,7 @@ internal sealed class FakeSystemDrive : IDisposable
     public void Dispose()
     {
         CleanupSafety.SystemDriveRootForTest.Value = null;
+        CleanupSafety.FolderOwnerForTest.Value = null;
         foreach (var link in _junctions)
         {
             if (Directory.Exists(link))
@@ -164,6 +173,66 @@ public class CleanupDriverLeftoverTests
         {
             CleanupSafety.CallerFoldersForRun.Value = null;
         }
+    }
+
+    [Fact]
+    public async Task A_planted_vendor_folder_or_child_owned_by_another_account_is_never_emptied()
+    {
+        using var drive = new FakeSystemDrive();
+        var plantedChild = drive.Folder(@"AMD\Radeon-Software-24", "Setup.exe", "payload.dat");
+        var plantedVendor = drive.Folder(@"Intel\gfx_win_101", "igxpin.exe", "payload.dat");
+        var genuine = drive.Folder(@"NVIDIA\DisplayDriver", "payload.dat");
+        var vendorOfPlanted = Path.Combine(drive.Root, "Intel");
+        Assert.True(CleanupSafety.IsDriverInstallerLeftover(plantedChild));
+        Assert.True(CleanupSafety.IsDriverInstallerLeftover(plantedVendor));
+
+        // The child is the user's, its vendor folder an administrator's; and the other way round.
+        CleanupSafety.FolderOwnerForTest.Value = path =>
+            path.Equals(plantedChild, StringComparison.OrdinalIgnoreCase) || path.Equals(vendorOfPlanted, StringComparison.OrdinalIgnoreCase)
+                ? FakeSystemDrive.PlainUser
+                : FakeSystemDrive.InstallerOwner;
+
+        Assert.False(CleanupSafety.IsDriverInstallerLeftover(plantedChild, out var childReason));
+        Assert.Contains("not created by an installer", childReason);
+        Assert.False(CleanupSafety.IsDriverInstallerLeftover(plantedVendor, out var vendorReason));
+        Assert.Contains("not created by an installer", vendorReason);
+        Assert.True(CleanupSafety.IsDriverInstallerLeftover(genuine));
+        Assert.Equal([genuine], CleanupSafety.FindDriverInstallerLeftovers());
+
+        var target = CleanupCatalog.Build().Single(t => t.Id == TargetId);
+        var widened = target with { Directories = [plantedChild, plantedVendor, genuine] };
+        await new CleanupService(new LoggingService()).CleanAsync(widened, progress: null, CancellationToken.None);
+
+        Assert.True(File.Exists(Path.Combine(plantedChild, "payload.dat")));
+        Assert.True(File.Exists(Path.Combine(plantedVendor, "payload.dat")));
+        Assert.False(File.Exists(Path.Combine(genuine, "payload.dat")));
+    }
+
+    [Fact]
+    public void The_installer_accounts_are_administrators_system_and_trusted_installer_only()
+    {
+        Assert.True(CleanupSafety.IsInstallerOwner(new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null)));
+        Assert.True(CleanupSafety.IsInstallerOwner(new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null)));
+        Assert.True(CleanupSafety.IsInstallerOwner(
+            new SecurityIdentifier("S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464")));
+        Assert.False(CleanupSafety.IsInstallerOwner(FakeSystemDrive.PlainUser));
+        Assert.False(CleanupSafety.IsInstallerOwner(new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null)));
+        Assert.False(CleanupSafety.IsInstallerOwner(new SecurityIdentifier(WellKnownSidType.WorldSid, null)));
+    }
+
+    [Fact]
+    public void A_folder_the_current_user_created_is_refused_by_its_real_owner()
+    {
+        var self = WindowsIdentity.GetCurrent().Owner;
+        if (self is null || CleanupSafety.IsInstallerOwner(self))
+            return; // an elevated run owns what it creates as an administrator; nothing to prove here
+
+        using var drive = new FakeSystemDrive();
+        var folder = drive.Folder(@"AMD\Radeon-Software-24", "Setup.exe");
+        CleanupSafety.FolderOwnerForTest.Value = null;
+
+        Assert.False(CleanupSafety.IsDriverInstallerLeftover(folder, out var reason));
+        Assert.Contains("not created by an installer", reason);
     }
 
     [Fact]
