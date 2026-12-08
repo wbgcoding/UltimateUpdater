@@ -1433,6 +1433,15 @@ Isso não pode ser desfeito.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>O Windows instalará novamente o driver do dispositivo na próxima vez que ele for conectado, se encontrar um. Os backups das últimas cinco execuções são mantidos.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Para reinstalar o mesmo driver mais tarde, baixe-o novamente.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Arquivos de instalação descompactados de drivers gráficos e de chipset em C:\NVIDIA, C:\AMD e C:\Intel. Os drivers instalados permanecem.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Restos de instaladores de drivers</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Drivers</value>
   </data>

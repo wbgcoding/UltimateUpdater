@@ -1433,6 +1433,15 @@ Questa operazione non può essere annullata.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Il dispositivo installerà di nuovo il driver al prossimo collegamento, se Windows ne trova uno. I backup delle ultime cinque esecuzioni vengono conservati.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Per reinstallare lo stesso driver in seguito, dovrai scaricarlo di nuovo.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>File di installazione estratti dei driver grafici e del chipset in C:\NVIDIA, C:\AMD e C:\Intel. I driver installati restano.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Residui dei programmi di installazione dei driver</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Driver</value>
   </data>

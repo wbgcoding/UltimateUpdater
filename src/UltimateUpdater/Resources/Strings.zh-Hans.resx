@@ -1433,6 +1433,15 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>下次连接该设备时，如果 Windows 能找到驱动程序，会重新安装。最近五次运行的备份会被保留。</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>以后要重新安装同一驱动程序，需要重新下载。</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>C:\NVIDIA、C:\AMD 和 C:\Intel 中已解压的显卡和芯片组驱动程序安装文件。已安装的驱动程序会保留。</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>驱动程序安装残留文件</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>驱动程序</value>
   </data>

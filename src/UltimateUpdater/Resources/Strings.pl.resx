@@ -1433,6 +1433,15 @@ Nie można tego cofnąć.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Po ponownym podłączeniu urządzenia Windows zainstaluje sterownik ponownie, jeśli go znajdzie. Kopie zapasowe z ostatnich pięciu uruchomień są przechowywane.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Aby później ponownie zainstalować ten sam sterownik, pobierz go jeszcze raz.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Rozpakowane pliki instalacyjne sterowników grafiki i chipsetu w C:\NVIDIA, C:\AMD i C:\Intel. Zainstalowane sterowniki pozostają.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Pozostałości po instalatorach sterowników</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Sterowniki</value>
   </data>

@@ -59,7 +59,10 @@ public partial class CleanupService
     /// found". The discovered folders of the cache sweep are not logged: nearly all of them fail the name test.</summary>
     private bool IsTargetDirectorySafe(CleanupTarget target, string directory)
     {
-        if (CleanupSafety.IsSafeToEmpty(directory, out var reason))
+        var safe = target.DriverInstallerFolders
+            ? CleanupSafety.IsDriverInstallerLeftover(directory, out var reason)
+            : CleanupSafety.IsSafeToEmpty(directory, out reason);
+        if (safe)
             return true;
 
         if (target.Kind == CleanupKind.Directories && Directory.Exists(directory))

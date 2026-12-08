@@ -134,4 +134,11 @@ public sealed record CleanupTarget(
     /// "needs admin" without an elevated helper (see <see cref="CleanupService.SkipsWithoutAdmin(CleanupTarget, bool)"/>).
     /// </summary>
     public bool AdminOnlyDelete { get; init; }
+
+    /// <summary>
+    /// The folders are driver installer leftovers in the system drive root (<c>C:\NVIDIA</c> and the like): not a
+    /// temp or cache name, so the gate is <see cref="CleanupSafety.IsDriverInstallerLeftover(string)"/> instead
+    /// of <see cref="CleanupSafety.IsSafeToEmpty(string)"/>. Fixed in the catalogue; never read from the pipe.
+    /// </summary>
+    public bool DriverInstallerFolders { get; init; }
 }

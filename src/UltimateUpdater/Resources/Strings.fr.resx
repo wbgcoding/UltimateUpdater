@@ -1433,6 +1433,15 @@ Cette action est irréversible.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>L'appareil réinstalle son pilote à sa prochaine connexion, si Windows en trouve un. Les sauvegardes des cinq dernières exécutions sont conservées.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Pour réinstaller plus tard le même pilote, tu devras le télécharger à nouveau.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Fichiers d'installation décompressés des pilotes graphiques et de chipset dans C:\NVIDIA, C:\AMD et C:\Intel. Les pilotes installés restent en place.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Restes d'installations de pilotes</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Pilotes</value>
   </data>

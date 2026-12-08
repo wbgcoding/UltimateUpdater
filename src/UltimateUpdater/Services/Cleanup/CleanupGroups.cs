@@ -50,6 +50,10 @@ public static class CleanupGroups
 
         ["windows-update-cache"] = CleanupGroupKey.WindowsMaintenance,
         ["windows-logs"] = CleanupGroupKey.WindowsMaintenance,
+
+        // The unpacked setup files of a graphics or chipset driver installer: housekeeping of drivers, not a cache.
+        ["driver-installer-leftovers"] = CleanupGroupKey.Drivers,
+
         ["disk-cleanup"] = CleanupGroupKey.WindowsMaintenance,
 
         // Housekeeping of the Windows component store, so it sits with the other Windows-owned

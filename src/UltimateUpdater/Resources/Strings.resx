@@ -1433,6 +1433,15 @@ This cannot be undone.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>The device installs its driver again when it is connected next time, if Windows can find one. Backups of the last five runs are kept.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>To reinstall the same driver later, download it again.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Unpacked setup files of graphics and chipset drivers in C:\NVIDIA, C:\AMD and C:\Intel. The installed drivers stay.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Driver installer leftovers</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Drivers</value>
   </data>

@@ -1433,6 +1433,15 @@ Această acțiune nu poate fi anulată.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Dispozitivul își va instala din nou driverul data viitoare când este conectat, dacă Windows găsește unul. Copiile de rezervă ale ultimelor cinci rulări sunt păstrate.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Pentru a reinstala mai târziu același driver, descarcă-l din nou.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Fișiere de instalare dezarhivate ale driverelor grafice și de chipset din C:\NVIDIA, C:\AMD și C:\Intel. Driverele instalate rămân.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Resturi ale instalărilor de drivere</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Drivere</value>
   </data>

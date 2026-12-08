@@ -11,7 +11,7 @@ namespace UltimateUpdater.Services.Cleanup;
 /// here, even though the catalogue is hard-coded: a bug that composed the wrong path would otherwise delete
 /// a user's files, and no amount of "it cannot happen" is worth that risk.
 /// </summary>
-public static class CleanupSafety
+public static partial class CleanupSafety
 {
     /// <summary>
     /// Folders that must NEVER be emptied, whatever the caller believes. Checked as "is this path one of

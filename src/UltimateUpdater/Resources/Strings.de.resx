@@ -1433,6 +1433,15 @@ Das kann nicht rückgängig gemacht werden.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Wird das Gerät wieder angeschlossen, installiert Windows den Treiber neu, sofern es einen findet. Die Sicherungen der letzten fünf Läufe bleiben erhalten.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Um denselben Treiber später neu zu installieren, lädst du ihn erneut herunter.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Entpackte Setup-Dateien von Grafik- und Chipsatztreibern in C:\NVIDIA, C:\AMD und C:\Intel. Die installierten Treiber bleiben.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Reste von Treiber-Installationen</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Treiber</value>
   </data>

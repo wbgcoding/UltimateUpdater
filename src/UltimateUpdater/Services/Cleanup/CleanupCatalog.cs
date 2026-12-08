@@ -300,6 +300,19 @@ public static class CleanupCatalog
 
             .. RegistryCleanupCatalog.Build(),
 
+            // The unpacked setup files a graphics or chipset driver installer leaves in C:\NVIDIA, C:\AMD and
+            // C:\Intel. Not a temp or cache name, so CleanupSafety.IsSafeToEmpty refuses them; the target
+            // is gated by the exact allow-list CleanupSafety.IsDriverInstallerLeftover instead (scan, clean and
+            // the elevated worker all ask it). The installed driver is not in these folders.
+            new CleanupTarget("driver-installer-leftovers", "CleanupDriverInstallerLeftovers", "CleanupDriverInstallerLeftoversDesc",
+                CleanupKind.Directories, DefaultEnabled: true,
+                RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupDriverInstallerLeftoversConsequence", NeedsElevation: true)
+            {
+                MinFileAge = TempMinFileAge,
+                DriverInstallerFolders = true,
+                Directories = Distinct(CleanupSafety.FindDriverInstallerLeftovers()),
+            },
+
             // Security-critical: the elevated worker removes a device and deletes a driver package.
             // Off by default and red risk like the registry rows above; every row is individually
             // selectable and none is pre-selected (see DriverCleanupDiscovery/DriverCleanupExecutor).

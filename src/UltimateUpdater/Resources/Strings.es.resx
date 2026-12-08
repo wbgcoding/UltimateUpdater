@@ -1433,6 +1433,15 @@ Esto no se puede deshacer.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>El dispositivo instalará su controlador de nuevo la próxima vez que se conecte, si Windows encuentra uno. Se conservan las copias de seguridad de las últimas cinco ejecuciones.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Para reinstalar el mismo controlador más adelante, tendrás que descargarlo de nuevo.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Archivos de instalación descomprimidos de controladores gráficos y de chipset en C:\NVIDIA, C:\AMD y C:\Intel. Los controladores instalados se conservan.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Restos de instaladores de controladores</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Controladores</value>
   </data>

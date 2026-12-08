@@ -1433,6 +1433,15 @@ Bu işlem geri alınamaz.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Aygıt bir dahaki sefere bağlandığında, Windows bulabilirse sürücüsünü yeniden yükler. Son beş çalıştırmanın yedekleri saklanır.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Aynı sürücüyü daha sonra yeniden yüklemek için tekrar indirmen gerekir.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>C:\NVIDIA, C:\AMD ve C:\Intel içindeki grafik ve yonga seti sürücülerinin açılmış kurulum dosyaları. Yüklü sürücüler kalır.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Sürücü yükleyicisi kalıntıları</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Sürücüler</value>
   </data>

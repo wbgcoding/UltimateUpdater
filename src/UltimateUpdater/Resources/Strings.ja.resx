@@ -1433,6 +1433,15 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>次に接続したとき、Windows が見つけられればドライバーが再インストールされます。直近 5 回の実行分のバックアップが保持されます。</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>同じドライバーを後で再インストールするには、もう一度ダウンロードしてください。</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>C:\NVIDIA、C:\AMD、C:\Intel にある、グラフィックスおよびチップセット ドライバーの展開済みセットアップ ファイルです。インストール済みのドライバーはそのまま残ります。</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>ドライバー インストーラーの残りファイル</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>ドライバー</value>
   </data>

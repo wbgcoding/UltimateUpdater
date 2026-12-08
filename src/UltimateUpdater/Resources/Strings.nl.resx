@@ -1433,6 +1433,15 @@ Dit kan niet ongedaan worden gemaakt.</value>
   <data name="CleanupDriversConsequence" xml:space="preserve">
     <value>Het apparaat installeert het stuurprogramma opnieuw zodra het weer wordt aangesloten, als Windows er een kan vinden. De back-ups van de laatste vijf uitvoeringen blijven bewaard.</value>
   </data>
+  <data name="CleanupDriverInstallerLeftoversConsequence" xml:space="preserve">
+    <value>Om hetzelfde stuurprogramma later opnieuw te installeren, download je het opnieuw.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDesc" xml:space="preserve">
+    <value>Uitgepakte installatiebestanden van grafische en chipsetdrivers in C:\NVIDIA, C:\AMD en C:\Intel. De geïnstalleerde drivers blijven staan.</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftovers" xml:space="preserve">
+    <value>Resten van driverinstallaties</value>
+  </data>
   <data name="CleanupGroupDrivers" xml:space="preserve">
     <value>Stuurprogramma's</value>
   </data>
