@@ -191,4 +191,133 @@ public class UninstallProgressTests
         Assert.Equal(2, requested.Count);
         Assert.Equal(1, vm.Progress!.Total);
     }
+
+    /// <summary>A loaded uninstaller whose one program ("Reboot") ends waiting for a restart; the run is not started yet.</summary>
+    private static async Task<(UninstallerViewModel ViewModel, UninstallerViewModelTests.FakeBackend Backend)> RestartSetupAsync(bool wired, List<string>? requests = null)
+    {
+        var (vm, backend) = await LoadedAsync(Listing("Reboot"));
+        backend.Handler = (_, _) => Task.FromResult(new UninstallExecutionResult(3010));
+        backend.Gone = _ => true;
+        vm.Confirm = _ => true;
+        if (wired)
+        {
+            vm.RestartRequest = reason =>
+            {
+                requests?.Add(reason);
+                return Task.CompletedTask;
+            };
+        }
+
+        Row(vm, "Reboot").IsSelected = true;
+        return (vm, backend);
+    }
+
+    [Fact]
+    public async Task Restart_buttons_show_only_after_the_run_with_a_restart_row_and_a_wired_request()
+    {
+        var (unwired, _) = await RestartSetupAsync(wired: false);
+        await unwired.UninstallSelectedCommand.ExecuteAsync(null);
+        Assert.True(unwired.Progress!.NeedsRestart);
+        Assert.False(unwired.Progress.CanRequestRestart);
+
+        var (vm, backend) = await RestartSetupAsync(wired: true);
+        var inRun = new TaskCompletionSource();
+        var release = new TaskCompletionSource();
+        backend.Handler = async (_, _) =>
+        {
+            inRun.TrySetResult();
+            await release.Task;
+            return new UninstallExecutionResult(3010);
+        };
+        var run = vm.UninstallSelectedCommand.ExecuteAsync(null);
+        await inRun.Task.WaitAsync(Patience);
+        Assert.False(vm.Progress!.CanRequestRestart);
+
+        release.SetResult();
+        await run.WaitAsync(Patience);
+        Assert.True(vm.Progress.CanRequestRestart);
+
+        var (plain, plainBackend) = await RestartSetupAsync(wired: true);
+        plainBackend.Handler = (_, _) => Task.FromResult(new UninstallExecutionResult(0));
+        await plain.UninstallSelectedCommand.ExecuteAsync(null);
+        Assert.False(plain.Progress!.NeedsRestart);
+        Assert.False(plain.Progress.CanRequestRestart);
+    }
+
+    [Fact]
+    public async Task Restart_now_calls_the_request_once_and_never_shutdown()
+    {
+        var requests = new List<string>();
+        var (vm, _) = await RestartSetupAsync(wired: true, requests);
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+        var progress = vm.Progress!;
+
+        // Nothing is asked just because the panel is up.
+        Assert.Empty(requests);
+
+        await progress.RestartNowCommand.ExecuteAsync(null);
+
+        Assert.Equal(["Reboot"], requests);
+
+        // A cancel in the countdown window changes nothing: the panel stays for another try.
+        Assert.True(progress.CanRequestRestart);
+    }
+
+    [Fact]
+    public async Task A_failing_restart_request_is_logged_and_does_not_throw()
+    {
+        var (vm, _) = await RestartSetupAsync(wired: true);
+        vm.RestartRequest = _ => throw new InvalidOperationException("no window");
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+
+        await vm.Progress!.RestartNowCommand.ExecuteAsync(null);
+
+        Assert.True(vm.Progress.CanRequestRestart);
+    }
+
+    [Fact]
+    public async Task Later_hides_the_panel()
+    {
+        var requests = new List<string>();
+        var (vm, _) = await RestartSetupAsync(wired: true, requests);
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+        var progress = vm.Progress!;
+        var changed = new List<string?>();
+        progress.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        progress.RestartLaterCommand.Execute(null);
+
+        Assert.False(progress.CanRequestRestart);
+        Assert.True(progress.NeedsRestart);
+        Assert.Contains(nameof(UninstallProgressViewModel.CanRequestRestart), changed);
+        Assert.Empty(requests);
+    }
+
+    [Fact]
+    public async Task Restart_stays_hidden_while_leftovers_wait_for_an_answer()
+    {
+        // Only a removed program is searched for leftovers; the one that waits for a restart is not.
+        var (vm, backend) = await LoadedAsync(Listing("Reboot"), Listing("Plain"));
+        backend.Handler = (entry, _) => Task.FromResult(new UninstallExecutionResult(entry.Name == "Reboot" ? 3010 : 0));
+        backend.Gone = _ => true;
+        backend.Leftovers = UninstallerLeftoversTests.TwoItemsFor("Plain");
+        vm.RestartRequest = _ => Task.CompletedTask;
+        vm.Confirm = _ => true;
+        Row(vm, "Reboot").IsSelected = true;
+        Row(vm, "Plain").IsSelected = true;
+
+        await vm.UninstallSelectedCommand.ExecuteAsync(null);
+        if (vm.LeftoverTask is { } scan)
+            await scan.WaitAsync(Patience);
+        var progress = vm.Progress!;
+
+        Assert.True(vm.HasLeftovers);
+        Assert.True(progress.NeedsRestart);
+        Assert.False(progress.CanRequestRestart);
+
+        vm.KeepLeftoversCommand.Execute(null);
+
+        Assert.False(vm.HasLeftovers);
+        Assert.True(progress.CanRequestRestart);
+    }
 }

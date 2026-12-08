@@ -3899,4 +3899,31 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Tabloyu grupla</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Yeniden yükle</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>{0} winget ile yeniden yüklensin mi? Baştan indirilir.</value>
+  </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Yeniden başlatma açık tüm programları kapatır. Önce çalışmanı kaydet. 5 dakika önceden uyarılırsın.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Şimdi yeniden başlat</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Daha sonra</value>
+  </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Listeyi yeniden oku</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Arama kutusuna git</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Aramayı temizle, sonra pencereyi kapat</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Tüm satırları işaretle</value>
+  </data>
 </root>

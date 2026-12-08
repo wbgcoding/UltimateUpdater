@@ -3899,4 +3899,31 @@ Doorgaan met beheerdersrechten?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Tabel groeperen</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Opnieuw installeren</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>{0} opnieuw installeren met winget? Het wordt opnieuw gedownload.</value>
+  </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Opnieuw opstarten sluit alle geopende programma's. Sla eerst je werk op. Je krijgt 5 minuten waarschuwing.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Nu opnieuw opstarten</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Lijst opnieuw inlezen</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Naar het zoekvak springen</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Zoekopdracht wissen, daarna het venster sluiten</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Alle rijen aanvinken</value>
+  </data>
 </root>

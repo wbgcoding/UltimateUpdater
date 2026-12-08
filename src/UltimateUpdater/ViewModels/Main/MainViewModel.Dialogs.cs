@@ -43,7 +43,8 @@ public partial class MainViewModel
                 pinningCapableSourceIds,
                 entry => DowngradeFromHistory(entry.SourceId, entry.ItemId, entry.Name, entry.ToVersion, entry.FromVersion!),
                 _settings,
-                RestoreLeftoversFromHistoryAsync);
+                RestoreLeftoversFromHistoryAsync,
+                ReinstallFromHistoryAsync);
         }
         finally
         {
@@ -129,11 +130,19 @@ public partial class MainViewModel
             _uninstallerViewModel.PropertyChanged += OnUninstallerPropertyChanged;
             _uninstallerViewModel.ProgressRequested = ShowUninstallProgress;
             _uninstallerViewModel.SelfUninstallBlocker = SelfUninstallBlockText;
+            _uninstallerViewModel.RestartRequest = RequestUninstallRestartAsync;
             WatchUninstallProgress();
             SyncUninstallRun();
         }
 
         return _uninstallerViewModel;
+    }
+
+    /// <summary>"Restart now" in the uninstall result: the same countdown window as every other restart, owned by the progress window when it is open. A cancel changes nothing.</summary>
+    private static Task RequestUninstallRestartAsync(string reason)
+    {
+        var owner = Application.Current?.Windows.OfType<UninstallProgressWindow>().FirstOrDefault(open => open.IsLoaded);
+        return PowerActionPrompt.RunAsync(PowerAction.Restart, reason, owner);
     }
 
     /// <summary>The progress window of an uninstall run: opened when a run starts and by "Show progress", raised when it is already up. A window left over from another uninstaller object is replaced.</summary>

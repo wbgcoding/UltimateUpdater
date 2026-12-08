@@ -209,6 +209,21 @@ public class HistoryServiceTests : IDisposable
         Assert.Contains("truncated", capped);
     }
 
+    [Fact]
+    public void An_old_line_without_a_winget_id_still_reads()
+    {
+        var path = Path.Combine(_tempDir, "old-uninstall.jsonl");
+        File.WriteAllText(path,
+            "{\"timestamp\":\"2026-01-02T03:04:05+00:00\",\"sourceId\":\"uninstaller\",\"itemId\":\"k\",\"name\":\"Foo\",\"success\":true,\"action\":\"uninstall\"}\n" +
+            "{\"timestamp\":\"2026-01-02T03:04:06+00:00\",\"sourceId\":\"uninstaller\",\"itemId\":\"k2\",\"name\":\"Bar\",\"success\":true,\"action\":\"uninstall\",\"wingetId\":\"Vendor.Bar\"}\n");
+
+        var read = new HistoryService(new LoggingService(), path).Read();
+
+        Assert.Equal(2, read.Count);
+        Assert.Null(read.Single(entry => entry.Name == "Foo").WingetId);
+        Assert.Equal("Vendor.Bar", read.Single(entry => entry.Name == "Bar").WingetId);
+    }
+
     public void Dispose()
     {
         try

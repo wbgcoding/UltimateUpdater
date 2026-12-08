@@ -618,6 +618,60 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
+    /// <summary>The restart panel under the result: the warning and both buttons sit inside the window, "Restart now" is not the default button, and "Later" collapses the panel.</summary>
+    [Theory]
+    [InlineData("dark", false)]
+    [InlineData("light", true)]
+    [InlineData("dark", true)]
+    [InlineData("light", false)]
+    [Trait("Layer", "UI")]
+    public void Uninstall_progress_window_shows_the_restart_panel(string theme, bool narrow)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            ApplyTheme(theme);
+
+            var owner = CreateUninstallerViewModel();
+            owner.RestartRequest = _ => Task.CompletedTask;
+            var rows = owner.AllRows.Where(row => row.Selectable && !row.IsRisky).Take(3).ToList();
+            rows[0].State = UninstallRowState.Removed;
+            rows[1].State = UninstallRowState.Removed;
+            rows[2].State = UninstallRowState.NeedsRestart;
+            var progress = new UninstallProgressViewModel(owner, rows);
+
+            var window = new UninstallProgressWindow(progress);
+            var content = (FrameworkElement)window.Content;
+            var width = narrow ? (int)window.MinWidth : (int)window.Width;
+            var height = narrow ? (int)window.MinHeight : (int)window.Height;
+            result = WpfHarness.RenderWindow(window, $"uninstall-progress-restart-{theme}{(narrow ? "-narrow" : string.Empty)}", width, height);
+
+            foreach (var name in new[] { "NeedsRestartLine", "RestartPanel", "RestartWarnLine", "RestartNowButton", "RestartLaterButton", "ButtonRow" })
+            {
+                var element = FindByName<FrameworkElement>(content, name);
+                Assert.NotNull(element);
+                Assert.True(element!.ActualWidth > 0 && element.ActualHeight > 0, $"{name} was not laid out");
+                var origin = element.TransformToAncestor(content).Transform(new Point(0, 0));
+                Assert.True(origin.X >= 0 && origin.X + element.ActualWidth <= content.ActualWidth + 0.5, $"{name} leaves the window horizontally");
+                Assert.True(origin.Y + element.ActualHeight <= content.ActualHeight + 0.5, $"{name} leaves the window vertically");
+            }
+
+            // A deliberate click: neither button is the window's default or cancel button.
+            var restartNow = FindByName<Wpf.Ui.Controls.Button>(content, "RestartNowButton")!;
+            Assert.False(restartNow.IsDefault);
+
+            progress.RestartLaterCommand.Execute(null);
+            content.UpdateLayout();
+            Assert.Equal(Visibility.Collapsed, FindByName<FrameworkElement>(content, "RestartPanel")!.Visibility);
+            Assert.Equal(Visibility.Visible, FindByName<FrameworkElement>(content, "NeedsRestartLine")!.Visibility);
+
+            progress.Dispose();
+        });
+
+        AssertRendered(result);
+    }
+
     /// <summary>
     /// Step 2 of the progress window: the leftovers per program with a long path, a registry key, an unticked item and a
     /// lower-bound size, the total, the select buttons and the two action buttons. The checkboxes must sit inside their

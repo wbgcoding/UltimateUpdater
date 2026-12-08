@@ -3899,4 +3899,31 @@ Continuare con privilegi di amministratore?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Raggruppa la tabella</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Reinstalla</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>Installare di nuovo {0} con winget? Viene scaricato da zero.</value>
+  </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Il riavvio chiude tutti i programmi aperti. Salva prima il tuo lavoro. Hai 5 minuti di preavviso.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Riavvia ora</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Più tardi</value>
+  </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Rileggi l'elenco</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Vai alla casella di ricerca</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Svuota la ricerca, poi chiudi la finestra</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Seleziona tutte le righe</value>
+  </data>
 </root>

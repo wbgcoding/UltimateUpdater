@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace UltimateUpdater.ViewModels.Uninstall;
 
@@ -52,6 +53,47 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
     public bool NeedsRestart => NeedingRestart.Any();
 
     public string NeedsRestartText => string.Format(Loc["UninstallProgressNeedsRestart"], string.Join(", ", NeedingRestart.Select(row => row.Name)));
+
+    /// <summary>True once the person chose "Later": the restart panel is gone, the note line stays.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanRequestRestart))]
+    private bool restartPostponed;
+
+    /// <summary>
+    /// The restart panel shows only when a removal waits for a restart, nothing else is going on (no run, no leftover
+    /// scan or removal, no leftover question open) and the owner can reach the countdown window. It is never ticked or
+    /// started by default: the restart is a click.
+    /// </summary>
+    public bool CanRequestRestart => NeedsRestart && !RestartPostponed && !IsSearch && !Owner.IsBusy && !Owner.HasLeftovers
+        && Owner.RestartRequest is not null;
+
+    private string RestartReason => string.Join(", ", NeedingRestart.Select(row => row.Name));
+
+    /// <summary>"Restart now": hands the program names to the owner's restart request (the countdown window); the PC is never restarted from here.</summary>
+    [RelayCommand]
+    private async Task RestartNow()
+    {
+        if (!CanRequestRestart || Owner.RestartRequest is not { } request)
+            return;
+
+        try
+        {
+            Owner.Logging.Info("Uninstaller: restart requested");
+            await request(RestartReason);
+        }
+        catch (Exception ex)
+        {
+            Owner.Logging.Warn($"Uninstaller: restart request failed: {ex.Message}");
+        }
+    }
+
+    /// <summary>"Later": the panel collapses; the yellow note with the program names stays.</summary>
+    [RelayCommand]
+    private void RestartLater()
+    {
+        Owner.Logging.Info("Uninstaller: restart postponed");
+        RestartPostponed = true;
+    }
 
     /// <summary>The row being removed right now; empty before the first removal and after the last.</summary>
     public string CurrentName => _rows.FirstOrDefault(row => row.State == UninstallRowState.Running)?.Name ?? string.Empty;
@@ -151,7 +193,7 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
         nameof(Finished), nameof(Percent), nameof(RemovedCount), nameof(FailedCount), nameof(NotStartedCount), nameof(NeedsRestart),
         nameof(NeedsRestartText), nameof(CurrentName), nameof(IsRunning), nameof(IsStopping), nameof(IsIndeterminate), nameof(HeaderText),
         nameof(IsSearch), nameof(ShowsLeftoverCard), nameof(ShowsRows), nameof(ShowsSearchEmpty), nameof(SearchEmptyText), nameof(ElapsedText),
-        nameof(ShowsElapsed),
+        nameof(ShowsElapsed), nameof(CanRequestRestart),
     ];
 
     private void OnRowChanged(object? sender, PropertyChangedEventArgs e)
@@ -165,7 +207,8 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
         if (e.PropertyName is nameof(UninstallerViewModel.IsRunning) or nameof(UninstallerViewModel.IsStopping)
             or nameof(UninstallerViewModel.IsLeftoverSearch) or nameof(UninstallerViewModel.IsScanningLeftovers)
             or nameof(UninstallerViewModel.HasLeftovers) or nameof(UninstallerViewModel.ShowsLeftovers)
-            or nameof(UninstallerViewModel.LeftoversRemoved) or nameof(UninstallerViewModel.LeftoversKept))
+            or nameof(UninstallerViewModel.LeftoversRemoved) or nameof(UninstallerViewModel.LeftoversKept)
+            or nameof(UninstallerViewModel.IsFinishing) or nameof(UninstallerViewModel.IsRemovingLeftovers))
         {
             Refresh();
         }

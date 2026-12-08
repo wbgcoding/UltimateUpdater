@@ -99,6 +99,19 @@ public sealed class HistoryEntry
 
     /// <summary>On a "leftovers" entry: the name of the machine quarantine folder (below ProgramData), or null.</summary>
     public string? QuarantineMachine { get; set; }
+
+    /// <summary>On an "uninstall" entry of a program the uninstaller removed: the winget id it was installed
+    /// under, when the inventory matched one exactly. Lets the history offer to install it again. Written
+    /// only through <see cref="SafeWingetId"/>; older lines without it read as null.</summary>
+    public string? WingetId { get; set; }
+
+    private static readonly System.Text.RegularExpressions.Regex WingetIdPattern = new(
+        @"^[A-Za-z0-9][A-Za-z0-9.\-_+]{1,127}$", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// <summary>The id when it has the shape winget ids follow, else null, so nothing odd reaches a later
+    /// command line.</summary>
+    public static string? SafeWingetId(string? id) =>
+        id is not null && WingetIdPattern.IsMatch(id) ? id : null;
 }
 
 /// <summary>

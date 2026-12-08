@@ -137,6 +137,20 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = window });
         });
 
+        Add(list, "uninstaller.progress-restart", UninstallerArea, "Uninstall progress after a run that needs a restart: the note with the program name, the warning about unsaved work, the buttons Restart now and Later", s =>
+        {
+            var window = ProgressWindow(s, (viewModel, rows) =>
+            {
+                viewModel.RestartRequest = _ => Task.CompletedTask;
+                rows[0].State = UninstallRowState.Removed;
+                rows[1].State = UninstallRowState.Removed;
+                rows[2].State = UninstallRowState.NeedsRestart;
+                rows[3].State = UninstallRowState.Removed;
+                rows[4].State = UninstallRowState.Removed;
+            });
+            return Task.FromResult(new ReviewScene { Window = window });
+        });
+
         Add(list, "uninstaller.progress-leftovers", UninstallerArea, "Uninstall progress step 2: leftovers per program with a long path, a registry key, a lower-bound size, the total and the select buttons", s =>
         {
             var window = ProgressWindow(s, (viewModel, rows) =>

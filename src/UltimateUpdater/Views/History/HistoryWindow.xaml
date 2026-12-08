@@ -422,6 +422,19 @@
                                                AutomationProperties.Name="{Binding RestoreLeftoversHeader}">
                                         <ui:SymbolIcon Symbol="ArrowUndo24" FontSize="14"/>
                                     </ui:Button>
+
+                                    <!-- Installs a program the uninstaller removed again, from the winget id
+                                         the entry remembers. Only on an "uninstall" entry, so it never meets
+                                         the buttons above in the shared trailing column. -->
+                                    <ui:Button x:Name="HistoryReinstallButton"
+                                               Grid.Column="6" Margin="4,0,0,0" Padding="4" Appearance="Transparent"
+                                               VerticalAlignment="Center"
+                                               Command="{Binding ReinstallCommand}"
+                                               Visibility="{Binding CanReinstall, Converter={StaticResource BoolToVisibility}}"
+                                               ToolTip="{Binding ReinstallHeader}"
+                                               AutomationProperties.Name="{Binding ReinstallHeader}">
+                                        <ui:SymbolIcon Symbol="ArrowDownload24" FontSize="14"/>
+                                    </ui:Button>
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>

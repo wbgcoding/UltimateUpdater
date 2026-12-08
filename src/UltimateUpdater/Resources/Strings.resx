@@ -3899,4 +3899,31 @@ Continue with admin rights?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Group the table</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Reinstall</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>Install {0} again with winget? It is downloaded fresh.</value>
+  </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Restarting closes every open program. Save your work first. You get 5 minutes of warning.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Read the list again</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Jump to the search box</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Clear the search, then close the window</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Tick all rows</value>
+  </data>
 </root>

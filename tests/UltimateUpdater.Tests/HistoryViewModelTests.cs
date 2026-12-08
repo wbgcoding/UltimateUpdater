@@ -60,6 +60,43 @@ public class HistoryViewModelTests : IDisposable
         FromVersion = from, ToVersion = to, Success = true, IsRollback = rollback, VersionUnchanged = unchanged,
     };
 
+    private static HistoryEntry Removed(string? wingetId, bool success = true, string action = "uninstall") => new()
+    {
+        Timestamp = DateTimeOffset.Now, SourceId = "uninstaller", ItemId = "k", Name = "Foo",
+        Success = success, Action = action, WingetId = wingetId,
+    };
+
+    [Fact]
+    public void Reinstall_is_offered_only_for_a_successful_uninstall_with_a_winget_id()
+    {
+        Task Reinstall(HistoryEntry entry) => Task.CompletedTask;
+
+        Assert.True(new HistoryRowViewModel(Removed("Vendor.Foo"), onReinstall: Reinstall).CanReinstall);
+        Assert.False(new HistoryRowViewModel(Removed(null), onReinstall: Reinstall).CanReinstall);
+        Assert.False(new HistoryRowViewModel(Removed(""), onReinstall: Reinstall).CanReinstall);
+        Assert.False(new HistoryRowViewModel(Removed("Vendor.Foo", success: false), onReinstall: Reinstall).CanReinstall);
+        Assert.False(new HistoryRowViewModel(Removed("Vendor.Foo", action: "install"), onReinstall: Reinstall).CanReinstall);
+        Assert.False(new HistoryRowViewModel(Removed("Vendor.Foo", action: "leftovers"), onReinstall: Reinstall).CanReinstall);
+        // Without a handler nothing is offered, so a window that cannot reinstall shows no dead button.
+        Assert.False(new HistoryRowViewModel(Removed("Vendor.Foo")).CanReinstall);
+    }
+
+    [Fact]
+    public void The_reinstall_command_hands_the_entry_to_the_handler()
+    {
+        HistoryEntry? received = null;
+        var entry = Removed("Vendor.Foo");
+        var row = new HistoryRowViewModel(entry, onReinstall: e =>
+        {
+            received = e;
+            return Task.CompletedTask;
+        });
+
+        row.ReinstallCommand.Execute(null);
+
+        Assert.Same(entry, received);
+    }
+
     [Fact]
     public void The_copied_note_is_gone_once_the_list_changes()
     {

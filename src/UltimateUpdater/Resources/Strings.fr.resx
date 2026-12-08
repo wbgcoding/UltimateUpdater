@@ -3899,4 +3899,31 @@ Continuer avec les droits administrateur ?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Grouper le tableau</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Réinstaller</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>Installer {0} à nouveau avec winget ? Il est téléchargé à nouveau.</value>
+  </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Le redémarrage ferme tous les programmes ouverts. Enregistrez d'abord votre travail. Vous avez 5 minutes de préavis.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Redémarrer maintenant</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Plus tard</value>
+  </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Relire la liste</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Aller au champ de recherche</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Effacer la recherche, puis fermer la fenêtre</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Cocher toutes les lignes</value>
+  </data>
 </root>

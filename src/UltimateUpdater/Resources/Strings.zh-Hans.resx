@@ -3899,4 +3899,31 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>对表格分组</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>重新安装</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>用 winget 重新安装 {0}？将重新下载。</value>
+  </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>重启会关闭所有已打开的程序。请先保存你的工作。你会有 5 分钟的提前提醒。</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>重新读取列表</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>跳到搜索框</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>先清除搜索，再关闭窗口</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>勾选所有行</value>
+  </data>
 </root>

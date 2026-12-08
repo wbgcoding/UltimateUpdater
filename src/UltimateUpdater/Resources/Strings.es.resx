@@ -3899,4 +3899,31 @@ Esto no se puede deshacer.</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Agrupar la tabla</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Reinstalar</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>¿Instalar {0} de nuevo con winget? Se descarga desde cero.</value>
+  </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Reiniciar cierra todos los programas abiertos. Guarda tu trabajo antes. Tienes 5 minutos de aviso.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Reiniciar ahora</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Volver a leer la lista</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Ir al cuadro de búsqueda</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Borrar la búsqueda y luego cerrar la ventana</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Marcar todas las filas</value>
+  </data>
 </root>

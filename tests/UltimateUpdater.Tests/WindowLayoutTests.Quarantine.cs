@@ -69,6 +69,61 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
+    /// <summary>
+    /// The history row of an uninstalled program with a winget id offers "Reinstall" in the same shared trailing
+    /// button column: visible on that row only, laid out, and clear of the result text beside it. Both themes.
+    /// </summary>
+    [Theory]
+    [InlineData("light")]
+    [InlineData("dark")]
+    public void History_row_of_an_uninstalled_program_shows_the_reinstall_button(string theme)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            ApplyTheme(theme);
+
+            var entries = new List<HistoryEntry>
+            {
+                new()
+                {
+                    Timestamp = DateTimeOffset.Now.AddMinutes(-2),
+                    SourceId = "uninstaller", ItemId = "k1", Name = "Some Program",
+                    Action = "uninstall", Success = true, WingetId = "Vendor.SomeProgram",
+                },
+                new()
+                {
+                    Timestamp = DateTimeOffset.Now.AddMinutes(-3),
+                    SourceId = "uninstaller", ItemId = "k2", Name = "Other Program",
+                    Action = "uninstall", Success = true,
+                },
+            };
+
+            var viewModel = new HistoryViewModel(HistoryWith(entries), onReinstall: _ => Task.CompletedTask);
+            var window = new HistoryWindow(viewModel, new LoggingService());
+            var content = (FrameworkElement)window.Content;
+            result = WpfHarness.RenderWindow(window, $"history-reinstall-{theme}", 820, 520);
+
+            Assert.Equal(1, viewModel.Entries.Count(row => row.CanReinstall));
+
+            var buttons = FindAllByName<Button>(content, "HistoryReinstallButton");
+            Assert.Equal(2, buttons.Count);
+            var visible = Assert.Single(buttons, button => button.Visibility == Visibility.Visible);
+            Assert.True(visible.ActualWidth > 0 && visible.ActualHeight > 0, "the reinstall button was not laid out");
+
+            var row = NamedAncestor<Grid>(visible, "HistoryRow");
+            Assert.NotNull(row);
+            var resultText = FindByName<FrameworkElement>(row!, "HistoryResultText");
+            Assert.NotNull(resultText);
+            var buttonLeft = visible.TransformToAncestor(row!).Transform(new Point(0, 0)).X;
+            var textRight = resultText!.TransformToAncestor(row!).Transform(new Point(resultText.ActualWidth, 0)).X;
+            Assert.True(textRight <= buttonLeft + 0.5, $"the result text ({textRight}) overlaps the reinstall button ({buttonLeft})");
+        });
+
+        AssertRendered(result);
+    }
+
     /// <summary>The progress window's note that removed leftovers can be restored, laid out in both languages.</summary>
     [Theory]
     [InlineData("de")]
