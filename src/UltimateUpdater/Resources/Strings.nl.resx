@@ -3701,4 +3701,79 @@ Doorgaan met beheerdersrechten?</value>
   <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
     <value>{0} bijgewerkt</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>Updates klaar</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>{0} updates gevonden die passen bij je instellingen voor automatische updates.</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>1 update gevonden die past bij je instellingen voor automatische updates.</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>Nu installeren</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>Niet nu</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>App openen</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>Opruiming klaar</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>Profiel {0} zou ongeveer {1} vrijmaken.</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>Opruimtaak klaar</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>Taak {0} is aan de beurt.</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>Nu opruimen</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>Nu uitvoeren</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>Vereist beheerdersrechten</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>Sluit vanzelf over {0} minuten.</value>
+  </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} is automatisch bijgewerkt.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} programma's zijn automatisch bijgewerkt.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} overgeslagen omdat ze actief zijn. Klik om ze te bekijken.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} updates zijn mislukt. Klik voor details.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Automatisch bijwerken</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Nooit automatisch bijwerken</value>
+  </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Sommige stappen vereisen beheerdersrechten</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} stappen zijn overgeslagen omdat ze beheerdersrechten nodig hebben. Windows vraagt één keer, daarna worden ze direct uitgevoerd.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 stap is overgeslagen omdat die beheerdersrechten nodig heeft. Windows vraagt één keer, daarna wordt de stap direct uitgevoerd.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Nu beheerdersrechten geven</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Negeren</value>
+  </data>
 </root>

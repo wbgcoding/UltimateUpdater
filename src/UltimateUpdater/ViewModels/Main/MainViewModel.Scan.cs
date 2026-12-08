@@ -205,11 +205,18 @@ public partial class MainViewModel
     public event Action? ScanCompleted;
 
     /// <summary>Interval-driven scan: the same work, but it notifies instead of demanding attention. Returns false when it stepped aside without scanning, so the scheduler keeps it due.</summary>
-    public async Task<bool> RunScheduledScanAsync()
+    public async Task<bool> RunScheduledScanAsync() => await RunBackgroundScanAsync(announce: true) is not null;
+
+    /// <summary>
+    /// The scan of a scheduled run. Returns null when it stepped aside without scanning, true when the scan ran to its clean
+    /// end and false when it ran but is not to be trusted (cancelled or superseded). <paramref name="announce"/> raises the
+    /// "updates found" balloon; the automatic update job passes false and speaks for itself.
+    /// </summary>
+    internal async Task<bool?> RunBackgroundScanAsync(bool announce)
     {
         // ScanAsync ignores a request while a scan runs, which would count as scanned to the scheduler; stepping aside keeps it due. The same while an install runs.
         if (IsScanning || IsInstalling)
-            return false;
+            return null;
 
         // Everything the scan starts by itself runs below normal priority in efficiency mode; a scan the user clicks does not.
         using var background = BackgroundScope.Enter();
@@ -218,7 +225,8 @@ public partial class MainViewModel
         await ScanAsync();
 
         // Only a scan that ran to its clean end speaks for the machine: a cancelled or superseded one leaves stale or partial rows.
-        if (_scanCompletedCleanly && _scanGeneration == generationBefore + 1)
+        var clean = _scanCompletedCleanly && _scanGeneration == generationBefore + 1;
+        if (clean && announce)
         {
             // Only what can really be installed, like the headline: Tier C rows (Store, launchers) exist whenever the client is present and would make the balloon announce updates every interval.
             // A version still held back is not announced either; it stays in the table.
@@ -230,7 +238,7 @@ public partial class MainViewModel
 
         // Same cadence as the update scan, so a machine left running still learns about a new app version.
         await CheckForSelfUpdatePeriodicAsync(CancellationToken.None);
-        return true;
+        return clean;
     }
 
     // Scanning during an install is allowed (a scan reconciles, and RemoveStaleRows skips Queued and Running), so the command has no CanExecute. AllowConcurrentExecutions because an async command disables itself while its Task runs, and this one returns only after every provider unwound: the Scan button would stay grey after a slow stop. The button is disabled by its binding while scanning, but F5 and the tray entry run the command regardless, so a request during IsScanning is ignored: only Stop ends a scan. Any remaining overlap is serialised by the scan gate.

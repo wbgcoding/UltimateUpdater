@@ -3701,4 +3701,79 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
     <value>{0} güncellendi</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>Güncellemeler hazır</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>Otomatik güncelleme ayarlarına uyan {0} güncelleme bulundu.</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>Otomatik güncelleme ayarlarına uyan 1 güncelleme bulundu.</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>Şimdi yükle</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>Şimdi değil</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>Uygulamayı aç</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>Temizlik hazır</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>{0} profili yaklaşık {1} yer açar.</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>Temizlik görevi hazır</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>{0} görevinin zamanı geldi.</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>Şimdi temizle</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>Şimdi çalıştır</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>Yönetici hakları gerekir</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>{0} dakika içinde kendiliğinden kapanır.</value>
+  </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} otomatik olarak güncellendi.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} program otomatik olarak güncellendi.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} çalıştığı için atlandı. Görmek için tıkla.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} güncelleme başarısız oldu. Ayrıntılar için tıkla.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Otomatik olarak güncelle</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Asla otomatik güncelleme</value>
+  </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Bazı adımlar yönetici hakları gerektiriyor</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} adım yönetici hakları gerektirdiği için atlandı. Windows bir kez sorar, ardından hemen çalışırlar.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 adım yönetici hakları gerektirdiği için atlandı. Windows bir kez sorar, ardından hemen çalışır.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Yönetici haklarını şimdi ver</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Yoksay</value>
+  </data>
 </root>

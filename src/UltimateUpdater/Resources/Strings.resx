@@ -3701,4 +3701,79 @@ Continue with admin rights?</value>
   <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
     <value>{0} updated</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>Updates ready</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>Found {0} updates that match your automatic update settings.</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>Found 1 update that matches your automatic update settings.</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>Install now</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>Open app</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>Cleanup ready</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>Profile {0} would free about {1}.</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>Cleanup task ready</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>Task {0} is due.</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>Clean up now</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>Run now</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>Needs admin rights</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>Closes by itself in {0} minutes.</value>
+  </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} was updated automatically.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} programs were updated automatically.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} skipped because they are running. Click to see them.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} updates failed. Click for details.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Update automatically</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Never update automatically</value>
+  </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Some steps need admin rights</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} steps were skipped because they need admin rights. Windows asks once, then they run right away.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 step was skipped because it needs admin rights. Windows asks once, then it runs right away.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Give admin rights now</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
 </root>

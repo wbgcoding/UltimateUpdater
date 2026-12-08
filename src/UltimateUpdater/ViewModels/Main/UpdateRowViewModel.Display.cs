@@ -473,6 +473,7 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(IgnoreSimpleHeader));
         OnPropertyChanged(nameof(IgnoreAllHeader));
         RefreshAlwaysSelectText();
+        RefreshAutoUpdateText();
         RefreshWhatRunsText();
         OnPropertyChanged(nameof(CopyMenuHeader));
         OnPropertyChanged(nameof(CopyNameHeader));

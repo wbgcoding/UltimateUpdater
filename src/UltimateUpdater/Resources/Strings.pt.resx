@@ -3701,4 +3701,79 @@ Continuar com direitos de administrador?</value>
   <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
     <value>{0} atualizadas</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>Atualizações prontas</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>Foram encontradas {0} atualizações que correspondem às suas configurações de atualização automática.</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>Foi encontrada 1 atualização que corresponde às suas configurações de atualização automática.</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>Instalar agora</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>Agora não</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>Abrir app</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>Limpeza pronta</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>O perfil {0} libertaria cerca de {1}.</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>Tarefa de limpeza pronta</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>A tarefa {0} está agendada.</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>Limpar agora</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>Executar agora</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>Requer direitos de administrador</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>Fecha sozinha em {0} minutos.</value>
+  </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} foi atualizado automaticamente.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} programas foram atualizados automaticamente.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} ignorados porque estão em execução. Clica para os ver.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} atualizações falharam. Clica para ver os detalhes.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Atualizar automaticamente</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Nunca atualizar automaticamente</value>
+  </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Alguns passos precisam de direitos de administrador</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} passos foram ignorados porque precisam de direitos de administrador. O Windows pergunta uma vez e eles são executados logo a seguir.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 passo foi ignorado porque precisa de direitos de administrador. O Windows pergunta uma vez e ele é executado logo a seguir.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Dar direitos de administrador agora</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Dispensar</value>
+  </data>
 </root>

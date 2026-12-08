@@ -31,6 +31,9 @@ public sealed class TrayIconService : IDisposable
 
     public event Action? OpenRequested;
 
+    /// <summary>Raised when the user clicks a balloon, just before <see cref="OpenRequested"/>: a balloon that points at certain rows selects them first.</summary>
+    public event Action? BalloonClicked;
+
     public event Action? ScanRequested;
 
     public event Action? CleanupRequested;
@@ -77,7 +80,11 @@ public sealed class TrayIconService : IDisposable
         };
 
         // A single left click opens the window (see HandleMouseUp), so there is no double-click handler.
-        _notifyIcon.BalloonTipClicked += (_, _) => OpenRequested?.Invoke();
+        _notifyIcon.BalloonTipClicked += (_, _) =>
+        {
+            BalloonClicked?.Invoke();
+            OpenRequested?.Invoke();
+        };
         _notifyIcon.MouseUp += OnNotifyIconMouseUp;
     }
 

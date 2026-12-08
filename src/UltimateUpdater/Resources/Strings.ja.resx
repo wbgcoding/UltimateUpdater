@@ -3701,4 +3701,79 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="NotifyRunFinishedBodyOk" xml:space="preserve">
     <value>{0} 件を更新しました</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>更新の準備ができました</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>自動更新の設定に一致する更新が {0} 件見つかりました。</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>自動更新の設定に一致する更新が 1 件見つかりました。</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>今すぐインストール</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>アプリを開く</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>クリーンアップの準備ができました</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>プロファイル {0} で約 {1} を解放できます。</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>クリーンアップタスクの準備ができました</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>タスク {0} の実行時刻です。</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>今すぐクリーンアップ</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>今すぐ実行</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>管理者権限が必要</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>{0} 分後に自動的に閉じます。</value>
+  </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} を自動的に更新しました。</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} 個のプログラムを自動的に更新しました。</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} 件は実行中のためスキップしました。クリックして確認できます。</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} 件の更新に失敗しました。クリックして詳細を表示します。</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>自動的に更新する</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>自動的に更新しない</value>
+  </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>一部の手順には管理者権限が必要です</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>管理者権限が必要なため、{0} 件の手順をスキップしました。Windows が一度確認し、その後すぐに実行されます。</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>管理者権限が必要なため、1 件の手順をスキップしました。Windows が一度確認し、その後すぐに実行されます。</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>今すぐ管理者権限を与える</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
 </root>
