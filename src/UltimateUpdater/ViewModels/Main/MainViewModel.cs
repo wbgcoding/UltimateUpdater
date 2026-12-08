@@ -103,6 +103,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
     {
         _clock = timeProvider ?? TimeProvider.System;
         _elevated = elevated;
+        WireElevationPrompt();
         _wingetBootstrap = wingetBootstrap;
         _canShowWingetOffer = canShowWingetOffer
             ?? (() => !App.IsUnattended && Application.Current?.MainWindow?.IsVisible == true);

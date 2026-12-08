@@ -3899,4 +3899,31 @@ Continuați cu drepturi de administrator?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Grupează tabelul</value>
   </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>Windows cere drepturi de administrator pentru:</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>{0} instalări</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>1 instalare</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>{0} dezinstalări</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>1 dezinstalare</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>{0} sarcini de curățare</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>1 sarcină de curățare</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>{0} modificări de pornire automată</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>1 modificare de pornire automată</value>
+  </data>
 </root>

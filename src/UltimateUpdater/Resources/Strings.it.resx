@@ -3899,4 +3899,31 @@ Continuare con privilegi di amministratore?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Raggruppa la tabella</value>
   </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>Windows chiede i diritti di amministratore per:</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>{0} installazioni</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>1 installazione</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>{0} disinstallazioni</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>1 disinstallazione</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>{0} operazioni di pulizia</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>1 operazione di pulizia</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>{0} modifiche all'avvio automatico</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>1 modifica all'avvio automatico</value>
+  </data>
 </root>

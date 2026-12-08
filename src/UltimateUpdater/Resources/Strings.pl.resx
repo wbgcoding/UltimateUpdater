@@ -3899,4 +3899,31 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Grupuj tabelę</value>
   </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>System Windows prosi o uprawnienia administratora dla:</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>instalacje: {0}</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>1 instalacja</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>dezinstalacje: {0}</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>1 dezinstalacja</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>zadania czyszczenia: {0}</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>1 zadanie czyszczenia</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>zmiany autostartu: {0}</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>1 zmiana autostartu</value>
+  </data>
 </root>

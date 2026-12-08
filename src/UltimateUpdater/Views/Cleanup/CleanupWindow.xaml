@@ -419,6 +419,11 @@
                                Margin="0,6,0,0"
                                Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                    <!-- What the Windows admin prompt is for, only while that prompt is up. -->
+                    <TextBlock x:Name="CleanupElevationPromptLine" Text="{Binding ElevationPromptText, Mode=OneWay}" FontSize="11"
+                               HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="236" Margin="0,6,0,0"
+                               Visibility="{Binding HasElevationPromptText, Converter={StaticResource BoolToVisibility}}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
 
                 <!-- Centre while cleaning: a hard disk (a real drive body, platter ring and actuator arm) with a

@@ -65,6 +65,16 @@ public interface IUninstallerBackend
     /// <summary>Writes the history line of an entry the run removed.</summary>
     void RecordRemoved(InstalledProgramEntry entry);
 
+    /// <summary>
+    /// Raised with the line that says what the Windows admin prompt is for while it is up, and with an empty text once it
+    /// is answered. May come from any thread. The default never raises it.
+    /// </summary>
+    event Action<string>? ElevationPromptChanged
+    {
+        add { }
+        remove { }
+    }
+
     /// <summary>The icon of an entry (its app's, its Store logo), or null when it has none and the row shows its kind's symbol. Reads files: never called on the UI thread.</summary>
     System.Windows.Media.Imaging.BitmapSource? ResolveIcon(InstalledProgramEntry entry) => null;
 }
@@ -83,6 +93,37 @@ public sealed class UninstallerBackend(
         logging, elevated, settings is { } current ? () => current.Current.RegistryCleanup : null);
 
     private readonly UninstallRestorePointService _restorePoint = new(logging, elevated);
+
+    private Action<string>? _elevationPromptChanged;
+
+    /// <summary>The host's prompt events are hooked only while a window listens, so a closed window leaves nothing on the shared helper.</summary>
+    public event Action<string>? ElevationPromptChanged
+    {
+        add
+        {
+            if (_elevationPromptChanged is null && elevated is not null)
+            {
+                elevated.BeforePrompt += OnPromptShown;
+                elevated.PromptEnded += OnPromptEnded;
+            }
+
+            _elevationPromptChanged += value;
+        }
+        remove
+        {
+            _elevationPromptChanged -= value;
+            if (_elevationPromptChanged is null && elevated is not null)
+            {
+                elevated.BeforePrompt -= OnPromptShown;
+                elevated.PromptEnded -= OnPromptEnded;
+            }
+        }
+    }
+
+    private void OnPromptShown(ElevationSummary summary) =>
+        _elevationPromptChanged?.Invoke(summary.LineText(UltimateUpdater.Resources.Strings.Get));
+
+    private void OnPromptEnded() => _elevationPromptChanged?.Invoke(string.Empty);
 
     public UninstallBackupMode BackupMode => settings?.Current.Install.UninstallBackup ?? UninstallBackupMode.Automatic;
 

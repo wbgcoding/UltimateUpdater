@@ -3899,4 +3899,31 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Tabelle gruppieren</value>
   </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>Windows fragt nach Admin-Rechten für:</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>{0} Installationen</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>1 Installation</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>{0} Deinstallationen</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>1 Deinstallation</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>{0} Bereinigungen</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>1 Bereinigung</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>{0} Autostart-Änderungen</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>1 Autostart-Änderung</value>
+  </data>
 </root>

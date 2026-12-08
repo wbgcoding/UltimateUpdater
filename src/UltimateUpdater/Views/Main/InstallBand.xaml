@@ -30,6 +30,10 @@
                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                        Margin="0,0,0,4"
                        Visibility="{Binding IsSecondAttemptActive, Converter={StaticResource BoolToVisibility}}"/>
+            <!-- What the Windows admin prompt is for, only while that prompt is up. -->
+            <TextBlock x:Name="ElevationPromptLine" Text="{Binding ElevationPromptText, Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,4"
+                       Visibility="{Binding HasElevationPromptText, Converter={StaticResource BoolToVisibility}}"/>
             <!-- "When done": what the PC does once the run ended without a failure. Resets after every run. -->
             <StackPanel x:Name="AfterRunRow" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,4">
                 <TextBlock Text="{Binding Loc[AfterRunLabel]}" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"

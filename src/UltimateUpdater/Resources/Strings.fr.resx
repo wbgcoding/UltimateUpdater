@@ -3899,4 +3899,31 @@ Continuer avec les droits administrateur ?</value>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Grouper le tableau</value>
   </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>Windows demande les droits administrateur pour :</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>{0} installations</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>1 installation</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>{0} désinstallations</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>1 désinstallation</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>{0} tâches de nettoyage</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>1 tâche de nettoyage</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>{0} modifications de démarrage automatique</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>1 modification de démarrage automatique</value>
+  </data>
 </root>

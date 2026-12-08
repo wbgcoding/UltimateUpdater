@@ -612,6 +612,11 @@
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                        Visibility="{Binding HasRestorePointText, Converter={StaticResource BoolToVisibility}}"/>
 
+            <!-- What the Windows admin prompt is for, only while that prompt is up. -->
+            <TextBlock x:Name="ElevationPromptLine" Text="{Binding ElevationPromptText, Mode=OneWay}" FontSize="12" Margin="24,6,24,0"
+                       TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       Visibility="{Binding HasElevationPromptText, Converter={StaticResource BoolToVisibility}}"/>
+
             <!-- The run's one-line summary, from the end of a run on. -->
             <TextBlock x:Name="SummaryLine" Text="{Binding SummaryText}" FontSize="13" FontWeight="SemiBold" Margin="24,12,24,0"
                        TextTrimming="CharacterEllipsis" ToolTip="{Binding SummaryText}"

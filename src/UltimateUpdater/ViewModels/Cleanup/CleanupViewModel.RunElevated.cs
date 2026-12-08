@@ -187,7 +187,8 @@ public partial class CleanupViewModel
         exclusive: command is not ("scan" or "analyze"),
         handle,
         // An unattended run never raises UAC on its own: only the policy PromptAllowed may start the helper.
-        allowStart && AllowHelperStart);
+        allowStart && AllowHelperStart,
+        summary: new ElevationSummary(0, 0, targets.Count, 0));
     }
 
     /// <summary>Whether this run as a whole warrants a restore point, checked once before any lane starts against the 24-hour throttle shared with the install page's toggle.</summary>

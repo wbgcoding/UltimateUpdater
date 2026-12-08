@@ -62,7 +62,8 @@ public sealed class ElevatedUninstallExecutor(ElevatedHost host, LoggingService 
             return true;
         }
 
-        var ok = await host.RunAsync("uninstall-program", job, OnLine, cancellationToken, stopWhenIdle: stopWhenIdle);
+        var ok = await host.RunAsync("uninstall-program", job, OnLine, cancellationToken, stopWhenIdle: stopWhenIdle,
+            summary: new ElevationSummary(0, 1, 0, 0));
         if (cancellationToken.IsCancellationRequested)
             return new UninstallExecutionResult(result?.ExitCode, result?.Detail, Cancelled: true);
 

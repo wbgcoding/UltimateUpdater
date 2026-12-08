@@ -258,6 +258,16 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     private static readonly TimeSpan ServiceWorkerConnectWait = TimeSpan.FromSeconds(35);
 
     /// <summary>
+    /// Raised right before the consent prompt, only when no worker runs yet and the caller passed an
+    /// <see cref="ElevationSummary"/>: the window shows what the prompt is for while it is up. Same threading
+    /// rule as <see cref="StateChanged"/>.
+    /// </summary>
+    public event Action<ElevationSummary>? BeforePrompt;
+
+    /// <summary>Raised when the consent prompt has been answered or the start failed, so the line from <see cref="BeforePrompt"/> goes away.</summary>
+    public event Action? PromptEnded;
+
+    /// <summary>
     /// Raised whenever <see cref="IsRunning"/> flips, on whatever thread noticed it (the pump's reader thread
     /// for a drop, the caller's thread for a start). A listener that touches a bound property must marshal to
     /// its own dispatcher.
@@ -315,7 +325,12 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// Ask again even though the user declined earlier. Only for a deliberate, user-initiated action that
     /// needs admin; otherwise one accidental "no" would degrade the rest of the session with no way back.
     /// </param>
-    public async Task<bool> EnsureStartedAsync(CancellationToken cancellationToken, bool force = false)
+    /// <param name="summary">
+    /// What the prompt is for (counts per job kind). Passed on to <see cref="BeforePrompt"/> only when this call
+    /// really raises the prompt; null means no line is shown.
+    /// </param>
+    public async Task<bool> EnsureStartedAsync(
+        CancellationToken cancellationToken, bool force = false, ElevationSummary? summary = null)
     {
         if (EnsureStartedOverrideForTest is { } testOverride)
             return await testOverride(cancellationToken);
@@ -337,7 +352,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
                 return false;
 
             WasDeclined = false;
-            return await StartAsync(cancellationToken);
+            return await StartAsync(cancellationToken, summary);
         }
         finally
         {
@@ -345,7 +360,23 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         }
     }
 
-    private async Task<bool> StartAsync(CancellationToken cancellationToken)
+    /// <summary>A listener that throws must not break the start of the worker.</summary>
+    private void RaisePromptEvent(Action raise)
+    {
+        try
+        {
+            raise();
+        }
+        catch (Exception ex)
+        {
+            logging.Error("An elevation prompt listener failed", ex);
+        }
+    }
+
+    /// <summary>Test-only seam: replaces the call that raises the consent prompt (null = declined). Tests never start an elevated process.</summary>
+    internal Func<string, System.Diagnostics.Process?>? StartWorkerForTest { get; set; }
+
+    private async Task<bool> StartAsync(CancellationToken cancellationToken, ElevationSummary? summary)
     {
         // A previous helper may have died (the machine slept, the process was killed). Overwriting its pipe,
         // streams and Process object without releasing them leaks a handle set per restart.
@@ -379,10 +410,17 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
             else
             {
                 // Off the UI thread: Process.Start with Verb=runas blocks until the prompt is answered.
+                // The line naming what the prompt is for goes up before it and comes down once it is answered.
+                var announced = summary is { IsEmpty: false };
+                if (announced)
+                    RaisePromptEvent(() => BeforePrompt?.Invoke(summary!));
+
                 try
                 {
                     worker = await Task.Run(
-                        () => ElevationService.StartWorker(ElevationService.WorkerArgument, pipeName, logging),
+                        () => StartWorkerForTest is { } testStart
+                            ? testStart(pipeName)
+                            : ElevationService.StartWorker(ElevationService.WorkerArgument, pipeName, logging),
                         cancellationToken);
                 }
                 catch (System.ComponentModel.Win32Exception)
@@ -391,6 +429,11 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
                     // StartWorker. The contract is "false when the worker could not be started"; a throw would end a whole
                     // install batch through its generic catch.
                     return false;
+                }
+                finally
+                {
+                    if (announced)
+                        RaisePromptEvent(() => PromptEnded?.Invoke());
                 }
 
                 if (worker is null)
@@ -546,10 +589,11 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// True for a run the app started by itself: the worker starts the job's child processes below normal
     /// priority in efficiency mode. It only ever lowers priority.
     /// </param>
+    /// <param name="summary">What the consent prompt is for, handed to the start when this call has to raise it.</param>
     public async Task<bool> RunAsync(
         string kind, object payload, Func<string, bool> onLine, CancellationToken cancellationToken,
         bool exclusive = true, ElevatedJobHandle? handle = null, bool allowStart = true,
-        CancellationToken stopWhenIdle = default, bool background = false)
+        CancellationToken stopWhenIdle = default, bool background = false, ElevationSummary? summary = null)
     {
         // A job that may not start the helper never enters the start sequence: if the helper ended right after
         // the check, that sequence would launch it and raise the prompt this flag prevents. A drop after the
@@ -559,7 +603,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
             if (!IsRunning)
                 return false;
         }
-        else if (!await EnsureStartedAsync(cancellationToken))
+        else if (!await EnsureStartedAsync(cancellationToken, summary: summary))
         {
             return false;
         }

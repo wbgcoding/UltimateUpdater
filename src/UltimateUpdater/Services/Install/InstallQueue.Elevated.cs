@@ -84,7 +84,8 @@ public sealed partial class InstallQueue
         bool started;
         try
         {
-            started = await _elevated.EnsureStartedAsync(cancellationToken);
+            started = await _elevated.EnsureStartedAsync(
+                cancellationToken, summary: ElevationSummary.ForInstallBatch(items.Count, action));
         }
         catch
         {
@@ -133,7 +134,8 @@ public sealed partial class InstallQueue
         {
             await _elevated.RunAsync(
                 "install", job, line => HandleWorkerLine(line, items, action, reported, userScopeRetries, run, isRetryRound),
-                cancellationToken, handle: jobHandle, background: BackgroundScope.IsActive);
+                cancellationToken, handle: jobHandle, background: BackgroundScope.IsActive,
+                summary: ElevationSummary.ForInstallBatch(items.Count, action));
         }
         finally
         {
