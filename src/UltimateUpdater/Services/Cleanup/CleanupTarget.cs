@@ -143,6 +143,13 @@ public sealed record CleanupTarget(
     public bool DriverInstallerFolders { get; init; }
 
     /// <summary>
+    /// Set only on a <see cref="CleanupKind.BrowserData"/> target: which installed browser and which data kind
+    /// it cleans. Found on the own machine when the catalogue is built, never read from the pipe; the row is
+    /// unelevated, so the elevated worker never resolves it.
+    /// </summary>
+    public BrowserDataSpec? Browser { get; init; }
+
+    /// <summary>
     /// The Disk Cleanup handlers a <see cref="CleanupKind.DiskCleanup"/> target runs. Only two shapes are ever
     /// honoured, both fixed in the catalogue (never read from the pipe): the allow-list
     /// (<c>CleanupService.SafeVolumeCaches</c>, profile 4711) or exactly <see cref="PreviousInstallationsHandler"/>

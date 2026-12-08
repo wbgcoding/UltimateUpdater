@@ -66,4 +66,11 @@ public enum CleanupKind
     /// never a direct delete of its install folder.
     /// </summary>
     OldPythonVersions,
+
+    /// <summary>
+    /// One kind of data (cache, history, cookies, ...) of one installed browser, across its profiles; see
+    /// <see cref="BrowserDataSafety"/>. Unelevated only, never while the browser runs, and only the exact files
+    /// the allow-list names: passwords, bookmarks, extensions and settings are never touched.
+    /// </summary>
+    BrowserData,
 }

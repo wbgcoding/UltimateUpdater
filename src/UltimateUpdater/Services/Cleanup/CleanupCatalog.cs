@@ -150,8 +150,8 @@ public static class CleanupCatalog
             },
 
             // Shader caches. Every one of these is rebuilt by the driver on demand; the only cost of
-            // emptying them is a slightly longer first launch of whatever used them. Nothing here is
-            // browser data: that is deliberately absent from this whole catalogue.
+            // emptying them is a slightly longer first launch of whatever used them. Nothing here belongs to a
+            // browser: those rows are built separately, per installed browser, and never by a folder name.
             new CleanupTarget("shader-cache", "CleanupShaderCache", "CleanupShaderCacheDesc",
                 CleanupKind.Directories, DefaultEnabled: true,
                 RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupShaderCacheConsequence")
