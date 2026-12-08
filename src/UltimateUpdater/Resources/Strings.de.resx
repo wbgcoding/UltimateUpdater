@@ -3791,4 +3791,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} Dateien, {1}</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Erneut installieren</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>{0} erneut mit winget installieren? Es wird frisch heruntergeladen.</value>
+  </data>
 </root>

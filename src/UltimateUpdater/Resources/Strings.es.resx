@@ -3791,4 +3791,10 @@ Esto no se puede deshacer.</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} archivos, {1}</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Reinstalar</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>¿Instalar {0} de nuevo con winget? Se descarga desde cero.</value>
+  </data>
 </root>

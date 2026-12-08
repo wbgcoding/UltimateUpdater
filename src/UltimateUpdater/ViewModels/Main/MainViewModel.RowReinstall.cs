@@ -63,24 +63,8 @@ public partial class MainViewModel
 
     private async Task ReinstallHeldRowAsync(UpdateRowViewModel row, IFreshInstallSource source)
     {
-        _logging.Info($"Reinstall of '{row.Item.Id}': checking that the new version can be fetched.");
-        bool fetchable;
-        try
-        {
-            fetchable = await source.CanFetchAsync(row.Item, CancellationToken.None);
-        }
-        catch (Exception ex) when (ex is not OutOfMemoryException)
-        {
-            _logging.Warn($"Reinstall of '{row.Item.Id}': the lookup failed: {ex.Message}");
-            fetchable = false;
-        }
-
-        if (!fetchable)
-        {
-            _logging.Warn($"Reinstall of '{row.Item.Id}': the new version cannot be fetched; nothing was changed.");
-            Dialogs.Warn(Loc["ReinstallUnavailable"]);
+        if (!await CanFetchFreshAsync(row.Item, source))
             return;
-        }
 
         var confirmed = ReinstallConfirmOverride?.Invoke() ?? Dialogs.Confirm(
             string.Format(Loc["ReinstallConfirmTitle"], row.Name),
@@ -126,6 +110,80 @@ public partial class MainViewModel
 
         row.PendingFreshInstall = true;
         await RunFreshInstallAsync(row);
+    }
+
+    /// <summary>The first step of every fresh install: the source must be able to fetch the package right now (<see cref="IFreshInstallSource.CanFetchAsync"/>). A lookup that says no or fails tells the user once and ends the flow with nothing changed.</summary>
+    private async Task<bool> CanFetchFreshAsync(UpdateItem item, IFreshInstallSource source)
+    {
+        _logging.Info($"Reinstall of '{item.Id}': checking that the new version can be fetched.");
+        bool fetchable;
+        try
+        {
+            fetchable = await source.CanFetchAsync(item, CancellationToken.None);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            _logging.Warn($"Reinstall of '{item.Id}': the lookup failed: {ex.Message}");
+            fetchable = false;
+        }
+
+        if (!fetchable)
+        {
+            _logging.Warn($"Reinstall of '{item.Id}': the new version cannot be fetched; nothing was changed.");
+            Dialogs.Warn(Loc["ReinstallUnavailable"]);
+        }
+
+        return fetchable;
+    }
+
+    /// <summary>"Reinstall" on a history entry of an uninstalled program: the removal already happened, so this is the install half of the reinstall order only. The same steps in the same order as <see cref="ReinstallHeldRowAsync"/>: lookup (<see cref="CanFetchFreshAsync"/>), ONE confirmation, then <see cref="InstallAction.FreshInstall"/> through <see cref="RunFreshInstallAsync"/> (the shared guard and elevation routing; no scope is named, there is nothing left to read it from). Refused unattended; the program's winget id is re-validated here, whatever the history file holds.</summary>
+    internal async Task ReinstallFromHistoryAsync(HistoryEntry entry)
+    {
+        if (App.IsUnattended || entry is not { Action: "uninstall", Success: true }
+            || HistoryEntry.SafeWingetId(entry.WingetId) is not { } wingetId)
+            return;
+
+        var item = new UpdateItem { Id = wingetId, SourceId = "winget", Name = entry.Name, Category = UpdateCategory.Software };
+        if (SourceFor(item) is not IFreshInstallSource source)
+            return;
+
+        // A reuse of a live row for the same package, never a second row with the same key racing it for status reports (INVARIANTS "Install status is keyed by source AND item id").
+        var existing = FindRow(item.SourceId, item.Id);
+        var key = PackageKey(item);
+        if (_reinstallingKeys.Contains(key) || (existing is not null && UninstallBlockedForRow(existing)))
+        {
+            Dialogs.Warn(Loc["ReinstallBlockedByActivity"]);
+            return;
+        }
+
+        // Held from before the first await, like ReinstallRowAsync: the lookup and the confirm dialog both pump messages.
+        _reinstallingKeys.Add(key);
+        try
+        {
+            if (!await CanFetchFreshAsync(item, source))
+                return;
+
+            var confirmed = ReinstallConfirmOverride?.Invoke() ?? Dialogs.Confirm(
+                Loc["HistoryReinstall"],
+                string.Format(Loc["HistoryReinstallConfirm"], entry.Name),
+                confirmText: Loc["HistoryReinstall"]);
+            if (!confirmed)
+            {
+                _logging.Info($"Reinstall of '{item.Id}': declined; nothing was changed.");
+                return;
+            }
+
+            if ((existing is not null && RowBusyForUninstall(existing)) || RefusedWhileSelfUpdateApplies("Reinstall"))
+                return;
+
+            // The row exists only once the install really starts, so a declined or failed lookup leaves no ghost entry in the table.
+            var row = existing ?? CreateTransientRow(item.SourceId, item.Id, entry.Name, null);
+            await RunFreshInstallAsync(row);
+        }
+        finally
+        {
+            _reinstallingKeys.Remove(key);
+        }
     }
 
     /// <summary>The reinstall's post-wait gate: the row no longer offers it, or other work took the row.</summary>

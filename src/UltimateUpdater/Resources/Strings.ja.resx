@@ -3791,4 +3791,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} 個のファイル、{1}</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>再インストール</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>winget で {0} をもう一度インストールしますか？新しくダウンロードされます。</value>
+  </data>
 </root>

@@ -166,6 +166,81 @@ public partial class MainViewModelTests
         });
     }
 
+    private static HistoryEntry RemovedFromHistory(string? wingetId = "Example.Widget") => new()
+    {
+        Timestamp = DateTimeOffset.Now, SourceId = "uninstaller", ItemId = "k", Name = "Example Widget",
+        Success = true, Action = "uninstall", WingetId = wingetId,
+    };
+
+    [Fact]
+    public void Reinstall_from_history_checks_availability_then_confirms_then_installs_fresh()
+    {
+        WithAttendedUi(() =>
+        {
+            var (viewModel, source, row, confirms) = CreateReinstall();
+            viewModel.Updates.Remove(row); // the program was uninstalled: no live row for it
+
+            RunPumped(viewModel.ReinstallFromHistoryAsync(RemovedFromHistory()));
+
+            // No removal, no scope read: the program is already gone.
+            Assert.Equal(["fetch", "fresh"], source.Calls);
+            Assert.Equal(1, confirms());
+            Assert.Equal([null], source.FreshScopes);
+            var installed = Assert.Single(viewModel.Updates, r => r.Item.Id == "Example.Widget");
+            Assert.Equal(RowInstallState.Succeeded, installed.InstallState);
+        });
+    }
+
+    [Fact]
+    public void Reinstall_from_history_stops_before_confirming_when_the_package_cannot_be_fetched()
+    {
+        WithAttendedUi(() =>
+        {
+            var (viewModel, source, row, confirms) = CreateReinstall();
+            viewModel.Updates.Remove(row);
+            source.Fetchable = false;
+
+            RunPumped(viewModel.ReinstallFromHistoryAsync(RemovedFromHistory()));
+
+            Assert.Equal(["fetch"], source.Calls);
+            Assert.Equal(0, confirms());
+            Assert.Empty(viewModel.Updates);
+        });
+    }
+
+    [Fact]
+    public void Reinstall_from_history_does_nothing_when_declined_or_without_a_safe_id()
+    {
+        WithAttendedUi(() =>
+        {
+            var (viewModel, source, row, _) = CreateReinstall();
+            viewModel.Updates.Remove(row);
+            viewModel.ReinstallConfirmOverride = () => false;
+
+            RunPumped(viewModel.ReinstallFromHistoryAsync(RemovedFromHistory()));
+            RunPumped(viewModel.ReinstallFromHistoryAsync(RemovedFromHistory("Example.Widget --force")));
+            RunPumped(viewModel.ReinstallFromHistoryAsync(RemovedFromHistory(null)));
+
+            Assert.Equal(["fetch"], source.Calls);
+            Assert.Empty(viewModel.Updates);
+        });
+    }
+
+    [Fact]
+    public void Reinstall_from_history_is_refused_when_the_app_runs_unattended()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (viewModel, source, row, _) = CreateReinstall();
+            viewModel.Updates.Remove(row);
+            App.ForceAttendedForTest = false;
+
+            RunPumped(viewModel.ReinstallFromHistoryAsync(RemovedFromHistory()));
+
+            Assert.Empty(source.Calls);
+        });
+    }
+
     [Fact]
     public void A_lookup_that_fails_stops_the_reinstall_before_anything_is_confirmed_or_removed()
     {

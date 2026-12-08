@@ -11,7 +11,8 @@ namespace UltimateUpdater.ViewModels.History;
 
 public sealed partial class HistoryRowViewModel(
     HistoryEntry entry, bool canDowngrade = false, Action<HistoryEntry>? onDowngrade = null,
-    int unchangedCount = 0, Func<HistoryEntry, Task>? onRestoreLeftovers = null)
+    int unchangedCount = 0, Func<HistoryEntry, Task>? onRestoreLeftovers = null,
+    Func<HistoryEntry, Task>? onReinstall = null)
     : ObservableObject
 {
     public string When => entry.Timestamp.LocalDateTime.ToString("g", CultureInfo.CurrentUICulture);
@@ -116,10 +117,22 @@ public sealed partial class HistoryRowViewModel(
     [RelayCommand(CanExecute = nameof(CanRestoreLeftovers))]
     private Task RestoreLeftovers() => onRestoreLeftovers?.Invoke(entry) ?? Task.CompletedTask;
 
+    /// <summary>A program the uninstaller removed that was installed through winget can be installed again from here: the id was recorded with the entry (<see cref="HistoryEntry.WingetId"/>, only in its safe shape).</summary>
+    public bool CanReinstall => onReinstall is not null
+        && entry is { Action: "uninstall", Success: true }
+        && !string.IsNullOrEmpty(entry.WingetId);
+
+    public string ReinstallHeader => LocalizationService.Instance["HistoryReinstall"];
+
+    /// <summary>Async for the same reason as <see cref="RestoreLeftoversCommand"/>: a second press while the first reinstall asks or runs is refused by the command itself.</summary>
+    [RelayCommand(CanExecute = nameof(CanReinstall))]
+    private Task Reinstall() => onReinstall?.Invoke(entry) ?? Task.CompletedTask;
+
     /// <summary>The result word is read from the resources in code, so a language change has to re-raise it.</summary>
     public void RefreshLocalizedText()
     {
         OnPropertyChanged(nameof(RestoreLeftoversHeader));
+        OnPropertyChanged(nameof(ReinstallHeader));
         OnPropertyChanged(nameof(When));
         OnPropertyChanged(nameof(SizeText));
         OnPropertyChanged(nameof(AutomationName));
@@ -222,8 +235,9 @@ public partial class HistoryViewModel : ObservableObject
         IReadOnlySet<string>? pinningCapableSourceIds = null,
         Action<HistoryEntry>? onDowngrade = null,
         SettingsService? settings = null,
-        Func<HistoryEntry, Task>? onRestoreLeftovers = null)
-        : this(history.Read(), pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers)
+        Func<HistoryEntry, Task>? onRestoreLeftovers = null,
+        Func<HistoryEntry, Task>? onReinstall = null)
+        : this(history.Read(), pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall)
     {
     }
 
@@ -233,10 +247,11 @@ public partial class HistoryViewModel : ObservableObject
         IReadOnlySet<string>? pinningCapableSourceIds = null,
         Action<HistoryEntry>? onDowngrade = null,
         SettingsService? settings = null,
-        Func<HistoryEntry, Task>? onRestoreLeftovers = null)
+        Func<HistoryEntry, Task>? onRestoreLeftovers = null,
+        Func<HistoryEntry, Task>? onReinstall = null)
     {
         var read = await Task.Run(() => history.Read());
-        return new HistoryViewModel(read, pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers);
+        return new HistoryViewModel(read, pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall);
     }
 
     private HistoryViewModel(
@@ -244,7 +259,8 @@ public partial class HistoryViewModel : ObservableObject
         IReadOnlySet<string>? pinningCapableSourceIds,
         Action<HistoryEntry>? onDowngrade,
         SettingsService? settings,
-        Func<HistoryEntry, Task>? onRestoreLeftovers)
+        Func<HistoryEntry, Task>? onRestoreLeftovers,
+        Func<HistoryEntry, Task>? onReinstall)
     {
         _settings = settings;
 
@@ -279,7 +295,7 @@ public partial class HistoryViewModel : ObservableObject
         }
 
         Entries = new ObservableCollection<HistoryRowViewModel>(
-            read.Select((e, i) => new HistoryRowViewModel(e, canDowngradeFlags[i], onDowngrade, unchangedCounts[i], onRestoreLeftovers)));
+            read.Select((e, i) => new HistoryRowViewModel(e, canDowngradeFlags[i], onDowngrade, unchangedCounts[i], onRestoreLeftovers, onReinstall)));
 
         SourceFilters = Entries
             .Select(row => row.SourceId)

@@ -3791,4 +3791,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} dosya, {1}</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Yeniden yükle</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>{0} winget ile yeniden yüklensin mi? Baştan indirilir.</value>
+  </data>
 </root>

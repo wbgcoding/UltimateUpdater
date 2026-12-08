@@ -3791,4 +3791,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} fichiers, {1}</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Réinstaller</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>Installer {0} à nouveau avec winget ? Il est téléchargé à nouveau.</value>
+  </data>
 </root>

@@ -3791,4 +3791,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} fișiere, {1}</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Reinstalează</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>Instalezi din nou {0} cu winget? Se descarcă de la zero.</value>
+  </data>
 </root>

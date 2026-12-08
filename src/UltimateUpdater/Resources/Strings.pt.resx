@@ -3791,4 +3791,10 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} ficheiros, {1}</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Reinstalar</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>Instalar {0} novamente com o winget? Ele é baixado de novo.</value>
+  </data>
 </root>

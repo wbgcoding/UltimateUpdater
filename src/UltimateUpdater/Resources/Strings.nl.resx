@@ -3791,4 +3791,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} bestanden, {1}</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Opnieuw installeren</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>{0} opnieuw installeren met winget? Het wordt opnieuw gedownload.</value>
+  </data>
 </root>

@@ -3791,4 +3791,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>Pliki: {0}, {1}</value>
   </data>
+  <data name="HistoryReinstall" xml:space="preserve">
+    <value>Zainstaluj ponownie</value>
+  </data>
+  <data name="HistoryReinstallConfirm" xml:space="preserve">
+    <value>Zainstalować {0} ponownie przez winget? Zostanie pobrany od nowa.</value>
+  </data>
 </root>
