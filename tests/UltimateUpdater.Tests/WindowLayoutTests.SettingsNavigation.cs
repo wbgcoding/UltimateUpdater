@@ -179,4 +179,34 @@ public partial class WindowLayoutTests
             narrow.Close();
         });
     }
+
+    /// <summary>The reset card is the last card of "Data and logs", right above the next section, and the
+    /// navigation has no "Advanced" entry any more.</summary>
+    [Fact]
+    public void Reset_card_sits_at_the_end_of_data_and_logs()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (window, scroll, nav) = LayOutSettingsWindow(800);
+
+            Assert.DoesNotContain(nav.Items.OfType<ListBoxItem>(), i => (string)i.Tag == "AdvancedHeader");
+
+            var button = (FrameworkElement)window.FindName("ResetEverythingButton")!;
+            DependencyObject? parent = button;
+            while (parent is not null and not Border)
+                parent = LogicalTreeHelper.GetParent(parent);
+            var card = parent as Border;
+            Assert.NotNull(card);
+            var cardsPanel = (Panel)card!.Parent;
+            Assert.Same(card, cardsPanel.Children[cardsPanel.Children.Count - 1]);
+
+            // Below the Data header, above the Notifications header.
+            var content = (UIElement)scroll.Content;
+            double Top(FrameworkElement e) => e.TransformToAncestor(content).Transform(new Point(0, 0)).Y;
+            var dataTop = Top((FrameworkElement)window.FindName("DataHeader")!);
+            var notifyTop = Top((FrameworkElement)window.FindName("NotifyHeader")!);
+            Assert.InRange(Top(card), dataTop, notifyTop);
+            Assert.True(Top(card) + card.ActualHeight <= notifyTop, "the reset card overlaps the next section");
+        });
+    }
 }

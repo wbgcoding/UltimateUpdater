@@ -597,9 +597,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Avisar quando a limpeza estiver atrasada</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Avançado</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Abrir</value>
   </data>
@@ -1359,6 +1356,18 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   </data>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Entradas mais antigas são removidas na próxima vez que o aplicativo for iniciado.</value>
+  </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Manter logs e histórico por</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Diferente por tipo</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Definir separadamente</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>Quantos backups do registro são mantidos fica em Dados e registros.</value>
   </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Mostrar detalhes</value>

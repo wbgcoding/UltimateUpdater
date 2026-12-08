@@ -597,9 +597,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Herinneren wanneer opschonen achterstallig is</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Geavanceerd</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Openen</value>
   </data>
@@ -1359,6 +1356,18 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Oudere items worden verwijderd bij de volgende start van de app.</value>
+  </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Logboeken en geschiedenis bewaren</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Verschilt per soort</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Apart instellen</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>Hoeveel registerback-ups bewaard blijven, staat onder Gegevens en logboeken.</value>
   </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Details tonen</value>

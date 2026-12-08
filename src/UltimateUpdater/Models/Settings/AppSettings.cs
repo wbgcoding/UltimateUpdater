@@ -314,10 +314,10 @@ public sealed class SelfUpdateSettings
 public sealed class SecuritySettings
 {
     /// <summary>
-    /// Hand a downloaded file to the installed antivirus before running it. Off by default: it
-    /// only ever applies to the few files this app fetches on its own, TLS, the publisher signature check
-    /// and, for the self-update artifact, its SHA256SUMS verification already guard all of them, and it
-    /// fails open regardless; no antivirus, or one that cannot answer, never blocks an update.
+    /// Hand a downloaded file to the installed antivirus before running it. On by default (existing
+    /// profiles were switched on once by the schema 3 step): it only ever applies to the few files this
+    /// app fetches on its own, costs a few seconds per installer, and fails open: no antivirus, or one
+    /// that cannot answer, never blocks an update. It can still be switched off.
     /// </summary>
-    public bool ScanDownloads { get; set; } = false;
+    public bool ScanDownloads { get; set; } = true;
 }

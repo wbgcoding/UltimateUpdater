@@ -659,6 +659,8 @@ public sealed partial class SettingsService
             settings.Ui.TutorialDone = true;
             // Someone who already switched the self-update check on has answered the offer.
             settings.SelfUpdate.OfferAnswered |= settings.SelfUpdate.Enabled;
+            // The download virus check became opt-out: nobody can tell an explicit off from the old default.
+            settings.Security.ScanDownloads = true;
         }
 
         AutomationSettingsNormalizer.MigrateLegacyScanFields(settings, apply: settings.SchemaVersion < 3);

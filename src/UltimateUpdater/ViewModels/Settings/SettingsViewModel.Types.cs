@@ -123,11 +123,19 @@ public partial class SettingsViewModel : ObservableObject
         public override string ToString() => Display;
     }
 
-    public sealed class DayOption(int days) : ObservableObject
+    public sealed class DayOption(int days, bool mixed = false) : ObservableObject
     {
+        /// <summary>The value of the display-only "different per kind" entry of the combined retention choice.</summary>
+        public const int MixedDays = -1;
+
         public int Days => days;
 
-        public string Display => string.Format(LocalizationService.Instance["SettingsLogRetentionOption"], days);
+        /// <summary>True for the entry that only says logs and history differ; it is never a value to store.</summary>
+        public bool IsMixed => mixed;
+
+        public string Display => mixed
+            ? LocalizationService.Instance["SettingsKeepForMixed"]
+            : string.Format(LocalizationService.Instance["SettingsLogRetentionOption"], days);
 
         internal void RefreshDisplay() => OnPropertyChanged(nameof(Display));
 

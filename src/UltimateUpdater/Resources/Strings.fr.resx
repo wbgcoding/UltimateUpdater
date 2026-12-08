@@ -597,9 +597,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Me rappeler quand un nettoyage est en retard</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Avancé</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Ouvrir</value>
   </data>
@@ -1359,6 +1356,18 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   </data>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Les entrées plus anciennes sont supprimées au prochain démarrage de l'application.</value>
+  </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Conserver les journaux et l'historique pendant</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Différent selon le type</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Régler séparément</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>Le nombre de sauvegardes du registre conservées se règle sous Données et journaux.</value>
   </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Afficher les détails</value>

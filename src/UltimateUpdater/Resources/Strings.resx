@@ -597,9 +597,6 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Remind me when cleanup is overdue</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Advanced</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Open</value>
   </data>
@@ -1359,6 +1356,18 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Older entries are removed the next time the app starts.</value>
+  </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Keep logs and history for</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Different per kind</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Set separately</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>How many registry backups are kept is under Data and logs.</value>
   </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Show details</value>

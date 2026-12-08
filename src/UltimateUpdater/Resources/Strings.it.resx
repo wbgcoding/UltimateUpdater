@@ -597,9 +597,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>Avvisa quando la pulizia è in ritardo</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>Avanzate</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Apri</value>
   </data>
@@ -1359,6 +1356,18 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   </data>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Le voci meno recenti vengono rimosse al successivo avvio dell'app.</value>
+  </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Conserva registri e cronologia per</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Diverso per tipo</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Imposta separatamente</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>Quante copie di backup del registro conservare si decide in Dati e registri.</value>
   </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Mostra dettagli</value>

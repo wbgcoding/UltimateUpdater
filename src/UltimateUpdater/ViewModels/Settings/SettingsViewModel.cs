@@ -259,6 +259,7 @@ public partial class SettingsViewModel : ObservableObject
         registryBackupRetentionCount = NearestRegistryBackupRetention(current.RegistryCleanup.RetentionCount);
         logRetentionDays = NearestLogRetention(current.Logs.RetentionDays);
         historyRetentionDays = NearestHistoryRetention(current.HistoryRetentionDays);
+        BuildKeepForOptions();
         scanDownloads = current.Security.ScanDownloads;
         Services.Security.MalwareScanner.ScanDownloads = scanDownloads;
         notifyOnFound = current.Notify.OnFound;
@@ -317,9 +318,17 @@ public partial class SettingsViewModel : ObservableObject
 
     partial void OnRegistryBackupRetentionCountChanged(int value) => Apply(s => s.RegistryCleanup.RetentionCount = value);
 
-    partial void OnLogRetentionDaysChanged(int value) => Apply(s => s.Logs.RetentionDays = value);
+    partial void OnLogRetentionDaysChanged(int value)
+    {
+        Apply(s => s.Logs.RetentionDays = value);
+        RefreshKeepFor();
+    }
 
-    partial void OnHistoryRetentionDaysChanged(int value) => Apply(s => s.HistoryRetentionDays = value);
+    partial void OnHistoryRetentionDaysChanged(int value)
+    {
+        Apply(s => s.HistoryRetentionDays = value);
+        RefreshKeepFor();
+    }
 
     /// <summary>The smallest offered value at least what is stored, so the dropdown is never blank and never claims a shorter retention than the one in force: a stored 14 shows as 30, since 7 would promise deleting files that are still kept.</summary>
     internal int NearestLogRetention(int days) =>
@@ -416,6 +425,11 @@ public partial class SettingsViewModel : ObservableObject
 
         foreach (var option in HistoryRetentionOptions)
             option.RefreshDisplay();
+
+        foreach (var option in KeepForOptions)
+            option.RefreshDisplay();
+
+        _keepForMixed.RefreshDisplay();
 
         foreach (var toggle in SourceToggles)
             toggle.RefreshDisplay();

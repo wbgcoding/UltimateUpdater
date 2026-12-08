@@ -597,9 +597,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SettingsCleanupReminder" xml:space="preserve">
     <value>清理逾期时提醒我</value>
   </data>
-  <data name="SettingsAdvancedGroup" xml:space="preserve">
-    <value>高级</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>打开</value>
   </data>
@@ -1359,6 +1356,18 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>较旧的条目会在应用下次启动时被移除。</value>
+  </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>日志和历史记录保留时长</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>因类型而异</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>单独设置</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>要保留多少份注册表备份，请在“数据和日志”中设置。</value>
   </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>显示详情</value>
