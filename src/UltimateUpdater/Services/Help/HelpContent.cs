@@ -1,3 +1,4 @@
+using UltimateUpdater.ViewModels.Uninstall;
 using UltimateUpdater.Views.Behaviors;
 
 namespace UltimateUpdater.Services.Help;
@@ -69,7 +70,7 @@ public static class HelpContent
         new(HelpTopic.Main, "HelpKeysMain", [.. KeyboardShortcuts.All.Select(entry => new KeyboardShortcuts.HelpLine(entry.Gesture, entry.LabelKey))]),
         new(HelpTopic.Main, "HelpKeysTable", [.. KeyboardShortcuts.TableRowKeys]),
         new(HelpTopic.Cleanup, "CleanupTitle", WindowKeys()),
-        new(HelpTopic.Uninstaller, "UninstallerTitle", WindowKeys()),
+        new(HelpTopic.Uninstaller, "UninstallerTitle", [.. UninstallerShortcuts.All.Select(line => new KeyboardShortcuts.HelpLine(line.Keys, line.DescriptionKey))]),
     ];
 
     /// <summary>Esc and F1: what every secondary window answers to.</summary>

@@ -3806,4 +3806,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerRestartLater" xml:space="preserve">
     <value>後で</value>
   </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>一覧を読み込み直す</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>検索ボックスに移動</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>検索をクリアし、次にウィンドウを閉じる</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>すべての行にチェックを入れる</value>
+  </data>
 </root>

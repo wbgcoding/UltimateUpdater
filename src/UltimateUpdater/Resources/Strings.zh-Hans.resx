@@ -3806,4 +3806,16 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerRestartLater" xml:space="preserve">
     <value>稍后</value>
   </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>重新读取列表</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>跳到搜索框</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>先清除搜索，再关闭窗口</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>勾选所有行</value>
+  </data>
 </root>

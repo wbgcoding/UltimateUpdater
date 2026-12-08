@@ -3806,4 +3806,16 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerRestartLater" xml:space="preserve">
     <value>Plus tard</value>
   </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Relire la liste</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Aller au champ de recherche</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Effacer la recherche, puis fermer la fenêtre</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Cocher toutes les lignes</value>
+  </data>
 </root>

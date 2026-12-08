@@ -3806,4 +3806,16 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerRestartLater" xml:space="preserve">
     <value>Później</value>
   </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Odczytaj listę ponownie</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Przejdź do pola wyszukiwania</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Wyczyść wyszukiwanie, potem zamknij okno</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Zaznacz wszystkie wiersze</value>
+  </data>
 </root>

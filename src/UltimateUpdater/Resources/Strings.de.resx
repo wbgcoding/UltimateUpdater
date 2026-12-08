@@ -3806,4 +3806,16 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerRestartLater" xml:space="preserve">
     <value>Später</value>
   </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Liste neu einlesen</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Zum Suchfeld springen</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Suche leeren, dann Fenster schließen</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Alle Zeilen anhaken</value>
+  </data>
 </root>

@@ -3806,4 +3806,16 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerRestartLater" xml:space="preserve">
     <value>Mai târziu</value>
   </data>
+  <data name="UninstallerKeyRefresh" xml:space="preserve">
+    <value>Citește lista din nou</value>
+  </data>
+  <data name="UninstallerKeySearch" xml:space="preserve">
+    <value>Sari la caseta de căutare</value>
+  </data>
+  <data name="UninstallerKeyEsc" xml:space="preserve">
+    <value>Golește căutarea, apoi închide fereastra</value>
+  </data>
+  <data name="UninstallerKeySelectAll" xml:space="preserve">
+    <value>Bifează toate rândurile</value>
+  </data>
 </root>
