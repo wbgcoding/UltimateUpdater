@@ -58,7 +58,7 @@ public sealed partial class UninstallRowViewModel
     private void OpenFolder()
     {
         if (HasFolder)
-            Actions?.Launch(FolderPath);
+            Actions?.LaunchFolder(FolderPath);
     }
 
     [RelayCommand]

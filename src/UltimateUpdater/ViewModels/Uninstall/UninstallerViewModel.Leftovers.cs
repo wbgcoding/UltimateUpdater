@@ -174,7 +174,7 @@ public sealed partial class UninstallerViewModel
                 var key = $"{item.Kind}|{item.Path}";
                 return new UninstallLeftoverItemViewModel(item, item.Preselected && unticked?.Contains(key) != true, OnLeftoverSelectionChanged)
                 {
-                    Opener = RowActions.Launch,
+                    Opener = RowActions.LaunchFolder,
                 };
             });
             LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(group.Entry, items));

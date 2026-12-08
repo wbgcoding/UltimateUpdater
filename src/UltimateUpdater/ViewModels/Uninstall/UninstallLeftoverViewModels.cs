@@ -46,7 +46,7 @@ public sealed partial class UninstallLeftoverItemViewModel(LeftoverItem item, bo
     /// <summary>The open button shows for a folder and a shortcut; a registry key has no place in Explorer.</summary>
     public bool CanOpenInExplorer => Item.Kind != LeftoverKind.RegistryKey && Opener is not null;
 
-    /// <summary>Opens a folder in Explorer (see <see cref="UninstallRowActions.Launch"/>, which refuses anything but a folder path). Set by the window's view model; tests replace it.</summary>
+    /// <summary>Opens a folder in Explorer (see <see cref="UninstallRowActions.LaunchFolder"/>, which re-checks that the path is a folder just before it opens it and refuses a file). Set by the window's view model; tests replace it.</summary>
     internal Action<string>? Opener { get; set; }
 
     /// <summary>

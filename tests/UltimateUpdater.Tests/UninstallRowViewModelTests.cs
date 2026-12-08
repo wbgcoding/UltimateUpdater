@@ -25,6 +25,7 @@ public class UninstallRowViewModelTests
             new UninstallRisk(CleanupRiskLevel.Safe, UninstallRiskReason.Ordinary, true));
         var actions = new UninstallRowActions(new LoggingService(_ => { }));
         actions.Launch = calls.Launched.Add;
+        actions.LaunchFolder = calls.Launched.Add;
         actions.SetClipboardText = calls.Copied.Add;
         return new UninstallRowViewModel(listing) { Actions = actions };
     }

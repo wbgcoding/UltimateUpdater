@@ -11,8 +11,11 @@ namespace UltimateUpdater.ViewModels.Uninstall;
 /// </summary>
 internal sealed class UninstallRowActions(LoggingService logging)
 {
-    /// <summary>Hands a folder path or an allowed URI to <see cref="UriLauncher.LaunchDetached"/>, which refuses anything else.</summary>
+    /// <summary>Hands an allowed URI to <see cref="UriLauncher.LaunchDetached"/>, which refuses anything else.</summary>
     internal Action<string> Launch { get; set; } = target => UriLauncher.LaunchDetached(target, logging);
+
+    /// <summary>Opens a folder in Explorer through <see cref="UriLauncher.LaunchFolderDetached"/>, which refuses a path that is not a folder at that moment.</summary>
+    internal Action<string> LaunchFolder { get; set; } = folder => UriLauncher.LaunchFolderDetached(folder, logging);
 
     internal Action<string> SetClipboardText { get; set; } = System.Windows.Clipboard.SetText;
 

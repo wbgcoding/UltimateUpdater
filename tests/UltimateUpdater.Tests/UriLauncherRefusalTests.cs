@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 
 namespace UltimateUpdater.Tests;
 
@@ -62,6 +64,61 @@ public class UriLauncherRefusalTests
 
         Assert.False(UriLauncher.Launch(missing, new LoggingService(lines.Add)));
         Assert.Contains(lines, l => l.Contains("Refusing to open"));
+    }
+
+    [Fact]
+    public void A_file_path_is_refused_by_the_folder_launch_and_never_started()
+    {
+        var file = Path.Combine(Path.GetTempPath(), "uu-folder-swap-" + Guid.NewGuid().ToString("N") + ".exe");
+        File.WriteAllBytes(file, [0]);
+        try
+        {
+            var lines = new List<string>();
+            var started = new List<ProcessStartInfo>();
+
+            Assert.False(UriLauncher.LaunchFolder(file, new LoggingService(lines.Add), started.Add));
+            Assert.Empty(started);
+            Assert.Contains(lines, l => l.Contains("Refusing to open"));
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
+    [Theory]
+    [InlineData(@"\\server\share\app")]
+    [InlineData("relative\\folder")]
+    [InlineData("")]
+    public void A_network_relative_or_empty_path_is_refused_by_the_folder_launch(string folder)
+    {
+        var started = new List<ProcessStartInfo>();
+
+        Assert.False(UriLauncher.LaunchFolder(folder, new LoggingService(_ => { }), started.Add));
+        Assert.Empty(started);
+    }
+
+    [Fact]
+    public void An_existing_folder_is_explored_with_a_trailing_backslash()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "uu-folder-ok-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        try
+        {
+            var started = new List<ProcessStartInfo>();
+
+            Assert.True(UriLauncher.LaunchFolder(folder, new LoggingService(_ => { }), started.Add));
+
+            var info = Assert.Single(started);
+            Assert.Equal("explore", info.Verb);
+            Assert.Equal(folder + "\\", info.FileName);
+            Assert.True(info.UseShellExecute);
+            Assert.Empty(info.Arguments);
+        }
+        finally
+        {
+            Directory.Delete(folder);
+        }
     }
 
     [Theory]
