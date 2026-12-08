@@ -48,7 +48,7 @@ public sealed class TrayIconService : IDisposable
             Text = LocalizationService.Instance["AppTitle"],
         };
 
-        _notifyIcon.DoubleClick += (_, _) => OpenRequested?.Invoke();
+        // A single left click opens the window (see HandleMouseUp), so there is no double-click handler.
         _notifyIcon.BalloonTipClicked += (_, _) => OpenRequested?.Invoke();
         _notifyIcon.MouseUp += OnNotifyIconMouseUp;
     }
@@ -100,9 +100,18 @@ public sealed class TrayIconService : IDisposable
     /// themes. A WinForms strip could only be rounded with a hard-edged window region laid over its own
     /// square border and the system's corner rounding, which showed as ragged double corners.
     /// </summary>
-    private void OnNotifyIconMouseUp(object? sender, MouseEventArgs e)
+    private void OnNotifyIconMouseUp(object? sender, MouseEventArgs e) => HandleMouseUp(e.Button);
+
+    /// <summary>A left click opens the window, a right click the menu; any other button does nothing. Internal so a test can drive the click without a real tray icon.</summary>
+    internal void HandleMouseUp(MouseButtons button)
     {
-        if (e.Button != MouseButtons.Right)
+        if (button == MouseButtons.Left)
+        {
+            OpenRequested?.Invoke();
+            return;
+        }
+
+        if (button != MouseButtons.Right)
             return;
 
         // A second right-click while the menu is still up replaces it instead of stacking a second one.
