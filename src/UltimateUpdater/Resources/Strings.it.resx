@@ -3632,4 +3632,7 @@ Continuare con privilegi di amministratore?</value>
   <data name="DurationMinutes" xml:space="preserve">
     <value>{0} min {1} s</value>
   </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>Controlla di nuovo</value>
+  </data>
 </root>

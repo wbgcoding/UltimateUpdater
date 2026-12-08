@@ -29,19 +29,22 @@ public partial class WindowLayoutTests
             var loc = LocalizationService.Instance;
             var failedMenu = BuildPillMenu(failed);
             Assert.Equal(
-                [loc["PillFilter"], loc["PillDisable"], loc["PillCopyError"]],
+                [loc["PillFilter"], loc["PillRescan"], loc["PillDisable"], loc["PillCopyError"]],
                 failedMenu.Select(item => item.Header?.ToString()).ToList());
 
             // A pill with nothing to copy offers no copy entry.
             var healthyMenu = BuildPillMenu(healthy);
-            Assert.Equal([loc["PillFilter"], loc["PillDisable"]], healthyMenu.Select(item => item.Header?.ToString()).ToList());
-            Assert.Equal(loc["PillDisableTooltip"], healthyMenu[1].ToolTip);
+            Assert.Equal([loc["PillFilter"], loc["PillRescan"], loc["PillDisable"]], healthyMenu.Select(item => item.Header?.ToString()).ToList());
+            Assert.Equal(loc["PillDisableTooltip"], healthyMenu[2].ToolTip);
 
             // The entries drive the window's view model, with the pill's source as the parameter.
             Assert.Same(viewModel.FilterBySourceCommand, healthyMenu[0].Command);
             Assert.Equal("winget", healthyMenu[0].CommandParameter);
-            Assert.Same(viewModel.ToggleSourceCommand, healthyMenu[1].Command);
+            Assert.Same(viewModel.RescanSourceCommand, healthyMenu[1].Command);
             Assert.Equal("winget", healthyMenu[1].CommandParameter);
+            Assert.True(healthyMenu[1].IsEnabled);
+            Assert.Same(viewModel.ToggleSourceCommand, healthyMenu[2].Command);
+            Assert.Equal("winget", healthyMenu[2].CommandParameter);
         });
 
         AssertRendered(result);

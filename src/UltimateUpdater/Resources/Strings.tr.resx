@@ -3632,4 +3632,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="DurationMinutes" xml:space="preserve">
     <value>{0} dk {1} sn</value>
   </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>Yeniden denetle</value>
+  </data>
 </root>

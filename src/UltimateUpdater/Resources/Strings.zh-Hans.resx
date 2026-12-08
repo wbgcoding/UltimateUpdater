@@ -3632,4 +3632,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="DurationMinutes" xml:space="preserve">
     <value>{0} 分 {1} 秒</value>
   </data>
+  <data name="PillRescan" xml:space="preserve">
+    <value>重新检查</value>
+  </data>
 </root>

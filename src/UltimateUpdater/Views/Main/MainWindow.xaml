@@ -95,6 +95,10 @@
                                   Header="{Binding Loc[PillFilter]}"
                                   Command="{Binding FilterBySourceCommand}"
                                   CommandParameter="{Binding PlacementTarget.DataContext.SourceId, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                        <MenuItem x:Name="PillMenuRescan" Style="{StaticResource RowMenuItem}"
+                                  Header="{Binding Loc[PillRescan]}"
+                                  Command="{Binding RescanSourceCommand}"
+                                  CommandParameter="{Binding PlacementTarget.DataContext.SourceId, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                         <MenuItem x:Name="PillMenuToggle" Style="{StaticResource RowMenuItem}"
                                   Header="{Binding PlacementTarget.DataContext.ToggleMenuText, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                   ToolTip="{Binding PlacementTarget.DataContext.ToggleMenuTooltip, RelativeSource={RelativeSource AncestorType=ContextMenu}}"

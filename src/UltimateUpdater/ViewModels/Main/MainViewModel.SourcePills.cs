@@ -52,4 +52,18 @@ public partial class MainViewModel
 
         SourceFilter = IsSourceFilterFor(sourceId) ? null : sourceId;
     }
+
+    /// <summary>The pill menu's "Check again": runs only that source, never while a scan or an install is going (the same moments the scan button stands down), and never for a source that is switched off.</summary>
+    [RelayCommand(CanExecute = nameof(CanRescanSource))]
+    private Task RescanSource(string? sourceId) =>
+        string.IsNullOrWhiteSpace(sourceId)
+            ? Task.CompletedTask
+            : Background.Run(RescanSingleSourceAsync(sourceId), _logging, "rescan from pill");
+
+    private bool CanRescanSource(string? sourceId) =>
+        !IsScanning && !IsInstalling
+        && !string.IsNullOrWhiteSpace(sourceId) && IsSourceEnabled(sourceId) && _sources.Any(s => s.Id == sourceId);
+
+    /// <summary>Re-evaluates the pill menu's "Check again" after a scan, an install or a source switch changed what it may do.</summary>
+    private void RefreshRescanAvailability() => RescanSourceCommand.NotifyCanExecuteChanged();
 }

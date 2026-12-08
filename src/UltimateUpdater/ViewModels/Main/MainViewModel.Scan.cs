@@ -178,6 +178,7 @@ public partial class MainViewModel
             pill.IsEnabled = nowEnabled;
 
         Persist();
+        RefreshRescanAvailability();
         ApplyFilter();
         RefreshHeader();
         RefreshSelectionState();
@@ -489,6 +490,7 @@ public partial class MainViewModel
 
     partial void OnIsScanningChanged(bool value)
     {
+        RefreshRescanAvailability();
         RefreshSelectionState();
         RefreshHeader();
     }
