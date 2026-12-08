@@ -1589,6 +1589,12 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Uruchamia własne czyszczenie Windows ze standardowym, sprawdzonym wyborem i bez niczego więcej.</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Raporty o błędach systemu Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Pliki optymalizacji dostarczania</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Może trwać długo i naprawia pliki systemowe na miejscu, dlatego po uruchomieniu najlepiej pozwolić mu zakończyć pracę.</value>
   </data>

@@ -493,7 +493,7 @@
                              Left-aligned with the entry checkboxes below it (Grid.Column 0, no left
                              margin there either). -->
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,4"
-                                    Visibility="{Binding HasEntries, Converter={StaticResource BoolToVisibility}}">
+                                    Visibility="{Binding EntriesSelectable, Converter={StaticResource BoolToVisibility}}">
                             <CheckBox VerticalAlignment="Center" Margin="0,0,8,0" IsThreeState="True"
                                       IsChecked="{Binding AllEntriesSelected, Mode=OneWay}"
                                       Command="{Binding ToggleAllEntriesCommand}"

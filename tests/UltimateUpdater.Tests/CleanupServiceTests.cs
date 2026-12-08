@@ -1068,6 +1068,148 @@ public class CleanupServiceTests : IDisposable
         return buffer;
     }
 
+    // ---- Disk Cleanup parts: measured only, deleting stays with cleanmgr ----
+
+    private static CleanupTarget DiskCleanupRow() => new(
+        "disk-cleanup", "x", "y", CleanupKind.DiskCleanup, DefaultEnabled: true,
+        RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "x", NeedsElevation: true);
+
+    private string PartFolder(string name, params (string File, int Size)[] files)
+    {
+        var folder = Path.Combine(_root, "parts", name);
+        Directory.CreateDirectory(folder);
+        foreach (var (file, size) in files)
+            File.WriteAllBytes(Path.Combine(folder, file), new byte[size]);
+
+        return folder;
+    }
+
+    [Fact]
+    public async Task Disk_cleanup_parts_are_measured_only_for_allow_listed_handlers()
+    {
+        // The table itself: a part exists only for a handler the unattended profile really runs.
+        Assert.NotEmpty(CleanupService.DiskCleanupParts);
+        foreach (var part in CleanupService.DiskCleanupParts)
+            Assert.Contains(part.Handler, CleanupService.SafeVolumeCaches, StringComparer.OrdinalIgnoreCase);
+
+        var delivery = PartFolder("do", ("a.bin", 1000), ("sub-b.bin", 500));
+        var archive = PartFolder("wer-archive", ("report1.wer", 200));
+        var queue = PartFolder("wer-queue", ("report2.wer", 300));
+        var missing = Path.Combine(_root, "parts", "gone");
+        var outside = PartFolder("outside-target", ("secret.bin", 9999));
+        var link = Path.Combine(_root, "parts", "link");
+        TestLinks.CreateJunction(link, outside);
+
+        IReadOnlyList<string> FoldersOf(DiskCleanupPart part) => part.Handler switch
+        {
+            "Delivery Optimization Files" => [delivery],
+            "Windows Error Reporting Files" => [archive, queue, missing, link],
+            _ => [],
+        };
+
+        try
+        {
+            var service = new CleanupService(_logging)
+            {
+                DiskCleanupHandlerPresent = _ => true,
+                DiskCleanupFolders = FoldersOf,
+            };
+
+            var scan = await service.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+
+            Assert.Equal(2, scan.Entries!.Count);
+            var deliveryEntry = scan.Entries.Single(e => e.Type == CleanupEntryType.Cache);
+            Assert.Equal(1500, deliveryEntry.Bytes);
+            Assert.Equal(2, deliveryEntry.Files);
+            var reports = scan.Entries.Single(e => e.Type == CleanupEntryType.Other);
+            Assert.Equal(500, reports.Bytes);
+            Assert.Equal(2, reports.Files);
+            Assert.Equal(2000, scan.Bytes);
+            Assert.Equal(4, scan.Files);
+            Assert.All(scan.Entries, e => Assert.False(string.IsNullOrWhiteSpace(e.DisplayName)));
+
+            // A handler this Windows build does not have is not run, so it is not measured either.
+            var withoutReports = new CleanupService(_logging)
+            {
+                DiskCleanupHandlerPresent = handler => handler != "Windows Error Reporting Files",
+                DiskCleanupFolders = FoldersOf,
+            };
+            var partial = await withoutReports.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+            Assert.Equal(CleanupEntryType.Cache, Assert.Single(partial.Entries!).Type);
+
+            // Nothing in a known folder: no entry, no figure (the row then stays unmeasured).
+            var empty = new CleanupService(_logging) { DiskCleanupHandlerPresent = _ => true, DiskCleanupFolders = _ => [missing] };
+            var none = await empty.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+            Assert.Empty(none.Entries!);
+            Assert.Equal(0, none.Bytes);
+
+            // The scan only reads.
+            Assert.True(File.Exists(Path.Combine(delivery, "a.bin")));
+            Assert.True(File.Exists(Path.Combine(outside, "secret.bin")));
+        }
+        finally
+        {
+            if (Directory.Exists(link))
+                Directory.Delete(link);
+        }
+    }
+
+    [Fact]
+    public void Disk_cleanup_freed_is_before_minus_after()
+    {
+        var delivery = PartFolder("do2", ("a.bin", 1000), ("b.bin", 500));
+        var reports = PartFolder("wer2", ("r.wer", 400));
+        var service = new CleanupService(_logging)
+        {
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [delivery] : [reports],
+        };
+
+        var before = service.MeasureDiskCleanupParts(CancellationToken.None);
+        Assert.Equal(1900, before.Sum(e => e.Bytes));
+
+        // cleanmgr removes one file of the first part and everything of the second; a third thing it cleans
+        // elsewhere is not in any part and so is not in the figure.
+        File.Delete(Path.Combine(delivery, "b.bin"));
+        File.Delete(Path.Combine(reports, "r.wer"));
+
+        var outcome = service.FreedByParts(before, CancellationToken.None);
+
+        Assert.Equal(900, outcome.FreedBytes);
+        Assert.Equal(2, outcome.DeletedFiles);
+        Assert.False(outcome.Failed);
+        Assert.Equal(0, outcome.SkippedFiles);
+    }
+
+    [Fact]
+    public void Disk_cleanup_freed_never_goes_below_zero_for_a_part_that_grew()
+    {
+        var delivery = PartFolder("do3", ("a.bin", 1000));
+        var reports = PartFolder("wer3", ("r.wer", 400));
+        var service = new CleanupService(_logging)
+        {
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [delivery] : [reports],
+        };
+
+        var before = service.MeasureDiskCleanupParts(CancellationToken.None);
+        File.WriteAllBytes(Path.Combine(delivery, "new.bin"), new byte[5000]);
+        File.Delete(Path.Combine(reports, "r.wer"));
+
+        Assert.Equal(400, service.FreedByParts(before, CancellationToken.None).FreedBytes);
+    }
+
+    [Fact]
+    public void Disk_cleanup_with_no_measured_part_reports_nothing_freed()
+    {
+        var service = new CleanupService(_logging);
+
+        var outcome = service.FreedByParts([], CancellationToken.None);
+
+        Assert.Equal(0, outcome.FreedBytes);
+        Assert.False(outcome.Failed);
+    }
+
     private sealed class SyncProgress<T> : IProgress<T>
     {
         public List<T> Reports { get; } = [];

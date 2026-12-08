@@ -1589,6 +1589,12 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>使用 Windows 自身经过验证的标准选项运行其自带清理，不会超出此范围。</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows 错误报告</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>传递优化文件</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>可能耗时较长，会就地修复系统文件，因此一旦开始，最好让其完成。</value>
   </data>

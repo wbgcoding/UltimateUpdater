@@ -1589,6 +1589,12 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Windows 自体のクリーンアップを、標準の検証済み選択内容のみで実行します。それ以上のことは行いません。</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows エラー報告</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>配信の最適化ファイル</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>時間がかかる場合があり、システムファイルをその場で修復するため、開始したら完了させるのが最善です。</value>
   </data>

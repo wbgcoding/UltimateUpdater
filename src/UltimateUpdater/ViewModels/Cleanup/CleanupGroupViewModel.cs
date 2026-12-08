@@ -228,6 +228,10 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
             case nameof(CleanupItemViewModel.IsWaiting):
                 OnPropertyChanged(nameof(IsEmpty));
                 break;
+            case nameof(CleanupItemViewModel.HasUnknownSize):
+                OnPropertyChanged(nameof(ShowsSize));
+                OnPropertyChanged(nameof(IsEmpty));
+                break;
             case nameof(CleanupItemViewModel.FreedBytes):
                 OnPropertyChanged(nameof(FreedBytes));
                 OnPropertyChanged(nameof(FreedText));

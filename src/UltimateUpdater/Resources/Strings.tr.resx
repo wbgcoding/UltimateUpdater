@@ -1589,6 +1589,12 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Windows'un kendi temizliğini, standart, onaylanmış seçimiyle ve bundan fazlası olmadan çalıştırır.</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows hata raporları</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Teslim İyileştirme dosyaları</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Uzun sürebilir ve sistem dosyalarını yerinde onarır, bu yüzden başladıktan sonra bitmesine izin vermek en iyisidir.</value>
   </data>

@@ -1589,6 +1589,12 @@ Esto no se puede deshacer.</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Ejecuta la limpieza propia de Windows con su selección estándar y comprobada, sin nada más.</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Informes de errores de Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Archivos de optimización de distribución</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Puede tardar mucho y repara archivos del sistema directamente, por lo que es mejor dejar que termine una vez iniciada.</value>
   </data>

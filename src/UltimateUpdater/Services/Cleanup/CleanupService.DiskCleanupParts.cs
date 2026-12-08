@@ -1,0 +1,146 @@
+using System.IO;
+
+namespace UltimateUpdater.Services.Cleanup;
+
+/// <summary>
+/// One measured part of Windows' Disk Cleanup: a cleanmgr handler from <c>SafeVolumeCaches</c> that cleans a
+/// known folder, shown as its own detail row. The part is only ever READ here (sizes for the scan and for the
+/// freed figure); the deleting stays with cleanmgr.
+/// </summary>
+/// <param name="Handler">The VolumeCaches handler that does the deleting. Must be in <c>SafeVolumeCaches</c>.</param>
+/// <param name="NameKey">The resx key of the row's display name.</param>
+/// <param name="EntryPath">The path the row carries (display and tooltip only, never deleted from).</param>
+/// <param name="Folders">The folders the handler cleans, built from known folders, never from environment variables.</param>
+internal sealed record DiskCleanupPart(
+    string Handler, string NameKey, CleanupEntryType Type, Func<string> EntryPath, Func<IReadOnlyList<string>> Folders);
+
+public partial class CleanupService
+{
+    /// <summary>
+    /// The parts of the disk-cleanup row that map to a known folder. A handler without a known folder (and one
+    /// whose files were not verified, like the setup logs) is simply not here and stays unmeasured.
+    /// </summary>
+    internal static IReadOnlyList<DiskCleanupPart> DiskCleanupParts { get; } =
+    [
+        new("Delivery Optimization Files", "CleanupDiskCleanupPartDeliveryOptimization", CleanupEntryType.Cache,
+            () => DeliveryOptimizationCache(),
+            () => [DeliveryOptimizationCache()]),
+        new("Windows Error Reporting Files", "CleanupDiskCleanupPartErrorReports", CleanupEntryType.Other,
+            () => WerRoot(),
+            () => [Path.Combine(WerRoot(), "ReportArchive"), Path.Combine(WerRoot(), "ReportQueue")]),
+    ];
+
+    private static string DeliveryOptimizationCache() => Path.Combine(
+        KnownFolderPaths.Windows() ?? string.Empty,
+        @"ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache");
+
+    private static string WerRoot() => Path.Combine(
+        KnownFolderPaths.ProgramData() ?? string.Empty, @"Microsoft\Windows\WER");
+
+    /// <summary>Test seam: which cleanmgr handlers exist on this Windows build. Null = ask the registry.</summary>
+    internal Func<string, bool>? DiskCleanupHandlerPresent { get; init; }
+
+    /// <summary>Test seam: the folders of a part. Null = the known folders.</summary>
+    internal Func<DiskCleanupPart, IReadOnlyList<string>>? DiskCleanupFolders { get; init; }
+
+    private bool HandlerExists(string handler)
+    {
+        if (DiskCleanupHandlerPresent is { } seam)
+            return seam(handler);
+
+        try
+        {
+            using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(
+                @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches\" + handler);
+            return key is not null;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or IOException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Reads the size of every part whose handler is allow-listed AND present on this machine, so the row only
+    /// ever promises what the unattended profile will really run. Read-only; a folder behind a link, outside a
+    /// local drive or unreadable is left out rather than guessed at.
+    /// </summary>
+    internal IReadOnlyList<CleanupEntry> MeasureDiskCleanupParts(CancellationToken cancellationToken)
+    {
+        var entries = new List<CleanupEntry>();
+        foreach (var part in DiskCleanupParts)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (!SafeVolumeCaches.Contains(part.Handler, StringComparer.OrdinalIgnoreCase) || !HandlerExists(part.Handler))
+                continue;
+
+            long bytes = 0;
+            var files = 0;
+            var oldest = DateTimeOffset.MaxValue;
+            var newest = DateTimeOffset.MinValue;
+            foreach (var folder in DiskCleanupFolders?.Invoke(part) ?? part.Folders())
+            {
+                if (!Path.IsPathFullyQualified(folder) || !Directory.Exists(folder) || !CleanupSafety.IsLocalPathWithoutLinks(folder))
+                    continue;
+
+                foreach (var file in EnumerateFileDetails(folder, [], cancellationToken))
+                {
+                    bytes += file.Length;
+                    files++;
+                    var written = new DateTimeOffset(file.LastWriteUtc, TimeSpan.Zero);
+                    if (written < oldest)
+                        oldest = written;
+                    if (written > newest)
+                        newest = written;
+                }
+            }
+
+            if (files == 0)
+                continue;
+
+            entries.Add(new CleanupEntry(
+                part.EntryPath(), LocalizationService.Instance[part.NameKey], bytes, files, oldest, newest, part.Type));
+        }
+
+        return entries;
+    }
+
+    /// <summary>
+    /// The outcome of a finished Disk Cleanup run: the measured parts again, and per part what it lost, never
+    /// below zero (a part that grew while cleanmgr ran frees nothing, it does not subtract from the others).
+    /// Nothing measured before means nothing to report, as before.
+    /// </summary>
+    internal CleanupOutcome FreedByParts(IReadOnlyList<CleanupEntry> before, CancellationToken cancellationToken)
+    {
+        if (before.Count == 0)
+            return new CleanupOutcome(0, 0, 0);
+
+        IReadOnlyList<CleanupEntry> after;
+        try
+        {
+            after = MeasureDiskCleanupParts(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            return new CleanupOutcome(0, 0, 0, WasStopped: true);
+        }
+
+        long freed = 0;
+        var files = 0;
+        foreach (var part in before)
+        {
+            var left = after.FirstOrDefault(e => string.Equals(e.Path, part.Path, StringComparison.OrdinalIgnoreCase));
+            freed += Math.Max(0, part.Bytes - (left?.Bytes ?? 0));
+            files += Math.Max(0, part.Files - (left?.Files ?? 0));
+        }
+
+        return new CleanupOutcome(freed, files, 0);
+    }
+
+    private CleanupScanResult ScanDiskCleanupParts(CancellationToken cancellationToken)
+    {
+        var entries = MeasureDiskCleanupParts(cancellationToken);
+        return new CleanupScanResult(entries.Sum(e => e.Bytes), entries.Sum(e => e.Files), 0) { Entries = entries };
+    }
+}

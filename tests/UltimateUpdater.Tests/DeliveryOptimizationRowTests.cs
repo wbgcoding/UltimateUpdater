@@ -21,14 +21,12 @@ public class DeliveryOptimizationRowTests
     }
 
     [Fact]
-    public void The_disk_cleanup_row_names_the_delivery_optimization_files()
+    public void The_disk_cleanup_row_lists_the_delivery_optimization_files_as_a_measured_part()
     {
         LocalizationService.Instance.Apply("en");
-        var disk = CleanupCatalog.Build().Single(t => t.Id == "disk-cleanup");
 
-        var text = LocalizationService.Instance[disk.DescriptionKey];
-        Assert.True(
-            text.Contains("Delivery Optimization", StringComparison.Ordinal) || text.Contains("Übermittlungsoptimierung", StringComparison.Ordinal),
-            text);
+        var part = Assert.Single(CleanupService.DiskCleanupParts, p => p.Handler == "Delivery Optimization Files");
+        Assert.Contains("Delivery Optimization", LocalizationService.Instance[part.NameKey], StringComparison.Ordinal);
+        Assert.Contains(part.Handler, CleanupService.SafeVolumeCaches);
     }
 }

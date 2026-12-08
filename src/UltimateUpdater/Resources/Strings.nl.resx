@@ -1589,6 +1589,12 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Voert de eigen opschoning van Windows uit met de standaard, geverifieerde selectie en niets meer dan dat.</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows-foutrapporten</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Bestanden voor Delivery Optimization</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Kan lang duren en repareert systeembestanden ter plekke, dus laat het na het starten bij voorkeur voltooien.</value>
   </data>

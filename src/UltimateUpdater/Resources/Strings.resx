@@ -1589,6 +1589,12 @@ Continue with admin rights?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Runs Windows' own cleanup with its standard, vetted selection and nothing beyond that.</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows error reports</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Delivery Optimization files</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Can take a long time and repairs system files in place, so it is best left to finish once started.</value>
   </data>

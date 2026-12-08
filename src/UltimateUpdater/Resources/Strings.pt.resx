@@ -1589,6 +1589,12 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Executa a limpeza do próprio Windows com a seleção padrão validada e nada além disso.</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Relatórios de erros do Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Arquivos da Otimização de Entrega</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Pode demorar bastante e repara os arquivos do sistema no local; depois de iniciado, é melhor deixá-lo terminar.</value>
   </data>

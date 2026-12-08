@@ -1589,6 +1589,12 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Esegue la pulizia integrata di Windows con la sua selezione standard verificata e nient'altro.</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Segnalazioni errori di Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>File di ottimizzazione recapito</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Può richiedere molto tempo e ripara i file di sistema sul posto, quindi è meglio lasciarlo terminare una volta avviato.</value>
   </data>

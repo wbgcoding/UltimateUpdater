@@ -32,7 +32,9 @@ public partial class CleanupService(LoggingService logging)
                     CleanupKind.DriverCleanup => ScanDrivers(cancellationToken),
                     CleanupKind.PipInstallLeftovers => ScanPipLeftovers(cancellationToken),
                     CleanupKind.OldPythonVersions => ScanOldPythonVersions(CallerProfilePath, cancellationToken, PythonCaller),
-                    // Disk Cleanup reports nothing before it runs, and guessing a figure would be a lie.
+                    // Only the parts that sit in a known folder are measured; the rest of Disk Cleanup reports
+                    // nothing before it runs, and guessing a figure would be a lie.
+                    CleanupKind.DiskCleanup => ScanDiskCleanupParts(cancellationToken),
                     _ => new CleanupScanResult(0, 0, 0),
                 };
             }

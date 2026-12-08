@@ -1589,6 +1589,12 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Rulează propria curățare a Windows cu selecția sa standard, verificată, și nimic în plus.</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Rapoarte de eroare Windows</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Fișiere Optimizare livrare</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Poate dura mult și repară fișierele de sistem pe loc, așa că este bine să lăsați procesul să se termine odată pornit.</value>
   </data>

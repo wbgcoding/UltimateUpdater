@@ -1589,6 +1589,12 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Führt Windows' eigene Bereinigung mit ihrer üblichen, geprüften Auswahl aus, mehr nicht.</value>
   </data>
+  <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
+    <value>Windows-Fehlerberichte</value>
+  </data>
+  <data name="CleanupDiskCleanupPartDeliveryOptimization" xml:space="preserve">
+    <value>Dateien der Übermittlungsoptimierung</value>
+  </data>
   <data name="CleanupSystemRepairDismConsequence" xml:space="preserve">
     <value>Kann lange dauern und repariert Systemdateien direkt; einmal gestartet besser durchlaufen lassen.</value>
   </data>

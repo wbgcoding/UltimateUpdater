@@ -126,6 +126,18 @@ public partial class CleanupService
         // Without admin the profile cannot be written, and starting cleanmgr with its OWN dialogs would
         // leave this dialog waiting on a window the user did not ask for, and unable to cancel it.
         // Skip the target instead and say why.
+        // What the known folders held before the run: the freed figure is this minus what they hold after,
+        // read from the disk, because cleanmgr reports nothing itself.
+        IReadOnlyList<CleanupEntry> before;
+        try
+        {
+            before = MeasureDiskCleanupParts(cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            return new CleanupOutcome(0, 0, 0, WasStopped: true);
+        }
+
         var outcome = await RunUnderSagesetProfileAsync(SagesetProfileWriter ?? TryWriteSagesetProfile, RemoveSagesetProfile, async () =>
         {
             try
@@ -149,8 +161,10 @@ public partial class CleanupService
                         return early;
                 }
 
-                // cleanmgr reports nothing about what it freed, and guessing a figure would be a lie.
-                return new CleanupOutcome(0, 0, 0);
+                // cleanmgr reports nothing about what it freed. The parts that sit in a known folder are measured
+                // again; the figure is what they lost (measured before minus measured after), never a guess for the
+                // handlers without a known folder.
+                return FreedByParts(before, cancellationToken);
             }
             catch (Exception ex) when (ex is IOException or System.ComponentModel.Win32Exception or InvalidOperationException)
             {
@@ -561,7 +575,7 @@ public partial class CleanupService
     /// here is a cache or a temporary file. Anything that could remove user data or a rollback path is
     /// absent on purpose, and absence is the safe default: an unlisted handler simply does not run.
     /// </summary>
-    private static readonly string[] SafeVolumeCaches =
+    internal static readonly string[] SafeVolumeCaches =
     [
         "Temporary Files",
         "Temporary Setup Files",

@@ -188,6 +188,27 @@ public class CleanupToolFailureTests : IDisposable
     }
 
     [Fact]
+    public async Task A_disk_cleanup_run_reports_what_its_measured_parts_lost()
+    {
+        var folder = Path.Combine(_root, "do-run");
+        Directory.CreateDirectory(folder);
+        File.WriteAllBytes(Path.Combine(folder, "a.bin"), new byte[1000]);
+        File.WriteAllBytes(Path.Combine(folder, "b.bin"), new byte[500]);
+        var script = Script("cleanmgr-del.cmd", $"del \"{Path.Combine(folder, "b.bin")}\"");
+
+        var outcome = await new CleanupService(_logging)
+        {
+            CleanmgrExecutable = script,
+            SagesetProfileWriter = () => true,
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [folder] : [],
+        }.CleanAsync(DiskCleanupTarget(), null, CancellationToken.None);
+
+        Assert.False(outcome.Failed);
+        Assert.Equal(500, outcome.FreedBytes);
+    }
+
+    [Fact]
     public void The_failure_travels_in_the_worker_result_message()
     {
         var message = new CleanupWorkerMessage { Type = "result", Id = "x", Failed = true, ExitCode = 9 };
