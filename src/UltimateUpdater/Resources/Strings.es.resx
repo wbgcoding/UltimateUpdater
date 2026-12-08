@@ -3650,4 +3650,13 @@ Esto no se puede deshacer.</value>
   <data name="ResetFiltersButton" xml:space="preserve">
     <value>Restablecer filtros</value>
   </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Por tipo</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Por fuente</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Agrupar la tabla</value>
+  </data>
 </root>

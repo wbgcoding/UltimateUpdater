@@ -257,6 +257,21 @@
                     <TextBlock Text="{Binding NameSortGlyph}" Style="{StaticResource SortGlyphText}"/>
                 </StackPanel>
 
+                <!-- Grouping toggle: two states, one always checked (radio buttons, so a click on the
+                     active one cannot leave neither lit). Right edge of the name lane, clear of the title. -->
+                <StackPanel x:Name="GroupByToggle" Grid.Column="2" Orientation="Horizontal"
+                            HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,6,0"
+                            ToolTip="{Binding Loc[GroupByTooltip]}" AutomationProperties.Name="{Binding Loc[GroupByTooltip]}">
+                    <RadioButton x:Name="GroupByCategoryButton" GroupName="MainGroupBy" Style="{StaticResource FilterChip}"
+                                 Content="{Binding Loc[GroupByCategory]}"
+                                 IsChecked="{Binding IsGroupedByCategory, Mode=OneWay}"
+                                 Command="{Binding SetGroupByCommand}" CommandParameter="category"/>
+                    <RadioButton x:Name="GroupBySourceButton" GroupName="MainGroupBy" Style="{StaticResource FilterChip}"
+                                 Margin="0" Content="{Binding Loc[GroupBySource]}"
+                                 IsChecked="{Binding IsGroupedBySource, Mode=OneWay}"
+                                 Command="{Binding SetGroupByCommand}" CommandParameter="source"/>
+                </StackPanel>
+
                 <StackPanel x:Name="SortHeaderPublisher" Grid.Column="3" Orientation="Horizontal" Cursor="Hand" HorizontalAlignment="Center"
                             VerticalAlignment="Center" Focusable="True" KeyDown="OnClickTargetKeyDown"
                             AutomationProperties.Name="{Binding Loc[ColumnPublisher]}"
@@ -561,6 +576,7 @@
                                                              height next to the capitals. -->
                                                         <ui:SymbolIcon Symbol="{Binding Items[0].CategoryKey, Converter={StaticResource CategoryIcon}}"
                                                                        FontSize="20" Margin="0,0,9,0" VerticalAlignment="Center"
+                                                                       Visibility="{Binding DataContext.IsGroupedByCategory, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVisibility}}"
                                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                         <!-- A muted capitals label with its count, not a heading: the
                                                              rows under it are the content. -->

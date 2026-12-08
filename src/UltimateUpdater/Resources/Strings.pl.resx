@@ -3650,4 +3650,13 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ResetFiltersButton" xml:space="preserve">
     <value>Resetuj filtry</value>
   </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Według rodzaju</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Według źródła</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Grupuj tabelę</value>
+  </data>
 </root>

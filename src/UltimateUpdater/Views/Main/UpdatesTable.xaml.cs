@@ -23,10 +23,6 @@ public partial class UpdatesTable
             viewModel.SetMainTableWidth(e.NewSize.Width);
     }
 
-    /// <summary>The language-independent identity of a group; see <see cref="UpdateRowViewModel.CategoryKey"/>. The view groups by the translated CategoryDisplay text, so the first row's key answers for the whole group.</summary>
-    private static string? StableGroupKey(CollectionViewGroup group) =>
-        group.Items.Count > 0 && group.Items[0] is UpdateRowViewModel row ? row.CategoryKey : group.Name as string;
-
     /// <summary>Applies the remembered collapse state to a group header as it is (re)built.</summary>
     private void OnGroupExpanderLoaded(object sender, RoutedEventArgs e)
     {
@@ -34,7 +30,7 @@ public partial class UpdatesTable
         if (sender is System.Windows.Controls.Expander { DataContext: CollectionViewGroup group } expander
             && DataContext is MainViewModel viewModel)
         {
-            expander.IsExpanded = viewModel.IsGroupExpanded(StableGroupKey(group));
+            expander.IsExpanded = viewModel.IsGroupExpanded(viewModel.StableGroupKey(group));
         }
     }
 
@@ -54,7 +50,7 @@ public partial class UpdatesTable
         if (sender is System.Windows.Controls.Expander { DataContext: CollectionViewGroup group } expander
             && DataContext is MainViewModel viewModel)
         {
-            viewModel.SetGroupExpanded(StableGroupKey(group), expander.IsExpanded);
+            viewModel.SetGroupExpanded(viewModel.StableGroupKey(group), expander.IsExpanded);
         }
     }
 

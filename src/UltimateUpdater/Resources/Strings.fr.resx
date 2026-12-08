@@ -3650,4 +3650,13 @@ Continuer avec les droits administrateur ?</value>
   <data name="ResetFiltersButton" xml:space="preserve">
     <value>Réinitialiser les filtres</value>
   </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Par type</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Par source</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Grouper le tableau</value>
+  </data>
 </root>

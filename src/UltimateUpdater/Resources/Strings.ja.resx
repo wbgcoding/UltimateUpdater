@@ -3650,4 +3650,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ResetFiltersButton" xml:space="preserve">
     <value>フィルターをリセット</value>
   </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>種類別</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>ソース別</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>表をグループ化</value>
+  </data>
 </root>

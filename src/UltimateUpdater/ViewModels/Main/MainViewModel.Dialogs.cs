@@ -580,6 +580,7 @@ public partial class MainViewModel
         _history.InvalidateRollbackIndex();
         ShowIgnored = _settings.Current.Ui.ShowIgnored;
         HideManual = _settings.Current.Ui.HideManual;
+        GroupBy = NormalizeGroupBy(_settings.Current.Ui.GroupBy);
         ResetMainTableLayout();
     }
 

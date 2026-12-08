@@ -24,9 +24,9 @@ public partial class MainViewModel
     private IEnumerable<UpdateRowViewModel> NotIgnored => Updates.Where(u => !IsIgnored(u.Item) && !IsSnoozed(u.Item));
 
     // A row's sub-list (Steam's games) collapses like a category group and is remembered the same way: the row is rebuilt whenever a scan streams in results, so the state cannot live on it.
-    bool IRowActions.IsSubListExpanded(string key) => IsGroupExpanded(key);
+    bool IRowActions.IsSubListExpanded(string key) => IsSubListOpen(key);
 
-    void IRowActions.SetSubListExpanded(string key, bool expanded) => SetGroupExpanded(key, expanded);
+    void IRowActions.SetSubListExpanded(string key, bool expanded) => SetSubListOpen(key, expanded);
 
     private Services.Sources.IUpdateSource? SourceFor(UpdateItem item) =>
         _sources.FirstOrDefault(s => s.Id == item.SourceId);

@@ -156,6 +156,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
         StartLastCheckedTimer();
 
         // The view is built over the visible rows, not over Updates with a filter callback: ICollectionView.Refresh() raises a Reset that discards every row container, so switching one filter would re-create and re-animate unchanged rows. Maintaining the visible set by hand turns a filter change into the few Add and Remove notifications it really is.
+        groupBy = NormalizeGroupBy(settings.Current.Ui.GroupBy);
         UpdatesView = CollectionViewSource.GetDefaultView(_visible);
         ApplyGrouping();
         // Set once, never reassigned; narrows the grouped and sorted table, leaving _visible and SyncVisible untouched. The compact-block rows it excludes appear in ManualOnlyView below.
@@ -283,16 +284,6 @@ public partial class MainViewModel : ObservableObject, IRowActions
 
         _historyViewModel?.RefreshLocalizedText();
         _cleanupViewModel?.RefreshLocalizedText();
-    }
-
-    /// <summary>Groups by the translated category text. A group keeps the name it was created with, so a language switch rebuilds the description.</summary>
-    private void ApplyGrouping()
-    {
-        using (UpdatesView.DeferRefresh())
-        {
-            UpdatesView.GroupDescriptions.Clear();
-            UpdatesView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(UpdateRowViewModel.CategoryDisplay)));
-        }
     }
 
     partial void OnSelectedThemeChanged(string value)

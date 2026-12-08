@@ -3650,4 +3650,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="ResetFiltersButton" xml:space="preserve">
     <value>Resetează filtrele</value>
   </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>După tip</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>După sursă</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Grupează tabelul</value>
+  </data>
 </root>

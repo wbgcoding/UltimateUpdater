@@ -3650,4 +3650,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ResetFiltersButton" xml:space="preserve">
     <value>重置筛选</value>
   </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>按类型</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>按来源</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>对表格分组</value>
+  </data>
 </root>

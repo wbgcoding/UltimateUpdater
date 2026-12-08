@@ -3650,4 +3650,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="ResetFiltersButton" xml:space="preserve">
     <value>Filtreleri sıfırla</value>
   </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Türe göre</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Kaynağa göre</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Tabloyu grupla</value>
+  </data>
 </root>

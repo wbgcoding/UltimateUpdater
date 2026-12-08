@@ -3650,4 +3650,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ResetFiltersButton" xml:space="preserve">
     <value>Filters wissen</value>
   </data>
+  <data name="GroupByCategory" xml:space="preserve">
+    <value>Op soort</value>
+  </data>
+  <data name="GroupBySource" xml:space="preserve">
+    <value>Op bron</value>
+  </data>
+  <data name="GroupByTooltip" xml:space="preserve">
+    <value>Tabel groeperen</value>
+  </data>
 </root>

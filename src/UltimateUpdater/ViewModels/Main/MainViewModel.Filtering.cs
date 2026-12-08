@@ -262,23 +262,6 @@ public partial class MainViewModel
     /// <summary>The manual-open rows' compact block: a second, independent <see cref="ListCollectionView"/> over the same visible collection, not a GroupStyleSelector.</summary>
     public ICollectionView ManualOnlyView { get; }
 
-    /// <summary>Which category groups the user collapsed, keyed by <see cref="UpdateRowViewModel.CategoryKey"/>, never the translated name.</summary>
-    private readonly HashSet<string> _collapsedGroups = new();
-
-    public bool IsGroupExpanded(string? groupName) =>
-        string.IsNullOrEmpty(groupName) || !_collapsedGroups.Contains(groupName);
-
-    public void SetGroupExpanded(string? groupName, bool expanded)
-    {
-        if (string.IsNullOrEmpty(groupName))
-            return;
-
-        if (expanded)
-            _collapsedGroups.Remove(groupName);
-        else
-            _collapsedGroups.Add(groupName);
-    }
-
     partial void OnShowOnlyCriticalChanged(bool value) => ApplyFilter();
 
     /// <summary>The "keeps failing" filter chip: collects every row the three-strikes tally promoted to <see cref="RowInstallState.NeedsManualWork"/>. Session-only, like <see cref="ShowOnlyCritical"/>; turning it off returns to the normal view and leaves the rows untouched.</summary>
@@ -548,7 +531,7 @@ public partial class MainViewModel
 
         UpdatesView.SortDescriptions.Clear();
         UpdatesView.SortDescriptions.Add(
-            new SortDescription(nameof(UpdateRowViewModel.CategoryOrder), ListSortDirection.Ascending));
+            new SortDescription(GroupSortKey, ListSortDirection.Ascending));
         // Ignored rows sink to the bottom of their category (false sorts before true), whatever the column.
         UpdatesView.SortDescriptions.Add(
             new SortDescription(nameof(UpdateRowViewModel.IsIgnored), ListSortDirection.Ascending));
