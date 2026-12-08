@@ -3584,4 +3584,46 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Diesen Bereich neu prüfen</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>Updates bereit</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>{0} Updates gefunden, die zu deinen Einstellungen für automatische Updates passen.</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>1 Update gefunden, das zu deinen Einstellungen für automatische Updates passt.</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>Jetzt installieren</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>Jetzt nicht</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>App öffnen</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>Bereinigung bereit</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>Profil {0} würde etwa {1} freigeben.</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>Bereinigungsaufgabe bereit</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>Aufgabe {0} ist fällig.</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>Jetzt bereinigen</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>Jetzt ausführen</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>Braucht Admin-Rechte</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>Schließt sich in {0} Minuten von selbst.</value>
+  </data>
 </root>

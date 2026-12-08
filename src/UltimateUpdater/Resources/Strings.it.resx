@@ -3584,4 +3584,46 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Ricontrolla quest'area</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>Aggiornamenti pronti</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>Trovati {0} aggiornamenti che corrispondono alle tue impostazioni di aggiornamento automatico.</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>Trovato 1 aggiornamento che corrisponde alle tue impostazioni di aggiornamento automatico.</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>Installa ora</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>Non ora</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>Apri app</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>Pulizia pronta</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>Il profilo {0} libererebbe circa {1}.</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>Attività di pulizia pronta</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>L'attività {0} è in scadenza.</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>Pulisci ora</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>Esegui ora</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>Richiede diritti di amministratore</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>Si chiude da sola tra {0} minuti.</value>
+  </data>
 </root>

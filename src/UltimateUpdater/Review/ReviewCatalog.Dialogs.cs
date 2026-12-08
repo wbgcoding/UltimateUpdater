@@ -122,6 +122,34 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new PowerActionCountdownWindow(viewModel) });
         });
 
+        Add(list, "prompt-updates", DialogArea, "Ask-first window for six found updates, one of them needing administrator rights", s =>
+        {
+            PromptLine[] lines =
+            [
+                new("Git", "2.53.0 to 2.54.0", false),
+                new("Discord", "1.0.9240 to 1.0.9248", false),
+                new("Microsoft.VisualStudio.2022.BuildTools.Preview.WithAllWorkloadsAndComponents", "17.9 to 17.10", false),
+                new("Visual Studio Code", "1.88 to 1.89", false),
+                new("7-Zip", "23.01 to 24.05", true),
+                new("typescript", "5.4.2 to 5.5.0", false),
+            ];
+            var viewModel = AutomationPromptViewModel.ForUpdates(lines, new FrozenTimeProvider(DateTimeOffset.UnixEpoch));
+            return Task.FromResult(new ReviewScene { Window = new AutomationPromptWindow(viewModel) });
+        });
+
+        Add(list, "prompt-cleanup", DialogArea, "Ask-first window for a cleanup profile with four areas", s =>
+        {
+            PromptLine[] lines =
+            [
+                new("Temporary files", "1.2 GB", false),
+                new("Browser caches", "640 MB", false),
+                new("Windows Update leftovers", "3.4 GB", true),
+                new("Recycle Bin", "212 MB", false),
+            ];
+            var viewModel = AutomationPromptViewModel.ForCleanup("Weekly", "5.4 GB", lines, new FrozenTimeProvider(DateTimeOffset.UnixEpoch));
+            return Task.FromResult(new ReviewScene { Window = new AutomationPromptWindow(viewModel) });
+        });
+
         Add(list, "dialog.help", DialogArea, "Help with the main window's shortcuts open", s =>
             Task.FromResult(new ReviewScene { Window = new HelpWindow(new HelpViewModel(HelpTopic.Main, new LoggingService())) }));
 

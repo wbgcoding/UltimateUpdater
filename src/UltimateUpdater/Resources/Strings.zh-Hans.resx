@@ -3584,4 +3584,46 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>重新检查此区域</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>更新已就绪</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>找到 {0} 个符合你的自动更新设置的更新。</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>找到 1 个符合你的自动更新设置的更新。</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>立即安装</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>暂不</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>打开应用</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>清理已就绪</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>配置文件 {0} 可释放约 {1}。</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>清理任务已就绪</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>任务 {0} 已到执行时间。</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>立即清理</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>立即运行</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>需要管理员权限</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>将在 {0} 分钟后自动关闭。</value>
+  </data>
 </root>

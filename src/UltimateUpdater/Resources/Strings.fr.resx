@@ -3584,4 +3584,46 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Vérifier cette zone à nouveau</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>Mises à jour prêtes</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>{0} mises à jour correspondant à vos réglages de mise à jour automatique ont été trouvées.</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>1 mise à jour correspondant à vos réglages de mise à jour automatique a été trouvée.</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>Installer maintenant</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>Pas maintenant</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>Ouvrir l'appli</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>Nettoyage prêt</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>Le profil {0} libérerait environ {1}.</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>Tâche de nettoyage prête</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>La tâche {0} est due.</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>Nettoyer maintenant</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>Exécuter maintenant</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>Nécessite des droits d'administrateur</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>Se ferme toute seule dans {0} minutes.</value>
+  </data>
 </root>

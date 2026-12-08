@@ -3584,4 +3584,46 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>この項目を再確認</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>更新の準備ができました</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>自動更新の設定に一致する更新が {0} 件見つかりました。</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>自動更新の設定に一致する更新が 1 件見つかりました。</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>今すぐインストール</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>アプリを開く</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>クリーンアップの準備ができました</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>プロファイル {0} で約 {1} を解放できます。</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>クリーンアップタスクの準備ができました</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>タスク {0} の実行時刻です。</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>今すぐクリーンアップ</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>今すぐ実行</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>管理者権限が必要</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>{0} 分後に自動的に閉じます。</value>
+  </data>
 </root>

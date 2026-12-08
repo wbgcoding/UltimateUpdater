@@ -3584,4 +3584,46 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Bu alanı yeniden denetle</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>Güncellemeler hazır</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>Otomatik güncelleme ayarlarına uyan {0} güncelleme bulundu.</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>Otomatik güncelleme ayarlarına uyan 1 güncelleme bulundu.</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>Şimdi yükle</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>Şimdi değil</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>Uygulamayı aç</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>Temizlik hazır</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>{0} profili yaklaşık {1} yer açar.</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>Temizlik görevi hazır</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>{0} görevinin zamanı geldi.</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>Şimdi temizle</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>Şimdi çalıştır</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>Yönetici hakları gerekir</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>{0} dakika içinde kendiliğinden kapanır.</value>
+  </data>
 </root>

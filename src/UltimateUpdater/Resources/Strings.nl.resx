@@ -3584,4 +3584,46 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Dit onderdeel opnieuw controleren</value>
   </data>
+  <data name="PromptUpdatesTitle" xml:space="preserve">
+    <value>Updates klaar</value>
+  </data>
+  <data name="PromptUpdatesText" xml:space="preserve">
+    <value>{0} updates gevonden die passen bij je instellingen voor automatische updates.</value>
+  </data>
+  <data name="PromptUpdatesTextOne" xml:space="preserve">
+    <value>1 update gevonden die past bij je instellingen voor automatische updates.</value>
+  </data>
+  <data name="PromptInstallNow" xml:space="preserve">
+    <value>Nu installeren</value>
+  </data>
+  <data name="PromptLater" xml:space="preserve">
+    <value>Niet nu</value>
+  </data>
+  <data name="PromptOpenApp" xml:space="preserve">
+    <value>App openen</value>
+  </data>
+  <data name="PromptCleanupTitle" xml:space="preserve">
+    <value>Opruiming klaar</value>
+  </data>
+  <data name="PromptCleanupText" xml:space="preserve">
+    <value>Profiel {0} zou ongeveer {1} vrijmaken.</value>
+  </data>
+  <data name="PromptCustomTaskTitle" xml:space="preserve">
+    <value>Opruimtaak klaar</value>
+  </data>
+  <data name="PromptCustomTaskText" xml:space="preserve">
+    <value>Taak {0} is aan de beurt.</value>
+  </data>
+  <data name="PromptCleanNow" xml:space="preserve">
+    <value>Nu opruimen</value>
+  </data>
+  <data name="PromptRunNow" xml:space="preserve">
+    <value>Nu uitvoeren</value>
+  </data>
+  <data name="PromptNeedsAdmin" xml:space="preserve">
+    <value>Vereist beheerdersrechten</value>
+  </data>
+  <data name="PromptAutoClose" xml:space="preserve">
+    <value>Sluit vanzelf over {0} minuten.</value>
+  </data>
 </root>
