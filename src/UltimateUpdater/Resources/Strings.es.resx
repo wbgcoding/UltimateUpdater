@@ -3626,4 +3626,22 @@ Esto no se puede deshacer.</value>
   <data name="PromptAutoClose" xml:space="preserve">
     <value>Se cierra sola en {0} minutos.</value>
   </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} se actualizó automáticamente.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} programas se actualizaron automáticamente.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} omitidos porque están en ejecución. Haz clic para verlos.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>Fallaron {0} actualizaciones. Haz clic para ver los detalles.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Actualizar automáticamente</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>No actualizar nunca automáticamente</value>
+  </data>
 </root>

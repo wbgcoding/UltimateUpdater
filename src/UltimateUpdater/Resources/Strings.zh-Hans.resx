@@ -3626,4 +3626,22 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="PromptAutoClose" xml:space="preserve">
     <value>将在 {0} 分钟后自动关闭。</value>
   </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} 已自动更新。</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>已自动更新 {0} 个程序。</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} 个因正在运行而被跳过。点击查看。</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} 个更新失败。点击查看详情。</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>自动更新</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>从不自动更新</value>
+  </data>
 </root>

@@ -3626,4 +3626,22 @@ Continuer avec les droits administrateur ?</value>
   <data name="PromptAutoClose" xml:space="preserve">
     <value>Se ferme toute seule dans {0} minutes.</value>
   </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} a été mis à jour automatiquement.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} programmes ont été mis à jour automatiquement.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} ignorés car ils sont en cours d'exécution. Clique pour les voir.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} mises à jour ont échoué. Clique pour les détails.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Mettre à jour automatiquement</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Ne jamais mettre à jour automatiquement</value>
+  </data>
 </root>

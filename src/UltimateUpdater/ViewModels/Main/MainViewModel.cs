@@ -115,6 +115,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
         themeService.ThemeChanged += RefreshRowThemeBrushes;
 
         _notifications = notifications;
+        _notifications.NotificationRequested += ForgetBalloonSelectionOnOtherBalloon;
         _selfUpdate = selfUpdate;
         _settings = settings;
         _logging = logging;

@@ -3626,4 +3626,22 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="PromptAutoClose" xml:space="preserve">
     <value>Schließt sich in {0} Minuten von selbst.</value>
   </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} wurde automatisch aktualisiert.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} Programme wurden automatisch aktualisiert.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} übersprungen, weil sie gerade laufen. Klicken zum Ansehen.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} Updates sind fehlgeschlagen. Klicken für Details.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Automatisch aktualisieren</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Nie automatisch aktualisieren</value>
+  </data>
 </root>

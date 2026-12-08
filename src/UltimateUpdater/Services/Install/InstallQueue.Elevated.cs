@@ -1,6 +1,7 @@
 using System.Text.Json;
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Sources;
+using UltimateUpdater.Services.Support;
 
 namespace UltimateUpdater.Services.Install;
 
@@ -132,7 +133,7 @@ public sealed partial class InstallQueue
         {
             await _elevated.RunAsync(
                 "install", job, line => HandleWorkerLine(line, items, action, reported, userScopeRetries, run, isRetryRound),
-                cancellationToken, handle: jobHandle);
+                cancellationToken, handle: jobHandle, background: BackgroundScope.IsActive);
         }
         finally
         {

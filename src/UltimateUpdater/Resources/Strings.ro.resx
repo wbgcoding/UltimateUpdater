@@ -3626,4 +3626,22 @@ Continuați cu drepturi de administrator?</value>
   <data name="PromptAutoClose" xml:space="preserve">
     <value>Se închide singură în {0} minute.</value>
   </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} a fost actualizat automat.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} programe au fost actualizate automat.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} omise, fiindcă rulează. Fă clic pentru a le vedea.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} actualizări au eșuat. Fă clic pentru detalii.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Actualizează automat</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Nu actualiza niciodată automat</value>
+  </data>
 </root>

@@ -85,6 +85,15 @@
                               IsChecked="{Binding IsAlwaysSelected, Mode=OneWay}"
                               ToolTip="{Binding AlwaysSelectTooltip}"
                               Visibility="{Binding CanInstall, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- The automatic update run: the list entry only while the run is limited to a list. -->
+                    <MenuItem Style="{StaticResource RowCheckMenuItem}"
+                              Header="{Binding RowAutoUpdateListedHeader}" Command="{Binding ToggleAutoUpdateListedCommand}"
+                              IsChecked="{Binding IsAutoUpdateListed, Mode=OneWay}"
+                              Visibility="{Binding ShowAutoUpdateListedEntry, Converter={StaticResource BoolToVisibility}}"/>
+                    <MenuItem Style="{StaticResource RowCheckMenuItem}"
+                              Header="{Binding RowAutoUpdateNeverHeader}" Command="{Binding ToggleAutoUpdateNeverCommand}"
+                              IsChecked="{Binding IsAutoUpdateNever, Mode=OneWay}"
+                              Visibility="{Binding ShowAutoUpdateNeverEntry, Converter={StaticResource BoolToVisibility}}"/>
                     <MenuItem Style="{StaticResource RowMenuItem}"
                               Header="{Binding UnsnoozeHeader}" Command="{Binding UnsnoozeCommand}"
                               Visibility="{Binding ShowUnsnoozeEntry, Converter={StaticResource BoolToVisibility}}"/>

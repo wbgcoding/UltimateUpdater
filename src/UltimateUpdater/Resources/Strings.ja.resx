@@ -3626,4 +3626,22 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="PromptAutoClose" xml:space="preserve">
     <value>{0} 分後に自動的に閉じます。</value>
   </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} を自動的に更新しました。</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} 個のプログラムを自動的に更新しました。</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} 件は実行中のためスキップしました。クリックして確認できます。</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} 件の更新に失敗しました。クリックして詳細を表示します。</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>自動的に更新する</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>自動的に更新しない</value>
+  </data>
 </root>

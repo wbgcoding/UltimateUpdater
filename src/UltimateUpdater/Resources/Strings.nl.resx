@@ -3626,4 +3626,22 @@ Doorgaan met beheerdersrechten?</value>
   <data name="PromptAutoClose" xml:space="preserve">
     <value>Sluit vanzelf over {0} minuten.</value>
   </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} is automatisch bijgewerkt.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} programma's zijn automatisch bijgewerkt.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} overgeslagen omdat ze actief zijn. Klik om ze te bekijken.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} updates zijn mislukt. Klik voor details.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Automatisch bijwerken</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Nooit automatisch bijwerken</value>
+  </data>
 </root>

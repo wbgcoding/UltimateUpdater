@@ -167,6 +167,36 @@ public sealed class NotificationService
     }
 
     /// <summary>
+    /// The one message an automatic update run ends with: what was updated, what was skipped because it is running and
+    /// what failed, one line each, empty parts left out. Returns the text it raised (null when there was nothing to say), so
+    /// the caller can tell its balloon from any other one. It is not tied to the "notify when updates are found" switch:
+    /// it reports something done on the user's behalf. A busy user gets it later like every other message.
+    /// </summary>
+    public string? NotifyAutomaticRun(IReadOnlyList<string> updatedNames, int skippedRunning, int failed)
+    {
+        var strings = LocalizationService.Instance;
+        var lines = new List<string>(3);
+        if (updatedNames.Count == 1)
+            lines.Add(string.Format(strings["AutoUpdateDoneOne"], updatedNames[0]));
+        else if (updatedNames.Count > 1)
+            lines.Add(string.Format(strings["AutoUpdateDoneMany"], updatedNames.Count));
+
+        if (skippedRunning > 0)
+            lines.Add(string.Format(strings["AutoUpdateSkipped"], skippedRunning));
+
+        if (failed > 0)
+            lines.Add(string.Format(strings["AutoUpdateFailed"], failed));
+
+        if (lines.Count == 0)
+            return null;
+
+        var message = string.Join('\n', lines);
+        _logging.Info($"Automatic update run: {updatedNames.Count} updated, {skippedRunning} skipped because running, {failed} failed.");
+        Raise(strings["AppTitle"], message);
+        return message;
+    }
+
+    /// <summary>
     /// A batch that finished while the window was hidden to tray never opens the restart dialog
     /// (nobody is watching for it); the banner still shows once the window is reopened, and this balloon
     /// is the one thing that reaches the user right away. Reuses the same sentence the banner itself

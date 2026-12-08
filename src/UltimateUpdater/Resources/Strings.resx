@@ -3626,4 +3626,22 @@ Continue with admin rights?</value>
   <data name="PromptAutoClose" xml:space="preserve">
     <value>Closes by itself in {0} minutes.</value>
   </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} was updated automatically.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>{0} programs were updated automatically.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>{0} skipped because they are running. Click to see them.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>{0} updates failed. Click for details.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Update automatically</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Never update automatically</value>
+  </data>
 </root>

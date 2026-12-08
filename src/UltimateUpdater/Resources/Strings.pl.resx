@@ -3626,4 +3626,22 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="PromptAutoClose" xml:space="preserve">
     <value>Zamknie się sama za {0} min.</value>
   </data>
+  <data name="AutoUpdateDoneOne" xml:space="preserve">
+    <value>{0} zaktualizowano automatycznie.</value>
+  </data>
+  <data name="AutoUpdateDoneMany" xml:space="preserve">
+    <value>Zaktualizowano automatycznie programy: {0}.</value>
+  </data>
+  <data name="AutoUpdateSkipped" xml:space="preserve">
+    <value>Pominięto: {0}, bo są uruchomione. Kliknij, aby je zobaczyć.</value>
+  </data>
+  <data name="AutoUpdateFailed" xml:space="preserve">
+    <value>Nieudane aktualizacje: {0}. Kliknij, aby zobaczyć szczegóły.</value>
+  </data>
+  <data name="RowAutoUpdateListed" xml:space="preserve">
+    <value>Aktualizuj automatycznie</value>
+  </data>
+  <data name="RowAutoUpdateNever" xml:space="preserve">
+    <value>Nigdy nie aktualizuj automatycznie</value>
+  </data>
 </root>

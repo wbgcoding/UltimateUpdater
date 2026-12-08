@@ -122,11 +122,27 @@ public partial class MainViewModel
         && string.Equals(item.InstalledVersion, item.AvailableVersion, StringComparison.Ordinal);
 
     /// <summary>Adds rows to the install queue. Nothing running: starts the queue. A batch running: the rows start at once beside it, waiting only for a busy lane. Rows already done or in flight are skipped.</summary>
-    private async Task EnqueueInstallAsync(IReadOnlyList<UpdateRowViewModel> rows)
+    private async Task EnqueueInstallAsync(IReadOnlyList<UpdateRowViewModel> rows) => await EnqueueInstallCoreAsync(rows, automaticRun: false);
+
+    /// <summary>
+    /// What <see cref="EnqueueInstallCoreAsync"/> did with the rows: the ones now queued and the ones skipped because a
+    /// program they would replace is running. An automatic run reports both.
+    /// </summary>
+    internal sealed record InstallEnqueueResult(IReadOnlyList<UpdateRowViewModel> Queued, IReadOnlyList<UpdateRowViewModel> SkippedRunning)
+    {
+        public static InstallEnqueueResult Nothing { get; } = new([], []);
+    }
+
+    /// <summary>
+    /// The body of <see cref="EnqueueInstallAsync"/>. <paramref name="automaticRun"/> is a run the app started by itself:
+    /// it never shows a dialog (no pre-flight window, no notice about a self update that is being applied) and never closes a
+    /// program: every row whose program is running is skipped with its reason and returns on the next scan.
+    /// </summary>
+    private async Task<InstallEnqueueResult> EnqueueInstallCoreAsync(IReadOnlyList<UpdateRowViewModel> rows, bool automaticRun)
     {
         // Scanning and installing do not collide: a scan reconciles the table rather than clearing it, DrainPendingItems reuses only Idle rows, and RemoveStaleRows leaves queued and running rows alone.
-        if (RefusedWhileSelfUpdateApplies("Install", tellUser: true))
-            return;
+        if (RefusedWhileSelfUpdateApplies("Install", tellUser: !automaticRun))
+            return InstallEnqueueResult.Nothing;
 
         var candidates = Expand(rows)
             .Where(row => row.CanInstall
@@ -135,7 +151,7 @@ public partial class MainViewModel
                           && !_reinstallingKeys.Contains(PackageKey(row.Item)))
             .ToList();
         if (candidates.Count == 0)
-            return;
+            return InstallEnqueueResult.Nothing;
 
         // The pre-flight dialog pumps messages, so a re-entrant click could queue the same row twice. Every row is re-checked against the conditions the candidates were built from, since its state may also have moved on meanwhile.
         var skippedBlocked = new List<UpdateRowViewModel>();
@@ -145,7 +161,7 @@ public partial class MainViewModel
         _installPreflightsOpen++;
         try
         {
-            resolvedCandidates = await ResolveInstallCandidatesAsync(candidates, skippedBlocked);
+            resolvedCandidates = await ResolveInstallCandidatesAsync(candidates, skippedBlocked, automaticRun);
         }
         finally
         {
@@ -153,8 +169,8 @@ public partial class MainViewModel
         }
 
         // The update may have started applying while the pre-flight window was up.
-        if (RefusedWhileSelfUpdateApplies("Install", tellUser: true))
-            return;
+        if (RefusedWhileSelfUpdateApplies("Install", tellUser: !automaticRun))
+            return new InstallEnqueueResult([], skippedBlocked);
 
         var resolved = ResolveLiveRows(resolvedCandidates)
             .Where(row => row.CanInstall
@@ -180,7 +196,7 @@ public partial class MainViewModel
         {
             // Nothing was queued; work that ended during the window may have been holding a waiting update back.
             ApplyWaitingSelfUpdateWhenIdle();
-            return;
+            return InstallEnqueueResult.Nothing;
         }
 
         // Only this batch's rows are sorted, critical first. The sort is stable, so rows tied on IsCritical keep their order; later rows append behind _installPending and a running batch is only extended.
@@ -200,7 +216,7 @@ public partial class MainViewModel
         if (toAdd.Count == 0)
         {
             ApplyWaitingSelfUpdateWhenIdle();
-            return;
+            return new InstallEnqueueResult([], skippedBlocked);
         }
 
         // One selection refresh for the whole batch: BeginInstall and the untick each re-walk every visible row, which is quadratic for a few hundred rows.
@@ -231,6 +247,7 @@ public partial class MainViewModel
         OnPropertyChanged(nameof(HeadlineCriticalText));
 
         _ = Background.Run(RunInstallLoopAsync(), _logging, "install loop");
+        return new InstallEnqueueResult(toAdd, skippedBlocked);
     }
 
     /// <summary>A scan that finished while the pre-flight window was up may have replaced or removed a candidate's row. A replaced row offering the same version is swapped for the live one, any other stale row is dropped, or the entry would be orphaned while the live row stays installable. An unknown row counts as live only while it is still in the table, as a row or sub-row.</summary>
@@ -268,9 +285,9 @@ public partial class MainViewModel
     /// <summary>Test seam for the battery check; the real one reads <c>SystemInformation.PowerStatus</c>.</summary>
     internal Func<(System.Windows.Forms.PowerLineStatus Line, float BatteryLifePercent)>? PowerStatusOverride { get; set; }
 
-    /// <summary>Checks what could spoil the batch before any row is queued, app-side and unelevated: a program the update would overwrite may be running (winget's Visual Studio exit code 8006), the disk may be too small, the connection metered or the battery low. Unattended runs (<see cref="App.IsUnattended"/>) skip these checks: a blocked row is skipped with its reason recorded. Interactive with nothing to report: the candidates come back unchanged, no window. Otherwise one pre-flight window lists every warning and blocked group; Start returns the accepted rows, Cancel returns none.</summary>
+    /// <summary>Checks what could spoil the batch before any row is queued, app-side and unelevated: a program the update would overwrite may be running (winget's Visual Studio exit code 8006), the disk may be too small, the connection metered or the battery low. Unattended runs (<see cref="App.IsUnattended"/>) skip these checks: a blocked row is skipped with its reason recorded. An automatic run (<paramref name="automatic"/>) is treated like the unattended branch and skips every blocked row, whatever the reason. Interactive with nothing to report: the candidates come back unchanged, no window. Otherwise one pre-flight window lists every warning and blocked group; Start returns the accepted rows, Cancel returns none.</summary>
     private async Task<List<UpdateRowViewModel>> ResolveInstallCandidatesAsync(
-        IReadOnlyList<UpdateRowViewModel> candidates, List<UpdateRowViewModel> skipped)
+        IReadOnlyList<UpdateRowViewModel> candidates, List<UpdateRowViewModel> skipped, bool automatic = false)
     {
         var accepted = new List<UpdateRowViewModel>(candidates.Count);
 
@@ -293,8 +310,8 @@ public partial class MainViewModel
                 continue;
             }
 
-            // Never asked about and never closed: it is the next run's job, not a failure.
-            if (blocker.SkipOnly)
+            // Never asked about and never closed: it is the next run's job, not a failure. An automatic run asks nobody, so every blocked row is this kind.
+            if (blocker.SkipOnly || automatic)
             {
                 SkipRowInUse(row, blocker);
                 skipped.Add(row);
@@ -311,7 +328,8 @@ public partial class MainViewModel
             blocked.Add((row, blocker));
         }
 
-        if (App.IsUnattended)
+        // An automatic run shows no window: the disk, connection and battery lines are the scheduler's conditions (it waits for them).
+        if (App.IsUnattended || automatic)
             return accepted;
 
         var blockerLines = InstallPreflightLineViewModel.FromBlockedGroups(blocked);

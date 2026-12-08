@@ -65,6 +65,25 @@ public interface IRowActions
     {
     }
 
+    /// <summary>True while the package is on the list the automatic update run is limited to.</summary>
+    bool IsAutoUpdateListed(UpdateRowViewModel row) => false;
+
+    /// <summary>True while the package is excluded from the automatic update run.</summary>
+    bool IsAutoUpdateNever(UpdateRowViewModel row) => false;
+
+    /// <summary>True while the automatic update run only touches the packages on its list.</summary>
+    bool AutoUpdateLimitedToList => false;
+
+    /// <summary>Adds the row's package to, or removes it from, the list the automatic update run is limited to.</summary>
+    void ToggleAutoUpdateListed(UpdateRowViewModel row)
+    {
+    }
+
+    /// <summary>Adds the row's package to, or removes it from, the packages the automatic update run never touches.</summary>
+    void ToggleAutoUpdateNever(UpdateRowViewModel row)
+    {
+    }
+
     /// <summary>Ignores every version of this one package (not just the current one).</summary>
     void IgnoreAllVersions(UpdateRowViewModel row)
     {

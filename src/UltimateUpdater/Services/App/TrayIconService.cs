@@ -31,6 +31,9 @@ public sealed class TrayIconService : IDisposable
 
     public event Action? OpenRequested;
 
+    /// <summary>Raised when the user clicks a balloon, just before <see cref="OpenRequested"/>: a balloon that points at certain rows selects them first.</summary>
+    public event Action? BalloonClicked;
+
     public event Action? ScanRequested;
 
     public event Action? ExitRequested;
@@ -49,7 +52,11 @@ public sealed class TrayIconService : IDisposable
         };
 
         _notifyIcon.DoubleClick += (_, _) => OpenRequested?.Invoke();
-        _notifyIcon.BalloonTipClicked += (_, _) => OpenRequested?.Invoke();
+        _notifyIcon.BalloonTipClicked += (_, _) =>
+        {
+            BalloonClicked?.Invoke();
+            OpenRequested?.Invoke();
+        };
         _notifyIcon.MouseUp += OnNotifyIconMouseUp;
     }
 

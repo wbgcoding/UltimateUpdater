@@ -394,6 +394,8 @@ public partial class App : Application
 
         _tray = new TrayIconService(logging);
         _tray.OpenRequested += () => Dispatcher.Invoke(mainWindow.BringToFront);
+        _tray.BalloonClicked += () => Dispatcher.Invoke(mainViewModel.SelectRowsOfLastBalloon);
+        mainViewModel.OpenAppRequested += () => Dispatcher.Invoke(mainWindow.BringToFront);
         _tray.ScanRequested += () => Dispatcher.Invoke(() => mainViewModel.ScanCommand.Execute(null));
         _tray.ExitRequested += () => Dispatcher.Invoke(ExitApplication);
         _tray.Show();
@@ -408,7 +410,7 @@ public partial class App : Application
         // lets the machine settle first: the first check waits for the startup delay.
         _scheduler = new AutomationScheduler(
             settings, logging, new AutomationStateStore(logging),
-            () => [new DelegateAutomationJob("scan", settings.Current.Automation.ScanSchedule, _ => mainViewModel.RunScheduledScanAsync())],
+            () => AutomationJobs(settings, mainViewModel),
             notifications, isOnline: NetworkAvailability.IsOnline);
         if (StartedInBackground)
             StartBackgroundRun(mainWindow, mainViewModel, notifications, settings, logging);
@@ -462,6 +464,24 @@ public partial class App : Application
         // dispatcher during startup. WPF marshals the resulting property changes itself.
         if (!StartedInBackground)
             _ = Task.Run(() => mainViewModel.CheckForSelfUpdateAsync(CancellationToken.None));
+    }
+
+    /// <summary>
+    /// The jobs the scheduler runs. Read at every tick, so a changed setting applies without a restart: the update scan
+    /// always, the automatic update run only while the user has switched it on.
+    /// </summary>
+    private static List<IAutomationJob> AutomationJobs(SettingsService settings, MainViewModel mainViewModel)
+    {
+        var automation = settings.Current.Automation;
+        var jobs = new List<IAutomationJob>
+        {
+            new DelegateAutomationJob("scan", automation.ScanSchedule, _ => mainViewModel.RunScheduledScanAsync()),
+        };
+
+        if (automation.Update.Enabled)
+            jobs.Add(new DelegateAutomationJob("update", automation.Update.Schedule, mainViewModel.RunAutoUpdateAsync));
+
+        return jobs;
     }
 
     /// <summary>
