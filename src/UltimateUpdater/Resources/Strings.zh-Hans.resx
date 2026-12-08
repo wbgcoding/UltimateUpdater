@@ -3584,4 +3584,31 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>重新检查此区域</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>仅显示此来源</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>关闭此来源</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>开启此来源</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>此来源在以后的搜索中保持关闭，直到你再次开启。</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>复制原因</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>单击仅显示其行。右键单击查看更多。</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>筛选已开启</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>找到的更新：{0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>来源：{0}</value>
+  </data>
 </root>

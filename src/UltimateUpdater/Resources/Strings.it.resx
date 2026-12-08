@@ -3584,4 +3584,31 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Ricontrolla quest'area</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Mostra solo questa fonte</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Disattiva questa fonte</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Attiva questa fonte</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>La fonte resta disattivata nelle ricerche future finché non la riattivi.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Copia il motivo</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Fai clic per vedere solo le sue righe. Clic destro per altro.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtro attivo</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Aggiornamenti trovati: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Fonte: {0}</value>
+  </data>
 </root>

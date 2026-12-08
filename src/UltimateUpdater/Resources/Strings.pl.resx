@@ -3584,4 +3584,31 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Sprawdź ponownie ten obszar</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Pokaż tylko to źródło</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Wyłącz to źródło</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Włącz to źródło</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>Źródło pozostanie wyłączone w kolejnych wyszukiwaniach, dopóki go ponownie nie włączysz.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Kopiuj przyczynę</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Kliknij, aby pokazać tylko jej wiersze. Kliknij prawym przyciskiem, aby zobaczyć więcej.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtr włączony</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Znalezione aktualizacje: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Źródło: {0}</value>
+  </data>
 </root>

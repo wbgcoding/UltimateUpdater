@@ -3584,4 +3584,31 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Diesen Bereich neu prüfen</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Nur diese Quelle anzeigen</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Diese Quelle abschalten</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Diese Quelle einschalten</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>Die Quelle bleibt bei künftigen Suchen aus, bis du sie wieder einschaltest.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Grund kopieren</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Klick zeigt nur ihre Zeilen. Rechtsklick für mehr.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filter aktiv</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Gefundene Updates: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Quelle: {0}</value>
+  </data>
 </root>

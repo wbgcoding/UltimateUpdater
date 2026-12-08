@@ -3584,4 +3584,31 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Verifică din nou această zonă</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Afișează doar această sursă</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Dezactivează această sursă</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Activează această sursă</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>Sursa rămâne dezactivată la căutările viitoare până când o activezi din nou.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Copiază motivul</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Clic pentru a vedea doar rândurile ei. Clic dreapta pentru mai multe.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtru activ</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Actualizări găsite: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Sursă: {0}</value>
+  </data>
 </root>

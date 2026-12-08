@@ -3584,4 +3584,31 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Dit onderdeel opnieuw controleren</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Alleen deze bron tonen</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Deze bron uitschakelen</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Deze bron inschakelen</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>De bron blijft uit bij toekomstige zoekopdrachten tot je hem weer inschakelt.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Reden kopiëren</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Klik om alleen de bijbehorende rijen te tonen. Rechtsklik voor meer.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filter aan</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Gevonden updates: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Bron: {0}</value>
+  </data>
 </root>

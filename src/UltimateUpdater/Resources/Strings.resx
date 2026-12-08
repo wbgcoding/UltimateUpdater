@@ -3584,4 +3584,31 @@ Continue with admin rights?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Check this area again</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Show only this source</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Switch this source off</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Switch this source on</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>The source stays off for future searches until you switch it on again.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Copy the reason</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Click to show only its rows. Right-click for more.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filter on</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Updates found: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Source: {0}</value>
+  </data>
 </root>

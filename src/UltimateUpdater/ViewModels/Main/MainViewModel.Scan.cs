@@ -157,7 +157,7 @@ public partial class MainViewModel
         }
     }
 
-    /// <summary>Clicking a source pill toggles it. Off: its rows leave the table at once and the next scan skips it; the pill stays, dimmed. It writes the same setting the settings window shows.</summary>
+    /// <summary>The pill menu's switch for a source (a pill click only filters). Off: its rows leave the table at once and the next scan skips it; the pill stays, dimmed. It writes the same setting the settings window shows.</summary>
     [RelayCommand]
     private void ToggleSource(string? sourceId)
     {
@@ -166,6 +166,10 @@ public partial class MainViewModel
 
         var nowEnabled = !IsSourceEnabled(sourceId);
         ApplySourceEnabled(sourceId, nowEnabled);
+
+        // A switched-off source shows no rows, so a filter on it would only show an empty table.
+        if (!nowEnabled && IsSourceFilterFor(sourceId))
+            SourceFilter = null;
 
         if (_providerStatusById.TryGetValue(sourceId, out var pill))
             pill.IsEnabled = nowEnabled;
@@ -742,6 +746,7 @@ public partial class MainViewModel
                 vm = new ProviderStatusViewModel(status.SourceId, category, tier)
                 {
                     IsEnabled = IsSourceEnabled(status.SourceId),
+                    IsFilterActive = IsSourceFilterFor(status.SourceId),
                 };
                 _providerStatusById[status.SourceId] = vm;
                 ProviderStatuses.Add(vm);

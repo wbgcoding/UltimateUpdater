@@ -3584,4 +3584,31 @@ Esto no se puede deshacer.</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Volver a comprobar esta área</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Mostrar solo esta fuente</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Desactivar esta fuente</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Activar esta fuente</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>La fuente permanece desactivada en futuras búsquedas hasta que la actives de nuevo.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Copiar el motivo</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Haz clic para ver solo sus filas. Clic derecho para más.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtro activo</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Actualizaciones encontradas: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Fuente: {0}</value>
+  </data>
 </root>

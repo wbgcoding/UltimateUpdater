@@ -3584,4 +3584,31 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>この項目を再確認</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>このソースのみ表示</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>このソースをオフにする</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>このソースをオンにする</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>再びオンにするまで、今後の検索でもこのソースはオフのままです。</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>原因をコピー</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>クリックするとこのソースの行だけを表示します。右クリックでその他の操作。</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>フィルター適用中</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>見つかった更新: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>ソース: {0}</value>
+  </data>
 </root>

@@ -3584,4 +3584,31 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupRescanRowTooltip" xml:space="preserve">
     <value>Bu alanı yeniden denetle</value>
   </data>
+  <data name="PillFilter" xml:space="preserve">
+    <value>Yalnızca bu kaynağı göster</value>
+  </data>
+  <data name="PillDisable" xml:space="preserve">
+    <value>Bu kaynağı kapat</value>
+  </data>
+  <data name="PillEnable" xml:space="preserve">
+    <value>Bu kaynağı aç</value>
+  </data>
+  <data name="PillDisableTooltip" xml:space="preserve">
+    <value>Kaynak, yeniden açana kadar sonraki aramalarda kapalı kalır.</value>
+  </data>
+  <data name="PillCopyError" xml:space="preserve">
+    <value>Nedeni kopyala</value>
+  </data>
+  <data name="PillClickHint" xml:space="preserve">
+    <value>Yalnızca satırlarını göstermek için tıklayın. Daha fazlası için sağ tıklayın.</value>
+  </data>
+  <data name="PillFilterOn" xml:space="preserve">
+    <value>Filtre açık</value>
+  </data>
+  <data name="PillFound" xml:space="preserve">
+    <value>Bulunan güncellemeler: {0}</value>
+  </data>
+  <data name="FilterChipSource" xml:space="preserve">
+    <value>Kaynak: {0}</value>
+  </data>
 </root>

@@ -226,18 +226,18 @@ public partial class MainViewModel
     }
 
     /// <summary>Each pill's sort and filter keys as <see cref="PillView"/> last applied them, and the scanning flag its filter reads.</summary>
-    private Dictionary<ProviderStatusViewModel, (int RunningRank, bool IsNoteworthy, string DisplayName)> _pillViewKeys = [];
+    private Dictionary<ProviderStatusViewModel, (int RunningRank, bool IsNoteworthy, bool IsFilterActive, string DisplayName)> _pillViewKeys = [];
 
     private bool _pillViewAppliedWhileScanning;
 
     /// <summary>A Refresh raises a Reset and the pills' ItemsControl rebuilds every pill button, closing an open tooltip or menu and dropping a click in progress, which on the flush tick would happen several times a second. The view needs one only when a key it sorts or filters by changed (<see cref="ProviderStatusViewModel.RunningRank"/>, IsNoteworthy, the name, <see cref="IsScanning"/>). A pill is added before its first status is applied, so one not seen here yet counts as a change.</summary>
     private void RefreshPillViewIfKeysChanged()
     {
-        var keys = new Dictionary<ProviderStatusViewModel, (int RunningRank, bool IsNoteworthy, string DisplayName)>(ProviderStatuses.Count);
+        var keys = new Dictionary<ProviderStatusViewModel, (int RunningRank, bool IsNoteworthy, bool IsFilterActive, string DisplayName)>(ProviderStatuses.Count);
         var changed = _pillViewAppliedWhileScanning != IsScanning;
         foreach (var pill in ProviderStatuses)
         {
-            var key = (pill.RunningRank, pill.IsNoteworthy, pill.DisplayName);
+            var key = (pill.RunningRank, pill.IsNoteworthy, pill.IsFilterActive, pill.DisplayName);
             keys[pill] = key;
             if (!_pillViewKeys.TryGetValue(pill, out var applied) || applied != key)
                 changed = true;
@@ -310,6 +310,10 @@ public partial class MainViewModel
 
         // A source switched off from its pill drops out of the table at once.
         if (!IsSourceEnabled(row.Item.SourceId))
+            return false;
+
+        // The pill filter: one source's rows only.
+        if (SourceFilter is not null && !IsSourceFilterFor(row.Item.SourceId))
             return false;
 
         if (ShowOnlyCritical && !row.IsCritical)

@@ -392,7 +392,7 @@ public partial class MainWindow : FluentWindow
         InstallBand.InstallBar.BeginAnimation(PillProgressBar.ValueProperty, glide);
     }
 
-    /// <summary>Enter and Space on the source pill (see <see cref="KeyboardActivation"/>); Ctrl+C on an error pill copies its reason, as the right-click does.</summary>
+    /// <summary>Enter and Space on the source pill (see <see cref="KeyboardActivation"/>); Ctrl+C on an error pill copies its reason, as the menu entry does.</summary>
     private void OnClickTargetKeyDown(object sender, System.Windows.Input.KeyEventArgs e) => HandleClickTargetKeyDown(sender, e);
 
     /// <summary>The shared body of the click-target key handlers: also used by the table's sortable column headers.</summary>
@@ -409,8 +409,12 @@ public partial class MainWindow : FluentWindow
         KeyboardActivation.ActivateOnEnterOrSpace(sender, e);
     }
 
-    /// <summary>Right-click a source pill to copy its raw error reason, as the tooltip says. No-op for a pill with nothing to copy.</summary>
-    private void OnErrorPillRightClick(object sender, MouseButtonEventArgs e) => CopyErrorReason(sender);
+    /// <summary>The pill menu's "Copy the reason" entry, as Ctrl+C on the pill does. The menu belongs to the pill it opened on, which is its placement target.</summary>
+    private void OnPillCopyErrorClick(object sender, RoutedEventArgs e)
+    {
+        if (((sender as System.Windows.Controls.MenuItem)?.Parent as System.Windows.Controls.ContextMenu)?.PlacementTarget is { } pill)
+            CopyErrorReason(pill);
+    }
 
     /// <summary>True when the element is a pill with a reason and that reason was put on the clipboard.</summary>
     private static bool CopyErrorReason(object sender)
