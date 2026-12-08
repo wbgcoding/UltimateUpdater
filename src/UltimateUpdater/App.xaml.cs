@@ -434,7 +434,7 @@ public partial class App : Application
         else
             _scheduler.Start(StartedInTray ? TimeSpan.FromMinutes(settings.Current.Automation.StartupDelayMinutes) : null);
 
-        StartBackgroundTaskSync(settings, logging);
+        StartBackgroundTaskSync(settings, logging, mainViewModel);
 
         StartInstallerSignals(mainWindow, mainViewModel);
 
@@ -507,7 +507,7 @@ public partial class App : Application
     /// Keeps the Task Scheduler tasks equal to the settings: at every start (which also follows a moved portable
     /// folder), on every settings change (debounced) and on a reset. Never in an unattended run.
     /// </summary>
-    private void StartBackgroundTaskSync(SettingsService settings, LoggingService logging)
+    private void StartBackgroundTaskSync(SettingsService settings, LoggingService logging, MainViewModel mainViewModel)
     {
         // A task-started copy would rewrite the very task that started it.
         if (IsUnattended || StartedInBackground)
@@ -532,6 +532,36 @@ public partial class App : Application
         settings.SaveRequested += () => _ = Background.Run(serviceSetup.EvaluateAsync(), logging, "background service setup");
         settings.WasReset += () => _ = Background.Run(sync.RemoveAllAsync(), logging, "background task removal");
         _ = Background.Run(sync.SyncAsync(), logging, "background task sync");
+
+        var state = new AutomationStateStore(logging);
+        mainViewModel.AutomationLinks = new SettingsAutomationLinks
+        {
+            SyncNow = sync.SyncAsync,
+            LastError = () => sync.LastError,
+            ConfigPending = () => configWriter.Pending,
+            PushConfig = configWriter.PushIfChangedAsync,
+            ServiceOffered = () => ServiceAvailability.IsPerMachineInstall(AppPaths.IsInstalled, Environment.ProcessPath, ProgramFilesPaths.ProgramFiles),
+            ServiceRouteActive = () => ServiceAvailability.Current(settings.Current.Automation).Route == BackgroundRoute.Service,
+            RemoveService = serviceSetup.RemoveAsync,
+            SubscribeStatus = callback =>
+            {
+                sync.LastErrorChanged += callback;
+                configWriter.PendingChanged += callback;
+                return new StatusSubscription(() =>
+                {
+                    sync.LastErrorChanged -= callback;
+                    configWriter.PendingChanged -= callback;
+                });
+            },
+            LastRun = id => state.GetLastRun(id),
+            GuardCount = key => state.GetGuardEnforcements(key),
+        };
+    }
+
+    /// <summary>Ends a subscription to the sync's and the config writer's events when disposed.</summary>
+    private sealed class StatusSubscription(Action unsubscribe) : IDisposable
+    {
+        public void Dispose() => unsubscribe();
     }
 
     /// <summary>

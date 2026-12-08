@@ -281,24 +281,6 @@
   <data name="SettingsScanGroup" xml:space="preserve">
     <value>Tarama</value>
   </data>
-  <data name="SettingsIntervalLabel" xml:space="preserve">
-    <value>Otomatik tarama sıklığı</value>
-  </data>
-  <data name="SettingsIntervalOff" xml:space="preserve">
-    <value>Kapalı</value>
-  </data>
-  <data name="SettingsIntervalHours6" xml:space="preserve">
-    <value>6 saat</value>
-  </data>
-  <data name="SettingsIntervalHours12" xml:space="preserve">
-    <value>12 saat</value>
-  </data>
-  <data name="SettingsIntervalDaily" xml:space="preserve">
-    <value>24 saat</value>
-  </data>
-  <data name="SettingsIntervalWeekly" xml:space="preserve">
-    <value>7 gün</value>
-  </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
     <value>Başlangıçta tara</value>
   </data>
@@ -449,9 +431,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Bu program henüz geri yükleme noktası oluşturmadı</value>
-  </data>
-  <data name="SettingsIntervalDesc" xml:space="preserve">
-    <value>Arka planda güncellemelerin ne sıklıkta kontrol edileceği.</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Uygulama her başladığında bir kez tara.</value>
@@ -3898,5 +3877,86 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Tabloyu grupla</value>
+  </data>
+  <data name="AutoCleanupRemove" xml:space="preserve">
+    <value>Planı kaldır</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Bu temizlik planı kaldırılsın mı? Profilin kendisi kalır.</value>
+  </data>
+  <data name="AutoUpdateScopeAll" xml:space="preserve">
+    <value>Tüm güncellemeler</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Yalnızca listemdeki programlar</value>
+  </data>
+  <data name="AutoUpdateSourcesAll" xml:space="preserve">
+    <value>Tüm kaynaklar</value>
+  </data>
+  <data name="AutoUpdateSourcesCount" xml:space="preserve">
+    <value>{0} kaynak</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>Gecikme yok</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} dk</value>
+  </data>
+  <data name="AutomationModeAsk" xml:space="preserve">
+    <value>Önce bana sor</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Görev artık yok</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>{0} kez yeniden kapatıldı</value>
+  </data>
+  <data name="ScheduleKindOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="ScheduleKindDaily" xml:space="preserve">
+    <value>Her gün</value>
+  </data>
+  <data name="ScheduleKindWeekly" xml:space="preserve">
+    <value>Her hafta</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>Her saat</value>
+  </data>
+  <data name="ScheduleEveryHours" xml:space="preserve">
+    <value>Her {0} saatte</value>
+  </data>
+  <data name="ScheduleEveryDays" xml:space="preserve">
+    <value>Her {0} günde</value>
+  </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Sonraki çalışma: {0}</value>
+  </data>
+  <data name="ScheduleLastRun" xml:space="preserve">
+    <value>Son çalışma: {0}</value>
+  </data>
+  <data name="ScheduleNeverRun" xml:space="preserve">
+    <value>Henüz çalışmadı</value>
+  </data>
+  <data name="ScheduleKindInterval" xml:space="preserve">
+    <value>Aralıklı</value>
+  </data>
+  <data name="ScheduleKindAtLogon" xml:space="preserve">
+    <value>Oturum açılırken</value>
+  </data>
+  <data name="ScheduleTimeInvalid" xml:space="preserve">
+    <value>08:30 gibi bir saat gir.</value>
+  </data>
+  <data name="ScheduleLogonNow" xml:space="preserve">
+    <value>hemen</value>
+  </data>
+  <data name="ScheduleLogonDelay" xml:space="preserve">
+    <value>{0} dakika sonra</value>
+  </data>
+  <data name="ScheduleNextRunAtLogon" xml:space="preserve">
+    <value>Sonraki çalışma: bir sonraki oturum açılışında</value>
   </data>
 </root>

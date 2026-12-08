@@ -430,7 +430,7 @@ public partial class WindowLayoutTests
             // The combos' own FontFamily/FontStyle/FontWeight/FontStretch, taken from a live element,
             // rather than guessing at what the CardCombo style resolves to - MeasureTextWidth then
             // measures with the exact font the box itself renders with.
-            var reference = (ComboBox)window.FindName("IntervalCombo")!;
+            var reference = (ComboBox)window.FindName("CleanupRetentionCombo")!;
             var typeface = new Typeface(reference.FontFamily, reference.FontStyle, reference.FontWeight, reference.FontStretch);
             const double FontSize = 14; // CardCombo style's own Setter
 
@@ -458,7 +458,6 @@ public partial class WindowLayoutTests
 
             // The option lists re-raise their text only on the view model's own language switch, which
             // just ran for the other language: refresh them for German.
-            foreach (var option in viewModel.IntervalOptions) option.RefreshDisplay();
             foreach (var option in viewModel.RetentionCountOptions) option.RefreshDisplay();
             foreach (var option in viewModel.LogRetentionOptions) option.RefreshDisplay();
             foreach (var option in viewModel.HistoryRetentionOptions) option.RefreshDisplay();
@@ -467,7 +466,6 @@ public partial class WindowLayoutTests
             // Select the widest German option on every combo, so its closed box actually measures
             // that text once rendered below - a ComboBox's closed box only ever measures its SELECTED
             // item (this file's style comment above), never its widest possible one.
-            viewModel.ScanIntervalMinutes = Widest(viewModel.IntervalOptions, o => o.Display, o => o.Minutes);
             viewModel.RegistryBackupRetentionCount = Widest(viewModel.RetentionCountOptions, o => o.Display, o => o.Count);
             viewModel.LogRetentionDays = Widest(viewModel.LogRetentionOptions, o => o.Display, o => o.Days);
             viewModel.HistoryRetentionDays = Widest(viewModel.HistoryRetentionOptions, o => o.Display, o => o.Days);
@@ -484,7 +482,6 @@ public partial class WindowLayoutTests
             ((Expander)window.FindName("RetentionDetailsExpander")!).IsExpanded = true;
             _ = WpfHarness.RenderWindow(window, "settings-combo-widths-de", (int)window.Width, 2200);
 
-            AssertComboFitsSelection("IntervalCombo", viewModel.IntervalOptions.First(o => o.Minutes == viewModel.ScanIntervalMinutes).Display);
             AssertComboFitsSelection("CleanupRetentionCombo", viewModel.RetentionCountOptions.First(o => o.Count == viewModel.RegistryBackupRetentionCount).Display);
             AssertComboFitsSelection("KeepForRetentionCombo", viewModel.KeepForOptions.First(o => o.Days == viewModel.KeepForChoice).Display);
             AssertComboFitsSelection("LogRetentionCombo", viewModel.LogRetentionOptions.First(o => o.Days == viewModel.LogRetentionDays).Display);
@@ -698,7 +695,6 @@ public partial class WindowLayoutTests
             var autoScanCard = FindByName<Border>(content!, "AutoScanCard");
             Assert.NotNull(autoScanCard);
             AssertRightEdgesAlign(autoScanCard!,
-                FindByName<FrameworkElement>(autoScanCard!, "IntervalCombo"),
                 FindByName<FrameworkElement>(autoScanCard!, "ScanOnStartToggle"),
                 FindByName<FrameworkElement>(autoScanCard!, "ScanMeteredToggle"));
 

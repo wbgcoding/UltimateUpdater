@@ -281,24 +281,6 @@
   <data name="SettingsScanGroup" xml:space="preserve">
     <value>Scanare</value>
   </data>
-  <data name="SettingsIntervalLabel" xml:space="preserve">
-    <value>Scanare automată la fiecare</value>
-  </data>
-  <data name="SettingsIntervalOff" xml:space="preserve">
-    <value>Dezactivat</value>
-  </data>
-  <data name="SettingsIntervalHours6" xml:space="preserve">
-    <value>6 ore</value>
-  </data>
-  <data name="SettingsIntervalHours12" xml:space="preserve">
-    <value>12 ore</value>
-  </data>
-  <data name="SettingsIntervalDaily" xml:space="preserve">
-    <value>24 ore</value>
-  </data>
-  <data name="SettingsIntervalWeekly" xml:space="preserve">
-    <value>7 zile</value>
-  </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
     <value>Scanare la pornire</value>
   </data>
@@ -449,9 +431,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Niciun punct de restaurare de la acest program încă</value>
-  </data>
-  <data name="SettingsIntervalDesc" xml:space="preserve">
-    <value>Cât de des se verifică actualizările în fundal.</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Scanează o dată la fiecare pornire a aplicației.</value>
@@ -3898,5 +3877,86 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Grupează tabelul</value>
+  </data>
+  <data name="AutoCleanupRemove" xml:space="preserve">
+    <value>Elimină planul</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Elimini acest plan de curățare? Profilul în sine rămâne.</value>
+  </data>
+  <data name="AutoUpdateScopeAll" xml:space="preserve">
+    <value>Toate actualizările</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Doar programele din lista mea</value>
+  </data>
+  <data name="AutoUpdateSourcesAll" xml:space="preserve">
+    <value>Toate sursele</value>
+  </data>
+  <data name="AutoUpdateSourcesCount" xml:space="preserve">
+    <value>{0} surse</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>Fără întârziere</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="AutomationModeAsk" xml:space="preserve">
+    <value>Întreabă-mă mai întâi</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Automat</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Sarcina nu mai există</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>Dezactivat din nou de {0} ori</value>
+  </data>
+  <data name="ScheduleKindOff" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="ScheduleKindDaily" xml:space="preserve">
+    <value>Zilnic</value>
+  </data>
+  <data name="ScheduleKindWeekly" xml:space="preserve">
+    <value>Săptămânal</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>În fiecare oră</value>
+  </data>
+  <data name="ScheduleEveryHours" xml:space="preserve">
+    <value>La fiecare {0} ore</value>
+  </data>
+  <data name="ScheduleEveryDays" xml:space="preserve">
+    <value>La fiecare {0} zile</value>
+  </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Următoarea rulare: {0}</value>
+  </data>
+  <data name="ScheduleLastRun" xml:space="preserve">
+    <value>Ultima rulare: {0}</value>
+  </data>
+  <data name="ScheduleNeverRun" xml:space="preserve">
+    <value>Încă nu a rulat</value>
+  </data>
+  <data name="ScheduleKindInterval" xml:space="preserve">
+    <value>La interval</value>
+  </data>
+  <data name="ScheduleKindAtLogon" xml:space="preserve">
+    <value>La conectare</value>
+  </data>
+  <data name="ScheduleTimeInvalid" xml:space="preserve">
+    <value>Introdu o oră, de exemplu 08:30.</value>
+  </data>
+  <data name="ScheduleLogonNow" xml:space="preserve">
+    <value>imediat</value>
+  </data>
+  <data name="ScheduleLogonDelay" xml:space="preserve">
+    <value>după {0} minute</value>
+  </data>
+  <data name="ScheduleNextRunAtLogon" xml:space="preserve">
+    <value>Următoarea rulare: la următoarea conectare</value>
   </data>
 </root>

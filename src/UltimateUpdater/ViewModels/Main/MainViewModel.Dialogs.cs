@@ -565,6 +565,11 @@ public partial class MainViewModel
         settingsViewModel.IgnoreListChanged += ResyncIgnoreState;
         settingsViewModel.DataReset += OnDataReset;
 
+        // The automation page reads the task sync, the service and the stored last runs of the running app.
+        settingsViewModel.AttachAutomation(AutomationLinks ?? new SettingsAutomationLinks());
+        settingsViewModel.OpenCleanupProfile = _ => ShowCleanup();
+        _openSettingsViewModel = settingsViewModel;
+
         // An ignore made in the table while the ignore list dialog is open shows up there at once. The forwarder is removed when the settings window closes, so this view model never keeps a dead settings view model alive.
         if (_forwardIgnoreMarks is not null)
             IgnoreMarksChanged -= _forwardIgnoreMarks;
@@ -600,8 +605,16 @@ public partial class MainViewModel
 
     private Action? _forwardIgnoreMarks;
 
+    /// <summary>What the automation page needs of the running app. Set by the app once the background task sync exists; null in a view model built without it.</summary>
+    internal SettingsAutomationLinks? AutomationLinks { get; set; }
+
+    private SettingsViewModel? _openSettingsViewModel;
+
     private void OnSettingsClosed()
     {
+        _openSettingsViewModel?.DetachAutomation();
+        _openSettingsViewModel = null;
+
         if (_forwardIgnoreMarks is not null)
         {
             IgnoreMarksChanged -= _forwardIgnoreMarks;

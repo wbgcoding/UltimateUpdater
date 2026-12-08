@@ -281,24 +281,6 @@
   <data name="SettingsScanGroup" xml:space="preserve">
     <value>Scannen</value>
   </data>
-  <data name="SettingsIntervalLabel" xml:space="preserve">
-    <value>Automatisch scannen elke</value>
-  </data>
-  <data name="SettingsIntervalOff" xml:space="preserve">
-    <value>Uit</value>
-  </data>
-  <data name="SettingsIntervalHours6" xml:space="preserve">
-    <value>6 uur</value>
-  </data>
-  <data name="SettingsIntervalHours12" xml:space="preserve">
-    <value>12 uur</value>
-  </data>
-  <data name="SettingsIntervalDaily" xml:space="preserve">
-    <value>24 uur</value>
-  </data>
-  <data name="SettingsIntervalWeekly" xml:space="preserve">
-    <value>7 dagen</value>
-  </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
     <value>Scannen bij opstarten</value>
   </data>
@@ -449,9 +431,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Nog geen herstelpunt van dit programma</value>
-  </data>
-  <data name="SettingsIntervalDesc" xml:space="preserve">
-    <value>Hoe vaak op de achtergrond naar updates wordt gezocht.</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Eenmalig scannen bij elke start van de app.</value>
@@ -3898,5 +3877,86 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Tabel groeperen</value>
+  </data>
+  <data name="AutoCleanupRemove" xml:space="preserve">
+    <value>Plan verwijderen</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Dit opschoonplan verwijderen? Het profiel zelf blijft bestaan.</value>
+  </data>
+  <data name="AutoUpdateScopeAll" xml:space="preserve">
+    <value>Alle updates</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Alleen programma's op mijn lijst</value>
+  </data>
+  <data name="AutoUpdateSourcesAll" xml:space="preserve">
+    <value>Alle bronnen</value>
+  </data>
+  <data name="AutoUpdateSourcesCount" xml:space="preserve">
+    <value>{0} bronnen</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>Geen vertraging</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="AutomationModeAsk" xml:space="preserve">
+    <value>Eerst vragen</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Taak bestaat niet meer</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>{0} keer weer uitgezet</value>
+  </data>
+  <data name="ScheduleKindOff" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="ScheduleKindDaily" xml:space="preserve">
+    <value>Dagelijks</value>
+  </data>
+  <data name="ScheduleKindWeekly" xml:space="preserve">
+    <value>Wekelijks</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>Elk uur</value>
+  </data>
+  <data name="ScheduleEveryHours" xml:space="preserve">
+    <value>Elke {0} uur</value>
+  </data>
+  <data name="ScheduleEveryDays" xml:space="preserve">
+    <value>Elke {0} dagen</value>
+  </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Volgende keer: {0}</value>
+  </data>
+  <data name="ScheduleLastRun" xml:space="preserve">
+    <value>Laatst uitgevoerd: {0}</value>
+  </data>
+  <data name="ScheduleNeverRun" xml:space="preserve">
+    <value>Nog niet uitgevoerd</value>
+  </data>
+  <data name="ScheduleKindInterval" xml:space="preserve">
+    <value>Met een interval</value>
+  </data>
+  <data name="ScheduleKindAtLogon" xml:space="preserve">
+    <value>Bij het aanmelden</value>
+  </data>
+  <data name="ScheduleTimeInvalid" xml:space="preserve">
+    <value>Voer een tijd in zoals 08:30.</value>
+  </data>
+  <data name="ScheduleLogonNow" xml:space="preserve">
+    <value>meteen</value>
+  </data>
+  <data name="ScheduleLogonDelay" xml:space="preserve">
+    <value>na {0} minuten</value>
+  </data>
+  <data name="ScheduleNextRunAtLogon" xml:space="preserve">
+    <value>Volgende keer: bij het volgende aanmelden</value>
   </data>
 </root>

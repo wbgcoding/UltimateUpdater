@@ -281,24 +281,6 @@
   <data name="SettingsScanGroup" xml:space="preserve">
     <value>Scan</value>
   </data>
-  <data name="SettingsIntervalLabel" xml:space="preserve">
-    <value>Automatic scan every</value>
-  </data>
-  <data name="SettingsIntervalOff" xml:space="preserve">
-    <value>Off</value>
-  </data>
-  <data name="SettingsIntervalHours6" xml:space="preserve">
-    <value>6 hours</value>
-  </data>
-  <data name="SettingsIntervalHours12" xml:space="preserve">
-    <value>12 hours</value>
-  </data>
-  <data name="SettingsIntervalDaily" xml:space="preserve">
-    <value>24 hours</value>
-  </data>
-  <data name="SettingsIntervalWeekly" xml:space="preserve">
-    <value>7 days</value>
-  </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
     <value>Scan on start</value>
   </data>
@@ -449,9 +431,6 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
     <value>No restore point from this program yet</value>
-  </data>
-  <data name="SettingsIntervalDesc" xml:space="preserve">
-    <value>How often to check for updates in the background.</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Scan once each time the app starts.</value>
@@ -3898,5 +3877,86 @@ Continue with admin rights?</value>
   </data>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Group the table</value>
+  </data>
+  <data name="AutoCleanupRemove" xml:space="preserve">
+    <value>Remove plan</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Remove this cleanup plan? The profile itself stays.</value>
+  </data>
+  <data name="AutoUpdateScopeAll" xml:space="preserve">
+    <value>All updates</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Only programs on my list</value>
+  </data>
+  <data name="AutoUpdateSourcesAll" xml:space="preserve">
+    <value>All sources</value>
+  </data>
+  <data name="AutoUpdateSourcesCount" xml:space="preserve">
+    <value>{0} sources</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>No delay</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="AutomationModeAsk" xml:space="preserve">
+    <value>Ask me first</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Automatically</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Task no longer exists</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>Switched off again {0} times</value>
+  </data>
+  <data name="ScheduleKindOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="ScheduleKindDaily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="ScheduleKindWeekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>Every hour</value>
+  </data>
+  <data name="ScheduleEveryHours" xml:space="preserve">
+    <value>Every {0} hours</value>
+  </data>
+  <data name="ScheduleEveryDays" xml:space="preserve">
+    <value>Every {0} days</value>
+  </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Next run: {0}</value>
+  </data>
+  <data name="ScheduleLastRun" xml:space="preserve">
+    <value>Last run: {0}</value>
+  </data>
+  <data name="ScheduleNeverRun" xml:space="preserve">
+    <value>Not run yet</value>
+  </data>
+  <data name="ScheduleKindInterval" xml:space="preserve">
+    <value>At an interval</value>
+  </data>
+  <data name="ScheduleKindAtLogon" xml:space="preserve">
+    <value>At sign-in</value>
+  </data>
+  <data name="ScheduleTimeInvalid" xml:space="preserve">
+    <value>Enter a time like 08:30.</value>
+  </data>
+  <data name="ScheduleLogonNow" xml:space="preserve">
+    <value>right away</value>
+  </data>
+  <data name="ScheduleLogonDelay" xml:space="preserve">
+    <value>after {0} minutes</value>
+  </data>
+  <data name="ScheduleNextRunAtLogon" xml:space="preserve">
+    <value>Next run: at the next sign-in</value>
   </data>
 </root>

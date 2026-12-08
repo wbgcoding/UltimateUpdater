@@ -281,24 +281,6 @@
   <data name="SettingsScanGroup" xml:space="preserve">
     <value>Recherche</value>
   </data>
-  <data name="SettingsIntervalLabel" xml:space="preserve">
-    <value>Recherche automatique toutes les</value>
-  </data>
-  <data name="SettingsIntervalOff" xml:space="preserve">
-    <value>Désactivée</value>
-  </data>
-  <data name="SettingsIntervalHours6" xml:space="preserve">
-    <value>6 heures</value>
-  </data>
-  <data name="SettingsIntervalHours12" xml:space="preserve">
-    <value>12 heures</value>
-  </data>
-  <data name="SettingsIntervalDaily" xml:space="preserve">
-    <value>24 heures</value>
-  </data>
-  <data name="SettingsIntervalWeekly" xml:space="preserve">
-    <value>7 jours</value>
-  </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
     <value>Rechercher au démarrage</value>
   </data>
@@ -449,9 +431,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Aucun point de restauration de ce programme pour l'instant</value>
-  </data>
-  <data name="SettingsIntervalDesc" xml:space="preserve">
-    <value>Fréquence de recherche des mises à jour en arrière-plan.</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Rechercher une fois à chaque démarrage de l'application.</value>
@@ -3898,5 +3877,86 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>Grouper le tableau</value>
+  </data>
+  <data name="AutoCleanupRemove" xml:space="preserve">
+    <value>Supprimer le plan</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Supprimer ce plan de nettoyage ? Le profil lui-même est conservé.</value>
+  </data>
+  <data name="AutoUpdateScopeAll" xml:space="preserve">
+    <value>Toutes les mises à jour</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Seulement les programmes de ma liste</value>
+  </data>
+  <data name="AutoUpdateSourcesAll" xml:space="preserve">
+    <value>Toutes les sources</value>
+  </data>
+  <data name="AutoUpdateSourcesCount" xml:space="preserve">
+    <value>{0} sources</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>Sans délai</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="AutomationModeAsk" xml:space="preserve">
+    <value>Me demander d'abord</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Automatiquement</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>La tâche n'existe plus</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>Désactivé de nouveau {0} fois</value>
+  </data>
+  <data name="ScheduleKindOff" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="ScheduleKindDaily" xml:space="preserve">
+    <value>Chaque jour</value>
+  </data>
+  <data name="ScheduleKindWeekly" xml:space="preserve">
+    <value>Chaque semaine</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>Toutes les heures</value>
+  </data>
+  <data name="ScheduleEveryHours" xml:space="preserve">
+    <value>Toutes les {0} heures</value>
+  </data>
+  <data name="ScheduleEveryDays" xml:space="preserve">
+    <value>Tous les {0} jours</value>
+  </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Prochaine exécution : {0}</value>
+  </data>
+  <data name="ScheduleLastRun" xml:space="preserve">
+    <value>Dernière exécution : {0}</value>
+  </data>
+  <data name="ScheduleNeverRun" xml:space="preserve">
+    <value>Pas encore exécuté</value>
+  </data>
+  <data name="ScheduleKindInterval" xml:space="preserve">
+    <value>À intervalle</value>
+  </data>
+  <data name="ScheduleKindAtLogon" xml:space="preserve">
+    <value>À l'ouverture de session</value>
+  </data>
+  <data name="ScheduleTimeInvalid" xml:space="preserve">
+    <value>Saisissez une heure comme 08:30.</value>
+  </data>
+  <data name="ScheduleLogonNow" xml:space="preserve">
+    <value>immédiatement</value>
+  </data>
+  <data name="ScheduleLogonDelay" xml:space="preserve">
+    <value>après {0} minutes</value>
+  </data>
+  <data name="ScheduleNextRunAtLogon" xml:space="preserve">
+    <value>Prochaine exécution : à la prochaine ouverture de session</value>
   </data>
 </root>

@@ -281,24 +281,6 @@
   <data name="SettingsScanGroup" xml:space="preserve">
     <value>扫描</value>
   </data>
-  <data name="SettingsIntervalLabel" xml:space="preserve">
-    <value>自动扫描间隔</value>
-  </data>
-  <data name="SettingsIntervalOff" xml:space="preserve">
-    <value>关闭</value>
-  </data>
-  <data name="SettingsIntervalHours6" xml:space="preserve">
-    <value>6 小时</value>
-  </data>
-  <data name="SettingsIntervalHours12" xml:space="preserve">
-    <value>12 小时</value>
-  </data>
-  <data name="SettingsIntervalDaily" xml:space="preserve">
-    <value>24 小时</value>
-  </data>
-  <data name="SettingsIntervalWeekly" xml:space="preserve">
-    <value>7 天</value>
-  </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
     <value>启动时扫描</value>
   </data>
@@ -449,9 +431,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
     <value>此程序尚无还原点</value>
-  </data>
-  <data name="SettingsIntervalDesc" xml:space="preserve">
-    <value>后台检查更新的频率。</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>每次应用启动时扫描一次。</value>
@@ -3898,5 +3877,86 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="GroupByTooltip" xml:space="preserve">
     <value>对表格分组</value>
+  </data>
+  <data name="AutoCleanupRemove" xml:space="preserve">
+    <value>删除计划</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>要删除此清理计划吗？配置文件本身会保留。</value>
+  </data>
+  <data name="AutoUpdateScopeAll" xml:space="preserve">
+    <value>所有更新</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>仅限我列表中的程序</value>
+  </data>
+  <data name="AutoUpdateSourcesAll" xml:space="preserve">
+    <value>所有来源</value>
+  </data>
+  <data name="AutoUpdateSourcesCount" xml:space="preserve">
+    <value>{0} 个来源</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>无延迟</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="AutomationModeAsk" xml:space="preserve">
+    <value>先询问我</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>任务已不存在</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>已重新关闭 {0} 次</value>
+  </data>
+  <data name="ScheduleKindOff" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ScheduleKindDaily" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="ScheduleKindWeekly" xml:space="preserve">
+    <value>每周</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>每小时</value>
+  </data>
+  <data name="ScheduleEveryHours" xml:space="preserve">
+    <value>每 {0} 小时</value>
+  </data>
+  <data name="ScheduleEveryDays" xml:space="preserve">
+    <value>每 {0} 天</value>
+  </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>下次运行：{0}</value>
+  </data>
+  <data name="ScheduleLastRun" xml:space="preserve">
+    <value>上次运行：{0}</value>
+  </data>
+  <data name="ScheduleNeverRun" xml:space="preserve">
+    <value>尚未运行</value>
+  </data>
+  <data name="ScheduleKindInterval" xml:space="preserve">
+    <value>按间隔</value>
+  </data>
+  <data name="ScheduleKindAtLogon" xml:space="preserve">
+    <value>登录时</value>
+  </data>
+  <data name="ScheduleTimeInvalid" xml:space="preserve">
+    <value>请输入类似 08:30 的时间。</value>
+  </data>
+  <data name="ScheduleLogonNow" xml:space="preserve">
+    <value>立即</value>
+  </data>
+  <data name="ScheduleLogonDelay" xml:space="preserve">
+    <value>{0} 分钟后</value>
+  </data>
+  <data name="ScheduleNextRunAtLogon" xml:space="preserve">
+    <value>下次运行：下次登录时</value>
   </data>
 </root>

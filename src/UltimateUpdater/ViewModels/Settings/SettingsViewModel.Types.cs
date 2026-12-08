@@ -81,18 +81,6 @@ public partial class SettingsViewModel : ObservableObject
         private void Release() => onRelease(path);
     }
 
-    public sealed class IntervalOption(int minutes, string resourceKey) : ObservableObject
-    {
-        public int Minutes => minutes;
-
-        public string Display => LocalizationService.Instance[resourceKey];
-
-        internal void RefreshDisplay() => OnPropertyChanged(nameof(Display));
-
-        /// <summary>WPF's ComboBoxItem automation peer uses this as the item's accessible name when the bound object is not a string; without it a screen reader announces the .NET type name.</summary>
-        public override string ToString() => Display;
-    }
-
     public sealed class RetentionOption(int count) : ObservableObject
     {
         public int Count => count;
@@ -101,7 +89,7 @@ public partial class SettingsViewModel : ObservableObject
 
         internal void RefreshDisplay() => OnPropertyChanged(nameof(Display));
 
-        /// <summary>See <see cref="IntervalOption.ToString"/>.</summary>
+        /// <summary>WPF's ComboBoxItem automation peer uses this as the item's accessible name when the bound object is not a string; without it a screen reader announces the .NET type name.</summary>
         public override string ToString() => Display;
     }
 
@@ -119,7 +107,7 @@ public partial class SettingsViewModel : ObservableObject
 
         internal void RefreshDisplay() => OnPropertyChanged(nameof(Display));
 
-        /// <summary>See <see cref="IntervalOption.ToString"/>.</summary>
+        /// <summary>See <see cref="RetentionOption.ToString"/>.</summary>
         public override string ToString() => Display;
     }
 
@@ -139,7 +127,7 @@ public partial class SettingsViewModel : ObservableObject
 
         internal void RefreshDisplay() => OnPropertyChanged(nameof(Display));
 
-        /// <summary>See <see cref="IntervalOption.ToString"/>.</summary>
+        /// <summary>See <see cref="RetentionOption.ToString"/>.</summary>
         public override string ToString() => Display;
     }
 }
