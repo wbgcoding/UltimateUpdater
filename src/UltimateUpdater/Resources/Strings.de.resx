@@ -1418,9 +1418,6 @@ Das kann nicht rückgängig gemacht werden.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Verwaiste Verweise</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Entfernt App-Paths-, Shared-DLLs-, ActiveX/COM- und Autostart-Einträge, deren Ziel nicht mehr existiert. Standardmäßig aus; vor jeder Löschung wird automatisch eine Sicherung angelegt.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Verwaiste Deinstallationseinträge</value>
   </data>
@@ -1588,9 +1585,6 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repariert Systemdateien direkt, meist schnell, einmal gestartet besser durchlaufen lassen.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Entfernt defekte App-Paths-Verknüpfungen, Shared-DLLs-Referenzzähler, ActiveX/COM-Registrierungen und Autostart-Einträge; vorher wird gesichert, funktionierende Einträge bleiben unberührt.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Entfernt Einträge unter Programme und Features, deren Programm bereits fehlt; vorher wird gesichert.</value>

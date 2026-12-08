@@ -1418,9 +1418,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>孤立した参照</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>対象が存在しなくなった App Paths、Shared DLLs、ActiveX/COM、および自動起動の項目を削除します。既定ではオフです。削除前に自動的にバックアップが作成されます。</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>孤立したアンインストール項目</value>
   </data>
@@ -1588,9 +1585,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>システムファイルをその場で修復します。通常は速く、開始したら完了させるのが最善です。</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>壊れた App Paths のショートカット、Shared DLLs の参照カウント、ActiveX/COM の登録、自動起動項目を削除します。まずバックアップが作成され、まだ機能しているものには触れません。</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>対応するプログラムがすでに存在しない「プログラムと機能」の項目を削除します。まずバックアップが作成されます。</value>

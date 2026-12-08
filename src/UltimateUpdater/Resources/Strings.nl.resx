@@ -1418,9 +1418,6 @@ Dit kan niet ongedaan worden gemaakt.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Verweesde verwijzingen</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Verwijdert App Paths-, Shared DLLs-, ActiveX/COM- en autostart-items waarvan het doel niet meer bestaat. Standaard uit; er wordt automatisch een back-up gemaakt voordat er iets wordt verwijderd.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Verweesde verwijderitems</value>
   </data>
@@ -1588,9 +1585,6 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repareert systeembestanden ter plekke, meestal snel, dus laat het na het starten bij voorkeur voltooien.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Verwijdert kapotte App Paths-snelkoppelingen, Shared DLLs-referentietellingen, ActiveX/COM-registraties en autostart-items; er wordt eerst een back-up gemaakt en niets dat nog werkt wordt aangeraakt.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Verwijdert een item uit de lijst Programma's en onderdelen waarvan het programma al weg is; er wordt eerst een back-up gemaakt.</value>

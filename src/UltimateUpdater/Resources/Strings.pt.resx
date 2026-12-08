@@ -1418,9 +1418,6 @@ Isso não pode ser desfeito.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Referências órfãs</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Remove entradas de App Paths, Shared DLLs, ActiveX/COM e de inicialização automática cujo destino não existe mais. Desativado por padrão; um backup é feito automaticamente antes de qualquer exclusão.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Entradas de desinstalação órfãs</value>
   </data>
@@ -1588,9 +1585,6 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repara os arquivos do sistema no local, geralmente com rapidez; depois de iniciado, é melhor deixá-lo terminar.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Remove atalhos App Paths quebrados, contagens de referência de Shared DLLs, registros ActiveX/COM e entradas de inicialização automática; um backup é feito primeiro e nada que ainda funciona é tocado.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Remove uma entrada da lista Programas e Funcionalidades cujo programa já desapareceu; é criada uma cópia de segurança primeiro.</value>

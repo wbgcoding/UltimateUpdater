@@ -35,12 +35,12 @@ public class RegistryTreeDeleteTests : IDisposable
     }
 
     private RegistryFinding BrokenKeyFinding() =>
-        new(RegistryCleanupCategory.AppPaths, @"HKCU\" + _relativeRoot + @"\app.exe", null, "app.exe", Broken);
+        new(RegistryCleanupCategory.UninstallEntries, @"HKCU\" + _relativeRoot + @"\app.exe", null, "app.exe", Broken);
 
     private void CreateBrokenKeyWithChild()
     {
         using var key = Registry.CurrentUser.CreateSubKey(_relativeRoot + @"\app.exe");
-        key.SetValue(string.Empty, Broken);
+        key.SetValue("UninstallString", Broken);
         key.CreateSubKey("Child").Dispose();
     }
 

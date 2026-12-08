@@ -1418,9 +1418,6 @@ Esto no se puede deshacer.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Referencias huérfanas</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Elimina entradas de App Paths, Shared DLLs, ActiveX/COM y de inicio automático cuyo destino ya no existe. Desactivado por defecto; se hace una copia de seguridad automáticamente antes de eliminar nada.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Entradas de desinstalación huérfanas</value>
   </data>
@@ -1588,9 +1585,6 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repara archivos del sistema directamente, suele ser rápido y es mejor dejar que termine una vez iniciada.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Elimina accesos directos de App Paths rotos, recuentos de referencias de Shared DLLs, registros ActiveX/COM y entradas de inicio automático; primero se hace una copia de seguridad y no se toca nada que siga funcionando.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Elimina de la lista Programas y características una entrada cuyo programa ya no existe; primero se crea una copia de seguridad.</value>

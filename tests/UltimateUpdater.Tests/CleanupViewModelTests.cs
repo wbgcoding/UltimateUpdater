@@ -556,28 +556,27 @@ public partial class CleanupViewModelTests : IDisposable
         Assert.True(item.Entries.First(e => e.DisplayName == "B").IsSelected);
     }
 
-    /// <summary>An exclusion stored as a bare registry key path (the format before value rows had their own
-    /// paths) still starts every value row under that key unchecked.</summary>
+    /// <summary>A permanent exclusion stored as a registry row path starts exactly that row unchecked.</summary>
     [Fact]
-    public void A_bare_registry_key_exclusion_unchecks_the_value_rows_under_that_key()
+    public void A_registry_key_exclusion_unchecks_only_that_row()
     {
-        const string key = @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\SharedDLLs";
+        const string root = @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
         var settings = CreateSettings();
-        settings.Current.CleanupPermanentlyExcludedPaths.Add(key);
+        settings.Current.CleanupPermanentlyExcludedPaths.Add(root + @"\a");
         var viewModel = Create(settings);
         var item = viewModel.Items.First(i => i.Target.Kind == CleanupKind.RegistryCleanup);
-        var a = new RegistryFinding(RegistryCleanupCategory.SharedDlls, key, @"C:\gone\a.dll", "a.dll", @"C:\gone\a.dll");
-        var b = new RegistryFinding(RegistryCleanupCategory.AppPaths, @"HKLM\SOFTWARE\Other", null, "other", @"C:\gone.exe");
+        var a = new RegistryFinding(RegistryCleanupCategory.UninstallEntries, root + @"\a", null, "a", @"C:\gone\a.exe");
+        var b = new RegistryFinding(RegistryCleanupCategory.UninstallEntries, root + @"\b", null, "other", @"C:\gone.exe");
         item.SetRegistryFindings([a, b]);
         item.SetEntries(
         [
-            new CleanupEntry(CleanupService.RegistryEntryPath(a), "a.dll", 0, 1, DateTimeOffset.MinValue, DateTimeOffset.MinValue, CleanupEntryType.Other),
+            new CleanupEntry(CleanupService.RegistryEntryPath(a), "a", 0, 1, DateTimeOffset.MinValue, DateTimeOffset.MinValue, CleanupEntryType.Other),
             new CleanupEntry(CleanupService.RegistryEntryPath(b), "other", 0, 1, DateTimeOffset.MinValue, DateTimeOffset.MinValue, CleanupEntryType.Other),
         ]);
 
         viewModel.ApplyPermanentExclusions(item);
 
-        Assert.False(item.Entries.First(e => e.DisplayName == "a.dll").IsSelected);
+        Assert.False(item.Entries.First(e => e.DisplayName == "a").IsSelected);
         Assert.True(item.Entries.First(e => e.DisplayName == "other").IsSelected);
     }
 

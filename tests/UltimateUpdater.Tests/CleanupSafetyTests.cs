@@ -205,7 +205,7 @@ public class CleanupSafetyTests
     [Fact]
     public void Only_the_targets_someone_might_still_want_start_switched_off()
     {
-        // The 2 registry-cleanup rows join this list too: a registry writer earns no
+        // The registry-cleanup row joins this list too: a registry writer earns no
         // default trust the way an obviously-safe temp folder does. So does the app-cache
         // sweep, broader and less individually reviewed than the rest of this table.
         string[] offByDefault =
@@ -216,7 +216,7 @@ public class CleanupSafetyTests
             // The component store cleanup belongs to the Thorough profile only (the Standard profile has no
             // component store in the normal safe preset), so it starts off like the repair rows.
             "component-cleanup",
-            "registry-orphaned-references", "registry-orphaned-uninstall",
+            "registry-orphaned-uninstall",
             "driver-cleanup",
             "old-python-versions",
             "app-cache-sweep",
@@ -783,6 +783,7 @@ public class CleanupAdversarialAuditTests : IDisposable
         var targets = CleanupWorker.ResolveElevatedTargets(
         [
             "not-a-real-catalogue-id",
+            "registry-orphaned-references",
             @"C:\Windows\System32",
             @"C:\Users\someone\Documents\report.docx",
             "windows-temp",

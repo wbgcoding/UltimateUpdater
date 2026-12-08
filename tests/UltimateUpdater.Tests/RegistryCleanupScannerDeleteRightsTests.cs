@@ -48,7 +48,7 @@ public class RegistryCleanupScannerDeleteRightsTests
             DenyOwnDeleteAccess(relativePath);
 
             var finding = new RegistryFinding(
-                RegistryCleanupCategory.ActiveXCom, $@"HKCU\{relativePath}", ValueName: null, "Scratch", "C:\\missing.dll");
+                RegistryCleanupCategory.UninstallEntries, $@"HKCU\{relativePath}", ValueName: null, "Scratch", "C:\\missing.dll");
 
             Assert.False(RegistryCleanupScanner.CanDeleteForTest(finding));
         }
@@ -69,7 +69,7 @@ public class RegistryCleanupScannerDeleteRightsTests
         try
         {
             var finding = new RegistryFinding(
-                RegistryCleanupCategory.ActiveXCom, $@"HKCU\{relativePath}", ValueName: null, "Scratch", "C:\\missing.dll");
+                RegistryCleanupCategory.UninstallEntries, $@"HKCU\{relativePath}", ValueName: null, "Scratch", "C:\\missing.dll");
 
             Assert.True(RegistryCleanupScanner.CanDeleteForTest(finding));
         }
@@ -93,7 +93,7 @@ public class RegistryCleanupScannerDeleteRightsTests
             DenyOwnDeleteAccess(childPath);
 
             var finding = new RegistryFinding(
-                RegistryCleanupCategory.ActiveXCom, $@"HKCU\{relativePath}", ValueName: null, "Scratch", "C:\\missing.dll");
+                RegistryCleanupCategory.UninstallEntries, $@"HKCU\{relativePath}", ValueName: null, "Scratch", "C:\\missing.dll");
 
             Assert.False(RegistryCleanupScanner.CanDeleteForTest(finding));
         }
@@ -116,7 +116,7 @@ public class RegistryCleanupScannerDeleteRightsTests
             Registry.CurrentUser.CreateSubKey(deep).Dispose();
 
             var finding = new RegistryFinding(
-                RegistryCleanupCategory.ActiveXCom, $@"HKCU\{relativePath}", ValueName: null, "Scratch", "C:\\missing.dll");
+                RegistryCleanupCategory.UninstallEntries, $@"HKCU\{relativePath}", ValueName: null, "Scratch", "C:\\missing.dll");
 
             Assert.False(RegistryCleanupScanner.CanDeleteForTest(finding));
         }

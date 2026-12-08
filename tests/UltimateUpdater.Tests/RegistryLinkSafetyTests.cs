@@ -47,7 +47,7 @@ public class RegistryLinkSafetyTests : IDisposable
         {
             PlantMarker(key);
             using var app = key.CreateSubKey("app.exe");
-            app.SetValue(string.Empty, broken);
+            app.SetValue("UninstallString", broken);
         }
 
         RegistryBackupService.RealLinkDetectorForTest.Value = (_, name, _) => name == "Root";
@@ -56,7 +56,7 @@ public class RegistryLinkSafetyTests : IDisposable
         Assert.DoesNotContain("app.exe", text);
 
         var finding = new RegistryFinding(
-            RegistryCleanupCategory.AppPaths, @"HKCU\" + _relativeRoot + @"\Root\app.exe", null, "app.exe", broken);
+            RegistryCleanupCategory.UninstallEntries, @"HKCU\" + _relativeRoot + @"\Root\app.exe", null, "app.exe", broken);
         Assert.Equal(0, RegistryCleanupScanner.Delete([finding], new LoggingService()));
         using var still = Registry.CurrentUser.OpenSubKey(_relativeRoot + @"\Root\app.exe");
         Assert.NotNull(still);
@@ -122,13 +122,13 @@ public class RegistryLinkSafetyTests : IDisposable
         var keyPath = @"HKCU\" + _relativeRoot + @"\app.exe";
         using (var key = Registry.CurrentUser.CreateSubKey(_relativeRoot + @"\app.exe"))
         {
-            key.SetValue(string.Empty, @"C:\wu-no-such-folder\app.exe");
+            key.SetValue("UninstallString", @"C:\wu-no-such-folder\app.exe");
             using var sub = key.CreateSubKey("Sub");
             PlantMarker(sub);
         }
 
         var finding = new RegistryFinding(
-            RegistryCleanupCategory.AppPaths, keyPath, null, "app.exe", @"C:\wu-no-such-folder\app.exe");
+            RegistryCleanupCategory.UninstallEntries, keyPath, null, "app.exe", @"C:\wu-no-such-folder\app.exe");
         var logging = new LoggingService();
 
         AlwaysReal();
@@ -186,20 +186,19 @@ public class RegistryLinkSafetyTests : IDisposable
     [Fact]
     public void An_HKLM_path_is_split_at_its_longest_root_on_a_segment_boundary()
     {
-        const string run = @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
+        const string root = @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
 
-        Assert.Equal((run, string.Empty), RegistryCleanupScanner.SplitAtHklmRoot(run));
-        Assert.Equal((run, "Updater"), RegistryCleanupScanner.SplitAtHklmRoot(run + @"\Updater"));
-        Assert.Equal((run, @"A\B"), RegistryCleanupScanner.SplitAtHklmRoot(run.ToUpperInvariant() + @"\A\B"));
-
-        // RunOnce is its own root, never a child of Run.
-        Assert.Equal((run + "Once", "X"), RegistryCleanupScanner.SplitAtHklmRoot(run + @"Once\X"));
+        Assert.Equal((root, string.Empty), RegistryCleanupScanner.SplitAtHklmRoot(root));
+        Assert.Equal((root, "Updater"), RegistryCleanupScanner.SplitAtHklmRoot(root + @"\Updater"));
+        Assert.Equal((root, @"A\B"), RegistryCleanupScanner.SplitAtHklmRoot(root.ToUpperInvariant() + @"\A\B"));
 
         // Outside every root, or merely sharing a prefix with one.
         Assert.Null(RegistryCleanupScanner.SplitAtHklmRoot(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion"));
-        Assert.Null(RegistryCleanupScanner.SplitAtHklmRoot(run + "X"));
+        Assert.Null(RegistryCleanupScanner.SplitAtHklmRoot(root + "X"));
+        Assert.Null(RegistryCleanupScanner.SplitAtHklmRoot(root + "X" + @"\Y"));
         Assert.Null(RegistryCleanupScanner.SplitAtHklmRoot(@"HKLM\SYSTEM\CurrentControlSet"));
-        Assert.Null(RegistryCleanupScanner.SplitAtHklmRoot(@"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\X"));
+        Assert.Null(RegistryCleanupScanner.SplitAtHklmRoot(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\X"));
+        Assert.Null(RegistryCleanupScanner.SplitAtHklmRoot(@"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\X"));
     }
 
     [Fact]

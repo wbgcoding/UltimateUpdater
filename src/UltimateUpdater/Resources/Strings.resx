@@ -1418,9 +1418,6 @@ This cannot be undone.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Orphaned references</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Removes App Paths, Shared DLLs, ActiveX/COM and Autostart entries whose target no longer exists. Off by default; a backup is made automatically before anything is deleted.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Orphaned uninstall entries</value>
   </data>
@@ -1588,9 +1585,6 @@ Continue with admin rights?</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repairs system files in place, usually quick, and best left to finish once started.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Removes broken App Paths shortcuts, Shared DLLs reference counts, ActiveX/COM registrations and autostart entries; a backup is made first and nothing still working is touched.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Removes an entry from the Programs and Features list whose program is already gone; a backup is made first.</value>

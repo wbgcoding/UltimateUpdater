@@ -1418,9 +1418,6 @@ Această acțiune nu poate fi anulată.</value>
   <data name="CleanupRegistryOrphans" xml:space="preserve">
     <value>Referințe orfane</value>
   </data>
-  <data name="CleanupRegistryOrphansDesc" xml:space="preserve">
-    <value>Elimină intrările App Paths, Shared DLLs, ActiveX/COM și de pornire automată a căror țintă nu mai există. Dezactivat implicit; se face automat un backup înainte de a șterge ceva.</value>
-  </data>
   <data name="CleanupRegistryUninstall" xml:space="preserve">
     <value>Intrări de dezinstalare orfane</value>
   </data>
@@ -1588,9 +1585,6 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupSystemRepairSfcConsequence" xml:space="preserve">
     <value>Repară fișierele de sistem pe loc, de obicei rapid, și este bine să lăsați procesul să se termine odată pornit.</value>
-  </data>
-  <data name="CleanupRegistryOrphansConsequence" xml:space="preserve">
-    <value>Elimină comenzile rapide App Paths defecte, numărătorile de referință Shared DLLs, înregistrările ActiveX/COM și intrările de pornire automată; se face mai întâi un backup și nimic care încă funcționează nu este atins.</value>
   </data>
   <data name="CleanupRegistryUninstallEntriesConsequence" xml:space="preserve">
     <value>Elimină o intrare din lista Programe și caracteristici al cărei program a dispărut deja; se face mai întâi un backup.</value>

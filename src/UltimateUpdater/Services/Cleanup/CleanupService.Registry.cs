@@ -5,9 +5,8 @@ namespace UltimateUpdater.Services.Cleanup;
 public partial class CleanupService
 {
     /// <summary>Counts broken references (see <see cref="RegistryCleanupScanner"/>) without touching anything.
-    /// A merged row scans every category it covers and reports their findings together; each
-    /// finding still carries its own real category (<see cref="RegistryFinding.Category"/>), only the
-    /// catalogue row they are grouped under changed.</summary>
+    /// A row scans every category it covers and reports their findings together; each finding carries its
+    /// own category (<see cref="RegistryFinding.Category"/>).</summary>
     private CleanupScanResult ScanRegistry(CleanupTarget target, CancellationToken cancellationToken)
     {
         if (target.RegistryCategories.Count == 0)
@@ -33,21 +32,12 @@ public partial class CleanupService
         };
     }
 
-    /// <summary>
-    /// A registry row's detail-list path. Findings that remove one value (SharedDLLs, Run entries) share their
-    /// key, so the value name is part of the path; otherwise unticking one of them would exclude them all.
-    /// </summary>
-    internal static string RegistryEntryPath(RegistryFinding finding) =>
-        string.IsNullOrEmpty(finding.ValueName) ? finding.KeyPath : $@"{finding.KeyPath}\{finding.ValueName}";
+    /// <summary>A registry row's detail-list path: the key the finding removes (a finding is always a whole key).</summary>
+    internal static string RegistryEntryPath(RegistryFinding finding) => finding.KeyPath;
 
-    /// <summary>
-    /// Whether an exclusion list covers a registry finding: by its own row path, or, for a finding that
-    /// removes one value, by the bare key path an earlier version stored for those rows (it then excludes
-    /// every value finding under that key, as it did back then).
-    /// </summary>
+    /// <summary>Whether an exclusion list covers a registry finding, by its row path.</summary>
     internal static bool IsRegistryFindingExcluded(RegistryFinding finding, ISet<string> excluded) =>
-        excluded.Contains(RegistryEntryPath(finding))
-        || (!string.IsNullOrEmpty(finding.ValueName) && excluded.Contains(finding.KeyPath));
+        excluded.Contains(RegistryEntryPath(finding));
 
     /// <summary>
     /// Cleans exactly the findings the dialog's own scan already reported, never a fresh scan: a full
@@ -69,9 +59,9 @@ public partial class CleanupService
             return new CleanupOutcome(0, 0, 0);
 
         // One filter, immediately before the only code below that writes, answering what the findings list
-        // cannot: may THIS target delete THIS key? A merged row covers several categories, so membership is
-        // checked against the finding's OWN category (never guessed from the target), and that category is
-        // what IsUnderRoots re-validates the key path against.
+        // cannot: may THIS target delete THIS key? Membership is checked against the finding's OWN
+        // category (never guessed from the target), and that category is what IsUnderRoots re-validates
+        // the key path against.
         // Out of scope: the elevated worker hands every selected target the same flat list, while the
         // backup below covers only the roots of the target running now; the first target through would
         // otherwise delete the others' keys before those were backed up.
@@ -98,8 +88,7 @@ public partial class CleanupService
         }
 
         // One combined backup ahead of the whole row's write, covering every root any of its categories
-        // could touch; Distinct because Autostart/Uninstall's own root lists already repeat across HKLM and
-        // HKCU views and a merged row must not back up (or count) the same key twice.
+        // could touch; Distinct so the same key is never backed up (or counted) twice.
         var rootKeys = target.RegistryCategories
             .SelectMany(RegistryCleanupScanner.RootKeys)
             .Distinct(StringComparer.OrdinalIgnoreCase)
