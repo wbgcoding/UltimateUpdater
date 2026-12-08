@@ -3797,4 +3797,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} erneut mit winget installieren? Es wird frisch heruntergeladen.</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Ein Neustart schließt alle offenen Programme. Speichere vorher deine Arbeit. Du bekommst 5 Minuten Vorwarnung.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Jetzt neu starten</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Später</value>
+  </data>
 </root>

@@ -3797,4 +3797,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>winget で {0} をもう一度インストールしますか？新しくダウンロードされます。</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>再起動するとすべての開いているプログラムが閉じます。先に作業内容を保存してください。5分前に通知されます。</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>今すぐ再起動</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>後で</value>
+  </data>
 </root>

@@ -3797,4 +3797,13 @@ Continue with admin rights?</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Install {0} again with winget? It is downloaded fresh.</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Restarting closes every open program. Save your work first. You get 5 minutes of warning.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
 </root>

@@ -3797,4 +3797,13 @@ Continuer avec les droits administrateur ?</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Installer {0} à nouveau avec winget ? Il est téléchargé à nouveau.</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Le redémarrage ferme tous les programmes ouverts. Enregistrez d'abord votre travail. Vous avez 5 minutes de préavis.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Redémarrer maintenant</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Plus tard</value>
+  </data>
 </root>

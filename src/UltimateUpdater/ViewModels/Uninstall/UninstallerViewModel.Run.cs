@@ -79,6 +79,9 @@ public sealed partial class UninstallerViewModel
     /// <summary>Asked to show the progress window of a run that just started. Set by whoever owns windows (the main view model); tests leave it empty.</summary>
     public Action<UninstallProgressViewModel>? ProgressRequested { get; set; }
 
+    /// <summary>Asked to restart the PC after a run left programs waiting for it; the argument names the programs. Set by whoever owns the countdown window (the main view model): while it is empty the progress window offers no restart button.</summary>
+    public Func<string, Task>? RestartRequest { get; set; }
+
     /// <summary>True while the progress window still has something to say or ask: a run, its wrap-up or a leftover step. The list window then offers "Show progress" in place of the Uninstall button.</summary>
     public bool HasPendingProgress => Progress is not null && (IsBusy || HasLeftovers);
 

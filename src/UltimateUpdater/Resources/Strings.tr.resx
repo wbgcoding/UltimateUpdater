@@ -3797,4 +3797,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} winget ile yeniden yüklensin mi? Baştan indirilir.</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Yeniden başlatma açık tüm programları kapatır. Önce çalışmanı kaydet. 5 dakika önceden uyarılırsın.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Şimdi yeniden başlat</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Daha sonra</value>
+  </data>
 </root>

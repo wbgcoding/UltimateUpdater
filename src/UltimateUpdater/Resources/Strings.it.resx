@@ -3797,4 +3797,13 @@ Continuare con privilegi di amministratore?</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Installare di nuovo {0} con winget? Viene scaricato da zero.</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Il riavvio chiude tutti i programmi aperti. Salva prima il tuo lavoro. Hai 5 minuti di preavviso.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Riavvia ora</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Più tardi</value>
+  </data>
 </root>

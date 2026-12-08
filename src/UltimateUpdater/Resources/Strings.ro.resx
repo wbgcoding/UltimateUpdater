@@ -3797,4 +3797,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Instalezi din nou {0} cu winget? Se descarcă de la zero.</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Repornirea închide toate programele deschise. Salvează-ți mai întâi munca. Primești 5 minute de avertizare.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Repornește acum</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Mai târziu</value>
+  </data>
 </root>

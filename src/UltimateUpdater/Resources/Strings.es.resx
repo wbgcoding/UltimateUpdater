@@ -3797,4 +3797,13 @@ Esto no se puede deshacer.</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>¿Instalar {0} de nuevo con winget? Se descarga desde cero.</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Reiniciar cierra todos los programas abiertos. Guarda tu trabajo antes. Tienes 5 minutos de aviso.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Reiniciar ahora</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
 </root>

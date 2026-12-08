@@ -3797,4 +3797,13 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Zainstalować {0} ponownie przez winget? Zostanie pobrany od nowa.</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Ponowne uruchomienie zamyka wszystkie otwarte programy. Najpierw zapisz swoją pracę. Dostaniesz 5 minut ostrzeżenia.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Uruchom ponownie teraz</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Później</value>
+  </data>
 </root>

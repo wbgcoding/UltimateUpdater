@@ -236,6 +236,18 @@
             <TextBlock x:Name="NeedsRestartLine" Text="{Binding NeedsRestartText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
                        Visibility="{Binding NeedsRestart, Converter={StaticResource BoolToVisibility}}"/>
+            <!-- A removal waits for a restart: asked only once nothing else is going on, never started by itself. The restart goes through the countdown window. -->
+            <StackPanel x:Name="RestartPanel" Margin="0,8,0,0"
+                        Visibility="{Binding CanRequestRestart, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock x:Name="RestartWarnLine" Text="{Binding Loc[UninstallerRestartWarn], Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <ui:Button x:Name="RestartNowButton" Command="{Binding RestartNowCommand}" Appearance="Secondary" MinWidth="96" Margin="0,0,10,0"
+                               Content="{Binding Loc[UninstallerRestartNow]}"/>
+                    <ui:Button x:Name="RestartLaterButton" Command="{Binding RestartLaterCommand}" Appearance="Secondary" MinWidth="96"
+                               Content="{Binding Loc[UninstallerRestartLater]}"/>
+                </StackPanel>
+            </StackPanel>
             <TextBlock x:Name="LeftoversFreedLine" Text="{Binding Owner.LeftoversFreedText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                        Visibility="{Binding Owner.HasLeftoversFreed, Converter={StaticResource BoolToVisibility}}"/>

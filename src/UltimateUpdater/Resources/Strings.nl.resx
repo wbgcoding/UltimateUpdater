@@ -3797,4 +3797,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} opnieuw installeren met winget? Het wordt opnieuw gedownload.</value>
   </data>
+  <data name="UninstallerRestartWarn" xml:space="preserve">
+    <value>Opnieuw opstarten sluit alle geopende programma's. Sla eerst je werk op. Je krijgt 5 minuten waarschuwing.</value>
+  </data>
+  <data name="UninstallerRestartNow" xml:space="preserve">
+    <value>Nu opnieuw opstarten</value>
+  </data>
+  <data name="UninstallerRestartLater" xml:space="preserve">
+    <value>Later</value>
+  </data>
 </root>
