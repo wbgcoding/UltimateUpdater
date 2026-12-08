@@ -1233,7 +1233,11 @@ public class CleanupServiceTests : IDisposable
 
         try
         {
-            var service = new CleanupService(_logging) { WindowsOldFolders = () => [old, bt, gone, link] };
+            var service = new CleanupService(_logging)
+            {
+                WindowsOldFolders = () => [old, bt, gone, link],
+                PreviousInstallationOwner = _ => FakeSystemDrive.InstallerOwner,
+            };
 
             var scan = await service.ScanAsync(WindowsOldRow(), CancellationToken.None);
 
@@ -1270,6 +1274,7 @@ public class CleanupServiceTests : IDisposable
         var service = new CleanupService(_logging)
         {
             WindowsOldFolders = () => [old],
+            PreviousInstallationOwner = _ => FakeSystemDrive.InstallerOwner,
             DiskCleanupHandlerPresent = _ => true,
             DiskCleanupFolders = _ => [],
         };

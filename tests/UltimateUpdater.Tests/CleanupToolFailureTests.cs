@@ -223,6 +223,7 @@ public class CleanupToolFailureTests : IDisposable
             CleanmgrExecutable = script,
             SagesetProfileWriterFor = (number, handlers) => { written.Add((number, handlers.ToArray())); return true; },
             WindowsOldFolders = () => [folder],
+            PreviousInstallationOwner = _ => FakeSystemDrive.InstallerOwner,
         }.CleanAsync(
             new CleanupTarget("windows-old", "x", "y", CleanupKind.DiskCleanup, false, CleanupRiskLevel.Risky, "x", true)
             {

@@ -129,6 +129,14 @@ public partial class CleanupService
             return CleanupOutcome.Failure();
         }
 
+        // The elevated cleanmgr run deletes whatever sits in Windows.old and the upgrade folders; a folder of
+        // those names that an installer account does not own was put there by someone else.
+        if (previous && FirstUntrustedPreviousInstallation() is { } untrusted)
+        {
+            logging.Warn($"Cleanup: previous Windows installations not removed: '{untrusted}' is not owned by the system.");
+            return CleanupOutcome.Failure();
+        }
+
         // Without admin the profile cannot be written, and starting cleanmgr with its OWN dialogs would
         // leave this dialog waiting on a window the user did not ask for, and unable to cancel it.
         // Skip the target instead and say why.

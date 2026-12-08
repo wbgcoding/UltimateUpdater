@@ -1,4 +1,5 @@
 using System.IO;
+using System.Security.Principal;
 
 namespace UltimateUpdater.Services.Cleanup;
 
@@ -154,6 +155,22 @@ public partial class CleanupService
     /// <summary>Test seam: the folders measured as the previous installation. Null = the system drive's own.</summary>
     internal Func<IReadOnlyList<string>>? WindowsOldFolders { get; init; }
 
+    /// <summary>Test seam: the owner a previous-installation folder counts as having, instead of the one on disk.</summary>
+    internal Func<string, SecurityIdentifier?>? PreviousInstallationOwner { get; init; }
+
+    /// <summary>True for a real folder, no link on the way, that an installer account (Administrators, SYSTEM,
+    /// TrustedInstaller) owns. A standard user can create <c>C:\Windows.old</c> or <c>C:\$Windows.~BT</c>
+    /// themselves; one such planted folder must neither be measured nor handed to the elevated cleanmgr run.</summary>
+    private bool IsTrustedPreviousInstallation(string folder) =>
+        Path.IsPathFullyQualified(folder) && Directory.Exists(folder) && CleanupSafety.IsLocalPathWithoutLinks(folder)
+        && CleanupSafety.IsOwnedByInstaller(folder, PreviousInstallationOwner);
+
+    /// <summary>The previous-installation folder that exists but is not trusted (another owner, a link, not a
+    /// folder), or null. A run of the previous-installations profile is refused while there is one.</summary>
+    private string? FirstUntrustedPreviousInstallation() =>
+        (WindowsOldFolders?.Invoke() ?? SystemDrivePreviousInstallationFolders())
+            .FirstOrDefault(folder => (Directory.Exists(folder) || File.Exists(folder)) && !IsTrustedPreviousInstallation(folder));
+
     /// <summary>Upper bound for one folder's walk: far above a real Windows.old, so the figure stays a total and a
     /// walk that never ends (a tree that keeps growing) still stops.</summary>
     private const int WindowsOldMaxFiles = 5_000_000;
@@ -179,7 +196,7 @@ public partial class CleanupService
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            if (!Path.IsPathFullyQualified(folder) || !Directory.Exists(folder) || !CleanupSafety.IsLocalPathWithoutLinks(folder))
+            if (!IsTrustedPreviousInstallation(folder))
                 continue;
 
             var bytes = DirectorySizeWalker.Measure(

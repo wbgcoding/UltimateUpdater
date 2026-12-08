@@ -179,13 +179,13 @@ public static partial class CleanupSafety
 
     /// <summary>True when the folder, held open so it cannot be swapped meanwhile, is owned by an installer
     /// account. Unreadable or unlockable counts as not owned.</summary>
-    private static bool IsOwnedByInstaller(string folder)
+    internal static bool IsOwnedByInstaller(string folder, Func<string, SecurityIdentifier?>? ownerOverride = null)
     {
         using var pin = TryLockForUse(folder);
         if (pin is null)
             return false;
 
-        var owner = FolderOwnerForTest.Value is { } seam
+        var owner = (ownerOverride ?? FolderOwnerForTest.Value) is { } seam
             ? seam(folder)
             : new DirectoryInfo(folder).GetAccessControl(AccessControlSections.Owner).GetOwner(typeof(SecurityIdentifier)) as SecurityIdentifier;
         return owner is not null && IsInstallerOwner(owner);
