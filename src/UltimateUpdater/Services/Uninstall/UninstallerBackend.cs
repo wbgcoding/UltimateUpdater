@@ -102,6 +102,7 @@ public sealed class UninstallerBackend(
         SizeBytes = entry.SizeBytes,
         Success = true,
         Action = "uninstall",
+        WingetId = HistoryEntry.SafeWingetId(entry.WingetId),
     };
 
     public Task<IReadOnlyList<UninstallLeftoverGroup>> FindLeftoversAsync(
