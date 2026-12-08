@@ -1589,6 +1589,15 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Windows 自体のクリーンアップを、標準の検証済み選択内容のみで実行します。それ以上のことは行いません。</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>この後は、以前のバージョンの Windows に戻すことはできなくなります。</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>機能更新プログラムの後に残る Windows.old フォルダーです。Windows は約 10 日後に自動で削除します。</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>以前のバージョンの Windows</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Windows エラー報告</value>
   </data>

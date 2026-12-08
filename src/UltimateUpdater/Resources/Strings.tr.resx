@@ -1589,6 +1589,15 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Windows'un kendi temizliğini, standart, onaylanmış seçimiyle ve bundan fazlası olmadan çalıştırır.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Bundan sonra önceki Windows sürümüne geri dönemezsin.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>Bir özellik güncelleştirmesinin geride bıraktığı Windows.old klasörü. Windows bunu yaklaşık 10 gün sonra kendisi kaldırır.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Önceki Windows sürümü</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Windows hata raporları</value>
   </data>

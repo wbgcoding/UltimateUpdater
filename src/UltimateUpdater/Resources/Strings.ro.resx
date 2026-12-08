@@ -1589,6 +1589,15 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Rulează propria curățare a Windows cu selecția sa standard, verificată, și nimic în plus.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>După aceasta nu te vei mai putea întoarce la versiunea anterioară de Windows.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>Folderul Windows.old pe care îl lasă o actualizare de funcționalități. Windows îl elimină singur după aproximativ 10 zile.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Versiunea anterioară de Windows</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Rapoarte de eroare Windows</value>
   </data>

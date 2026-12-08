@@ -310,9 +310,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     /// <summary>Whether the size column has anything to show: a figure, "nothing found", the measuring dots or the wait spinner. Otherwise the column collapses so its MinWidth is not reserved as an empty box.</summary>
     public bool HasSizeCell => ShowsSize || ShowsNothingFound || IsScanning || IsWaiting || IsAnalyzingComponentStore;
 
-    /// <summary>Targets that cannot report a size in advance: a repair pass deletes nothing, and Disk Cleanup decides for itself what it removes, so it only has a size once at least one of its parts (a handler with a known folder) was measured. Their cell stays empty.</summary>
+    /// <summary>Targets that cannot report a size in advance: a repair pass deletes nothing, and Disk Cleanup decides for itself what it removes, so it only has a size once at least one of its parts (a handler with a known folder) was measured. The previous-Windows row measures its own folders, so it always has a figure (or says nothing found). Their cell stays empty.</summary>
     public bool HasUnknownSize => Target.Kind is CleanupKind.SystemRepair or CleanupKind.Defragmentation
-        || (Target.Kind == CleanupKind.DiskCleanup && !HasEntries);
+        || (Target.Kind == CleanupKind.DiskCleanup && !Target.RunsPreviousInstallations && !HasEntries);
 
     /// <summary>Marks the target as needing admin, which explains why some of it may be skipped.</summary>
     public bool NeedsElevation => Target.NeedsElevation;

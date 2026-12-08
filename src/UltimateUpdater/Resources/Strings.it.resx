@@ -1589,6 +1589,15 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Esegue la pulizia integrata di Windows con la sua selezione standard verificata e nient'altro.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Dopo questo non potrai più tornare alla versione precedente di Windows.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>La cartella Windows.old che lascia un aggiornamento delle funzionalità. Windows la rimuove da solo dopo circa 10 giorni.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Versione precedente di Windows</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Segnalazioni errori di Windows</value>
   </data>

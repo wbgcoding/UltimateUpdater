@@ -55,6 +55,7 @@ public static class CleanupGroups
         ["driver-installer-leftovers"] = CleanupGroupKey.Drivers,
 
         ["disk-cleanup"] = CleanupGroupKey.WindowsMaintenance,
+        ["windows-old"] = CleanupGroupKey.WindowsMaintenance,
 
         // Housekeeping of the Windows component store, so it sits with the other Windows-owned
         // maintenance targets; the card of component-cleanup also carries the read-only store analysis.

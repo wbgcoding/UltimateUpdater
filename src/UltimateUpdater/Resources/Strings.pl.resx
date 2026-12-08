@@ -1589,6 +1589,15 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Uruchamia własne czyszczenie Windows ze standardowym, sprawdzonym wyborem i bez niczego więcej.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Potem nie będzie już można wrócić do poprzedniej wersji systemu Windows.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>Folder Windows.old, który pozostaje po aktualizacji funkcji. System Windows sam usuwa go po około 10 dniach.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Poprzednia wersja systemu Windows</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Raporty o błędach systemu Windows</value>
   </data>

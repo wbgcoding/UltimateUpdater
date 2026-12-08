@@ -1589,6 +1589,15 @@ Esto no se puede deshacer.</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Ejecuta la limpieza propia de Windows con su selección estándar y comprobada, sin nada más.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Después ya no podrás volver a la versión anterior de Windows.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>La carpeta Windows.old que deja una actualización de características. Windows la elimina por sí mismo pasados unos 10 días.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Versión anterior de Windows</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Informes de errores de Windows</value>
   </data>

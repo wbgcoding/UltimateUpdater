@@ -141,4 +141,21 @@ public sealed record CleanupTarget(
     /// of <see cref="CleanupSafety.IsSafeToEmpty(string)"/>. Fixed in the catalogue; never read from the pipe.
     /// </summary>
     public bool DriverInstallerFolders { get; init; }
+
+    /// <summary>
+    /// The Disk Cleanup handlers a <see cref="CleanupKind.DiskCleanup"/> target runs. Only two shapes are ever
+    /// honoured, both fixed in the catalogue (never read from the pipe): the allow-list
+    /// (<c>CleanupService.SafeVolumeCaches</c>, profile 4711) or exactly <see cref="PreviousInstallationsHandler"/>
+    /// (profile 4712). Anything else runs as the allow-list, never as a handler list taken from here.
+    /// </summary>
+    public IReadOnlyList<string> DiskCleanupHandlers { get; init; } = [];
+
+    /// <summary>The Disk Cleanup handler that removes the Windows.old folder and the upgrade folders.</summary>
+    public const string PreviousInstallationsHandler = "Previous Installations";
+
+    /// <summary>True for the one Disk Cleanup target that runs only the previous-installations handler.</summary>
+    public bool RunsPreviousInstallations =>
+        Kind == CleanupKind.DiskCleanup
+        && DiskCleanupHandlers is [var only]
+        && string.Equals(only, PreviousInstallationsHandler, StringComparison.OrdinalIgnoreCase);
 }

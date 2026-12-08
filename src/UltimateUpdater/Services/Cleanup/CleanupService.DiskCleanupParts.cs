@@ -111,7 +111,9 @@ public partial class CleanupService
     /// below zero (a part that grew while cleanmgr ran frees nothing, it does not subtract from the others).
     /// Nothing measured before means nothing to report, as before.
     /// </summary>
-    internal CleanupOutcome FreedByParts(IReadOnlyList<CleanupEntry> before, CancellationToken cancellationToken)
+    internal CleanupOutcome FreedByParts(
+        IReadOnlyList<CleanupEntry> before, CancellationToken cancellationToken,
+        Func<CancellationToken, IReadOnlyList<CleanupEntry>>? measure = null)
     {
         if (before.Count == 0)
             return new CleanupOutcome(0, 0, 0);
@@ -119,7 +121,7 @@ public partial class CleanupService
         IReadOnlyList<CleanupEntry> after;
         try
         {
-            after = MeasureDiskCleanupParts(cancellationToken);
+            after = (measure ?? MeasureDiskCleanupParts)(cancellationToken);
         }
         catch (OperationCanceledException)
         {
@@ -142,5 +144,69 @@ public partial class CleanupService
     {
         var entries = MeasureDiskCleanupParts(cancellationToken);
         return new CleanupScanResult(entries.Sum(e => e.Bytes), entries.Sum(e => e.Files), 0) { Entries = entries };
+    }
+
+    // ---- Windows.old: measured here, removed only by Windows' own previous-installations handler ----
+
+    /// <summary>The folders a feature update leaves on the system drive, in the order they are listed.</summary>
+    private static readonly string[] PreviousInstallationFolderNames = ["Windows.old", "$Windows.~BT", "$Windows.~WS"];
+
+    /// <summary>Test seam: the folders measured as the previous installation. Null = the system drive's own.</summary>
+    internal Func<IReadOnlyList<string>>? WindowsOldFolders { get; init; }
+
+    /// <summary>Upper bound for one folder's walk: far above a real Windows.old, so the figure stays a total and a
+    /// walk that never ends (a tree that keeps growing) still stops.</summary>
+    private const int WindowsOldMaxFiles = 5_000_000;
+
+    private static IReadOnlyList<string> SystemDrivePreviousInstallationFolders()
+    {
+        // The system drive is read from the Windows folder, never from %SystemDrive% (a variable the caller controls).
+        var root = Path.GetPathRoot(KnownFolderPaths.Windows());
+        return string.IsNullOrEmpty(root)
+            ? []
+            : PreviousInstallationFolderNames.Select(name => Path.Combine(root, name)).ToList();
+    }
+
+    /// <summary>
+    /// Reads the size of Windows.old and of the upgrade folders that exist. Read only: nothing is opened for
+    /// writing and a folder that is itself a link is never entered. A missing folder gives no entry, so a machine
+    /// without a previous installation shows nothing to clean.
+    /// </summary>
+    internal IReadOnlyList<CleanupEntry> MeasureWindowsOld(CancellationToken cancellationToken)
+    {
+        var entries = new List<CleanupEntry>();
+        foreach (var folder in WindowsOldFolders?.Invoke() ?? SystemDrivePreviousInstallationFolders())
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (!Path.IsPathFullyQualified(folder) || !Directory.Exists(folder) || !CleanupSafety.IsLocalPathWithoutLinks(folder))
+                continue;
+
+            var bytes = DirectorySizeWalker.Measure(
+                folder, DirectorySizeWalker.DefaultMaxDepth, WindowsOldMaxFiles, cancellationToken);
+            if (bytes <= 0)
+                continue;
+
+            var written = DateTimeOffset.MinValue;
+            try
+            {
+                written = new DateTimeOffset(Directory.GetLastWriteTimeUtc(folder), TimeSpan.Zero);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentOutOfRangeException)
+            {
+                // the date is only shown; a folder that will not tell it keeps the minimum
+            }
+
+            entries.Add(new CleanupEntry(
+                folder, Path.GetFileName(folder), bytes, 0, written, written, CleanupEntryType.Other));
+        }
+
+        return entries;
+    }
+
+    private CleanupScanResult ScanWindowsOld(CancellationToken cancellationToken)
+    {
+        var entries = MeasureWindowsOld(cancellationToken);
+        return new CleanupScanResult(entries.Sum(e => e.Bytes), 0, 0) { Entries = entries };
     }
 }

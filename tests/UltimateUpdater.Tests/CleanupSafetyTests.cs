@@ -295,6 +295,8 @@ public class CleanupSafetyTests
             // ResetBase removes the ability to uninstall an installed Windows update, the most
             // consequential single row in the whole catalogue; it must be a deliberate opt-in.
             "component-resetbase",
+            // Removing the previous Windows version ends the way back to it: red, never part of a default run.
+            "windows-old",
         ];
 
         var targets = CleanupCatalog.Build();

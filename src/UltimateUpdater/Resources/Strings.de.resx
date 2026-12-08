@@ -1589,6 +1589,15 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Führt Windows' eigene Bereinigung mit ihrer üblichen, geprüften Auswahl aus, mehr nicht.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Danach kannst du nicht mehr zur vorherigen Windows-Version zurückkehren.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>Der Ordner Windows.old, den ein Funktionsupdate zurücklässt. Windows entfernt ihn selbst nach etwa 10 Tagen.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Vorherige Windows-Version</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Windows-Fehlerberichte</value>
   </data>

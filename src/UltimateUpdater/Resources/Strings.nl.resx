@@ -1589,6 +1589,15 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Voert de eigen opschoning van Windows uit met de standaard, geverifieerde selectie en niets meer dan dat.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Hierna kun je niet meer terug naar de vorige Windows-versie.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>De map Windows.old die een functie-update achterlaat. Windows verwijdert hem zelf na ongeveer 10 dagen.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Vorige Windows-versie</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Windows-foutrapporten</value>
   </data>

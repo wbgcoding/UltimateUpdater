@@ -1589,6 +1589,15 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>使用 Windows 自身经过验证的标准选项运行其自带清理，不会超出此范围。</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>此后将无法再回到以前的 Windows 版本。</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>功能更新后留下的 Windows.old 文件夹。Windows 会在大约 10 天后自行将其删除。</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>以前的 Windows 版本</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Windows 错误报告</value>
   </data>

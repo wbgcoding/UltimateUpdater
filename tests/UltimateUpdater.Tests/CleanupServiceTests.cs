@@ -1210,6 +1210,78 @@ public class CleanupServiceTests : IDisposable
         Assert.False(outcome.Failed);
     }
 
+    // ---- Windows.old: measured read only ----
+
+    private static CleanupTarget WindowsOldRow() => new(
+        "windows-old", "x", "y", CleanupKind.DiskCleanup, DefaultEnabled: false,
+        RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "x", NeedsElevation: true)
+    {
+        DiskCleanupHandlers = [CleanupTarget.PreviousInstallationsHandler],
+    };
+
+    [Fact]
+    public async Task Windows_old_is_measured_from_the_folders_that_exist_and_never_through_a_link()
+    {
+        var old = PartFolder("Windows.old", ("a.bin", 1000), ("b.bin", 500));
+        Directory.CreateDirectory(Path.Combine(old, "sub"));
+        File.WriteAllBytes(Path.Combine(old, "sub", "c.bin"), new byte[250]);
+        var bt = PartFolder("$Windows.~BT", ("d.bin", 300));
+        var gone = Path.Combine(_root, "parts", "$Windows.~WS");
+        var outside = PartFolder("outside-old", ("secret.bin", 9999));
+        var link = Path.Combine(_root, "parts", "link-old");
+        TestLinks.CreateJunction(link, outside);
+
+        try
+        {
+            var service = new CleanupService(_logging) { WindowsOldFolders = () => [old, bt, gone, link] };
+
+            var scan = await service.ScanAsync(WindowsOldRow(), CancellationToken.None);
+
+            Assert.Equal(2, scan.Entries!.Count);
+            Assert.Equal(1750, scan.Entries.Single(e => e.Path == old).Bytes);
+            Assert.Equal(300, scan.Entries.Single(e => e.Path == bt).Bytes);
+            Assert.Equal(2050, scan.Bytes);
+            Assert.Equal("Windows.old", scan.Entries.Single(e => e.Path == old).DisplayName);
+            Assert.True(File.Exists(Path.Combine(old, "a.bin")));
+            Assert.True(File.Exists(Path.Combine(outside, "secret.bin")));
+        }
+        finally
+        {
+            if (Directory.Exists(link))
+                Directory.Delete(link);
+        }
+    }
+
+    [Fact]
+    public async Task Without_a_previous_installation_the_row_finds_nothing()
+    {
+        var service = new CleanupService(_logging) { WindowsOldFolders = () => [Path.Combine(_root, "parts", "no-such-windows-old")] };
+
+        var scan = await service.ScanAsync(WindowsOldRow(), CancellationToken.None);
+
+        Assert.Empty(scan.Entries!);
+        Assert.Equal(0, scan.Bytes);
+    }
+
+    [Fact]
+    public void The_previous_windows_row_is_measured_by_its_own_scan_and_not_by_the_disk_cleanup_parts()
+    {
+        var old = PartFolder("Windows.old2", ("a.bin", 700));
+        var service = new CleanupService(_logging)
+        {
+            WindowsOldFolders = () => [old],
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = _ => [],
+        };
+
+        var before = service.MeasureWindowsOld(CancellationToken.None);
+        File.Delete(Path.Combine(old, "a.bin"));
+        var freed = service.FreedByParts(before, CancellationToken.None, service.MeasureWindowsOld);
+
+        Assert.Equal(700, freed.FreedBytes);
+        Assert.Empty(service.MeasureDiskCleanupParts(CancellationToken.None));
+    }
+
     private sealed class SyncProgress<T> : IProgress<T>
     {
         public List<T> Reports { get; } = [];

@@ -1589,6 +1589,15 @@ Continue with admin rights?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Runs Windows' own cleanup with its standard, vetted selection and nothing beyond that.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>After this you can no longer go back to the previous Windows version.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>The Windows.old folder a feature update leaves behind. Windows itself removes it after about 10 days.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Previous Windows version</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Windows error reports</value>
   </data>

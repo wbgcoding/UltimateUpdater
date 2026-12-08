@@ -1589,6 +1589,15 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Executa a limpeza do próprio Windows com a seleção padrão validada e nada além disso.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Depois disso, não será mais possível voltar à versão anterior do Windows.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>A pasta Windows.old que uma atualização de recursos deixa para trás. O próprio Windows a remove após cerca de 10 dias.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Versão anterior do Windows</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Relatórios de erros do Windows</value>
   </data>

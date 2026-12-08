@@ -94,6 +94,9 @@ public partial class CleanupService
 
     internal Func<bool>? SagesetProfileWriter { get; init; }
 
+    /// <summary>Test seam: what the unattended profile wrote and removed, as (sageset number, handlers). Null = the registry.</summary>
+    internal Func<int, IReadOnlyList<string>, bool>? SagesetProfileWriterFor { get; init; }
+
     /// <summary>Test seams for the repair and defrag steps: a shorter time limit and another defrag path.</summary>
     internal TimeSpan RepairTimeout { get; init; } = RepairStepTimeout;
 
@@ -114,8 +117,11 @@ public partial class CleanupService
     /// Writing the profile needs admin. Without it the target is skipped with a log line: starting
     /// cleanmgr with its own UI would leave the dialog waiting on a window it cannot cancel.
     /// </summary>
-    private async Task<CleanupOutcome> RunDiskCleanupAsync(CancellationToken cancellationToken)
+    private async Task<CleanupOutcome> RunDiskCleanupAsync(CleanupTarget target, CancellationToken cancellationToken)
     {
+        var (number, profileHandlers) = ProfileFor(target);
+        var previous = number == SagesetNumberPreviousInstallations;
+
         var cleanmgr = CleanmgrExecutable ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "cleanmgr.exe");
         if (!File.Exists(cleanmgr))
         {
@@ -131,14 +137,15 @@ public partial class CleanupService
         IReadOnlyList<CleanupEntry> before;
         try
         {
-            before = MeasureDiskCleanupParts(cancellationToken);
+            before = previous ? MeasureWindowsOld(cancellationToken) : MeasureDiskCleanupParts(cancellationToken);
         }
         catch (OperationCanceledException)
         {
             return new CleanupOutcome(0, 0, 0, WasStopped: true);
         }
 
-        var outcome = await RunUnderSagesetProfileAsync(SagesetProfileWriter ?? TryWriteSagesetProfile, RemoveSagesetProfile, async () =>
+        Func<bool> write = SagesetProfileWriter ?? (() => (SagesetProfileWriterFor ?? TryWriteSagesetProfile)(number, profileHandlers));
+        var outcome = await RunUnderSagesetProfileAsync(write, () => RemoveSagesetProfile(number, profileHandlers), async () =>
         {
             try
             {
@@ -147,7 +154,7 @@ public partial class CleanupService
                     FileName = cleanmgr,
                     // /sagerun processes the saved profile with no prompts; /verylowdisk is not used because it
                     // silently includes handlers we did not choose.
-                    Arguments = $"/sagerun:{SagesetNumber}",
+                    Arguments = $"/sagerun:{number}",
                     UseShellExecute = true,
                     CreateNoWindow = true,
                     WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden,
@@ -164,7 +171,7 @@ public partial class CleanupService
                 // cleanmgr reports nothing about what it freed. The parts that sit in a known folder are measured
                 // again; the figure is what they lost (measured before minus measured after), never a guess for the
                 // handlers without a known folder.
-                return FreedByParts(before, cancellationToken);
+                return FreedByParts(before, cancellationToken, previous ? MeasureWindowsOld : null);
             }
             catch (Exception ex) when (ex is IOException or System.ComponentModel.Win32Exception or InvalidOperationException)
             {
@@ -207,10 +214,10 @@ public partial class CleanupService
 
     /// <summary>Takes our flag off every handler it may have been set on: the counterpart of the write, so
     /// this code stays the only writer of the profile.</summary>
-    private void RemoveSagesetProfile()
+    private void RemoveSagesetProfile(int number, IReadOnlyList<string> profileHandlers)
     {
         const string root = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches";
-        var flagName = $"StateFlags{SagesetNumber:0000}";
+        var flagName = $"StateFlags{number:0000}";
 
         try
         {
@@ -218,7 +225,7 @@ public partial class CleanupService
             if (caches is null)
                 return;
 
-            foreach (var handler in SafeVolumeCaches)
+            foreach (var handler in profileHandlers)
             {
                 try
                 {
@@ -570,6 +577,18 @@ public partial class CleanupService
     /// <summary>Our own profile slot. High enough not to collide with a profile the user saved themselves.</summary>
     private const int SagesetNumber = 4711;
 
+    /// <summary>The second profile slot: ONLY the previous-installations handler (Windows.old and the upgrade folders). Kept apart from 4711 so the allow-list never contains that handler.</summary>
+    internal const int SagesetNumberPreviousInstallations = 4712;
+
+    /// <summary>
+    /// Which profile a Disk Cleanup target runs: the previous-installations one only for a target that asks for exactly
+    /// that handler, the allow-list for every other target (whatever its handler list says).
+    /// </summary>
+    internal static (int Number, IReadOnlyList<string> Handlers) ProfileFor(CleanupTarget target) =>
+        target.RunsPreviousInstallations
+            ? (SagesetNumberPreviousInstallations, [CleanupTarget.PreviousInstallationsHandler])
+            : (SagesetNumber, SafeVolumeCaches);
+
     /// <summary>
     /// The cleanmgr handlers we are willing to run unattended. Deliberately a short allow-list: everything
     /// here is a cache or a temporary file. Anything that could remove user data or a rollback path is
@@ -618,10 +637,10 @@ public partial class CleanupService
         return failedHandler is null;
     }
 
-    private bool TryWriteSagesetProfile()
+    private bool TryWriteSagesetProfile(int number, IReadOnlyList<string> profileHandlers)
     {
         const string root = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches";
-        var flagName = $"StateFlags{SagesetNumber:0000}";
+        var flagName = $"StateFlags{number:0000}";
         var written = 0;
 
         try
@@ -644,7 +663,7 @@ public partial class CleanupService
                 }
             }).ToList();
 
-            var clean = ClearForeignHandlerFlags(handlers, SafeVolumeCaches, handler =>
+            var clean = ClearForeignHandlerFlags(handlers, profileHandlers, handler =>
             {
                 try
                 {
@@ -664,7 +683,7 @@ public partial class CleanupService
                 return false;
             }
 
-            foreach (var handler in SafeVolumeCaches)
+            foreach (var handler in profileHandlers)
             {
                 try
                 {

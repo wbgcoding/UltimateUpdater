@@ -1589,6 +1589,15 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupDiskCleanupConsequence" xml:space="preserve">
     <value>Lance le nettoyage propre à Windows avec sa sélection standard éprouvée, et rien de plus.</value>
   </data>
+  <data name="CleanupWindowsOldConsequence" xml:space="preserve">
+    <value>Ensuite, tu ne pourras plus revenir à la version précédente de Windows.</value>
+  </data>
+  <data name="CleanupWindowsOldDesc" xml:space="preserve">
+    <value>Le dossier Windows.old que laisse une mise à jour de fonctionnalités. Windows le supprime lui-même au bout d'environ 10 jours.</value>
+  </data>
+  <data name="CleanupWindowsOld" xml:space="preserve">
+    <value>Version précédente de Windows</value>
+  </data>
   <data name="CleanupDiskCleanupPartErrorReports" xml:space="preserve">
     <value>Rapports d'erreurs Windows</value>
   </data>

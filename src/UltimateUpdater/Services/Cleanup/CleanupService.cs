@@ -34,7 +34,9 @@ public partial class CleanupService(LoggingService logging)
                     CleanupKind.OldPythonVersions => ScanOldPythonVersions(CallerProfilePath, cancellationToken, PythonCaller),
                     // Only the parts that sit in a known folder are measured; the rest of Disk Cleanup reports
                     // nothing before it runs, and guessing a figure would be a lie.
-                    CleanupKind.DiskCleanup => ScanDiskCleanupParts(cancellationToken),
+                    CleanupKind.DiskCleanup => target.RunsPreviousInstallations
+                        ? ScanWindowsOld(cancellationToken)
+                        : ScanDiskCleanupParts(cancellationToken),
                     _ => new CleanupScanResult(0, 0, 0),
                 };
             }
@@ -112,7 +114,7 @@ public partial class CleanupService(LoggingService logging)
                 await CleanDirectoriesAsync(target, progress, cancellationToken, pause, excludedEntryPaths, recycleInsteadOfDelete),
             CleanupKind.RecycleBin => EmptyRecycleBin(
                 excludedEntryPaths, confirmedEntryPaths, recycleBinMinAgeDays, progress, cancellationToken, pause),
-            CleanupKind.DiskCleanup => await RunDiskCleanupAsync(cancellationToken),
+            CleanupKind.DiskCleanup => await RunDiskCleanupAsync(target, cancellationToken),
             CleanupKind.SystemRepair => await RunSystemRepairAsync(target, progress, cancellationToken, pause),
             CleanupKind.RegistryCleanup =>
                 await CleanRegistryAsync(target, registrySettings, registryFindings, excludedEntryPaths, cancellationToken),

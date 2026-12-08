@@ -244,7 +244,20 @@ public static class CleanupCatalog
             // is flagged like every other elevation target rather than failing quietly.
             new CleanupTarget("disk-cleanup", "CleanupDiskCleanup", "CleanupDiskCleanupDesc",
                 CleanupKind.DiskCleanup, DefaultEnabled: true,
-                RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupDiskCleanupConsequence", NeedsElevation: true),
+                RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupDiskCleanupConsequence", NeedsElevation: true)
+            {
+                DiskCleanupHandlers = CleanupService.SafeVolumeCaches,
+            },
+
+            // The folder a feature update leaves for "go back". Removed only through Windows' own handler
+            // (profile 4712 with that handler alone), never by deleting the folder ourselves. Off by default and
+            // red: afterwards the way back to the previous Windows version is gone.
+            new CleanupTarget("windows-old", "CleanupWindowsOld", "CleanupWindowsOldDesc",
+                CleanupKind.DiskCleanup, DefaultEnabled: false,
+                RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupWindowsOldConsequence", NeedsElevation: true)
+            {
+                DiskCleanupHandlers = [CleanupTarget.PreviousInstallationsHandler],
+            },
 
             // DISM comes FIRST, sfc restores from the component store DISM repairs. They are two separately
             // selectable rows, and catalogue order is run order. Both start OFF: they free no space and take a
