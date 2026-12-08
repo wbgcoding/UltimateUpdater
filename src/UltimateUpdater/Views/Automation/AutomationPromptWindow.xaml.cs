@@ -25,6 +25,14 @@ public partial class AutomationPromptWindow
         DialogKeyboard.CloseOnEscape(this);
         DialogSizing.FitHeightToContent(this);
 
+        // No "Open app" in the admin prompt: its button, the gap before it and its share of the row go away.
+        if (!viewModel.ShowOpenApp)
+        {
+            OpenAppButton.Visibility = Visibility.Collapsed;
+            OpenAppGap.Width = new GridLength(0);
+            OpenAppColumn.Width = new GridLength(0);
+        }
+
         Loaded += (_, _) => PlaceBottomRight();
         SizeChanged += (_, _) => PlaceBottomRight();
         Closing += (_, _) => viewModel.Dismiss();

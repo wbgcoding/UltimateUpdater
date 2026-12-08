@@ -11,6 +11,9 @@ public enum PromptKind
     Update,
     Cleanup,
     CustomTask,
+
+    /// <summary>An automatic run skipped steps that need administrator rights and offers to run exactly those now.</summary>
+    AdminSkipped,
 }
 
 /// <summary>How the user answered a prompt. A window that goes away by any other way counts as <see cref="Later"/>.</summary>
@@ -30,6 +33,13 @@ public enum PromptChoice
 public sealed record PromptLine(string Name, string Detail, bool NeedsAdmin);
 
 /// <summary>
+/// One step an automatic run skipped for want of administrator rights. <paramref name="SourceKey"/> names the part of the
+/// app that owns it (updates, a cleanup plan, a custom task) and so whose grant callback runs it; <paramref name="ItemId"/>
+/// is that owner's own handle on the step (the package key for an update), so a step that vanished meanwhile can be dropped.
+/// </summary>
+public sealed record AdminSkippedEntry(string Name, string KindText, string SourceKey, string? ItemId = null);
+
+/// <summary>
 /// Backs the small ask-first window of an automatic run (updates found, a cleanup that would free space, a task that
 /// is due). It only holds text, the lines and the answer: <see cref="Result"/> completes exactly once, and the window
 /// that shows it never decides anything. The prompt closes itself after <see cref="AutoClose"/>, which counts as "not now".
@@ -46,6 +56,8 @@ public sealed partial class AutomationPromptViewModel : ObservableObject, IDispo
     private readonly ITimer _timer;
     private readonly object _gate = new();
     private readonly TaskCompletionSource<PromptChoice> _result = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private IReadOnlyList<AdminSkippedEntry> _entries = [];
+    private IReadOnlyDictionary<string, Func<IReadOnlyList<AdminSkippedEntry>, Task>> _grants = new Dictionary<string, Func<IReadOnlyList<AdminSkippedEntry>, Task>>();
     private bool _finished;
 
     public AutomationPromptViewModel(
@@ -55,7 +67,8 @@ public sealed partial class AutomationPromptViewModel : ObservableObject, IDispo
         IEnumerable<PromptLine> lines,
         string primaryText,
         TimeProvider? time = null,
-        CultureInfo? culture = null)
+        CultureInfo? culture = null,
+        string? laterText = null)
     {
         Kind = kind;
         Title = title;
@@ -63,7 +76,7 @@ public sealed partial class AutomationPromptViewModel : ObservableObject, IDispo
         PrimaryText = primaryText;
         Lines = new ObservableCollection<PromptLine>(lines);
         _culture = culture;
-        LaterText = Resources.Strings.Get("PromptLater", culture);
+        LaterText = laterText ?? Resources.Strings.Get("PromptLater", culture);
         OpenAppText = Resources.Strings.Get("PromptOpenApp", culture);
         NeedsAdminText = Resources.Strings.Get("PromptNeedsAdmin", culture);
         _time = time ?? TimeProvider.System;
@@ -87,6 +100,9 @@ public sealed partial class AutomationPromptViewModel : ObservableObject, IDispo
 
     /// <summary>The note on a line that needs administrator rights.</summary>
     public string NeedsAdminText { get; }
+
+    /// <summary>The "Open app" button; the admin prompt has none, since its answer is only yes or dismiss.</summary>
+    public bool ShowOpenApp => Kind != PromptKind.AdminSkipped;
 
     public ObservableCollection<PromptLine> Lines { get; }
 
@@ -162,6 +178,58 @@ public sealed partial class AutomationPromptViewModel : ObservableObject, IDispo
             : string.Format(culture ?? CultureInfo.CurrentCulture, Lookup("PromptUpdatesText", culture), lines.Count);
         return new AutomationPromptViewModel(
             PromptKind.Update, Lookup("PromptUpdatesTitle", culture), text, lines, Lookup("PromptInstallNow", culture), time, culture);
+    }
+
+    /// <summary>
+    /// The prompt for steps an automatic run skipped because they need administrator rights. Every source in
+    /// <paramref name="grants"/> runs only the entries carrying its own <see cref="AdminSkippedEntry.SourceKey"/>; an entry
+    /// whose source has no grant is listed but runs nothing.
+    /// </summary>
+    public static AutomationPromptViewModel ForAdminSkipped(
+        IReadOnlyList<AdminSkippedEntry> entries,
+        IReadOnlyDictionary<string, Func<IReadOnlyList<AdminSkippedEntry>, Task>> grants,
+        TimeProvider? time = null,
+        CultureInfo? culture = null)
+    {
+        var text = entries.Count == 1
+            ? Lookup("PromptAdminSkippedTextOne", culture)
+            : string.Format(culture ?? CultureInfo.CurrentCulture, Lookup("PromptAdminSkippedText", culture), entries.Count);
+        var viewModel = new AutomationPromptViewModel(
+            PromptKind.AdminSkipped,
+            Lookup("PromptAdminSkippedTitle", culture),
+            text,
+            entries.Select(entry => new PromptLine(entry.Name, entry.KindText, NeedsAdmin: true)),
+            Lookup("PromptGrantAdmin", culture),
+            time,
+            culture,
+            laterText: Lookup("PromptDismiss", culture))
+        {
+            _entries = entries,
+            _grants = grants,
+        };
+        return viewModel;
+    }
+
+    /// <summary>
+    /// Runs each source's grant with exactly its own entries, one source after the other (they share one elevated worker, so
+    /// one Windows prompt covers them all). A source that fails is reported to <paramref name="onError"/> and does not stop the others.
+    /// </summary>
+    internal async Task RunGrantsAsync(Action<string, Exception>? onError = null)
+    {
+        foreach (var group in _entries.GroupBy(entry => entry.SourceKey, StringComparer.Ordinal))
+        {
+            if (!_grants.TryGetValue(group.Key, out var grant))
+                continue;
+
+            try
+            {
+                await grant(group.ToList());
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                onError?.Invoke(group.Key, ex);
+            }
+        }
     }
 
     /// <summary>The prompt for a cleanup profile that is due and would free about <paramref name="size"/>.</summary>

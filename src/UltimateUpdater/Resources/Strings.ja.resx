@@ -3644,4 +3644,19 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>自動的に更新しない</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>一部の手順には管理者権限が必要です</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>管理者権限が必要なため、{0} 件の手順をスキップしました。Windows が一度確認し、その後すぐに実行されます。</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>管理者権限が必要なため、1 件の手順をスキップしました。Windows が一度確認し、その後すぐに実行されます。</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>今すぐ管理者権限を与える</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
 </root>

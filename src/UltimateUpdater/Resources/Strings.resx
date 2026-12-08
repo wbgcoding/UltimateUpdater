@@ -3644,4 +3644,19 @@ Continue with admin rights?</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>Never update automatically</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Some steps need admin rights</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} steps were skipped because they need admin rights. Windows asks once, then they run right away.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 step was skipped because it needs admin rights. Windows asks once, then it runs right away.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Give admin rights now</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
 </root>

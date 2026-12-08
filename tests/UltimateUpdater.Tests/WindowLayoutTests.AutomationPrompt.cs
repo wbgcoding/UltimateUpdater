@@ -123,4 +123,49 @@ public partial class WindowLayoutTests
 
         AssertRendered(result);
     }
+
+    /// <summary>The admin prompt has two buttons that fill the row, no "Open app", every line carries its admin note and nothing is clipped at 380 px.</summary>
+    [Theory]
+    [InlineData("en", "light")]
+    [InlineData("en", "dark")]
+    [InlineData("de", "light")]
+    [InlineData("de", "dark")]
+    public void Automation_prompt_for_skipped_admin_steps_has_two_buttons_and_fits(string language, string theme)
+    {
+        AdminSkippedEntry[] entries =
+        [
+            new("7-Zip", "23.01 to 24.05", "updates"),
+            new("Microsoft.VisualStudio.2022.BuildTools.Preview.WithAllWorkloadsAndComponents", "17.9 to 17.10", "updates"),
+            new("Windows Update leftovers", "3.4 GB", "cleanup"),
+        ];
+        var viewModel = AutomationPromptViewModel.ForAdminSkipped(
+            entries, new Dictionary<string, Func<IReadOnlyList<AdminSkippedEntry>, Task>>(), culture: new CultureInfo(language));
+
+        var result = RenderPrompt(language, theme, viewModel, "prompt-admin-skipped", content =>
+        {
+            var primary = FindByName<Wpf.Ui.Controls.Button>(content, "PrimaryButton")!;
+            var later = FindByName<Wpf.Ui.Controls.Button>(content, "LaterButton")!;
+            var openApp = FindByName<Wpf.Ui.Controls.Button>(content, "OpenAppButton")!;
+
+            Assert.Equal(Visibility.Collapsed, openApp.Visibility);
+            Assert.True(primary.ActualWidth > 80 && later.ActualWidth > 40, "A button collapsed.");
+            var primaryRight = primary.TransformToAncestor(content).Transform(new Point(primary.ActualWidth, 0)).X;
+            var laterRight = later.TransformToAncestor(content).Transform(new Point(later.ActualWidth, 0)).X;
+            Assert.True(laterRight <= PromptWidth - 20 + 0.5 && laterRight > PromptWidth - 40, $"The buttons stop at {laterRight:0}px, not at the right edge of the band.");
+            Assert.True(primaryRight < later.TransformToAncestor(content).Transform(new Point(0, 0)).X, "The buttons overlap.");
+
+            foreach (var button in new[] { primary, later })
+            {
+                var label = FindFirstDescendant<TextBlock>(button)!;
+                Assert.True(label.ActualHeight + 8 <= button.ActualHeight + 0.5, $"{button.Name}: the label does not fit the button.");
+            }
+
+            var text = FindByName<TextBlock>(content, "PromptText")!;
+            var lines = FindByName<ScrollViewer>(content, "PromptLinesScroll")!;
+            Assert.True(text.TransformToAncestor(content).Transform(new Point(0, text.ActualHeight)).Y <= lines.TransformToAncestor(content).Transform(new Point(0, 0)).Y + 0.5, "The text runs into the list.");
+            Assert.Equal(3, FindAllDescendants<Wpf.Ui.Controls.SymbolIcon>(lines).Count(icon => icon.Visibility == Visibility.Visible));
+        });
+
+        AssertRendered(result);
+    }
 }

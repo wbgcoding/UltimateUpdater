@@ -316,6 +316,85 @@ public partial class MainViewModelTests
         });
     }
 
+    /// <summary>The run with an admin row it could not run opens one "admin parts skipped" window; "Give admin rights now" installs exactly that row through the normal prompt, dismissing installs nothing.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Skipped_admin_rows_open_one_window_and_the_grant_runs_exactly_them(bool grant)
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var rig = CreateAutoRig(
+                AutomationMode.Automatic, BackgroundRoute.InProcess,
+                new OneShotSource("pip", Item("requests", "requests", "pip")),
+                new OneShotSource("winget", Item("Vendor.Admin", "Admin tool", "winget"), Item("Vendor.Other", "Other tool", "winget")));
+            rig.ViewModel.AdminSkippedHandler = null;
+            var started = 0;
+            var routeDuringStart = false;
+            rig.Host.EnsureStartedOverrideForTest = _ =>
+            {
+                started++;
+                routeDuringStart |= rig.Host.ServiceRoute is not null;
+                return Task.FromResult(true);
+            };
+
+            AutomationPromptViewModel? shown = null;
+            rig.ViewModel.AutomationPrompts.ShowOverride = prompt =>
+            {
+                shown = prompt;
+                Assert.Equal(PromptKind.AdminSkipped, prompt.Kind);
+                Assert.Equal(["Admin tool", "Other tool"], prompt.Lines.Select(line => line.Name).Order().ToList());
+                if (grant)
+                    prompt.AcceptCommand.Execute(null);
+                else
+                    prompt.PostponeCommand.Execute(null);
+            };
+
+            RunAutoUpdate(rig);
+
+            Assert.NotNull(shown);
+            Assert.Equal(RowInstallState.Succeeded, AutoRow(rig, "requests").InstallState);
+            if (grant)
+            {
+                Assert.True(started >= 1, "The user's grant never asked for the worker.");
+                Assert.False(routeDuringStart, "The grant must raise the Windows prompt, not use the service route.");
+                Assert.NotEqual(RowInstallState.Idle, AutoRow(rig, "Vendor.Admin").InstallState);
+                Assert.NotEqual(RowInstallState.Idle, AutoRow(rig, "Vendor.Other").InstallState);
+            }
+            else
+            {
+                Assert.Equal(0, started);
+                Assert.Equal(RowInstallState.Idle, AutoRow(rig, "Vendor.Admin").InstallState);
+                Assert.Equal(RowInstallState.Idle, AutoRow(rig, "Vendor.Other").InstallState);
+            }
+        });
+    }
+
+    /// <summary>A declined Windows prompt runs nothing and opens no second window.</summary>
+    [Fact]
+    public void A_declined_prompt_runs_nothing_and_asks_only_once()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var rig = CreateAutoRig(
+                AutomationMode.Automatic, BackgroundRoute.InProcess,
+                new OneShotSource("winget", Item("Vendor.Admin", "Admin tool", "winget")));
+            rig.ViewModel.AdminSkippedHandler = null;
+            rig.Host.EnsureStartedOverrideForTest = _ => Task.FromResult(false);
+            var windows = 0;
+            rig.ViewModel.AutomationPrompts.ShowOverride = prompt =>
+            {
+                windows++;
+                prompt.AcceptCommand.Execute(null);
+            };
+
+            RunAutoUpdate(rig);
+
+            Assert.Equal(1, windows);
+            Assert.Equal(RowInstallState.Idle, AutoRow(rig, "Vendor.Admin").InstallState);
+        });
+    }
+
     private static void WaitUntilRowIsDone(UpdateRowViewModel row)
     {
         var deadline = DateTime.UtcNow.AddSeconds(15);

@@ -150,6 +150,19 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new AutomationPromptWindow(viewModel) });
         });
 
+        Add(list, "prompt-admin-skipped", DialogArea, "Admin parts skipped: two updates and one cleanup area wait for administrator rights", s =>
+        {
+            AdminSkippedEntry[] entries =
+            [
+                new("7-Zip", "23.01 to 24.05", "updates"),
+                new("Visual C++ Redistributable", "14.38 to 14.40", "updates"),
+                new("Windows Update leftovers", "3.4 GB", "cleanup"),
+            ];
+            var viewModel = AutomationPromptViewModel.ForAdminSkipped(
+                entries, new Dictionary<string, Func<IReadOnlyList<AdminSkippedEntry>, Task>>(), new FrozenTimeProvider(DateTimeOffset.UnixEpoch));
+            return Task.FromResult(new ReviewScene { Window = new AutomationPromptWindow(viewModel) });
+        });
+
         Add(list, "dialog.help", DialogArea, "Help with the main window's shortcuts open", s =>
             Task.FromResult(new ReviewScene { Window = new HelpWindow(new HelpViewModel(HelpTopic.Main, new LoggingService())) }));
 

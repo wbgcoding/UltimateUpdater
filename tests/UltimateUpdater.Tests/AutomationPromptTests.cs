@@ -150,4 +150,80 @@ public sealed class AutomationPromptTests
         Assert.Equal(PromptChoice.Later, await answer);
         Assert.False(shown);
     }
+
+    private static AutomationPromptViewModel AdminPrompt(
+        IEnumerable<AdminSkippedEntry> entries, Dictionary<string, Func<IReadOnlyList<AdminSkippedEntry>, Task>> grants) =>
+        AutomationPromptViewModel.ForAdminSkipped([.. entries], grants, culture: English);
+
+    [Fact]
+    public async Task Each_source_gets_exactly_its_own_entries_when_the_grant_is_given()
+    {
+        AdminSkippedEntry[] entries =
+        [
+            new("7-Zip", "23.01 to 24.05", "updates", "winget:7zip"),
+            new("Windows Update leftovers", "3.4 GB", "cleanup"),
+            new("Git", "2.53 to 2.54", "updates", "winget:git"),
+            new("Nightly job", "Task", "task"),
+        ];
+        var received = new Dictionary<string, List<string>>();
+        Func<IReadOnlyList<AdminSkippedEntry>, Task> Grant(string source) => got =>
+        {
+            received[source] = [.. got.Select(entry => entry.Name)];
+            Assert.All(got, entry => Assert.Equal(source, entry.SourceKey));
+            return Task.CompletedTask;
+        };
+
+        using var viewModel = AdminPrompt(entries, new() { ["updates"] = Grant("updates"), ["cleanup"] = Grant("cleanup"), ["task"] = Grant("task") });
+        await viewModel.RunGrantsAsync();
+
+        Assert.Equal(["7-Zip", "Git"], received["updates"]);
+        Assert.Equal(["Windows Update leftovers"], received["cleanup"]);
+        Assert.Equal(["Nightly job"], received["task"]);
+    }
+
+    [Fact]
+    public async Task A_failing_source_is_reported_and_does_not_stop_the_others()
+    {
+        var ran = new List<string>();
+        using var viewModel = AdminPrompt(
+            [new("A", "x", "first"), new("B", "y", "second")],
+            new()
+            {
+                ["first"] = _ => throw new InvalidOperationException("boom"),
+                ["second"] = got => { ran.Add(got[0].Name); return Task.CompletedTask; },
+            });
+        var errors = new List<string>();
+
+        await viewModel.RunGrantsAsync((source, _) => errors.Add(source));
+
+        Assert.Equal(["B"], ran);
+        Assert.Equal(["first"], errors);
+    }
+
+    [Fact]
+    public void The_admin_prompt_lists_every_entry_marked_as_needing_admin_and_has_its_own_texts()
+    {
+        using var one = AdminPrompt([new("7-Zip", "1 to 2", "updates")], []);
+        using var two = AdminPrompt([new("7-Zip", "1 to 2", "updates"), new("Temp", "1 GB", "cleanup")], []);
+
+        Assert.Equal(PromptKind.AdminSkipped, two.Kind);
+        Assert.False(two.ShowOpenApp);
+        Assert.All(two.Lines, line => Assert.True(line.NeedsAdmin));
+        Assert.Equal("Give admin rights now", two.PrimaryText);
+        Assert.Equal("Dismiss", two.LaterText);
+        Assert.StartsWith("2 steps were skipped", two.Text);
+        Assert.StartsWith("1 step was skipped", one.Text);
+    }
+
+    [Fact]
+    public async Task Dismissing_the_admin_prompt_runs_nothing()
+    {
+        var ran = false;
+        using var viewModel = AdminPrompt([new("A", "x", "s")], new() { ["s"] = _ => { ran = true; return Task.CompletedTask; } });
+
+        viewModel.PostponeCommand.Execute(null);
+
+        Assert.Equal(PromptChoice.Later, await viewModel.Result);
+        Assert.False(ran);
+    }
 }

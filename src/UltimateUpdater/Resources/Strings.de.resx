@@ -3644,4 +3644,19 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>Nie automatisch aktualisieren</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Einige Schritte brauchen Admin-Rechte</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} Schritte wurden übersprungen, weil sie Admin-Rechte brauchen. Windows fragt einmal, dann laufen sie sofort.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 Schritt wurde übersprungen, weil er Admin-Rechte braucht. Windows fragt einmal, dann läuft er sofort.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Jetzt Admin-Rechte geben</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Verwerfen</value>
+  </data>
 </root>

@@ -3644,4 +3644,19 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>从不自动更新</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>部分步骤需要管理员权限</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>有 {0} 个步骤因需要管理员权限而被跳过。Windows 会询问一次，之后立即运行。</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>有 1 个步骤因需要管理员权限而被跳过。Windows 会询问一次，之后立即运行。</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>立即授予管理员权限</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>忽略</value>
+  </data>
 </root>

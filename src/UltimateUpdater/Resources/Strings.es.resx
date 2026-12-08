@@ -3644,4 +3644,19 @@ Esto no se puede deshacer.</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>No actualizar nunca automáticamente</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Algunos pasos necesitan permisos de administrador</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>Se omitieron {0} pasos porque necesitan permisos de administrador. Windows pregunta una vez y se ejecutan enseguida.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>Se omitió 1 paso porque necesita permisos de administrador. Windows pregunta una vez y se ejecuta enseguida.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Dar permisos de administrador ahora</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
 </root>

@@ -3644,4 +3644,19 @@ Doorgaan met beheerdersrechten?</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>Nooit automatisch bijwerken</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Sommige stappen vereisen beheerdersrechten</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} stappen zijn overgeslagen omdat ze beheerdersrechten nodig hebben. Windows vraagt één keer, daarna worden ze direct uitgevoerd.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 stap is overgeslagen omdat die beheerdersrechten nodig heeft. Windows vraagt één keer, daarna wordt de stap direct uitgevoerd.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Nu beheerdersrechten geven</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Negeren</value>
+  </data>
 </root>

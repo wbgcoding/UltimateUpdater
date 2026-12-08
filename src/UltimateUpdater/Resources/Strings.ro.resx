@@ -3644,4 +3644,19 @@ Continuați cu drepturi de administrator?</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>Nu actualiza niciodată automat</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Unii pași necesită drepturi de administrator</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} pași au fost omiși, fiindcă necesită drepturi de administrator. Windows întreabă o singură dată, apoi rulează imediat.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 pas a fost omis, fiindcă necesită drepturi de administrator. Windows întreabă o singură dată, apoi rulează imediat.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Acordă acum drepturi de administrator</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Renunță</value>
+  </data>
 </root>

@@ -22,7 +22,7 @@ public partial class MainViewModel
     /// <summary>Test seam: who wakes scheduled runs on this machine. Null reads the real answer.</summary>
     internal Func<BackgroundRoute>? AutomaticRouteOverride { get; set; }
 
-    /// <summary>Gets the admin rows an automatic run could not run, so the user can allow them in one step. Replaced in tests.</summary>
+    /// <summary>Takes the admin rows an automatic run could not run; null opens the "admin parts skipped" window. A test replaces it.</summary>
     internal Func<IReadOnlyList<UpdateRowViewModel>, Task>? AdminSkippedHandler { get; set; }
 
     /// <summary>"Open app" of the prompt: the host shows the main window.</summary>
@@ -188,13 +188,80 @@ public partial class MainViewModel
         ReportAutomaticRun(queued, skippedRunning, skippedAdmin);
 
         if (skippedAdmin.Count > 0)
-            await (AdminSkippedHandler?.Invoke(skippedAdmin) ?? LogSkippedAdminAsync(skippedAdmin));
+            await (AdminSkippedHandler?.Invoke(skippedAdmin) ?? OfferSkippedAdminAsync(skippedAdmin, cancellationToken));
     }
 
-    private Task LogSkippedAdminAsync(IReadOnlyList<UpdateRowViewModel> rows)
+    /// <summary>The source key the update rows carry in the "admin parts skipped" window.</summary>
+    internal const string AdminSkippedSourceUpdates = "updates";
+
+    /// <summary>
+    /// Shows the one window that offers the skipped admin rows. "Give admin rights now" runs exactly these rows with one
+    /// Windows prompt; dismissing or letting it time out runs nothing, and the rows return on the next scan.
+    /// </summary>
+    private async Task OfferSkippedAdminAsync(IReadOnlyList<UpdateRowViewModel> rows, CancellationToken cancellationToken)
     {
-        _logging.Info($"Automatic update run: {rows.Count} update(s) need admin rights and were skipped.");
-        return Task.CompletedTask;
+        _logging.Info($"Automatic update run: {rows.Count} update(s) need admin rights and were skipped, offering them in a window.");
+        var entries = rows
+            .Select(row => new AdminSkippedEntry(row.Name, PromptLineFor(row, needsAdmin: true).Detail, AdminSkippedSourceUpdates, PackageKey(row.Item)))
+            .ToList();
+        var grants = new Dictionary<string, Func<IReadOnlyList<AdminSkippedEntry>, Task>>(StringComparer.Ordinal)
+        {
+            [AdminSkippedSourceUpdates] = GrantAdminForUpdatesAsync,
+        };
+
+        using var prompt = AutomationPromptViewModel.ForAdminSkipped(entries, grants);
+        if (await AutomationPrompts.AskAsync(prompt, cancellationToken) != PromptChoice.Primary)
+        {
+            _logging.Info("Automatic update run: the skipped admin updates were dismissed.");
+            return;
+        }
+
+        await prompt.RunGrantsAsync((source, ex) => _logging.Warn($"Giving admin rights to '{source}' failed: {ex.Message}"));
+    }
+
+    /// <summary>
+    /// The update source's answer to "Give admin rights now": the user is present, so the elevated worker is started with the
+    /// usual Windows prompt (never the service's route) and exactly the entries' rows that still exist are installed. A
+    /// declined prompt runs nothing and is logged once. Programs that are running are still never closed.
+    /// </summary>
+    private async Task GrantAdminForUpdatesAsync(IReadOnlyList<AdminSkippedEntry> entries)
+    {
+        var rows = LiveRows(entries.Select(entry => entry.ItemId).OfType<string>()).Where(row => row.CanInstall).ToList();
+        if (rows.Count == 0)
+        {
+            _logging.Info("Automatic update run: the skipped admin updates are gone, nothing to run.");
+            return;
+        }
+
+        if (_elevated is null)
+            return;
+
+        var route = _elevated.ServiceRoute;
+        _elevated.ServiceRoute = null;
+        try
+        {
+            if (!await _elevated.EnsureStartedAsync(CancellationToken.None, force: true))
+            {
+                _logging.Info("Automatic update run: admin rights were not given, the skipped updates were not run.");
+                return;
+            }
+
+            var result = await EnqueueInstallCoreAsync(rows, automaticRun: true);
+            await WaitForRowsAsync(result.Queued, CancellationToken.None);
+            await WaitUntilInstallIdleAsync(CancellationToken.None);
+            ReportAutomaticRun(result.Queued, result.SkippedRunning, []);
+        }
+        finally
+        {
+            _elevated.ServiceRoute = route;
+        }
+    }
+
+    /// <summary>Waits (bounded) for the install loop's tail, which runs a moment after the last row ends.</summary>
+    private async Task WaitUntilInstallIdleAsync(CancellationToken cancellationToken)
+    {
+        for (var waited = 0; IsInstalling && waited < 120 && !cancellationToken.IsCancellationRequested; waited++)
+            await Task.Delay(AutoUpdatePollInterval, CancellationToken.None);
     }
 
     /// <summary>What an automatic run changed for the worker: the route it borrowed and whether it started the worker.</summary>
@@ -258,9 +325,7 @@ public partial class MainViewModel
         {
             if (lease.StartedWorker)
             {
-                // The loop's tail (the summary, the restart notice) runs a moment after the last row ends.
-                for (var waited = 0; IsInstalling && waited < 120 && !cancellationToken.IsCancellationRequested; waited++)
-                    await Task.Delay(AutoUpdatePollInterval, CancellationToken.None);
+                await WaitUntilInstallIdleAsync(cancellationToken);
 
                 if (!IsInstalling)
                     await _elevated.DisposeAsync();

@@ -3644,4 +3644,19 @@ Continuar com direitos de administrador?</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>Nunca atualizar automaticamente</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Alguns passos precisam de direitos de administrador</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} passos foram ignorados porque precisam de direitos de administrador. O Windows pergunta uma vez e eles são executados logo a seguir.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 passo foi ignorado porque precisa de direitos de administrador. O Windows pergunta uma vez e ele é executado logo a seguir.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Dar direitos de administrador agora</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Dispensar</value>
+  </data>
 </root>

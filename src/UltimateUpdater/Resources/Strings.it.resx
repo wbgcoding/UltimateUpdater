@@ -3644,4 +3644,19 @@ Continuare con privilegi di amministratore?</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>Non aggiornare mai automaticamente</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Alcuni passaggi richiedono i diritti di amministratore</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} passaggi sono stati saltati perché richiedono i diritti di amministratore. Windows chiede una volta, poi vengono eseguiti subito.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 passaggio è stato saltato perché richiede i diritti di amministratore. Windows chiede una volta, poi viene eseguito subito.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Concedi ora i diritti di amministratore</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Ignora</value>
+  </data>
 </root>

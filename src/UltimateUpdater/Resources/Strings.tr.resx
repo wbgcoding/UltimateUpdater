@@ -3644,4 +3644,19 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>Asla otomatik güncelleme</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Bazı adımlar yönetici hakları gerektiriyor</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>{0} adım yönetici hakları gerektirdiği için atlandı. Windows bir kez sorar, ardından hemen çalışırlar.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>1 adım yönetici hakları gerektirdiği için atlandı. Windows bir kez sorar, ardından hemen çalışır.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Yönetici haklarını şimdi ver</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Yoksay</value>
+  </data>
 </root>

@@ -3644,4 +3644,19 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="RowAutoUpdateNever" xml:space="preserve">
     <value>Nigdy nie aktualizuj automatycznie</value>
   </data>
+  <data name="PromptAdminSkippedTitle" xml:space="preserve">
+    <value>Niektóre kroki wymagają uprawnień administratora</value>
+  </data>
+  <data name="PromptAdminSkippedText" xml:space="preserve">
+    <value>Pominięto {0} kroków, bo wymagają uprawnień administratora. Windows zapyta raz, a potem zostaną od razu wykonane.</value>
+  </data>
+  <data name="PromptAdminSkippedTextOne" xml:space="preserve">
+    <value>Pominięto 1 krok, bo wymaga uprawnień administratora. Windows zapyta raz, a potem krok zostanie od razu wykonany.</value>
+  </data>
+  <data name="PromptGrantAdmin" xml:space="preserve">
+    <value>Nadaj uprawnienia administratora</value>
+  </data>
+  <data name="PromptDismiss" xml:space="preserve">
+    <value>Odrzuć</value>
+  </data>
 </root>
