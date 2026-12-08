@@ -28,7 +28,8 @@ public partial class InstallerScriptTests
         Assert.Contains("(not UninstallSilent) and (not IsAdminInstallMode)", step.Value);
         Assert.Contains("MB_YESNO or MB_DEFBUTTON2, IDNO", step.Value);
         Assert.Contains("(CurUninstallStep = usPostUninstall) and PurgeUserData", step.Value);
-        Assert.Equal(2, Regex.Matches(script, @"\bDelTree\(").Count);
+        // Two for the user data, one for the service's own folder (RemoveServiceFolder, guarded in its own test).
+        Assert.Equal(3, Regex.Matches(script, @"\bDelTree\(").Count);
         Assert.Contains("if SafeUserDataPath(SettingsPath) then DelTree(SettingsPath, True, True, True);", step.Value);
         Assert.Contains("if SafeUserDataPath(LogsPath) then DelTree(LogsPath, True, True, True);", step.Value);
         Assert.Equal(2, Regex.Matches(step.Value, @"ExpandConstant\('\{userappdata\}\\UltimateUpdater'\)").Count);
@@ -121,7 +122,8 @@ public partial class InstallerScriptTests
             @"Source: ""\.\.\\build\\publish\\installer-win-[a-z0-9]+\\UltimateUpdater\.exe"".*?\r?\n.*?\r?\n", RegexOptions.None);
         Assert.Equal(2, installedExes.Count);
         Assert.All(installedExes, entry => Assert.Contains("AfterInstall: WriteInstalledMarker", entry.Value));
-        Assert.DoesNotContain("ssPostInstall", script);
+        // The marker never waits for the post-install step (the [Run] entries start the exe before it).
+        Assert.DoesNotContain("WriteInstalledMarker", Procedure(script, "procedure CurStepChanged"));
     }
 
     /// <summary>
