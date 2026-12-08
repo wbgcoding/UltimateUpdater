@@ -69,6 +69,17 @@ public class ProgramListExportTests
         Assert.Equal("x," + value, CsvWriter.Row(["x", value]));
     }
 
+    [Theory]
+    [InlineData("=HYPERLINK(\"x\")", "'=HYPERLINK(\"x\")")]
+    [InlineData("+cmd", "'+cmd")]
+    [InlineData("-1", "'-1")]
+    [InlineData("@SUM(A1)", "'@SUM(A1)")]
+    [InlineData("Tool - Pro", "Tool - Pro")]
+    public void Text_neutralises_a_line_that_starts_like_a_formula(string name, string expectedLine)
+    {
+        Assert.Equal(expectedLine, ProgramListExport.BuildText([Item(name, "", "")]));
+    }
+
     [Fact]
     public void Csv_never_contains_the_folder_or_the_command()
     {

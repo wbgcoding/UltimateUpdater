@@ -23,7 +23,10 @@ public static class ProgramListExport
     private static string Line(ProgramListItem item)
     {
         var line = string.IsNullOrWhiteSpace(item.Version) ? item.Name : $"{item.Name} ({item.Version})";
-        return string.IsNullOrWhiteSpace(item.Publisher) ? line : $"{line}, {item.Publisher}";
+        line = string.IsNullOrWhiteSpace(item.Publisher) ? line : $"{line}, {item.Publisher}";
+
+        // Pasted into a spreadsheet cell, a line starting like a formula would run as one.
+        return line.Length > 0 && line[0] is '=' or '+' or '-' or '@' or '\t' or '\r' ? "'" + line : line;
     }
 
     /// <summary>The CSV: a header row and one row per program, dates as ISO (yyyy-MM-dd) so a spreadsheet sorts them in any language.</summary>
