@@ -35,6 +35,11 @@ public partial class MainViewModel
         // The batch loop calls BeginInstallProgress right alongside setting this flag, but nothing enforces that: whatever else flips it must find the queue and running strips already matching InstallBatch.
         SyncQueueRows();
         SyncRunningRows();
+
+        // A new run starts the bar over: last run's red is old news.
+        if (value)
+            _taskbarFailed = false;
+        RefreshTaskbar();
     }
 
     [RelayCommand]

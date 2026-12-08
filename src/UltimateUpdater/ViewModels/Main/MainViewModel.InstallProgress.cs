@@ -164,6 +164,7 @@ public partial class MainViewModel
         SyncQueueRows();
         SyncRunningRows();
         RefreshTrayStatus();
+        RefreshTaskbar();
     }
 
     /// <summary>UI cue: fires once the batch's own retry round starts.</summary>
