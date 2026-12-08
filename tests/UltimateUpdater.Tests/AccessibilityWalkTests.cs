@@ -285,7 +285,13 @@ public class AccessibilityWalkTests
     /// </summary>
     private static bool IsInteractive(UIElement element) =>
         element is ButtonBase or TextBoxBase or RangeBase or ComboBox
-        && element.GetType().Name is not ("TitleBarButton" or "ScrollBar" or "RepeatButton" or "Thumb");
+        && element.GetType().Name is not ("TitleBarButton" or "ScrollBar" or "RepeatButton" or "Thumb")
+        && !IsComboBoxPart(element);
+
+    /// <summary>The drop-down toggle and the edit box inside a stock ComboBox template are parts of the ComboBox, which is
+    /// the one control a screen reader announces and which this walk checks for a name itself.</summary>
+    private static bool IsComboBoxPart(UIElement element) =>
+        element is FrameworkElement { TemplatedParent: ComboBox };
 
     /// <summary>The three ways a control in this codebase is allowed to be named, in order: an explicit
     /// name wins outright; failing that, a real ToolTip string; failing that, the control's own visible

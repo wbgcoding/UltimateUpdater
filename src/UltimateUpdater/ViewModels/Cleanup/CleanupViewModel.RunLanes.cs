@@ -40,7 +40,7 @@ public partial class CleanupViewModel
 
     /// <summary>Whether the current selection would start a rotational-disk optimisation ("can take hours"); read by the window before <see cref="RunCleanupAsync"/> so the warning sits beside the red confirmation.</summary>
     public bool HasSelectedHddDefragTarget => Items.Any(i =>
-        i.IsSelected && i.Target.Kind == CleanupKind.Defragmentation && i.Target.MediaType == DriveMediaType.Hdd);
+        IsInRunScope(i) && i.Target.Kind == CleanupKind.Defragmentation && i.Target.MediaType == DriveMediaType.Hdd);
 
     /// <summary>Runs every lane at the same time. Pure orchestration with no service or pipe, so a test can prove the lanes overlap with fake delegates.</summary>
     internal static Task RunLanesConcurrentlyAsync(IReadOnlyList<Func<Task>> lanes) =>

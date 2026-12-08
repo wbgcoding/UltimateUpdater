@@ -147,9 +147,9 @@ public partial class CleanupViewModel
     /// <summary>Something is ticked that actually has something to free (or is Disk Cleanup).</summary>
     public bool CanClean =>
         Phase == CleanupPhase.Choosing
-        && Items.Any(i => i.IsSelected && (i.SelectedEntryBytes > 0 || i.Target.Kind != CleanupKind.Directories))
+        && Items.Any(i => IsInRunScope(i) && (i.SelectedEntryBytes > 0 || i.Target.Kind != CleanupKind.Directories))
         // While a ticked recycle bin is re-measured for a new age filter, Clean waits for the new figure.
-        && !(!IsScanning && Items.Any(i => i.IsSelected && i.IsRecycleBin && i.IsScanning));
+        && !(!IsScanning && Items.Any(i => IsInRunScope(i) && i.IsRecycleBin && i.IsScanning));
 
     /// <summary>Runs the cleanup. Only reached after the window showed the red confirmation; there is no automatic path to it.</summary>
     public async Task RunCleanupAsync()
@@ -203,7 +203,7 @@ public partial class CleanupViewModel
     private Dictionary<CleanupItemViewModel, RunItemSelection>? _runSnapshot;
 
     private Dictionary<CleanupItemViewModel, RunItemSelection> TakeRunSnapshot() =>
-        Items.Where(i => i.IsSelected).ToDictionary(i => i, SnapshotOf);
+        Items.Where(IsInRunScope).ToDictionary(i => i, SnapshotOf);
 
     private RunItemSelection SnapshotOf(CleanupItemViewModel item) => new(
         item.SelectedLeftoverPaths, item.RegistryFindings, ExcludedPathsForRun(item).ToList(),
@@ -247,7 +247,7 @@ public partial class CleanupViewModel
             return;
 
         // Exactly what was ticked when the run was confirmed.
-        var selected = Items.Where(i => _runSnapshot?.ContainsKey(i) ?? i.IsSelected).ToList();
+        var selected = Items.Where(i => _runSnapshot?.ContainsKey(i) ?? IsInRunScope(i)).ToList();
         if (selected.Count == 0)
             return;
 

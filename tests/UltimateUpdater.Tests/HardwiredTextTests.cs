@@ -166,6 +166,9 @@ public class HardwiredTextTests
         // A duration placeholder ("0 minutes, 0 seconds"), not language-dependent words - the same class
         // of exception as the XAML side's punctuation glyphs.
         "MainViewModel.InstallProgress.cs: installElapsedText = \"0:00\"",
+        // The debug review harness types a search term into the cleanup window to photograph it; it is input, not shown text,
+        // and the harness is compiled out of release builds.
+        "ReviewCatalog.Cleanup.cs: SearchText = \"cache\"",
     ];
 
     /// <summary>A resource-key indexer lookup, <c>Loc["Key"]</c>/<c>loc["Key"]</c> or the fully spelled

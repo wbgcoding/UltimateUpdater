@@ -1994,12 +1994,6 @@ Continue with admin rights?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Python interpreter: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Default selection</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Select only the safe items, the same ones that are ticked by default.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Leftovers of interrupted pip installs</value>
   </data>
@@ -3487,5 +3481,107 @@ Continue with admin rights?</value>
   </data>
   <data name="WhatRunsScopeMachine" xml:space="preserve">
     <value>For all users of this PC</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Which areas are ticked. Standard is the safe choice, Thorough adds repair and SSD optimisation.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Save current selection</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>Saves the ticked areas as a profile you can pick again later.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Save selection as profile</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Name of the profile</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Enter a name.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Standard and Thorough are taken. Choose another name.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Delete this profile</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>Delete the profile "{0}"?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Only the saved selection is deleted. Nothing on your PC changes.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Quick ways to tick or untick areas.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Select none</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>All except risky</value>
+  </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Expand all (Ctrl+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Collapse all (Ctrl+Minus)</value>
+  </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Search areas and folders (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Only ticked</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Only found</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filter on: only the areas shown are cleaned.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nothing matches the search.</value>
+  </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>By size</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>By name</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>Oldest first</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>Areas by size</value>
+  </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Show this area in the list</value>
+  </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Check again (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>Clean the ticked areas (Ctrl+Enter). You confirm first.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Earlier cleanups (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Check this section again</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Check this area again</value>
   </data>
 </root>

@@ -11,14 +11,18 @@ namespace UltimateUpdater.Views.Cleanup;
 /// <c>Items</c> (the group's own fixed member list), <c>ShowAllCategories</c> (the window's own toggle,
 /// reached the same AncestorType=Window way <see cref="CleanupCardVisibilityConverter"/> already does).
 /// The card shows only when at least one member is either one of the default-visible categories or the
-/// toggle is open.
+/// toggle is open. An optional third bool, the group's own <c>IsVisibleUnderFilter</c>, hides it
+/// while the search or a chip leaves none of its members on screen.
 /// </summary>
 public sealed class CleanupGroupVisibilityConverter : IMultiValueConverter
 {
     public object Convert(object[] values, Type targetType, object? parameter, CultureInfo culture)
     {
-        if (values is not [IEnumerable items, bool showAllCategories])
+        if (values is not [IEnumerable items, bool showAllCategories, ..])
             return Visibility.Visible;
+
+        if (values is [_, _, false])
+            return Visibility.Collapsed;
 
         foreach (var entry in items)
         {

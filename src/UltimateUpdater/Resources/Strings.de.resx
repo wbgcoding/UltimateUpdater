@@ -1994,12 +1994,6 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Python-Interpreter: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Standardauswahl</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Nur die unkritischen Einträge auswählen, also genau die, die standardmäßig angehakt sind.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Reste abgebrochener pip-Installationen</value>
   </data>
@@ -3487,5 +3481,107 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="WhatRunsScopeMachine" xml:space="preserve">
     <value>Für alle Benutzer dieses PCs</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Welche Bereiche angehakt sind. Standard ist die sichere Wahl, Gründlich ergänzt Reparatur und SSD-Optimierung.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Aktuelle Auswahl speichern</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>Speichert die angehakten Bereiche als Profil, das du später wieder wählen kannst.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Auswahl als Profil speichern</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Name des Profils</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Gib einen Namen ein.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Standard und Gründlich sind schon vergeben. Wähle einen anderen Namen.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Dieses Profil löschen</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>Profil „{0}“ löschen?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Gelöscht wird nur die gespeicherte Auswahl. Auf deinem PC ändert sich nichts.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Auswahl</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Schnell Bereiche an- oder abhaken.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Nichts auswählen</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Alles außer Riskantem</value>
+  </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Alle aufklappen (Strg+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Alle zuklappen (Strg+Minus)</value>
+  </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Bereiche und Ordner suchen (Strg+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Nur angehakte</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Nur gefundene</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filter aktiv: Bereinigt werden nur die angezeigten Bereiche.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nichts passt zur Suche.</value>
+  </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>Sortieren</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>Nach Größe</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>Nach Name</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>Älteste zuerst</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>Bereiche nach Größe</value>
+  </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Diesen Bereich in der Liste zeigen</value>
+  </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Neu prüfen (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>Angehakte Bereiche bereinigen (Strg+Eingabe). Du bestätigst vorher.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Frühere Bereinigungen (Strg+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Diesen Abschnitt neu prüfen</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Diesen Bereich neu prüfen</value>
   </data>
 </root>

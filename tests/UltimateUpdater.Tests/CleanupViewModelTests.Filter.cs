@@ -1,0 +1,142 @@
+using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.ViewModels.Cleanup;
+
+namespace UltimateUpdater.Tests;
+
+public partial class CleanupViewModelTests
+{
+    private static List<CleanupItemViewModel> TwoPlainFolderRows(CleanupViewModel viewModel) =>
+        [Find(viewModel, "thumbnail-cache"), Find(viewModel, "shader-cache")];
+
+    private static void Give(CleanupItemViewModel item, long bytes, string entryName = "Item")
+    {
+        item.Bytes = bytes;
+        item.Files = 1;
+        item.SetEntries([new CleanupEntry($@"C:\Fake\{entryName}", entryName, bytes, 1, DateTimeOffset.UtcNow, DateTimeOffset.UtcNow, CleanupEntryType.Cache)]);
+    }
+
+    [Fact]
+    public void Search_matches_titles_and_entry_paths_fuzzily()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var thumbnails = Find(viewModel, "thumbnail-cache");
+        var temp = Find(viewModel, "windows-temp");
+        Give(temp, 100, "Xqzvwkfolder");
+
+        viewModel.SearchText = "thumbnail";
+        Assert.True(thumbnails.IsVisibleUnderFilter);
+        Assert.False(temp.IsVisibleUnderFilter);
+
+        // A typo still finds it.
+        viewModel.SearchText = "thumbnial";
+        Assert.True(thumbnails.IsVisibleUnderFilter);
+
+        // A row shows through a detail row's name, with its list open and only that row in it.
+        viewModel.SearchText = "Xqzvwkfolder";
+        Assert.True(temp.IsVisibleUnderFilter);
+        Assert.True(temp.IsDetailsExpanded);
+        Assert.False(thumbnails.IsVisibleUnderFilter);
+
+        viewModel.SearchText = string.Empty;
+        Assert.All(viewModel.Items, i => Assert.True(i.IsVisibleUnderFilter));
+        Assert.False(temp.IsDetailsExpanded);
+        Assert.False(viewModel.IsFilterActive);
+    }
+
+    [Fact]
+    public void A_hidden_ticked_row_is_not_run_and_not_in_the_confirmation()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var rows = TwoPlainFolderRows(viewModel);
+        Give(rows[0], 1000);
+        Give(rows[1], 5000);
+        SelectOnly(viewModel, rows[0], rows[1]);
+        Assert.Equal(6000, viewModel.SelectedBytes);
+
+        viewModel.SearchText = "Thumbnail";
+
+        Assert.True(rows[1].IsSelected);
+        Assert.False(rows[1].IsVisibleUnderFilter);
+        Assert.True(viewModel.HasHiddenTickedRows);
+        Assert.Equal(1000, viewModel.SelectedBytes);
+        var detail = viewModel.BuildConfirmationDetail();
+        Assert.Contains(rows[0].Title, detail);
+        Assert.DoesNotContain(rows[1].Title, detail);
+        Assert.False(CleanupViewModel.IsInRunScope(rows[1]));
+    }
+
+    [Fact]
+    public void Totals_follow_the_filter()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var rows = TwoPlainFolderRows(viewModel);
+        Give(rows[0], 1000);
+        Give(rows[1], 5000);
+        SelectOnly(viewModel, rows[0], rows[1]);
+        var group = viewModel.Groups.First(g => g.Items.Contains(rows[1]));
+        var groupBefore = group.SelectedBytes;
+
+        viewModel.OnlyTicked = true;
+        Assert.Equal(6000, viewModel.SelectedBytes);
+
+        viewModel.SearchText = "Thumbnail";
+        Assert.Equal(1000, viewModel.SelectedBytes);
+        Assert.True(group.SelectedBytes <= groupBefore);
+        Assert.DoesNotContain(ByteSize.Format(6000), viewModel.SelectedText);
+
+        // Unticking the one that shows leaves nothing in scope, and the chip then hides it too.
+        rows[0].IsSelected = false;
+        Assert.False(rows[0].IsVisibleUnderFilter);
+        Assert.Equal(0, viewModel.SelectedBytes);
+        Assert.True(viewModel.ShowsNoFilterMatch);
+        Assert.False(viewModel.CanClean);
+    }
+
+    [Fact]
+    public void Clearing_the_filter_restores_the_full_scope()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var rows = TwoPlainFolderRows(viewModel);
+        Give(rows[0], 1000);
+        Give(rows[1], 5000);
+        SelectOnly(viewModel, rows[0], rows[1]);
+        var groupsBefore = viewModel.Groups.ToDictionary(g => g.Key, g => g.IsExpanded);
+
+        viewModel.SearchText = "Thumbnail";
+        viewModel.OnlyFound = true;
+        Assert.True(viewModel.IsFilterActive);
+        Assert.Equal(1000, viewModel.SelectedBytes);
+
+        viewModel.ClearFilterCommand.Execute(null);
+
+        Assert.False(viewModel.IsFilterActive);
+        Assert.False(viewModel.HasHiddenTickedRows);
+        Assert.Equal(6000, viewModel.SelectedBytes);
+        Assert.All(viewModel.Items, i => Assert.True(i.IsVisibleUnderFilter));
+        Assert.All(viewModel.Groups, g => Assert.True(g.IsVisibleUnderFilter));
+        Assert.Equal(groupsBefore, viewModel.Groups.ToDictionary(g => g.Key, g => g.IsExpanded));
+    }
+
+    [Fact]
+    public void Only_found_hides_rows_with_nothing_found()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var rows = TwoPlainFolderRows(viewModel);
+        foreach (var row in rows)
+            Give(row, 0);
+        Give(rows[1], 4000);
+        foreach (var row in rows)
+            row.IsScanning = false;
+
+        viewModel.OnlyFound = true;
+
+        Assert.True(rows[0].ShowsNothingFound);
+        Assert.False(rows[0].IsVisibleUnderFilter);
+        Assert.True(rows[1].IsVisibleUnderFilter);
+    }
+}

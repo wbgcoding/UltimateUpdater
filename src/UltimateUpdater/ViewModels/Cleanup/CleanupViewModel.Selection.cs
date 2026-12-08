@@ -156,7 +156,7 @@ public partial class CleanupViewModel
         CleanupService.SkipsWithoutAdmin(item.Target, ElevationService.IsElevated || HelperUsable);
 
     /// <summary>Ticked, and a run started now would really clean it: what every selection figure of the window counts.</summary>
-    private bool CountsAsSelected(CleanupItemViewModel item) => item.IsSelected && !WillSkipForMissingAdmin(item);
+    private bool CountsAsSelected(CleanupItemViewModel item) => IsInRunScope(item) && !WillSkipForMissingAdmin(item);
 
     /// <summary>"3 of 10 areas": how much of the list is actually going to be touched.</summary>
     public string SelectedCountText =>
@@ -194,7 +194,7 @@ public partial class CleanupViewModel
             var max = (double)top[0].Bytes;
             return top
                 .Select(i => new CleanupTopAreaViewModel(
-                    i.Title, ByteSize.Format(i.Bytes), max <= 0 ? 0 : TopAreaMaxBarWidth * i.Bytes / max))
+                    i.Title, ByteSize.Format(i.Bytes), max <= 0 ? 0 : TopAreaMaxBarWidth * i.Bytes / max, i.Target.Id))
                 .ToList();
         }
     }
@@ -206,12 +206,12 @@ public partial class CleanupViewModel
     {
         get
         {
-            var empty = Items.Count(i => i.IsSelected && i.ShowsNothingFound);
+            var empty = Items.Count(i => IsInRunScope(i) && i.ShowsNothingFound);
             return string.Format(Loc[empty == 1 ? "CleanupEmptyCountOne" : "CleanupEmptyCount"], empty);
         }
     }
 
-    public bool HasEmpty => Items.Any(i => i.IsSelected && i.ShowsNothingFound);
+    public bool HasEmpty => Items.Any(i => IsInRunScope(i) && i.ShowsNothingFound);
 
     public string TotalText => string.Format(Loc["CleanupFoundTotal"], ByteSize.Format(TotalBytes));
 
@@ -250,6 +250,15 @@ public partial class CleanupViewModel
 
     private void RefreshTotals()
     {
+        if (IsFilterActive)
+            ApplyFilterToRows(openMatchingSections: false);
+
+        RaiseTotals();
+    }
+
+    /// <summary>Raises every figure that reads the ticks, the measurements or the filter.</summary>
+    private void RaiseTotals()
+    {
         OnPropertyChanged(nameof(SelectedBytes));
         OnPropertyChanged(nameof(SelectedText));
         OnPropertyChanged(nameof(TotalBytes));
@@ -264,14 +273,33 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(FreeSpaceNowText));
         OnPropertyChanged(nameof(EmptyCountText));
         OnPropertyChanged(nameof(HasEmpty));
+        UpdateSelectionModified();
     }
 
-    /// <summary>Resets every row to the state a fresh scan gives it (<see cref="CleanupTarget.DefaultEnabled"/>). A default-off target such as the recycle bin is never turned on by this.</summary>
+    /// <summary>Unticks every row. Hand-picked lists inside a row keep their own entry ticks; they only count while their row is ticked.</summary>
     [RelayCommand]
-    private void RestoreDefaultSelection()
+    private void SelectNone()
     {
         foreach (var item in Items)
-            item.IsSelected = item.Target.DefaultEnabled;
+            item.IsSelected = false;
+
+        RefreshTotals();
+    }
+
+    /// <summary>
+    /// Ticks every shown row that is not red, and unticks the others. Drive optimisation is never part of a select-all
+    /// (like the group header's checkbox), and a row
+    /// behind "show all areas" is not on screen, so it is not ticked either.
+    /// </summary>
+    [RelayCommand]
+    private void SelectAllExceptRisky()
+    {
+        foreach (var item in Items)
+        {
+            item.IsSelected = (item.Target.DefaultVisible || ShowAllCategories)
+                              && item.Target.RiskLevel != CleanupRiskLevel.Risky
+                              && item.Target.Kind != CleanupKind.Defragmentation;
+        }
 
         RefreshTotals();
     }
@@ -279,7 +307,7 @@ public partial class CleanupViewModel
     /// <summary>Headline and warning of the second confirmation. The recycle wording is true only when every selected file deletion lands in the recycle bin; elevated targets, the recycle bin row and kinds that always delete permanently keep the permanent wording for the whole selection.</summary>
     public (string Headline, string Warning) BuildConfirmationTexts()
     {
-        var recycle = _settings.Current.CleanupRecycleInsteadOfDelete && Items.Where(i => i.IsSelected).All(i =>
+        var recycle = _settings.Current.CleanupRecycleInsteadOfDelete && Items.Where(IsInRunScope).All(i =>
             i.Target.Kind switch
             {
                 CleanupKind.Directories or CleanupKind.AppCacheSweep => !i.Target.NeedsElevation,
@@ -306,7 +334,7 @@ public partial class CleanupViewModel
         var lines = new List<string>();
         foreach (var key in confirmationOrder)
         {
-            var selected = Groups.FirstOrDefault(g => g.Key == key)?.Items.Where(i => i.IsSelected).ToList();
+            var selected = Groups.FirstOrDefault(g => g.Key == key)?.Items.Where(IsInRunScope).ToList();
             if (selected is not { Count: > 0 })
                 continue;
 

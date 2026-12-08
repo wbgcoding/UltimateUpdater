@@ -1994,12 +1994,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Python yorumlayıcısı: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Varsayılan seçim</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Yalnızca güvenli öğeleri, yani varsayılan olarak işaretli olanları seçer.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Kesintiye uğramış pip kurulumlarının kalıntıları</value>
   </data>
@@ -3487,5 +3481,107 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="WhatRunsScopeMachine" xml:space="preserve">
     <value>Bu bilgisayarın tüm kullanıcıları için</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Hangi alanların işaretli olduğu. Standart güvenli seçimdir, Kapsamlı onarımı ve SSD iyileştirmesini ekler.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Geçerli seçimi kaydet</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>İşaretli alanları daha sonra yeniden seçebileceğiniz bir profil olarak kaydeder.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Seçimi profil olarak kaydet</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Profil adı</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Bir ad girin.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Standart ve Kapsamlı zaten kullanılıyor. Başka bir ad seçin.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Bu profili sil</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>"{0}" profili silinsin mi?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Yalnızca kayıtlı seçim silinir. Bilgisayarınızda hiçbir şey değişmez.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Seçim</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Alanları hızlıca işaretlemek veya işaretini kaldırmak için.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Hiçbirini seçme</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Riskli olanlar dışında hepsi</value>
+  </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Tümünü genişlet (Ctrl+Artı)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Tümünü daralt (Ctrl+Eksi)</value>
+  </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Alanları ve klasörleri ara (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Yalnızca işaretliler</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Yalnızca bulunanlar</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtre açık: yalnızca gösterilen alanlar temizlenir.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Aramayla eşleşen bir şey yok.</value>
+  </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>Sırala</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>Boyuta göre</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>Ada göre</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>Önce en eski</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>Alanları boyuta göre</value>
+  </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Bu alanı listede göster</value>
+  </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Yeniden denetle (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>İşaretli alanları temizle (Ctrl+Enter). Önce onaylarsınız.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Önceki temizlikler (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Bu bölümü yeniden denetle</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Bu alanı yeniden denetle</value>
   </data>
 </root>

@@ -7,8 +7,8 @@ namespace UltimateUpdater.Tests;
 public partial class WindowLayoutTests
 {
     /// <summary>
-    /// The automation button on the left and the default selection and history buttons on the right share the
-    /// title row at the window's minimum width, in the longest language: none is clipped, none overlaps another.
+    /// The automation button on the left and the history button on the right share the title row at the
+    /// window's minimum width, in the longest language: neither is clipped, they do not overlap.
     /// </summary>
     [Theory]
     [InlineData("de")]
@@ -45,7 +45,7 @@ public partial class WindowLayoutTests
             var rowBounds = new Rect(row!.TransformToAncestor(content).Transform(new Point(0, 0)), new Size(row.ActualWidth, row.ActualHeight));
 
             var rects = new List<(string Name, Rect Bounds)>();
-            foreach (var name in new[] { "CleanupAutomationButton", "CleanupDefaultSelectionButton", "CleanupHistoryButton" })
+            foreach (var name in new[] { "CleanupAutomationButton", "CleanupExpandAllButton", "CleanupCollapseAllButton", "CleanupHistoryButton" })
             {
                 var button = FindByName<FrameworkElement>(content, name);
                 Assert.NotNull(button);
@@ -62,7 +62,7 @@ public partial class WindowLayoutTests
                     Assert.False(rects[i].Bounds.IntersectsWith(rects[j].Bounds), $"{rects[i].Name} overlaps {rects[j].Name}");
             }
 
-            Assert.True(rects[0].Bounds.Right <= rects[1].Bounds.Left, "the automation button sits left of the default selection");
+            Assert.True(rects[0].Bounds.Right <= rects[1].Bounds.Left, "the automation button sits left of the expand and collapse buttons");
         });
 
         AssertRendered(result);

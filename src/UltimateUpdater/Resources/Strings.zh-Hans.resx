@@ -1994,12 +1994,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Python 解释器：{0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>默认选择</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>仅选择安全项，也就是默认勾选的那些项。</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>中断的 pip 安装残留</value>
   </data>
@@ -3487,5 +3481,107 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="WhatRunsScopeMachine" xml:space="preserve">
     <value>适用于此电脑的所有用户</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>决定勾选哪些区域。“标准”是安全的选择，“彻底”会加入修复和 SSD 优化。</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>保存当前选择</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>将已勾选的区域保存为配置文件，以后可以再次选择。</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>将选择保存为配置文件</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>配置文件名称</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>请输入名称。</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>“标准”和“彻底”已被占用，请选择其他名称。</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>删除此配置文件</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>要删除配置文件“{0}”吗？</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>只会删除已保存的选择，你电脑上的内容不会有任何变化。</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>快速勾选或取消勾选区域。</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>全部不选</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>除高风险项外全选</value>
+  </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>全部展开 (Ctrl+加号)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>全部折叠 (Ctrl+减号)</value>
+  </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>搜索区域和文件夹 (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>仅已勾选</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>仅有发现</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>筛选已开启：只清理显示的区域。</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>没有符合搜索的内容。</value>
+  </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>按大小</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>按名称</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>最旧优先</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>区域按大小</value>
+  </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>在列表中显示此区域</value>
+  </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>重新检查 (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>清理已勾选的区域 (Ctrl+Enter)。会先请你确认。</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>以前的清理 (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>重新检查此部分</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>重新检查此区域</value>
   </data>
 </root>

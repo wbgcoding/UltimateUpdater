@@ -1994,12 +1994,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Interprete Python: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Selezione predefinita</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Seleziona solo gli elementi sicuri, gli stessi selezionati per impostazione predefinita.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Residui di installazioni pip interrotte</value>
   </data>
@@ -3487,5 +3481,107 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="WhatRunsScopeMachine" xml:space="preserve">
     <value>Per tutti gli utenti di questo PC</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profilo</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Quali aree sono selezionate. Standard è la scelta sicura; Approfondito aggiunge la riparazione e l'ottimizzazione dell'SSD.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Salva la selezione attuale</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>Salva le aree selezionate come profilo che potrai scegliere di nuovo in seguito.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Salva la selezione come profilo</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Nome del profilo</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Inserisci un nome.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Standard e Approfondito sono già in uso. Scegli un altro nome.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Elimina questo profilo</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>Eliminare il profilo "{0}"?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Viene eliminata solo la selezione salvata. Nel tuo PC non cambia nulla.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Selezione</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Modi rapidi per selezionare o deselezionare le aree.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Deseleziona tutto</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Tutto tranne il rischioso</value>
+  </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Espandi tutto (Ctrl+Più)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Comprimi tutto (Ctrl+Meno)</value>
+  </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Cerca aree e cartelle (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Solo selezionate</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Solo con contenuto</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtro attivo: vengono pulite solo le aree mostrate.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nessun risultato per la ricerca.</value>
+  </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>Ordina</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>Per dimensione</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>Per nome</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>Più vecchi prima</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>Aree per dimensione</value>
+  </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Mostra quest'area nell'elenco</value>
+  </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Ricontrolla (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>Pulisci le aree selezionate (Ctrl+Invio). Prima confermi.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Pulizie precedenti (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Ricontrolla questa sezione</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Ricontrolla quest'area</value>
   </data>
 </root>

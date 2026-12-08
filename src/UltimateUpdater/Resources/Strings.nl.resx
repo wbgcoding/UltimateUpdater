@@ -1994,12 +1994,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Python-interpreter: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Standaardselectie</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Alleen de veilige items selecteren, dezelfde die standaard zijn aangevinkt.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Restanten van onderbroken pip-installaties</value>
   </data>
@@ -3487,5 +3481,107 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="WhatRunsScopeMachine" xml:space="preserve">
     <value>Voor alle gebruikers van deze pc</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profiel</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Welke onderdelen zijn aangevinkt. Standaard is de veilige keuze, Grondig voegt herstel en SSD-optimalisatie toe.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Huidige selectie opslaan</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>Slaat de aangevinkte onderdelen op als profiel dat je later opnieuw kunt kiezen.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Selectie opslaan als profiel</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Naam van het profiel</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Voer een naam in.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Standaard en Grondig zijn al in gebruik. Kies een andere naam.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Dit profiel verwijderen</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>Het profiel "{0}" verwijderen?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Alleen de opgeslagen selectie wordt verwijderd. Er verandert niets op je pc.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Selectie</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Snelle manieren om onderdelen aan of uit te vinken.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Niets selecteren</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Alles behalve riskant</value>
+  </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Alles uitvouwen (Ctrl+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Alles samenvouwen (Ctrl+Min)</value>
+  </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Zoek onderdelen en mappen (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Alleen aangevinkt</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Alleen gevonden</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filter aan: alleen de getoonde onderdelen worden opgeruimd.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Niets komt overeen met de zoekopdracht.</value>
+  </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>Sorteren</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>Op grootte</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>Op naam</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>Oudste eerst</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>Onderdelen op grootte</value>
+  </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Dit onderdeel in de lijst tonen</value>
+  </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Opnieuw controleren (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>De aangevinkte onderdelen opruimen (Ctrl+Enter). Je bevestigt eerst.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Eerdere opruimacties (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Dit gedeelte opnieuw controleren</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Dit onderdeel opnieuw controleren</value>
   </data>
 </root>

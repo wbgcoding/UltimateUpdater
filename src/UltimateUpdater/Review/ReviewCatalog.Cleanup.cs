@@ -17,7 +17,7 @@ internal static partial class ReviewCatalog
         Add(list, "cleanup.measured", CleanupArea, "Cleanup window after the measurement, sizes shown", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel => await viewModel.PrescanAsync())));
 
-        // The strip above the list and the buttons top right (default selection, earlier cleanups), with one earlier run so the history button is there.
+        // The strip above the list and the buttons top right (earlier cleanups), with one earlier run so the history button is there.
         Add(list, "cleanup.toolbar", CleanupArea, "Cleanup window with its toolbar row and title row buttons", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel => await viewModel.PrescanAsync(), history =>
                 history.Append(new CleanupHistoryEntry
@@ -29,6 +29,42 @@ internal static partial class ReviewCatalog
         // The dot legend in the toolbar row above the list, over a finished scan so every level has rows below it.
         Add(list, "cleanup.legend", CleanupArea, "Cleanup window with the risk dot legend above the list", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel => await viewModel.PrescanAsync())));
+
+        // The profile picker with a saved profile chosen and one row unticked on top of it, so the save button shows.
+        Add(list, "cleanup.profiles", CleanupArea, "Cleanup window with the profile picker and its save button", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                if (viewModel.Items.FirstOrDefault(i => i.IsSelected) is { } first)
+                    first.IsSelected = false;
+
+                viewModel.SaveSelectionAs("Weekly");
+                if (viewModel.Items.LastOrDefault(i => i.IsSelected) is { } last)
+                    last.IsSelected = false;
+            })));
+
+        // A search on, a chip lit, and a ticked area out of sight: the scope hint sits beside the Clean button.
+        Add(list, "cleanup.filtered", CleanupArea, "Cleanup window with a search and a chip on, and the scope hint beside the Clean button", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                viewModel.SearchText = "cache";
+                viewModel.OnlyFound = true;
+            })));
+
+        // The selection menu next to the profile picker, open.
+        Add(list, "cleanup.selectmenu", CleanupArea, "Cleanup window with the selection menu open", s =>
+        {
+            ReviewScene? scene = null;
+            scene = CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                await ReviewPump.SettleAsync();
+                var button = ((CleanupWindow)scene!.Window).CleanupProfilePickerControl.CleanupSelectMenuButton;
+                OpenMenu(scene, "menu", button.Flyout as System.Windows.Controls.ContextMenu ?? throw new InvalidOperationException("The selection button has no menu."), button);
+            });
+            return Task.FromResult(scene);
+        });
 
         // A ticked Considered row and a ticked Risky row: the consequence line with its dot sits under their descriptions.
         Add(list, "cleanup.consequence", CleanupArea, "Cleanup window with the consequence line under ticked yellow and red rows", s =>

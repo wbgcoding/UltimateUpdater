@@ -220,7 +220,8 @@ public sealed class CleanupProfileStore(SettingsService settings, LoggingService
         }
     }
 
-    private static bool IsBuiltInName(string name) =>
+    /// <summary>True when the name is one of the built-in profiles' (their id or their localised name, ignoring case), so the name dialog can refuse it before <see cref="Save"/> would.</summary>
+    public static bool IsBuiltInName(string name) =>
         string.Equals(name, CleanupProfileIds.Standard, StringComparison.OrdinalIgnoreCase)
         || string.Equals(name, CleanupProfileIds.Thorough, StringComparison.OrdinalIgnoreCase)
         || string.Equals(name, Strings.Get("CleanupProfileStandard"), StringComparison.CurrentCultureIgnoreCase)

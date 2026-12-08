@@ -4,9 +4,8 @@ using UltimateUpdater.Services.Cleanup;
 namespace UltimateUpdater.Tests;
 
 /// <summary>
-/// A deselected target must stay deselected across window closes, a user who turns off "shader cache"
-/// every night should not have to repeat it, except the recycle bin and leftover-installs, whose "off"
-/// default is a safety decision that must survive no matter what was checked last time.
+/// The cleanup window's view model: catalogue, scan, selection, run and history. What is ticked at open comes from the
+/// last used profile (see <c>CleanupProfilesViewModelTests</c>), not from the previous window's ticks.
 /// </summary>
 [Collection("UiLanguage")]
 [Trait("Layer", "UI")]
@@ -238,73 +237,6 @@ public partial class CleanupViewModelTests : IDisposable
         Assert.True(
             service.PeakConcurrency <= degree,
             $"the scan ran {service.PeakConcurrency} targets at once, above its cap of {degree}");
-    }
-
-    [Fact]
-    public void A_deselected_target_is_still_deselected_after_closing_and_reopening()
-    {
-        var settings = CreateSettings();
-        var first = Create(settings);
-        var target = first.Items.First(i => i.Target.Kind == CleanupKind.Directories && i.IsSelected);
-
-        Find(first, target.Target.Id).IsSelected = false;
-        first.WindowClosed();
-
-        var second = Create(settings);
-
-        Assert.False(Find(second, target.Target.Id).IsSelected);
-    }
-
-    [Fact]
-    public void A_selected_target_that_defaults_off_stays_selected_after_reopening()
-    {
-        var settings = CreateSettings();
-        var first = Create(settings);
-        var target = first.Items.First(i => i.Target is { DefaultEnabled: false, Kind: not (CleanupKind.RecycleBin or CleanupKind.LeftoverInstalls) });
-
-        Find(first, target.Target.Id).IsSelected = true;
-        first.WindowClosed();
-
-        var second = Create(settings);
-
-        Assert.True(Find(second, target.Target.Id).IsSelected);
-    }
-
-    /// <summary>The recycle bin defaults off as a safety decision, not a convenience, checking it once
-    /// must never make it come back pre-checked.</summary>
-    [Fact]
-    public void The_recycle_bin_never_comes_back_preselected_even_if_it_was_checked_last_time()
-    {
-        var settings = CreateSettings();
-        var first = Create(settings);
-        var recycleBin = Find(first, "recycle-bin");
-        Assert.False(recycleBin.IsSelected); // sanity: confirms the catalogue default this test relies on
-
-        recycleBin.IsSelected = true;
-        first.WindowClosed();
-
-        var second = Create(settings);
-
-        Assert.False(Find(second, "recycle-bin").IsSelected);
-        Assert.False(settings.Current.CleanupSelection.ContainsKey("recycle-bin"));
-    }
-
-    /// <summary>The registry catalogue merged 5 rows into 2, each with its own new settings id;
-    /// selecting either merged row must persist exactly like any other target's.</summary>
-    [Fact]
-    public void The_merged_registry_categories_selection_survives_a_settings_round_trip()
-    {
-        var settings = CreateSettings();
-        var first = Create(settings);
-
-        Find(first, "registry-orphaned-references").IsSelected = true;
-        Find(first, "registry-orphaned-uninstall").IsSelected = true;
-        first.WindowClosed();
-
-        var second = Create(settings);
-
-        Assert.True(Find(second, "registry-orphaned-references").IsSelected);
-        Assert.True(Find(second, "registry-orphaned-uninstall").IsSelected);
     }
 
     /// <summary>An id from a settings.json written by an older build, naming a target this catalogue no
@@ -674,6 +606,7 @@ public partial class CleanupViewModelTests : IDisposable
         Assert.Equal(directories[0].Title, top[0].Title);
         Assert.Equal(directories[1].Title, top[1].Title);
         Assert.Equal(directories[2].Title, top[2].Title);
+        Assert.Equal(directories.Take(3).Select(d => d.Target.Id), top.Select(t => t.TargetId));
         Assert.Equal(110, top[0].BarWidth); // the largest of the three always fills the scale
         Assert.True(top[1].BarWidth < top[0].BarWidth && top[1].BarWidth > 0);
         Assert.True(top[2].BarWidth < top[1].BarWidth && top[2].BarWidth > 0);

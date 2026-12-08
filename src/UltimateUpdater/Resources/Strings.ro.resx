@@ -1994,12 +1994,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="PipInterpreterTooltip" xml:space="preserve">
     <value>Interpretor Python: {0}</value>
   </data>
-  <data name="CleanupDefaultSelection" xml:space="preserve">
-    <value>Selecție implicită</value>
-  </data>
-  <data name="CleanupDefaultSelectionTooltip" xml:space="preserve">
-    <value>Selectează doar elementele sigure, aceleași care sunt bifate implicit.</value>
-  </data>
   <data name="CleanupPipLeftovers" xml:space="preserve">
     <value>Resturi ale instalărilor pip întrerupte</value>
   </data>
@@ -3487,5 +3481,107 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="WhatRunsScopeMachine" xml:space="preserve">
     <value>Pentru toți utilizatorii acestui PC</value>
+  </data>
+  <data name="CleanupProfileLabel" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="CleanupProfileTooltip" xml:space="preserve">
+    <value>Ce zone sunt bifate. Standard este alegerea sigură, Amănunțit adaugă repararea și optimizarea SSD.</value>
+  </data>
+  <data name="CleanupProfileSave" xml:space="preserve">
+    <value>Salvează selecția curentă</value>
+  </data>
+  <data name="CleanupProfileSaveTooltip" xml:space="preserve">
+    <value>Salvează zonele bifate ca profil pe care îl poți alege din nou mai târziu.</value>
+  </data>
+  <data name="CleanupProfileNameTitle" xml:space="preserve">
+    <value>Salvează selecția ca profil</value>
+  </data>
+  <data name="CleanupProfileNamePrompt" xml:space="preserve">
+    <value>Numele profilului</value>
+  </data>
+  <data name="CleanupProfileNameEmpty" xml:space="preserve">
+    <value>Introdu un nume.</value>
+  </data>
+  <data name="CleanupProfileNameReserved" xml:space="preserve">
+    <value>Standard și Amănunțit sunt deja folosite. Alege alt nume.</value>
+  </data>
+  <data name="CleanupProfileDeleteTooltip" xml:space="preserve">
+    <value>Șterge acest profil</value>
+  </data>
+  <data name="CleanupProfileDeleteHeadline" xml:space="preserve">
+    <value>Ștergi profilul „{0}”?</value>
+  </data>
+  <data name="CleanupProfileDeleteBody" xml:space="preserve">
+    <value>Se șterge doar selecția salvată. Nimic nu se schimbă pe PC-ul tău.</value>
+  </data>
+  <data name="DialogSave" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="CleanupSelectMenu" xml:space="preserve">
+    <value>Selecție</value>
+  </data>
+  <data name="CleanupSelectMenuTooltip" xml:space="preserve">
+    <value>Moduri rapide de a bifa sau debifa zonele.</value>
+  </data>
+  <data name="CleanupSelectNone" xml:space="preserve">
+    <value>Nu selecta nimic</value>
+  </data>
+  <data name="CleanupSelectAllExceptRisky" xml:space="preserve">
+    <value>Tot, în afară de riscant</value>
+  </data>
+  <data name="CleanupExpandAll" xml:space="preserve">
+    <value>Extinde tot (Ctrl+Plus)</value>
+  </data>
+  <data name="CleanupCollapseAll" xml:space="preserve">
+    <value>Restrânge tot (Ctrl+Minus)</value>
+  </data>
+  <data name="CleanupSearchPlaceholder" xml:space="preserve">
+    <value>Caută zone și foldere (Ctrl+F)</value>
+  </data>
+  <data name="CleanupFilterOnlyTicked" xml:space="preserve">
+    <value>Doar bifate</value>
+  </data>
+  <data name="CleanupFilterOnlyFound" xml:space="preserve">
+    <value>Doar găsite</value>
+  </data>
+  <data name="CleanupFilterScopeHint" xml:space="preserve">
+    <value>Filtru activ: se curăță doar zonele afișate.</value>
+  </data>
+  <data name="CleanupFilterNoMatch" xml:space="preserve">
+    <value>Nimic nu se potrivește căutării.</value>
+  </data>
+  <data name="CleanupSortMenu" xml:space="preserve">
+    <value>Sortează</value>
+  </data>
+  <data name="CleanupSortSize" xml:space="preserve">
+    <value>După dimensiune</value>
+  </data>
+  <data name="CleanupSortName" xml:space="preserve">
+    <value>După nume</value>
+  </data>
+  <data name="CleanupSortAge" xml:space="preserve">
+    <value>Cele mai vechi primele</value>
+  </data>
+  <data name="CleanupSortAreasBySize" xml:space="preserve">
+    <value>Zone după dimensiune</value>
+  </data>
+  <data name="CleanupTopAreaTooltip" xml:space="preserve">
+    <value>Arată această zonă în listă</value>
+  </data>
+  <data name="CleanupRescanTooltip" xml:space="preserve">
+    <value>Verifică din nou (F5)</value>
+  </data>
+  <data name="CleanupCleanTooltip" xml:space="preserve">
+    <value>Curăță zonele bifate (Ctrl+Enter). Confirmi mai întâi.</value>
+  </data>
+  <data name="CleanupHistoryTooltip" xml:space="preserve">
+    <value>Curățări anterioare (Ctrl+H)</value>
+  </data>
+  <data name="CleanupRescanSectionTooltip" xml:space="preserve">
+    <value>Verifică din nou această secțiune</value>
+  </data>
+  <data name="CleanupRescanRowTooltip" xml:space="preserve">
+    <value>Verifică din nou această zonă</value>
   </data>
 </root>

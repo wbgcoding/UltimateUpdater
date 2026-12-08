@@ -23,6 +23,20 @@
         </ResourceDictionary>
     </ui:FluentWindow.Resources>
 
+    <!-- Window-wide shortcuts. Ctrl+Plus and Ctrl+Minus: open or close every section (the main keyboard's
+         plus key and the numpad's, each with its minus). F5 checks again, Ctrl+H opens the earlier cleanups,
+         Ctrl+Enter starts a cleanup through the same confirmation as the button (Ctrl+F: see the code-behind).
+         The tooltips of the toolbar buttons name them. -->
+    <ui:FluentWindow.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding RescanCommand}"/>
+        <KeyBinding Key="H" Modifiers="Control" Command="{x:Static cleanup:CleanupWindow.ShowHistoryShortcut}"/>
+        <KeyBinding Key="Return" Modifiers="Control" Command="{x:Static cleanup:CleanupWindow.CleanShortcut}"/>
+        <KeyBinding Key="OemPlus" Modifiers="Control" Command="{Binding ExpandAllCommand}"/>
+        <KeyBinding Key="Add" Modifiers="Control" Command="{Binding ExpandAllCommand}"/>
+        <KeyBinding Key="OemMinus" Modifiers="Control" Command="{Binding CollapseAllCommand}"/>
+        <KeyBinding Key="Subtract" Modifiers="Control" Command="{Binding CollapseAllCommand}"/>
+    </ui:FluentWindow.InputBindings>
+
     <!-- Draggable by its whole surface, not only the thin title bar or the gauge band. Interactive
          controls handle the press themselves, so bubbling never reaches this and a click on a checkbox
          or button still just clicks. -->
@@ -32,6 +46,7 @@
             <RowDefinition Height="Auto"/>   <!-- title row: the window's own buttons -->
             <RowDefinition Height="Auto"/>   <!-- gauge -->
             <RowDefinition Height="Auto"/>   <!-- toolbar row above the list -->
+            <RowDefinition Height="Auto"/>   <!-- search and filter chips -->
             <RowDefinition Height="*"/>      <!-- targets -->
             <RowDefinition Height="Auto"/>   <!-- actions -->
         </Grid.RowDefinitions>
@@ -46,8 +61,7 @@
         </ui:TitleBar>
 
         <!-- The window's own buttons, top right under the OS title bar (which is WPF-UI's caption-button
-             territory, not a place for more controls). Left to right: default selection (while choosing),
-             earlier cleanups (once there are any), and the report of the run that just ended. All the same
+             territory, not a place for more controls). Left to right: expand all and collapse all, earlier cleanups (once there are any), and the report of the run that just ended. All the same
              height. A Grid with a star column, so a later control on the left can take the free width. -->
         <Grid x:Name="CleanupTitleRow" Grid.Row="1" Margin="24,6,24,0" MinHeight="34" Background="Transparent"
               MouseLeftButtonDown="OnHeaderDrag">
@@ -68,19 +82,22 @@
             </ui:Button>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <!-- Resets the ticks to exactly what a fresh scan would tick: the same rule
-                     CleanupItemViewModel's own construction already applies from Target.DefaultEnabled,
-                     reused here rather than duplicated. -->
-                <ui:Button x:Name="CleanupDefaultSelectionButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
-                           Margin="0,0,8,0" VerticalAlignment="Center"
-                           Content="{Binding Loc[CleanupDefaultSelection]}"
-                           Command="{Binding RestoreDefaultSelectionCommand}"
-                           ToolTip="{Binding Loc[CleanupDefaultSelectionTooltip]}"
-                           AutomationProperties.Name="{Binding Loc[CleanupDefaultSelection]}"
-                           Visibility="{Binding IsChoosing, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- Open or close every section of the list at once (the same as Ctrl+Plus and Ctrl+Minus). -->
+                <ui:Button x:Name="CleanupExpandAllButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           Margin="0,0,8,0" VerticalAlignment="Center" Command="{Binding ExpandAllCommand}"
+                           ToolTip="{Binding Loc[CleanupExpandAll], Mode=OneWay}"
+                           AutomationProperties.Name="{Binding Loc[CleanupExpandAll], Mode=OneWay}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowExpandAll24" FontSize="18"/></ui:Button.Icon>
+                </ui:Button>
+                <ui:Button x:Name="CleanupCollapseAllButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           Margin="0,0,8,0" VerticalAlignment="Center" Command="{Binding CollapseAllCommand}"
+                           ToolTip="{Binding Loc[CleanupCollapseAll], Mode=OneWay}"
+                           AutomationProperties.Name="{Binding Loc[CleanupCollapseAll], Mode=OneWay}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowCollapseAll24" FontSize="18"/></ui:Button.Icon>
+                </ui:Button>
                 <ui:Button x:Name="CleanupHistoryButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
                            VerticalAlignment="Center" Click="OnShowHistory"
-                           ToolTip="{Binding Loc[CleanupHistoryButton]}"
+                           ToolTip="{Binding Loc[CleanupHistoryTooltip], Mode=OneWay}"
                            AutomationProperties.Name="{Binding Loc[CleanupHistoryButton]}"
                            Visibility="{Binding HasHistory, Converter={StaticResource BoolToVisibility}}">
                     <ui:Button.Icon><ui:SymbolIcon Symbol="History24" FontSize="18"/></ui:Button.Icon>
@@ -158,28 +175,36 @@
                               Margin="0,2,0,0">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Grid Margin="0,3,0,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
+                            <!-- A click shows the area in the list: its section and details open and the list scrolls to it. -->
+                            <ui:Button Appearance="Transparent" Padding="4,2" Margin="0,2,0,0" Cursor="Hand"
+                                       HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                       Command="{Binding DataContext.ShowAreaCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       CommandParameter="{Binding TargetId}"
+                                       ToolTip="{Binding DataContext.Loc[CleanupTopAreaTooltip], RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}"
+                                       AutomationProperties.Name="{Binding Mode=OneWay}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
 
-                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Title}" ToolTip="{Binding Title, Converter={StaticResource EmptyToNull}}" FontSize="12"
-                                           TextTrimming="CharacterEllipsis"
-                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SizeText}" FontSize="11"
-                                           Margin="8,0,0,0" Style="{StaticResource TabularNumberText}"
-                                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Title}" ToolTip="{Binding Title, Converter={StaticResource EmptyToNull}}" FontSize="12"
+                                               TextTrimming="CharacterEllipsis"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SizeText}" FontSize="11"
+                                               Margin="8,0,0,0" Style="{StaticResource TabularNumberText}"
+                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
-                                <controls:PillProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Height="4"
-                                                       Margin="0,3,0,0" HorizontalAlignment="Left" Width="110"
-                                                       TrackBrush="Transparent" Maximum="110"
-                                                       Value="{Binding BarWidth}"/>
-                            </Grid>
+                                    <controls:PillProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Height="4"
+                                                           Margin="0,3,0,0" HorizontalAlignment="Left" Width="110"
+                                                           TrackBrush="Transparent" Maximum="110"
+                                                           Value="{Binding BarWidth}"/>
+                                </Grid>
+                            </ui:Button>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -507,14 +532,16 @@
 
         <!-- The strip between the ring band and the list: what applies to the whole list. Auto columns on
              both sides with one star column between, so the controls keep their natural width and the free
-             space goes to the middle. Today only the right column is used: the dot legend, then the show-all
-             switch once something is hidden. -->
+             space goes to the middle. Left: the profile picker (which areas are ticked); right: the dot legend,
+             then the show-all switch once something is hidden. -->
         <Grid x:Name="CleanupToolbarRow" Grid.Row="3" Margin="24,0,24,0" Background="Transparent">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
+
+            <cleanup:CleanupProfilePicker x:Name="CleanupProfilePickerControl" Grid.Column="0"/>
 
             <!-- The escape hatch for whatever the DefaultVisible=false categories hide from the resting list.
                  Only shown once something is actually hidden, the same "nothing disappears silently" rule the
@@ -561,7 +588,66 @@
         </Grid>
 
         <!-- What can be cleaned. Everything on by default except the recycle bin. -->
-        <Border x:Name="CleanupTargetsCard" Grid.Row="4" Margin="24,0,24,0" CornerRadius="8" BorderThickness="1"
+        <!-- Search and the two chips. What they leave on screen is what a run cleans: the hint beside the Clean button
+             says so while a ticked area is hidden. The box's text is applied after a short pause, so typing never stutters. -->
+        <Grid x:Name="CleanupFilterRow" Grid.Row="4" Margin="24,0,24,8" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <ui:TextBox x:Name="CleanupSearchBox" Grid.Column="0" Width="280" Margin="0,0,12,0" VerticalAlignment="Center"
+                        PlaceholderText="{Binding Loc[CleanupSearchPlaceholder]}"
+                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=150}"
+                        Icon="{ui:SymbolIcon Search24}"
+                        ToolTip="{Binding Loc[CleanupSearchPlaceholder]}"
+                        AutomationProperties.Name="{Binding Loc[CleanupSearchPlaceholder]}"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <ToggleButton x:Name="CleanupOnlyTickedChip" Style="{StaticResource FilterChip}"
+                              IsChecked="{Binding OnlyTicked, Mode=TwoWay}"
+                              Content="{Binding Loc[CleanupFilterOnlyTicked]}"
+                              AutomationProperties.Name="{Binding Loc[CleanupFilterOnlyTicked]}"/>
+                <ToggleButton x:Name="CleanupOnlyFoundChip" Style="{StaticResource FilterChip}"
+                              IsChecked="{Binding OnlyFound, Mode=TwoWay}"
+                              Content="{Binding Loc[CleanupFilterOnlyFound]}"
+                              AutomationProperties.Name="{Binding Loc[CleanupFilterOnlyFound]}"/>
+            </StackPanel>
+
+            <TextBlock x:Name="CleanupFilterNoMatch" Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center"
+                       FontSize="12" TextWrapping="Wrap" Text="{Binding Loc[CleanupFilterNoMatch]}"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       Visibility="{Binding ShowsNoFilterMatch, Converter={StaticResource BoolToVisibility}}"/>
+
+            <!-- How the detail rows of every open area are ordered, and whether the areas inside a section go by size.
+                 Remembered in the settings. The menu takes the view model from the button it opens on. -->
+            <ui:DropDownButton x:Name="CleanupSortMenuButton" Grid.Column="3" Appearance="Secondary" Padding="10,5" MinHeight="32"
+                               Margin="12,0,0,0" VerticalAlignment="Center"
+                               Icon="{ui:SymbolIcon ArrowSort24}"
+                               Content="{Binding Loc[CleanupSortMenu], Mode=OneWay}"
+                               AutomationProperties.Name="{Binding Loc[CleanupSortMenu], Mode=OneWay}">
+                <ui:DropDownButton.Flyout>
+                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                        <MenuItem Header="{Binding Loc[CleanupSortSize], Mode=OneWay}" IsCheckable="True"
+                                  IsChecked="{Binding IsSortedBySize, Mode=OneWay}"
+                                  Command="{Binding SortDetailsByCommand}" CommandParameter="SizeDescending"/>
+                        <MenuItem Header="{Binding Loc[CleanupSortName], Mode=OneWay}" IsCheckable="True"
+                                  IsChecked="{Binding IsSortedByName, Mode=OneWay}"
+                                  Command="{Binding SortDetailsByCommand}" CommandParameter="Name"/>
+                        <MenuItem Header="{Binding Loc[CleanupSortAge], Mode=OneWay}" IsCheckable="True"
+                                  IsChecked="{Binding IsSortedByAge, Mode=OneWay}"
+                                  Command="{Binding SortDetailsByCommand}" CommandParameter="AgeOldestFirst"/>
+                        <Separator/>
+                        <MenuItem Header="{Binding Loc[CleanupSortAreasBySize], Mode=OneWay}" IsCheckable="True"
+                                  IsChecked="{Binding SortAreasBySize, Mode=TwoWay}"/>
+                    </ContextMenu>
+                </ui:DropDownButton.Flyout>
+            </ui:DropDownButton>
+        </Grid>
+
+        <Border x:Name="CleanupTargetsCard" Grid.Row="5" Margin="24,0,24,0" CornerRadius="8" BorderThickness="1"
                 HorizontalAlignment="Stretch"
                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
                 Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
@@ -607,7 +693,7 @@
                                  be needed to get a right-aligned meta line, forcing that line onto a
                                  second row. The template's header column is a real "*" column instead, so
                                  title and meta share ONE vertically centred line. -->
-                            <Expander x:Name="GroupCard" Margin="0" IsExpanded="False"
+                            <Expander x:Name="GroupCard" Margin="0" IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
                                       Style="{StaticResource CleanupGroupCard}">
                                 <Expander.Visibility>
                                     <!-- A group whose every member is hidden by DefaultVisible must collapse
@@ -616,6 +702,7 @@
                                     <MultiBinding Converter="{StaticResource CleanupGroupVisibility}">
                                         <Binding Path="Items"/>
                                         <Binding Path="DataContext.ShowAllCategories" RelativeSource="{RelativeSource AncestorType=Window}"/>
+                                        <Binding Path="IsVisibleUnderFilter"/>
                                     </MultiBinding>
                                 </Expander.Visibility>
                                 <Expander.Header>
@@ -625,6 +712,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="Auto"/>
                                         </Grid.ColumnDefinitions>
 
@@ -681,7 +769,18 @@
 
                                         <!-- Size/count/freed on the same baseline as the title, flushed
                                              right against the chevron. -->
-                                        <StackPanel x:Name="CleanupGroupMetaPanel" Grid.Column="3" Orientation="Horizontal"
+                                        <!-- Always visible, so a keyboard user finds it: measures just this section again. -->
+                                        <ui:Button x:Name="GroupRescanButton" Grid.Column="3" Appearance="Transparent"
+                                                   Padding="0" MinWidth="0" MinHeight="0" Width="24" Height="24"
+                                                   Margin="8,0,0,0" VerticalAlignment="Center"
+                                                   Command="{Binding DataContext.RescanGroupCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                   CommandParameter="{Binding}"
+                                                   ToolTip="{Binding DataContext.Loc[CleanupRescanSectionTooltip], RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}"
+                                                   AutomationProperties.Name="{Binding DataContext.Loc[CleanupRescanSectionTooltip], RelativeSource={RelativeSource AncestorType=Window}, Mode=OneWay}">
+                                            <ui:SymbolIcon Symbol="ArrowClockwise16" FontSize="14"/>
+                                        </ui:Button>
+
+                                        <StackPanel x:Name="CleanupGroupMetaPanel" Grid.Column="4" Orientation="Horizontal"
                                                     VerticalAlignment="Center" Margin="16,0,0,0">
                                             <TextBlock Text="{Binding ChosenSizeText}" FontSize="11"
                                                        FontWeight="SemiBold"
@@ -727,7 +826,7 @@
                                     </StackPanel>
                                 </Expander.Header>
 
-                                <ItemsControl ItemsSource="{Binding Items}" AlternationCount="100"
+                                <ItemsControl ItemsSource="{Binding ItemsView}" AlternationCount="100"
                                               ItemTemplate="{StaticResource CleanupItemTemplate}"/>
                             </Expander>
                         </DataTemplate>
@@ -737,7 +836,7 @@
             </ScrollViewer>
         </Border>
 
-        <StackPanel Grid.Row="5" Margin="24,12,24,18">
+        <StackPanel Grid.Row="6" Margin="24,12,24,18">
             <!-- A repair step cannot be cut short; saying so keeps a stopped run from looking like it is still
                  going. -->
             <TextBlock Text="{Binding StoppingRepairText}" FontSize="12" Margin="0,0,0,8" TextWrapping="Wrap"
@@ -750,10 +849,16 @@
                     <!-- The figures are a snapshot of a machine that keeps working, so the user can ask for
                          a fresh one without closing the dialog; after a run it is also the way to another one. -->
                     <ui:Button x:Name="RescanButton" Appearance="Secondary" Icon="{ui:SymbolIcon ArrowClockwise24}"
-                               Content="{Binding Loc[CleanupRescan]}" Command="{Binding RescanCommand}"/>
+                               Content="{Binding Loc[CleanupRescan]}" Command="{Binding RescanCommand}"
+                               ToolTip="{Binding Loc[CleanupRescanTooltip], Mode=OneWay}"/>
                 </StackPanel>
 
                 <StackPanel x:Name="ActionRowRightPanel" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <!-- A filter is on and a ticked area is out of sight: only what shows is cleaned. -->
+                    <TextBlock x:Name="CleanupFilterScopeHint" MaxWidth="400" Margin="0,0,12,0" VerticalAlignment="Center"
+                               FontSize="12" TextWrapping="Wrap" Text="{Binding Loc[CleanupFilterScopeHint]}"
+                               Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                               Visibility="{Binding HasHiddenTickedRows, Converter={StaticResource BoolToVisibility}}"/>
                     <!-- While a run is going: hold it, or stop it outright. Stop takes effect at once, see
                          CleanupViewModel.Stop for the one step it cannot cut short.
                          TWO buttons rather than one with a bound icon: ui:Button.Icon takes an icon ELEMENT,
@@ -774,7 +879,8 @@
                     <!-- The only path to a cleanup: this button, and then the red confirmation. No icon,
                          the word is the button. -->
                     <ui:Button x:Name="CleanButton" Click="OnClean" Appearance="Primary" Padding="18,8" MinWidth="130"
-                               IsEnabled="{Binding CanClean}"
+                               IsEnabled="{Binding CanClean}" ToolTipService.ShowOnDisabled="True"
+                               ToolTip="{Binding Loc[CleanupCleanTooltip], Mode=OneWay}"
                                Content="{Binding Loc[CleanupStart]}"
                                Visibility="{Binding IsChoosing, Converter={StaticResource BoolToVisibility}}"/>
                 </StackPanel>
