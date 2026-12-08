@@ -3785,4 +3785,10 @@ Esto no se puede deshacer.</value>
   <data name="AutoCleanupProfileGone" xml:space="preserve">
     <value>Una limpieza programada no se ejecutó porque su perfil ya no existe. Elige otro perfil en los ajustes.</value>
   </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>Tarea {0} terminada: {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>{0} archivos, {1}</value>
+  </data>
 </root>

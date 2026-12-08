@@ -3785,4 +3785,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="AutoCleanupProfileGone" xml:space="preserve">
     <value>Un nettoyage planifié n'a pas eu lieu, car son profil n'existe plus. Choisissez un autre profil dans les paramètres.</value>
   </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>Tâche {0} terminée : {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>{0} fichiers, {1}</value>
+  </data>
 </root>

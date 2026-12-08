@@ -17,6 +17,11 @@ internal interface IHeadlessCleanupRunner
     /// <summary>Measures what a custom task would do, without changing anything.</summary>
     Task<CustomTaskRunReport> PreviewCustomTaskAsync(Guid taskId, CancellationToken cancellationToken);
 
-    /// <summary>Runs one custom task by its id.</summary>
-    Task<CustomTaskRunReport> RunCustomTaskAsync(Guid taskId, CancellationToken cancellationToken, bool backgroundPriority = true);
+    /// <summary>
+    /// Runs one custom task by its id. A task that needs administrator rights is run only as <paramref name="elevation"/>
+    /// allows: a prompt for the user's own click, the background service's route for a scheduled run, never otherwise.
+    /// </summary>
+    Task<CustomTaskRunReport> RunCustomTaskAsync(
+        Guid taskId, CancellationToken cancellationToken, bool backgroundPriority = true,
+        CleanupElevationPolicy elevation = CleanupElevationPolicy.PromptAllowed);
 }

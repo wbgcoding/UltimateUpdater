@@ -485,7 +485,7 @@ public partial class App : Application
 
     /// <summary>
     /// The jobs the scheduler runs. Read at every tick, so a changed setting applies without a restart: the update scan
-    /// always, the automatic update run only while the user has switched it on, one cleanup job per enabled plan.
+    /// always, the automatic update run only while the user has switched it on, one cleanup job per enabled plan and one per enabled own-task timer.
     /// </summary>
     private static List<IAutomationJob> AutomationJobs(SettingsService settings, MainViewModel mainViewModel)
     {
@@ -499,6 +499,7 @@ public partial class App : Application
             jobs.Add(new DelegateAutomationJob("update", automation.Update.Schedule, mainViewModel.RunAutoUpdateAsync));
 
         jobs.AddRange(mainViewModel.CleanupPlanJobs());
+        jobs.AddRange(mainViewModel.CustomTaskTimerJobs());
         return jobs;
     }
 

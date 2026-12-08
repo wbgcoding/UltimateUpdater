@@ -27,6 +27,42 @@ public partial class MainViewModel
         ];
     }
 
+    /// <summary>The service route a scheduled own-task run gives its own elevated helper; null for every run the user answered.</summary>
+    private Func<string, CancellationToken, Task<int?>>? _customTaskServiceRoute;
+
+    private AdminTaskPins? _adminTaskPins;
+    private readonly HashSet<string> _missingCustomTasks = [];
+
+    /// <summary>Ids of the timers whose task no longer exists, as the scheduled runs found them; the settings show them as deleted.</summary>
+    internal IReadOnlyCollection<string> MissingCustomTaskIds
+    {
+        get
+        {
+            lock (_missingCustomTasks)
+                return [.. _missingCustomTasks];
+        }
+    }
+
+    /// <summary>The own-task timers as scheduler jobs; read at every tick like the cleanup plans.</summary>
+    internal IReadOnlyList<IAutomationJob> CustomTaskTimerJobs()
+    {
+        var runner = _routedCleanupRunner ??= new RoutedCleanupRunner(this, CleanupRunner);
+        var support = new CustomTaskSupport(
+            CustomCleanupTasks.Find,
+            (_adminTaskPins ??= new AdminTaskPins(_logging)).PinnedHash,
+            id =>
+            {
+                lock (_missingCustomTasks)
+                    _missingCustomTasks.Add(id);
+            });
+        return
+        [
+            .. _settings.Current.Automation.CustomTaskTimers
+                .Where(timer => timer.Enabled)
+                .Select(timer => new CustomTaskJob(timer, runner, AutomaticContext(), support)),
+        ];
+    }
+
     /// <summary>What the cleanup and task jobs use of the running app, built once.</summary>
     private AutomaticRunContext AutomaticContext() => _automaticRunContext ??= new AutomaticRunContext(
         _logging,
@@ -103,8 +139,24 @@ public partial class MainViewModel
         public Task<CustomTaskRunReport> PreviewCustomTaskAsync(Guid taskId, CancellationToken cancellationToken) =>
             inner.PreviewCustomTaskAsync(taskId, cancellationToken);
 
-        public Task<CustomTaskRunReport> RunCustomTaskAsync(Guid taskId, CancellationToken cancellationToken, bool backgroundPriority = true) =>
-            inner.RunCustomTaskAsync(taskId, cancellationToken, backgroundPriority);
+        public async Task<CustomTaskRunReport> RunCustomTaskAsync(
+            Guid taskId, CancellationToken cancellationToken, bool backgroundPriority = true,
+            CleanupElevationPolicy elevation = CleanupElevationPolicy.PromptAllowed)
+        {
+            // The task's helper is its own (see CleanupHeadlessRunner), so the route goes to that one, never to the shared helper.
+            var previous = owner._customTaskServiceRoute;
+            owner._customTaskServiceRoute = elevation == CleanupElevationPolicy.ServiceOnly
+                ? ServiceControlClient.RouteFor("task-" + taskId.ToString("D"), owner._logging)
+                : null;
+            try
+            {
+                return await inner.RunCustomTaskAsync(taskId, cancellationToken, backgroundPriority, elevation);
+            }
+            finally
+            {
+                owner._customTaskServiceRoute = previous;
+            }
+        }
 
         private async Task<T> WithRouteAsync<T>(CleanupRunRequest request, Func<Task<T>> run)
         {

@@ -3785,4 +3785,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="AutoCleanupProfileGone" xml:space="preserve">
     <value>O curățare programată nu a rulat, deoarece profilul ei nu mai există. Alege alt profil în setări.</value>
   </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>Sarcina {0} s-a încheiat: {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>{0} fișiere, {1}</value>
+  </data>
 </root>

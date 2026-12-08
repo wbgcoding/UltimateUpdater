@@ -3785,4 +3785,10 @@ Continue with admin rights?</value>
   <data name="AutoCleanupProfileGone" xml:space="preserve">
     <value>A scheduled cleanup did not run because its profile no longer exists. Choose another profile in the settings.</value>
   </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>Task {0} done: {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>{0} files, {1}</value>
+  </data>
 </root>

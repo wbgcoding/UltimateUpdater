@@ -3785,4 +3785,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AutoCleanupProfileGone" xml:space="preserve">
     <value>Een geplande opschoning is niet uitgevoerd omdat het profiel niet meer bestaat. Kies een ander profiel in de instellingen.</value>
   </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>Taak {0} klaar: {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>{0} bestanden, {1}</value>
+  </data>
 </root>

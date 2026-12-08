@@ -3785,4 +3785,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="AutoCleanupProfileGone" xml:space="preserve">
     <value>Zaplanowane czyszczenie nie zostało uruchomione, ponieważ jego profil już nie istnieje. Wybierz inny profil w ustawieniach.</value>
   </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>Zadanie {0} zakończone: {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>Pliki: {0}, {1}</value>
+  </data>
 </root>

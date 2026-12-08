@@ -3785,4 +3785,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="AutoCleanupProfileGone" xml:space="preserve">
     <value>Eine geplante Bereinigung lief nicht, weil ihr Profil nicht mehr existiert. Wähle in den Einstellungen ein anderes Profil.</value>
   </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>Aufgabe {0} erledigt: {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>{0} Dateien, {1}</value>
+  </data>
 </root>

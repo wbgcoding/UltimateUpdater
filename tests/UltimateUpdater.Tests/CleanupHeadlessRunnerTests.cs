@@ -709,6 +709,49 @@ public class CleanupHeadlessRunnerTests : IDisposable
         Assert.False(CleanupRunGate.IsHeld);
     }
 
+    [Theory]
+    [InlineData(CleanupElevationPolicy.Never)]
+    [InlineData(CleanupElevationPolicy.OnlyIfHelperRunning)]
+    [InlineData(CleanupElevationPolicy.ServiceOnly)]
+    public async Task A_RunElevated_task_without_a_prompt_or_a_service_route_never_starts_a_helper(CleanupElevationPolicy policy)
+    {
+        var rig = CreateRig();
+        var (task, source) = SaveCustomTask(rig, "Admin task", files: 2, runElevated: true);
+
+        var report = await OnUi(() => rig.Runner.RunCustomTaskAsync(task.Id, CancellationToken.None, true, policy))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        Assert.Equal("CustomTaskAdminDeclined", report.RefusedReasonKey);
+        Assert.Equal(0, rig.StartRequests);
+        Assert.Equal(2, Directory.GetFiles(source).Length);
+    }
+
+    [Fact]
+    public async Task A_RunElevated_task_with_the_service_route_starts_its_own_helper()
+    {
+        var rig = CreateRig();
+        var (task, _) = SaveCustomTask(rig, "Admin task", files: 2, runElevated: true);
+        var helper = new HelperStandIn();
+        _cleanup.Add(helper);
+        rig.Dedicated = () =>
+        {
+            var fresh = new ElevatedHost(rig.Logging) { ServiceRoute = (_, _) => Task.FromResult<int?>(null) };
+            helper.AttachTo(fresh);
+            fresh.EnsureStartedOverrideForTest = _ =>
+            {
+                rig.CountStartRequest();
+                return Task.FromResult(true);
+            };
+            return fresh;
+        };
+
+        await OnUi(() => rig.Runner.RunCustomTaskAsync(task.Id, CancellationToken.None, true, CleanupElevationPolicy.ServiceOnly))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        Assert.Contains("cleanup-custom-task", helper.Commands);
+        Assert.Equal(1, rig.StartRequests);
+    }
+
     /// <summary>A saved delete-everything task over a fresh temp folder holding <paramref name="files"/> files of 10 bytes.</summary>
     private (CustomCleanupTask Task, string Source) SaveCustomTask(Rig rig, string name, int files, bool runElevated = false)
     {

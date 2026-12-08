@@ -14,10 +14,13 @@ public sealed partial class CleanupHeadlessRunner
     /// know and <see cref="CleanupRunOutcome.Busy"/> when another cleanup holds the run gate; nothing is touched
     /// in either case. A run that did something is written to the cleanup history (origin <c>task:&lt;id&gt;</c>);
     /// a run that found nothing to do is not, so empty timer runs never push real entries out of the history.
-    /// Never throws for a failed run: that is <see cref="CleanupRunOutcome.Failed"/> with the cause in the log.
+    /// <paramref name="elevation"/> only matters for a task that runs elevated: <see cref="CleanupElevationPolicy.PromptAllowed"/>
+    /// raises the Windows prompt, <see cref="CleanupElevationPolicy.ServiceOnly"/> needs the helper to have the service's route
+    /// (no prompt, ever), every other value runs nothing. Never throws for a failed run: that is <see cref="CleanupRunOutcome.Failed"/> with the cause in the log.
     /// </summary>
     public async Task<CustomTaskRunReport> RunCustomTaskAsync(
-        Guid taskId, CancellationToken cancellationToken, bool backgroundPriority = true)
+        Guid taskId, CancellationToken cancellationToken, bool backgroundPriority = true,
+        CleanupElevationPolicy elevation = CleanupElevationPolicy.PromptAllowed)
     {
         var clock = Stopwatch.StartNew();
         if (tasks.Find(taskId) is not { } task)
@@ -39,7 +42,7 @@ public sealed partial class CleanupHeadlessRunner
             try
             {
                 var result = task.RunElevated
-                    ? await RunOnElevatedHostAsync(task, cancellationToken, backgroundPriority)
+                    ? await RunOnElevatedHostAsync(task, cancellationToken, backgroundPriority, elevation)
                     : await executor.RunAsync(task, progress: null, cancellationToken, backgroundPriority);
                 var report = CustomReport(CustomOutcome(result), taskId, result, clock);
                 if (result.RefusedReasonKey is null && (result.Files > 0 || result.SkippedFiles > 0))
@@ -102,14 +105,18 @@ public sealed partial class CleanupHeadlessRunner
     /// <see cref="AdminDeclinedReasonKey"/> and nothing has been touched.
     /// </summary>
     private async Task<CustomTaskRunResult> RunOnElevatedHostAsync(
-        CustomCleanupTask task, CancellationToken cancellationToken, bool backgroundPriority)
+        CustomCleanupTask task, CancellationToken cancellationToken, bool backgroundPriority, CleanupElevationPolicy elevation)
     {
         var declined = new CustomTaskRunResult(0, 0, 0, 0, AdminDeclinedReasonKey);
         // No host at all means this context has no way to elevate (the shared one is only the capability check).
-        if (elevated is null)
+        if (elevated is null || elevation is not (CleanupElevationPolicy.PromptAllowed or CleanupElevationPolicy.ServiceOnly))
             return declined;
 
         await using var helper = dedicatedHost?.Invoke() ?? new ElevatedHost(logging);
+
+        // A run nobody answers for must never reach the prompt: without the service's route it does not start.
+        if (elevation == CleanupElevationPolicy.ServiceOnly && helper.ServiceRoute is null)
+            return declined;
 
         InstallProgressMessage? result = null;
         var sawLine = false;

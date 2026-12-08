@@ -3785,4 +3785,10 @@ Continuar com direitos de administrador?</value>
   <data name="AutoCleanupProfileGone" xml:space="preserve">
     <value>Uma limpeza agendada não foi executada porque o respetivo perfil já não existe. Escolha outro perfil nas definições.</value>
   </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>Tarefa {0} concluída: {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>{0} ficheiros, {1}</value>
+  </data>
 </root>

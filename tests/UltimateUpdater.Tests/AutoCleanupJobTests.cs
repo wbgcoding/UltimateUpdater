@@ -13,35 +13,9 @@ public sealed class AutoCleanupJobTests
 {
     private const string ProfileId = "profile-1";
 
-    private sealed class FakeRunner : IHeadlessCleanupRunner
-    {
-        public CleanupPreview Preview { get; set; } = new(CleanupRunOutcome.Completed, 0, [], [], null);
-        public CleanupRunReport Report { get; set; } = new(CleanupRunOutcome.Completed, 0, 0, 0, [], [], TimeSpan.Zero);
-        public List<CleanupRunRequest> Previews { get; } = [];
-        public List<CleanupRunRequest> Runs { get; } = [];
-
-        public Task<CleanupPreview> PreviewAsync(CleanupRunRequest request, CancellationToken cancellationToken)
-        {
-            Previews.Add(request);
-            return Task.FromResult(Preview);
-        }
-
-        public Task<CleanupRunReport> RunAsync(CleanupRunRequest request, CancellationToken cancellationToken)
-        {
-            Runs.Add(request);
-            return Task.FromResult(Report);
-        }
-
-        public Task<CustomTaskRunReport> PreviewCustomTaskAsync(Guid taskId, CancellationToken cancellationToken) =>
-            throw new NotSupportedException();
-
-        public Task<CustomTaskRunReport> RunCustomTaskAsync(Guid taskId, CancellationToken cancellationToken, bool backgroundPriority = true) =>
-            throw new NotSupportedException();
-    }
-
     private sealed class Harness
     {
-        public FakeRunner Runner { get; } = new();
+        public FakeHeadlessCleanupRunner Runner { get; } = new();
         public bool Busy { get; set; }
         public BackgroundRoute Route { get; set; } = BackgroundRoute.Service;
         public PromptChoice Answer { get; set; } = PromptChoice.Primary;

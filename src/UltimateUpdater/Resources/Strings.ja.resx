@@ -3785,4 +3785,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AutoCleanupProfileGone" xml:space="preserve">
     <value>予定されていたクリーンアップは、プロファイルが存在しないため実行されませんでした。設定で別のプロファイルを選んでください。</value>
   </data>
+  <data name="CustomTaskDone" xml:space="preserve">
+    <value>タスク {0} が完了しました: {1}</value>
+  </data>
+  <data name="CustomTaskDoneSummary" xml:space="preserve">
+    <value>{0} 個のファイル、{1}</value>
+  </data>
 </root>
