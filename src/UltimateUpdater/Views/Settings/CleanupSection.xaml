@@ -50,33 +50,12 @@
 
                 <Border Style="{StaticResource CardSeparator}"/>
 
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <ui:SymbolIcon Grid.Column="0" Symbol="History24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsRegistryBackupRetention]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsRegistryBackupRetentionDescShort]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}"/>
-                        </WrapPanel>
-                    </StackPanel>
-                    <ComboBox x:Name="CleanupRetentionCombo" AutomationProperties.Name="{Binding Loc[SettingsRegistryBackupRetention]}" Grid.Column="2" Style="{StaticResource CardCombo}"
-                              MinWidth="120" HorizontalAlignment="Right"
-                              ItemsSource="{Binding RetentionCountOptions}"
-                              SelectedValuePath="Count"
-                              SelectedValue="{Binding RegistryBackupRetentionCount}">
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Display}"/>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
-                </Grid>
+                <!-- The backup count moved to "Data and logs" (next to the other retention choices). -->
+                <TextBlock Margin="0,2,0,0" TextWrapping="Wrap" FontSize="12">
+                    <Hyperlink x:Name="RegistryBackupMovedLink" Click="OnRegistryBackupMovedClicked">
+                        <Run Text="{Binding Loc[SettingsRegistryBackupMoved], Mode=OneWay}"/>
+                    </Hyperlink>
+                </TextBlock>
 
                 <Border Style="{StaticResource CardSeparator}"/>
 

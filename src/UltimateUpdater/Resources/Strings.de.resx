@@ -1357,6 +1357,18 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Ältere Einträge werden beim nächsten Start entfernt.</value>
   </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Protokolle und Verlauf aufbewahren</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Je nach Art verschieden</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Einzeln festlegen</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>Wie viele Registry-Sicherungen bleiben, steht unter Daten und Protokolle.</value>
+  </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Details anzeigen</value>
   </data>

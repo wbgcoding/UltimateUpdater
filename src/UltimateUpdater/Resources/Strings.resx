@@ -1357,6 +1357,18 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Older entries are removed the next time the app starts.</value>
   </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Keep logs and history for</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Different per kind</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Set separately</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>How many registry backups are kept is under Data and logs.</value>
+  </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Show details</value>
   </data>

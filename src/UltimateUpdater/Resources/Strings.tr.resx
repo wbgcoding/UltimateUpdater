@@ -1357,6 +1357,18 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Eski kayıtlar uygulamanın bir sonraki başlatılmasında kaldırılır.</value>
   </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Günlükleri ve geçmişi sakla</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Türe göre farklı</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Ayrı ayrı ayarla</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>Kaç kayıt defteri yedeğinin saklanacağı Veriler ve günlükler bölümündedir.</value>
+  </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Ayrıntıları göster</value>
   </data>

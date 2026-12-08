@@ -4,7 +4,7 @@ using UltimateUpdater.Models.Settings;
 namespace UltimateUpdater.Tests;
 
 [Collection("UiLanguage")]
-public class SettingsViewModelTests
+public partial class SettingsViewModelTests
 {
     private static SettingsViewModel Create()
     {

@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 
 namespace UltimateUpdater.Views.Settings;
 
@@ -19,4 +20,12 @@ public partial class CleanupSection
     /// does not re-read a value the source changed while it was being set).</summary>
     private void OnBackupFolderBoxLostFocus(object sender, RoutedEventArgs e) =>
         ((FrameworkElement)sender).GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateTarget();
+
+    /// <summary>Opens the "set separately" expander of the Data section and scrolls it into view: the
+    /// registry backup count lives there now. Reuses the window's section scroll, which opens an expander.</summary>
+    private void OnRegistryBackupMovedClicked(object sender, RoutedEventArgs e)
+    {
+        if (Window.GetWindow(this) is SettingsWindow window)
+            window.ScrollToSection(new ListBoxItem { Tag = "RetentionDetailsExpander" });
+    }
 }

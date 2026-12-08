@@ -1357,6 +1357,18 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Starsze wpisy zostaną usunięte przy następnym uruchomieniu aplikacji.</value>
   </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Przechowuj dzienniki i historię przez</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Różne dla każdego rodzaju</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Ustaw osobno</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>Liczbę kopii zapasowych rejestru ustawisz w sekcji Dane i dzienniki.</value>
+  </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Pokaż szczegóły</value>
   </data>

@@ -1357,6 +1357,18 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
     <value>Intrările mai vechi sunt eliminate la următoarea pornire a aplicației.</value>
   </data>
+  <data name="SettingsKeepFor" xml:space="preserve">
+    <value>Păstrează jurnalele și istoricul</value>
+  </data>
+  <data name="SettingsKeepForMixed" xml:space="preserve">
+    <value>Diferit pentru fiecare tip</value>
+  </data>
+  <data name="SettingsRetentionDetails" xml:space="preserve">
+    <value>Setează separat</value>
+  </data>
+  <data name="SettingsRegistryBackupMoved" xml:space="preserve">
+    <value>Câte copii de rezervă ale registrului se păstrează se alege la Date și jurnale.</value>
+  </data>
   <data name="HistoryShowDetails" xml:space="preserve">
     <value>Arată detaliile</value>
   </data>
