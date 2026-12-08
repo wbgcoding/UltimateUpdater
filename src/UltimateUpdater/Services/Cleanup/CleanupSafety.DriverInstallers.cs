@@ -121,6 +121,11 @@ public static partial class CleanupSafety
             return false;
         }
 
+        // The cache-name rule of IsSafeToEmpty does not apply here, but a protected folder (or one that holds
+        // one) and the user's own folders stay off limits for this gate as well.
+        if (IsProtectedOrUserDataPath(full, out reason))
+            return false;
+
         try
         {
             if (!Directory.Exists(full))

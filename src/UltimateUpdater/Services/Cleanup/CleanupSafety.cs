@@ -334,29 +334,8 @@ public static partial class CleanupSafety
             return false;
         }
 
-        var caller = CallerFoldersForRun.Value;
-        foreach (var protectedPath in ResolveProtectedFolders().Concat(caller?.Protected ?? []))
-        {
-            // exactly a protected folder, or an ancestor of one
-            if (string.Equals(full, protectedPath, StringComparison.OrdinalIgnoreCase)
-                || protectedPath.StartsWith(full + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-            {
-                reason = $"a protected folder or the folder that holds one ({protectedPath})";
-                return false;
-            }
-        }
-
-        foreach (var userData in ResolveUserDataFolders().Concat(caller?.UserData ?? []))
-        {
-            // anything below the user's own folders; a drive-root "folder" (Documents moved to D:\) would put the
-            // whole drive off limits, so only a real folder counts here
-            if (!IsDriveRootPath(userData)
-                && full.StartsWith(userData + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-            {
-                reason = $"inside a folder that holds the user's own files ({userData})";
-                return false;
-            }
-        }
+        if (IsProtectedOrUserDataPath(full, out reason))
+            return false;
 
         try
         {
@@ -381,6 +360,39 @@ public static partial class CleanupSafety
             reason = "could not be inspected";
             return false;
         }
+    }
+
+    /// <summary>True when <paramref name="full"/> is a protected folder, a folder that holds one, or lies below a
+    /// folder with the user's own files; <paramref name="reason"/> then names the folder. The part of
+    /// <see cref="IsSafeToEmpty(string, out string)"/> that no gate may skip, whatever its own name rule is.</summary>
+    internal static bool IsProtectedOrUserDataPath(string full, out string reason)
+    {
+        reason = string.Empty;
+        var caller = CallerFoldersForRun.Value;
+        foreach (var protectedPath in ResolveProtectedFolders().Concat(caller?.Protected ?? []))
+        {
+            // exactly a protected folder, or an ancestor of one
+            if (string.Equals(full, protectedPath, StringComparison.OrdinalIgnoreCase)
+                || protectedPath.StartsWith(full + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            {
+                reason = $"a protected folder or the folder that holds one ({protectedPath})";
+                return true;
+            }
+        }
+
+        foreach (var userData in ResolveUserDataFolders().Concat(caller?.UserData ?? []))
+        {
+            // anything below the user's own folders; a drive-root "folder" (Documents moved to D:\) would put the
+            // whole drive off limits, so only a real folder counts here
+            if (!IsDriveRootPath(userData)
+                && full.StartsWith(userData + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            {
+                reason = $"inside a folder that holds the user's own files ({userData})";
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>The only kinds of single file a catalogue target may name: memory dumps.</summary>

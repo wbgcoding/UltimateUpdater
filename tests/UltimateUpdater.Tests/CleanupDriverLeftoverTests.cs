@@ -135,6 +135,38 @@ public class CleanupDriverLeftoverTests
     }
 
     [Fact]
+    public void A_leftover_that_holds_a_protected_folder_or_lies_in_the_users_files_is_refused()
+    {
+        using var drive = new FakeSystemDrive();
+        var holder = drive.Folder(@"AMD\Radeon-Software-24", "Setup.exe");
+        var protectedInside = Path.Combine(holder, "keep");
+        Directory.CreateDirectory(protectedInside);
+        Assert.True(CleanupSafety.IsDriverInstallerLeftover(holder));
+
+        CleanupSafety.CallerFoldersForRun.Value = CleanupSafety.CallerFolders.From([protectedInside], []);
+        try
+        {
+            Assert.False(CleanupSafety.IsDriverInstallerLeftover(holder, out var reason));
+            Assert.Contains("protected folder", reason);
+        }
+        finally
+        {
+            CleanupSafety.CallerFoldersForRun.Value = null;
+        }
+
+        CleanupSafety.CallerFoldersForRun.Value = CleanupSafety.CallerFolders.From([], [drive.Root]);
+        try
+        {
+            Assert.False(CleanupSafety.IsDriverInstallerLeftover(holder, out var reason));
+            Assert.Contains("user's own files", reason);
+        }
+        finally
+        {
+            CleanupSafety.CallerFoldersForRun.Value = null;
+        }
+    }
+
+    [Fact]
     public void The_catalogue_row_offers_nothing_when_no_vendor_folder_exists()
     {
         using var drive = new FakeSystemDrive();
