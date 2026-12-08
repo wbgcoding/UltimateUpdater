@@ -257,11 +257,18 @@
                     <TextBlock Text="{Binding NameSortGlyph}" Style="{StaticResource SortGlyphText}"/>
                 </StackPanel>
 
-                <!-- Publisher, hidden by default; a plain label, not clickable, there is
-                     no per-row sort key for it. -->
-                <TextBlock Grid.Column="3" Text="{Binding Loc[ColumnPublisher]}" FontSize="12" FontWeight="SemiBold"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                <StackPanel x:Name="SortHeaderPublisher" Grid.Column="3" Orientation="Horizontal" Cursor="Hand" HorizontalAlignment="Center"
+                            VerticalAlignment="Center" Focusable="True" KeyDown="OnClickTargetKeyDown"
+                            AutomationProperties.Name="{Binding Loc[ColumnPublisher]}"
+                            ToolTip="{Binding PublisherSortTooltip}">
+                    <StackPanel.InputBindings>
+                        <MouseBinding MouseAction="LeftClick" Command="{Binding SortByCommand}" CommandParameter="publisher"/>
+                    </StackPanel.InputBindings>
+                    <TextBlock Text="{Binding Loc[ColumnPublisher]}" FontSize="12" FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock Text="{Binding PublisherSortGlyph}" Style="{StaticResource SortGlyphText}"/>
+                </StackPanel>
 
                 <StackPanel x:Name="SortHeaderDate" Grid.Column="4" Orientation="Horizontal" Cursor="Hand" HorizontalAlignment="Center"
                             VerticalAlignment="Center" Focusable="True" KeyDown="OnClickTargetKeyDown"

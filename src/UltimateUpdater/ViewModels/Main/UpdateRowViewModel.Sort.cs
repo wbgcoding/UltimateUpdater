@@ -37,5 +37,8 @@ public partial class UpdateRowViewModel
 
     public long SortSize => EffectiveDownloadSize ?? 0L;
 
+    /// <summary>The publisher as the column shows it, lower-cased in the current culture, so the order ignores case. Rows without one sort last through <see cref="HasPublisher"/>.</summary>
+    public string SortPublisher => (PublisherDisplay ?? string.Empty).ToLower(System.Globalization.CultureInfo.CurrentCulture);
+
     public string SortVersion => VersionSortKey.For(AvailableVersion);
 }

@@ -541,6 +541,7 @@ public partial class MainViewModel
             "date" => nameof(UpdateRowViewModel.SortDate),
             "size" => nameof(UpdateRowViewModel.SortSize),
             "version" => nameof(UpdateRowViewModel.SortVersion),
+            "publisher" => nameof(UpdateRowViewModel.SortPublisher),
             _ => nameof(UpdateRowViewModel.Name),
         };
         var direction = SortDescending ? ListSortDirection.Descending : ListSortDirection.Ascending;
@@ -556,17 +557,22 @@ public partial class MainViewModel
             "date" => nameof(UpdateRowViewModel.HasPublishDate),
             "size" => nameof(UpdateRowViewModel.HasDownloadSize),
             "version" => nameof(UpdateRowViewModel.HasVersions),
+            "publisher" => nameof(UpdateRowViewModel.HasPublisher),
             _ => null,
         };
         if (hasValue is not null)
             UpdatesView.SortDescriptions.Add(new SortDescription(hasValue, ListSortDirection.Descending));
         UpdatesView.SortDescriptions.Add(new SortDescription(key, direction));
+        // Many rows share a publisher: the name orders them within it.
+        if (SortColumn == "publisher")
+            UpdatesView.SortDescriptions.Add(new SortDescription(nameof(UpdateRowViewModel.Name), ListSortDirection.Ascending));
     }
 
     private void RefreshSortGlyphs()
     {
         OnPropertyChanged(nameof(NameSortGlyph));
         OnPropertyChanged(nameof(DateSortGlyph));
+        OnPropertyChanged(nameof(PublisherSortGlyph));
         OnPropertyChanged(nameof(SizeSortGlyph));
         OnPropertyChanged(nameof(VersionSortGlyph));
     }
@@ -577,6 +583,7 @@ public partial class MainViewModel
 
     public string NameSortTooltip => SortTooltip("ColumnName");
     public string DateSortTooltip => SortTooltip("ColumnDate");
+    public string PublisherSortTooltip => SortTooltip("ColumnPublisher");
     public string VersionSortTooltip => SortTooltip("ColumnVersion");
     public string SizeSortTooltip => SortTooltip("ColumnSize");
 
@@ -585,6 +592,7 @@ public partial class MainViewModel
 
     public string NameSortGlyph => GlyphFor("name");
     public string DateSortGlyph => GlyphFor("date");
+    public string PublisherSortGlyph => GlyphFor("publisher");
     public string SizeSortGlyph => GlyphFor("size");
     public string VersionSortGlyph => GlyphFor("version");
 

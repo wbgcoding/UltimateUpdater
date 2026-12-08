@@ -255,6 +255,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
         OnPropertyChanged(nameof(SelfUpdateDismissLabel));
         OnPropertyChanged(nameof(NameSortTooltip));
         OnPropertyChanged(nameof(DateSortTooltip));
+        OnPropertyChanged(nameof(PublisherSortTooltip));
         OnPropertyChanged(nameof(VersionSortTooltip));
         OnPropertyChanged(nameof(SizeSortTooltip));
         // Recomputed, not just re-raised: the summary is a cached string.
