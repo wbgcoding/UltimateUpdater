@@ -3776,4 +3776,13 @@ Continuer avec les droits administrateur ?</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>Ignorer</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>Nettoyage terminé</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0} : {1} libérés.</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>Un nettoyage planifié n'a pas eu lieu, car son profil n'existe plus. Choisissez un autre profil dans les paramètres.</value>
+  </data>
 </root>

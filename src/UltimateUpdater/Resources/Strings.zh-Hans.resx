@@ -3776,4 +3776,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>忽略</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>清理已完成</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0}:已释放 {1}。</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>有一项计划清理没有运行,因为它的配置文件已不存在。请在设置中选择其他配置文件。</value>
+  </data>
 </root>

@@ -3776,4 +3776,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>閉じる</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>クリーンアップが完了しました</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0}: {1} を解放しました。</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>予定されていたクリーンアップは、プロファイルが存在しないため実行されませんでした。設定で別のプロファイルを選んでください。</value>
+  </data>
 </root>

@@ -3776,4 +3776,13 @@ Esto no se puede deshacer.</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>Descartar</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>Limpieza terminada</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0}: {1} liberados.</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>Una limpieza programada no se ejecutó porque su perfil ya no existe. Elige otro perfil en los ajustes.</value>
+  </data>
 </root>

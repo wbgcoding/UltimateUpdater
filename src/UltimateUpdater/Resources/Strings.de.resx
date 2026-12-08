@@ -3776,4 +3776,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>Verwerfen</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>Bereinigung abgeschlossen</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0}: {1} freigegeben.</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>Eine geplante Bereinigung lief nicht, weil ihr Profil nicht mehr existiert. Wähle in den Einstellungen ein anderes Profil.</value>
+  </data>
 </root>

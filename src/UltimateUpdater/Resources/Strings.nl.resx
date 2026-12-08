@@ -3776,4 +3776,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>Negeren</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>Opschonen voltooid</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0}: {1} vrijgemaakt.</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>Een geplande opschoning is niet uitgevoerd omdat het profiel niet meer bestaat. Kies een ander profiel in de instellingen.</value>
+  </data>
 </root>

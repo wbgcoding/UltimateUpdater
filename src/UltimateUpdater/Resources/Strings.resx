@@ -3776,4 +3776,13 @@ Continue with admin rights?</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>Dismiss</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>Cleanup finished</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0}: {1} freed.</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>A scheduled cleanup did not run because its profile no longer exists. Choose another profile in the settings.</value>
+  </data>
 </root>

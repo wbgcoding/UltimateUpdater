@@ -91,14 +91,15 @@ public partial class CleanupViewModel
     /// <summary><see cref="EnsureElevationAsync"/> for an unattended run, without a dialog. PromptAllowed starts the helper if it is not running (the one case that can raise UAC); OnlyIfHelperRunning goes on only with a helper that already runs; Never leaves the rows needing rights to be skipped. Returns true when the rows needing rights cannot use the helper.</summary>
     private async Task<bool> EnsureElevationUnattendedAsync(CancellationToken cancellationToken)
     {
-        if (UnattendedElevation == CleanupElevationPolicy.Never)
+        if (UnattendedElevation == CleanupElevationPolicy.Never
+            || (UnattendedElevation == CleanupElevationPolicy.ServiceOnly && !ServiceOnlyReady))
         {
             _logging.Info("Cleanup: administrator areas are skipped in this automatic run.");
             SetElevationHints(show: true);
             return true;
         }
 
-        var available = UnattendedElevation == CleanupElevationPolicy.PromptAllowed
+        var available = UnattendedElevation is CleanupElevationPolicy.PromptAllowed or CleanupElevationPolicy.ServiceOnly
             ? await _elevated!.EnsureStartedAsync(cancellationToken)
             : _elevated!.IsRunning;
         if (!available)

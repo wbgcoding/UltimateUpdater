@@ -3776,4 +3776,13 @@ Continuar com direitos de administrador?</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>Dispensar</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>Limpeza concluída</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0}: {1} libertados.</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>Uma limpeza agendada não foi executada porque o respetivo perfil já não existe. Escolha outro perfil nas definições.</value>
+  </data>
 </root>

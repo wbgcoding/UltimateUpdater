@@ -3776,4 +3776,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="PromptDismiss" xml:space="preserve">
     <value>Renunță</value>
   </data>
+  <data name="AutoCleanupDoneTitle" xml:space="preserve">
+    <value>Curățare încheiată</value>
+  </data>
+  <data name="AutoCleanupDone" xml:space="preserve">
+    <value>{0}: {1} eliberați.</value>
+  </data>
+  <data name="AutoCleanupProfileGone" xml:space="preserve">
+    <value>O curățare programată nu a rulat, deoarece profilul ei nu mai există. Alege alt profil în setări.</value>
+  </data>
 </root>
