@@ -45,4 +45,32 @@ public class CleanupItemViewModelTests
             Assert.False(considered.ShowsConsequenceLine);
         });
     }
+
+    /// <summary>The recycle bin text names the age limit in force and follows the setting.</summary>
+    [Fact]
+    public void Recycle_bin_description_shows_the_current_age()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var target = CleanupCatalog.Build().First(t => t.Kind == CleanupKind.RecycleBin);
+            var item = new CleanupItemViewModel(target, () => { }, initialRecycleBinMinAgeDays: 45);
+            string Expected(int days) => string.Format(
+                System.Globalization.CultureInfo.CurrentUICulture,
+                LocalizationService.Instance[target.DescriptionKey], days);
+
+            Assert.Equal(Expected(45), item.Description);
+            Assert.Contains("45", item.Description);
+
+            var raised = new List<string?>();
+            item.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            item.RecycleBinMinAgeDays = 7;
+
+            Assert.Contains(nameof(CleanupItemViewModel.Description), raised);
+            Assert.Equal(Expected(7), item.Description);
+
+            // Age filter off: the text keeps naming the last limit instead of "0 days".
+            item.RecycleBinMinAgeDays = 0;
+            Assert.Equal(Expected(7), item.Description);
+        });
+    }
 }

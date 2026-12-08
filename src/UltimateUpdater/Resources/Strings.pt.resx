@@ -1175,7 +1175,7 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
     <value>Esvaziar a Lixeira</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Desativado por padrão, porque os itens podem ser restaurados até a Lixeira ser esvaziada.</value>
+    <value>Esvazia a Lixeira de forma permanente; por padrão, apenas os itens com mais de {0} dias.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Apenas arquivos com mais de</value>
@@ -1187,7 +1187,7 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
     <value>Executar a Limpeza de Disco do Windows</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Abre a ferramenta do próprio Windows; ela decide o que remove, inclusive os arquivos da Otimização de Entrega.</value>
+    <value>Executa a Limpeza de Disco do Windows em segundo plano com uma escolha fixa e segura das suas partes, como arquivos de atualização antigos e relatórios de erros. Nada é aberto.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Pacotes do Android SDK via sdkmanager. Atualiza componentes desatualizados (plataformas, ferramentas de compilação) da localização padrão, ANDROID_HOME ou PATH.</value>

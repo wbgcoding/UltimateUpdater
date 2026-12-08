@@ -1175,7 +1175,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Vider la corbeille</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Désactivé par défaut, car les éléments restent restaurables jusqu'au vidage de la corbeille.</value>
+    <value>Vide définitivement la corbeille ; par défaut, seulement les éléments de plus de {0} jours.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Uniquement les fichiers de plus de</value>
@@ -1187,7 +1187,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Lancer le Nettoyage de disque de Windows</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Ouvre l'outil propre à Windows ; c'est lui qui décide de ce qu'il supprime, y compris les fichiers d'optimisation de la distribution.</value>
+    <value>Lance le Nettoyage de disque de Windows en arrière-plan avec une sélection fixe et sûre de ses éléments, comme les anciens fichiers de mise à jour et les rapports d'erreurs. Rien ne s'ouvre.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Paquets Android SDK via sdkmanager. Met à jour les composants obsolètes (plateformes, outils de build) depuis l'emplacement standard, ANDROID_HOME ou PATH.</value>

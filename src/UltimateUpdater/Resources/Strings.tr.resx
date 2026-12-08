@@ -1175,7 +1175,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Geri dönüşüm kutusunu boşalt</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Öğeler kutu boşaltılana kadar kurtarılabilir kaldığından varsayılan olarak kapalıdır.</value>
+    <value>Geri dönüşüm kutusunu kalıcı olarak boşaltır; varsayılan olarak yalnızca {0} günden eski öğeleri.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Yalnızca şundan eski dosyalar</value>
@@ -1187,7 +1187,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Windows Disk Temizleme'yi çalıştır</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Windows'un kendi aracını açar; neyi kaldıracağına kendisi karar verir, Delivery Optimization dosyaları dahil.</value>
+    <value>Windows Disk Temizleme'yi arka planda, eski güncelleme dosyaları ve hata raporları gibi bölümlerinin sabit ve güvenli bir seçimiyle çalıştırır. Hiçbir şey açılmaz.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>sdkmanager üzerinden Android SDK paketleri. Standart konumdan, ANDROID_HOME veya PATH'ten eski bileşenleri (platformlar, derleme araçları) günceller.</value>

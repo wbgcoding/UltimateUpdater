@@ -1175,7 +1175,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Svuota il Cestino</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Disattivato per impostazione predefinita, perché gli elementi restano ripristinabili finché il Cestino non viene svuotato.</value>
+    <value>Svuota definitivamente il Cestino; per impostazione predefinita solo gli elementi più vecchi di {0} giorni.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Solo file più vecchi di</value>
@@ -1187,7 +1187,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Esegui Pulizia disco di Windows</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Apre lo strumento di Windows; decide autonomamente cosa rimuovere, compresi i file di Ottimizzazione recapito.</value>
+    <value>Esegue Pulizia disco di Windows in background con una selezione fissa e sicura delle sue parti, come i vecchi file di aggiornamento e i rapporti di errore. Non si apre nulla.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Pacchetti Android SDK tramite sdkmanager. Aggiorna i componenti obsoleti (piattaforme, strumenti di compilazione) dalla posizione standard, ANDROID_HOME o PATH.</value>

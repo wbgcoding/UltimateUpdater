@@ -81,8 +81,13 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     public override string ToString() => Title;
 
-    /// <summary>A key lookup for ordinary targets. A drive row resolves each of <see cref="CleanupTarget.DescriptionWordKeys"/>, appends its byte size as the last argument and formats <see cref="CleanupTarget.DescriptionKey"/> with those.</summary>
-    public string Description => Target.DescriptionWordKeys.Count == 0
+    /// <summary>A key lookup for ordinary targets. A drive row resolves each of <see cref="CleanupTarget.DescriptionWordKeys"/>, appends its byte size as the last argument and formats <see cref="CleanupTarget.DescriptionKey"/> with those. The recycle bin row names the age limit in force, so its text follows the setting.</summary>
+    public string Description => Target.Kind == CleanupKind.RecycleBin
+        ? string.Format(
+            System.Globalization.CultureInfo.CurrentUICulture,
+            LocalizationService.Instance[Target.DescriptionKey],
+            RecycleBinMinAgeDays > 0 ? RecycleBinMinAgeDays : _lastPositiveRecycleBinMinAgeDays)
+        : Target.DescriptionWordKeys.Count == 0
         ? LocalizationService.Instance[Target.DescriptionKey]
         : string.Format(
             System.Globalization.CultureInfo.CurrentUICulture,
@@ -275,7 +280,11 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     partial void OnRecycleBinMinAgeDaysChanged(int value)
     {
+        if (value > 0)
+            _lastPositiveRecycleBinMinAgeDays = value;
+
         OnPropertyChanged(nameof(RecycleBinAgeFilterEnabled));
+        OnPropertyChanged(nameof(Description));
         _onRecycleBinMinAgeDaysChanged?.Invoke(value);
     }
 

@@ -1175,7 +1175,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Empty the recycle bin</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Off by default, because items stay restorable until the bin is emptied.</value>
+    <value>Empties the recycle bin permanently; by default only items older than {0} days.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Only files older than</value>
@@ -1187,7 +1187,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Run Windows Disk Cleanup</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Opens Windows' own tool; it decides what it removes, including Delivery Optimization files.</value>
+    <value>Runs Windows Disk Cleanup in the background with a fixed, safe choice of its parts, such as old update files and error reports. Nothing opens.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Android SDK packages via sdkmanager. Updates outdated components (platforms, build tools) from the standard location, ANDROID_HOME or PATH.</value>

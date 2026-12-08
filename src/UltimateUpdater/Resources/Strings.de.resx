@@ -1175,7 +1175,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Papierkorb leeren</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Standardmäßig aus, denn bis zum Leeren bleibt alles wiederherstellbar.</value>
+    <value>Leert den Papierkorb endgültig; standardmäßig nur Dinge, die älter als {0} Tage sind.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Nur Dateien älter als</value>
@@ -1187,7 +1187,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Windows-Datenträgerbereinigung ausführen</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Öffnet das Windows-eigene Tool; es entscheidet selbst, was es entfernt, auch die Dateien der Übermittlungsoptimierung.</value>
+    <value>Startet die Windows-Datenträgerbereinigung im Hintergrund mit einer festen, sicheren Auswahl ihrer Teile, etwa alter Update-Dateien und Fehlerberichte. Es öffnet sich nichts.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Android-SDK-Pakete über sdkmanager. Aktualisiert veraltete Komponenten (Plattformen, Build-Tools) vom Standardort, aus ANDROID_HOME oder PATH.</value>

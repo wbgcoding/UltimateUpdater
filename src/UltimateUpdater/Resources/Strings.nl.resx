@@ -1175,7 +1175,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Prullenbak legen</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Standaard uit, omdat items herstelbaar blijven totdat de prullenbak is geleegd.</value>
+    <value>Leegt de prullenbak definitief; standaard alleen items die ouder zijn dan {0} dagen.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Alleen bestanden ouder dan</value>
@@ -1187,7 +1187,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Schijfopruiming van Windows uitvoeren</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Opent de eigen tool van Windows; die bepaalt zelf wat wordt verwijderd, ook de bestanden van Delivery Optimization.</value>
+    <value>Voert Schijfopruiming van Windows op de achtergrond uit met een vaste, veilige keuze van de onderdelen, zoals oude updatebestanden en foutrapporten. Er opent niets.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Android SDK-pakketten via sdkmanager. Werkt verouderde onderdelen (platforms, buildtools) bij vanaf de standaardlocatie, ANDROID_HOME of PATH.</value>

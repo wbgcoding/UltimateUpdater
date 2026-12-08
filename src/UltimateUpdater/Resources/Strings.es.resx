@@ -1175,7 +1175,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Vaciar la papelera de reciclaje</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Desactivado de forma predeterminada, porque los elementos se pueden restaurar hasta que se vacía la papelera.</value>
+    <value>Vacía la papelera de reciclaje de forma definitiva; de forma predeterminada solo los elementos con más de {0} días.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Solo archivos con más de</value>
@@ -1187,7 +1187,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Ejecutar el Liberador de espacio en disco de Windows</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Abre la herramienta propia de Windows; decide qué elimina, también los archivos de optimización de distribución.</value>
+    <value>Ejecuta el Liberador de espacio en disco de Windows en segundo plano con una selección fija y segura de sus partes, como archivos de actualización antiguos e informes de errores. No se abre nada.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Paquetes de Android SDK mediante sdkmanager. Actualiza componentes obsoletos (plataformas, herramientas de compilación) desde la ubicación estándar, ANDROID_HOME o PATH.</value>

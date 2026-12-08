@@ -1175,7 +1175,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Golește coșul de reciclare</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Dezactivat implicit, deoarece elementele rămân restaurabile până când coșul este golit.</value>
+    <value>Golește definitiv coșul de reciclare; implicit doar elementele mai vechi de {0} zile.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Doar fișiere mai vechi de</value>
@@ -1187,7 +1187,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Rulează Curățarea de disc Windows</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Deschide propriul instrument al Windows; el decide ce elimină, inclusiv fișierele Delivery Optimization.</value>
+    <value>Rulează Curățarea de disc Windows în fundal, cu o alegere fixă și sigură a componentelor sale, cum ar fi fișierele de actualizare vechi și rapoartele de erori. Nu se deschide nimic.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Pachete Android SDK prin sdkmanager. Actualizează componentele învechite (platforme, instrumente de build) din locația standard, ANDROID_HOME sau PATH.</value>

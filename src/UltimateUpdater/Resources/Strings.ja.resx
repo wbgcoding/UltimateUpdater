@@ -1175,7 +1175,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>ごみ箱を空にする</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>既定ではオフです。ごみ箱を空にするまでアイテムは復元可能なままだからです。</value>
+    <value>ごみ箱を完全に空にします。既定では {0} 日より古いアイテムだけが対象です。</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>次より古いファイルのみ</value>
@@ -1187,7 +1187,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>Windows ディスク クリーンアップを実行</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Windows 自体のツールを開きます。削除する内容はそのツールが判断し、配信の最適化ファイルも含まれます。</value>
+    <value>Windows ディスク クリーンアップを、古い更新ファイルやエラー レポートなど、安全な項目に固定してバックグラウンドで実行します。画面は開きません。</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>sdkmanager 経由の Android SDK パッケージです。標準の場所、ANDROID_HOME、または PATH から古くなったコンポーネント（プラットフォーム、ビルドツール）を更新します。</value>

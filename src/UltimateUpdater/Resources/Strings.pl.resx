@@ -1175,7 +1175,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Opróżnij kosz</value>
   </data>
   <data name="CleanupRecycleBinDesc" xml:space="preserve">
-    <value>Domyślnie wyłączone, ponieważ elementy można przywrócić, dopóki kosz nie zostanie opróżniony.</value>
+    <value>Trwale opróżnia kosz; domyślnie tylko elementy starsze niż {0} dni.</value>
   </data>
   <data name="CleanupRecycleAgeLabel" xml:space="preserve">
     <value>Tylko pliki starsze niż</value>
@@ -1187,7 +1187,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Uruchom Windows Disk Cleanup</value>
   </data>
   <data name="CleanupDiskCleanupDesc" xml:space="preserve">
-    <value>Otwiera własne narzędzie Windows; ono decyduje, co usuwa, także pliki optymalizacji dostarczania.</value>
+    <value>Uruchamia Oczyszczanie dysku systemu Windows w tle ze stałym, bezpiecznym wyborem jego części, takich jak stare pliki aktualizacji i raporty o błędach. Nic się nie otwiera.</value>
   </data>
   <data name="SourceDescAndroidSdk" xml:space="preserve">
     <value>Pakiety Android SDK przez sdkmanager. Aktualizuje nieaktualne składniki (platformy, narzędzia kompilacji) ze standardowej lokalizacji, ANDROID_HOME lub PATH.</value>
