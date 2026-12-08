@@ -3815,4 +3815,67 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} bestanden, {1}</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: geschiedenis</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: cookies</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: open tabbladen en sessies</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: formulierinvoer</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Opgeslagen kopieën van webpagina's en afbeeldingen. Pagina's laden daarna de eerste keer iets langzamer.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>De lijst met bezochte pagina's. Bladwijzers en wachtwoorden blijven staan.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Kleine bestanden die websites opslaan, ook je aanmeldingen. Bladwijzers en opgeslagen wachtwoorden blijven staan.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>De tabbladen die de browser opnieuw opent en de status van open sessies.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Tekst die de browser voorstelt als je formulieren invult. Opgeslagen wachtwoorden blijven staan.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Pagina's laden daarna de eerste keer iets langzamer.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Je wordt uitgelogd bij websites en moet opnieuw inloggen, sommige sites vergeten ook je instellingen.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Open tabbladen worden niet hersteld en sommige aanmeldingen vervallen.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>Suggesties uit je geschiedenis in de adresbalk verdwijnen.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>De browser stelt eerdere formulierinvoer niet meer voor.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Cookies of sessies zijn aangevinkt: je wordt uitgelogd bij websites.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} is geopend. Sluit het en controleer opnieuw om dit op te schonen.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Caches van gamelaunchers</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Shader- en webcaches van Steam, Epic, Battle.net en EA. Games en savegames blijven onaangeroerd.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>De eerste start van een game kan even haperen terwijl shaders opnieuw worden opgebouwd.</value>
+  </data>
 </root>

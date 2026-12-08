@@ -3815,4 +3815,67 @@ Continuați cu drepturi de administrator?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} fișiere, {1}</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: istoric</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: cookie-uri</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: file și sesiuni deschise</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: date din formulare</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Copii salvate ale paginilor web și imaginilor. Paginile se încarcă puțin mai lent prima dată după aceea.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>Lista paginilor vizitate. Marcajele și parolele rămân.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Fișiere mici salvate de site-uri, inclusiv autentificările tale. Marcajele și parolele salvate rămân.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Filele pe care browserul le redeschide și starea sesiunilor deschise.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Textul pe care browserul îl sugerează când completezi formulare. Parolele salvate rămân.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Paginile se încarcă puțin mai lent prima dată după aceea.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Vei fi deconectat de pe site-uri și va trebui să te autentifici din nou, unele site-uri uită și setările tale.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Filele deschise nu sunt restaurate și unele autentificări se încheie.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>Sugestiile din istoric din bara de adrese dispar.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Browserul nu mai sugerează datele introduse anterior în formulare.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Sunt bifate cookie-uri sau sesiuni: vei fi deconectat de pe site-uri.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} este deschis. Închide-l și verifică din nou pentru a curăța acest element.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Cache-uri ale launcherelor de jocuri</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Cache-uri de shadere și web ale Steam, Epic, Battle.net și EA. Jocurile și salvările nu sunt atinse niciodată.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Prima pornire a unui joc poate sacada scurt cât timp shaderele sunt reconstruite.</value>
+  </data>
 </root>

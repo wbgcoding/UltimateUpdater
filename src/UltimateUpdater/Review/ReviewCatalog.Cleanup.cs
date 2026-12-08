@@ -78,6 +78,34 @@ internal static partial class ReviewCatalog
                 }
             })));
 
+        // Two installed browsers (made up: the review machine has none) with cookies ticked: the section header carries the login warning.
+        Add(list, "cleanup.browser", CleanupArea, "Cleanup window with the browser section open and cookies ticked, showing the login warning", s =>
+        {
+            CleanupCatalog.BrowsersForTest.Value =
+            [
+                new InstalledBrowser("edge", "Microsoft Edge", BrowserFamily.Chromium, ["msedge"],
+                    [new BrowserProfile("Default", @"C:\Review\Edge\Default", @"C:\Review\Edge\Default")]),
+                new InstalledBrowser("firefox", "Firefox", BrowserFamily.Firefox, ["firefox"],
+                    [new BrowserProfile("default-release", @"C:\Review\Firefox\default-release", null)]),
+            ];
+            try
+            {
+                return Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+                {
+                    await viewModel.PrescanAsync();
+                    foreach (var item in viewModel.Items)
+                        item.IsSelected = item.Target.Kind == CleanupKind.BrowserData && item.Target.Browser?.Kind == BrowserDataKind.Cookies;
+
+                    if (viewModel.Groups.FirstOrDefault(g => g.Key == CleanupGroupKey.Browser) is { } group)
+                        group.IsExpanded = true;
+                }));
+            }
+            finally
+            {
+                CleanupCatalog.BrowsersForTest.Value = null;
+            }
+        });
+
         Add(list, "cleanup.cleaning", CleanupArea, "Cleanup run in progress", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.FromSeconds(4), async viewModel =>
             {

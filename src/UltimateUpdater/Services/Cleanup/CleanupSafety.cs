@@ -740,6 +740,9 @@ public static partial class CleanupSafety
 
     private static bool LooksLikeTempOrCache(string full)
     {
+        if (IsEpicWebCache(full))
+            return true;
+
         var segments = full.Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries);
         if (segments.Any(segment => NotACacheSegments.Contains(segment, StringComparer.OrdinalIgnoreCase)))
             return false;

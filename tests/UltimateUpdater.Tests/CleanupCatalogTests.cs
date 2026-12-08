@@ -1,0 +1,83 @@
+using UltimateUpdater.Services.Cleanup;
+
+namespace UltimateUpdater.Tests;
+
+/// <summary>Catalogue rows that are built from what is installed on the machine rather than listed by hand.</summary>
+public class CleanupCatalogTests
+{
+    private static InstalledBrowser Fake(string id, string name, BrowserFamily family) =>
+        new(id, name, family, [id], [new BrowserProfile("Default", $@"C:\fake\{id}\Default", $@"C:\fake\{id}\Default")]);
+
+    private static IReadOnlyList<CleanupTarget> BuildWithBrowsers()
+    {
+        CleanupCatalog.BrowsersForTest.Value =
+        [
+            Fake("edge", "Microsoft Edge", BrowserFamily.Chromium),
+            Fake("firefox", "Firefox", BrowserFamily.Firefox),
+        ];
+        try
+        {
+            return CleanupCatalog.Build();
+        }
+        finally
+        {
+            CleanupCatalog.BrowsersForTest.Value = null;
+        }
+    }
+
+    [Fact]
+    public void Browser_rows_are_all_default_off()
+    {
+        var rows = BuildWithBrowsers().Where(t => t.Kind == CleanupKind.BrowserData).ToList();
+
+        Assert.NotEmpty(rows);
+        Assert.All(rows, row =>
+        {
+            Assert.False(row.DefaultEnabled, row.Id);
+            Assert.False(row.NeedsElevation, row.Id);
+            Assert.NotNull(row.Browser);
+            Assert.StartsWith("browser:", row.Id, StringComparison.Ordinal);
+            Assert.Equal([row.Browser!.Browser.DisplayName], row.TitleArguments);
+            Assert.Equal(row.Browser.Kind == BrowserDataKind.Cache ? CleanupRiskLevel.Safe : CleanupRiskLevel.Considered, row.RiskLevel);
+            Assert.True(CleanupHeadlessRules.AllowsUnattended(row), row.Id);
+        });
+    }
+
+    [Fact]
+    public void Every_kind_a_browser_offers_has_one_row_and_firefox_has_no_history()
+    {
+        var ids = BuildWithBrowsers().Select(t => t.Id).ToHashSet();
+
+        foreach (var kind in new[] { "cache", "history", "cookies", "sessions", "formdata" })
+            Assert.Contains($"browser:edge:{kind}", ids);
+
+        foreach (var kind in new[] { "cache", "cookies", "sessions", "formdata" })
+            Assert.Contains($"browser:firefox:{kind}", ids);
+
+        Assert.DoesNotContain("browser:firefox:history", ids);
+    }
+
+    [Fact]
+    public void Browser_rows_sit_in_the_browser_group_after_the_caches()
+    {
+        foreach (var row in BuildWithBrowsers().Where(t => t.Kind == CleanupKind.BrowserData))
+            Assert.Equal(CleanupGroupKey.Browser, CleanupGroups.For(row));
+
+        var order = CleanupGroups.Order.ToList();
+        Assert.Equal(order.IndexOf(CleanupGroupKey.Caches) + 1, order.IndexOf(CleanupGroupKey.Browser));
+    }
+
+    [Fact]
+    public void A_machine_without_browsers_has_no_browser_rows()
+    {
+        CleanupCatalog.BrowsersForTest.Value = [];
+        try
+        {
+            Assert.DoesNotContain(CleanupCatalog.Build(), t => t.Kind == CleanupKind.BrowserData);
+        }
+        finally
+        {
+            CleanupCatalog.BrowsersForTest.Value = null;
+        }
+    }
+}

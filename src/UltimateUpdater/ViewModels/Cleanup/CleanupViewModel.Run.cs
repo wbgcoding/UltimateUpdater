@@ -537,6 +537,13 @@ public partial class CleanupViewModel
                 item.SkipReason = new CleanupSkipReason("CleanupNeedsAdminSkipped");
                 failureText = item.SkipReason.Text;
             }
+            else if (outcome.BrowserRunning)
+            {
+                // The browser is open: nothing was touched, and the row says which one to close.
+                item.RunState = CleanupTargetState.Skipped;
+                item.SkipReason = new CleanupSkipReason("CleanupBrowserRunning", item.Target.Browser?.Browser.DisplayName);
+                failureText = item.SkipReason.Text;
+            }
             else if (outcome.TimedOut)
             {
                 // Ended by the time limit: the row says why it freed nothing.

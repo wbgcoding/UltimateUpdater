@@ -3815,4 +3815,67 @@ Continuare con privilegi di amministratore?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} file, {1}</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: cronologia</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: cookie</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: schede e sessioni aperte</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: dati dei moduli</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Copie salvate di pagine web e immagini. Le pagine si caricano un po' più lentamente la prima volta dopo.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>L'elenco delle pagine visitate. Segnalibri e password restano.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Piccoli file salvati dai siti web, inclusi i tuoi accessi. Segnalibri e password salvate restano.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Le schede che il browser riapre e lo stato delle sessioni aperte.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Testo che il browser suggerisce quando compili i moduli. Le password salvate restano.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Le pagine si caricano un po' più lentamente la prima volta dopo.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Verrai disconnesso dai siti web e dovrai accedere di nuovo; alcuni siti dimenticano anche le tue impostazioni.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Le schede aperte non vengono ripristinate e alcuni accessi terminano.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>I suggerimenti della barra degli indirizzi basati sulla cronologia scompaiono.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Il browser non suggerisce più i dati dei moduli precedenti.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Cookie o sessioni sono selezionati: verrai disconnesso dai siti web.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} è aperto. Chiudilo e controlla di nuovo per pulire questo.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Cache dei launcher di giochi</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Cache di shader e web di Steam, Epic, Battle.net ed EA. I giochi e i salvataggi non vengono mai toccati.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Il primo avvio di un gioco può avere brevi scatti mentre gli shader vengono ricreati.</value>
+  </data>
 </root>

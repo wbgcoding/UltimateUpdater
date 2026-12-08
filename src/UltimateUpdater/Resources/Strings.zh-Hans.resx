@@ -3815,4 +3815,67 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} 个文件,{1}</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>浏览器</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}:缓存</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}:历史记录</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}:Cookie</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}:打开的标签页和会话</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}:表单条目</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>保存的网页和图片副本。之后第一次打开页面时会稍慢一些。</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>访问过的页面列表。书签和密码会保留。</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>网站保存的小文件,包括你的登录状态。书签和已保存的密码会保留。</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>浏览器会重新打开的标签页以及打开会话的状态。</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>填写表单时浏览器给出的建议文本。已保存的密码会保留。</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>之后第一次打开页面时会稍慢一些。</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>你会退出网站登录,需要重新登录,部分网站还会忘记你的设置。</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>打开的标签页不会恢复,部分登录会结束。</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>地址栏中来自历史记录的建议将消失。</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>浏览器不再建议之前的表单条目。</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>已勾选 Cookie 或会话:你将退出网站登录。</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} 已打开。请关闭后重新检查,以便清理此项。</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>游戏启动器缓存</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Steam、Epic、Battle.net 和 EA 的着色器与网页缓存。游戏和存档不会被触及。</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>重新生成着色器时,游戏首次启动可能会短暂卡顿。</value>
+  </data>
 </root>

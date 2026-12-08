@@ -12,6 +12,9 @@ public enum CleanupGroupKey
     Registry,
     Drivers,
     ProgramsAndLeftovers,
+
+    /// <summary>One row per installed browser and data kind (cache, history, cookies, sessions, form entries), all off by default.</summary>
+    Browser,
 }
 
 /// <summary>
@@ -42,6 +45,7 @@ public static class CleanupGroups
         ["shader-cache"] = CleanupGroupKey.Caches,
         ["package-manager-cache"] = CleanupGroupKey.Caches,
         ["build-tool-cache"] = CleanupGroupKey.Caches,
+        ["launcher-caches"] = CleanupGroupKey.Caches,
         ["app-cache-sweep"] = CleanupGroupKey.Caches,
         ["pip-install-leftovers"] = CleanupGroupKey.Caches,
 
@@ -74,6 +78,7 @@ public static class CleanupGroups
     [
         CleanupGroupKey.TempFiles,
         CleanupGroupKey.Caches,
+        CleanupGroupKey.Browser,
         CleanupGroupKey.WindowsMaintenance,
         CleanupGroupKey.RecycleBin,
         CleanupGroupKey.ProgramsAndLeftovers,
@@ -90,6 +95,9 @@ public static class CleanupGroups
     {
         CleanupKind.RegistryCleanup => CleanupGroupKey.Registry,
         CleanupKind.DriverCleanup => CleanupGroupKey.Drivers,
+
+        // One dynamic id per installed browser and data kind (browser:<browser>:<kind>), so by kind like the registry rows.
+        CleanupKind.BrowserData => CleanupGroupKey.Browser,
 
         // An installed program (and its removal), so it sits with the program leftovers.
         CleanupKind.OldPythonVersions => CleanupGroupKey.ProgramsAndLeftovers,
@@ -111,6 +119,7 @@ public static class CleanupGroups
         CleanupGroupKey.Registry => "CleanupGroupRegistry",
         CleanupGroupKey.Drivers => "CleanupGroupDrivers",
         CleanupGroupKey.ProgramsAndLeftovers => "CleanupGroupProgramsAndLeftovers",
+        CleanupGroupKey.Browser => "CleanupGroupBrowser",
         _ => throw new ArgumentOutOfRangeException(nameof(key)),
     };
 }

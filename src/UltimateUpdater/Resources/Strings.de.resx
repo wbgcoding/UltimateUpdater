@@ -3815,4 +3815,67 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} Dateien, {1}</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: Cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: Verlauf</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: Cookies</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: offene Tabs und Sitzungen</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: Formulareingaben</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Gespeicherte Kopien von Webseiten und Bildern. Seiten laden danach beim ersten Mal etwas langsamer.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>Die Liste der besuchten Seiten. Lesezeichen und Passwörter bleiben.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Kleine Dateien, die Webseiten speichern, auch deine Anmeldungen. Lesezeichen und gespeicherte Passwörter bleiben.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Die Tabs, die der Browser wieder öffnet, und der Stand offener Sitzungen.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Texte, die der Browser beim Ausfüllen von Formularen vorschlägt. Gespeicherte Passwörter bleiben.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Seiten laden danach beim ersten Mal etwas langsamer.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Du wirst auf Webseiten abgemeldet und musst dich neu anmelden, manche Seiten vergessen auch deine Einstellungen.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Offene Tabs werden nicht wiederhergestellt und manche Anmeldungen enden.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>Vorschläge aus dem Verlauf in der Adressleiste sind weg.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Der Browser schlägt frühere Formulareingaben nicht mehr vor.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Cookies oder Sitzungen sind angehakt: Du wirst auf Webseiten abgemeldet.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} ist geöffnet. Schließ ihn und prüfe neu, um das zu bereinigen.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Caches von Spiele-Launchern</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Shader- und Web-Caches von Steam, Epic, Battle.net und EA. Spiele und Spielstände bleiben unberührt.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Der erste Start eines Spiels kann kurz ruckeln, während Shader neu erstellt werden.</value>
+  </data>
 </root>

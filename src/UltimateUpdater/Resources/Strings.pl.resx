@@ -3815,4 +3815,67 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>Pliki: {0}, {1}</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Przeglądarka</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: pamięć podręczna</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: historia</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: pliki cookie</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: otwarte karty i sesje</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: dane formularzy</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Zapisane kopie stron internetowych i obrazów. Strony ładują się potem za pierwszym razem nieco wolniej.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>Lista odwiedzonych stron. Zakładki i hasła pozostają.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Małe pliki zapisywane przez witryny, także Twoje logowania. Zakładki i zapisane hasła pozostają.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Karty, które przeglądarka otwiera ponownie, i stan otwartych sesji.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Tekst, który przeglądarka podpowiada przy wypełnianiu formularzy. Zapisane hasła pozostają.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Strony ładują się potem za pierwszym razem nieco wolniej.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Zostaniesz wylogowany z witryn i będziesz musiał zalogować się ponownie, niektóre witryny zapomną też Twoje ustawienia.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Otwarte karty nie zostaną przywrócone, a niektóre logowania wygasną.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>Podpowiedzi z historii w pasku adresu znikną.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Przeglądarka nie podpowiada już wcześniejszych danych z formularzy.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Zaznaczono pliki cookie lub sesje: zostaniesz wylogowany z witryn.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} jest otwarta. Zamknij ją i sprawdź ponownie, aby to wyczyścić.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Pamięci podręczne launcherów gier</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Pamięci podręczne shaderów i sieci Web programów Steam, Epic, Battle.net i EA. Gry i zapisy nigdy nie są ruszane.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Pierwsze uruchomienie gry może chwilę się zacinać, gdy shadery są odbudowywane.</value>
+  </data>
 </root>

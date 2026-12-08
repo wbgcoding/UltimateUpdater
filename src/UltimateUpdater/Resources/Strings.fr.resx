@@ -3815,4 +3815,67 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} fichiers, {1}</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Navigateur</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0} : cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0} : historique</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0} : cookies</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0} : onglets et sessions ouverts</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0} : saisies de formulaires</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Copies enregistrées de pages web et d'images. Les pages se chargent un peu plus lentement la première fois ensuite.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>La liste des pages visitées. Les favoris et les mots de passe restent.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Petits fichiers enregistrés par les sites web, y compris vos connexions. Les favoris et les mots de passe enregistrés restent.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Les onglets que le navigateur rouvre et l'état des sessions ouvertes.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Texte que le navigateur propose lorsque vous remplissez des formulaires. Les mots de passe enregistrés restent.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Les pages se chargent un peu plus lentement la première fois ensuite.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Vous serez déconnecté des sites web et devrez vous reconnecter, certains sites oublient aussi vos réglages.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Les onglets ouverts ne sont pas restaurés et certaines connexions prennent fin.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>Les suggestions de la barre d'adresse issues de votre historique disparaissent.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Le navigateur ne propose plus les saisies de formulaires précédentes.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Des cookies ou des sessions sont cochés : vous serez déconnecté des sites web.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} est ouvert. Fermez-le et vérifiez à nouveau pour nettoyer ceci.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Caches des lanceurs de jeux</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Caches de shaders et web de Steam, Epic, Battle.net et EA. Les jeux et les sauvegardes ne sont jamais touchés.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Le premier lancement d'un jeu peut saccader brièvement pendant la reconstruction des shaders.</value>
+  </data>
 </root>

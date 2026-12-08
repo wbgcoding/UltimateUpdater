@@ -3815,4 +3815,67 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} 個のファイル、{1}</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>ブラウザー</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: キャッシュ</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: 履歴</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: Cookie</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: 開いているタブとセッション</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: フォームの入力履歴</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>保存されたWebページと画像のコピーです。この後の初回は、ページの表示が少し遅くなります。</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>閲覧したページの一覧です。ブックマークとパスワードは残ります。</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Webサイトが保存する小さなファイルで、ログイン状態も含まれます。ブックマークと保存済みパスワードは残ります。</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>ブラウザーが再び開くタブと、開いているセッションの状態です。</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>フォーム入力時にブラウザーが候補として表示する文字列です。保存済みパスワードは残ります。</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>この後の初回は、ページの表示が少し遅くなります。</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Webサイトからログアウトされるので、再度ログインが必要です。サイトによっては設定も忘れられます。</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>開いているタブは復元されず、一部のログインも終了します。</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>アドレスバーに表示される履歴からの候補がなくなります。</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>ブラウザーが以前のフォーム入力を候補として表示しなくなります。</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>CookieまたはセッションがオンなのでWebサイトからログアウトされます。</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} が開いています。閉じてから再確認すると、これを削除できます。</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>ゲームランチャーのキャッシュ</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Steam、Epic、Battle.net、EA のシェーダーキャッシュと Web キャッシュです。ゲームとセーブデータには触れません。</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>シェーダーの再作成中、ゲームの初回起動で一時的にカクつくことがあります。</value>
+  </data>
 </root>

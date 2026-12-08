@@ -150,4 +150,27 @@ public class CleanupProfileRulesTests
         // "Default" and Standard are one set: every default-on row is a Standard row.
         Assert.Empty(catalog.Where(t => t.DefaultEnabled).Select(t => t.Id).Except(standard));
     }
+
+    [Fact]
+    public void No_browser_row_is_in_Standard_or_Thorough()
+    {
+        CleanupCatalog.BrowsersForTest.Value =
+        [
+            new InstalledBrowser("edge", "Microsoft Edge", BrowserFamily.Chromium, ["msedge"],
+                [new BrowserProfile("Default", @"C:\fake\Default", @"C:\fake\Default")]),
+        ];
+        try
+        {
+            var catalog = CleanupCatalog.Build();
+            var browserIds = catalog.Where(t => t.Kind == CleanupKind.BrowserData).Select(t => t.Id).ToList();
+            Assert.NotEmpty(browserIds);
+
+            foreach (var profileId in new[] { CleanupProfileIds.Standard, CleanupProfileIds.Thorough })
+                Assert.Empty(CleanupProfileRules.Resolve(profileId, catalog, null).Intersect(browserIds));
+        }
+        finally
+        {
+            CleanupCatalog.BrowsersForTest.Value = null;
+        }
+    }
 }

@@ -3815,4 +3815,67 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskDoneSummary" xml:space="preserve">
     <value>{0} ficheiros, {1}</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Navegador</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: histórico</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: cookies</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: separadores e sessões abertos</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: dados de formulários</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Cópias guardadas de páginas web e imagens. As páginas carregam um pouco mais devagar na primeira vez depois.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>A lista de páginas visitadas. Favoritos e palavras-passe ficam.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Pequenos ficheiros que os sites guardam, incluindo os teus inícios de sessão. Favoritos e palavras-passe guardadas ficam.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Os separadores que o navegador reabre e o estado das sessões abertas.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Texto que o navegador sugere ao preencher formulários. As palavras-passe guardadas ficam.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>As páginas carregam um pouco mais devagar na primeira vez depois.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Vais ser desligado dos sites e terás de iniciar sessão de novo; alguns sites também esquecem as tuas definições.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Os separadores abertos não são restaurados e alguns inícios de sessão terminam.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>As sugestões da barra de endereços baseadas no histórico desaparecem.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>O navegador deixa de sugerir dados de formulários anteriores.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Cookies ou sessões estão selecionados: vais ser desligado dos sites.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} está aberto. Fecha-o e verifica de novo para limpar isto.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Caches de launchers de jogos</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Caches de shaders e da web do Steam, Epic, Battle.net e EA. Jogos e jogos salvos nunca são tocados.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>O primeiro início de um jogo pode engasgar por instantes enquanto os shaders são recriados.</value>
+  </data>
 </root>

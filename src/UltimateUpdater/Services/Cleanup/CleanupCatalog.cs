@@ -4,7 +4,7 @@ using Microsoft.Win32;
 namespace UltimateUpdater.Services.Cleanup;
 
 /// <summary>The fixed catalogue, in the order the dialog shows it.</summary>
-public static class CleanupCatalog
+public static partial class CleanupCatalog
 {
     /// <summary>
     /// Each target carries its own <c>DefaultEnabled</c>: the routine temp and cache folders are on, the
@@ -344,6 +344,9 @@ public static class CleanupCatalog
             new CleanupTarget("old-python-versions", "CleanupOldPythonVersions", "CleanupOldPythonVersionsDesc",
                 CleanupKind.OldPythonVersions, DefaultEnabled: false,
                 RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupOldPythonVersionsConsequence", NeedsElevation: true),
+
+            .. LauncherTargets(logWarning),
+            .. BrowserTargets(),
 
             .. DriveDefragTargets(logWarning),
         ];

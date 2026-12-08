@@ -306,7 +306,7 @@ public class CleanupSafetyTests
         // This fix's per-drive defragmentation targets are dynamic ids (one per fixed drive on THIS
         // machine), never in the fixed list above, so they are matched by kind instead: a multi-hour
         // optimisation earns no default trust either, same reasoning as the registry writers above.
-        bool IsOffByDefault(CleanupTarget t) => offByDefault.Contains(t.Id) || t.Kind == CleanupKind.Defragmentation;
+        bool IsOffByDefault(CleanupTarget t) => offByDefault.Contains(t.Id) || t.Kind is CleanupKind.Defragmentation or CleanupKind.BrowserData;
 
         Assert.All(targets.Where(IsOffByDefault), t => Assert.False(t.DefaultEnabled));
         Assert.All(targets.Where(t => !IsOffByDefault(t)), t => Assert.True(t.DefaultEnabled));
