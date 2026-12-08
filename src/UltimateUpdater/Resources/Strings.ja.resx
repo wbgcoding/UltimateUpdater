@@ -1964,9 +1964,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>今すぐ再起動</value>
   </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>後で</value>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>このアプリについて</value>
   </data>
@@ -3925,5 +3922,14 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>自動起動の変更 1 件</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>1時間後に通知</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>今夜通知</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>{0} にお知らせします。</value>
   </data>
 </root>

@@ -1964,9 +1964,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>Repornește acum</value>
   </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>Mai târziu</value>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>Despre</value>
   </data>
@@ -3925,5 +3922,14 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 modificare de pornire automată</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>Reamintește-mi peste 1 oră</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>Reamintește-mi diseară</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>Îți voi reaminti la {0}.</value>
   </data>
 </root>

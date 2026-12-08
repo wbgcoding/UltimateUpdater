@@ -1964,9 +1964,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>Nu herstarten</value>
   </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>Later</value>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>Over</value>
   </data>
@@ -3925,5 +3922,14 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 wijziging aan automatisch starten</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>Herinner me over 1 uur</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>Herinner me vanavond</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>Ik herinner je om {0}.</value>
   </data>
 </root>

@@ -1964,9 +1964,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>立即重启</value>
   </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>稍后</value>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>关于</value>
   </data>
@@ -3925,5 +3922,14 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 项自动启动更改</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>1 小时后提醒我</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>今晚提醒我</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>我会在 {0} 提醒你。</value>
   </data>
 </root>

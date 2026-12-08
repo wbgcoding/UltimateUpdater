@@ -1964,9 +1964,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>Redémarrer maintenant</value>
   </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>Plus tard</value>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>À propos</value>
   </data>
@@ -3925,5 +3922,14 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 modification de démarrage automatique</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>Me le rappeler dans 1 heure</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>Me le rappeler ce soir</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>Rappel prévu à {0}.</value>
   </data>
 </root>

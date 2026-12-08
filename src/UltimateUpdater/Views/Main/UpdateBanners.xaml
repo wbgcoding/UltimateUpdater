@@ -165,7 +165,7 @@
 
     <!-- "Installed, reboot pending" notice after a batch (winget 3010/1641). Information, not a
          failure, the updates did apply. -->
-    <Border Margin="24,0,24,8" Padding="14,10"
+    <Border x:Name="RebootNoticeCard" Margin="24,0,24,8" Padding="14,10"
             Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
             BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
             BorderThickness="1" CornerRadius="8"
@@ -179,10 +179,21 @@
             </Grid.ColumnDefinitions>
             <ui:SymbolIcon Grid.Column="0" Symbol="ArrowClockwise24" FontSize="18" VerticalAlignment="Center"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-            <TextBlock Grid.Column="1" Text="{Binding RebootInfoText}" Margin="12,0,12,0"
-                       VerticalAlignment="Center" TextWrapping="Wrap"
-                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-            <ui:Button Grid.Column="2" Appearance="Secondary" Padding="9,6"
+            <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding RebootInfoText}" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                <TextBlock Text="{Binding RebootReminderNote}" TextWrapping="Wrap" Margin="0,2,0,0"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           Visibility="{Binding HasRebootReminderNote, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- Reminds again later; the timer is not kept across an app restart (Windows reminds on its own). -->
+                <WrapPanel Margin="0,6,0,0">
+                    <ui:Button Content="{Binding Loc[RebootRemindHour]}" Appearance="Secondary" Padding="9,4"
+                               Margin="0,0,8,0" Command="{Binding RemindRebootInHourCommand}"/>
+                    <ui:Button Content="{Binding Loc[RebootRemindEvening]}" Appearance="Secondary" Padding="9,4"
+                               Command="{Binding RemindRebootInEveningCommand}"/>
+                </WrapPanel>
+            </StackPanel>
+            <ui:Button Grid.Column="2" Appearance="Secondary" Padding="9,6" VerticalAlignment="Top"
                        Command="{Binding DismissRebootNoticeCommand}"
                        ToolTip="{Binding Loc[SelfUpdateDismiss]}"
                        AutomationProperties.Name="{Binding Loc[SelfUpdateDismiss]}">

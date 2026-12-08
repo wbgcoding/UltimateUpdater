@@ -1964,9 +1964,6 @@ Continue with admin rights?</value>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>Restart now</value>
   </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>Later</value>
-  </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>About</value>
   </data>
@@ -3925,5 +3922,14 @@ Continue with admin rights?</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 autostart change</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>Remind me in 1 hour</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>Remind me this evening</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>I will remind you at {0}.</value>
   </data>
 </root>
