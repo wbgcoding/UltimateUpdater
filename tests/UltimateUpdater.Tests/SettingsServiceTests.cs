@@ -319,7 +319,7 @@ public partial class SettingsServiceTests : IDisposable
         Assert.Equal("system", service.Current.Ui.Theme);
         Assert.Equal("system", service.Current.Ui.Language);
         Assert.False(service.Current.SelfUpdate.Enabled);
-        Assert.False(service.Current.Security.ScanDownloads);
+        Assert.True(service.Current.Security.ScanDownloads);
         Assert.Empty(service.Current.Excludes);
         Assert.Equal(30, service.Current.Logs.RetentionDays);
     }
