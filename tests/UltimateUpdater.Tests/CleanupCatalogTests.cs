@@ -26,7 +26,7 @@ public class CleanupCatalogTests
     }
 
     [Fact]
-    public void Browser_rows_are_all_default_off()
+    public void Browser_rows_are_default_off_and_only_the_cache_row_runs_unattended_or_in_bulk()
     {
         var rows = BuildWithBrowsers().Where(t => t.Kind == CleanupKind.BrowserData).ToList();
 
@@ -39,7 +39,8 @@ public class CleanupCatalogTests
             Assert.StartsWith("browser:", row.Id, StringComparison.Ordinal);
             Assert.Equal([row.Browser!.Browser.DisplayName], row.TitleArguments);
             Assert.Equal(row.Browser.Kind == BrowserDataKind.Cache ? CleanupRiskLevel.Safe : CleanupRiskLevel.Considered, row.RiskLevel);
-            Assert.True(CleanupHeadlessRules.AllowsUnattended(row), row.Id);
+            Assert.True(row.Browser.Kind == BrowserDataKind.Cache == CleanupHeadlessRules.AllowsUnattended(row), row.Id);
+            Assert.True(row.Browser.Kind == BrowserDataKind.Cache == CleanupHeadlessRules.AllowsBulkSelection(row), row.Id);
         });
     }
 
