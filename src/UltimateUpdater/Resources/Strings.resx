@@ -150,7 +150,7 @@
     <value>Ignored</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Ignored packages</value>
+    <value>Hidden and postponed</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>all versions</value>
@@ -3955,5 +3955,26 @@ Continue with admin rights?</value>
   </data>
   <data name="ManageIgnoredHint" xml:space="preserve">
     <value>Right click: manage ignored updates</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>Ignored versions</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>Ignored packages</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>Postponed</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>Always ticked</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>since {0}</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>until {0}</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>Remove</value>
   </data>
 </root>

@@ -150,7 +150,7 @@
     <value>Yoksayıldı</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Yoksayılan paketler</value>
+    <value>Gizlenen ve ertelenen</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>tüm sürümler</value>
@@ -3955,5 +3955,26 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="ManageIgnoredHint" xml:space="preserve">
     <value>Sağ tık: yok sayılan güncellemeleri yönet</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>Yok sayılan sürümler</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>Yok sayılan paketler</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>Ertelenenler</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>Her zaman işaretli</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>{0} tarihinden beri</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>{0} tarihine kadar</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>Kaldır</value>
   </data>
 </root>

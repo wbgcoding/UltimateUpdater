@@ -654,6 +654,7 @@ public partial class MainViewModel
         {
             row.IsIgnored = IsIgnored(row.Item);
             row.IsIgnoredAllVersions = _settings.Current.Excludes.Contains(PackageKey(row.Item));
+            row.IsAlwaysSelected = IsAlwaysSelected(row.Item);
             ApplySnoozeState(row);
             row.RefreshAutoUpdateState();
         }

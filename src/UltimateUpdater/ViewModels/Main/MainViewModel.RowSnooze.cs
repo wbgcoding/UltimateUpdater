@@ -61,6 +61,9 @@ public partial class MainViewModel
             ApplySnoozeState(child);
     }
 
+    /// <summary>The note the ignore list shows for a new ignore: the program's name, its source and today.</summary>
+    private ExcludeInfo ExcludeInfoFor(UpdateItem item) => new(item.Name, item.SourceId, _clock.GetUtcNow());
+
     /// <summary>Ignore this exact available version: "source:id@version".</summary>
     private static string VersionKey(UpdateItem item) => $"{item.SourceId}:{item.Id}@{item.AvailableVersion}";
 
@@ -80,8 +83,8 @@ public partial class MainViewModel
         List<RowMarks>? before = null;
         if (IsIgnored(row.Item))
         {
-            _settings.Current.Excludes.Remove(PackageKey(row.Item));
-            _settings.Current.Excludes.Remove(VersionKey(row.Item));
+            _settings.Current.RemoveExclude(PackageKey(row.Item));
+            _settings.Current.RemoveExclude(VersionKey(row.Item));
             row.IsIgnored = false;
             row.IsIgnoredAllVersions = false;
         }
@@ -107,8 +110,7 @@ public partial class MainViewModel
         // A manual-open row (launcher, store, even Steam with build ids) has no per-version ignore and is ignored as a whole package; real update rows ignore the current version.
         var wholePackage = string.IsNullOrEmpty(row.Item.AvailableVersion) || row.IsManualOnly;
         var key = wholePackage ? PackageKey(row.Item) : VersionKey(row.Item);
-        if (!_settings.Current.Excludes.Contains(key))
-            _settings.Current.Excludes.Add(key);
+        _settings.Current.AddExclude(key, ExcludeInfoFor(row.Item));
         row.IsIgnored = true;
         row.IsIgnoredAllVersions = wholePackage;
 
@@ -122,10 +124,8 @@ public partial class MainViewModel
         var before = CaptureMarks([row]);
 
         // The package-wide key supersedes any single-version one.
-        _settings.Current.Excludes.Remove(VersionKey(row.Item));
-        var key = PackageKey(row.Item);
-        if (!_settings.Current.Excludes.Contains(key))
-            _settings.Current.Excludes.Add(key);
+        _settings.Current.RemoveExclude(VersionKey(row.Item));
+        _settings.Current.AddExclude(PackageKey(row.Item), ExcludeInfoFor(row.Item));
 
         row.IsIgnored = true;
         row.IsIgnoredAllVersions = true;
@@ -156,8 +156,8 @@ public partial class MainViewModel
     /// <summary>The in-memory half of snoozing one row (no persisting, no refresh), shared by the row menu and the bulk action.</summary>
     private void MarkSnoozed(UpdateRowViewModel row, string duration)
     {
-        _settings.Current.Excludes.Remove(PackageKey(row.Item));
-        _settings.Current.Excludes.Remove(VersionKey(row.Item));
+        _settings.Current.RemoveExclude(PackageKey(row.Item));
+        _settings.Current.RemoveExclude(VersionKey(row.Item));
         row.IsIgnored = false;
         row.IsIgnoredAllVersions = false;
 

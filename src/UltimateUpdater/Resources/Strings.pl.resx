@@ -150,7 +150,7 @@
     <value>Zignorowano</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Ignorowane pakiety</value>
+    <value>Ukryte i odłożone</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>wszystkie wersje</value>
@@ -3955,5 +3955,26 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="ManageIgnoredHint" xml:space="preserve">
     <value>Prawy przycisk: zarządzaj ignorowanymi aktualizacjami</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>Ignorowane wersje</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>Ignorowane pakiety</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>Odłożone</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>Zawsze zaznaczone</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>od {0}</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>do {0}</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>Usuń</value>
   </data>
 </root>

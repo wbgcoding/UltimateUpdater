@@ -214,12 +214,13 @@ public class AccessibilityWalkTests
             var window = new IgnoreListWindow(new IgnoreListViewModel(settings, names));
             var root = ArrangeContent(window);
 
-            var list = Descendants<ItemsControl>(root).Single(items => items.Items.Count == 1);
+            var list = Descendants<ItemsControl>(root).Single(
+                items => items.Items.Count == 1 && items.Items[0] is IgnoreListViewModel.IgnoreListEntryViewModel);
             var row = (UIElement)list.ItemContainerGenerator.ContainerFromIndex(0);
             Assert.Equal("Discord", AutomationProperties.GetName(row));
 
             var remove = Descendants<Button>(row).Single();
-            Assert.Equal(LocalizationService.Instance["UnignoreButton"], AutomationProperties.GetName(remove));
+            Assert.Equal(LocalizationService.Instance["IgnoreRemove"], AutomationProperties.GetName(remove));
         });
     }
 

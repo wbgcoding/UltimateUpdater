@@ -150,7 +150,7 @@
     <value>Ignorat</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Pachete ignorate</value>
+    <value>Ascunse și amânate</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>toate versiunile</value>
@@ -3955,5 +3955,26 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="ManageIgnoredHint" xml:space="preserve">
     <value>Clic dreapta: gestionează actualizările ignorate</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>Versiuni ignorate</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>Pachete ignorate</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>Amânate</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>Mereu bifate</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>din {0}</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>până la {0}</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>Elimină</value>
   </data>
 </root>

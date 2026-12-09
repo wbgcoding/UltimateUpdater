@@ -150,7 +150,7 @@
     <value>Genegeerd</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Genegeerde pakketten</value>
+    <value>Verborgen en uitgesteld</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>alle versies</value>
@@ -3955,5 +3955,26 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="ManageIgnoredHint" xml:space="preserve">
     <value>Rechtsklik: genegeerde updates beheren</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>Genegeerde versies</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>Genegeerde pakketten</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>Uitgesteld</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>Altijd aangevinkt</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>sinds {0}</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>tot {0}</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>Verwijderen</value>
   </data>
 </root>

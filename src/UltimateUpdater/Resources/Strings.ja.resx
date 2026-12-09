@@ -150,7 +150,7 @@
     <value>無視済み</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>無視したパッケージ</value>
+    <value>非表示と後で通知</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>すべてのバージョン</value>
@@ -3955,5 +3955,26 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="ManageIgnoredHint" xml:space="preserve">
     <value>右クリック: 無視した更新を管理</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>無視したバージョン</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>無視したパッケージ</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>後で通知</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>常にオン</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>{0} から</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>{0} まで</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>削除</value>
   </data>
 </root>

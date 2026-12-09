@@ -150,7 +150,7 @@
     <value>Ignorado</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Paquetes ignorados</value>
+    <value>Ocultas y aplazadas</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>todas las versiones</value>
@@ -3955,5 +3955,26 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="ManageIgnoredHint" xml:space="preserve">
     <value>Clic derecho: gestionar actualizaciones ignoradas</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>Versiones ignoradas</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>Paquetes ignorados</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>Aplazadas</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>Siempre marcadas</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>desde {0}</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>hasta {0}</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>Quitar</value>
   </data>
 </root>

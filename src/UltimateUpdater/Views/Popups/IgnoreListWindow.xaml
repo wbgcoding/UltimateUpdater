@@ -33,50 +33,67 @@
                 Background="{DynamicResource ControlFillColorDefaultBrush}"
                 Visibility="{Binding HasEntries, Converter={StaticResource BoolToVisibility}}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="360">
-                <ItemsControl ItemsSource="{Binding Entries}" Margin="4,4,4,4"
+                <ItemsControl x:Name="IgnoreGroups" ItemsSource="{Binding Groups}" Margin="4,4,4,4"
                               AutomationProperties.Name="{Binding Loc[IgnoreListTitle]}">
-                    <!-- Without a name here a screen reader reads each row as its view-model type name. -->
-                    <ItemsControl.ItemContainerStyle>
-                        <Style TargetType="ContentPresenter">
-                            <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
-                        </Style>
-                    </ItemsControl.ItemContainerStyle>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Grid Margin="16,8,16,8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
-                                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
-                                               ToolTip="{Binding Name}"
-                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                    <!-- IsKnownPackage false = the package is not in the current scan. The Copy
-                                         section has no string for it, so it is styled muted and italic instead of
-                                         inventing text (see IgnoreListViewModel's doc comment). -->
-                                    <TextBlock Text="{Binding VersionText}" FontSize="12">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding IsKnownPackage}" Value="False">
-                                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}"/>
-                                                        <Setter Property="FontStyle" Value="Italic"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                </StackPanel>
-                                <ui:Button Grid.Column="1" Appearance="Secondary" Padding="8,4"
-                                           VerticalAlignment="Center"
-                                           Icon="{ui:SymbolIcon Delete24}"
-                                           Command="{Binding RemoveCommand}"
-                                           ToolTip="{Binding DataContext.Loc[UnignoreButton], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                           AutomationProperties.Name="{Binding DataContext.Loc[UnignoreButton], RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
-                            </Grid>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Header}" FontWeight="SemiBold" Margin="16,12,16,2"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                           AutomationProperties.HeadingLevel="Level2"/>
+                                <ItemsControl ItemsSource="{Binding Entries}">
+                                    <!-- Without a name here a screen reader reads each row as its view-model type name. -->
+                                    <ItemsControl.ItemContainerStyle>
+                                        <Style TargetType="ContentPresenter">
+                                            <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>
+                                        </Style>
+                                    </ItemsControl.ItemContainerStyle>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="16,8,16,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"
+                                                               TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                                                               ToolTip="{Binding Name}"
+                                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                    <!-- IsKnownPackage false = the package is not in the current scan. The Copy
+                                                         section has no string for it, so it is styled muted and italic instead of
+                                                         inventing text (see IgnoreListViewModel's doc comment). -->
+                                                    <TextBlock Text="{Binding VersionText}" FontSize="12"
+                                                               Visibility="{Binding ShowVersion, Converter={StaticResource BoolToVisibility}}">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsKnownPackage}" Value="False">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                                                        <Setter Property="FontStyle" Value="Italic"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                    <!-- Source and the date of ignoring (or the due date of a postponed one). -->
+                                                    <TextBlock Text="{Binding DetailText}" FontSize="12"
+                                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                               TextTrimming="CharacterEllipsis"
+                                                               Visibility="{Binding HasDetailText, Converter={StaticResource BoolToVisibility}}"/>
+                                                </StackPanel>
+                                                <ui:Button Grid.Column="1" Appearance="Secondary" Padding="8,4"
+                                                           VerticalAlignment="Center"
+                                                           Icon="{ui:SymbolIcon Delete24}"
+                                                           Command="{Binding RemoveCommand}"
+                                                           ToolTip="{Binding DataContext.Loc[IgnoreRemove], RelativeSource={RelativeSource AncestorType=ScrollViewer}}"
+                                                           AutomationProperties.Name="{Binding DataContext.Loc[IgnoreRemove], RelativeSource={RelativeSource AncestorType=ScrollViewer}}"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -92,7 +109,7 @@
             <ui:Button Command="{Binding RemoveAllCommand}" HorizontalAlignment="Left"
                        Appearance="Secondary"
                        Content="{Binding Loc[IgnoreListRemoveAll]}"
-                       Visibility="{Binding HasEntries, Converter={StaticResource BoolToVisibility}}"/>
+                       Visibility="{Binding HasExcludes, Converter={StaticResource BoolToVisibility}}"/>
             <ui:Button x:Name="CloseButton" Click="OnCloseClicked" Appearance="Primary" HorizontalAlignment="Right" IsDefault="True"
                        Content="{Binding Loc[InstallProgressClose]}"/>
         </Grid>

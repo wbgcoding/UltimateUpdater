@@ -150,7 +150,7 @@
     <value>已忽略</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>已忽略的软件包</value>
+    <value>已隐藏和已推迟</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>所有版本</value>
@@ -3955,5 +3955,26 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="ManageIgnoredHint" xml:space="preserve">
     <value>右键：管理已忽略的更新</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>已忽略的版本</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>已忽略的软件包</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>已推迟</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>始终勾选</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>自 {0} 起</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>至 {0}</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>移除</value>
   </data>
 </root>
