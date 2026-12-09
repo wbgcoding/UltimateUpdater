@@ -261,6 +261,7 @@ public partial class CleanupService
         var protectedFiles = 0;
         var foldersKept = 0;
         string? firstFolderKept = null;
+        List<string>? inUsePaths = null;
         var isAppCacheSweep = target.Kind == CleanupKind.AppCacheSweep;
         var useRecycleBin = ShouldUseRecycleBin(recycleInsteadOfDelete, target.NeedsElevation);
         var cutoff = AgeCutoffUtc(target, DateTime.UtcNow);
@@ -396,6 +397,11 @@ public partial class CleanupService
                     // freed, and the user is told how much stayed behind.
                     skipped++;
                     skippedBytes += size > 0 ? size : listed.Length;
+
+                    // Remembered for the one second attempt at the end of the run (see RetryInUseAsync).
+                    inUsePaths ??= [];
+                    if (inUsePaths.Count < MaxInUsePaths)
+                        inUsePaths.Add(file);
                 }
 
                 // On a clock, not a file count: about four reports a second whether the folder holds a million
@@ -480,7 +486,8 @@ public partial class CleanupService
             logging.Info($"Cleanup: {foldersKept} folder(s) of '{target.Id}' were not removed (not empty or no access), first {firstFolderKept}");
 
         return new CleanupOutcome(
-            freed, deleted, skipped, skippedBytes, ProtectedFiles: protectedFiles, ProtectedBytes: protectedBytes);
+            freed, deleted, skipped, skippedBytes, ProtectedFiles: protectedFiles, ProtectedBytes: protectedBytes,
+            InUsePaths: inUsePaths);
     }
 
     /// <summary>

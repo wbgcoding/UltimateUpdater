@@ -168,7 +168,7 @@ public static class CleanupWorker
                         service, target, writer, jobId, cancellationToken, pause, registrySettings,
                         command.SelectedLeftoverPaths, command.RegistryFindings, command.ExcludedEntryPaths,
                         command.SelectedDriverDeviceInstanceIds, command.SelectedDriverPackageNames,
-                        command.SelectedPythonVersionPaths, command.ConfirmedEntryPaths);
+                        command.SelectedPythonVersionPaths, command.ConfirmedEntryPaths, command.RetryInUseOnce);
             }
             catch (OperationCanceledException)
             {
@@ -455,7 +455,7 @@ public static class CleanupWorker
         List<string> selectedLeftoverPaths, List<RegistryFindingDto> registryFindings,
         List<string> excludedEntryPaths, List<string> selectedDriverDeviceInstanceIds,
         List<string> selectedDriverPackageNames, List<string> selectedPythonVersionPaths,
-        List<string>? confirmedEntryPaths)
+        List<string>? confirmedEntryPaths, bool retryInUseOnce = false)
     {
         var progress = new Progress<CleanupProgress>(report => Send(writer, jobId, new CleanupWorkerMessage
         {
@@ -479,6 +479,10 @@ public static class CleanupWorker
             excludedEntryPaths, selectedDriverDeviceInstanceIds: selectedDriverDeviceInstanceIds,
             selectedDriverPackageNames: selectedDriverPackageNames,
             selectedPythonVersionPaths: selectedPythonVersionPaths, confirmedEntryPaths: confirmedEntryPaths);
+
+        // The files this pass found in use get one more try on this side, with the same checks; the list never leaves the worker. A worker pass is never a recycle-bin pass.
+        if (retryInUseOnce)
+            outcome = await service.RetryInUseOnceAsync(target, outcome, excludedEntryPaths, recycleInsteadOfDelete: false, cancellationToken);
 
         Send(writer, jobId, new CleanupWorkerMessage
         {

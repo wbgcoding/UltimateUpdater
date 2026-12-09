@@ -1105,6 +1105,9 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>Pominięte pliki (w użyciu): {0}.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Ponawiam próbę dla plików, które były w użyciu…</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} plik był używany i został pominięty.</value>
   </data>

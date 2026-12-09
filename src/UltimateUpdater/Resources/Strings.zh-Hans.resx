@@ -1105,6 +1105,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} 个文件正在使用中，已跳过。</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>正在再试一次之前被占用的文件…</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} 个文件正在使用中，已跳过。</value>
   </data>

@@ -1105,6 +1105,9 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} file erano in uso e sono stati ignorati.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Nuovo tentativo sui file che erano in uso…</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} file era in uso ed è stato ignorato.</value>
   </data>

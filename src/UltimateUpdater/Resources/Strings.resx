@@ -1105,6 +1105,9 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} files were in use and were skipped.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Trying files that were in use once more…</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} file was in use and was skipped.</value>
   </data>

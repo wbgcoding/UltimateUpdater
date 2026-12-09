@@ -1105,6 +1105,9 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} dosya kullanımda olduğu için atlandı.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Kullanımda olan dosyalar bir kez daha deneniyor…</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} dosya kullanımda olduğu için atlandı.</value>
   </data>

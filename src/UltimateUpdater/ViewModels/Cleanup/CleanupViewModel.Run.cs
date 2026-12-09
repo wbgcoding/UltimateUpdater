@@ -280,6 +280,7 @@ public partial class CleanupViewModel
         SkippedBytes = 0;
         ProtectedFiles = 0;
         ProtectedBytes = 0;
+        _retryCandidates.Clear();
 
         var elevatedTargets = ElevatedItems(selected);
 
@@ -342,6 +343,9 @@ public partial class CleanupViewModel
                 () => RunLaneInOrderAsync(diskCleanupLane, elevatedTargets, _cleanCts.Token),
                 () => RunLaneInOrderAsync(defragLane, elevatedTargets, _cleanCts.Token),
                 restorePointTask));
+
+            // Every lane is done: what was in use gets one more try before the result is shown.
+            await RetryLockedFilesAsync(_cleanCts.Token);
         }
         catch (OperationCanceledException)
         {
@@ -502,6 +506,9 @@ public partial class CleanupViewModel
                     ProtectedFiles: outcome.ProtectedFiles + localOutcome.ProtectedFiles,
                     ProtectedBytes: outcome.ProtectedBytes + localOutcome.ProtectedBytes);
             }
+
+            // Files another program held get one more try once every lane is done.
+            RememberInUseFiles(item, frozen, outcome);
 
             // The live part already counted is swapped for the outcome's own figure.
             settled = true;

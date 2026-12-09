@@ -1105,6 +1105,9 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>Fișiere omise (în uz): {0}.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Se mai încearcă o dată fișierele care erau în uz…</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} fișier era în uz și a fost omis.</value>
   </data>

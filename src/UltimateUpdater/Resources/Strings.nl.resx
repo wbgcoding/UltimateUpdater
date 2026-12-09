@@ -1105,6 +1105,9 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} bestanden waren in gebruik en zijn overgeslagen.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Bestanden die in gebruik waren nog één keer proberen…</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} bestand was in gebruik en is overgeslagen.</value>
   </data>

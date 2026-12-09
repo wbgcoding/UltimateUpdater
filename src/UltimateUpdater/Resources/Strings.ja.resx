@@ -1105,6 +1105,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} 件のファイルが使用中のためスキップされました。</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>使用中だったファイルをもう一度試しています…</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} 件のファイルが使用中のためスキップされました。</value>
   </data>

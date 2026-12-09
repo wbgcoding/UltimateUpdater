@@ -1105,6 +1105,9 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} Dateien waren in Benutzung und wurden übersprungen.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Versuche Dateien, die in Benutzung waren, noch einmal…</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} Datei war in Benutzung und wurde übersprungen.</value>
   </data>
