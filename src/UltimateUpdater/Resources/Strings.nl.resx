@@ -4439,4 +4439,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Alleen als de app open is</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Instellingen doorzoeken</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>Geen instelling komt overeen met "{0}".</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Zoekresultaten</value>
+  </data>
 </root>

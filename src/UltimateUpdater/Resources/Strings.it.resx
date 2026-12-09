@@ -4439,4 +4439,13 @@ Continuare con privilegi di amministratore?</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Solo ad app aperta</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Cerca nelle impostazioni</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>Nessuna impostazione corrisponde a "{0}".</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Risultati della ricerca</value>
+  </data>
 </root>

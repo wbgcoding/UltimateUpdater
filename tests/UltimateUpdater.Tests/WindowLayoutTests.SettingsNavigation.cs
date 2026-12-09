@@ -8,7 +8,7 @@ public partial class WindowLayoutTests
     /// <summary>Lays a Settings window out at the given width by hand (an unshown window has no layout
     /// yet) and returns it with its scroll viewer and section list. <paramref name="seed"/> fills the settings first
     /// (and picks the language itself).</summary>
-    private static (SettingsWindow Window, System.Windows.Controls.ScrollViewer Scroll, ListBox Nav) LayOutSettingsWindow(
+    internal static (SettingsWindow Window, System.Windows.Controls.ScrollViewer Scroll, ListBox Nav) LayOutSettingsWindow(
         double width, Action<SettingsService>? seed = null)
     {
         var logging = new LoggingService();

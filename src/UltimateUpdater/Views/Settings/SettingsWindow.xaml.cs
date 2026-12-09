@@ -31,7 +31,8 @@ public partial class SettingsWindow : FluentWindow
         WindowBackdropType = ThemeService.ActiveBackdrop;
         DataContext = viewModel;
         DialogSizing.FitToWorkArea(this);
-        DialogKeyboard.CloseOnEscape(this);
+        DialogKeyboard.CloseOnEscape(this, HandleSearchEscape);
+        InitializeSearch();
 
         // clicking away from a dialog that only shows things closes it
         DismissOnDeactivate.Attach(this);
@@ -42,7 +43,7 @@ public partial class SettingsWindow : FluentWindow
         SettingsScroll.PreviewMouseWheel += (_, _) => _navigationTarget = null;
         SettingsScroll.PreviewMouseDown += (_, _) => _navigationTarget = null;
         SettingsScroll.PreviewKeyDown += (_, _) => _navigationTarget = null;
-        SettingsNav.Visibility = Width >= NavigationMinWidth ? Visibility.Visible : Visibility.Collapsed;
+        ApplyNavigationLayout(Width);
 
         // An edit the section has not committed yet (Escape or a click on another window raises no
         // LostFocus) must not be dropped when the window closes.
@@ -69,8 +70,7 @@ public partial class SettingsWindow : FluentWindow
         return null;
     }
 
-    private void OnRootSizeChanged(object sender, SizeChangedEventArgs e) =>
-        SettingsNav.Visibility = e.NewSize.Width >= NavigationMinWidth ? Visibility.Visible : Visibility.Collapsed;
+    private void OnRootSizeChanged(object sender, SizeChangedEventArgs e) => ApplyNavigationLayout(e.NewSize.Width);
 
     private void OnNavSelectionChanged(object sender, SelectionChangedEventArgs e)
     {

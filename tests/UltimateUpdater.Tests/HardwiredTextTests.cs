@@ -169,6 +169,8 @@ public class HardwiredTextTests
         // The debug review harness types a search term into the cleanup window to photograph it; it is input, not shown text,
         // and the harness is compiled out of release builds.
         "ReviewCatalog.Cleanup.cs: SearchText = \"cache\"",
+        // The review harness types a query into the settings search box to photograph the result list; it is input, not shown text.
+        "ReviewCatalog.Settings.cs: Text = \"wiederherst\"",
     ];
 
     /// <summary>A resource-key indexer lookup, <c>Loc["Key"]</c>/<c>loc["Key"]</c> or the fully spelled

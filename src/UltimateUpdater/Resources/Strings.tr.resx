@@ -4439,4 +4439,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Yalnızca uygulama açıkken</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Ayarlarda ara</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>"{0}" ile eşleşen ayar yok.</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Arama sonuçları</value>
+  </data>
 </root>

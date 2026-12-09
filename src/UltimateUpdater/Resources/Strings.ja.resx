@@ -4439,4 +4439,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>アプリを開いている間だけ</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>設定を検索</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>「{0}」に一致する設定はありません。</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>検索結果</value>
+  </data>
 </root>

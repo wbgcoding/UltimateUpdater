@@ -20,10 +20,12 @@
     <Grid x:Name="SettingsRoot" SizeChanged="OnRootSizeChanged">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <!-- The section list takes its own column from 760 px of width and collapses below that, where the page
-             is one scrolling column. -->
+             is one scrolling column. The search box sits above the list; below 760 px it spans the whole width
+             in a row of its own (OnRootSizeChanged). -->
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
@@ -37,7 +39,50 @@
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
-        <ListBox x:Name="SettingsNav" Grid.Row="1" Grid.Column="0" Width="180" Margin="16,8,0,12"
+        <Grid x:Name="SettingsSearchHost" Grid.Row="1" Grid.Column="0" Margin="16,8,0,4" Width="180">
+            <ui:TextBox x:Name="SettingsSearchBox" PlaceholderText="{Binding Loc[SettingsSearchPlaceholder]}"
+                        ClearButtonEnabled="True" Icon="{ui:SymbolIcon Search24}"
+                        AutomationProperties.Name="{Binding Loc[SettingsSearchPlaceholder]}"
+                        TextChanged="OnSearchTextChanged" PreviewKeyDown="OnSearchKeyDown"
+                        LostKeyboardFocus="OnSearchLostFocus"/>
+            <Popup x:Name="SettingsSearchPopup" PlacementTarget="{Binding ElementName=SettingsSearchBox}"
+                   Placement="Bottom" StaysOpen="True" AllowsTransparency="True" Focusable="False">
+                <!-- Opaque surface like the other drop-downs of this window; the list never takes the keyboard
+                     focus, so the box keeps it while the arrow keys move the highlight. -->
+                <Border Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
+                        BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                        BorderThickness="1" CornerRadius="8" Margin="0,4,8,8" Padding="4" Width="300">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="18" ShadowDepth="3" Opacity="0.4" Direction="270"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <ListBox x:Name="SettingsSearchResults" Background="Transparent" BorderThickness="0" Focusable="False"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 AutomationProperties.Name="{Binding Loc[SettingsSearchResultsName]}"
+                                 PreviewMouseLeftButtonUp="OnSearchResultClick">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                    <Setter Property="Focusable" Value="False"/>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="2,2">
+                                        <TextBlock Text="{Binding Title, Mode=OneWay}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Section, Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock x:Name="SettingsSearchEmpty" TextWrapping="Wrap" Margin="6,4"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+            </Popup>
+        </Grid>
+
+        <ListBox x:Name="SettingsNav" Grid.Row="2" Grid.Column="0" Width="180" Margin="16,4,0,12"
                  Background="Transparent" BorderThickness="0"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  ItemContainerStyle="{StaticResource SettingsNavItem}"
@@ -60,7 +105,7 @@
         <!-- The margin lives on the CONTENT, not the ScrollViewer: a margin on the ScrollViewer itself
              pushes its scrollbar in from the true window edge along with everything else, so it never
              sits flush against the edge the way a native scrollbar does. -->
-        <ScrollViewer x:Name="SettingsScroll" Grid.Row="1" Grid.Column="1" Margin="0,0,0,0" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer x:Name="SettingsScroll" Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Margin="0,0,0,0" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="20,0,28,20">
 
                 <local:ScanSection/>
