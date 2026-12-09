@@ -95,4 +95,11 @@ public enum CleanupKind
     /// <see cref="RestorePointTrimmer"/>.
     /// </summary>
     RestorePoints,
+
+    /// <summary>
+    /// The hibernation file (hiberfil.sys): an info row, never ticked and never counted in any total, with one button that
+    /// switches hibernation off or on in the elevated worker (see <see cref="HibernationWorker"/>). It has no scan result
+    /// and no clean step: the window reads <see cref="HibernationInfo"/> itself.
+    /// </summary>
+    HibernationInfo,
 }

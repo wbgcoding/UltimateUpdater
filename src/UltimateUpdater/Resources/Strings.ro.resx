@@ -3941,4 +3941,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupOwnDriverBackups" xml:space="preserve">
     <value>Ultimate Updater: copii de siguranță vechi ale driverelor</value>
   </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>Fișierul de hibernare</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows păstrează acest fișier pentru hibernare și pornirea rapidă. Nu este inclus în spațiul găsit.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Dezactivează hibernarea</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Activează hibernarea</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>Hibernarea este dezactivată.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>Dezactivezi hibernarea? Fișierul este eliminat și eliberează {0}, dar hibernarea și pornirea rapidă nu mai funcționează până când o reactivezi.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Până când o reactivezi, hibernarea și pornirea rapidă nu sunt disponibile.</value>
+  </data>
 </root>

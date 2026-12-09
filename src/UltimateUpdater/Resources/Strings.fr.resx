@@ -3941,4 +3941,25 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupOwnDriverBackups" xml:space="preserve">
     <value>Ultimate Updater : anciennes sauvegardes de pilotes</value>
   </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>Fichier d'hibernation</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows conserve ce fichier pour la mise en veille prolongée et le démarrage rapide. Il n'est pas compté dans l'espace trouvé.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Désactiver l'hibernation</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Activer l'hibernation</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>L'hibernation est désactivée.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>Désactiver l'hibernation ? Le fichier est supprimé et libère {0}, mais l'hibernation et le démarrage rapide ne fonctionnent plus jusqu'à ce que tu les réactives.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Tant que tu ne l'as pas réactivée, l'hibernation et le démarrage rapide ne sont pas disponibles.</value>
+  </data>
 </root>

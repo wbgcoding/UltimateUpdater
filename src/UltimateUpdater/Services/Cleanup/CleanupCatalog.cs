@@ -356,6 +356,12 @@ public static partial class CleanupCatalog
                 CleanupKind.RestorePoints, DefaultEnabled: false,
                 RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupRestorePointsConsequence", NeedsElevation: true),
 
+            // An info row: the size of hiberfil.sys and one switch. Reading needs no rights, so the row is not marked as
+            // needing admin; only the button's click starts the elevated worker. Never ticked, never part of a total.
+            new CleanupTarget("hibernation", "CleanupHibernation", "CleanupHibernationDesc",
+                CleanupKind.HibernationInfo, DefaultEnabled: false,
+                RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupHibernationConsequence"),
+
             .. DeveloperTargets(profile),
             .. OwnDataTargets(),
             .. LauncherTargets(logWarning),

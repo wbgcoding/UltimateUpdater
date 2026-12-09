@@ -298,7 +298,7 @@ public partial class CleanupViewModel
         {
             item.IsSelected = (item.Target.DefaultVisible || ShowAllCategories)
                               && item.Target.RiskLevel != CleanupRiskLevel.Risky
-                              && item.Target.Kind != CleanupKind.Defragmentation;
+                              && item.Target.Kind is not (CleanupKind.Defragmentation or CleanupKind.HibernationInfo);
         }
 
         RefreshTotals();

@@ -17,7 +17,7 @@ public sealed class ElevatedJob
     public string Id { get; set; } = string.Empty;
 
     /// <summary>"install", "uninstall-program", "uninstall-restore", "cleanup" (and its per-lane variants "cleanup-repair", "cleanup-diskcleanup",
-    /// "cleanup-defrag", "cleanup-registry"), "cleanup-custom-task" (one custom cleanup task, sent whole), or "control" to stop or hold one of those.</summary>
+    /// "cleanup-defrag", "cleanup-registry"), "cleanup-custom-task" (one custom cleanup task, sent whole), "cleanup-hibernation" (a bool: switch hibernation on or off), or "control" to stop or hold one of those.</summary>
     public string Kind { get; set; } = string.Empty;
 
     /// <summary>
@@ -73,6 +73,8 @@ public static partial class ElevatedWorker
         "install" or "uninstall-program" or "uninstall-restore" => true,
         "cleanup" or "cleanup-repair" or "cleanup-diskcleanup" or "cleanup-defrag" or "cleanup-registry" =>
             !IsReadOnlyCleanupCommand(job.Payload),
+        // One powercfg call with fixed arguments; it touches neither an install nor a file cleanup, so it needs no exclusion.
+        HibernationWorker.JobKind => false,
         _ => true,
     };
 
@@ -94,7 +96,7 @@ public static partial class ElevatedWorker
     /// </summary>
     internal static bool IsRecognizedKind(string kind) =>
         kind is "install" or "uninstall-program" or "uninstall-restore" or "cleanup" or "cleanup-repair" or "cleanup-diskcleanup"
-            or "cleanup-defrag" or "cleanup-registry" or CustomTaskWorker.JobKind or "control"
+            or "cleanup-defrag" or "cleanup-registry" or CustomTaskWorker.JobKind or HibernationWorker.JobKind or "control"
         || BackgroundService.ServiceWorker.IsServiceKind(kind);
 
     private static readonly ConcurrentDictionary<string, JobControl> Active = new();
@@ -423,6 +425,8 @@ public static partial class ElevatedWorker
                 await QuarantineRestoreWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else if (job.Kind == CustomTaskWorker.JobKind)
                 await CustomTaskWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
+            else if (job.Kind == HibernationWorker.JobKind)
+                await HibernationWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else if (BackgroundService.ServiceWorker.IsServiceKind(job.Kind))
                 await BackgroundService.ServiceWorker.RunJobAsync(job.Kind, job.Payload, writer, job.Id, logging);
             else

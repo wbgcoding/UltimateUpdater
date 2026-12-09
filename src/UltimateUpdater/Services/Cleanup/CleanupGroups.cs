@@ -114,6 +114,9 @@ public static class CleanupGroups
         // Windows' own restore points, so with the other Windows-owned maintenance rows.
         CleanupKind.RestorePoints => CleanupGroupKey.WindowsMaintenance,
 
+        // The hibernation file belongs to Windows itself, so it sits with the other Windows-owned rows.
+        CleanupKind.HibernationInfo => CleanupGroupKey.WindowsMaintenance,
+
         // One dynamic id per fixed drive, same reason RegistryCleanup is trusted by kind above
         // rather than by id; it frees no space, so it sits with the repair steps.
         CleanupKind.Defragmentation => CleanupGroupKey.SystemRepair,

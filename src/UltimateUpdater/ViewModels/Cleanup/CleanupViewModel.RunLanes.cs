@@ -34,6 +34,8 @@ public partial class CleanupViewModel
             or CleanupKind.DockerBuildCache => CleanupLane.File,
         CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions
             or CleanupKind.OldDotnetVersions or CleanupKind.RestorePoints => CleanupLane.Registry,
+        // Never run as a lane (the row is not ticked); the registry lane is only its place in the catalogue order.
+        CleanupKind.HibernationInfo => CleanupLane.Registry,
         CleanupKind.SystemRepair => CleanupLane.Repair,
         CleanupKind.DiskCleanup => CleanupLane.DiskCleanup,
         CleanupKind.Defragmentation => CleanupLane.Defrag,

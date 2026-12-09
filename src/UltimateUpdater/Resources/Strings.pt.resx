@@ -3941,4 +3941,25 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupOwnDriverBackups" xml:space="preserve">
     <value>Ultimate Updater: cópias antigas de controladores</value>
   </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>Ficheiro de hibernação</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>O Windows mantém este ficheiro para a hibernação e o arranque rápido. Não conta para o espaço encontrado.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Desativar a hibernação</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Ativar a hibernação</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>A hibernação está desativada.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>Desativar a hibernação? O ficheiro é removido e liberta {0}, mas a hibernação e o arranque rápido deixam de funcionar até serem ativados de novo.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Até ser ativada de novo, a hibernação e o arranque rápido não estão disponíveis.</value>
+  </data>
 </root>

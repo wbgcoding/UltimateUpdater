@@ -16,8 +16,9 @@ public partial class CleanupViewModelTests
         Assert.All(shown.Where(i => i.Target.RiskLevel == CleanupRiskLevel.Risky), i => Assert.False(i.IsSelected, i.Target.Id));
         Assert.All(shown.Where(i => i.Target.Kind == CleanupKind.Defragmentation), i => Assert.False(i.IsSelected, i.Target.Id));
         Assert.All(
-            shown.Where(i => i.Target.RiskLevel != CleanupRiskLevel.Risky && i.Target.Kind != CleanupKind.Defragmentation),
+            shown.Where(i => i.Target.RiskLevel != CleanupRiskLevel.Risky && i.Target.Kind is not (CleanupKind.Defragmentation or CleanupKind.HibernationInfo)),
             i => Assert.True(i.IsSelected, i.Target.Id));
+        Assert.All(shown.Where(i => i.Target.Kind == CleanupKind.HibernationInfo), i => Assert.False(i.IsSelected, i.Target.Id));
     }
 
     [Fact]

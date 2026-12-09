@@ -36,6 +36,8 @@ public partial class CleanupService(LoggingService logging)
                     CleanupKind.DockerBuildCache => ScanDockerBuildCache(cancellationToken),
                     CleanupKind.OldDotnetVersions => ScanOldDotnetVersions(cancellationToken),
                     CleanupKind.RestorePoints => ScanRestorePoints(),
+                    // Read by the window itself and kept out of every total: nothing is "found" here.
+                    CleanupKind.HibernationInfo => new CleanupScanResult(0, 0, 0),
                     // Only the parts that sit in a known folder are measured; the rest of Disk Cleanup reports
                     // nothing before it runs, and guessing a figure would be a lie.
                     CleanupKind.DiskCleanup => target.RunsPreviousInstallations

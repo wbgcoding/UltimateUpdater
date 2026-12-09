@@ -212,6 +212,7 @@ public sealed class ServiceControlProtocolTests
     [InlineData("uninstall-program")]
     [InlineData("uninstall-restore")]
     [InlineData("cleanup-custom-task")]
+    [InlineData("cleanup-hibernation")]
     [InlineData("something-new")]
     public void A_worker_started_by_the_service_refuses_every_other_kind(string kind)
     {

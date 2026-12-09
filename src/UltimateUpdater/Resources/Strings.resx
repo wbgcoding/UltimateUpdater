@@ -3941,4 +3941,25 @@ Continue with admin rights?</value>
   <data name="CleanupOwnDriverBackups" xml:space="preserve">
     <value>Ultimate Updater: old driver backups</value>
   </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>Hibernation file</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows keeps this file for hibernation and Fast Startup. It is not counted in the space found.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Turn off hibernation</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Turn on hibernation</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>Hibernation is off.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>Turn off hibernation? The file is removed and frees {0}, but hibernation and Fast Startup stop working until you turn it on again.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Until you turn it on again, hibernation and Fast Startup are not available.</value>
+  </data>
 </root>

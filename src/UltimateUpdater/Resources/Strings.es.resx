@@ -3941,4 +3941,25 @@ Esto no se puede deshacer.</value>
   <data name="CleanupOwnDriverBackups" xml:space="preserve">
     <value>Ultimate Updater: copias antiguas de controladores</value>
   </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>Archivo de hibernación</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows conserva este archivo para la hibernación y el inicio rápido. No se cuenta en el espacio encontrado.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Desactivar la hibernación</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Activar la hibernación</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>La hibernación está desactivada.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>¿Desactivar la hibernación? Se elimina el archivo y se liberan {0}, pero la hibernación y el inicio rápido dejan de funcionar hasta que la actives de nuevo.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Hasta que la actives de nuevo, la hibernación y el inicio rápido no están disponibles.</value>
+  </data>
 </root>

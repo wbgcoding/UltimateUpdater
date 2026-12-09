@@ -181,7 +181,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     public string SelectedRiskHint => CleanupItemViewModel.SelectedRiskHint(SelectedRiskLevel);
 
     private static bool IsEligibleForGroupToggle(CleanupItemViewModel item) =>
-        item.Target.Kind != CleanupKind.Defragmentation && item.Target.RiskLevel != CleanupRiskLevel.Risky;
+        item.Target.Kind is not (CleanupKind.Defragmentation or CleanupKind.HibernationInfo) && item.Target.RiskLevel != CleanupRiskLevel.Risky;
 
     /// <summary>Tri-state for the header checkbox, bound one-way; the toggle is <see cref="ToggleSelectionCommand"/>.</summary>
     public bool? IsSelected => SelectedCount switch

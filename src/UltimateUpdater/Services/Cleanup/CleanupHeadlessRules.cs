@@ -7,7 +7,7 @@ namespace UltimateUpdater.Services.Cleanup;
 /// </summary>
 public static class CleanupHeadlessRules
 {
-    /// <summary>False for a red area and for leftover installs, driver cleanup, old Python and .NET versions, older restore points and registry cleanup.</summary>
+    /// <summary>False for a red area and for leftover installs, driver cleanup, old Python and .NET versions, older restore points, registry cleanup and the hibernation switch.</summary>
     public static bool AllowsUnattended(CleanupTarget target)
     {
         ArgumentNullException.ThrowIfNull(target);
@@ -15,6 +15,7 @@ public static class CleanupHeadlessRules
         return target.RiskLevel != CleanupRiskLevel.Risky
             && target.Kind is not (CleanupKind.LeftoverInstalls or CleanupKind.DriverCleanup
                 or CleanupKind.OldPythonVersions or CleanupKind.OldDotnetVersions or CleanupKind.RestorePoints
-                or CleanupKind.RegistryCleanup);
+                or CleanupKind.RegistryCleanup
+                or CleanupKind.HibernationInfo);
     }
 }

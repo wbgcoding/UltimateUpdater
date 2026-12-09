@@ -312,7 +312,7 @@ public class CleanupSafetyTests
         // This fix's per-drive defragmentation targets are dynamic ids (one per fixed drive on THIS
         // machine), never in the fixed list above, so they are matched by kind instead: a multi-hour
         // optimisation earns no default trust either, same reasoning as the registry writers above.
-        bool IsOffByDefault(CleanupTarget t) => offByDefault.Contains(t.Id) || t.Kind is CleanupKind.Defragmentation or CleanupKind.BrowserData;
+        bool IsOffByDefault(CleanupTarget t) => offByDefault.Contains(t.Id) || t.Kind is CleanupKind.Defragmentation or CleanupKind.BrowserData or CleanupKind.HibernationInfo;
 
         Assert.All(targets.Where(IsOffByDefault), t => Assert.False(t.DefaultEnabled));
         Assert.All(targets.Where(t => !IsOffByDefault(t)), t => Assert.True(t.DefaultEnabled));
@@ -785,6 +785,27 @@ public class CleanupAdversarialAuditTests : IDisposable
     {
         var targets = CleanupCatalog.Build();
         Assert.Contains(targets, t => t.NeedsElevation && t.Directories.Count > 0);
+    }
+
+    /// <summary>
+    /// The hibernation switch is the one cleanup job whose payload is not a target list: it is a bare boolean and the
+    /// worker maps it to a fixed powercfg command line. The row itself names no folder, file or command, so nothing the
+    /// scan or the pipe carries can turn into a path or an argument.
+    /// </summary>
+    [Fact]
+    public void The_hibernation_kind_takes_no_path_or_argument_from_the_pipe()
+    {
+        var target = CleanupCatalog.Build().Single(t => t.Kind == CleanupKind.HibernationInfo);
+        Assert.Empty(target.Directories);
+        Assert.Empty(target.Files);
+        Assert.Empty(target.CleanCommands);
+
+        // A text, a path or an object in the payload is refused; only a JSON true or false picks one of two fixed lists.
+        foreach (var hostile in new[] { "\"C:/Windows/System32/calc.exe\"", "\"off & calc\"", "{\"args\":\"/hibernate off\"}", "[\"/hibernate\",\"off\"]" })
+            Assert.Null(HibernationWorker.ArgumentsFor(System.Text.Json.JsonDocument.Parse(hostile).RootElement));
+
+        Assert.True(ElevatedWorker.IsRecognizedKind(HibernationWorker.JobKind));
+        Assert.False(ElevatedWorker.IsExclusiveJob(new ElevatedJob { Id = "1", Kind = HibernationWorker.JobKind, Exclusive = true }));
     }
 
     // ---- 49.3: the empty-directory pass is a snapshot, not a live view ----

@@ -3941,4 +3941,25 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupOwnDriverBackups" xml:space="preserve">
     <value>Ultimate Updater：旧驱动程序备份</value>
   </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>休眠文件</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows 将此文件用于休眠和快速启动。它不计入找到的空间。</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>关闭休眠</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>开启休眠</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>休眠已关闭。</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>要关闭休眠吗？文件将被删除并释放 {0}，但在你重新开启之前，休眠和快速启动将无法使用。</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>在你重新开启之前，休眠和快速启动不可用。</value>
+  </data>
 </root>

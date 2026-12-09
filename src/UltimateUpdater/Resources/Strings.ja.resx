@@ -3941,4 +3941,25 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupOwnDriverBackups" xml:space="preserve">
     <value>Ultimate Updater: 古いドライバーバックアップ</value>
   </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>休止状態ファイル</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows は休止状態と高速スタートアップのためにこのファイルを保持しています。見つかった容量には含まれません。</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>休止状態をオフにする</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>休止状態をオンにする</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>休止状態はオフです。</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>休止状態をオフにしますか？ファイルが削除されて {0} が空きますが、再びオンにするまで休止状態と高速スタートアップは使えません。</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>再びオンにするまで、休止状態と高速スタートアップは使えません。</value>
+  </data>
 </root>
