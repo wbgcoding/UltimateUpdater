@@ -13,7 +13,10 @@ namespace UltimateUpdater.Services.BackgroundService;
 internal static class ViaServiceGate
 {
     /// <summary>True when the job may run; <paramref name="reason"/> names what was refused otherwise (for the log).</summary>
-    internal static bool Allows(string kind, JsonElement payload, ServiceAdminScope scope, out string reason)
+    /// <param name="eligibleRows">Test seam: the admin rows that may run unattended; the catalogue's by default.</param>
+    internal static bool Allows(
+        string kind, JsonElement payload, ServiceAdminScope scope, out string reason,
+        Func<IReadOnlySet<string>>? eligibleRows = null)
     {
         reason = string.Empty;
         switch (kind)
@@ -26,7 +29,7 @@ internal static class ViaServiceGate
                 return false;
 
             case "cleanup" or "cleanup-repair" or "cleanup-diskcleanup" or "cleanup-defrag" or "cleanup-registry":
-                return AllowsCleanup(payload, scope, out reason);
+                return AllowsCleanup(payload, scope, eligibleRows ?? DefaultEligibleRows, out reason);
 
             default:
                 reason = "this kind of job is not allowed";
@@ -34,7 +37,13 @@ internal static class ViaServiceGate
         }
     }
 
-    private static bool AllowsCleanup(JsonElement payload, ServiceAdminScope scope, out string reason)
+    private static IReadOnlySet<string>? cachedEligibleRows;
+
+    /// <summary>Read once per worker: the catalogue's admin rows do not change while it runs.</summary>
+    private static IReadOnlySet<string> DefaultEligibleRows() => cachedEligibleRows ??= ServiceConfigStore.DefaultAdminRows();
+
+    private static bool AllowsCleanup(
+        JsonElement payload, ServiceAdminScope scope, Func<IReadOnlySet<string>> eligibleRows, out string reason)
     {
         reason = "the cleanup command is not allowed";
         if (payload.ValueKind != JsonValueKind.Object
@@ -50,7 +59,10 @@ internal static class ViaServiceGate
             return false;
         }
 
-        var allowed = scope.CleanupRowIds.ToHashSet(StringComparer.Ordinal);
+        // The config is only a request: a row that may not run unattended (the older restore points, red rows) is
+        // refused here even if a hand-edited or older config lists it.
+        var eligible = eligibleRows();
+        var allowed = scope.CleanupRowIds.Where(eligible.Contains).ToHashSet(StringComparer.Ordinal);
         foreach (var id in ids.EnumerateArray())
         {
             if (id.ValueKind != JsonValueKind.String || id.GetString() is not { } text || !allowed.Contains(text))

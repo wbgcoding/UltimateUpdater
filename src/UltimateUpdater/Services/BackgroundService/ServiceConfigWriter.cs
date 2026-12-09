@@ -157,7 +157,7 @@ internal sealed class ServiceConfigWriter(
         var automation = settings.Current.Automation;
         var catalog = CleanupCatalog.Build();
         var profiles = new CleanupProfileStore(settings, logging);
-        var adminRows = catalog.Where(target => target.NeedsElevation).Select(target => target.Id).ToHashSet(StringComparer.Ordinal);
+        var adminRows = CleanupHeadlessRules.UnattendedAdminRowIds(catalog);
         return ServiceConfigBuilder.Build(
             automation, settings.Current.StartupManager.Pins.Count > 0,
             profileId => profiles.ResolveSelection(profileId, catalog), adminRows,

@@ -18,4 +18,17 @@ public static class CleanupHeadlessRules
                 or CleanupKind.RegistryCleanup
                 or CleanupKind.HibernationInfo);
     }
+
+    /// <summary>
+    /// The ids of the catalogue rows that need administrator rights AND may run unattended: the only rows the
+    /// background service may be configured with or run for a worker it started (no consent prompt stands in front
+    /// of that worker, so a row that needs a person to look at it, such as the older restore points, is never one).
+    /// </summary>
+    public static IReadOnlySet<string> UnattendedAdminRowIds(IEnumerable<CleanupTarget> catalog)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+
+        return catalog.Where(target => target.NeedsElevation && AllowsUnattended(target))
+            .Select(target => target.Id).ToHashSet(StringComparer.Ordinal);
+    }
 }

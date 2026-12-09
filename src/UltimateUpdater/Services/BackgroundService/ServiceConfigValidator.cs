@@ -57,7 +57,7 @@ internal static partial class ServiceConfigValidator
         config.Jobs.Count == 0 && !config.AdminScope.Updates && config.AdminScope.ExcludedKeys.Count == 0
         && config.AdminScope.CleanupRowIds.Count == 0 && config.AdminScope.CustomTasks.Count == 0;
 
-    /// <param name="adminRowIds">The cleanup catalogue rows that need administrator rights, read only when the config lists any.</param>
+    /// <param name="adminRowIds">The cleanup catalogue rows that need administrator rights and may run unattended, read only when the config lists any.</param>
     internal static bool TryValidate(ServiceConfig config, Func<IReadOnlySet<string>> adminRowIds, out string? error)
     {
         error = null;
@@ -100,7 +100,7 @@ internal static partial class ServiceConfigValidator
         {
             var admin = adminRowIds();
             if (scope.CleanupRowIds.Any(id => id is null || !admin.Contains(id)) || scope.CleanupRowIds.Distinct().Count() != scope.CleanupRowIds.Count)
-                return Fail("a cleanup row is not an admin row of the catalogue", out error);
+                return Fail("a cleanup row is not an unattended admin row of the catalogue", out error);
         }
 
         var tasks = new HashSet<string>(StringComparer.Ordinal);
