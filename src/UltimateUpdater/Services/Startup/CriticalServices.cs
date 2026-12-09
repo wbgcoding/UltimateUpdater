@@ -4,6 +4,10 @@ namespace UltimateUpdater.Services.Startup;
 
 internal static class CriticalServices
 {
+    /// <summary>Names that are protected but missing on some builds (removed or not shipped), so a clean-Windows registry check skips them.</summary>
+    internal static IReadOnlySet<string> OptionalNames { get; } = new[] { "SgrmBroker", "MDCoreSvc", "Sense" }
+        .ToFrozenSet(StringComparer.OrdinalIgnoreCase);
+
     internal static IReadOnlySet<string> Names { get; } = new[]
     {
         "RpcSs", "RpcEptMapper", "DcomLaunch", "LSM", "Winmgmt", "EventLog", "BFE", "mpssvc",
@@ -15,5 +19,7 @@ internal static class CriticalServices
         "VaultSvc", "AppXSvc", "ClipSVC", "camsvc", "TokenBroker", "WlanSvc", "Netman", "netprofm", "iphlpsvc",
         "FontCache", "sppsvc", "LicenseManager", "WpnService", "CDPSvc", "DispBrokerDesktopSvc", "DeviceInstall",
         "DsmSvc", "StorSvc", "Appinfo", "seclogon",
+        // Security services: switching one off weakens the PC without any visible symptom.
+        "wscsvc", "Sense", "SgrmBroker", "MDCoreSvc",
     }.ToFrozenSet(StringComparer.OrdinalIgnoreCase);
 }

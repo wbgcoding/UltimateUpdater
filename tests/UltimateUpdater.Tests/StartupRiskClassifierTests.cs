@@ -198,6 +198,20 @@ public class StartupRiskClassifierTests
     };
 }
 
+public class CriticalServicesTests
+{
+    [Theory]
+    [InlineData("wscsvc")]
+    [InlineData("Sense")]
+    [InlineData("SgrmBroker")]
+    [InlineData("MDCoreSvc")]
+    [InlineData("windefend")]
+    public void The_security_services_are_protected_whatever_the_spelling(string name)
+    {
+        Assert.Contains(name, CriticalServices.Names);
+    }
+}
+
 [Trait("Layer", "Integration")]
 public class CriticalServicesWindowsTests
 {
@@ -211,7 +225,7 @@ public class CriticalServicesWindowsTests
         using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
         using var services = machine.OpenSubKey(@"SYSTEM\CurrentControlSet\Services", writable: false);
         Assert.NotNull(services);
-        var missing = CriticalServices.Names.Except(services!.GetSubKeyNames(), StringComparer.OrdinalIgnoreCase)
+        var missing = CriticalServices.Names.Except(CriticalServices.OptionalNames).Except(services!.GetSubKeyNames(), StringComparer.OrdinalIgnoreCase)
             .Order(StringComparer.OrdinalIgnoreCase);
 
         Assert.Empty(missing);
