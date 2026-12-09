@@ -3950,6 +3950,15 @@ Continuer avec les droits administrateur ?</value>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 modification de démarrage automatique</value>
   </data>
+  <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
+    <value>La modification nécessite des droits d'administrateur et a été annulée.</value>
+  </data>
+  <data name="AutostartChangeFailed" xml:space="preserve">
+    <value>La modification n'a pas pu être appliquée.</value>
+  </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Déplacé vers la corbeille du compte administrateur {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Me le rappeler dans 1 heure</value>
   </data>

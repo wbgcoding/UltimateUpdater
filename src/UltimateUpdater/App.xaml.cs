@@ -40,6 +40,9 @@ public partial class App : Application
 
     internal bool IsExiting => _isExiting;
 
+    /// <summary>The startup impact figures (cache, service and worker routes) for the Startup window.</summary>
+    internal Services.Startup.StartupImpactCoordinator? StartupImpact { get; private set; }
+
     /// <summary>Set once the UI is up, so a real exit can ask before it ends installs or a cleanup run.</summary>
     private MainViewModel? _mainViewModel;
 
@@ -370,6 +373,17 @@ public partial class App : Application
         // One administrator prompt for the whole session: the first admin job starts the helper, everything
         // after it (installs, removals, cleanup) goes to that same process.
         _elevated = new ElevatedHost(logging);
+        // A session that is up for something else reads the startup measurement along, once per boot and without a prompt.
+        var startupImpact = new Services.Startup.StartupImpactCoordinator(
+            new Services.Startup.StartupImpactStore(Services.Startup.StartupImpactStore.DefaultPath, logging), logging,
+            () => DateTimeOffset.UtcNow, () => DateTimeOffset.UtcNow - TimeSpan.FromMilliseconds(Environment.TickCount64));
+        StartupImpact = startupImpact;
+        if (!isMockSession)
+        {
+            var impactHost = new Services.Startup.ElevatedStartupImpactHost(_elevated);
+            _elevated.BecameIdle += () => _ = Background.Run(
+                startupImpact.PiggybackAsync(impactHost, CancellationToken.None), logging, "startup impact read");
+        }
         var installQueue = new InstallQueue(sources, settings, history, logging, _elevated, isMockSession);
 
         // Removes the .old image a previous portable self-update left behind, for a start that did not come
@@ -433,7 +447,7 @@ public partial class App : Application
         // lets the machine settle first: the first check waits for the startup delay.
         _scheduler = new AutomationScheduler(
             settings, logging, new AutomationStateStore(logging),
-            () => AutomationJobs(settings, mainViewModel),
+            () => AutomationJobs(settings, mainViewModel, logging),
             notifications, isOnline: NetworkAvailability.IsOnline);
         if (StartedInBackground)
             StartBackgroundRun(mainWindow, mainViewModel, notifications, settings, logging);
@@ -441,6 +455,8 @@ public partial class App : Application
             _scheduler.Start(StartedInTray ? TimeSpan.FromMinutes(settings.Current.Automation.StartupDelayMinutes) : null);
 
         StartBackgroundTaskSync(settings, logging, mainViewModel);
+
+        StartStartupGuard(settings, logging);
 
         StartInstallerSignals(mainWindow, mainViewModel);
 
@@ -493,7 +509,7 @@ public partial class App : Application
     /// The jobs the scheduler runs. Read at every tick, so a changed setting applies without a restart: the update scan
     /// always, the automatic update run only while the user has switched it on, one cleanup job per enabled plan and one per enabled own-task timer.
     /// </summary>
-    private static List<IAutomationJob> AutomationJobs(SettingsService settings, MainViewModel mainViewModel)
+    private static List<IAutomationJob> AutomationJobs(SettingsService settings, MainViewModel mainViewModel, LoggingService logging)
     {
         var automation = settings.Current.Automation;
         var jobs = new List<IAutomationJob>
@@ -506,6 +522,10 @@ public partial class App : Application
 
         jobs.AddRange(mainViewModel.CleanupPlanJobs());
         jobs.AddRange(mainViewModel.CustomTaskTimerJobs());
+
+        if (StartupGuardJob(settings, logging) is { } guardJob)
+            jobs.Add(guardJob);
+
         return jobs;
     }
 

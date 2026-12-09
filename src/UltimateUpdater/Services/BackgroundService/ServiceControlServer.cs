@@ -4,7 +4,9 @@ using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Text;
+using UltimateUpdater.Models;
 using UltimateUpdater.Services.Processes;
+using UltimateUpdater.Services.Startup;
 
 namespace UltimateUpdater.Services.BackgroundService;
 
@@ -27,10 +29,12 @@ internal sealed class ServiceControlServer : IDisposable
         Func<string, ServiceConfig?> ConfigOf,
         Func<int, uint?> SessionOf,
         Func<uint, string, bool> SessionBelongsTo,
-        Func<uint, string, string, int, LaunchResult> StartWorker)
+        Func<uint, string, string, int, LaunchResult> StartWorker,
+        Func<string, StartupImpactSnapshot?>? ImpactOf = null)
     {
         internal static Hooks For(string image, ServiceConfigStore store, SessionLauncher launcher) => new(
-            image, ProcessImage.TryGetPath, store.LoadOneReadOnly, SessionOfProcess, launcher.SessionBelongsTo, launcher.StartWorker);
+            image, ProcessImage.TryGetPath, store.LoadOneReadOnly, SessionOfProcess, launcher.SessionBelongsTo, launcher.StartWorker,
+            StartupImpactReader.ReadFor);
 
         private static uint? SessionOfProcess(int pid) =>
             pid > 0 && ServicePipeNative.ProcessIdToSessionId((uint)pid, out var session) ? session : null;
@@ -214,7 +218,8 @@ internal sealed class ServiceControlServer : IDisposable
                 }
 
                 var caller = new ServiceControlProtocol.Caller(
-                    config, pid, (pipeName, clientPid) => Started(StartLimited(session, sid, pipeName, clientPid), pid));
+                    config, pid, (pipeName, clientPid) => Started(StartLimited(session, sid, pipeName, clientPid), pid),
+                    sid, _hooks.ImpactOf);
                 var answer = ServiceControlProtocol.Respond(line, caller);
                 if (answer is null)
                 {

@@ -274,6 +274,12 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// </summary>
     public event Action? StateChanged;
 
+    /// <summary>
+    /// Raised when a job ended and no other job is in flight in a running session: the moment something read-only can
+    /// ride along without getting in the way of the session's own work.
+    /// </summary>
+    internal event Action? BecameIdle;
+
     private void SetRunning(bool value)
     {
         if (IsRunning == value)
@@ -674,6 +680,8 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         finally
         {
             _inFlight.TryRemove(id, out _);
+            if (_inFlight.IsEmpty && IsRunning)
+                RaisePromptEvent(() => BecameIdle?.Invoke());
         }
     }
 

@@ -3950,6 +3950,15 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 zmiana autostartu</value>
   </data>
+  <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
+    <value>Zmiana wymaga uprawnień administratora i została anulowana.</value>
+  </data>
+  <data name="AutostartChangeFailed" xml:space="preserve">
+    <value>Nie udało się zastosować zmiany.</value>
+  </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Przeniesiono do kosza konta administratora {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Przypomnij za godzinę</value>
   </data>
