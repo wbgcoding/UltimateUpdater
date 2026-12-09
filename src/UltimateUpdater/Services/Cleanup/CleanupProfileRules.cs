@@ -39,7 +39,7 @@ public static class CleanupProfileRules
         {
             var selection = userProfile.Selection ?? [];
             return catalog
-                .Where(t => selection.TryGetValue(t.Id, out var ticked) && ticked)
+                .Where(t => t.Kind != CleanupKind.HibernationInfo && selection.TryGetValue(t.Id, out var ticked) && ticked)
                 .Select(t => t.Id)
                 .ToHashSet(StringComparer.Ordinal);
         }

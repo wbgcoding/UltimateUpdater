@@ -15,7 +15,7 @@ internal static class ServiceConfigBuilder
     /// </summary>
     /// <param name="startupGuard">The startup guard job (a pinned autostart entry exists).</param>
     /// <param name="selectionOf">The ticked row ids of a cleanup profile.</param>
-    /// <param name="adminRowIds">The cleanup rows that need administrator rights.</param>
+    /// <param name="adminRowIds">The cleanup rows that need administrator rights and may run unattended (<c>CleanupHeadlessRules.UnattendedAdminRowIds</c>); a ticked row outside this set never enters the config.</param>
     /// <param name="ignoredKeys">The package keys the user ignored or snoozed; the ones of admin sources travel in the scope.</param>
     internal static ServiceConfig Build(
         AutomationSettings automation, bool startupGuard,

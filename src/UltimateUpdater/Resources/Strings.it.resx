@@ -4025,4 +4025,151 @@ Continuare con privilegi di amministratore?</value>
   <data name="IgnoreRemove" xml:space="preserve">
     <value>Rimuovi</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: cronologia</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: cookie</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: schede e sessioni aperte</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: dati dei moduli</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Copie salvate di pagine web e immagini. Le pagine si caricano un po' più lentamente la prima volta dopo.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>L'elenco delle pagine visitate. Segnalibri e password restano.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Piccoli file salvati dai siti web, inclusi i tuoi accessi. Segnalibri e password salvate restano.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Le schede che il browser riapre e lo stato delle sessioni aperte.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Testo che il browser suggerisce quando compili i moduli. Le password salvate restano.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Le pagine si caricano un po' più lentamente la prima volta dopo.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Verrai disconnesso dai siti web e dovrai accedere di nuovo; alcuni siti dimenticano anche le tue impostazioni.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Le schede aperte non vengono ripristinate e alcuni accessi terminano.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>I suggerimenti della barra degli indirizzi basati sulla cronologia scompaiono.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Il browser non suggerisce più i dati dei moduli precedenti.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Cookie o sessioni sono selezionati: verrai disconnesso dai siti web.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} è aperto. Chiudilo e controlla di nuovo per pulire questo.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Cache dei launcher di giochi</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Cache di shader e web di Steam, Epic, Battle.net ed EA. I giochi e i salvataggi non vengono mai toccati.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Il primo avvio di un gioco può avere brevi scatti mentre gli shader vengono ricreati.</value>
+  </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Altre cache per sviluppatori</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Download di Gradle e Maven e cache dei pacchetti di conda. conda si pulisce con il proprio comando.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>La prossima build scarica di nuovo le sue librerie, cosa che richiede tempo e una connessione a internet.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Cache di build di Docker</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>La cache di build di Docker. Immagini, container e volumi non vengono mai toccati. Docker si pulisce con il proprio comando.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>La prossima build di un'immagine esegue di nuovo i suoi passaggi invece di riusare la cache, e richiede più tempo.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker non è in esecuzione, quindi la sua cache di build non può essere misurata.</value>
+  </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Versioni precedenti di .NET</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>SDK e runtime sostituiti da una patch più recente della stessa serie. Il più recente di ogni serie resta sempre installato.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Un progetto vincolato esattamente a questa versione dell'SDK deve reinstallarla.</value>
+  </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Punti di ripristino meno recenti</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Mantiene solo il punto di ripristino più recente e rimuove quelli precedenti. Mostra approssimativamente quanto spazio occupano.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>Dopo potrai tornare solo al punto di ripristino più recente.</value>
+  </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Vecchi registri, file di arresto anomalo e cache delle icone di questa app. Anche i vecchi backup sono elencati, ma restano deselezionati.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>La cache delle icone viene ricreata quando serve; i vecchi registri e i file di arresto anomalo vanno persi per sempre.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Senza il backup non è possibile annullare quella precedente pulizia del registro o dei driver.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: vecchi registri</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: file di arresto anomalo</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: cache delle icone</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: vecchi backup del registro</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: vecchi backup dei driver</value>
+  </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>File di ibernazione</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows conserva questo file per l'ibernazione e l'avvio rapido. Non viene incluso nello spazio trovato.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Disattiva l'ibernazione</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Attiva l'ibernazione</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>L'ibernazione è disattivata.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>Disattivare l'ibernazione? Il file viene rimosso e libera {0}, ma l'ibernazione e l'avvio rapido non funzionano finché non la riattivi.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Finché non la riattivi, ibernazione e avvio rapido non sono disponibili.</value>
+  </data>
 </root>

@@ -4025,4 +4025,151 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="IgnoreRemove" xml:space="preserve">
     <value>削除</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>ブラウザー</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: キャッシュ</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: 履歴</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: Cookie</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: 開いているタブとセッション</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: フォームの入力履歴</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>保存されたWebページと画像のコピーです。この後の初回は、ページの表示が少し遅くなります。</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>閲覧したページの一覧です。ブックマークとパスワードは残ります。</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Webサイトが保存する小さなファイルで、ログイン状態も含まれます。ブックマークと保存済みパスワードは残ります。</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>ブラウザーが再び開くタブと、開いているセッションの状態です。</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>フォーム入力時にブラウザーが候補として表示する文字列です。保存済みパスワードは残ります。</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>この後の初回は、ページの表示が少し遅くなります。</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Webサイトからログアウトされるので、再度ログインが必要です。サイトによっては設定も忘れられます。</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>開いているタブは復元されず、一部のログインも終了します。</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>アドレスバーに表示される履歴からの候補がなくなります。</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>ブラウザーが以前のフォーム入力を候補として表示しなくなります。</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>CookieまたはセッションがオンなのでWebサイトからログアウトされます。</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} が開いています。閉じてから再確認すると、これを削除できます。</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>ゲームランチャーのキャッシュ</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Steam、Epic、Battle.net、EA のシェーダーキャッシュと Web キャッシュです。ゲームとセーブデータには触れません。</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>シェーダーの再作成中、ゲームの初回起動で一時的にカクつくことがあります。</value>
+  </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>その他の開発者向けキャッシュ</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Gradle と Maven のダウンロード、および conda のパッケージキャッシュです。conda は独自のコマンドで整理されます。</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>次回のビルドではライブラリを再ダウンロードするため、時間がかかりインターネット接続が必要です。</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Docker のビルドキャッシュ</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Docker のビルドキャッシュです。イメージ、コンテナー、ボリュームには触れません。Docker は独自のコマンドで整理されます。</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>次回のイメージビルドではキャッシュを再利用せず各手順をやり直すため、時間がかかります。</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker が実行されていないため、ビルドキャッシュのサイズを測定できません。</value>
+  </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>古い .NET バージョン</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>同じシリーズの新しいパッチに置き換えられた SDK とランタイムです。各シリーズの最新版は常に残ります。</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>この SDK バージョンを厳密に指定しているプロジェクトでは、再インストールが必要になります。</value>
+  </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>古い復元ポイント</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>最新の復元ポイントだけを残し、古いものを削除します。使用している容量のおおよその値を表示します。</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>その後は、最新の復元ポイントにしか戻せなくなります。</value>
+  </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>このアプリの古いログ、クラッシュファイル、アイコンキャッシュです。古いバックアップも表示されますが、チェックは入りません。</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>アイコンキャッシュは必要に応じて作り直されます。古いログとクラッシュファイルは完全に失われます。</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>バックアップがないと、以前のレジストリまたはドライバーのクリーンアップを元に戻せません。</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: 古いログ</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: クラッシュファイル</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: アイコンキャッシュ</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: 古いレジストリバックアップ</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: 古いドライバーバックアップ</value>
+  </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>休止状態ファイル</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows は休止状態と高速スタートアップのためにこのファイルを保持しています。見つかった容量には含まれません。</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>休止状態をオフにする</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>休止状態をオンにする</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>休止状態はオフです。</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>休止状態をオフにしますか？ファイルが削除されて {0} が空きますが、再びオンにするまで休止状態と高速スタートアップは使えません。</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>再びオンにするまで、休止状態と高速スタートアップは使えません。</value>
+  </data>
 </root>

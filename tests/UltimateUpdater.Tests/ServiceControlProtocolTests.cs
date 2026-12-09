@@ -212,6 +212,7 @@ public sealed class ServiceControlProtocolTests
     [InlineData("uninstall-program")]
     [InlineData("uninstall-restore")]
     [InlineData("cleanup-custom-task")]
+    [InlineData("cleanup-hibernation")]
     [InlineData("something-new")]
     public void A_worker_started_by_the_service_refuses_every_other_kind(string kind)
     {
@@ -241,6 +242,6 @@ public sealed class ServiceControlProtocolTests
     public void A_worker_started_by_the_service_cleans_only_rows_inside_its_scope(string payload, bool allowed)
     {
         foreach (var kind in new[] { "cleanup", "cleanup-repair", "cleanup-diskcleanup", "cleanup-defrag", "cleanup-registry" })
-            Assert.Equal(allowed, ViaServiceGate.Allows(kind, Payload(payload), Scope(false, "a", "b"), out _));
+            Assert.Equal(allowed, ViaServiceGate.Allows(kind, Payload(payload), Scope(false, "a", "b"), out _, () => new HashSet<string> { "a", "b" }));
     }
 }

@@ -4025,4 +4025,151 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="IgnoreRemove" xml:space="preserve">
     <value>Kaldır</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Tarayıcı</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: önbellek</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: geçmiş</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: çerezler</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: açık sekmeler ve oturumlar</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: form girdileri</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Web sayfalarının ve resimlerin saklanan kopyaları. Sayfalar sonrasında ilk seferde biraz daha yavaş yüklenir.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>Ziyaret edilen sayfaların listesi. Yer imleri ve parolalar kalır.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Web sitelerinin sakladığı küçük dosyalar, oturum açmalarınız dahil. Yer imleri ve kayıtlı parolalar kalır.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Tarayıcının yeniden açtığı sekmeler ve açık oturumların durumu.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Formları doldururken tarayıcının önerdiği metinler. Kayıtlı parolalar kalır.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Sayfalar sonrasında ilk seferde biraz daha yavaş yüklenir.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Web sitelerinden çıkış yapılır ve yeniden oturum açmanız gerekir, bazı siteler ayarlarınızı da unutur.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Açık sekmeler geri yüklenmez ve bazı oturumlar sona erer.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>Adres çubuğundaki geçmişe dayalı öneriler kaybolur.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Tarayıcı önceki form girdilerini artık önermez.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Çerezler veya oturumlar işaretli: web sitelerinden çıkış yapılacak.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} açık. Bunu temizlemek için kapatın ve yeniden denetleyin.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Oyun başlatıcı önbellekleri</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Steam, Epic, Battle.net ve EA'nın gölgelendirici ve web önbellekleri. Oyunlara ve kayıtlara hiç dokunulmaz.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Gölgelendiriciler yeniden oluşturulurken bir oyunun ilk açılışı kısa süre takılabilir.</value>
+  </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Diğer geliştirici önbellekleri</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Gradle ve Maven indirmeleri ile conda paket önbelleği. conda kendi komutuyla temizlenir.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>Sonraki derleme kütüphanelerini yeniden indirir; bu zaman alır ve internet gerektirir.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Docker derleme önbelleği</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Docker'ın derleme önbelleği. İmajlara, kapsayıcılara ve birimlere hiç dokunulmaz. Docker kendi komutuyla temizlenir.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>Sonraki imaj derlemesi önbelleği yeniden kullanmak yerine adımlarını yeniden çalıştırır; bu daha uzun sürer.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker çalışmıyor, bu yüzden derleme önbelleği ölçülemiyor.</value>
+  </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Eski .NET sürümleri</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>Aynı serinin daha yeni bir yaması tarafından değiştirilen SDK'lar ve çalışma zamanları. Her serinin en yenisi her zaman kalır.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Tam olarak bu SDK sürümüne sabitlenmiş bir proje, onun yeniden yüklenmesini gerektirir.</value>
+  </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Eski geri yükleme noktaları</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Yalnızca en yeni geri yükleme noktasını tutar, eskilerini kaldırır. Ne kadar yer kapladıklarını yaklaşık olarak gösterir.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>Bundan sonra yalnızca en yeni geri yükleme noktasına dönebilirsin.</value>
+  </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Bu uygulamanın eski günlükleri, çökme dosyaları ve simge önbelleği. Eski yedekler de burada listelenir ama işaretsiz kalır.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>Simge önbelleği gerektiğinde yeniden oluşturulur; eski günlükler ve çökme dosyaları kalıcı olarak silinir.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Yedek olmadan önceki kayıt defteri veya sürücü temizliğini geri alamazsınız.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: eski günlükler</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: çökme dosyaları</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: simge önbelleği</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: eski kayıt defteri yedekleri</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: eski sürücü yedekleri</value>
+  </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>Hazırda bekletme dosyası</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows bu dosyayı hazırda bekletme ve hızlı başlatma için tutar. Bulunan alana dahil edilmez.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Hazırda bekletmeyi kapat</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Hazırda bekletmeyi aç</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>Hazırda bekletme kapalı.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>Hazırda bekletme kapatılsın mı? Dosya silinir ve {0} yer açar, ancak sen tekrar açana kadar hazırda bekletme ve hızlı başlatma çalışmaz.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Tekrar açana kadar hazırda bekletme ve hızlı başlatma kullanılamaz.</value>
+  </data>
 </root>

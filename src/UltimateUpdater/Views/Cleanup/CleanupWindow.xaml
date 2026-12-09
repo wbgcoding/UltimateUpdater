@@ -835,6 +835,18 @@
                                                FontSize="11" TextWrapping="Wrap"
                                                Visibility="{Binding ShowsNoSpaceHint, Converter={StaticResource BoolToVisibility}}"
                                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+
+                                    <!-- The browser section says, with a caution dot, that ticked cookies or
+                                         sessions log the user out of websites. -->
+                                    <StackPanel x:Name="BrowserWarning" Orientation="Horizontal" Margin="28,4,0,0"
+                                                Visibility="{Binding ShowsBrowserWarning, Converter={StaticResource BoolToVisibility}}">
+                                        <Border Width="8" Height="8" CornerRadius="4" Margin="0,3,8,0"
+                                                VerticalAlignment="Top"
+                                                Background="{DynamicResource SystemFillColorCautionBrush}"/>
+                                        <TextBlock x:Name="BrowserWarningText" Text="{Binding BrowserWarningText}"
+                                                   FontSize="11" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                    </StackPanel>
                                     </StackPanel>
                                 </Expander.Header>
 

@@ -287,9 +287,9 @@ public partial class CleanupViewModel
     }
 
     /// <summary>
-    /// Ticks every shown row that is not red, and unticks the others. Drive optimisation is never part of a select-all
-    /// (like the group header's checkbox), and a row
-    /// behind "show all areas" is not on screen, so it is not ticked either.
+    /// Ticks every shown row that is not red, and unticks the others. Drive optimisation, the older restore points and
+    /// a browser's cookies, history, sessions and form data are never part of a select-all (like the group header's
+    /// checkbox), and a row behind "show all areas" is not on screen, so it is not ticked either.
     /// </summary>
     [RelayCommand]
     private void SelectAllExceptRisky()
@@ -297,8 +297,7 @@ public partial class CleanupViewModel
         foreach (var item in Items)
         {
             item.IsSelected = (item.Target.DefaultVisible || ShowAllCategories)
-                              && item.Target.RiskLevel != CleanupRiskLevel.Risky
-                              && item.Target.Kind != CleanupKind.Defragmentation;
+                              && CleanupHeadlessRules.AllowsBulkSelection(item.Target);
         }
 
         RefreshTotals();
@@ -326,7 +325,7 @@ public partial class CleanupViewModel
     {
         CleanupGroupKey[] confirmationOrder =
         [
-            CleanupGroupKey.RecycleBin, CleanupGroupKey.Registry, CleanupGroupKey.Drivers,
+            CleanupGroupKey.RecycleBin, CleanupGroupKey.Browser, CleanupGroupKey.Registry, CleanupGroupKey.Drivers,
             CleanupGroupKey.ProgramsAndLeftovers,
             CleanupGroupKey.TempFiles, CleanupGroupKey.Caches,
             CleanupGroupKey.WindowsMaintenance, CleanupGroupKey.SystemRepair,

@@ -4025,4 +4025,151 @@ Continuer avec les droits administrateur ?</value>
   <data name="IgnoreRemove" xml:space="preserve">
     <value>Retirer</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Navigateur</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0} : cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0} : historique</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0} : cookies</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0} : onglets et sessions ouverts</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0} : saisies de formulaires</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Copies enregistrées de pages web et d'images. Les pages se chargent un peu plus lentement la première fois ensuite.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>La liste des pages visitées. Les favoris et les mots de passe restent.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Petits fichiers enregistrés par les sites web, y compris vos connexions. Les favoris et les mots de passe enregistrés restent.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Les onglets que le navigateur rouvre et l'état des sessions ouvertes.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Texte que le navigateur propose lorsque vous remplissez des formulaires. Les mots de passe enregistrés restent.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Les pages se chargent un peu plus lentement la première fois ensuite.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Vous serez déconnecté des sites web et devrez vous reconnecter, certains sites oublient aussi vos réglages.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Les onglets ouverts ne sont pas restaurés et certaines connexions prennent fin.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>Les suggestions de la barre d'adresse issues de votre historique disparaissent.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Le navigateur ne propose plus les saisies de formulaires précédentes.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Des cookies ou des sessions sont cochés : vous serez déconnecté des sites web.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} est ouvert. Fermez-le et vérifiez à nouveau pour nettoyer ceci.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Caches des lanceurs de jeux</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Caches de shaders et web de Steam, Epic, Battle.net et EA. Les jeux et les sauvegardes ne sont jamais touchés.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Le premier lancement d'un jeu peut saccader brièvement pendant la reconstruction des shaders.</value>
+  </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Autres caches de développement</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Téléchargements de Gradle et Maven et cache de paquets de conda. conda se nettoie avec sa propre commande.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>La prochaine compilation télécharge de nouveau ses bibliothèques, ce qui prend du temps et nécessite Internet.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Cache de build Docker</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Le cache de build de Docker. Les images, conteneurs et volumes ne sont jamais touchés. Docker se nettoie avec sa propre commande.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>La prochaine construction d'image réexécute ses étapes au lieu de réutiliser le cache, ce qui prend plus de temps.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker n'est pas en cours d'exécution, son cache de build ne peut donc pas être mesuré.</value>
+  </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Anciennes versions de .NET</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>SDK et runtimes qu'un correctif plus récent de la même série a remplacés. Le plus récent de chaque série reste toujours installé.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Un projet figé sur exactement cette version du SDK doit la réinstaller.</value>
+  </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Anciens points de restauration</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Ne garde que le point de restauration le plus récent et supprime les plus anciens. Indique à peu près la place qu'ils occupent.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>Tu ne pourras alors revenir qu'au point de restauration le plus récent.</value>
+  </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Anciens journaux, fichiers de plantage et cache d'icônes de cette application. Les anciennes sauvegardes figurent aussi ici, mais restent décochées.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>Le cache d'icônes est reconstruit au besoin ; les anciens journaux et fichiers de plantage sont définitivement perdus.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Sans la sauvegarde, tu ne peux plus annuler ce nettoyage précédent du registre ou des pilotes.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater : anciens journaux</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater : fichiers de plantage</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater : cache d'icônes</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater : anciennes sauvegardes du registre</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater : anciennes sauvegardes de pilotes</value>
+  </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>Fichier d'hibernation</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows conserve ce fichier pour la mise en veille prolongée et le démarrage rapide. Il n'est pas compté dans l'espace trouvé.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Désactiver l'hibernation</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Activer l'hibernation</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>L'hibernation est désactivée.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>Désactiver l'hibernation ? Le fichier est supprimé et libère {0}, mais l'hibernation et le démarrage rapide ne fonctionnent plus jusqu'à ce que tu les réactives.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Tant que tu ne l'as pas réactivée, l'hibernation et le démarrage rapide ne sont pas disponibles.</value>
+  </data>
 </root>

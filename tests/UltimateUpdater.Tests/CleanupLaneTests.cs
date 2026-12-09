@@ -90,6 +90,8 @@ public class CleanupLaneTests
     [InlineData(CleanupKind.DriverCleanup, CleanupViewModel.CleanupLane.Registry)]
     [InlineData(CleanupKind.PipInstallLeftovers, CleanupViewModel.CleanupLane.File)]
     [InlineData(CleanupKind.OldPythonVersions, CleanupViewModel.CleanupLane.Registry)]
+    [InlineData(CleanupKind.OldDotnetVersions, CleanupViewModel.CleanupLane.Registry)]
+    [InlineData(CleanupKind.RestorePoints, CleanupViewModel.CleanupLane.Registry)]
     public void LaneFor_assigns_every_real_kind_to_a_real_lane_none_of_them_nowhere(CleanupKind kind, CleanupViewModel.CleanupLane expectedLane)
     {
         Assert.Equal(expectedLane, CleanupViewModel.LaneFor(kind));
@@ -107,6 +109,7 @@ public class CleanupLaneTests
     [InlineData(CleanupKind.DriverCleanup, "cleanup-registry")]
     [InlineData(CleanupKind.PipInstallLeftovers, "cleanup")]
     [InlineData(CleanupKind.OldPythonVersions, "cleanup-registry")]
+    [InlineData(CleanupKind.RestorePoints, "cleanup-repair")]
     public void ElevatedJobKindFor_gives_repair_disk_cleanup_defrag_and_registry_their_own_lane(CleanupKind kind, string expectedJobKind)
     {
         Assert.Equal(expectedJobKind, CleanupViewModel.ElevatedJobKindFor(kind));
@@ -119,6 +122,7 @@ public class CleanupLaneTests
     [InlineData("cleanup-diskcleanup")]
     [InlineData("cleanup-defrag")]
     [InlineData("cleanup-registry")]
+    [InlineData("cleanup-hibernation")]
     [InlineData("control")]
     [InlineData("uninstall-program")]
     public void ElevatedWorker_recognizes_every_real_job_kind(string kind)

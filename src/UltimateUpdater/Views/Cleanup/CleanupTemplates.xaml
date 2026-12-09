@@ -114,9 +114,21 @@
             <!-- 8px, not 10: the same checkbox-to-name gap as the detail list below and
                  the leftover-installs list, so the three places a checkbox sits next to a name in this
                  window all read as one consistent spacing rather than three close-but-different ones. -->
+            <!-- Hidden, not collapsed, for the hibernation info row: it is never ticked, and the title keeps the
+                 same indent as its neighbours. -->
             <CheckBox x:Name="ItemCheckBox" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0"
                       IsChecked="{Binding IsSelected}"
-                      AutomationProperties.Name="{Binding Title}"/>
+                      AutomationProperties.Name="{Binding Title}">
+                <CheckBox.Style>
+                    <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCheckboxVisible}" Value="False">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </CheckBox.Style>
+            </CheckBox>
 
             <!-- A left-aligned Grid, not a horizontal StackPanel: a StackPanel measures the title with
                  infinite width, so a long translation pushed the capsules into the size column. Here
@@ -262,6 +274,22 @@
                 <TextBlock Text="{Binding Description}" FontSize="11" TextWrapping="Wrap"
                            Margin="0,2,12,0"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+                <!-- The hibernation info row only: the size of the file (or "off") and the one switch. The figure is
+                     not part of any total; the switch runs in the elevated helper after a confirmation. -->
+                <StackPanel x:Name="HibernationPanel" Orientation="Horizontal" Margin="0,6,12,0"
+                            Visibility="{Binding ShowsHibernationPanel, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock x:Name="HibernationInfoText" Text="{Binding HibernationInfoText}" FontSize="13" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Margin="0,0,12,0"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    <ui:Button x:Name="HibernationToggleButton" Content="{Binding HibernationButtonText}"
+                               Command="{Binding DataContext.ToggleHibernationCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                               CommandParameter="{Binding}"
+                               IsEnabled="{Binding IsHibernationIdle}"/>
+                    <TextBlock Text="{Binding HibernationFailedText}" FontSize="11" VerticalAlignment="Center" Margin="12,0,0,0"
+                               Visibility="{Binding HibernationFailed, Converter={StaticResource BoolToVisibility}}"
+                               Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+                </StackPanel>
 
                 <!-- What happens afterwards, only while a Considered or Risky row is ticked: a dot in the
                      row's level colour plus the sentence, so the warning sits where the tick was made. -->

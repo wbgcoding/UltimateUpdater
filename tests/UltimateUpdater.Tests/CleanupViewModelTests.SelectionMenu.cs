@@ -16,8 +16,51 @@ public partial class CleanupViewModelTests
         Assert.All(shown.Where(i => i.Target.RiskLevel == CleanupRiskLevel.Risky), i => Assert.False(i.IsSelected, i.Target.Id));
         Assert.All(shown.Where(i => i.Target.Kind == CleanupKind.Defragmentation), i => Assert.False(i.IsSelected, i.Target.Id));
         Assert.All(
-            shown.Where(i => i.Target.RiskLevel != CleanupRiskLevel.Risky && i.Target.Kind != CleanupKind.Defragmentation),
+            shown.Where(i => CleanupHeadlessRules.AllowsBulkSelection(i.Target)),
             i => Assert.True(i.IsSelected, i.Target.Id));
+        Assert.All(shown.Where(i => i.Target.Kind == CleanupKind.HibernationInfo), i => Assert.False(i.IsSelected, i.Target.Id));
+    }
+
+    private static CleanupViewModel CreateWithEdge()
+    {
+        CleanupCatalog.BrowsersForTest.Value =
+        [
+            new InstalledBrowser("edge", "Microsoft Edge", BrowserFamily.Chromium, ["msedge"],
+                [new BrowserProfile("Default", @"C:\fake\Default", @"C:\fake\Default")]),
+        ];
+        try
+        {
+            return Create(CreateSettings());
+        }
+        finally
+        {
+            CleanupCatalog.BrowsersForTest.Value = null;
+        }
+    }
+
+    [Fact]
+    public void SelectAll_and_the_group_toggle_leave_personal_browser_data_and_old_restore_points_alone()
+    {
+        var viewModel = CreateWithEdge();
+        ElevationService.IsElevatedForTest.Value = true;
+        var personal = viewModel.Items.Where(i => i.Target.Kind == CleanupKind.BrowserData && i.Target.Browser!.Kind != BrowserDataKind.Cache).ToList();
+        Assert.NotEmpty(personal);
+        var restorePoints = viewModel.Items.Single(i => i.Target.Kind == CleanupKind.RestorePoints);
+
+        viewModel.ShowAllCategories = true;
+        viewModel.SelectAllExceptRiskyCommand.Execute(null);
+
+        Assert.All(personal, row => Assert.False(row.IsSelected, row.Target.Id));
+        Assert.False(restorePoints.IsSelected);
+        Assert.Contains(viewModel.Items, i => i.Target.Kind == CleanupKind.BrowserData && i.Target.Browser!.Kind == BrowserDataKind.Cache && i.IsSelected);
+
+        foreach (var item in viewModel.Items)
+            item.IsSelected = false;
+        foreach (var group in viewModel.Groups)
+        {
+            group.ToggleSelectionCommand.Execute(null);
+            Assert.All(group.Items.Where(i => personal.Contains(i) || i == restorePoints), row => Assert.False(row.IsSelected, row.Target.Id));
+        }
     }
 
     [Fact]

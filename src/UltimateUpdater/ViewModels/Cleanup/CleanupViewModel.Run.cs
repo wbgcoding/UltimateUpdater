@@ -537,6 +537,20 @@ public partial class CleanupViewModel
                 item.SkipReason = new CleanupSkipReason("CleanupNeedsAdminSkipped");
                 failureText = item.SkipReason.Text;
             }
+            else if (outcome.BrowserRunning)
+            {
+                // The browser is open: nothing was touched, and the row says which one to close.
+                item.RunState = CleanupTargetState.Skipped;
+                item.SkipReason = new CleanupSkipReason("CleanupBrowserRunning", item.Target.Browser?.Browser.DisplayName);
+                failureText = item.SkipReason.Text;
+            }
+            else if (outcome.SkipKey is { } skipKey)
+            {
+                // The tool the row needs is not available right now (Docker is not running): nothing was run.
+                item.RunState = CleanupTargetState.Skipped;
+                item.SkipReason = new CleanupSkipReason(skipKey);
+                failureText = item.SkipReason.Text;
+            }
             else if (outcome.TimedOut)
             {
                 // Ended by the time limit: the row says why it freed nothing.
@@ -605,6 +619,7 @@ public partial class CleanupViewModel
     {
         CleanupKind.SystemRepair => new("CleanupToolTimedOut", MinutesOf(CleanupService.RepairStepTimeout)),
         CleanupKind.Defragmentation => new("CleanupToolTimedOut", MinutesOf(CleanupService.DefragLimit)),
+        CleanupKind.DockerBuildCache => new("CleanupToolTimedOut", MinutesOf(CleanupService.DockerPruneTimeout)),
         _ => new("CleanupDiskCleanupTimedOut", MinutesOf(CleanupService.DiskCleanupLimit)),
     };
 

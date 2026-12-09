@@ -4025,4 +4025,151 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="IgnoreRemove" xml:space="preserve">
     <value>移除</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>浏览器</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}:缓存</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}:历史记录</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}:Cookie</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}:打开的标签页和会话</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}:表单条目</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>保存的网页和图片副本。之后第一次打开页面时会稍慢一些。</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>访问过的页面列表。书签和密码会保留。</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>网站保存的小文件,包括你的登录状态。书签和已保存的密码会保留。</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>浏览器会重新打开的标签页以及打开会话的状态。</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>填写表单时浏览器给出的建议文本。已保存的密码会保留。</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>之后第一次打开页面时会稍慢一些。</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>你会退出网站登录,需要重新登录,部分网站还会忘记你的设置。</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>打开的标签页不会恢复,部分登录会结束。</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>地址栏中来自历史记录的建议将消失。</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>浏览器不再建议之前的表单条目。</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>已勾选 Cookie 或会话:你将退出网站登录。</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} 已打开。请关闭后重新检查,以便清理此项。</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>游戏启动器缓存</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Steam、Epic、Battle.net 和 EA 的着色器与网页缓存。游戏和存档不会被触及。</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>重新生成着色器时,游戏首次启动可能会短暂卡顿。</value>
+  </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>更多开发者缓存</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Gradle 和 Maven 的下载内容以及 conda 的包缓存。conda 使用自己的命令清理。</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>下次构建会重新下载其库,这需要时间并且需要联网。</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Docker 构建缓存</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Docker 的构建缓存。镜像、容器和卷不会被触及。Docker 使用自己的命令清理。</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>下次构建镜像时会重新执行各步骤而不是复用缓存,耗时更长。</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker 未运行,因此无法测量其构建缓存。</value>
+  </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>旧版 .NET</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>已被同一系列较新补丁取代的 SDK 和运行时。每个系列的最新版本始终保留。</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>固定使用此 SDK 版本的项目需要重新安装它。</value>
+  </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>较旧的还原点</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>仅保留最新的还原点，并删除较旧的还原点。显示它们大约占用的空间。</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>之后只能回到最新的还原点。</value>
+  </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>此应用的旧日志、崩溃文件和图标缓存。旧备份也会列出，但默认不勾选。</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>图标缓存会在需要时重建；旧日志和崩溃文件将被永久删除。</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>没有备份，就无法撤销之前的注册表或驱动程序清理。</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater：旧日志</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater：崩溃文件</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater：图标缓存</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater：旧注册表备份</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater：旧驱动程序备份</value>
+  </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>休眠文件</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows 将此文件用于休眠和快速启动。它不计入找到的空间。</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>关闭休眠</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>开启休眠</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>休眠已关闭。</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>要关闭休眠吗？文件将被删除并释放 {0}，但在你重新开启之前，休眠和快速启动将无法使用。</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>在你重新开启之前，休眠和快速启动不可用。</value>
+  </data>
 </root>

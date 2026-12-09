@@ -76,6 +76,18 @@ public partial class CleanupService
     internal static DateTime? AgeCutoffUtc(CleanupTarget target, DateTime nowUtc) =>
         target.MinFileAge is { } age ? nowUtc - age : null;
 
+    /// <summary>The cutoff for one folder of the target: its own longer age when the target names one, otherwise
+    /// the row's. An own age shorter than the row's is ignored, so it can only ever protect more.</summary>
+    internal static DateTime? AgeCutoffUtc(CleanupTarget target, string directory, DateTime nowUtc)
+    {
+        var rowCutoff = AgeCutoffUtc(target, nowUtc);
+        if (target.DirectoryMinFileAge.Count == 0 || !target.DirectoryMinFileAge.TryGetValue(directory, out var own))
+            return rowCutoff;
+
+        var ownCutoff = nowUtc - own;
+        return rowCutoff is { } row && row < ownCutoff ? row : ownCutoff;
+    }
+
     /// <summary>True when a listed file lies inside the age window. A stamp that is unset (the FILETIME epoch
     /// of 1601) or lies in the future cannot be trusted and reads as young: keep it.</summary>
     internal static bool IsTooNew(DateTime creationUtc, DateTime lastWriteUtc, DateTime cutoffUtc) =>
@@ -102,9 +114,11 @@ public partial class CleanupService
             if (CleanupSafety.TryReadDirectoryIdentity(directory, out var identity) && !identities.Add(identity))
                 continue;
 
+            var directoryCutoff = AgeCutoffUtc(target, directory, DateTime.UtcNow);
+
             // Size and write time come out of the directory listing itself; asking each file again
             // (a FileInfo per file) was one more disk round trip per file on a tree of hundreds of thousands.
-            foreach (var found in EnumerateFileDetails(directory, target.ExcludedDirectories, cancellationToken))
+            foreach (var found in EnumerateFileDetails(directory, target.ExcludedBelow(directory), cancellationToken))
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -113,7 +127,7 @@ public partial class CleanupService
                     continue;
 
                 // Measured by the same rule the clean applies, so the figure is what a run would free.
-                if (cutoff is { } limit && IsTooNew(found.CreationUtc, found.LastWriteUtc, limit))
+                if (directoryCutoff is { } limit && IsTooNew(found.CreationUtc, found.LastWriteUtc, limit))
                 {
                     tooNew++;
                     continue;
@@ -313,7 +327,9 @@ public partial class CleanupService
 
             var thisDirectory = directoryIndex++;
             var directory = candidate;
-            var files = EnumerateFileDetails(candidate, target.ExcludedDirectories, cancellationToken).ToList();
+            var directoryCutoff = AgeCutoffUtc(target, directory, DateTime.UtcNow);
+            var excludedBelow = target.ExcludedBelow(directory);
+            var files = EnumerateFileDetails(candidate, excludedBelow, cancellationToken).ToList();
             var filesDone = 0;
             var lastReport = System.Diagnostics.Stopwatch.GetTimestamp();
 
@@ -339,7 +355,7 @@ public partial class CleanupService
                 try
                 {
                     BeforeFileDeleteForTest.Value?.Invoke(file);
-                    var outcome = DeleteVerified(rootFinalPath!, file, useRecycleBin, cutoff, cancellationToken, out size);
+                    var outcome = DeleteVerified(rootFinalPath!, file, useRecycleBin, directoryCutoff, cancellationToken, out size);
 
                     if (outcome == VerifiedDelete.Outcome.Deleted)
                     {
@@ -402,7 +418,7 @@ public partial class CleanupService
             // so anything unexpected still inside it (new content written after the file pass' snapshot, or
             // a file that pass skipped as locked/protected) makes the call fail, and that failure is the
             // safety: the directory and its new content simply stay.
-            var allSubdirectories = EnumerateAllDirectories(directory, target.ExcludedDirectories)
+            var allSubdirectories = EnumerateAllDirectories(directory, excludedBelow)
                 .OrderByDescending(d => d.Count(c => c == Path.DirectorySeparatorChar));
 
             foreach (var subdirectory in allSubdirectories)
@@ -433,7 +449,7 @@ public partial class CleanupService
                     // Through a handle that is checked to lie inside the root, so a folder swapped for a
                     // junction since the listing cannot redirect this delete. A non-empty directory fails
                     // exactly like the non-recursive path delete did.
-                    if (VerifiedDelete.TryDeleteEmptyDirectory(rootFinalPath!, subdirectory, cutoff) == VerifiedDelete.Outcome.Refused)
+                    if (VerifiedDelete.TryDeleteEmptyDirectory(rootFinalPath!, subdirectory, directoryCutoff) == VerifiedDelete.Outcome.Refused)
                         logging.Warn($"Cleanup: '{subdirectory}' no longer lies inside '{directory}'; left alone.");
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -621,14 +637,15 @@ public partial class CleanupService
     internal Func<string, string?> TrustedToolResolver { get; set; } = ProcessRunner.ResolveTrusted;
 
     /// <summary>How a folder's clean command is started; tests replace it so no real tool runs.</summary>
-    internal Func<string, IReadOnlyList<string>, TimeSpan, CancellationToken, Task<ProcessResult>> ToolRunner { get; set; } =
-        (exe, arguments, timeout, token) => ProcessRunner.RunAsync(exe, arguments, timeout, token, killOnTimeout: false);
+    internal Func<string, IReadOnlyList<string>, TimeSpan, CancellationToken, IReadOnlyDictionary<string, string>?, Task<ProcessResult>> ToolRunner { get; set; } =
+        (exe, arguments, timeout, token, environment) =>
+            ProcessRunner.RunAsync(exe, arguments, timeout, token, environment, killOnTimeout: false);
 
     /// <summary>The tool for a folder's clean command: the trusted lookup first, then the one fixed fallback
     /// location, accepted only as a plain file reached through no link. Null when neither is usable.</summary>
     private string? ResolveCleanTool(DirectoryCleanCommand command)
     {
-        if (TrustedToolResolver(command.ToolName) is { } resolved)
+        if (!command.FallbackPathOnly && TrustedToolResolver(command.ToolName) is { } resolved)
             return resolved;
 
         if (command.FallbackPath is not { } fallback || !Path.IsPathFullyQualified(fallback))
@@ -667,7 +684,6 @@ public partial class CleanupService
     {
         long freed = 0, skippedBytes = 0;
         int deleted = 0, skipped = 0;
-        var cutoff = AgeCutoffUtc(target, DateTime.UtcNow);
 
         foreach (var directory in target.Directories.Where(d => target.CleanCommands.ContainsKey(d)))
         {
@@ -681,7 +697,8 @@ public partial class CleanupService
             // uv hardlinks cache files into environments, so a name that vanishes can leave its data on disk.
             // Only a file nothing else links to frees its bytes; one that was already in use that way never does.
             var soleOwned = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
-            var (beforeBytes, beforeFiles, youngFiles) = MeasureFolder(directory, cutoff, cancellationToken, soleOwned);
+            var (beforeBytes, beforeFiles, youngFiles) = MeasureFolder(
+                directory, AgeCutoffUtc(target, directory, DateTime.UtcNow), cancellationToken, soleOwned);
             var notRun = await TryRunCleanCommandAsync(
                 target, directory, command, excludedEntryPaths, youngFiles, cancellationToken);
 
@@ -750,7 +767,7 @@ public partial class CleanupService
             .ToList();
         try
         {
-            var result = await ToolRunner(tool, arguments, command.Timeout, cancellationToken);
+            var result = await ToolRunner(tool, arguments, command.Timeout, cancellationToken, command.Environment);
             if (result.TimedOut)
                 return $"{command.Label} ran past {command.Timeout.TotalSeconds:0} s; it was left to finish on its own";
 

@@ -4025,4 +4025,151 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="IgnoreRemove" xml:space="preserve">
     <value>Entfernen</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: Cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: Verlauf</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: Cookies</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: offene Tabs und Sitzungen</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: Formulareingaben</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Gespeicherte Kopien von Webseiten und Bildern. Seiten laden danach beim ersten Mal etwas langsamer.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>Die Liste der besuchten Seiten. Lesezeichen und Passwörter bleiben.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Kleine Dateien, die Webseiten speichern, auch deine Anmeldungen. Lesezeichen und gespeicherte Passwörter bleiben.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Die Tabs, die der Browser wieder öffnet, und der Stand offener Sitzungen.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Texte, die der Browser beim Ausfüllen von Formularen vorschlägt. Gespeicherte Passwörter bleiben.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Seiten laden danach beim ersten Mal etwas langsamer.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Du wirst auf Webseiten abgemeldet und musst dich neu anmelden, manche Seiten vergessen auch deine Einstellungen.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Offene Tabs werden nicht wiederhergestellt und manche Anmeldungen enden.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>Vorschläge aus dem Verlauf in der Adressleiste sind weg.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Der Browser schlägt frühere Formulareingaben nicht mehr vor.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Cookies oder Sitzungen sind angehakt: Du wirst auf Webseiten abgemeldet.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} ist geöffnet. Schließ ihn und prüfe neu, um das zu bereinigen.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Caches von Spiele-Launchern</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Shader- und Web-Caches von Steam, Epic, Battle.net und EA. Spiele und Spielstände bleiben unberührt.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Der erste Start eines Spiels kann kurz ruckeln, während Shader neu erstellt werden.</value>
+  </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Weitere Entwickler-Caches</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Downloads von Gradle und Maven und der Paket-Cache von conda. conda räumt mit seinem eigenen Befehl auf.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>Der nächste Build lädt seine Bibliotheken neu herunter, das dauert und braucht Internet.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Docker-Build-Cache</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Der Build-Cache von Docker. Images, Container und Volumes bleiben unberührt. Docker räumt mit seinem eigenen Befehl auf.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>Der nächste Image-Build führt seine Schritte erneut aus, statt den Cache zu nutzen, das dauert länger.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker läuft nicht, deshalb lässt sich sein Build-Cache nicht messen.</value>
+  </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Ältere .NET-Versionen</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>SDKs und Laufzeiten, die ein neuerer Patch derselben Reihe ersetzt hat. Die neueste jeder Reihe bleibt immer.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Ein Projekt, das genau diese SDK-Version festlegt, braucht sie dann neu installiert.</value>
+  </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Ältere Wiederherstellungspunkte</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Behält nur den neuesten Wiederherstellungspunkt und entfernt die älteren. Zeigt ungefähr, wie viel Platz sie belegen.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>Danach kannst du nur noch zum neuesten Wiederherstellungspunkt zurück.</value>
+  </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Alte Protokolle, Absturzdateien und der Symbol-Cache dieser App. Alte Sicherungen stehen auch hier, bleiben aber nicht angehakt.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>Der Symbol-Cache wird bei Bedarf neu aufgebaut; alte Protokolle und Absturzdateien sind endgültig weg.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Ohne die Sicherung lässt sich die frühere Registry- oder Treiberbereinigung nicht mehr rückgängig machen.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: alte Protokolle</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: Absturzdateien</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: Symbol-Cache</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: alte Registry-Sicherungen</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: alte Treibersicherungen</value>
+  </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>Ruhezustandsdatei</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows hält diese Datei für den Ruhezustand und den Schnellstart bereit. Sie zählt nicht zum gefundenen Platz.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Ruhezustand ausschalten</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Ruhezustand einschalten</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>Der Ruhezustand ist aus.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>Ruhezustand ausschalten? Die Datei wird entfernt und gibt {0} frei, aber Ruhezustand und Schnellstart funktionieren nicht mehr, bis du ihn wieder einschaltest.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Bis du ihn wieder einschaltest, sind Ruhezustand und Schnellstart nicht verfügbar.</value>
+  </data>
 </root>

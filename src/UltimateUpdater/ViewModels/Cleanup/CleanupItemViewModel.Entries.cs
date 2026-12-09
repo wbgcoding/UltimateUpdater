@@ -123,9 +123,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     public IReadOnlyCollection<string> ExcludedEntryPaths =>
         Entries.Where(e => !e.IsSelected).Select(e => e.Model.Path).ToList();
 
-    /// <summary>The rows the user saw and left ticked, handed to a recycle-bin clean so it deletes nothing that reached the bin after the scan. Null for every other kind.</summary>
+    /// <summary>The rows the user saw and left ticked, handed to a recycle-bin clean so it deletes nothing that reached the bin after the scan, and to the old .NET versions, which remove only what was ticked. Null for every other kind.</summary>
     public IReadOnlyCollection<string>? ConfirmedEntryPathsForRun =>
-        Target.Kind == CleanupKind.RecycleBin
+        Target.Kind is CleanupKind.RecycleBin or CleanupKind.OldDotnetVersions
             ? Entries.Where(e => e.IsSelected).Select(e => e.Model.Path).ToList()
             : null;
 
@@ -287,6 +287,25 @@ public sealed partial class CleanupItemViewModel : ObservableObject
                     DriveLabel = DriveLabelFor(entry),
                 })
                 .ToList());
+
+            // An installation is removed only when the user ticks it: the rows start unticked, and the figures follow.
+            if (Target.Kind == CleanupKind.OldDotnetVersions)
+            {
+                _suppressEntryToggle = true;
+                try
+                {
+                    foreach (var row in Entries)
+                        row.IsSelected = false;
+                }
+                finally
+                {
+                    _suppressEntryToggle = false;
+                }
+
+                _unselectedEntryBytes = Entries.Sum(e => e.Model.Bytes);
+                _unselectedEntryFiles = Entries.Sum(e => e.Model.Files);
+                RaiseSelectedEntryFigures();
+            }
         }
 
         ApplyGrouping();

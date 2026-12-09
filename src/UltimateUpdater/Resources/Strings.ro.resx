@@ -4025,4 +4025,151 @@ Continuați cu drepturi de administrator?</value>
   <data name="IgnoreRemove" xml:space="preserve">
     <value>Elimină</value>
   </data>
+  <data name="CleanupGroupBrowser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="CleanupBrowserCache" xml:space="preserve">
+    <value>{0}: cache</value>
+  </data>
+  <data name="CleanupBrowserHistory" xml:space="preserve">
+    <value>{0}: istoric</value>
+  </data>
+  <data name="CleanupBrowserCookies" xml:space="preserve">
+    <value>{0}: cookie-uri</value>
+  </data>
+  <data name="CleanupBrowserSessions" xml:space="preserve">
+    <value>{0}: file și sesiuni deschise</value>
+  </data>
+  <data name="CleanupBrowserFormData" xml:space="preserve">
+    <value>{0}: date din formulare</value>
+  </data>
+  <data name="CleanupBrowserCacheDesc" xml:space="preserve">
+    <value>Copii salvate ale paginilor web și imaginilor. Paginile se încarcă puțin mai lent prima dată după aceea.</value>
+  </data>
+  <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
+    <value>Lista paginilor vizitate. Marcajele și parolele rămân.</value>
+  </data>
+  <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
+    <value>Fișiere mici salvate de site-uri, inclusiv autentificările tale. Marcajele și parolele salvate rămân.</value>
+  </data>
+  <data name="CleanupBrowserSessionsDesc" xml:space="preserve">
+    <value>Filele pe care browserul le redeschide și starea sesiunilor deschise.</value>
+  </data>
+  <data name="CleanupBrowserFormDataDesc" xml:space="preserve">
+    <value>Textul pe care browserul îl sugerează când completezi formulare. Parolele salvate rămân.</value>
+  </data>
+  <data name="CleanupBrowserCacheConsequence" xml:space="preserve">
+    <value>Paginile se încarcă puțin mai lent prima dată după aceea.</value>
+  </data>
+  <data name="CleanupBrowserCookiesConsequence" xml:space="preserve">
+    <value>Vei fi deconectat de pe site-uri și va trebui să te autentifici din nou, unele site-uri uită și setările tale.</value>
+  </data>
+  <data name="CleanupBrowserSessionsConsequence" xml:space="preserve">
+    <value>Filele deschise nu sunt restaurate și unele autentificări se încheie.</value>
+  </data>
+  <data name="CleanupBrowserHistoryConsequence" xml:space="preserve">
+    <value>Sugestiile din istoric din bara de adrese dispar.</value>
+  </data>
+  <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
+    <value>Browserul nu mai sugerează datele introduse anterior în formulare.</value>
+  </data>
+  <data name="CleanupBrowserGroupWarning" xml:space="preserve">
+    <value>Sunt bifate cookie-uri sau sesiuni: vei fi deconectat de pe site-uri.</value>
+  </data>
+  <data name="CleanupBrowserRunning" xml:space="preserve">
+    <value>{0} este deschis. Închide-l și verifică din nou pentru a curăța acest element.</value>
+  </data>
+  <data name="CleanupLauncherCaches" xml:space="preserve">
+    <value>Cache-uri ale launcherelor de jocuri</value>
+  </data>
+  <data name="CleanupLauncherCachesDesc" xml:space="preserve">
+    <value>Cache-uri de shadere și web ale Steam, Epic, Battle.net și EA. Jocurile și salvările nu sunt atinse niciodată.</value>
+  </data>
+  <data name="CleanupLauncherCachesConsequence" xml:space="preserve">
+    <value>Prima pornire a unui joc poate sacada scurt cât timp shaderele sunt reconstruite.</value>
+  </data>
+  <data name="CleanupDevCachesExtra" xml:space="preserve">
+    <value>Mai multe cache-uri pentru dezvoltatori</value>
+  </data>
+  <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
+    <value>Descărcările Gradle și Maven și cache-ul de pachete conda. conda se curăță cu propria comandă.</value>
+  </data>
+  <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
+    <value>Următoarea compilare descarcă din nou bibliotecile, ceea ce durează și necesită internet.</value>
+  </data>
+  <data name="CleanupDockerBuildCache" xml:space="preserve">
+    <value>Cache de build Docker</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
+    <value>Cache-ul de build al Docker. Imaginile, containerele și volumele nu sunt atinse niciodată. Docker se curăță cu propria comandă.</value>
+  </data>
+  <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
+    <value>Următoarea construire a unei imagini rulează din nou pașii în loc să refolosească cache-ul, ceea ce durează mai mult.</value>
+  </data>
+  <data name="CleanupDockerNotRunning" xml:space="preserve">
+    <value>Docker nu rulează, de aceea cache-ul de build nu poate fi măsurat.</value>
+  </data>
+  <data name="CleanupOldDotnet" xml:space="preserve">
+    <value>Versiuni .NET mai vechi</value>
+  </data>
+  <data name="CleanupOldDotnetDesc" xml:space="preserve">
+    <value>SDK-uri și runtime-uri înlocuite de un patch mai nou din aceeași serie. Cea mai nouă din fiecare serie rămâne mereu.</value>
+  </data>
+  <data name="CleanupOldDotnetConsequence" xml:space="preserve">
+    <value>Un proiect fixat exact pe această versiune de SDK are nevoie ca ea să fie instalată din nou.</value>
+  </data>
+  <data name="CleanupRestorePoints" xml:space="preserve">
+    <value>Puncte de restaurare mai vechi</value>
+  </data>
+  <data name="CleanupRestorePointsDesc" xml:space="preserve">
+    <value>Păstrează doar cel mai nou punct de restaurare și le elimină pe cele mai vechi. Arată aproximativ cât spațiu ocupă.</value>
+  </data>
+  <data name="CleanupRestorePointsConsequence" xml:space="preserve">
+    <value>După aceea vei putea reveni doar la cel mai nou punct de restaurare.</value>
+  </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Jurnale vechi, fișiere de blocare și memoria cache de pictograme a acestei aplicații. Copiile de siguranță vechi apar și ele, dar rămân nebifate.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>Memoria cache de pictograme se reconstruiește la nevoie; jurnalele vechi și fișierele de blocare dispar definitiv.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Fără copia de siguranță nu poți anula acea curățare anterioară a registrului sau a driverelor.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: jurnale vechi</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: fișiere de blocare</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: memorie cache de pictograme</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: copii de siguranță vechi ale registrului</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: copii de siguranță vechi ale driverelor</value>
+  </data>
+  <data name="CleanupHibernation" xml:space="preserve">
+    <value>Fișierul de hibernare</value>
+  </data>
+  <data name="CleanupHibernationDesc" xml:space="preserve">
+    <value>Windows păstrează acest fișier pentru hibernare și pornirea rapidă. Nu este inclus în spațiul găsit.</value>
+  </data>
+  <data name="CleanupHibernationOff" xml:space="preserve">
+    <value>Dezactivează hibernarea</value>
+  </data>
+  <data name="CleanupHibernationOn" xml:space="preserve">
+    <value>Activează hibernarea</value>
+  </data>
+  <data name="CleanupHibernationIsOff" xml:space="preserve">
+    <value>Hibernarea este dezactivată.</value>
+  </data>
+  <data name="CleanupHibernationOffConfirm" xml:space="preserve">
+    <value>Dezactivezi hibernarea? Fișierul este eliminat și eliberează {0}, dar hibernarea și pornirea rapidă nu mai funcționează până când o reactivezi.</value>
+  </data>
+  <data name="CleanupHibernationConsequence" xml:space="preserve">
+    <value>Până când o reactivezi, hibernarea și pornirea rapidă nu sunt disponibile.</value>
+  </data>
 </root>

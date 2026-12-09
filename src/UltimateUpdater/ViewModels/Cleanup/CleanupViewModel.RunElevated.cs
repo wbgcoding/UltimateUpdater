@@ -203,6 +203,7 @@ public partial class CleanupViewModel
                 CleanupKind.DriverCleanup => SelectionFor(i).DriverDeviceInstanceIds.Count > 0
                     || SelectionFor(i).DriverPackageNames.Count > 0,
                 CleanupKind.OldPythonVersions => SelectionFor(i).PythonVersionPaths.Count > 0,
+                CleanupKind.OldDotnetVersions => SelectionFor(i).ConfirmedEntryPaths is { Count: > 0 },
                 _ => false,
             });
         // A restore point needs administrator rights; asking again would raise the UAC prompt the user just declined.
@@ -234,7 +235,9 @@ public partial class CleanupViewModel
     /// <summary>The elevated job kind a single "clean" target's kind maps to; pure so it is directly testable. Repair, DiskCleanup, Defragmentation and RegistryCleanup get their own lane; every other kind shares "cleanup", which lets file targets run together. Registry cleanup has its own kind so it neither serialises against the file lane nor blocks installs in <see cref="ElevatedWorker"/>.</summary>
     internal static string ElevatedJobKindFor(CleanupKind kind) => kind switch
     {
-        CleanupKind.SystemRepair => "cleanup-repair",
+        // The restore points join the repair job kind so they never run beside DISM or sfc; their lane in the dialog is the registry
+        // one, which waits for this run's own restore point so that one is the newest and stays.
+        CleanupKind.SystemRepair or CleanupKind.RestorePoints => "cleanup-repair",
         CleanupKind.DiskCleanup => "cleanup-diskcleanup",
         CleanupKind.Defragmentation => "cleanup-defrag",
         CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions => "cleanup-registry",

@@ -460,6 +460,16 @@ public partial class CleanupViewModel
                     var measured = false;
                     try
                     {
+                        // The hibernation info row has no scan result: its figures are read here and stay out of every total.
+                        if (item.Target.Kind == CleanupKind.HibernationInfo)
+                        {
+                            var state = await Task.Run(ReadHibernation, cts.Token);
+                            measured = true;
+                            if (IsCurrentScan())
+                                item.SetHibernation(state);
+                            return;
+                        }
+
                         // Background thread mode only while no window is open; chosen as each target starts, so a window attaching mid-prescan gets normal priority for the rest.
                         var result = await _service.ScanAsync(
                             item.Target, cts.Token, item.RecycleBinMinAgeDays,

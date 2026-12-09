@@ -30,8 +30,12 @@ public partial class CleanupViewModel
     {
         CleanupKind.Directories or CleanupKind.RecycleBin
             or CleanupKind.AppCacheSweep or CleanupKind.LeftoverInstalls
-            or CleanupKind.PipInstallLeftovers => CleanupLane.File,
-        CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions => CleanupLane.Registry,
+            or CleanupKind.PipInstallLeftovers or CleanupKind.BrowserData
+            or CleanupKind.DockerBuildCache => CleanupLane.File,
+        CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions
+            or CleanupKind.OldDotnetVersions or CleanupKind.RestorePoints => CleanupLane.Registry,
+        // Never run as a lane (the row is not ticked); the registry lane is only its place in the catalogue order.
+        CleanupKind.HibernationInfo => CleanupLane.Registry,
         CleanupKind.SystemRepair => CleanupLane.Repair,
         CleanupKind.DiskCleanup => CleanupLane.DiskCleanup,
         CleanupKind.Defragmentation => CleanupLane.Defrag,

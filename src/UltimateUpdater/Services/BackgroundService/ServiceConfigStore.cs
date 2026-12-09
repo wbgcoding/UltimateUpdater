@@ -23,9 +23,14 @@ internal sealed class ServiceConfigStore(
 
     private Func<IReadOnlySet<string>> AdminRows => adminRowIds ?? DefaultAdminRows;
 
-    /// <summary>The cleanup rows that need administrator rights, as the catalogue lists them on this machine.</summary>
+    /// <summary>
+    /// The cleanup rows that need administrator rights and may run unattended (<see cref="CleanupHeadlessRules"/>), as the
+    /// catalogue lists them on this machine. The service is SYSTEM
+    /// and no worker, so the own-data rows are left out (none needs admin): resolving them would run the app data
+    /// folder initializer, which creates and migrates folders, as SYSTEM.
+    /// </summary>
     internal static IReadOnlySet<string> DefaultAdminRows() =>
-        CleanupCatalog.Build().Where(target => target.NeedsElevation).Select(target => target.Id).ToHashSet(StringComparer.Ordinal);
+        CleanupHeadlessRules.UnattendedAdminRowIds(CleanupCatalog.BuildFor(null, null, ownData: false));
 
     /// <summary>The service's read: makes the folders when they are missing (the service is SYSTEM) and refuses an untrusted level.</summary>
     public IReadOnlyList<ServiceUserConfig> LoadAll()

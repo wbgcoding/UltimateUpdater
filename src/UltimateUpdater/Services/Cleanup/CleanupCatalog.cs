@@ -4,7 +4,7 @@ using Microsoft.Win32;
 namespace UltimateUpdater.Services.Cleanup;
 
 /// <summary>The fixed catalogue, in the order the dialog shows it.</summary>
-public static class CleanupCatalog
+public static partial class CleanupCatalog
 {
     /// <summary>
     /// Each target carries its own <c>DefaultEnabled</c>: the routine temp and cache folders are on, the
@@ -34,8 +34,8 @@ public static class CleanupCatalog
     /// can only shrink it. <paramref name="usersRoot"/> is a test seam for the profiles folder.
     /// </summary>
     internal static IReadOnlyList<CleanupTarget> BuildFor(
-        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot = null) =>
-        WithDisjointPaths(BuildCatalog(logWarning, callerTempPaths, usersRoot));
+        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot = null, bool ownData = true) =>
+        WithDisjointPaths(BuildCatalog(logWarning, callerTempPaths, usersRoot, ownData));
 
     /// <summary>
     /// Gives every target sole ownership of its own bytes. Some of the catalogue's directories nest inside
@@ -88,7 +88,7 @@ public static class CleanupCatalog
     internal static readonly TimeSpan CacheMinFileAge = TimeSpan.FromHours(1);
 
     private static IReadOnlyList<CleanupTarget> BuildCatalog(
-        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot)
+        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot, bool ownData)
     {
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -150,8 +150,8 @@ public static class CleanupCatalog
             },
 
             // Shader caches. Every one of these is rebuilt by the driver on demand; the only cost of
-            // emptying them is a slightly longer first launch of whatever used them. Nothing here is
-            // browser data: that is deliberately absent from this whole catalogue.
+            // emptying them is a slightly longer first launch of whatever used them. Nothing here belongs to a
+            // browser: those rows are built separately, per installed browser, and never by a folder name.
             new CleanupTarget("shader-cache", "CleanupShaderCache", "CleanupShaderCacheDesc",
                 CleanupKind.Directories, DefaultEnabled: true,
                 RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupShaderCacheConsequence")
@@ -344,6 +344,28 @@ public static class CleanupCatalog
             new CleanupTarget("old-python-versions", "CleanupOldPythonVersions", "CleanupOldPythonVersionsDesc",
                 CleanupKind.OldPythonVersions, DefaultEnabled: false,
                 RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupOldPythonVersionsConsequence", NeedsElevation: true),
+
+            // The setup of each superseded SDK or runtime removes itself through the uninstaller's own runner, which asks
+            // for administrator rights per machine-wide setup; the row itself runs unelevated and ticks nothing by default.
+            new CleanupTarget("old-dotnet-versions", "CleanupOldDotnet", "CleanupOldDotnetDesc",
+                CleanupKind.OldDotnetVersions, DefaultEnabled: false,
+                RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupOldDotnetConsequence"),
+
+            // Keeps only the newest restore point. Off by default: the older points are the way back to an earlier state.
+            new CleanupTarget("old-restore-points", "CleanupRestorePoints", "CleanupRestorePointsDesc",
+                CleanupKind.RestorePoints, DefaultEnabled: false,
+                RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupRestorePointsConsequence", NeedsElevation: true),
+
+            // An info row: the size of hiberfil.sys and one switch. Reading needs no rights, so the row is not marked as
+            // needing admin; only the button's click starts the elevated worker. Never ticked, never part of a total.
+            new CleanupTarget("hibernation", "CleanupHibernation", "CleanupHibernationDesc",
+                CleanupKind.HibernationInfo, DefaultEnabled: false,
+                RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupHibernationConsequence"),
+
+            .. DeveloperTargets(profile),
+            .. (ownData ? OwnDataTargets() : []),
+            .. LauncherTargets(logWarning),
+            .. BrowserTargets(),
 
             .. DriveDefragTargets(logWarning),
         ];

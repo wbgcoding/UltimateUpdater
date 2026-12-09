@@ -311,7 +311,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     public bool HasSizeCell => ShowsSize || ShowsNothingFound || IsScanning || IsWaiting || IsAnalyzingComponentStore;
 
     /// <summary>Targets that cannot report a size in advance: a repair pass deletes nothing, and Disk Cleanup decides for itself what it removes, so it only has a size once at least one of its parts (a handler with a known folder) was measured. The previous-Windows row measures its own folders, so it always has a figure (or says nothing found). Their cell stays empty.</summary>
-    public bool HasUnknownSize => Target.Kind is CleanupKind.SystemRepair or CleanupKind.Defragmentation
+    public bool HasUnknownSize => Target.Kind is CleanupKind.SystemRepair or CleanupKind.Defragmentation or CleanupKind.HibernationInfo
         || (Target.Kind == CleanupKind.DiskCleanup && !Target.RunsPreviousInstallations && !HasEntries);
 
     /// <summary>Marks the target as needing admin, which explains why some of it may be skipped.</summary>
@@ -343,6 +343,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedEntryRiskHint));
         OnPropertyChanged(nameof(RescanHeader));
         OnPropertyChanged(nameof(NothingText));
+        RefreshHibernationText();
         OnPropertyChanged(nameof(ElevationHint));
         OnPropertyChanged(nameof(ElevationTooltip));
         OnPropertyChanged(nameof(ShowsElevationCapsule));
@@ -388,6 +389,13 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     partial void OnIsSelectedChanged(bool value)
     {
+        // The hibernation info row can never be ticked, whoever asks (a saved profile, select all, a group toggle).
+        if (value && IsHibernationInfo)
+        {
+            IsSelected = false;
+            return;
+        }
+
         OnPropertyChanged(nameof(ChosenSizeText));
         OnPropertyChanged(nameof(ShowsConsequenceLine));
         RaiseSelectedRisk();
@@ -411,6 +419,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     partial void OnIsScanningChanged(bool value)
     {
+        OnPropertyChanged(nameof(ShowsHibernationPanel));
         RaiseSizeCell();
         RaiseEmptyListHints();
     }

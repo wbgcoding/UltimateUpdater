@@ -32,6 +32,12 @@ public partial class CleanupService(LoggingService logging)
                     CleanupKind.DriverCleanup => ScanDrivers(cancellationToken),
                     CleanupKind.PipInstallLeftovers => ScanPipLeftovers(cancellationToken),
                     CleanupKind.OldPythonVersions => ScanOldPythonVersions(CallerProfilePath, cancellationToken, PythonCaller),
+                    CleanupKind.BrowserData => ScanBrowserData(target, cancellationToken),
+                    CleanupKind.DockerBuildCache => ScanDockerBuildCache(cancellationToken),
+                    CleanupKind.OldDotnetVersions => ScanOldDotnetVersions(cancellationToken),
+                    CleanupKind.RestorePoints => ScanRestorePoints(),
+                    // Read by the window itself and kept out of every total: nothing is "found" here.
+                    CleanupKind.HibernationInfo => new CleanupScanResult(0, 0, 0),
                     // Only the parts that sit in a known folder are measured; the rest of Disk Cleanup reports
                     // nothing before it runs, and guessing a figure would be a lie.
                     CleanupKind.DiskCleanup => target.RunsPreviousInstallations
@@ -90,8 +96,8 @@ public partial class CleanupService(LoggingService logging)
     /// to a not-<see cref="CleanupTarget.NeedsElevation"/> Directories/AppCacheSweep target
     /// (<see cref="CleanDirectories"/> re-checks that itself, so passing true elsewhere does nothing).
     /// <paramref name="excludedEntryPaths"/> applies to EVERY kind with a detail list: it is the user's own
-    /// "leave this one alone". <paramref name="confirmedEntryPaths"/> (recycle bin only) is the set of rows the
-    /// user saw and kept ticked; null means the caller gives no such set. <paramref name="recycleBinMinAgeDays"/> only matters for
+    /// "leave this one alone". <paramref name="confirmedEntryPaths"/> (recycle bin and old .NET versions only) is the set of rows the
+    /// user saw and kept ticked; null means the caller gives no such set (the old .NET versions then remove nothing). <paramref name="recycleBinMinAgeDays"/> only matters for
     /// <see cref="CleanupKind.RecycleBin"/> and must be the SAME value the scan behind
     /// <paramref name="excludedEntryPaths"/> used, or the fresh re-scan right before deleting could
     /// rediscover an item the user never saw and delete it unseen.
@@ -124,6 +130,10 @@ public partial class CleanupService(LoggingService logging)
                 await CleanDriversAsync(selectedDriverDeviceInstanceIds, selectedDriverPackageNames, cancellationToken),
             CleanupKind.PipInstallLeftovers => CleanPipLeftovers(excludedEntryPaths, cancellationToken),
             CleanupKind.OldPythonVersions => await CleanOldPythonVersionsAsync(selectedPythonVersionPaths, cancellationToken),
+            CleanupKind.BrowserData => CleanBrowserData(target, progress, cancellationToken, pause, excludedEntryPaths),
+            CleanupKind.DockerBuildCache => await CleanDockerBuildCacheAsync(target, excludedEntryPaths, cancellationToken),
+            CleanupKind.OldDotnetVersions => await CleanOldDotnetVersionsAsync(confirmedEntryPaths, progress, cancellationToken),
+            CleanupKind.RestorePoints => TrimRestorePoints(progress, cancellationToken),
             _ => new CleanupOutcome(0, 0, 0),
         }, cancellationToken);
 
@@ -135,7 +145,7 @@ public partial class CleanupService(LoggingService logging)
     /// </summary>
     internal static bool SkipsWithoutAdmin(CleanupKind kind, bool processElevated) =>
         !processElevated && kind is CleanupKind.SystemRepair or CleanupKind.Defragmentation
-            or CleanupKind.DriverCleanup or CleanupKind.DiskCleanup;
+            or CleanupKind.DriverCleanup or CleanupKind.DiskCleanup or CleanupKind.RestorePoints;
 
     /// <summary>
     /// The target-level answer: the kinds above plus a folder an ordinary user cannot delete from at all

@@ -44,6 +44,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     {
         IsVisibleUnderFilter = Items.Any(i => i.IsVisibleUnderFilter);
         OnPropertyChanged(nameof(IsSelected));
+        OnPropertyChanged(nameof(ShowsBrowserWarning));
         OnPropertyChanged(nameof(SelectedCount));
         OnPropertyChanged(nameof(SelectedCountText));
         OnPropertyChanged(nameof(SelectedBytes));
@@ -103,6 +104,13 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     public bool ShowsNoSpaceHint => Key == CleanupGroupKey.SystemRepair;
 
     public string NoSpaceHintText => LocalizationService.Instance["CleanupGroupNoSpaceHint"];
+
+    /// <summary>The browser section's header warns while a cookies or sessions row is ticked: ticking it logs the user out of websites. Shown beside the title so a collapsed section still says so.</summary>
+    public bool ShowsBrowserWarning => Key == CleanupGroupKey.Browser
+        && Items.Any(i => CleanupViewModel.IsInRunScope(i)
+            && i.Target.Browser?.Kind is BrowserDataKind.Cookies or BrowserDataKind.Sessions);
+
+    public string BrowserWarningText => LocalizationService.Instance["CleanupBrowserGroupWarning"];
 
     /// <summary>The registry group header's inline note: there is no switch for the backup, only a sentence saying where it goes. Read live from <see cref="Models.Settings.RegistryCleanupSettings"/>, since another window may change it.</summary>
     public string RegistryBackupNoteText => _registrySettings is { } settings
@@ -172,8 +180,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
 
     public string SelectedRiskHint => CleanupItemViewModel.SelectedRiskHint(SelectedRiskLevel);
 
-    private static bool IsEligibleForGroupToggle(CleanupItemViewModel item) =>
-        item.Target.Kind != CleanupKind.Defragmentation && item.Target.RiskLevel != CleanupRiskLevel.Risky;
+    private static bool IsEligibleForGroupToggle(CleanupItemViewModel item) => CleanupHeadlessRules.AllowsBulkSelection(item.Target);
 
     /// <summary>Tri-state for the header checkbox, bound one-way; the toggle is <see cref="ToggleSelectionCommand"/>.</summary>
     public bool? IsSelected => SelectedCount switch
@@ -203,6 +210,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         {
             case nameof(CleanupItemViewModel.IsSelected):
                 OnPropertyChanged(nameof(IsSelected));
+                OnPropertyChanged(nameof(ShowsBrowserWarning));
                 OnPropertyChanged(nameof(SelectedCount));
                 OnPropertyChanged(nameof(SelectedCountText));
                 OnPropertyChanged(nameof(ChosenSizeText));
@@ -261,5 +269,6 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         OnPropertyChanged(nameof(FreedText));
         OnPropertyChanged(nameof(RegistryBackupNoteText));
         OnPropertyChanged(nameof(NoSpaceHintText));
+        OnPropertyChanged(nameof(BrowserWarningText));
     }
 }

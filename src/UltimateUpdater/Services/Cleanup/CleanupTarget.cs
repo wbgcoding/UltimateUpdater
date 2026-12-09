@@ -15,6 +15,14 @@ public sealed record RepairStep(string Executable, string[] Arguments, string La
 public sealed record DirectoryCleanCommand(
     string ToolName, string? FallbackPath, string[] Arguments, string Label, TimeSpan Timeout)
 {
+    /// <summary>True: the tool is only ever <see cref="FallbackPath"/> (a plain file reached through no link) and the
+    /// trusted lookup, which reads <c>PATH</c>, is never asked. For a tool that belongs to one checked installation.</summary>
+    public bool FallbackPathOnly { get; init; }
+
+    /// <summary>Variables set for the tool on top of the inherited environment, so a value from the user's environment
+    /// cannot point it at another folder.</summary>
+    public IReadOnlyDictionary<string, string>? Environment { get; init; }
+
     /// <summary>The argument that stands for the folder the command is run for.</summary>
     public const string FolderToken = "{folder}";
 
@@ -98,6 +106,23 @@ public sealed record CleanupTarget(
     public IReadOnlyList<string> ExcludedDirectories { get; init; } = [];
 
     /// <summary>
+    /// Folders below one root of <see cref="Directories"/> that only the machine's CURRENT state can name and that the
+    /// run must leave alone (Maven's locally installed artifacts): asked per root at scan and clean time, never
+    /// remembered from catalogue build time. Null for every target without such a rule.
+    /// </summary>
+    public Func<string, IReadOnlyList<string>>? KeptFolders { get; init; }
+
+    /// <summary>The folders to leave inside <paramref name="root"/>: the fixed list plus what <see cref="KeptFolders"/> finds now.</summary>
+    internal IReadOnlyList<string> ExcludedBelow(string root)
+    {
+        if (KeptFolders is null)
+            return ExcludedDirectories;
+
+        var kept = KeptFolders(root);
+        return kept.Count == 0 ? ExcludedDirectories : [.. ExcludedDirectories, .. kept];
+    }
+
+    /// <summary>
     /// Resource keys for the WORDS a formatted description needs (e.g. "USB drive", "SSD"),
     /// kept apart from <see cref="DescriptionKey"/> itself so nothing has to guess whether a given argument
     /// is a resource key or a literal value. Empty for every ordinary, plain-lookup target.
@@ -129,6 +154,14 @@ public sealed record CleanupTarget(
     public TimeSpan? MinFileAge { get; init; }
 
     /// <summary>
+    /// A folder of <see cref="Directories"/> that needs a longer age than <see cref="MinFileAge"/> (keyed by the
+    /// folder path, case-insensitive): Gradle's downloaded distributions are only offered once a month old.
+    /// A folder without an entry keeps the row's own age; an entry never shortens it.
+    /// </summary>
+    public IReadOnlyDictionary<string, TimeSpan> DirectoryMinFileAge { get; init; } =
+        new Dictionary<string, TimeSpan>(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
     /// The folder is owned by SYSTEM or TrustedInstaller and an ordinary user cannot delete anything in it,
     /// so an unelevated run would free nothing and still read "done". Such a target is skipped and flagged
     /// "needs admin" without an elevated helper (see <see cref="CleanupService.SkipsWithoutAdmin(CleanupTarget, bool)"/>).
@@ -141,6 +174,13 @@ public sealed record CleanupTarget(
     /// of <see cref="CleanupSafety.IsSafeToEmpty(string)"/>. Fixed in the catalogue; never read from the pipe.
     /// </summary>
     public bool DriverInstallerFolders { get; init; }
+
+    /// <summary>
+    /// Set only on a <see cref="CleanupKind.BrowserData"/> target: which installed browser and which data kind
+    /// it cleans. Found on the own machine when the catalogue is built, never read from the pipe; the row is
+    /// unelevated, so the elevated worker never resolves it.
+    /// </summary>
+    public BrowserDataSpec? Browser { get; init; }
 
     /// <summary>
     /// The Disk Cleanup handlers a <see cref="CleanupKind.DiskCleanup"/> target runs. Only two shapes are ever

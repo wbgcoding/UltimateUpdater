@@ -106,6 +106,41 @@ public class CleanupGroupsTests
         Assert.False(new CleanupItemViewModel(byId["system-repair-dism"], () => { }).IsComponentCleanup);
     }
 
+    /// <summary>Ticking a cookies or sessions row means a logout from websites, so the browser section says so
+    /// in its header, live, and stays quiet for the harmless rows.</summary>
+    [Fact]
+    public void The_browser_group_warns_only_while_cookies_or_sessions_are_ticked()
+    {
+        var edge = new InstalledBrowser("edge", "Microsoft Edge", BrowserFamily.Chromium, ["msedge"], []);
+        var rows = CleanupCatalog.BrowserTargets([edge]).Select(t => new CleanupItemViewModel(t, () => { })).ToList();
+        var group = new CleanupGroupViewModel(CleanupGroupKey.Browser, rows);
+        var changed = new List<string?>();
+        group.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        CleanupItemViewModel Row(BrowserDataKind kind) => rows.Single(r => r.Target.Browser!.Kind == kind);
+
+        Assert.False(group.ShowsBrowserWarning);
+
+        Row(BrowserDataKind.Cache).IsSelected = true;
+        Row(BrowserDataKind.History).IsSelected = true;
+        Assert.False(group.ShowsBrowserWarning);
+
+        Row(BrowserDataKind.Cookies).IsSelected = true;
+        Assert.True(group.ShowsBrowserWarning);
+        Assert.Contains(nameof(CleanupGroupViewModel.ShowsBrowserWarning), changed);
+
+        Row(BrowserDataKind.Cookies).IsSelected = false;
+        Row(BrowserDataKind.Sessions).IsSelected = true;
+        Assert.True(group.ShowsBrowserWarning);
+
+        Row(BrowserDataKind.Sessions).IsSelected = false;
+        Assert.False(group.ShowsBrowserWarning);
+
+        // Another section never shows it, even with the same rows ticked.
+        var other = new CleanupGroupViewModel(CleanupGroupKey.Caches, rows);
+        Row(BrowserDataKind.Cookies).IsSelected = true;
+        Assert.False(other.ShowsBrowserWarning);
+    }
+
     [Fact]
     public void A_mixed_group_still_shows_the_known_size()
     {
@@ -246,6 +281,18 @@ public class CleanupGroupsTests
         Assert.Equal(CleanupGroupKey.ProgramsAndLeftovers, CleanupGroups.For(byId["leftover-programs"]));
         Assert.Equal(CleanupGroupKey.ProgramsAndLeftovers, CleanupGroups.For(byId["old-python-versions"]));
         Assert.Equal(CleanupGroupKey.Caches, CleanupGroups.For(byId["pip-install-leftovers"]));
+    }
+
+    [Fact]
+    public void The_own_data_rows_are_in_caches_and_follow_each_other()
+    {
+        var ids = CleanupCatalog.Build().Select(t => t.Id).ToList();
+        string[] own = ["app-own-logs", "app-own-crash-dumps", "app-own-icon-cache", "app-own-registry-backups", "app-own-driver-backups"];
+        var byId = CleanupCatalog.Build().ToDictionary(t => t.Id);
+
+        foreach (var id in own)
+            Assert.Equal(CleanupGroupKey.Caches, CleanupGroups.For(byId[id]));
+        Assert.Equal(own, ids.Skip(ids.IndexOf(own[0])).Take(own.Length));
     }
 
     [Fact]

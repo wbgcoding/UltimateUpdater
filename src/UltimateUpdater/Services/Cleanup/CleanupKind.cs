@@ -66,4 +66,40 @@ public enum CleanupKind
     /// never a direct delete of its install folder.
     /// </summary>
     OldPythonVersions,
+
+    /// <summary>
+    /// One kind of data (cache, history, cookies, ...) of one installed browser, across its profiles; see
+    /// <see cref="BrowserDataSafety"/>. Unelevated only, never while the browser runs, and only the exact files
+    /// the allow-list names: passwords, bookmarks, extensions and settings are never touched.
+    /// </summary>
+    BrowserData,
+
+    /// <summary>
+    /// Docker's build cache: measured by <c>docker system df</c> and emptied by <c>docker builder prune --force</c>
+    /// only, never <c>system prune</c> and never an image, container or volume. Unelevated, one row, and a
+    /// stopped Docker is "not available", never started by the cleanup. See <c>CleanupService.Docker</c>.
+    /// </summary>
+    DockerBuildCache,
+
+    /// <summary>
+    /// Installed .NET SDKs and runtimes a newer patch of the same series has replaced; see
+    /// <see cref="DotnetVersionDiscovery"/>. Every row is individually selectable and none is pre-selected. Removal runs
+    /// the installation's own registered uninstaller through the uninstaller's runner (which elevates a machine-wide setup
+    /// itself), never a delete of the folder; unelevated in this app, refused in the elevated worker.
+    /// </summary>
+    OldDotnetVersions,
+
+    /// <summary>
+    /// The system restore points but the newest, removed one by one through the restore API (never the volume shadow copy
+    /// tool and never the shadow-copy classes, which would also hit backups). Runs in the elevated worker only; see
+    /// <see cref="RestorePointTrimmer"/>.
+    /// </summary>
+    RestorePoints,
+
+    /// <summary>
+    /// The hibernation file (hiberfil.sys): an info row, never ticked and never counted in any total, with one button that
+    /// switches hibernation off or on in the elevated worker (see <see cref="HibernationWorker"/>). It has no scan result
+    /// and no clean step: the window reads <see cref="HibernationInfo"/> itself.
+    /// </summary>
+    HibernationInfo,
 }
