@@ -3977,6 +3977,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>De wijziging kon niet worden toegepast.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Verplaatst naar de prullenbak van het beheerdersaccount {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Herinner me over 1 uur</value>
   </data>

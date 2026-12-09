@@ -3977,6 +3977,9 @@ Esto no se puede deshacer.</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>No se pudo aplicar el cambio.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Movido a la papelera de reciclaje de la cuenta de administrador {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Recordármelo en 1 hora</value>
   </data>

@@ -3977,6 +3977,9 @@ Continuer avec les droits administrateur ?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>La modification n'a pas pu être appliquée.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Déplacé vers la corbeille du compte administrateur {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Me le rappeler dans 1 heure</value>
   </data>

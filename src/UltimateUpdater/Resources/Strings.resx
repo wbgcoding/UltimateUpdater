@@ -3977,6 +3977,9 @@ Continue with admin rights?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>The change could not be applied.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Moved to the recycle bin of the administrator account {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Remind me in 1 hour</value>
   </data>

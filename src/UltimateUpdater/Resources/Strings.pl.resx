@@ -3977,6 +3977,9 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Nie udało się zastosować zmiany.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Przeniesiono do kosza konta administratora {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Przypomnij za godzinę</value>
   </data>

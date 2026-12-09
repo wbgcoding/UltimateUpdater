@@ -3977,6 +3977,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Modificarea nu a putut fi aplicată.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Mutat în coșul de reciclare al contului de administrator {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Reamintește-mi peste 1 oră</value>
   </data>

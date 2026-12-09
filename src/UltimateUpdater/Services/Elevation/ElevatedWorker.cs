@@ -77,6 +77,8 @@ public static partial class ElevatedWorker
         HibernationWorker.JobKind => false,
         // Registry switches, service and task changes: one at a time on their own lane, beside installs and cleanups.
         StartupWorker.ChangeKind => true,
+        // One edit, rename or recycle in the common startup folder: on the same lane, one at a time.
+        StartupFolderWorker.JobKind => true,
         // A read of the startup measurement files: nothing is changed, so it runs beside everything else.
         StartupImpactWorker.JobKind => false,
         _ => true,
@@ -437,6 +439,8 @@ public static partial class ElevatedWorker
                 await BackgroundService.ServiceWorker.RunJobAsync(job.Kind, job.Payload, writer, job.Id, logging);
             else if (job.Kind == StartupWorker.ChangeKind)
                 await StartupWorker.RunChangeJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
+            else if (job.Kind == StartupFolderWorker.JobKind)
+                await StartupFolderWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else if (job.Kind == StartupImpactWorker.JobKind)
                 await StartupImpactWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else

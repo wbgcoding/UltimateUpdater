@@ -3977,6 +3977,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Non è stato possibile applicare la modifica.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Spostato nel cestino dell'account amministratore {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Ricordamelo tra 1 ora</value>
   </data>

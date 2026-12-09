@@ -3977,6 +3977,9 @@ Continuar com direitos de administrador?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Não foi possível aplicar a alteração.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Movido para a reciclagem da conta de administrador {0}.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Lembrar daqui a 1 hora</value>
   </data>

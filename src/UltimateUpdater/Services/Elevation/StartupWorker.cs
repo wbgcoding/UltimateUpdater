@@ -97,7 +97,7 @@ internal static partial class StartupWorker
     /// <summary>Test seam: replaces the real registry, SCM and Task Scheduler.</summary>
     internal static readonly AsyncLocal<IStartupSystem?> SystemForTest = new();
 
-    internal static bool IsStartupKind(string kind) => kind is ChangeKind;
+    internal static bool IsStartupKind(string kind) => kind is ChangeKind or StartupFolderWorker.JobKind;
 
     private static readonly HashSet<string> ApprovedKeys = new(StringComparer.Ordinal) { "Run", "Run32", "StartupFolder" };
 

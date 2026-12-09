@@ -3977,6 +3977,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Değişiklik uygulanamadı.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>Yönetici hesabı {0} için geri dönüşüm kutusuna taşındı.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>1 saat sonra hatırlat</value>
   </data>

@@ -18,6 +18,9 @@ internal static class KnownFolderPaths
     /// <summary>The signed-in user's Downloads folder, or null when the shell cannot say.</summary>
     internal static string? Downloads() => Resolve(DownloadsId);
 
+    /// <summary>The all-users startup folder (<c>FOLDERID_CommonStartup</c>), or null when the shell cannot say.</summary>
+    internal static string? CommonStartup() => Resolve(new("82A5EA35-D9CD-47C5-9629-E15D2F714E6E"));
+
     internal static string? Windows() => Resolve(new("F38BF404-1D43-42F2-9305-67DE0B28FC23"));
     internal static string? ProgramFiles() => Resolve(new("905E63B6-C1BF-494E-B29C-65B732D3D21A"));
     internal static string? ProgramFilesX86() => Resolve(new("7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E"));

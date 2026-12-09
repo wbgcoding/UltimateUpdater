@@ -3977,6 +3977,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Die Änderung konnte nicht angewendet werden.</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>In den Papierkorb des Administratorkontos {0} verschoben.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>In 1 Stunde erinnern</value>
   </data>

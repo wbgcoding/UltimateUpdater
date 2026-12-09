@@ -138,6 +138,59 @@ internal sealed class StartMenuShortcuts
         }
     }
 
+    /// <summary>The target and the argument line a shortcut stores, unexpanded; null when it cannot be read.</summary>
+    internal static (string Target, string Arguments)? ReadCommand(string linkPath)
+    {
+        object? created = null;
+        try
+        {
+            created = new ShellLink();
+            ((IPersistFile)created).Load(linkPath, 0);
+            var link = (IShellLinkW)created;
+            var target = new StringBuilder(1024);
+            link.GetPath(target, target.Capacity, IntPtr.Zero, 0);
+            var arguments = new StringBuilder(2048);
+            link.GetArguments(arguments, arguments.Capacity);
+            return (target.ToString(), arguments.ToString());
+        }
+        catch (Exception ex) when (ex is COMException or IOException or UnauthorizedAccessException or InvalidCastException)
+        {
+            return null;
+        }
+        finally
+        {
+            if (created is not null)
+                Marshal.ReleaseComObject(created);
+        }
+    }
+
+    /// <summary>
+    /// Writes a shortcut file. With <paramref name="keepExisting"/> the file is loaded first, so its icon, window
+    /// state and description stay and only the target, the arguments and the working folder change. The caller
+    /// has validated every value; nothing here starts the target.
+    /// </summary>
+    internal static void WriteLink(string linkPath, string target, string? arguments, bool keepExisting)
+    {
+        object? created = null;
+        try
+        {
+            created = new ShellLink();
+            if (keepExisting)
+                ((IPersistFile)created).Load(linkPath, 0);
+
+            var link = (IShellLinkW)created;
+            link.SetPath(target);
+            link.SetArguments(arguments ?? string.Empty);
+            link.SetWorkingDirectory(Path.GetDirectoryName(target) ?? string.Empty);
+            ((IPersistFile)created).Save(linkPath, true);
+        }
+        finally
+        {
+            if (created is not null)
+                Marshal.ReleaseComObject(created);
+        }
+    }
+
     private static string? Expand(string value)
     {
         if (string.IsNullOrWhiteSpace(value))

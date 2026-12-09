@@ -3977,6 +3977,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>无法应用此更改。</value>
   </data>
+  <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
+    <value>已移至管理员帐户 {0} 的回收站。</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>1 小时后提醒我</value>
   </data>
