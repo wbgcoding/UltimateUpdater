@@ -33,6 +33,7 @@ public static class UriLauncher
     private static readonly HashSet<string> AllowedExactUris = new(StringComparer.OrdinalIgnoreCase)
     {
         "ms-settings:appsfeatures",     // UninstallerWindow: the installed apps list, for a row the app cannot remove itself
+        "ms-settings:startupapps",      // Startup window: Windows' own switch for a Store app's startup task
     };
 
     /// <summary>
@@ -53,8 +54,9 @@ public static class UriLauncher
     /// on the UI thread, and nothing here needs the result. <paramref name="allowNetworkPath"/> is for a folder
     /// of the app's own that the user may have put on a share; see <see cref="IsLaunchable"/>.
     /// </summary>
-    public static void LaunchDetached(string target, LoggingService logging, bool allowNetworkPath = false) =>
-        _ = Task.Run(() => Launch(target, logging, allowNetworkPath));
+    public static void LaunchDetached(string target, LoggingService logging, bool allowNetworkPath = false,
+        string? arguments = null) =>
+        _ = Task.Run(() => Launch(target, logging, allowNetworkPath, arguments));
 
     /// <summary>
     /// Opens a folder of the app's own in Explorer, creating it first: Explorer answers a path that does not
@@ -79,7 +81,8 @@ public static class UriLauncher
         }
     }
 
-    public static bool Launch(string target, LoggingService logging, bool allowNetworkPath = false)
+    /// <summary><paramref name="arguments"/> is the argument line for a program target (never run through a command interpreter).</summary>
+    public static bool Launch(string target, LoggingService logging, bool allowNetworkPath = false, string? arguments = null)
     {
         // A bare name would be resolved by ShellExecute's own search order, which includes the working directory,
         // so a planted file could be launched instead. Only a real URI or an existing absolute path is accepted.
@@ -94,6 +97,7 @@ public static class UriLauncher
             using var process = Process.Start(new ProcessStartInfo
             {
                 FileName = target,
+                Arguments = arguments ?? string.Empty,
                 UseShellExecute = true,
             });
             return true;
