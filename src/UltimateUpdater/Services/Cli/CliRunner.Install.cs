@@ -23,6 +23,7 @@ internal sealed partial class CliRunner
 
         // Every id is checked before anything installs: one wrong name stops the whole call.
         var chosen = new List<CliRow>();
+        var namedSkipped = false;
         if (command.All)
         {
             chosen.AddRange(scan.Rows.Where(r => !r.Hidden && !r.HeldBack && (command.IncludeMajor || !r.Major)));
@@ -50,7 +51,21 @@ internal sealed partial class CliRunner
                 return unexplained ? ExitUsage : ExitFailed;
             }
 
-            chosen.AddRange(command.Ids.Select(id => byKey[id]));
+            // A name is not a way around the user's own rules: an update they ignored, snoozed or held back stays out unless
+            // --force says it is meant.
+            foreach (var id in command.Ids)
+            {
+                var row = byKey[id];
+                var reason = command.Force ? null : NotWithoutForceReason(row);
+                if (reason is null)
+                {
+                    chosen.Add(row);
+                    continue;
+                }
+
+                output.WriteLine($"skipped {CliText.Field(row.Key)}: {reason}");
+                namedSkipped = true;
+            }
         }
 
         // Rows that cannot be installed here are named, not failed.
@@ -70,12 +85,17 @@ internal sealed partial class CliRunner
         }
 
         var runId = Guid.NewGuid().ToString("N");
+        var beforeRunningCheck = toInstall.Count;
         toInstall = await SkipRunningProgramsAsync(toInstall, runId);
+        namedSkipped |= !command.All && toInstall.Count < beforeRunningCheck;
+
+        // Done only when everything asked for was done: a named update left out is not a success a script may rely on.
+        var leftOut = namedSkipped ? ExitSkipped : ExitDone;
 
         if (toInstall.Count == 0)
         {
             output.WriteLine("0 updated, 0 failed");
-            return ExitDone;
+            return leftOut;
         }
 
         var outcomes = new Dictionary<string, InstallOutcome>(StringComparer.Ordinal);
@@ -129,7 +149,22 @@ internal sealed partial class CliRunner
         if (restart)
             output.WriteLine("A restart is needed to finish.");
 
-        return failed > 0 ? ExitFailed : ExitDone;
+        return failed > 0 ? ExitFailed : leftOut;
+    }
+
+    /// <summary>Why a named row stays out of the run without <c>--force</c>, or null when it may go ahead.</summary>
+    private static string? NotWithoutForceReason(CliRow row)
+    {
+        if (row.Ignored)
+            return "it is on your ignore list, add --force to install it anyway";
+
+        if (row.Snoozed)
+            return "it is snoozed, add --force to install it anyway";
+
+        if (row.HeldBack)
+            return "it is held back, add --force to install it anyway";
+
+        return null;
     }
 
     private static InstallOutcome Describe(CliRow row, InstallItemStatus status)

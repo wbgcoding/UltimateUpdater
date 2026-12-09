@@ -19,18 +19,26 @@ internal sealed partial class CliRunner(ICliOutput output, LoggingService loggin
     /// <summary>The window or tray copy (or another command line run) holds the single-instance lock.</summary>
     public const int ExitAlreadyRunning = 3;
 
+    /// <summary>
+    /// Nothing failed, but an update that was named on the command line was left out: it is ignored, snoozed or held back
+    /// (without <c>--force</c>), or its program is running. A script that needs that update installed must not read this as done.
+    /// </summary>
+    public const int ExitSkipped = 4;
+
     /// <summary>The usage text, line by line. Printed by <c>--help</c> and after a usage error.</summary>
     public static IReadOnlyList<string> UsageLines { get; } =
     [
         "Ultimate Updater command line",
         "",
         "  UltimateUpdater.exe --list [updates|programs|profiles] [--json]",
-        "  UltimateUpdater.exe --install <source:id> [<source:id> ...]",
+        "  UltimateUpdater.exe --install <source:id> [<source:id> ...] [--force]",
         "  UltimateUpdater.exe --install all [--include-major]",
         "  UltimateUpdater.exe --cleanup <profile>",
         "  UltimateUpdater.exe --help",
         "",
-        "Exit codes: 0 done, 1 some items failed, 2 wrong arguments, 3 Ultimate Updater is already running.",
+        "--force installs a named update that is ignored, snoozed or held back.",
+        "Exit codes: 0 done, 1 some items failed, 2 wrong arguments, 3 Ultimate Updater is already running,",
+        "4 a named update was left out (ignored, snoozed, held back or its program is running).",
         "In cmd run it with: start /wait \"\" UltimateUpdater.exe --list",
         "In PowerShell pipe it: .\\UltimateUpdater.exe --list --json | ConvertFrom-Json",
     ];

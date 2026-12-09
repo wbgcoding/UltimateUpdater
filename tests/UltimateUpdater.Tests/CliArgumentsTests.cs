@@ -124,6 +124,29 @@ public class CliArgumentsTests
         Assert.False(CliArguments.Parse(["--list"]).Command!.MockSources);
     }
 
+    [Fact]
+    public void Force_goes_with_named_ids_only()
+    {
+        var named = CliArguments.Parse(["--install", "npm:a", "--FORCE", "npm:b"]).Command!;
+        Assert.True(named.Force);
+        Assert.Equal(["npm:a", "npm:b"], named.Ids);
+
+        Assert.False(CliArguments.Parse(["--install", "npm:a"]).Command!.Force);
+        Assert.Contains("--force", CliArguments.Parse(["--install", "all", "--force"]).Error);
+        Assert.NotNull(CliArguments.Parse(["--install", "--force"]).Error);
+        Assert.NotNull(CliArguments.Parse(["--list", "--force"]).Error);
+        Assert.NotNull(CliArguments.Parse(["--cleanup", "standard", "--force"]).Error);
+    }
+
+    [Fact]
+    public void The_usage_text_names_force_and_exit_4()
+    {
+        var text = string.Join("\n", CliRunner.UsageLines);
+
+        Assert.Contains("--force", text);
+        Assert.Contains("4 a named update was left out", text);
+    }
+
     [Theory]
     [InlineData("--MOCK-SOURCES")]
     [InlineData("--Mock-Sources")]

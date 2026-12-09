@@ -34,6 +34,9 @@ public sealed record CliCommand(CliCommandKind Kind)
     /// <summary><c>--include-major</c>: <c>all</c> also takes updates whose first version number goes up.</summary>
     public bool IncludeMajor { get; init; }
 
+    /// <summary><c>--force</c>: named ids are installed even when they are ignored, snoozed or held back.</summary>
+    public bool Force { get; init; }
+
     /// <summary>The profile id or name after <c>--cleanup</c>.</summary>
     public string? Profile { get; init; }
 
@@ -68,6 +71,7 @@ public static class CliArguments
     private const string HelpSwitch = "--help";
     private const string JsonSwitch = "--json";
     private const string IncludeMajorSwitch = "--include-major";
+    private const string ForceSwitch = "--force";
     private const string MockSourcesSwitch = "--mock-sources";
 
     public static CliParseResult Parse(string[] args)
@@ -141,11 +145,14 @@ public static class CliArguments
     private static CliParseResult ParseInstall(List<string> words, bool mock)
     {
         var includeMajor = false;
+        var force = false;
         var named = new List<string>();
         foreach (var word in words)
         {
             if (string.Equals(word, IncludeMajorSwitch, StringComparison.OrdinalIgnoreCase))
                 includeMajor = true;
+            else if (string.Equals(word, ForceSwitch, StringComparison.OrdinalIgnoreCase))
+                force = true;
             else if (word.StartsWith("--", StringComparison.Ordinal))
                 return Fail("unknown switch: " + Shown(word));
             else
@@ -158,6 +165,9 @@ public static class CliArguments
         var all = named.Any(w => string.Equals(w, "all", StringComparison.OrdinalIgnoreCase));
         if (all)
         {
+            if (force)
+                return Fail("--force only goes with named ids");
+
             return named.Count == 1
                 ? Ok(new CliCommand(CliCommandKind.Install) { All = true, IncludeMajor = includeMajor, MockSources = mock })
                 : Fail("all cannot be combined with ids");
@@ -176,7 +186,7 @@ public static class CliArguments
                 ids.Add(word);
         }
 
-        return Ok(new CliCommand(CliCommandKind.Install) { Ids = ids, MockSources = mock });
+        return Ok(new CliCommand(CliCommandKind.Install) { Ids = ids, MockSources = mock, Force = force });
     }
 
     private static CliParseResult ParseCleanup(List<string> words, bool mock)

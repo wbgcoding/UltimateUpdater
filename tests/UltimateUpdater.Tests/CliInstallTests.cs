@@ -182,10 +182,112 @@ public sealed class CliInstallTests : IDisposable
 
         var code = await _kit.RunAsync(runner, "--install", "npm:Mozilla.Firefox", "npm:other");
 
-        Assert.Equal(CliRunner.ExitDone, code);
+        Assert.Equal(CliRunner.ExitSkipped, code);
         Assert.Equal(["other"], npm.Installed);
         Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped npm:Mozilla.Firefox: Firefox is running", StringComparison.Ordinal));
         var entry = Assert.Single(_kit.History.Read(), e => e.ItemId == "Mozilla.Firefox");
         Assert.False(entry.Success);
+    }
+
+    [Fact]
+    public async Task A_running_program_under_all_is_not_a_named_skip()
+    {
+        var npm = Npm(Item("npm", "Mozilla.Firefox", "Firefox", "1.0", "1.1"), Item("npm", "other", "other", "1.0", "1.1"));
+        var runner = _kit.Runner([npm], withQueue: true, runningProcesses: () => ["firefox"]);
+
+        var code = await _kit.RunAsync(runner, "--install", "all");
+
+        Assert.Equal(CliRunner.ExitDone, code);
+        Assert.Equal(["other"], npm.Installed);
+    }
+
+    [Fact]
+    public async Task A_running_program_alone_gives_exit_4_not_done()
+    {
+        var npm = Npm(Item("npm", "Mozilla.Firefox", "Firefox"));
+        var runner = _kit.Runner([npm], withQueue: true, runningProcesses: () => ["firefox"]);
+
+        var code = await _kit.RunAsync(runner, "--install", "npm:Mozilla.Firefox");
+
+        Assert.Equal(CliRunner.ExitSkipped, code);
+        Assert.Empty(npm.Installed);
+    }
+
+    private FakeSource NamedRuleItems()
+    {
+        _kit.Settings.Current.Install.HoldBackDays = 7;
+        _kit.Settings.Current.Excludes.Add("npm:ignored");
+        _kit.Settings.Current.Snoozed["npm:snoozed"] = DateTimeOffset.UtcNow.AddDays(2);
+        return Npm(
+            Item("npm", "plain", "plain", "1.0", "1.1"),
+            Item("npm", "ignored", "ignored", "1.0", "1.1"),
+            Item("npm", "snoozed", "snoozed", "1.0", "1.1"),
+            Item("npm", "fresh", "fresh", "1.0", "1.1", published: DateTimeOffset.UtcNow.AddHours(-3)));
+    }
+
+    [Fact]
+    public async Task A_named_ignored_snoozed_or_held_back_id_is_skipped_with_its_reason_and_gives_exit_4()
+    {
+        var npm = NamedRuleItems();
+        var runner = _kit.Runner([npm], withQueue: true);
+
+        var code = await _kit.RunAsync(runner, "--install", "npm:plain", "npm:ignored", "npm:snoozed", "npm:fresh");
+
+        Assert.Equal(CliRunner.ExitSkipped, code);
+        Assert.Equal(["plain"], npm.Installed);
+        Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped npm:ignored: it is on your ignore list", StringComparison.Ordinal));
+        Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped npm:snoozed: it is snoozed", StringComparison.Ordinal));
+        Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped npm:fresh: it is held back", StringComparison.Ordinal));
+        Assert.Equal("1 updated, 0 failed", _kit.Output.Lines[^1]);
+    }
+
+    [Fact]
+    public async Task A_named_id_that_is_only_ignored_installs_nothing_and_is_not_done()
+    {
+        var npm = NamedRuleItems();
+        var runner = _kit.Runner([npm], withQueue: true);
+
+        var code = await _kit.RunAsync(runner, "--install", "npm:ignored");
+
+        Assert.Equal(CliRunner.ExitSkipped, code);
+        Assert.Empty(npm.Installed);
+        Assert.Equal("0 updated, 0 failed", _kit.Output.Lines[^1]);
+    }
+
+    [Fact]
+    public async Task Force_installs_the_named_ids_the_rules_would_leave_out()
+    {
+        var npm = NamedRuleItems();
+        var runner = _kit.Runner([npm], withQueue: true);
+
+        var code = await _kit.RunAsync(runner, "--install", "npm:ignored", "npm:snoozed", "npm:fresh", "--force");
+
+        Assert.Equal(CliRunner.ExitDone, code);
+        Assert.Equal(["fresh", "ignored", "snoozed"], npm.Installed.Order().ToArray());
+        Assert.DoesNotContain(_kit.Output.Lines, l => l.StartsWith("skipped", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task A_failure_wins_over_a_skip_in_the_exit_code()
+    {
+        var npm = NamedRuleItems();
+        npm.FailInstall.Add("plain");
+        var runner = _kit.Runner([npm], withQueue: true);
+
+        var code = await _kit.RunAsync(runner, "--install", "npm:plain", "npm:ignored");
+
+        Assert.Equal(CliRunner.ExitFailed, code);
+    }
+
+    [Fact]
+    public async Task Force_does_not_reach_a_running_program()
+    {
+        var npm = Npm(Item("npm", "Mozilla.Firefox", "Firefox"));
+        var runner = _kit.Runner([npm], withQueue: true, runningProcesses: () => ["firefox"]);
+
+        var code = await _kit.RunAsync(runner, "--install", "npm:Mozilla.Firefox", "--force");
+
+        Assert.Equal(CliRunner.ExitSkipped, code);
+        Assert.Empty(npm.Installed);
     }
 }
