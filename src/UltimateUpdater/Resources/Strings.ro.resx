@@ -3911,6 +3911,15 @@ Continuați cu drepturi de administrator?</value>
   <data name="HistoryTryAgainTooltip" xml:space="preserve">
     <value>Pune din nou această actualizare în coada ferestrei principale.</value>
   </data>
+  <data name="HistoryClear" xml:space="preserve">
+    <value>Șterge istoricul</value>
+  </data>
+  <data name="HistoryClearConfirmTitle" xml:space="preserve">
+    <value>Ștergi istoricul actualizărilor?</value>
+  </data>
+  <data name="HistoryClearConfirm" xml:space="preserve">
+    <value>Elimină toate intrările. Intrările încă necesare pentru a anula o dezinstalare rămân.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Instalezi din nou {0} cu winget? Se descarcă de la zero.</value>
   </data>

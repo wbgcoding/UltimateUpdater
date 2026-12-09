@@ -3911,6 +3911,15 @@ Continuare con privilegi di amministratore?</value>
   <data name="HistoryTryAgainTooltip" xml:space="preserve">
     <value>Rimette in coda questo aggiornamento nella finestra principale.</value>
   </data>
+  <data name="HistoryClear" xml:space="preserve">
+    <value>Cancella cronologia</value>
+  </data>
+  <data name="HistoryClearConfirmTitle" xml:space="preserve">
+    <value>Cancellare la cronologia degli aggiornamenti?</value>
+  </data>
+  <data name="HistoryClearConfirm" xml:space="preserve">
+    <value>Rimuove tutte le voci. Quelle ancora necessarie per annullare una disinstallazione vengono mantenute.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Installare di nuovo {0} con winget? Viene scaricato da zero.</value>
   </data>

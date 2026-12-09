@@ -522,28 +522,83 @@ public sealed class HistoryService
                 if (kept.Count == entries.Count)
                     return;
 
-                // Survivors go to a temp file and replace the active one in a single move, like SettingsService and
-                // EnrichmentCache, so a crash or AV lock cannot lose both files. The rotated file goes last on purpose:
-                // interrupted after the move, its rows are read twice rather than lost.
-                AtomicFile.WriteAllText(_path, survivors.ToString());
-                File.Delete(_path + ".1");
-
-                // The survivors are already in memory, in file order, so an existing index is rebuilt from them without
-                // another read; one not built yet stays unbuilt.
-                if (_rollbackIndex is not null)
-                {
-                    var index = new ConcurrentDictionary<string, HistoryEntry>(StringComparer.Ordinal);
-                    foreach (var entry in kept.Where(QualifiesForRollback))
-                        index[RollbackKey(entry)] = entry;
-                    _rollbackIndex = index;
-                }
-
-                // Pruned rows leave the tally too; the next count reads the consolidated file once.
-                _unchangedCounts = null;
+                CommitSurvivors(kept, survivors.ToString());
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
             {
                 _logging.Warn($"The install history could not be pruned: {ex.Message}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// Survivors go to a temp file and replace the active one in a single move, like SettingsService and
+    /// EnrichmentCache, so a crash or AV lock cannot lose both files. The rotated file goes last on purpose:
+    /// interrupted after the move, its rows are read twice rather than lost. Called under the lock.
+    /// </summary>
+    private void CommitSurvivors(List<HistoryEntry> kept, string text)
+    {
+        AtomicFile.WriteAllText(_path, text);
+        File.Delete(_path + ".1");
+
+        // The survivors are already in memory, in file order, so an existing index is rebuilt from them without
+        // another read; one not built yet stays unbuilt.
+        if (_rollbackIndex is not null)
+        {
+            var index = new ConcurrentDictionary<string, HistoryEntry>(StringComparer.Ordinal);
+            foreach (var entry in kept.Where(QualifiesForRollback))
+                index[RollbackKey(entry)] = entry;
+            _rollbackIndex = index;
+        }
+
+        // Dropped rows leave the tally too; the next count reads the consolidated file once.
+        _unchangedCounts = null;
+    }
+
+    /// <summary>
+    /// True for an entry the history must keep when it is cleared: a rollback (the way back to the version before)
+    /// and a leftovers entry whose quarantine folder can still be restored.
+    /// </summary>
+    internal static bool IsNeededForUndo(HistoryEntry entry, DateTime now) =>
+        entry.IsRollback
+        || Uninstall.QuarantineStore.IsRestorable(entry.QuarantineUser, now)
+        || Uninstall.QuarantineStore.IsRestorable(entry.QuarantineMachine, now);
+
+    /// <summary>
+    /// "Clear history": removes every entry except those <see cref="IsNeededForUndo"/>, from the active and the
+    /// rotated file alike, in one atomic rewrite. False when the files could not be read or written completely;
+    /// nothing is lost then.
+    /// </summary>
+    public bool ClearUpdates()
+    {
+        lock (_lock)
+        {
+            try
+            {
+                var entries = new List<HistoryEntry>();
+                var complete = ReadInto(_path + ".1", entries);
+                complete &= ReadInto(_path, entries);
+
+                // Writing the keepers back after a failed read would delete every row the read could not see.
+                if (!complete)
+                    return false;
+
+                var now = DateTime.Now;
+                var kept = entries.Where(e => IsNeededForUndo(e, now)).ToList();
+                if (kept.Count == entries.Count)
+                    return true;
+
+                var text = new StringBuilder();
+                foreach (var entry in kept)
+                    text.AppendLine(JsonSerializer.Serialize(entry, JsonOptions));
+
+                CommitSurvivors(kept, text.ToString());
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+            {
+                _logging.Warn($"The install history could not be cleared: {ex.Message}");
+                return false;
             }
         }
     }

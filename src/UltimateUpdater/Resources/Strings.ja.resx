@@ -3911,6 +3911,15 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="HistoryTryAgainTooltip" xml:space="preserve">
     <value>メインウィンドウでこの更新をもう一度キューに追加します。</value>
   </data>
+  <data name="HistoryClear" xml:space="preserve">
+    <value>履歴を消去</value>
+  </data>
+  <data name="HistoryClearConfirmTitle" xml:space="preserve">
+    <value>更新履歴を消去しますか?</value>
+  </data>
+  <data name="HistoryClearConfirm" xml:space="preserve">
+    <value>すべてのエントリを削除します。アンインストールの取り消しにまだ必要なエントリは残ります。</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>winget で {0} をもう一度インストールしますか？新しくダウンロードされます。</value>
   </data>

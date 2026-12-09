@@ -3911,6 +3911,15 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="HistoryTryAgainTooltip" xml:space="preserve">
     <value>Ponownie dodaje tę aktualizację do kolejki w oknie głównym.</value>
   </data>
+  <data name="HistoryClear" xml:space="preserve">
+    <value>Wyczyść historię</value>
+  </data>
+  <data name="HistoryClearConfirmTitle" xml:space="preserve">
+    <value>Wyczyścić historię aktualizacji?</value>
+  </data>
+  <data name="HistoryClearConfirm" xml:space="preserve">
+    <value>Usuwa wszystkie wpisy. Wpisy potrzebne jeszcze do cofnięcia odinstalowania zostają.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Zainstalować {0} ponownie przez winget? Zostanie pobrany od nowa.</value>
   </data>

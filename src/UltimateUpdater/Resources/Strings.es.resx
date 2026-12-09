@@ -3911,6 +3911,15 @@ Esto no se puede deshacer.</value>
   <data name="HistoryTryAgainTooltip" xml:space="preserve">
     <value>Vuelve a poner esta actualización en la cola de la ventana principal.</value>
   </data>
+  <data name="HistoryClear" xml:space="preserve">
+    <value>Borrar historial</value>
+  </data>
+  <data name="HistoryClearConfirmTitle" xml:space="preserve">
+    <value>¿Borrar el historial de actualizaciones?</value>
+  </data>
+  <data name="HistoryClearConfirm" xml:space="preserve">
+    <value>Elimina todas las entradas. Se conservan las que aún hacen falta para deshacer una desinstalación.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>¿Instalar {0} de nuevo con winget? Se descarga desde cero.</value>
   </data>

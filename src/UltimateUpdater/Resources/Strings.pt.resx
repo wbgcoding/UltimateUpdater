@@ -3911,6 +3911,15 @@ Continuar com direitos de administrador?</value>
   <data name="HistoryTryAgainTooltip" xml:space="preserve">
     <value>Coloca esta atualização novamente na fila da janela principal.</value>
   </data>
+  <data name="HistoryClear" xml:space="preserve">
+    <value>Limpar histórico</value>
+  </data>
+  <data name="HistoryClearConfirmTitle" xml:space="preserve">
+    <value>Limpar o histórico de atualizações?</value>
+  </data>
+  <data name="HistoryClearConfirm" xml:space="preserve">
+    <value>Remove todas as entradas. As que ainda são necessárias para desfazer uma desinstalação são mantidas.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Instalar {0} novamente com o winget? Ele é baixado de novo.</value>
   </data>

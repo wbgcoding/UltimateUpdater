@@ -22,6 +22,25 @@ public partial class HistoryWindow : FluentWindow
         Closing += (_, _) => viewModel.SaveTableLayout();
     }
 
+    /// <summary>The one destructive action in this window, so it is the one that asks (same split as the cleanup report
+    /// window: the window owns the dialog, the view model the action). The confirmation is an owned child, so the
+    /// click-away dismissal leaves this window alone while it is open.</summary>
+    private void OnClearHistory(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not HistoryViewModel viewModel)
+            return;
+
+        var loc = LocalizationService.Instance;
+        var confirmed = Dialogs.Confirm(
+            loc["HistoryClearConfirmTitle"],
+            loc["HistoryClearConfirm"],
+            confirmText: loc["HistoryClear"],
+            destructive: true);
+
+        if (confirmed)
+            viewModel.ClearUpdatesCommand.Execute(null);
+    }
+
     /// <summary>How far around the entry's timestamp a log excerpt may reach: wide enough to catch the "inst" lines
     /// of a real attempt, tight enough not to pull in an unrelated install.</summary>
     private static readonly TimeSpan LogExcerptWindow = TimeSpan.FromSeconds(30);

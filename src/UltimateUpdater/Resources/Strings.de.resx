@@ -3911,6 +3911,15 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="HistoryTryAgainTooltip" xml:space="preserve">
     <value>Stellt dieses Update im Hauptfenster erneut in die Warteschlange.</value>
   </data>
+  <data name="HistoryClear" xml:space="preserve">
+    <value>Verlauf leeren</value>
+  </data>
+  <data name="HistoryClearConfirmTitle" xml:space="preserve">
+    <value>Update-Verlauf leeren?</value>
+  </data>
+  <data name="HistoryClearConfirm" xml:space="preserve">
+    <value>Entfernt alle Einträge. Einträge, die noch zum Rückgängigmachen einer Deinstallation gebraucht werden, bleiben.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} erneut mit winget installieren? Es wird frisch heruntergeladen.</value>
   </data>

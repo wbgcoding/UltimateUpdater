@@ -3911,6 +3911,15 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="HistoryTryAgainTooltip" xml:space="preserve">
     <value>在主窗口中将此更新重新加入队列。</value>
   </data>
+  <data name="HistoryClear" xml:space="preserve">
+    <value>清除历史记录</value>
+  </data>
+  <data name="HistoryClearConfirmTitle" xml:space="preserve">
+    <value>要清除更新历史记录吗?</value>
+  </data>
+  <data name="HistoryClearConfirm" xml:space="preserve">
+    <value>将删除所有条目。仍需用于撤销卸载的条目会保留。</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>用 winget 重新安装 {0}？将重新下载。</value>
   </data>

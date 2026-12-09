@@ -142,6 +142,9 @@ public sealed partial class HistoryRowViewModel(
     /// <summary>A failed install can be queued again from here while the main table still offers that very update (same package, same target version); the main view model answers that through <c>findRow</c>.</summary>
     public bool CanTryAgain => onTryAgain is not null && Failed && findRow?.Invoke(entry) is not null;
 
+    /// <summary>The entry a "clear history" keeps: it is still needed to undo something.</summary>
+    internal bool IsNeededForUndo => HistoryService.IsNeededForUndo(entry, DateTime.Now);
+
     public string TryAgainHeader => LocalizationService.Instance["TryAgain"];
 
     public string TryAgainTooltip => LocalizationService.Instance["HistoryTryAgainTooltip"];
@@ -228,7 +231,7 @@ public partial class HistoryViewModel : ObservableObject
     private bool showOnlyFailed;
 
     /// <summary>One toggle button per source that appears in the history, so the row stays short and never offers a filter matching nothing. None active means all sources.</summary>
-    public IReadOnlyList<HistorySourceFilter> SourceFilters { get; }
+    public ObservableCollection<HistorySourceFilter> SourceFilters { get; }
 
     public bool HasSourceFilters => SourceFilters.Count > 0;
 
@@ -269,7 +272,7 @@ public partial class HistoryViewModel : ObservableObject
         Func<HistoryEntry, Task>? onReinstall = null,
         Func<HistoryEntry, UpdateRowViewModel?>? findRow = null,
         Action<UpdateRowViewModel>? onTryAgain = null)
-        : this(history.Read(), pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall, findRow, onTryAgain)
+        : this(history.Read(), pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall, findRow, onTryAgain, history)
     {
     }
 
@@ -285,7 +288,7 @@ public partial class HistoryViewModel : ObservableObject
         Action<UpdateRowViewModel>? onTryAgain = null)
     {
         var read = await Task.Run(() => history.Read());
-        return new HistoryViewModel(read, pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall, findRow, onTryAgain);
+        return new HistoryViewModel(read, pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall, findRow, onTryAgain, history);
     }
 
     internal HistoryViewModel(
@@ -296,9 +299,11 @@ public partial class HistoryViewModel : ObservableObject
         Func<HistoryEntry, Task>? onRestoreLeftovers,
         Func<HistoryEntry, Task>? onReinstall,
         Func<HistoryEntry, UpdateRowViewModel?>? findRow = null,
-        Action<UpdateRowViewModel>? onTryAgain = null)
+        Action<UpdateRowViewModel>? onTryAgain = null,
+        HistoryService? history = null)
     {
         _settings = settings;
+        _history = history;
 
         // The newest successful install per package produced the currently installed version, so it is the only one a rollback is offered from; Read() is newest first, so the first match per key is that entry.
         var newestSuccessfulInstallKeys = new HashSet<string>(StringComparer.Ordinal);
@@ -333,12 +338,11 @@ public partial class HistoryViewModel : ObservableObject
         Entries = new ObservableCollection<HistoryRowViewModel>(
             read.Select((e, i) => new HistoryRowViewModel(e, canDowngradeFlags[i], onDowngrade, unchangedCounts[i], onRestoreLeftovers, onReinstall, findRow, onTryAgain)));
 
-        SourceFilters = Entries
+        SourceFilters = new ObservableCollection<HistorySourceFilter>(Entries
             .Select(row => row.SourceId)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .OrderBy(id => SourceNames.Display(id), StringComparer.CurrentCultureIgnoreCase)
-            .Select(id => new HistorySourceFilter(id, RefreshView))
-            .ToList();
+            .Select(id => new HistorySourceFilter(id, RefreshView)));
         _activeSourceIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // the new buttons start unpressed
 
         Runs = BuildRuns(Entries);
