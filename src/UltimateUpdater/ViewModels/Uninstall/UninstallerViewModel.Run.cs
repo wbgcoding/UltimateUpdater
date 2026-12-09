@@ -36,6 +36,27 @@ public sealed partial class UninstallerViewModel
 
     public bool HasRestorePointText => RestorePointText.Length > 0;
 
+    /// <summary>"Windows asks for admin rights for: 1 uninstall" while that prompt is up; empty otherwise. Only while a run is on: the helper is shared with the other windows.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasElevationPromptText))]
+    private string elevationPromptText = string.Empty;
+
+    public bool HasElevationPromptText => ElevationPromptText.Length > 0;
+
+    private void OnElevationPromptChanged(string text)
+    {
+        var dispatcher = System.Windows.Application.Current?.Dispatcher;
+        if (dispatcher is null || dispatcher.CheckAccess())
+            ApplyElevationPrompt(text);
+        else
+            dispatcher.BeginInvoke(() => ApplyElevationPrompt(text));
+    }
+
+    /// <summary>Stops listening to the backend once the window is gone; the backend hooks the shared helper only while someone listens.</summary>
+    internal void DetachFromBackend() => _backend.ElevationPromptChanged -= OnElevationPromptChanged;
+
+    private void ApplyElevationPrompt(string text) => ElevationPromptText = text.Length == 0 || IsRunning ? text : string.Empty;
+
     [ObservableProperty]
     private bool isRunning;
 

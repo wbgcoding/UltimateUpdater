@@ -165,6 +165,8 @@ public sealed partial class InstallQueue
             // gate: the worker runs its install jobs one at a time.
             if (!callerHoldsLane)
             {
+                // A solo activity (a retry, a reinstall) starting while the queue is held waits like any other item.
+                await _pause.WaitAsync(cancellationToken);
                 await laneGate.WaitAsync(cancellationToken);
                 laneHeld = true;
             }

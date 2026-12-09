@@ -150,7 +150,7 @@
     <value>Ignorado</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Pacotes ignorados</value>
+    <value>Ocultas e adiadas</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>todas as versões</value>
@@ -1963,9 +1963,6 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>Reiniciar agora</value>
-  </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>Mais tarde</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>Sobre</value>
@@ -3925,5 +3922,86 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="UninstallerKeySelectAll" xml:space="preserve">
     <value>Marcar todas as linhas</value>
+  </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>O Windows pede direitos de administrador para:</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>{0} instalações</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>1 instalação</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>{0} desinstalações</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>1 desinstalação</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>{0} tarefas de limpeza</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>1 tarefa de limpeza</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>{0} alterações de arranque automático</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>1 alteração de arranque automático</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>Lembrar daqui a 1 hora</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>Lembrar esta noite</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>Vou lembrar-te às {0}.</value>
+  </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Retomar</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>A atualização em curso termina; a seguinte espera até retomares.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>Em pausa: {0} em espera</value>
+  </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Pesquisar na web</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Abre o Google no navegador com o nome do programa e o código de erro.</value>
+  </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>Gerir atualizações ignoradas</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>Clique direito: gerir atualizações ignoradas</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>Versões ignoradas</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>Pacotes ignorados</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>Adiadas</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>Sempre marcadas</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>desde {0}</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>até {0}</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>Remover</value>
   </data>
 </root>

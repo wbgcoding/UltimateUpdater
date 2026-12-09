@@ -118,7 +118,11 @@ public partial class CleanupViewModel : ObservableObject
 
         // Subscribed before the catalogue exists: a helper starting or stopping while LoadCatalogAsync runs must still be reflected once Items is populated.
         if (_elevated is not null)
+        {
             _elevated.StateChanged += OnElevatedStateChanged;
+            _elevated.BeforePrompt += OnElevationPromptShown;
+            _elevated.PromptEnded += OnElevationPromptEnded;
+        }
     }
 
     /// <summary>Fetches the catalogue's raw data on a background thread, then wraps it into view models on the thread this view model was constructed on: <see cref="CleanupItemViewModel"/> creates a <see cref="System.Windows.Data.ListCollectionView"/> bound to the current dispatcher, which refuses later mutations from another. <c>InvokeAsync</c> queues the work, so a test without a message loop can observe it by pumping a nested frame (see <c>WpfHarness.WaitForCleanupCatalog</c>).</summary>
@@ -317,7 +321,11 @@ public partial class CleanupViewModel : ObservableObject
     {
         _windowAttached = false;
         if (_elevated is not null)
+        {
             _elevated.StateChanged -= OnElevatedStateChanged;
+            _elevated.BeforePrompt -= OnElevationPromptShown;
+            _elevated.PromptEnded -= OnElevationPromptEnded;
+        }
     }
 
     /// <summary>True while this view model still has work of its own and must not be replaced; the component store analysis counts, so reopening reuses the instance that owns the running DISM call.</summary>

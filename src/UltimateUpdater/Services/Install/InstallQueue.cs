@@ -410,8 +410,15 @@ public sealed partial class InstallQueue
             // so the unreported-rows pass below never closes a row whose install actually succeeded.
             await AwaitInProcessRechecksAsync(run);
 
+            bool pauseCleared;
             lock (_queueLock)
+            {
                 _activeRuns.Remove(run);
+                pauseCleared = ClearPauseWhenIdleLocked();
+            }
+
+            if (pauseCleared)
+                PausedChanged?.Invoke(false);
 
             var cancelled = cancellationToken.IsCancellationRequested;
             var reason = cancelled
@@ -462,6 +469,10 @@ public sealed partial class InstallQueue
                 await throttle.WaitAsync(cancellationToken);
                 try
                 {
+                    // A paused queue starts nothing new. Waited for with the lane and a slot held and the row still in
+                    // Pending, so Remove, reorder and Stop reach it meanwhile and a stop ends the wait at once.
+                    await _pause.WaitAsync(cancellationToken);
+
                     CancellationTokenSource itemCts;
                     lock (_queueLock)
                     {

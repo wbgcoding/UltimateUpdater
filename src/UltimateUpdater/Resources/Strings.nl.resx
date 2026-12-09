@@ -150,7 +150,7 @@
     <value>Genegeerd</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Genegeerde pakketten</value>
+    <value>Verborgen en uitgesteld</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>alle versies</value>
@@ -1963,9 +1963,6 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>Nu herstarten</value>
-  </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>Later</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>Over</value>
@@ -3925,5 +3922,86 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="UninstallerKeySelectAll" xml:space="preserve">
     <value>Alle rijen aanvinken</value>
+  </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>Windows vraagt beheerdersrechten voor:</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>{0} installaties</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>1 installatie</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>{0} verwijderingen</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>1 verwijdering</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>{0} opruimtaken</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>1 opruimtaak</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>{0} wijzigingen aan automatisch starten</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>1 wijziging aan automatisch starten</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>Herinner me over 1 uur</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>Herinner me vanavond</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>Ik herinner je om {0}.</value>
+  </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Pauzeren</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Hervatten</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>De lopende update wordt afgerond; de volgende wacht tot je hervat.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>Gepauzeerd: {0} wachten</value>
+  </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Zoeken op internet</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Opent Google in je browser met de programmanaam en de foutcode.</value>
+  </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>Genegeerde updates beheren</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>Rechtsklik: genegeerde updates beheren</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>Genegeerde versies</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>Genegeerde pakketten</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>Uitgesteld</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>Altijd aangevinkt</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>sinds {0}</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>tot {0}</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>Verwijderen</value>
   </data>
 </root>

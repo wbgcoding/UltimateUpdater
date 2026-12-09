@@ -150,7 +150,7 @@
     <value>Yoksayıldı</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Yoksayılan paketler</value>
+    <value>Gizlenen ve ertelenen</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>tüm sürümler</value>
@@ -1963,9 +1963,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>Şimdi yeniden başlat</value>
-  </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>Sonra</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>Hakkında</value>
@@ -3925,5 +3922,86 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="UninstallerKeySelectAll" xml:space="preserve">
     <value>Tüm satırları işaretle</value>
+  </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>Windows şunlar için yönetici hakları istiyor:</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>{0} kurulum</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>1 kurulum</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>{0} kaldırma</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>1 kaldırma</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>{0} temizlik görevi</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>1 temizlik görevi</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>{0} otomatik başlatma değişikliği</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>1 otomatik başlatma değişikliği</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>1 saat sonra hatırlat</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>Bu akşam hatırlat</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>Sana {0} saatinde hatırlatacağım.</value>
+  </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Duraklat</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Devam et</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>Çalışan güncelleme tamamlanır; sonraki, devam edene kadar bekler.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>Duraklatıldı: {0} bekliyor</value>
+  </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Web'de ara</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Program adı ve hata koduyla tarayıcıda Google'ı açar.</value>
+  </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>Yok sayılan güncellemeleri yönet</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>Sağ tık: yok sayılan güncellemeleri yönet</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>Yok sayılan sürümler</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>Yok sayılan paketler</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>Ertelenenler</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>Her zaman işaretli</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>{0} tarihinden beri</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>{0} tarihine kadar</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>Kaldır</value>
   </data>
 </root>

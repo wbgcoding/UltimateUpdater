@@ -59,13 +59,17 @@ public partial class CleanupViewModel
             force = true;
         }
 
-        var started = await _elevated.EnsureStartedAsync(cancellationToken, force);
+        var started = await _elevated.EnsureStartedAsync(cancellationToken, force, AdminRowsSummary(scope));
         if (!started)
             _logging.Info("Cleanup: continuing without administrator rights.");
 
         SetElevationHints(show: !started);
         return !started;
     }
+
+    /// <summary>What the consent prompt is for: how many ticked rows need administrator rights.</summary>
+    private ElevationSummary AdminRowsSummary(IReadOnlyCollection<CleanupItemViewModel>? scope) =>
+        new(0, 0, (scope ?? Items).Count(i => IsInRunScope(i) && i.NeedsElevation), 0);
 
     /// <summary>Test seam: answers the admin prompt (headline, body) instead of showing it.</summary>
     internal Func<string, string, bool>? AdminConfirmOverride { get; set; }
@@ -100,7 +104,7 @@ public partial class CleanupViewModel
         }
 
         var available = UnattendedElevation is CleanupElevationPolicy.PromptAllowed or CleanupElevationPolicy.ServiceOnly
-            ? await _elevated!.EnsureStartedAsync(cancellationToken)
+            ? await _elevated!.EnsureStartedAsync(cancellationToken, summary: AdminRowsSummary(scope: null))
             : _elevated!.IsRunning;
         if (!available)
             _logging.Info("Cleanup: continuing without administrator rights.");

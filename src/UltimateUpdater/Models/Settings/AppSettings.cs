@@ -30,6 +30,32 @@ public sealed class AppSettings
     public SecuritySettings Security { get; set; } = new();
     public List<string> Excludes { get; set; } = new();
 
+    /// <summary>Name, source and date for the keys in <see cref="Excludes"/>, written with the key and removed with it
+    /// (use <see cref="AddExclude"/> and <see cref="RemoveExclude"/>). <see cref="Excludes"/> stays the source of truth.</summary>
+    public Dictionary<string, ExcludeInfo> ExcludeInfo { get; set; } = new();
+
+    /// <summary>Ignores a key and remembers who and when. A key that is already ignored keeps its first date.</summary>
+    public void AddExclude(string key, ExcludeInfo info)
+    {
+        if (!Excludes.Contains(key))
+            Excludes.Add(key);
+        ExcludeInfo.TryAdd(key, info);
+    }
+
+    /// <summary>Lifts an ignore together with its info; false when the key was not ignored.</summary>
+    public bool RemoveExclude(string key)
+    {
+        ExcludeInfo.Remove(key);
+        return Excludes.Remove(key);
+    }
+
+    /// <summary>Lifts every ignore and its info.</summary>
+    public void ClearExcludes()
+    {
+        Excludes.Clear();
+        ExcludeInfo.Clear();
+    }
+
     /// <summary>Package keys (<c>PackageKey</c>, never a version key) the user wants ticked after every search.
     /// Ticking only selects: nothing installs before "Update selected". Ignored, snoozed and held-back rows stay unticked.</summary>
     public List<string> AlwaysSelect { get; set; } = new();

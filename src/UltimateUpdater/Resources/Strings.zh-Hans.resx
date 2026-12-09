@@ -150,7 +150,7 @@
     <value>已忽略</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>已忽略的软件包</value>
+    <value>已隐藏和已推迟</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>所有版本</value>
@@ -1963,9 +1963,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>立即重启</value>
-  </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>稍后</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>关于</value>
@@ -3925,5 +3922,86 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="UninstallerKeySelectAll" xml:space="preserve">
     <value>勾选所有行</value>
+  </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>Windows 将请求管理员权限，用于：</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>{0} 项安装</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>1 项安装</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>{0} 项卸载</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>1 项卸载</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>{0} 项清理任务</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>1 项清理任务</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>{0} 项自动启动更改</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>1 项自动启动更改</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>1 小时后提醒我</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>今晚提醒我</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>我会在 {0} 提醒你。</value>
+  </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>正在运行的更新会完成，下一个更新将等到你继续后再开始。</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>已暂停：{0} 项等待中</value>
+  </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>在网上搜索</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>在浏览器中用程序名称和错误代码打开 Google。</value>
+  </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>管理已忽略的更新</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>右键：管理已忽略的更新</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>已忽略的版本</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>已忽略的软件包</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>已推迟</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>始终勾选</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>自 {0} 起</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>至 {0}</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>移除</value>
   </data>
 </root>

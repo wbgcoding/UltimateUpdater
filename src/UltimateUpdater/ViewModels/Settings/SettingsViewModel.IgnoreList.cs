@@ -17,25 +17,14 @@ public partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private void ShowIgnoreList()
     {
-        var existing = Application.Current?.Windows.OfType<IgnoreListWindow>().FirstOrDefault(open => open.IsLoaded);
-        if (existing is not null)
-        {
-            existing.Activate();
-            return;
-        }
-
-        var ignoreList = CreateIgnoreListViewModel();
-        var window = new IgnoreListWindow(ignoreList);
-        window.Closed += (_, _) =>
-        {
-            if (ReferenceEquals(_openIgnoreList, ignoreList))
-                _openIgnoreList = null;
-        };
-
         // Owned by the settings window so it closes with it; the main window is the fallback owner.
-        window.Owner = Application.Current?.Windows.OfType<SettingsWindow>().FirstOrDefault(open => open.IsLoaded)
-                       ?? Application.Current?.MainWindow;
-        window.Show();
+        var owner = Application.Current?.Windows.OfType<SettingsWindow>().FirstOrDefault(open => open.IsLoaded)
+                    ?? Application.Current?.MainWindow;
+        IgnoreListWindow.ShowSingle(CreateIgnoreListViewModel, owner, closed =>
+        {
+            if (ReferenceEquals(_openIgnoreList, closed))
+                _openIgnoreList = null;
+        });
     }
 
     /// <summary>Raised when the ignore list dialog removed entries; the owner re-reads the table's ignore marks.</summary>

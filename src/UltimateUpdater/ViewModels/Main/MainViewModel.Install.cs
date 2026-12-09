@@ -567,6 +567,9 @@ public partial class MainViewModel
         _installCts?.Cancel();
         foreach (var sideCts in _sideUninstallCts.ToList())
             sideCts.Cancel();
+
+        // A stop wins over a hold: the paused waits end by cancellation, and the next run starts running.
+        _installQueue.Resume();
         foreach (var row in _installPending)
             row.MarkNotInstalled(Loc["InstallCancelled"]);
         _installPending.Clear();

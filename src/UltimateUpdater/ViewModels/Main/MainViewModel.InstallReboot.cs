@@ -124,15 +124,23 @@ public partial class MainViewModel
             return;
         }
 
-        var restartNow = RebootDialogOverride?.Invoke(names) ?? ShowRebootDialog(names);
-        if (restartNow)
-            _ = Background.Run(RestartNowAsync(names, Application.Current?.MainWindow), _logging, "restart now");
+        var choice = RebootChoiceOverride?.Invoke(names)
+            ?? (RebootDialogOverride is { } twoButton ? (twoButton(names) ? RebootChoice.Now : RebootChoice.Later) : ShowRebootDialog(names));
+        ApplyRebootChoice(choice, names);
     }
 
-    private bool ShowRebootDialog(IReadOnlyList<string> names)
+    /// <summary>Restart now, remind in 1 hour or this evening; closing the dialog means no answer (no restart, no reminder).</summary>
+    private RebootChoice ShowRebootDialog(IReadOnlyList<string> names)
     {
         var body = Loc["RebootDialogBody"] + Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine, names);
-        return Dialogs.Confirm(Loc["RebootDialogTitle"], body, Loc["RebootDialogNow"], Loc["RebootDialogLater"]);
+        return Dialogs.ConfirmThreeWay(
+            Loc["RebootDialogTitle"], body, Loc["RebootDialogNow"], Loc["RebootRemindHour"], Loc["RebootRemindEvening"]) switch
+        {
+            ThreeWayChoice.Primary => RebootChoice.Now,
+            ThreeWayChoice.Secondary => RebootChoice.RemindInHour,
+            ThreeWayChoice.Tertiary => RebootChoice.RemindInEvening,
+            _ => RebootChoice.Later,
+        };
     }
 
     /// <summary>"Restart now" opens the countdown window first; the restart itself only follows its "go ahead". A cancel changes nothing here: the restart banner stays up as before. Fire and forget, the restart is imminent either way.</summary>

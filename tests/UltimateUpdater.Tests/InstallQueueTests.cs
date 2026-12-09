@@ -1780,6 +1780,130 @@ public class InstallQueueTests
         }
     }
 
+    /// <summary>A paused queue lets the running item finish but starts nothing new, and a stop while paused ends the run.</summary>
+    [Fact]
+    public async Task Paused_queue_starts_nothing_new()
+    {
+        var source = new GatedSource("npm");
+        var (queue, _, _) = Create(source);
+        var changes = new List<bool>();
+        queue.PausedChanged += changes.Add;
+
+        var run = queue.RunAsync([Item("a", "npm"), Item("b", "npm")], CancellationToken.None);
+        await source.FirstStarted.Task.WaitAsync(TimeSpan.FromSeconds(20));
+
+        queue.Pause();
+        source.ReleaseFirst.TrySetResult();
+        await Task.Delay(400);
+
+        Assert.True(queue.IsPaused);
+        Assert.False(run.IsCompleted);
+        Assert.Equal(["a"], source.Started);
+
+        queue.Resume();
+        await run.WaitAsync(TimeSpan.FromSeconds(20));
+        Assert.Equal(["a", "b"], source.Started);
+        Assert.Equal([true, false], changes);
+    }
+
+    [Fact]
+    public async Task Resume_continues_in_order()
+    {
+        var source = new GatedSource("npm");
+        var (queue, _, _) = Create(source);
+
+        var run = queue.RunAsync([Item("a", "npm"), Item("b", "npm"), Item("c", "npm")], CancellationToken.None);
+        await source.FirstStarted.Task.WaitAsync(TimeSpan.FromSeconds(20));
+
+        queue.Pause();
+        queue.Pause();   // a second pause changes nothing
+        source.ReleaseFirst.TrySetResult();
+        await Task.Delay(300);
+        queue.Resume();
+        queue.Resume();
+
+        await run.WaitAsync(TimeSpan.FromSeconds(20));
+        Assert.Equal(["a", "b", "c"], source.Started);
+        Assert.False(queue.IsPaused);
+    }
+
+    [Fact]
+    public async Task Cancel_while_paused_cancels_all()
+    {
+        var source = new GatedSource("npm");
+        var (queue, _, _) = Create(source);
+        using var cts = new CancellationTokenSource();
+
+        var run = queue.RunAsync([Item("a", "npm"), Item("b", "npm")], cts.Token);
+        await source.FirstStarted.Task.WaitAsync(TimeSpan.FromSeconds(20));
+
+        queue.Pause();
+        source.ReleaseFirst.TrySetResult();
+        await Task.Delay(300);
+        await cts.CancelAsync();
+
+        try
+        {
+            await run.WaitAsync(TimeSpan.FromSeconds(20));
+        }
+        catch (OperationCanceledException)
+        {
+            // A cancelled run may end by throwing; what counts is that it ends and the second item never starts.
+        }
+
+        Assert.Equal(["a"], source.Started);
+
+        // The hold never outlives its run: the next run must not start paused.
+        Assert.False(queue.IsPaused);
+    }
+
+    /// <summary>The first install waits for <see cref="ReleaseFirst"/>, later ones end at once; records the start order.</summary>
+    private sealed class GatedSource(string id) : IUpdateSource
+    {
+        private readonly object _lock = new();
+        private readonly List<string> _started = [];
+
+        public TaskCompletionSource FirstStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public TaskCompletionSource ReleaseFirst { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public IReadOnlyList<string> Started
+        {
+            get
+            {
+                lock (_lock)
+                    return [.. _started];
+            }
+        }
+
+        public string Id => id;
+
+        public UpdateCategory Category => UpdateCategory.DeveloperTools;
+
+        public SourceTier Tier => SourceTier.A;
+
+        public Task<bool> IsAvailableAsync(CancellationToken cancellationToken) => Task.FromResult(true);
+
+        public IAsyncEnumerable<UpdateItem> ScanAsync(CancellationToken cancellationToken) =>
+            AsyncEnumerable.Empty<UpdateItem>();
+
+        public async Task InstallAsync(UpdateItem item, IProgress<Models.InstallProgress> progress, CancellationToken cancellationToken)
+        {
+            bool first;
+            lock (_lock)
+            {
+                first = _started.Count == 0;
+                _started.Add(item.Id);
+            }
+
+            if (first)
+            {
+                FirstStarted.TrySetResult();
+                await ReleaseFirst.Task.WaitAsync(cancellationToken);
+            }
+        }
+    }
+
     /// <summary>Installs nothing real; blocks until its OWN cancellation token fires, signalling
     /// <see cref="Started"/> once the install has actually begun, so a test can cancel it mid-flight
     /// rather than racing a fixed delay.</summary>

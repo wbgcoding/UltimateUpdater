@@ -72,11 +72,21 @@
                  (mutually exclusive with the Border above - HasExplanation is never true at the same time
                  as this button shows), and only when a code-shaped token could still be found in the raw
                  text for the lookup to try. Resolves Windows' own system text for it, fully offline. -->
-            <ui:Button Margin="0,10,0,0" Padding="8,4" FontSize="12" Appearance="Secondary"
-                       HorizontalAlignment="Left"
-                       Command="{Binding WhatDoesThisMeanCommand}"
-                       Content="{Binding Loc[ErrorWhatDoesThisMean]}"
-                       Visibility="{Binding ShowWhatDoesThisMeanButton, Converter={StaticResource BoolToVisibility}}"/>
+            <WrapPanel Margin="0,10,0,0">
+                <ui:Button Margin="0,0,8,0" Padding="8,4" FontSize="12" Appearance="Secondary"
+                           Command="{Binding WhatDoesThisMeanCommand}"
+                           Content="{Binding Loc[ErrorWhatDoesThisMean]}"
+                           Visibility="{Binding ShowWhatDoesThisMeanButton, Converter={StaticResource BoolToVisibility}}"/>
+
+                <!-- Opens the browser, so the icon says it leaves the app. Only the program name and the code go out. -->
+                <ui:Button x:Name="SearchWebButton" Padding="8,4" FontSize="12" Appearance="Secondary"
+                           Command="{Binding SearchWebCommand}"
+                           Content="{Binding Loc[SearchWebButton]}"
+                           ToolTip="{Binding Loc[SearchWebTooltip]}"
+                           Visibility="{Binding ShowSearchWebButton, Converter={StaticResource BoolToVisibility}}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="Open16" FontSize="14"/></ui:Button.Icon>
+                </ui:Button>
+            </WrapPanel>
 
             <Border Margin="0,10,0,0" Padding="12,8" CornerRadius="6"
                     Background="{DynamicResource ControlFillColorSecondaryBrush}"

@@ -233,6 +233,9 @@
             <TextBlock x:Name="RestorePointLine" Text="{Binding Owner.RestorePointText}" FontSize="12" TextWrapping="Wrap"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                        Visibility="{Binding Owner.HasRestorePointText, Converter={StaticResource BoolToVisibility}}"/>
+            <TextBlock x:Name="ElevationPromptLine" Text="{Binding Owner.ElevationPromptText, Mode=OneWay}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       Visibility="{Binding Owner.HasElevationPromptText, Converter={StaticResource BoolToVisibility}}"/>
             <TextBlock x:Name="NeedsRestartLine" Text="{Binding NeedsRestartText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
                        Visibility="{Binding NeedsRestart, Converter={StaticResource BoolToVisibility}}"/>

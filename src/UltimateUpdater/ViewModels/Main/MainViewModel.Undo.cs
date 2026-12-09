@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using UltimateUpdater.Models.Settings;
 
 namespace UltimateUpdater.ViewModels.Main;
 
@@ -21,7 +22,9 @@ public partial class MainViewModel
         bool PackageExcluded,
         bool VersionExcluded,
         DateTimeOffset? PackageSnooze,
-        DateTimeOffset? VersionSnooze);
+        DateTimeOffset? VersionSnooze,
+        ExcludeInfo? PackageInfo = null,
+        ExcludeInfo? VersionInfo = null);
 
     [ObservableProperty]
     private string undoText = "";
@@ -48,7 +51,9 @@ public partial class MainViewModel
                 excludes.Contains(package),
                 excludes.Contains(version),
                 snoozed.TryGetValue(package, out var packageUntil) ? packageUntil : null,
-                snoozed.TryGetValue(version, out var versionUntil) ? versionUntil : null);
+                snoozed.TryGetValue(version, out var versionUntil) ? versionUntil : null,
+                _settings.Current.ExcludeInfo.GetValueOrDefault(package),
+                _settings.Current.ExcludeInfo.GetValueOrDefault(version));
         }).ToList();
     }
 
@@ -118,8 +123,8 @@ public partial class MainViewModel
         {
             var package = PackageKey(mark.Row.Item);
             var version = VersionKey(mark.Row.Item);
-            SetExcluded(excludes, package, mark.PackageExcluded);
-            SetExcluded(excludes, version, mark.VersionExcluded);
+            SetExcluded(package, mark.PackageExcluded, mark.PackageInfo ?? ExcludeInfoFor(mark.Row.Item));
+            SetExcluded(version, mark.VersionExcluded, mark.VersionInfo ?? ExcludeInfoFor(mark.Row.Item));
             SetSnooze(snoozed, package, mark.PackageSnooze);
             SetSnooze(snoozed, version, mark.VersionSnooze);
 
@@ -135,17 +140,12 @@ public partial class MainViewModel
         RefreshHeader();
     }
 
-    private static void SetExcluded(ICollection<string> excludes, string key, bool present)
+    private void SetExcluded(string key, bool present, ExcludeInfo info)
     {
         if (present)
-        {
-            if (!excludes.Contains(key))
-                excludes.Add(key);
-        }
+            _settings.Current.AddExclude(key, info);
         else
-        {
-            excludes.Remove(key);
-        }
+            _settings.Current.RemoveExclude(key);
     }
 
     private static void SetSnooze(IDictionary<string, DateTimeOffset> snoozed, string key, DateTimeOffset? until)

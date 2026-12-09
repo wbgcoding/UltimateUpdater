@@ -45,6 +45,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
         activeSection.IsActive = true;
         Settings = settings;
         LoadTableState();
+        backend.ElevationPromptChanged += OnElevationPromptChanged;
     }
 
     public LocalizationService Loc => LocalizationService.Instance;

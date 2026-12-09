@@ -150,7 +150,7 @@
     <value>無視済み</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>無視したパッケージ</value>
+    <value>非表示と後で通知</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>すべてのバージョン</value>
@@ -1963,9 +1963,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="RebootDialogNow" xml:space="preserve">
     <value>今すぐ再起動</value>
-  </data>
-  <data name="RebootDialogLater" xml:space="preserve">
-    <value>後で</value>
   </data>
   <data name="AboutTitle" xml:space="preserve">
     <value>このアプリについて</value>
@@ -3925,5 +3922,86 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="UninstallerKeySelectAll" xml:space="preserve">
     <value>すべての行にチェックを入れる</value>
+  </data>
+  <data name="ElevationSummaryIntro" xml:space="preserve">
+    <value>Windowsが管理者権限を求めています:</value>
+  </data>
+  <data name="ElevationSummaryInstalls" xml:space="preserve">
+    <value>インストール {0} 件</value>
+  </data>
+  <data name="ElevationSummaryInstallsOne" xml:space="preserve">
+    <value>インストール 1 件</value>
+  </data>
+  <data name="ElevationSummaryUninstalls" xml:space="preserve">
+    <value>アンインストール {0} 件</value>
+  </data>
+  <data name="ElevationSummaryUninstallsOne" xml:space="preserve">
+    <value>アンインストール 1 件</value>
+  </data>
+  <data name="ElevationSummaryCleanup" xml:space="preserve">
+    <value>クリーンアップ {0} 件</value>
+  </data>
+  <data name="ElevationSummaryCleanupOne" xml:space="preserve">
+    <value>クリーンアップ 1 件</value>
+  </data>
+  <data name="ElevationSummaryAutostart" xml:space="preserve">
+    <value>自動起動の変更 {0} 件</value>
+  </data>
+  <data name="ElevationSummaryAutostartOne" xml:space="preserve">
+    <value>自動起動の変更 1 件</value>
+  </data>
+  <data name="RebootRemindHour" xml:space="preserve">
+    <value>1時間後に通知</value>
+  </data>
+  <data name="RebootRemindEvening" xml:space="preserve">
+    <value>今夜通知</value>
+  </data>
+  <data name="RebootRemindSet" xml:space="preserve">
+    <value>{0} にお知らせします。</value>
+  </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>実行中の更新は完了まで続き、次の更新は再開するまで待機します。</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>一時停止中: {0} 件待機中</value>
+  </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Web で検索</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>プログラム名とエラーコードで、ブラウザーで Google を開きます。</value>
+  </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>無視した更新を管理</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>右クリック: 無視した更新を管理</value>
+  </data>
+  <data name="IgnoreGroupVersions" xml:space="preserve">
+    <value>無視したバージョン</value>
+  </data>
+  <data name="IgnoreGroupPackages" xml:space="preserve">
+    <value>無視したパッケージ</value>
+  </data>
+  <data name="IgnoreGroupSnoozed" xml:space="preserve">
+    <value>後で通知</value>
+  </data>
+  <data name="IgnoreGroupAlways" xml:space="preserve">
+    <value>常にオン</value>
+  </data>
+  <data name="IgnoreSince" xml:space="preserve">
+    <value>{0} から</value>
+  </data>
+  <data name="IgnoreUntil" xml:space="preserve">
+    <value>{0} まで</value>
+  </data>
+  <data name="IgnoreRemove" xml:space="preserve">
+    <value>削除</value>
   </data>
 </root>

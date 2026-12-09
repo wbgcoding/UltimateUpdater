@@ -78,6 +78,32 @@ public partial class ErrorDetailViewModel : ObservableObject
 
     public bool ShowWhatDoesThisMeanButton => _unknownCode is not null && !HasWindowsMeaning;
 
+    /// <summary>True while a code was found that the app could not explain itself: "Search the web" is offered then, whether or not Windows' own text was looked up.</summary>
+    public bool ShowSearchWebButton => _unknownCode is not null;
+
+    /// <summary>The search address: the program name in quotes plus the code, URL-encoded, nothing else (no version, path or tool output). Null without an unknown code.</summary>
+    public string? SearchWebUrl => _unknownCode is { } found
+        ? SearchWebBase + Uri.EscapeDataString($"\"{Name}\" {FormatCode(found)}")
+        : null;
+
+    private const string SearchWebBase = "https://www.google.com/search?q=";
+
+    private static string FormatCode((int Code, bool IsHresult) found) =>
+        found.IsHresult
+            ? "0x" + unchecked((uint)found.Code).ToString("X8", System.Globalization.CultureInfo.InvariantCulture)
+            : found.Code.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    /// <summary>Test seam for opening the search in the browser.</summary>
+    internal Action<string> WebOpener { get; set; }
+
+    /// <summary>Opens the web search for the unknown code in the default browser.</summary>
+    [RelayCommand]
+    private void SearchWeb()
+    {
+        if (SearchWebUrl is { } url)
+            WebOpener(url);
+    }
+
     /// <summary>Set once the button is clicked: the resolved Windows text, or the "no meaning" line. Null until then, which keeps the button visible (<see cref="ShowWhatDoesThisMeanButton"/>).</summary>
     [ObservableProperty]
     private string? windowsMeaningText;
@@ -106,6 +132,7 @@ public partial class ErrorDetailViewModel : ObservableObject
         _reinstall = reinstall;
         _logging = logging;
         FolderOpener = folder => UriLauncher.OpenFolderDetached(folder, "log folder", _logging);
+        WebOpener = url => UriLauncher.LaunchDetached(url, _logging);
         DetailSourceKey = detailSourceKey;
         _unknownCode = explanation is null ? InstallErrorExplainer.TryFindUnknownCode(detail) : null;
     }

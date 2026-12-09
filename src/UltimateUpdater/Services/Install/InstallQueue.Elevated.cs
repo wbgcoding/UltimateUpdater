@@ -34,7 +34,14 @@ public sealed partial class InstallQueue
             run.Pending.RemoveAll(i => adminKeys.Contains(Key(i)));
             waiting = run.Pending.Count;
             if (items.Count > 0)
+            {
                 run.ElevatedHandle = jobHandle;
+
+                // A batch that starts while the queue is held starts held: the handle remembers the hold and the
+                // host sends it right after the job is out, before the worker runs its first item.
+                if (_pause.IsPaused)
+                    _ = jobHandle.PauseAsync();
+            }
         }
 
         if (items.Count == 0)
@@ -84,7 +91,8 @@ public sealed partial class InstallQueue
         bool started;
         try
         {
-            started = await _elevated.EnsureStartedAsync(cancellationToken);
+            started = await _elevated.EnsureStartedAsync(
+                cancellationToken, summary: ElevationSummary.ForInstallBatch(items.Count, action));
         }
         catch
         {
@@ -133,7 +141,8 @@ public sealed partial class InstallQueue
         {
             await _elevated.RunAsync(
                 "install", job, line => HandleWorkerLine(line, items, action, reported, userScopeRetries, run, isRetryRound),
-                cancellationToken, handle: jobHandle, background: BackgroundScope.IsActive);
+                cancellationToken, handle: jobHandle, background: BackgroundScope.IsActive,
+                summary: ElevationSummary.ForInstallBatch(items.Count, action));
         }
         finally
         {

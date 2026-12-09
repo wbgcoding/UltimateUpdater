@@ -514,7 +514,8 @@ public static partial class ElevatedWorker
         IReadOnlyList<IUpdateSource>? sources;
         (file, sources) = await LimitToOwnListingAsync(file, logging, control.Cancellation.Token);
 
-        await InstallWorker.RunJobAsync(file, writer, job.Id, logging, control.Cancellation.Token, sources, control.ItemCancellations);
+        await InstallWorker.RunJobAsync(
+            file, writer, job.Id, logging, control.Cancellation.Token, sources, control.ItemCancellations, control.Pause);
     }
 
     private static async Task RunCleanupAsync(

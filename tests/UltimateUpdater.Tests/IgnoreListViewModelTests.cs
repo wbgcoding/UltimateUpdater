@@ -1,3 +1,5 @@
+using UltimateUpdater.Models.Settings;
+
 
 namespace UltimateUpdater.Tests;
 
@@ -175,5 +177,119 @@ public class IgnoreListViewModelTests : IDisposable
 
         Assert.Equal(2, viewModel.Entries.Count);
         Assert.Equal(2, settings.Current.Excludes.Count);
+    }
+
+    private static string Day(DateTimeOffset date) =>
+        date.ToLocalTime().ToString("d", System.Globalization.CultureInfo.CurrentUICulture);
+
+    /// <summary>A key that was ignored before the note existed (an older settings file) lists as before: raw key as the name, no date.</summary>
+    [Fact]
+    public void Old_keys_without_info_still_list()
+    {
+        LocalizationService.Instance.Apply("en");
+        var settings = CreateSettings("wu-ignorelist-old-", out _);
+        settings.Current.Excludes.Add("scoop:ghost-tool");
+        settings.Current.Excludes.Add("winget:git");
+        settings.Current.ExcludeInfo["winget:git"] = new ExcludeInfo("Git", "winget", new DateTimeOffset(2026, 5, 3, 10, 0, 0, TimeSpan.Zero));
+
+        var viewModel = new IgnoreListViewModel(settings);
+
+        var old = viewModel.Entries.Single(e => e.Key == "scoop:ghost-tool");
+        Assert.Equal("scoop:ghost-tool", old.Name);
+        Assert.False(old.IsKnownPackage);
+        Assert.Equal("scoop", old.DetailText);
+
+        // The stored name stands in when the package is not in the scan, with the date of ignoring.
+        var noted = viewModel.Entries.Single(e => e.Key == "winget:git");
+        Assert.Equal("Git", noted.Name);
+        Assert.True(noted.IsKnownPackage);
+        Assert.Equal($"winget, since {Day(new DateTimeOffset(2026, 5, 3, 10, 0, 0, TimeSpan.Zero))}", noted.DetailText);
+
+        Assert.Equal([IgnoreKind.Package, IgnoreKind.Package], viewModel.Entries.Select(e => e.Kind));
+    }
+
+    [Fact]
+    public void Versions_and_packages_sit_in_their_own_groups()
+    {
+        LocalizationService.Instance.Apply("en");
+        var settings = CreateSettings("wu-ignorelist-groups-", out _);
+        settings.Current.Excludes.AddRange(["winget:git", "npm:eslint@9.0.0"]);
+
+        var viewModel = new IgnoreListViewModel(settings);
+
+        Assert.Equal(["Ignored versions", "Ignored packages"], viewModel.Groups.Select(g => g.Header));
+        Assert.Equal("npm:eslint@9.0.0", Assert.Single(viewModel.Groups[0].Entries).Key);
+        Assert.Equal("winget:git", Assert.Single(viewModel.Groups[1].Entries).Key);
+    }
+
+    [Fact]
+    public void Snoozed_entries_list_with_until()
+    {
+        LocalizationService.Instance.Apply("en");
+        var settings = CreateSettings("wu-ignorelist-snoozed-", out _);
+        var now = DateTimeOffset.UtcNow;
+        var due = now.AddDays(3);
+        settings.Current.Snoozed["winget:git"] = due;
+        settings.Current.Snoozed["npm:old@1.0"] = now.AddMinutes(-5);
+
+        var viewModel = new IgnoreListViewModel(settings, new Dictionary<string, string> { ["winget:git"] = "Git" });
+
+        // The expired one is already gone for the table, so it is not listed.
+        var entry = Assert.Single(viewModel.Entries);
+        Assert.Equal(IgnoreKind.Snoozed, entry.Kind);
+        Assert.Equal("Git", entry.Name);
+        Assert.Equal($"winget, until {Day(due)}", entry.DetailText);
+        Assert.Equal("Postponed", Assert.Single(viewModel.Groups).Header);
+
+        var changed = 0;
+        viewModel.Changed += () => changed++;
+        entry.RemoveCommand.Execute(null);
+
+        Assert.Empty(settings.Current.Snoozed.Where(s => s.Key == "winget:git"));
+        Assert.Empty(viewModel.Entries);
+        Assert.Equal(1, changed);
+    }
+
+    [Fact]
+    public void Always_ticked_keys_list_and_remove()
+    {
+        LocalizationService.Instance.Apply("en");
+        var settings = CreateSettings("wu-ignorelist-always-", out _);
+        settings.Current.AlwaysSelect.AddRange(["winget:git", "npm:eslint"]);
+        settings.Current.Excludes.Add("pip:rich");
+
+        var viewModel = new IgnoreListViewModel(settings, new Dictionary<string, string> { ["winget:git"] = "Git" });
+
+        Assert.Equal(["Ignored packages", "Always ticked"], viewModel.Groups.Select(g => g.Header));
+        var git = viewModel.Entries.Single(e => e.Kind == IgnoreKind.Always && e.Key == "winget:git");
+        Assert.Equal("Git", git.Name);
+        Assert.False(git.ShowVersion);
+
+        git.RemoveCommand.Execute(null);
+
+        Assert.Equal(["npm:eslint"], settings.Current.AlwaysSelect);
+        Assert.Equal(["pip:rich"], settings.Current.Excludes);
+        Assert.DoesNotContain(viewModel.Entries, e => e.Key == "winget:git");
+    }
+
+    /// <summary>Removing an ignore takes its note along, and a note whose key is gone is dropped on load.</summary>
+    [Fact]
+    public void The_note_goes_with_its_ignore()
+    {
+        var settings = CreateSettings("wu-ignorelist-note-", out var path);
+        var since = new DateTimeOffset(2026, 5, 3, 10, 0, 0, TimeSpan.Zero);
+        settings.Current.AddExclude("winget:git", new ExcludeInfo("Git", "winget", since));
+        settings.Current.AddExclude("npm:eslint@9.0.0", new ExcludeInfo("ESLint", "npm", since));
+        settings.Current.ExcludeInfo["pip:orphan"] = new ExcludeInfo("Orphan", "pip", since);
+        settings.Save();
+        settings.Flush();
+
+        var reloaded = new SettingsService(new LoggingService(), path);
+        Assert.False(reloaded.Current.ExcludeInfo.ContainsKey("pip:orphan"));
+        Assert.Equal(since, reloaded.Current.ExcludeInfo["winget:git"].Since);
+
+        new IgnoreListViewModel(reloaded).Entries.Single(e => e.Key == "winget:git").RemoveCommand.Execute(null);
+        Assert.False(reloaded.Current.ExcludeInfo.ContainsKey("winget:git"));
+        Assert.True(reloaded.Current.ExcludeInfo.ContainsKey("npm:eslint@9.0.0"));
     }
 }

@@ -43,6 +43,10 @@ public partial class UpdateRowViewModel : ObservableObject
     [RelayCommand]
     private void Snooze(string? duration) => _actions?.Snooze(this, duration ?? "day");
 
+    /// <summary>Opens the ignore list window.</summary>
+    [RelayCommand]
+    private void ShowIgnoreList() => _actions?.ShowIgnoreList();
+
     /// <summary>"Show again now" on an already-snoozed row.</summary>
     [RelayCommand]
     private void Unsnooze() => _actions?.Unsnooze(this);

@@ -322,6 +322,120 @@ public class InstallWorkerTests
         Assert.False(itemCancellations.ContainsKey("chocolatey:blocked"));
     }
 
+    /// <summary>
+    /// The pause gate holds the NEXT item of a job: the running one finishes, then nothing new starts until
+    /// the gate resumes. A cancelled wait must also end instead of hanging the worker.
+    /// </summary>
+    [Fact]
+    public async Task A_paused_job_starts_no_next_item_until_resumed()
+    {
+        var (writer, _) = NewWriter();
+        var source = new GatedSource("chocolatey");
+        var pause = new PauseGate();
+        var job = new InstallJob
+        {
+            MaxParallelInstalls = 1,
+            Items =
+            [
+                new InstallJobItem { SourceId = "chocolatey", ItemId = "first", Name = "first" },
+                new InstallJobItem { SourceId = "chocolatey", ItemId = "second", Name = "second" },
+            ],
+        };
+
+        var runTask = InstallWorker.RunJobAsync(
+            job, writer, "job1", new LoggingService(), CancellationToken.None, [source], pause: pause);
+
+        await source.FirstStarted.Task.WaitAsync(TimeSpan.FromSeconds(20));
+        pause.Pause();
+        source.ReleaseFirst.TrySetResult();
+
+        // The first item ends; the paused gate must keep the second one from starting.
+        await Task.Delay(400);
+        Assert.False(runTask.IsCompleted);
+        Assert.Equal(["first"], source.Started);
+
+        pause.Resume();
+        Assert.True(await runTask.WaitAsync(TimeSpan.FromSeconds(20)));
+        Assert.Equal(["first", "second"], source.Started);
+    }
+
+    [Fact]
+    public async Task A_paused_job_ends_when_it_is_cancelled()
+    {
+        var (writer, _) = NewWriter();
+        var source = new GatedSource("chocolatey");
+        var pause = new PauseGate();
+        using var cts = new CancellationTokenSource();
+        var job = new InstallJob
+        {
+            MaxParallelInstalls = 1,
+            Items =
+            [
+                new InstallJobItem { SourceId = "chocolatey", ItemId = "first", Name = "first" },
+                new InstallJobItem { SourceId = "chocolatey", ItemId = "second", Name = "second" },
+            ],
+        };
+
+        var runTask = InstallWorker.RunJobAsync(
+            job, writer, "job1", new LoggingService(), cts.Token, [source], pause: pause);
+
+        await source.FirstStarted.Task.WaitAsync(TimeSpan.FromSeconds(20));
+        pause.Pause();
+        source.ReleaseFirst.TrySetResult();
+        await Task.Delay(300);
+        await cts.CancelAsync();
+
+        await runTask.WaitAsync(TimeSpan.FromSeconds(20));
+        Assert.Equal(["first"], source.Started);
+    }
+
+    /// <summary>The first item waits for <see cref="ReleaseFirst"/>; every later one ends at once. Records the start order.</summary>
+    private sealed class GatedSource(string id) : IUpdateSource
+    {
+        private readonly object _lock = new();
+        private readonly List<string> _started = [];
+
+        public TaskCompletionSource FirstStarted { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public TaskCompletionSource ReleaseFirst { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public IReadOnlyList<string> Started
+        {
+            get
+            {
+                lock (_lock)
+                    return [.. _started];
+            }
+        }
+
+        public string Id => id;
+
+        public UpdateCategory Category => UpdateCategory.Software;
+
+        public SourceTier Tier => SourceTier.A;
+
+        public Task<bool> IsAvailableAsync(CancellationToken cancellationToken) => Task.FromResult(true);
+
+        public IAsyncEnumerable<UpdateItem> ScanAsync(CancellationToken cancellationToken) =>
+            AsyncEnumerable.Empty<UpdateItem>();
+
+        public async Task InstallAsync(UpdateItem item, IProgress<Models.InstallProgress> progress, CancellationToken cancellationToken)
+        {
+            bool first;
+            lock (_lock)
+            {
+                first = _started.Count == 0;
+                _started.Add(item.Id);
+            }
+
+            if (first)
+            {
+                FirstStarted.TrySetResult();
+                await ReleaseFirst.Task.WaitAsync(cancellationToken);
+            }
+        }
+    }
+
     /// <summary>Installs nothing real; blocks until its OWN cancellation token fires, signalling
     /// <see cref="Started"/> once the install has actually begun, so a test can cancel it mid-flight rather
     /// than racing a fixed delay.</summary>

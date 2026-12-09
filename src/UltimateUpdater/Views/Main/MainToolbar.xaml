@@ -232,8 +232,22 @@
                 </ToggleButton>
                 <ToggleButton x:Name="FilterIgnoredChip" Style="{StaticResource ToolbarFilterChip}"
                               IsChecked="{Binding ShowIgnored, Mode=TwoWay}"
-                              ToolTip="{Binding Loc[FilterShowIgnored]}"
                               AutomationProperties.Name="{Binding Loc[FilterShowIgnored]}">
+                    <!-- Right click opens the ignore list; the second tooltip line says so. -->
+                    <ToggleButton.ToolTip>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Loc[FilterShowIgnored], Mode=OneWay}"/>
+                            <TextBlock Text="{Binding Loc[ManageIgnoredHint], Mode=OneWay}" Margin="0,2,0,0"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </StackPanel>
+                    </ToggleButton.ToolTip>
+                    <ToggleButton.ContextMenu>
+                        <ContextMenu Style="{StaticResource RowContextMenu}">
+                            <MenuItem x:Name="ManageIgnoredMenuItem" Style="{StaticResource RowMenuItem}"
+                                      Header="{Binding Loc[ManageIgnored], Mode=OneWay}"
+                                      Command="{Binding ShowIgnoreListCommand}"/>
+                        </ContextMenu>
+                    </ToggleButton.ContextMenu>
                     <StackPanel Orientation="Horizontal">
                         <ui:SymbolIcon Symbol="EyeOff24" FontSize="16"/>
                         <TextBlock Text="{Binding Loc[FilterChipIgnored]}" Style="{StaticResource FilterChipLabel}"/>

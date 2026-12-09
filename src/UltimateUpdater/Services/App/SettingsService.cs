@@ -157,7 +157,7 @@ public sealed partial class SettingsService
             // A factory reset should let the hardware auto-tune run again too.
             Current.ParallelismChosenByUser = defaults.ParallelismChosenByUser;
             Current.Sources.Clear();
-            Current.Excludes.Clear();
+            Current.ClearExcludes();
             Current.AlwaysSelect.Clear();
             Current.Snoozed.Clear();
             Current.PersistentFailures.Clear();
@@ -507,6 +507,7 @@ public sealed partial class SettingsService
         settings.SelfUpdate ??= defaults.SelfUpdate;
         settings.Security ??= defaults.Security;
         settings.Excludes ??= defaults.Excludes;
+        settings.ExcludeInfo ??= defaults.ExcludeInfo;
         settings.AlwaysSelect ??= defaults.AlwaysSelect;
         settings.Snoozed ??= defaults.Snoozed;
         settings.PersistentFailures ??= defaults.PersistentFailures;
@@ -601,6 +602,11 @@ public sealed partial class SettingsService
 
         // A JSON array may hold nulls; every reader of this list treats an entry as a key.
         settings.Excludes.RemoveAll(string.IsNullOrWhiteSpace);
+
+        // The info is only ever a note beside an ignore: one without its key, or a JSON null, is dropped.
+        var ignored = new HashSet<string>(settings.Excludes, StringComparer.Ordinal);
+        foreach (var orphan in settings.ExcludeInfo.Where(e => e.Value is null || !ignored.Contains(e.Key)).Select(e => e.Key).ToList())
+            settings.ExcludeInfo.Remove(orphan);
         settings.AlwaysSelect.RemoveAll(string.IsNullOrWhiteSpace);
         settings.AlwaysSelect = settings.AlwaysSelect.Distinct(StringComparer.Ordinal).ToList();
 
