@@ -1,5 +1,7 @@
 using System.IO;
+using UltimateUpdater.Services.Automation;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 using UltimateUpdater.Services.Cli;
 using UltimateUpdater.Services.Elevation;
 using UltimateUpdater.Services.Sources;
@@ -92,6 +94,7 @@ public partial class App : Application
         InstallQueue? queue = null;
         Services.Install.InstallBlockers? blockers = null;
         HistoryService? history = null;
+        IHeadlessCleanupRunner? cleanup = null;
         if (needsScan)
         {
             Services.Security.MalwareScanner.ScanDownloads = settings.Current.Security.ScanDownloads;
@@ -117,6 +120,19 @@ public partial class App : Application
             }
         }
 
+        var profiles = needsProfiles ? new CleanupProfileStore(settings, logging) : null;
+        if (command.Kind == CliCommandKind.Cleanup && profiles is not null)
+        {
+            // The same runner the scheduled cleanups use. It builds its view model here, on the UI thread, and shares
+            // the one elevated helper (one Windows prompt) that the app disposes on exit.
+            ElevationService.LockSelfImage(logging);
+            _elevated = new ElevatedHost(logging);
+            var host = _elevated;
+            cleanup = new CleanupHeadlessRunner(
+                () => new CleanupViewModel(new CleanupService(logging), logging, settings, host),
+                profiles, logging, new CustomCleanupTaskStore(settings, logging), new CustomCleanupExecutor(logging), elevated: host);
+        }
+
         return new CliServices
         {
             Settings = settings,
@@ -124,7 +140,8 @@ public partial class App : Application
             Queue = queue,
             Blockers = blockers,
             History = history,
-            Profiles = needsProfiles ? new CleanupProfileStore(settings, logging) : null,
+            Profiles = profiles,
+            Cleanup = cleanup,
             ReadPrograms = needsPrograms
                 ? token => new InstalledProgramInventory(
                     WindowsRegistryView.Instance, new AppxPackageReader(), new WingetListReader()).ReadAsync(token)
