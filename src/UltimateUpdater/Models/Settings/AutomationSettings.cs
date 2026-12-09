@@ -145,7 +145,7 @@ public sealed class StartupManagerSettings
     public List<StartupPin> Pins { get; set; } = [];
 }
 
-/// <summary>An autostart entry the user wants kept enabled.</summary>
+/// <summary>An autostart entry the user wants kept switched off (the startup guard undoes a re-enable).</summary>
 public sealed class StartupPin
 {
     public string Location { get; set; } = "";

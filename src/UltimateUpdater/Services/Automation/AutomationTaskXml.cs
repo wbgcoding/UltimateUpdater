@@ -40,7 +40,7 @@ internal static partial class AutomationTaskXml
     {
         "scan" => "Checks for updates in the background.",
         "update" => "Installs updates in the background.",
-        "startup-guard" => "Keeps pinned startup entries switched on.",
+        "startup-guard" => "Keeps pinned startup entries switched off.",
         _ when jobId.StartsWith("cleanup-", StringComparison.Ordinal) => "Runs a scheduled cleanup.",
         _ when jobId.StartsWith("task-", StringComparison.Ordinal) => "Runs a scheduled task.",
         _ => "Runs a scheduled job.",

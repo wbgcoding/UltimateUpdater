@@ -441,7 +441,7 @@ public partial class App : Application
         // lets the machine settle first: the first check waits for the startup delay.
         _scheduler = new AutomationScheduler(
             settings, logging, new AutomationStateStore(logging),
-            () => AutomationJobs(settings, mainViewModel),
+            () => AutomationJobs(settings, mainViewModel, logging),
             notifications, isOnline: NetworkAvailability.IsOnline);
         if (StartedInBackground)
             StartBackgroundRun(mainWindow, mainViewModel, notifications, settings, logging);
@@ -449,6 +449,8 @@ public partial class App : Application
             _scheduler.Start(StartedInTray ? TimeSpan.FromMinutes(settings.Current.Automation.StartupDelayMinutes) : null);
 
         StartBackgroundTaskSync(settings, logging);
+
+        StartStartupGuard(settings, logging);
 
         StartInstallerSignals(mainWindow, mainViewModel);
 
@@ -501,7 +503,7 @@ public partial class App : Application
     /// The jobs the scheduler runs. Read at every tick, so a changed setting applies without a restart: the update scan
     /// always, the automatic update run only while the user has switched it on, one cleanup job per enabled plan and one per enabled own-task timer.
     /// </summary>
-    private static List<IAutomationJob> AutomationJobs(SettingsService settings, MainViewModel mainViewModel)
+    private static List<IAutomationJob> AutomationJobs(SettingsService settings, MainViewModel mainViewModel, LoggingService logging)
     {
         var automation = settings.Current.Automation;
         var jobs = new List<IAutomationJob>
@@ -514,6 +516,10 @@ public partial class App : Application
 
         jobs.AddRange(mainViewModel.CleanupPlanJobs());
         jobs.AddRange(mainViewModel.CustomTaskTimerJobs());
+
+        if (StartupGuardJob(settings, logging) is { } guardJob)
+            jobs.Add(guardJob);
+
         return jobs;
     }
 
