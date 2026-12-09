@@ -3944,4 +3944,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="QueuePausedText" xml:space="preserve">
     <value>已暂停：{0} 项等待中</value>
   </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>在网上搜索</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>在浏览器中用程序名称和错误代码打开 Google。</value>
+  </data>
 </root>

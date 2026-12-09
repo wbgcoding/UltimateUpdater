@@ -3944,4 +3944,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="QueuePausedText" xml:space="preserve">
     <value>În pauză: {0} în așteptare</value>
   </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Caută pe web</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Deschide Google în browser cu numele programului și codul de eroare.</value>
+  </data>
 </root>

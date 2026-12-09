@@ -3944,4 +3944,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="QueuePausedText" xml:space="preserve">
     <value>Duraklatıldı: {0} bekliyor</value>
   </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Web'de ara</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Program adı ve hata koduyla tarayıcıda Google'ı açar.</value>
+  </data>
 </root>

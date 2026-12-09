@@ -3944,4 +3944,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="QueuePausedText" xml:space="preserve">
     <value>Wstrzymano: oczekuje {0}</value>
   </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Szukaj w sieci</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Otwiera Google w przeglądarce z nazwą programu i kodem błędu.</value>
+  </data>
 </root>

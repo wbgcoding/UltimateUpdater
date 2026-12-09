@@ -3944,4 +3944,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="QueuePausedText" xml:space="preserve">
     <value>Gepauzeerd: {0} wachten</value>
   </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Zoeken op internet</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Opent Google in je browser met de programmanaam en de foutcode.</value>
+  </data>
 </root>

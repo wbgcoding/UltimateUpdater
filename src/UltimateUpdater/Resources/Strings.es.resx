@@ -3944,4 +3944,10 @@ Esto no se puede deshacer.</value>
   <data name="QueuePausedText" xml:space="preserve">
     <value>En pausa: {0} en espera</value>
   </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Buscar en la web</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Abre Google en tu navegador con el nombre del programa y el código de error.</value>
+  </data>
 </root>

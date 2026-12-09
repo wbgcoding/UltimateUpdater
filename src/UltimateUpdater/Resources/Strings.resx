@@ -3944,4 +3944,10 @@ Continue with admin rights?</value>
   <data name="QueuePausedText" xml:space="preserve">
     <value>Paused: {0} waiting</value>
   </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Search the web</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Opens Google in your browser with the program name and the error code.</value>
+  </data>
 </root>

@@ -3944,4 +3944,10 @@ Continuar com direitos de administrador?</value>
   <data name="QueuePausedText" xml:space="preserve">
     <value>Em pausa: {0} em espera</value>
   </data>
+  <data name="SearchWebButton" xml:space="preserve">
+    <value>Pesquisar na web</value>
+  </data>
+  <data name="SearchWebTooltip" xml:space="preserve">
+    <value>Abre o Google no navegador com o nome do programa e o código de erro.</value>
+  </data>
 </root>
