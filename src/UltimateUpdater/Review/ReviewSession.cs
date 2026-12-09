@@ -80,9 +80,11 @@ internal sealed class ReviewSession : IDisposable
         return viewModel;
     }
 
-    public SettingsViewModel NewSettingsViewModel(out SettingsService settings)
+    /// <param name="seed">Fills the settings before the view model reads them.</param>
+    public SettingsViewModel NewSettingsViewModel(out SettingsService settings, Action<SettingsService>? seed = null)
     {
         settings = NewSettings();
+        seed?.Invoke(settings);
         var ids = MockUpdateSource.CreateAll().Select(s => s.Id).ToList();
         return new SettingsViewModel(settings, Logging, ThemeService, NewAutostart(), ids);
     }

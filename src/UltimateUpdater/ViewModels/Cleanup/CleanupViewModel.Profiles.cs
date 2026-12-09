@@ -11,6 +11,10 @@ public sealed record CleanupProfileOption(string Id, string Name, bool IsBuiltIn
 {
     /// <summary>Tooltip and screen reader name of the row's delete button (user profiles only).</summary>
     public string DeleteTooltip => LocalizationService.Instance["CleanupProfileDeleteTooltip"];
+
+    /// <summary>A drop-down box shows the picked item through this when it has no template of its own (a
+    /// settings combo with only a display path), and the accessible name is taken from it.</summary>
+    public override string ToString() => Name;
 }
 
 /// <summary>

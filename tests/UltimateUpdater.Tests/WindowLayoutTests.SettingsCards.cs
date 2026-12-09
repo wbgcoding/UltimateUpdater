@@ -127,7 +127,7 @@ public partial class WindowLayoutTests
         WpfHarness.OnUiThread(() =>
         {
             var (window, root) = SettingsWindowForCards();
-            AssertRendered(WpfHarness.RenderWindow(window, "settings-expanders-de", (int)window.Width, 4000));
+            AssertRendered(WpfHarness.RenderWindow(window, "settings-expanders-de", (int)window.Width, 6500));
 
             var host = (FrameworkElement)VisualTreeHelper.GetParent(root)!;
             host.UpdateLayout();
