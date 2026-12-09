@@ -14,6 +14,13 @@ internal sealed partial class CliRunner
         var scan = await ScanAsync(cancellationToken);
         var byKey = scan.Rows.ToDictionary(r => r.Key, StringComparer.Ordinal);
 
+        // A scan nothing came out of says nothing about what is installed: never report that as "0 updated".
+        if (scan.AllFailed)
+        {
+            output.WriteErrorLine("every source failed to scan, nothing was installed");
+            return ExitFailed;
+        }
+
         // Every id is checked before anything installs: one wrong name stops the whole call.
         var chosen = new List<CliRow>();
         if (command.All)
@@ -25,10 +32,22 @@ internal sealed partial class CliRunner
             var unknown = command.Ids.Where(id => !byKey.ContainsKey(id)).ToList();
             if (unknown.Count > 0)
             {
+                // An id whose source failed to scan may be missing only for that reason: a failure of the run, not a typo.
+                var unexplained = false;
                 foreach (var id in unknown)
-                    output.WriteErrorLine($"unknown id: {CliText.Field(id)}");
+                {
+                    if (scan.SourceFailed(id[..id.IndexOf(':')]))
+                    {
+                        output.WriteErrorLine($"cannot check id {CliText.Field(id)}: its source failed to scan");
+                    }
+                    else
+                    {
+                        unexplained = true;
+                        output.WriteErrorLine($"unknown id: {CliText.Field(id)}");
+                    }
+                }
 
-                return ExitUsage;
+                return unexplained ? ExitUsage : ExitFailed;
             }
 
             chosen.AddRange(command.Ids.Select(id => byKey[id]));

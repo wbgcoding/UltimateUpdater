@@ -28,8 +28,11 @@ internal sealed partial class CliRunner
     }
 
     /// <summary>The result of one fresh scan: every row found, and how many of the sources that ran failed.</summary>
-    internal sealed record CliScan(IReadOnlyList<CliRow> Rows, int SourcesFailed, int SourcesRan)
+    internal sealed record CliScan(IReadOnlyList<CliRow> Rows, int SourcesFailed, int SourcesRan, IReadOnlySet<string>? FailedSources = null)
     {
+        /// <summary>True when the named source ran into an error: a row of it that is missing may only be missing because of that.</summary>
+        public bool SourceFailed(string sourceId) => FailedSources?.Contains(sourceId) == true;
+
         /// <summary>At least one source ran and none of them delivered.</summary>
         public bool AllFailed => SourcesFailed > 0 && SourcesFailed == SourcesRan;
     }
@@ -75,11 +78,13 @@ internal sealed partial class CliRunner
 
         var failed = 0;
         var ran = 0;
+        var failedSources = new HashSet<string>(StringComparer.Ordinal);
         foreach (var (sourceId, (state, reason)) in states.OrderBy(pair => pair.Key, StringComparer.Ordinal))
         {
             if (state == ProviderScanState.Error)
             {
                 failed++;
+                failedSources.Add(sourceId);
                 ran++;
                 var text = CliText.Field(reason);
                 output.WriteErrorLine($"source {CliText.Field(SourceNames.Display(sourceId))} failed: {(text.Length == 0 ? "unknown error" : text)}");
@@ -93,7 +98,7 @@ internal sealed partial class CliRunner
         if (scan.WasOffline)
             output.WriteErrorLine("no internet connection: the sources that need it were skipped");
 
-        return new CliScan(BuildRows(found), failed, ran);
+        return new CliScan(BuildRows(found), failed, ran, failedSources);
     }
 
     /// <summary>Turns the found items into marked rows, once per key, in a stable order (name, then key).</summary>

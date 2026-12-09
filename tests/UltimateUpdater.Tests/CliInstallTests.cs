@@ -28,6 +28,58 @@ public sealed class CliInstallTests : IDisposable
         Assert.Empty(_kit.Output.Lines);
     }
 
+    [Theory]
+    [InlineData("all")]
+    [InlineData("npm:a")]
+    public async Task Every_source_failing_is_exit_1_not_zero_updated(string target)
+    {
+        var runner = _kit.Runner([new FakeSource("npm", scanFailure: "down"), new FakeSource("pip", scanFailure: "down")], withQueue: true);
+
+        var code = await _kit.RunAsync(runner, "--install", target);
+
+        Assert.Equal(CliRunner.ExitFailed, code);
+        Assert.Contains("every source failed to scan, nothing was installed", _kit.Output.Errors);
+        Assert.DoesNotContain(_kit.Output.Lines, l => l.Contains("updated", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task A_named_id_of_a_failed_source_is_exit_1_not_unknown()
+    {
+        var pip = new FakeSource("pip", scanFailure: "broken");
+        var npm = Npm(Item("npm", "a", "a"));
+        var runner = _kit.Runner([npm, pip], withQueue: true);
+
+        var code = await _kit.RunAsync(runner, "--install", "npm:a", "pip:requests");
+
+        Assert.Equal(CliRunner.ExitFailed, code);
+        Assert.Contains("cannot check id pip:requests: its source failed to scan", _kit.Output.Errors);
+        Assert.DoesNotContain(_kit.Output.Errors, e => e.StartsWith("unknown id", StringComparison.Ordinal));
+        Assert.Empty(npm.Installed);
+    }
+
+    [Fact]
+    public async Task A_really_unknown_id_stays_exit_2_even_when_another_source_failed()
+    {
+        var runner = _kit.Runner([Npm(Item("npm", "a", "a")), new FakeSource("pip", scanFailure: "broken")], withQueue: true);
+
+        var code = await _kit.RunAsync(runner, "--install", "pip:requests", "npm:typo");
+
+        Assert.Equal(CliRunner.ExitUsage, code);
+        Assert.Contains("unknown id: npm:typo", _kit.Output.Errors);
+    }
+
+    [Fact]
+    public async Task One_failed_source_does_not_stop_all_from_installing_the_rest()
+    {
+        var npm = Npm(Item("npm", "a", "a", "1.0", "1.1"));
+        var runner = _kit.Runner([npm, new FakeSource("pip", scanFailure: "broken")], withQueue: true);
+
+        var code = await _kit.RunAsync(runner, "--install", "all");
+
+        Assert.Equal(CliRunner.ExitDone, code);
+        Assert.Equal(["a"], npm.Installed);
+    }
+
     [Fact]
     public async Task A_named_id_installs_and_reports_the_new_version()
     {
