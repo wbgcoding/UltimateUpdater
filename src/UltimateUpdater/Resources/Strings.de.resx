@@ -4028,6 +4028,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CliAlreadyRunning" xml:space="preserve">
     <value>Ultimate Updater läuft bereits. Schließe das Fenster und starte den Befehl erneut. (Fehlercode {0})</value>
   </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>Ultimate Updater kann nicht feststellen, ob eine andere Kopie läuft, weil die Sperre von etwas anderem gehalten wird oder sich nicht öffnen lässt. Es wurde nichts gestartet. (Fehlercode {0})</value>
+  </data>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater führt gerade einen Befehl aus der Kommandozeile aus. Versuche es erneut, wenn er fertig ist.</value>
   </data>

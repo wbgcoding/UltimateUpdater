@@ -172,6 +172,19 @@ public class CliArgumentsTests
         Assert.DoesNotContain("{0}", text);
     }
 
+    [Theory]
+    [InlineData("de", "Fehlercode 3")]
+    [InlineData("en", "Error code 3")]
+    [InlineData("fr", "Code d'erreur 3")]
+    public void Lock_unavailable_text_is_localized_and_names_exit_code_3(string language, string expected)
+    {
+        var text = CliStartup.LockUnavailableText(language);
+
+        Assert.Contains(expected, text);
+        Assert.DoesNotContain("{0}", text);
+        Assert.NotEqual(CliStartup.AlreadyRunningText(language), text);
+    }
+
     [Fact]
     public void The_saved_language_is_read_without_the_settings_service()
     {

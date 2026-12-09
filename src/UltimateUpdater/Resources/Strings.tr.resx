@@ -4028,6 +4028,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CliAlreadyRunning" xml:space="preserve">
     <value>Ultimate Updater zaten çalışıyor. Pencereyi kapat ve komutu yeniden çalıştır. (Hata kodu {0})</value>
   </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>Ultimate Updater başka bir kopyanın çalışıp çalışmadığını belirleyemiyor, çünkü kilidi başka bir şey tutuyor veya açılamıyor. Hiçbir şey başlatılmadı. (Hata kodu {0})</value>
+  </data>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater bir komut satırı görevi çalıştırıyor. Bittiğinde tekrar dene.</value>
   </data>

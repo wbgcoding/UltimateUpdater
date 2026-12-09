@@ -4028,6 +4028,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CliAlreadyRunning" xml:space="preserve">
     <value>Ultimate Updater 已在运行。请关闭窗口，然后重新运行该命令。（错误代码 {0}）</value>
   </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>Ultimate Updater 无法确定是否有另一个副本正在运行，因为其锁被其他对象占用或无法打开。未启动任何操作。（错误代码 {0}）</value>
+  </data>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater 正在执行命令行任务。请在任务完成后重试。</value>
   </data>

@@ -4028,6 +4028,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CliAlreadyRunning" xml:space="preserve">
     <value>Ultimate Updater draait al. Sluit het venster en voer de opdracht opnieuw uit. (Foutcode {0})</value>
   </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>Ultimate Updater kan niet vaststellen of er een andere kopie draait, omdat de vergrendeling door iets anders wordt vastgehouden of niet kan worden geopend. Er is niets gestart. (Foutcode {0})</value>
+  </data>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater voert een opdrachtregeltaak uit. Probeer het opnieuw als die klaar is.</value>
   </data>

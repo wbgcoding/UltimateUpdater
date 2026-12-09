@@ -1,6 +1,7 @@
 using System.IO;
 using System.IO.Pipes;
 using System.Runtime.InteropServices;
+using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Text;
 using System.Threading;
@@ -13,6 +14,10 @@ namespace UltimateUpdater.Services.App;
 public static class SingleInstanceService
 {
     private const string MutexBaseName = "Local\\UltimateUpdater-SingleInstance-Mutex";
+
+    // The machine-wide twin: "Local" stops at the logon session, but a command line run from the Task Scheduler (session 0)
+    // or over SSH is another session of the same user and must exclude the window just the same.
+    private const string GlobalMutexBaseName = "Global\\UltimateUpdater-SingleInstance-Mutex";
     private const string PipeBaseName = "UltimateUpdater-SingleInstance-Pipe";
     private const string FocusRequest = "focus";
     private const string FocusAck = "focused";
@@ -29,6 +34,7 @@ public static class SingleInstanceService
     private const PipeOptions Options = PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly;
 
     private static Mutex? _mutex;
+    private static Mutex? _globalMutex;
     private static string? _pipeName;
 
     /// <summary>The pipe name for one logon session and one user. The mutex is Local (per session), so the
@@ -44,6 +50,11 @@ public static class SingleInstanceService
     /// user out of starting the app.</summary>
     internal static string BuildMutexName(string userSid) =>
         $"{MutexBaseName}-{new string([.. userSid.Where(c => char.IsAsciiLetterOrDigit(c) || c == '-')])}";
+
+    /// <summary>The machine-wide mutex name for one user, across every logon session. Carries the SID so another account
+    /// can neither hold this user's name nor be locked out by it.</summary>
+    internal static string BuildGlobalMutexName(string userSid) =>
+        $"{GlobalMutexBaseName}-{new string([.. userSid.Where(c => char.IsAsciiLetterOrDigit(c) || c == '-')])}";
 
     private static string CurrentUserSid
     {
@@ -108,27 +119,72 @@ public static class SingleInstanceService
         }
     }
 
-    /// <summary>
-    /// True when this process is the first instance. The mutex is deliberately not owned: all that matters is
-    /// whether the named object already exists, and an open handle is enough. Owning it would require
-    /// ReleaseMutex on the way out, which throws ApplicationException from the wrong thread or after
-    /// ownership is gone, taking the process down during shutdown.
-    /// </summary>
-    public static bool TryAcquire(LoggingService? logging = null)
+    /// <summary>What a start found at the single-instance lock.</summary>
+    public enum LockResult
     {
+        /// <summary>This process is the first instance and now holds the lock.</summary>
+        Acquired,
+
+        /// <summary>A copy of this user (window, tray or command line run, in any session) already holds it.</summary>
+        AlreadyRunning,
+
+        /// <summary>The name exists but its owner is unknown or access is denied: another account may be squatting on it.
+        /// Only returned to a caller that asked for the strict check.</summary>
+        Unavailable,
+    }
+
+    /// <summary>
+    /// True when this process is the first instance. The mutexes are deliberately not owned: all that matters is
+    /// whether the named object already exists, and an open handle is enough. Owning one would require
+    /// ReleaseMutex on the way out, which throws ApplicationException from the wrong thread or after
+    /// ownership is gone, taking the process down during shutdown. A squatted name does not keep the window from
+    /// starting (<see cref="TryAcquireStrict"/> is the command line's check, which refuses instead).
+    /// </summary>
+    public static bool TryAcquire(LoggingService? logging = null) => Acquire(logging, strict: false) == LockResult.Acquired;
+
+    /// <summary>
+    /// The command line's check: like <see cref="TryAcquire"/>, but a name that exists with an unknown owner, or that
+    /// this process may not open, is <see cref="LockResult.Unavailable"/> instead of a free lock. A run that installs
+    /// things must not start beside a copy it cannot see.
+    /// </summary>
+    public static LockResult TryAcquireStrict(LoggingService? logging = null) => Acquire(logging, strict: true);
+
+    private static LockResult Acquire(LoggingService? logging, bool strict)
+    {
+        var sid = CurrentUserSid;
+
+        var local = TakeLock(BuildMutexName(sid), isGlobal: false, strict, logging, out var localMutex);
+        if (local != LockResult.Acquired)
+            return local;
+
+        var global = TakeLock(BuildGlobalMutexName(sid), isGlobal: true, strict, logging, out var globalMutex);
+        if (global != LockResult.Acquired)
+        {
+            localMutex?.Dispose();
+            return global;
+        }
+
+        // Held open for the lifetime of the process; Windows drops the handles when it exits.
+        _mutex = localMutex;
+        _globalMutex = globalMutex;
+        return LockResult.Acquired;
+    }
+
+    private static LockResult TakeLock(string name, bool isGlobal, bool strict, LoggingService? logging, out Mutex? held)
+    {
+        held = null;
         Mutex mutex;
         bool createdNew;
         try
         {
-            (mutex, createdNew) = (CreateMutexForTest.Value ?? CreateMutex)(BuildMutexName(CurrentUserSid));
+            (mutex, createdNew) = (CreateMutexForTest.Value ?? (isGlobal ? CreateOwnedGlobalMutex : CreateMutex))(name);
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or WaitHandleCannotBeOpenedException)
         {
-            // Another account in this session created the name with an ACL that locks this user out, or as an object
-            // of another type (an event). Refusing to start would let that account keep the app from running at all,
-            // and the focus pipe this guard supports is per user anyway, so the app starts as a first instance.
-            logging?.Warn(SquattedWarning);
-            return true;
+            // Another account created the name with an ACL that locks this user out, or as an object of another type
+            // (an event). Refusing to start the window would let that account keep the app from running at all, and the
+            // focus pipe this guard supports is per user anyway, so the window starts as a first instance.
+            return Squatted(strict, logging);
         }
 
         if (!createdNew)
@@ -136,23 +192,58 @@ public static class SingleInstanceService
             // The name exists. Only a mutex this user (or this token's default owner) created means another
             // instance; a name that grants everyone access but belongs to someone else would make every launch exit
             // as "already running" while nothing answers on the pipe.
-            var ownerSid = (ReadMutexOwnerForTest.Value ?? ReadMutexOwnerSid)(BuildMutexName(CurrentUserSid));
+            var ownerSid = (ReadMutexOwnerForTest.Value ?? ReadMutexOwnerSid)(name);
             mutex.Dispose();
 
-            if (IsOwnInstanceOwner(ownerSid))
-                return false;
+            if (isGlobal ? IsExactUserOwner(ownerSid) : IsOwnInstanceOwner(ownerSid))
+                return LockResult.AlreadyRunning;
 
-            logging?.Warn(SquattedWarning);
-            return true;
+            return Squatted(strict, logging);
         }
 
-        // Held open for the lifetime of the process; Windows drops the handle when it exits.
-        _mutex = mutex;
-        return true;
+        held = mutex;
+        return LockResult.Acquired;
+    }
+
+    private static LockResult Squatted(bool strict, LoggingService? logging)
+    {
+        logging?.Warn(strict ? SquattedStrictWarning : SquattedWarning);
+        return strict ? LockResult.Unavailable : LockResult.Acquired;
     }
 
     private const string SquattedWarning =
         "Single-instance mutex is held by another account; starting without the single-instance guard.";
+
+    private const string SquattedStrictWarning =
+        "Single-instance mutex is held by another account or cannot be opened; refusing to start.";
+
+    /// <summary>True only for a mutex created by this very user: the machine-wide one is created with that owner on purpose.</summary>
+    internal static bool IsExactUserOwner(string? ownerSid)
+    {
+        if (string.IsNullOrEmpty(ownerSid))
+            return false;
+
+        using var identity = WindowsIdentity.GetCurrent();
+        return string.Equals(ownerSid, identity.User?.Value, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Creates the machine-wide mutex owned by this user and open to this user alone (full control, nobody else). Both
+    /// tokens of the same account carry that user SID, so an elevated and an unelevated copy still see each other, while
+    /// another account can neither open the name nor, creating it first, pass the owner check of a later opener.
+    /// </summary>
+    internal static (Mutex Mutex, bool CreatedNew) CreateOwnedGlobalMutex(string name)
+    {
+        using var identity = WindowsIdentity.GetCurrent();
+        var user = identity.User ?? throw new UnauthorizedAccessException("The current user has no SID.");
+
+        var security = new MutexSecurity();
+        security.SetOwner(user);
+        security.AddAccessRule(new MutexAccessRule(user, MutexRights.FullControl, AccessControlType.Allow));
+
+        var mutex = MutexAcl.Create(initiallyOwned: false, name, out var createdNew, security);
+        return (mutex, createdNew);
+    }
 
     /// <summary>True only for a known owner that is this user, or the token's default owner (Administrators
     /// on a full admin token, where objects the user creates are owned by the group).</summary>
@@ -229,6 +320,8 @@ public static class SingleInstanceService
 
     public static void Release()
     {
+        _globalMutex?.Dispose();
+        _globalMutex = null;
         _mutex?.Dispose();
         _mutex = null;
     }

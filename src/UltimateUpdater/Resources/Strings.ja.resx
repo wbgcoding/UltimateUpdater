@@ -4028,6 +4028,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CliAlreadyRunning" xml:space="preserve">
     <value>Ultimate Updater はすでに実行中です。ウィンドウを閉じてから、もう一度コマンドを実行してください。(エラーコード {0})</value>
   </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>Ultimate Updater は、ロックが別のものに保持されているか開けないため、別のコピーが実行中かどうかを確認できません。何も開始されていません。(エラーコード {0})</value>
+  </data>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater はコマンドラインのタスクを実行中です。終了してからもう一度お試しください。</value>
   </data>

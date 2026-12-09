@@ -4028,6 +4028,9 @@ Continuer avec les droits administrateur ?</value>
   <data name="CliAlreadyRunning" xml:space="preserve">
     <value>Ultimate Updater est déjà en cours d'exécution. Ferme la fenêtre et relance la commande. (Code d'erreur {0})</value>
   </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>Ultimate Updater ne peut pas savoir si une autre copie est en cours d'exécution, car son verrou est détenu par autre chose ou ne peut pas être ouvert. Rien n'a été lancé. (Code d'erreur {0})</value>
+  </data>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater exécute une tâche en ligne de commande. Réessaie quand elle sera terminée.</value>
   </data>

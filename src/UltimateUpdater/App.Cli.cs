@@ -45,12 +45,15 @@ public partial class App : Application
             {
                 exitCode = await new CliRunner(console, logging).RunAsync(command, CancellationToken.None);
             }
-            else if (!SingleInstanceService.TryAcquire(logging))
+            else if (SingleInstanceService.TryAcquireStrict(logging) is var lockResult
+                && lockResult != SingleInstanceService.LockResult.Acquired)
             {
                 var language = CliStartup.ReadSavedLanguage(Path.Combine(AppPaths.DataDirectory, "settings.json"));
-                console.WriteErrorLine(CliStartup.AlreadyRunningText(language));
+                console.WriteErrorLine(lockResult == SingleInstanceService.LockResult.AlreadyRunning
+                    ? CliStartup.AlreadyRunningText(language)
+                    : CliStartup.LockUnavailableText(language));
                 exitCode = CliRunner.ExitAlreadyRunning;
-                logging.Info($"cli: refused, another copy is running, exit {exitCode}");
+                logging.Info($"cli: refused, the single-instance lock is {lockResult}, exit {exitCode}");
             }
             else
             {

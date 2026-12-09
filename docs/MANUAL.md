@@ -135,7 +135,7 @@ UltimateUpdater.exe --help
 
 Exit codes: 0 done, 1 at least one item failed (or every source failed to scan), 2 wrong arguments, an unknown id or an unknown profile, 3 Ultimate Updater is already running.
 
-The window or tray copy must be closed first: the command line refuses with exit code 3 while one is running, and two command line runs at once refuse the same way. Updates that need administrator rights show one Windows prompt for the whole run, exactly like the window. A scan that finds no internet connection says so on standard error and skips the sources that need it. The command line never restarts the PC (it only says "A restart is needed to finish.") and cannot uninstall programs.
+The window or tray copy must be closed first: the command line refuses with exit code 3 while one is running, and two command line runs at once refuse the same way. This holds across Windows sessions of the same account, so a run from the Task Scheduler or over SSH still sees the window on your desktop. The command line also refuses with exit code 3 when the lock name is held by something that is not a copy of this user (another account's object, or one it cannot open), because it cannot tell whether a copy is running. Updates that need administrator rights show one Windows prompt for the whole run, exactly like the window. A scan that finds no internet connection says so on standard error and skips the sources that need it. The command line never restarts the PC (it only says "A restart is needed to finish.") and cannot uninstall programs.
 
 ## Where the data lives
 

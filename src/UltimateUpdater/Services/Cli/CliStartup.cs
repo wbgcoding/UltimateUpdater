@@ -42,6 +42,13 @@ internal static class CliStartup
         return string.Format(culture, Strings.Get("CliAlreadyRunning", culture), CliRunner.ExitAlreadyRunning);
     }
 
+    /// <summary>The "cannot take the lock" line in the app language: the name is held by something that is not this user's copy.</summary>
+    public static string LockUnavailableText(string languageSetting)
+    {
+        var culture = ResolveCulture(languageSetting);
+        return string.Format(culture, Strings.Get("CliLockUnavailable", culture), CliRunner.ExitAlreadyRunning);
+    }
+
     /// <summary>
     /// The saved language setting ("system" or a language code) or "system" when the file is missing, too large,
     /// unreadable or has no usable value.
