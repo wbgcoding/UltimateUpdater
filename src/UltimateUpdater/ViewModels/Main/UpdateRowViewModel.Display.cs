@@ -299,6 +299,8 @@ public partial class UpdateRowViewModel
 
     public string UnsnoozeHeader => LocalizationService.Instance["UnsnoozeButton"];
 
+    public string ManageIgnoredHeader => LocalizationService.Instance["ManageIgnored"];
+
     /// <summary>The "Remind me later" submenu is offered only on a row that is neither ignored nor already snoozed.</summary>
     public bool ShowSnoozeMenu => !IsIgnored && !IsSnoozed;
 
@@ -485,6 +487,7 @@ public partial class UpdateRowViewModel
         OnPropertyChanged(nameof(SnoozeOneWeekHeader));
         OnPropertyChanged(nameof(SnoozeOneMonthHeader));
         OnPropertyChanged(nameof(UnsnoozeHeader));
+        OnPropertyChanged(nameof(ManageIgnoredHeader));
         OnPropertyChanged(nameof(SnoozedBadgeLabel));
         OnPropertyChanged(nameof(PublishDateText));
         OnPropertyChanged(nameof(ResetPersistentFailureHeader));

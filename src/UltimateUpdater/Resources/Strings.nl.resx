@@ -3950,4 +3950,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="SearchWebTooltip" xml:space="preserve">
     <value>Opent Google in je browser met de programmanaam en de foutcode.</value>
   </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>Genegeerde updates beheren</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>Rechtsklik: genegeerde updates beheren</value>
+  </data>
 </root>

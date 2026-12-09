@@ -600,6 +600,31 @@ public partial class MainViewModel
 
     private Action? _forwardIgnoreMarks;
 
+    /// <summary>
+    /// Opens the ignore list from the main window (the "Ignored" filter chip and the row menu), the same single
+    /// window the settings open. An entry removed there takes effect in the table at once, and an ignore made in
+    /// the table while it is open shows up there.
+    /// </summary>
+    [RelayCommand]
+    private void ShowIgnoreList() =>
+        IgnoreListWindow.ShowSingle(CreateMainIgnoreList, Application.Current?.MainWindow, closed => ReleaseMainIgnoreList(closed));
+
+    void IRowActions.ShowIgnoreList() => ShowIgnoreList();
+
+    internal IgnoreListViewModel CreateMainIgnoreList()
+    {
+        var viewModel = new IgnoreListViewModel(_settings, IgnoredPackageNames());
+        viewModel.Changed += ResyncIgnoreState;
+        IgnoreMarksChanged += viewModel.Refresh;
+        return viewModel;
+    }
+
+    internal void ReleaseMainIgnoreList(IgnoreListViewModel viewModel)
+    {
+        viewModel.Changed -= ResyncIgnoreState;
+        IgnoreMarksChanged -= viewModel.Refresh;
+    }
+
     private void OnSettingsClosed()
     {
         if (_forwardIgnoreMarks is not null)

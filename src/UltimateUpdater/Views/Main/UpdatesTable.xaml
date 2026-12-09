@@ -98,6 +98,8 @@
                               Header="{Binding UnsnoozeHeader}" Command="{Binding UnsnoozeCommand}"
                               Visibility="{Binding ShowUnsnoozeEntry, Converter={StaticResource BoolToVisibility}}"/>
                     <MenuItem Style="{StaticResource RowMenuItem}"
+                              Header="{Binding ManageIgnoredHeader}" Command="{Binding ShowIgnoreListCommand}"/>
+                    <MenuItem Style="{StaticResource RowMenuItem}"
                               Header="{Binding UninstallHeader}" Command="{Binding UninstallCommand}"
                               Visibility="{Binding CanUninstall, Converter={StaticResource BoolToVisibility}}"/>
                     <!-- "back to the previous version", offered only once a successful install on

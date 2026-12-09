@@ -89,6 +89,11 @@ public interface IRowActions
     {
     }
 
+    /// <summary>Opens the ignore list window (the row menu's "Manage ignored updates").</summary>
+    void ShowIgnoreList()
+    {
+    }
+
     /// <summary>"Remind me later" for the given duration ("day"/"week"/"month"). Clears any Ignore on
     /// the same row, the two are mutually exclusive.</summary>
     void Snooze(UpdateRowViewModel row, string duration)

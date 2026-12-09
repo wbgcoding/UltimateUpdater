@@ -54,6 +54,35 @@ public partial class MainViewModelTests
     }
 
     [Fact]
+    public void The_main_window_list_works_like_the_settings_one_until_it_is_released()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var viewModel = Create();
+            var row = new UpdateRowViewModel(Item("eslint", "ESLint", "npm"));
+            viewModel.Updates.Add(row);
+            ((IRowActions)viewModel).IgnoreAllVersions(row);
+
+            var ignoreList = viewModel.CreateMainIgnoreList();
+            var entry = Assert.Single(ignoreList.Entries);
+            Assert.Equal("ESLint", entry.Name);
+
+            // A removal in the list reaches the table at once.
+            entry.RemoveCommand.Execute(null);
+            Assert.False(row.IsIgnored);
+
+            // An ignore made in the table reaches the open list.
+            viewModel.IgnoreCommand.Execute(row);
+            Assert.Single(ignoreList.Entries);
+
+            // Once the window closed, the list is no longer fed.
+            viewModel.ReleaseMainIgnoreList(ignoreList);
+            viewModel.IgnoreCommand.Execute(row);
+            Assert.Single(ignoreList.Entries);
+        });
+    }
+
+    [Fact]
     public void Ignoring_in_the_table_updates_an_open_ignore_list_at_once()
     {
         WpfHarness.OnUiThread(() =>

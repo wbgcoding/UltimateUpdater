@@ -3950,4 +3950,10 @@ Continue with admin rights?</value>
   <data name="SearchWebTooltip" xml:space="preserve">
     <value>Opens Google in your browser with the program name and the error code.</value>
   </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>Manage ignored updates</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>Right click: manage ignored updates</value>
+  </data>
 </root>

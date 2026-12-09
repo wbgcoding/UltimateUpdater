@@ -3950,4 +3950,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="SearchWebTooltip" xml:space="preserve">
     <value>Ouvre Google dans votre navigateur avec le nom du programme et le code d'erreur.</value>
   </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>Gérer les mises à jour ignorées</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>Clic droit : gérer les mises à jour ignorées</value>
+  </data>
 </root>

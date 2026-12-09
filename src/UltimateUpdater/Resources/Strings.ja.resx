@@ -3950,4 +3950,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SearchWebTooltip" xml:space="preserve">
     <value>プログラム名とエラーコードで、ブラウザーで Google を開きます。</value>
   </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>無視した更新を管理</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>右クリック: 無視した更新を管理</value>
+  </data>
 </root>

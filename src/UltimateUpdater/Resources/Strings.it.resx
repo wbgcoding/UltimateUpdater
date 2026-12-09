@@ -3950,4 +3950,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="SearchWebTooltip" xml:space="preserve">
     <value>Apre Google nel browser con il nome del programma e il codice di errore.</value>
   </data>
+  <data name="ManageIgnored" xml:space="preserve">
+    <value>Gestisci aggiornamenti ignorati</value>
+  </data>
+  <data name="ManageIgnoredHint" xml:space="preserve">
+    <value>Clic destro: gestisci aggiornamenti ignorati</value>
+  </data>
 </root>
