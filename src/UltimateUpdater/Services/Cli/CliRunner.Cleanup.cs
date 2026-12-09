@@ -9,6 +9,9 @@ internal sealed partial class CliRunner
 {
     private static readonly CultureInfo English = CultureInfo.GetCultureInfo("en");
 
+    /// <summary>Reasons that are the profile's own rules, not a problem: an area that is never run unattended.</summary>
+    private static readonly HashSet<string> GenuineSkipKeys = new(StringComparer.Ordinal) { "CleanupNotDoneNotAutomatic" };
+
     private async Task<int> CleanupAsync(CliCommand command, CancellationToken cancellationToken)
     {
         var profiles = Need(Deps.Profiles, "profile store");
@@ -42,8 +45,22 @@ internal sealed partial class CliRunner
         foreach (var id in report.DoneTargetIds)
             output.WriteLine($"ok {CliText.Field(id)}");
 
-        foreach (var skipped in report.NotDone)
-            output.WriteLine($"skipped {CliText.Field(skipped.TargetId)}: {CliText.Field(Strings.Get(skipped.ReasonKey, English))}");
+        // Only an area the profile deliberately leaves to a person is a skip. One that failed, timed out, threw, never
+        // ran or needed administrator rights nobody gave is a failure, so a script sees it in the exit code.
+        var failedAreas = 0;
+        foreach (var notDone in report.NotDone)
+        {
+            var reason = CliText.Field(Strings.Get(notDone.ReasonKey, English));
+            if (GenuineSkipKeys.Contains(notDone.ReasonKey))
+            {
+                output.WriteLine($"skipped {CliText.Field(notDone.TargetId)}: {reason}");
+            }
+            else
+            {
+                failedAreas++;
+                output.WriteLine($"failed {CliText.Field(notDone.TargetId)}: {reason}");
+            }
+        }
 
         if (report.Outcome == CleanupRunOutcome.Failed)
         {
@@ -58,6 +75,12 @@ internal sealed partial class CliRunner
         }
 
         output.WriteLine($"Freed {ByteSize.FormatInvariant(report.FreedBytes)} in total.");
+        if (failedAreas > 0)
+        {
+            output.WriteErrorLine($"{failedAreas} cleanup area(s) did not finish");
+            return ExitFailed;
+        }
+
         return ExitDone;
     }
 }

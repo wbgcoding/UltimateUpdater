@@ -86,17 +86,53 @@ public sealed class CliCleanupTests : IDisposable
     }
 
     [Fact]
-    public async Task Skipped_rows_print_their_reason()
+    public async Task A_rule_skip_prints_its_reason_and_stays_exit_0()
     {
         var fake = new FakeRunner(Report(
-            CleanupRunOutcome.CompletedWithSkips, 2048, ["temp"], new CleanupNotDoneTarget("winsxs", "CleanupNeedsAdminSkipped")));
+            CleanupRunOutcome.CompletedWithSkips, 2048, ["temp"], new CleanupNotDoneTarget("drivers", "CleanupNotDoneNotAutomatic")));
 
         var code = await _kit.RunAsync(Runner(fake), "--cleanup", "thorough");
 
         Assert.Equal(CliRunner.ExitDone, code);
-        var skipped = Assert.Single(_kit.Output.Lines, l => l.StartsWith("skipped winsxs: ", StringComparison.Ordinal));
-        Assert.True(skipped.Length > "skipped winsxs: ".Length);
-        Assert.DoesNotContain("CleanupNeedsAdminSkipped", skipped, StringComparison.Ordinal);
+        var skipped = Assert.Single(_kit.Output.Lines, l => l.StartsWith("skipped drivers: ", StringComparison.Ordinal));
+        Assert.True(skipped.Length > "skipped drivers: ".Length);
+        Assert.DoesNotContain("CleanupNotDoneNotAutomatic", skipped, StringComparison.Ordinal);
+        Assert.Empty(_kit.Output.Errors);
+    }
+
+    [Theory]
+    [InlineData("CleanupNeedsAdminSkipped")]
+    [InlineData("CleanupTargetFailed")]
+    [InlineData("CleanupToolFailed")]
+    [InlineData("CleanupToolNotRun")]
+    [InlineData("CleanupToolTimedOut")]
+    [InlineData("CleanupDiskCleanupTimedOut")]
+    [InlineData("CleanupStateSkipped")]
+    public async Task An_area_that_did_not_finish_is_exit_1(string reasonKey)
+    {
+        var fake = new FakeRunner(Report(
+            CleanupRunOutcome.CompletedWithSkips, 2048, ["temp"], new CleanupNotDoneTarget("winsxs", reasonKey)));
+
+        var code = await _kit.RunAsync(Runner(fake), "--cleanup", "thorough");
+
+        Assert.Equal(CliRunner.ExitFailed, code);
+        var failed = Assert.Single(_kit.Output.Lines, l => l.StartsWith("failed winsxs: ", StringComparison.Ordinal));
+        Assert.DoesNotContain(reasonKey, failed, StringComparison.Ordinal);
+        Assert.Contains("ok temp", _kit.Output.Lines);
+        Assert.Equal(["1 cleanup area(s) did not finish"], _kit.Output.Errors.ToArray());
+    }
+
+    [Fact]
+    public async Task A_failure_beside_a_rule_skip_is_still_exit_1()
+    {
+        var fake = new FakeRunner(Report(
+            CleanupRunOutcome.CompletedWithSkips, 0, [],
+            new CleanupNotDoneTarget("drivers", "CleanupNotDoneNotAutomatic"),
+            new CleanupNotDoneTarget("winsxs", "CleanupToolTimedOut")));
+
+        Assert.Equal(CliRunner.ExitFailed, await _kit.RunAsync(Runner(fake), "--cleanup", "thorough"));
+        Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped drivers: ", StringComparison.Ordinal));
+        Assert.Contains(_kit.Output.Lines, l => l.StartsWith("failed winsxs: ", StringComparison.Ordinal));
     }
 
     [Fact]
