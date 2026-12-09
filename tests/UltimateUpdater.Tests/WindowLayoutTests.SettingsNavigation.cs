@@ -22,7 +22,16 @@ public partial class WindowLayoutTests
 
         var viewModel = new SettingsViewModel(
             settings, logging, new ThemeService(), new AutostartService(logging), ["winget"]);
+        return LayOutSettingsWindow(viewModel, width);
+    }
+
+    /// <summary>The same for a settings view model the test built itself. <paramref name="prepare"/> runs on
+    /// the new window before the first layout pass (expanding a card, for one).</summary>
+    internal static (SettingsWindow Window, System.Windows.Controls.ScrollViewer Scroll, ListBox Nav) LayOutSettingsWindow(
+        SettingsViewModel viewModel, double width, Action<SettingsWindow>? prepare = null)
+    {
         var window = new SettingsWindow(viewModel);
+        prepare?.Invoke(window);
 
         // Laid out in a host of its own, as WpfHarness.RenderWindow does: left inside the unshown window,
         // a layout pass could reach the window first, which measured the page at no size at all in a
@@ -50,6 +59,15 @@ public partial class WindowLayoutTests
         }
 
         return (window, scroll, (ListBox)window.FindName("SettingsNav")!);
+    }
+
+    /// <summary>The top of the visual tree an element sits in: the host <see cref="LayOutSettingsWindow(SettingsViewModel, double, Action{SettingsWindow}?)"/> laid the page out in.</summary>
+    internal static FrameworkElement VisualRoot(FrameworkElement element)
+    {
+        var root = element;
+        while (System.Windows.Media.VisualTreeHelper.GetParent(root) is FrameworkElement parent)
+            root = parent;
+        return root;
     }
 
     private static double HeaderTopInViewport(

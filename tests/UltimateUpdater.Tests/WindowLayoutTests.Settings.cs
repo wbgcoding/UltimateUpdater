@@ -26,13 +26,11 @@ public partial class WindowLayoutTests
 
             var viewModel = new SettingsViewModel(
                 settings, logging, new ThemeService(), new AutostartService(logging), ["winget"]);
-            var window = new SettingsWindow(viewModel);
-            ((Expander)window.FindName("AboutExpander")!).IsExpanded = true;
-
-            var root = (FrameworkElement)window.Content;
-            root.Measure(new Size(window.Width, window.Height));
-            root.Arrange(new Rect(0, 0, window.Width, window.Height));
-            root.UpdateLayout();
+            // Laid out in a host of its own (see LayOutSettingsWindow): an unshown window can measure its
+            // content at no size under load, leaving the button without a width.
+            var (window, _, _) = LayOutSettingsWindow(
+                viewModel, 800, w => ((Expander)w.FindName("AboutExpander")!).IsExpanded = true);
+            var root = VisualRoot((FrameworkElement)window.FindName("AboutExpander")!);
 
             var button = window.FindName("AboutReportProblemButton") as FrameworkElement;
             Assert.NotNull(button);

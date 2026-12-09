@@ -15,13 +15,13 @@ public partial class WindowLayoutTests
         WpfHarness.OnUiThread(() =>
         {
             var (mainViewModel, _, _) = CreateMainViewModel(language);
-            var window = new SettingsWindow(mainViewModel.CreateSettingsViewModel());
-            ((Expander)window.FindName("AboutExpander")!).IsExpanded = true;
+            // Laid out in a host of its own (see LayOutSettingsWindow): an unshown window can measure its
+            // content at no size under load, leaving the buttons without a width.
+            var (window, _, _) = LayOutSettingsWindow(
+                mainViewModel.CreateSettingsViewModel(), 800,
+                w => ((Expander)w.FindName("AboutExpander")!).IsExpanded = true);
 
-            var root = (FrameworkElement)window.Content;
-            root.Measure(new Size(window.Width, window.Height));
-            root.Arrange(new Rect(0, 0, window.Width, window.Height));
-            root.UpdateLayout();
+            var root = VisualRoot((FrameworkElement)window.FindName("AboutExpander")!);
 
             var changelog = window.FindName("AboutChangelogButton") as Wpf.Ui.Controls.Button;
             var report = window.FindName("AboutReportProblemButton") as Wpf.Ui.Controls.Button;
