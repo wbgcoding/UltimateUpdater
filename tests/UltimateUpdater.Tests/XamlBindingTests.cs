@@ -33,7 +33,19 @@ public class XamlBindingTests
             typeof(SettingsViewModel),
             typeof(SettingsViewModel.SourceToggle),
             typeof(SettingsViewModel.ExcludedPathRow),
-            typeof(SettingsViewModel.NetworkTarget));
+            typeof(SettingsViewModel.NetworkTarget),
+            typeof(AutomationScheduleViewModel),
+            typeof(CleanupPlanViewModel),
+            typeof(CustomTaskTimerViewModel),
+            typeof(StartupPinRow),
+            typeof(PackageKeyRow),
+            typeof(AutoUpdateSourceToggle),
+            typeof(CleanupProfileOption),
+            typeof(ChoiceOption<int>));
+
+    [Fact]
+    public void ScheduleEditor_bindings_all_exist() =>
+        AssertBindingsResolve("ScheduleEditor.xaml", typeof(AutomationScheduleViewModel), typeof(ChoiceOption<int>));
 
     [Fact]
     public void MessageDialogWindow_bindings_all_exist() =>

@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using UltimateUpdater.Services.Sources;
+using UltimateUpdater.ViewModels.Settings;
 
 namespace UltimateUpdater.Tests;
 
@@ -127,4 +128,59 @@ public class SettingsNavigationTests
     [Fact]
     public void No_sections_means_nothing_to_highlight() =>
         Assert.Equal(-1, SettingsWindow.HighlightedSectionIndex([], 0, 400, 0));
+
+    [Fact]
+    public void Every_section_but_Top_has_a_target_and_Top_has_none()
+    {
+        Assert.Null(SettingsSections.TargetName(SettingsSection.Top));
+        foreach (var section in Enum.GetValues<SettingsSection>().Where(s => s != SettingsSection.Top))
+            Assert.False(string.IsNullOrEmpty(SettingsSections.TargetName(section)), section.ToString());
+
+        Assert.Equal("AutoCleanupCard", SettingsSections.TargetName(SettingsSection.AutoCleanup));
+        Assert.Equal("AutomationHeader", SettingsSections.EntryTag("AutoCleanupCard"));
+        Assert.Equal("InstallHeader", SettingsSections.EntryTag("InstallHeader"));
+    }
+
+    [Fact]
+    public void Opening_at_the_cleanup_plans_puts_their_card_at_the_top_and_highlights_the_automation_entry()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var window = CreateWindow();
+            var scroll = (ScrollViewer)window.FindName("SettingsScroll")!;
+            var nav = (ListBox)window.FindName("SettingsNav")!;
+            var card = (FrameworkElement)window.FindName("AutoCleanupCard")!;
+
+            window.ScrollToSection(SettingsSection.AutoCleanup);
+            scroll.UpdateLayout();
+
+            var gap = TopOf(scroll, card) - scroll.VerticalOffset;
+            Assert.True(Math.Abs(gap) <= 2, $"the card sits {gap:0.#}px from the top of the page (offset {scroll.VerticalOffset:0.#} of {scroll.ScrollableHeight:0.#})");
+            Assert.Equal("AutomationHeader", (string)((ListBoxItem)nav.SelectedItem).Tag);
+            window.Close();
+        });
+    }
+
+    [Fact]
+    public void Opening_at_Top_leaves_the_page_at_the_start_with_the_first_entry_highlighted()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var window = CreateWindow();
+            var scroll = (ScrollViewer)window.FindName("SettingsScroll")!;
+            var nav = (ListBox)window.FindName("SettingsNav")!;
+
+            // away first, so Top has something to undo
+            window.ScrollToSection(SettingsSection.Install);
+            scroll.UpdateLayout();
+            Assert.True(scroll.VerticalOffset > 0);
+
+            window.ScrollToSection(SettingsSection.Top);
+            scroll.UpdateLayout();
+
+            Assert.Equal(0, scroll.VerticalOffset);
+            Assert.Equal("ScanHeader", (string)((ListBoxItem)nav.SelectedItem).Tag);
+            window.Close();
+        });
+    }
 }

@@ -290,24 +290,6 @@
   <data name="SettingsScanGroup" xml:space="preserve">
     <value>Scannen</value>
   </data>
-  <data name="SettingsIntervalLabel" xml:space="preserve">
-    <value>Automatisch scannen elke</value>
-  </data>
-  <data name="SettingsIntervalOff" xml:space="preserve">
-    <value>Uit</value>
-  </data>
-  <data name="SettingsIntervalHours6" xml:space="preserve">
-    <value>6 uur</value>
-  </data>
-  <data name="SettingsIntervalHours12" xml:space="preserve">
-    <value>12 uur</value>
-  </data>
-  <data name="SettingsIntervalDaily" xml:space="preserve">
-    <value>24 uur</value>
-  </data>
-  <data name="SettingsIntervalWeekly" xml:space="preserve">
-    <value>7 dagen</value>
-  </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
     <value>Scannen bij opstarten</value>
   </data>
@@ -458,9 +440,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Nog geen herstelpunt van dit programma</value>
-  </data>
-  <data name="SettingsIntervalDesc" xml:space="preserve">
-    <value>Hoe vaak op de achtergrond naar updates wordt gezocht.</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Eenmalig scannen bij elke start van de app.</value>
@@ -4171,5 +4150,293 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="CleanupHibernationConsequence" xml:space="preserve">
     <value>Tot je de slaapstand weer inschakelt, zijn slaapstand en snel opstarten niet beschikbaar.</value>
+  </data>
+  <data name="AutoCleanupRemove" xml:space="preserve">
+    <value>Plan verwijderen</value>
+  </data>
+  <data name="AutoUpdateScopeAll" xml:space="preserve">
+    <value>Alle updates</value>
+  </data>
+  <data name="AutoUpdateSourcesAll" xml:space="preserve">
+    <value>Alle bronnen</value>
+  </data>
+  <data name="AutoUpdateSourcesCount" xml:space="preserve">
+    <value>{0} bronnen</value>
+  </data>
+  <data name="AutomationModeAsk" xml:space="preserve">
+    <value>Eerst vragen</value>
+  </data>
+  <data name="ScheduleKindOff" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="ScheduleKindDaily" xml:space="preserve">
+    <value>Dagelijks</value>
+  </data>
+  <data name="ScheduleKindWeekly" xml:space="preserve">
+    <value>Wekelijks</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>Elk uur</value>
+  </data>
+  <data name="ScheduleEveryHours" xml:space="preserve">
+    <value>Elke {0} uur</value>
+  </data>
+  <data name="ScheduleEveryDays" xml:space="preserve">
+    <value>Elke {0} dagen</value>
+  </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Volgende keer: {0}</value>
+  </data>
+  <data name="ScheduleLastRun" xml:space="preserve">
+    <value>Laatst uitgevoerd: {0}</value>
+  </data>
+  <data name="ScheduleNeverRun" xml:space="preserve">
+    <value>Nog niet uitgevoerd</value>
+  </data>
+  <data name="ScheduleKindInterval" xml:space="preserve">
+    <value>Met een interval</value>
+  </data>
+  <data name="ScheduleKindAtLogon" xml:space="preserve">
+    <value>Bij het aanmelden</value>
+  </data>
+  <data name="ScheduleTimeInvalid" xml:space="preserve">
+    <value>Voer een tijd in zoals 08:30.</value>
+  </data>
+  <data name="ScheduleLogonNow" xml:space="preserve">
+    <value>meteen</value>
+  </data>
+  <data name="ScheduleLogonDelay" xml:space="preserve">
+    <value>na {0} minuten</value>
+  </data>
+  <data name="ScheduleNextRunAtLogon" xml:space="preserve">
+    <value>Volgende keer: bij het volgende aanmelden</value>
+  </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>om</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>op</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Dag</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Tijd</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Vertraging na het aanmelden</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>Bijvoorbeeld 08:30</value>
+  </data>
+  <data name="SettingsAutomationGroup" xml:space="preserve">
+    <value>Automatisering</value>
+  </data>
+  <data name="AutomationBackgroundTitle" xml:space="preserve">
+    <value>Op de achtergrond werken</value>
+  </data>
+  <data name="AutomationBackgroundDesc" xml:space="preserve">
+    <value>Geplande runs werken ook als de app gesloten is.</value>
+  </data>
+  <data name="AutomationBackgroundTip" xml:space="preserve">
+    <value>Geplande runs vinden ook plaats als de app gesloten is. Een kleine Windows-service of de Windows-taakplanner start ze.</value>
+  </data>
+  <data name="AutomationBackgroundOffHint" xml:space="preserve">
+    <value>Uit: geplande runs vinden alleen plaats zolang de app open is of in het systeemvak staat.</value>
+  </data>
+  <data name="AutomationBackgroundFailed" xml:space="preserve">
+    <value>Windows heeft de achtergrondtaak niet geaccepteerd. Geplande runs vinden alleen plaats zolang de app open is.</value>
+  </data>
+  <data name="AutomationBackgroundPortableHint" xml:space="preserve">
+    <value>Draagbare versie: zet dit uit voordat je deze map verwijdert, anders blijft Windows proberen hem te starten.</value>
+  </data>
+  <data name="AutomationServiceTitle" xml:space="preserve">
+    <value>De achtergrondservice gebruiken</value>
+  </data>
+  <data name="AutomationServiceDesc" xml:space="preserve">
+    <value>Runs mogen beheerdersrechten gebruiken zonder te vragen.</value>
+  </data>
+  <data name="AutomationServiceTip" xml:space="preserve">
+    <value>Laat volledig automatische runs ook stappen uitvoeren waarvoor beheerdersrechten nodig zijn, zonder elke keer te vragen. Uit: de Windows-taakplanner start de runs en die stappen wachten op jou.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
+    <value>Alleen aan het stopcontact</value>
+  </data>
+  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
+    <value>Op de accu wachten geplande runs op de lader.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTip" xml:space="preserve">
+    <value>Op de accu wachten geplande zoekopdrachten, updates en opschoningen tot de lader is aangesloten.</value>
+  </data>
+  <data name="AutomationQuietTitle" xml:space="preserve">
+    <value>Wachten tijdens games en presentaties</value>
+  </data>
+  <data name="AutomationQuietDesc" xml:space="preserve">
+    <value>Geplande runs wachten terwijl je bezig bent.</value>
+  </data>
+  <data name="AutomationQuietTip" xml:space="preserve">
+    <value>Zolang een app op volledig scherm, een presentatie of Niet storen actief is, wachten geplande runs en meldingen tot het voorbij is.</value>
+  </data>
+  <data name="AutomationStartDelayTitle" xml:space="preserve">
+    <value>Wachten na het aanmelden</value>
+  </data>
+  <data name="AutomationStartDelayDesc" xml:space="preserve">
+    <value>Geeft Windows eerst de tijd om op te starten.</value>
+  </data>
+  <data name="AutomationStartDelayTip" xml:space="preserve">
+    <value>Zoekopdrachten en runs bij het aanmelden starten zoveel later, zodat Windows eerst rustig kan opstarten.</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>Niet wachten</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} minuten</value>
+  </data>
+  <data name="AutomationScanTitle" xml:space="preserve">
+    <value>Naar updates zoeken</value>
+  </data>
+  <data name="AutomationScanDesc" xml:space="preserve">
+    <value>Controleert alle bronnen. Installeert niets.</value>
+  </data>
+  <data name="AutomationScanTip" xml:space="preserve">
+    <value>Controleert alle bronnen en meldt wat er nieuw is. Installeert niets.</value>
+  </data>
+  <data name="AutomationScanNotRunningHint" xml:space="preserve">
+    <value>De app draait niet op de achtergrond, dus dit gebeurt alleen zolang de app open is.</value>
+  </data>
+  <data name="AutomationModeTitle" xml:space="preserve">
+    <value>Als het zover is</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Volledig automatisch</value>
+  </data>
+  <data name="AutoUpdateTitle" xml:space="preserve">
+    <value>Updates automatisch installeren</value>
+  </data>
+  <data name="AutoUpdateDesc" xml:space="preserve">
+    <value>Installeert de updates die bij je filters passen.</value>
+  </data>
+  <data name="AutoUpdateTip" xml:space="preserve">
+    <value>Zoekt volgens dit schema en installeert de updates die bij de filters hieronder passen. Genegeerde en uitgestelde updates blijven buiten beschouwing.</value>
+  </data>
+  <data name="AutoUpdateWhichTitle" xml:space="preserve">
+    <value>Welke updates</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Alleen de programma's op mijn lijst</value>
+  </data>
+  <data name="AutoUpdateListTitle" xml:space="preserve">
+    <value>Mijn lijst</value>
+  </data>
+  <data name="AutoUpdateListEmpty" xml:space="preserve">
+    <value>Nog geen programma's. Klik in het hoofdvenster met rechts op een rij en kies Automatisch bijwerken.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
+    <value>Actieve programma's overslaan</value>
+  </data>
+  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
+    <value>Een actief programma wordt nooit gesloten.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
+    <value>In de volledig automatische modus wordt een actief programma altijd overgeslagen en nooit gesloten.</value>
+  </data>
+  <data name="AutoUpdateOnlyCriticalTitle" xml:space="preserve">
+    <value>Alleen kritieke updates</value>
+  </data>
+  <data name="AutoUpdateSourcesTitle" xml:space="preserve">
+    <value>Bronnen</value>
+  </data>
+  <data name="AutoUpdateExcludedTitle" xml:space="preserve">
+    <value>Nooit automatisch</value>
+  </data>
+  <data name="AutoUpdateExcludedEmpty" xml:space="preserve">
+    <value>Niets uitgesloten.</value>
+  </data>
+  <data name="AutoUpdateExcludedRelease" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="AutoUpdateAdminNote" xml:space="preserve">
+    <value>Updates die beheerdersrechten nodig hebben, worden via de achtergrondservice geïnstalleerd. Zonder die service worden ze overgeslagen en kun je via een melding met één klik beheerdersrechten geven.</value>
+  </data>
+  <data name="AutoCleanupTitle" xml:space="preserve">
+    <value>Automatisch opschonen</value>
+  </data>
+  <data name="AutoCleanupDesc" xml:space="preserve">
+    <value>Elk plan voert een profiel uit volgens zijn schema.</value>
+  </data>
+  <data name="AutoCleanupTip" xml:space="preserve">
+    <value>Elk plan voert een van je opschoonprofielen uit volgens een eigen schema.</value>
+  </data>
+  <data name="AutoCleanupNeverNote" xml:space="preserve">
+    <value>Automatische plannen raken nooit rode rijen aan of rijen waarin je losse onderdelen kiest. Het opschoonvenster markeert deze rijen.</value>
+  </data>
+  <data name="AutoCleanupAdd" xml:space="preserve">
+    <value>Plan toevoegen</value>
+  </data>
+  <data name="AutoCleanupProfile" xml:space="preserve">
+    <value>Profiel</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Dit opschoonplan verwijderen?</value>
+  </data>
+  <data name="AutoCleanupEmpty" xml:space="preserve">
+    <value>Nog geen plannen.</value>
+  </data>
+  <data name="AutoCleanupProfileMissing" xml:space="preserve">
+    <value>Dit profiel bestaat niet meer. Kies een ander.</value>
+  </data>
+  <data name="AutoCleanupEditProfile" xml:space="preserve">
+    <value>Profiel bewerken</value>
+  </data>
+  <data name="CustomTaskTimersTitle" xml:space="preserve">
+    <value>Eigen opschoontaken</value>
+  </data>
+  <data name="CustomTaskTimersDesc" xml:space="preserve">
+    <value>Geeft een taak een eigen schema.</value>
+  </data>
+  <data name="CustomTaskTimersTip" xml:space="preserve">
+    <value>Geef een taak een eigen schema, bijvoorbeeld om elke week een map te archiveren.</value>
+  </data>
+  <data name="CustomTaskTimersEmpty" xml:space="preserve">
+    <value>Je hebt nog geen eigen taken. Maak ze aan in het opschoonvenster.</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Taak verwijderd</value>
+  </data>
+  <data name="StartupGuardTitle" xml:space="preserve">
+    <value>Altijd uit bij het opstarten</value>
+  </data>
+  <data name="StartupGuardDesc" xml:space="preserve">
+    <value>Automatisch starten blijft uit, ook na updates.</value>
+  </data>
+  <data name="StartupGuardTip" xml:space="preserve">
+    <value>Bij deze programma's blijft automatisch starten uit, ook als een update het weer aanzet.</value>
+  </data>
+  <data name="StartupGuardEmpty" xml:space="preserve">
+    <value>Geen programma's. Kies ze in het opstartvenster met Altijd uit laten.</value>
+  </data>
+  <data name="StartupGuardRelease" xml:space="preserve">
+    <value>Vrijgeven</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>{0} keer opnieuw uitgezet</value>
+  </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Op de achtergrond blijven controleren?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater kan zijn geplande zoekacties blijven uitvoeren nadat je het hebt gesloten, zodat je nieuwe updates blijft zien.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Op de achtergrond controleren</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Alleen als de app open is</value>
   </data>
 </root>

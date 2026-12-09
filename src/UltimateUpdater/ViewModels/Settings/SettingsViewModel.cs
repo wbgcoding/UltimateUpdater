@@ -27,13 +27,7 @@ public partial class SettingsViewModel : ObservableObject
     private readonly IReadOnlyDictionary<string, string> _ignoredPackageNames;
 
     [ObservableProperty]
-    private int scanIntervalMinutes;
-
-    [ObservableProperty]
     private bool scanOnStart;
-
-    [ObservableProperty]
-    private bool scanRespectMetered;
 
     [ObservableProperty]
     private bool preselectCritical;
@@ -117,15 +111,6 @@ public partial class SettingsViewModel : ObservableObject
     private string selectedLanguage;
 
     public LocalizationService Loc => LocalizationService.Instance;
-
-    public IReadOnlyList<IntervalOption> IntervalOptions { get; } =
-    [
-        new(0, "SettingsIntervalOff"),
-        new(360, "SettingsIntervalHours6"),
-        new(720, "SettingsIntervalHours12"),
-        new(1440, "SettingsIntervalDaily"),
-        new(10080, "SettingsIntervalWeekly"),
-    ];
 
     /// <summary>How many registry-cleanup backups to keep before the oldest is pruned.</summary>
     public IReadOnlyList<RetentionOption> RetentionCountOptions { get; } = [new(3), new(5), new(10), new(20)];
@@ -244,9 +229,7 @@ public partial class SettingsViewModel : ObservableObject
             .ToList();
 
         var current = settings.Current;
-        scanIntervalMinutes = NearestScanInterval(ScheduleMinutes(current.Automation.ScanSchedule));
         scanOnStart = current.Scan.OnStart;
-        scanRespectMetered = current.Automation.Conditions.RespectMetered;
         preselectCritical = current.Install.PreselectCritical;
         createRestorePoint = current.Install.CreateRestorePoint;
         uninstallBackup = current.Install.UninstallBackup;
@@ -275,15 +258,10 @@ public partial class SettingsViewModel : ObservableObject
         selectedLanguage = current.Ui.Language;
 
         RebuildExcludedPaths();
+        LoadAutomation();
     }
 
-    partial void OnScanIntervalMinutesChanged(int value) => Apply(s => s.Automation.ScanSchedule = value <= 0
-        ? new AutomationSchedule { Kind = ScheduleKind.Off }
-        : new AutomationSchedule { Kind = ScheduleKind.Interval, IntervalHours = Math.Max(1, value / 60) });
-
     partial void OnScanOnStartChanged(bool value) => Apply(s => s.Scan.OnStart = value);
-
-    partial void OnScanRespectMeteredChanged(bool value) => Apply(s => s.Automation.Conditions.RespectMetered = value);
 
     partial void OnPreselectCriticalChanged(bool value) => Apply(s => s.Install.PreselectCritical = value);
 
@@ -340,28 +318,6 @@ public partial class SettingsViewModel : ObservableObject
         RetentionCountOptions.FirstOrDefault(option => option.Count >= count)?.Count
         ?? RetentionCountOptions[^1].Count;
 
-    /// <summary>The combo's minutes for a stored scan schedule, until the schedule editor replaces the combo: Off is 0,
-    /// an interval its hours, daily and weekly their length, a sign-in schedule counts as daily.</summary>
-    internal static int ScheduleMinutes(AutomationSchedule schedule) => schedule.Kind switch
-    {
-        ScheduleKind.Off => 0,
-        ScheduleKind.Interval => schedule.IntervalHours * 60,
-        ScheduleKind.Weekly => 10080,
-        _ => 1440,
-    };
-
-    /// <summary>The offered interval closest to the stored one. Off (0) is picked only for 0 itself or below: a stored 60 minutes means a scan was wanted and must not turn into "never".</summary>
-    internal int NearestScanInterval(int minutes)
-    {
-        if (minutes <= 0)
-            return 0;
-
-        return IntervalOptions
-            .Where(option => option.Minutes > 0)
-            .OrderBy(option => Math.Abs(option.Minutes - minutes))
-            .First().Minutes;
-    }
-
     /// <summary>Same rule as <see cref="NearestLogRetention"/>, kept separate because the two lists may diverge.</summary>
     internal int NearestHistoryRetention(int days) =>
         HistoryRetentionOptions.FirstOrDefault(option => option.Days >= days)?.Days
@@ -378,7 +334,11 @@ public partial class SettingsViewModel : ObservableObject
 
     partial void OnNotifyCriticalOnlyChanged(bool value) => Apply(s => s.Notify.CriticalOnly = value);
 
-    partial void OnCloseToTrayChanged(bool value) => Apply(s => s.Ui.CloseToTray = value);
+    partial void OnCloseToTrayChanged(bool value)
+    {
+        Apply(s => s.Ui.CloseToTray = value);
+        OnPropertyChanged(nameof(ShowScanNotRunningHint));
+    }
 
     partial void OnAutoUpdateCheckChanged(bool value) => Apply(s => s.SelfUpdate.Enabled = value);
 
@@ -410,9 +370,8 @@ public partial class SettingsViewModel : ObservableObject
         OnPropertyChanged(nameof(AboutVersionText));
         OnPropertyChanged(nameof(AboutLegalFull));
 
-        // Loc[...] bindings refresh through the localization service, but the interval items are plain objects with their own Display property.
-        foreach (var option in IntervalOptions)
-            option.RefreshDisplay();
+        // Loc[...] bindings refresh through the localization service, but the option items are plain objects with their own Display property.
+        RefreshAutomationLocalization();
 
         foreach (var option in RetentionCountOptions)
             option.RefreshDisplay();
@@ -450,6 +409,8 @@ public partial class SettingsViewModel : ObservableObject
 
     partial void OnAutostartEnabledChanged(bool value)
     {
+        OnPropertyChanged(nameof(ShowScanNotRunningHint));
+
         // The registry write can fail on a locked-down machine; reflect reality rather than the wish.
         if (!_autostart.TrySet(value))
         {
@@ -504,9 +465,7 @@ public partial class SettingsViewModel : ObservableObject
         var current = _settings.Current;
 
         // Through the generated properties, so theme, language and autostart really re-apply.
-        ScanIntervalMinutes = NearestScanInterval(ScheduleMinutes(current.Automation.ScanSchedule));
         ScanOnStart = current.Scan.OnStart;
-        ScanRespectMetered = current.Automation.Conditions.RespectMetered;
         PreselectCritical = current.Install.PreselectCritical;
         CreateRestorePoint = current.Install.CreateRestorePoint;
         UninstallBackup = current.Install.UninstallBackup;
@@ -543,6 +502,7 @@ public partial class SettingsViewModel : ObservableObject
         SelectedLanguage = current.Ui.Language;
 
         RebuildExcludedPaths();
+        LoadAutomation();
 
         _suppressSourceToggleChanges = true;
         try

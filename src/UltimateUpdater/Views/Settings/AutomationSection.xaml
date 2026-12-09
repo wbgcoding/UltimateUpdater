@@ -1,0 +1,600 @@
+<UserControl x:Class="UltimateUpdater.Views.Settings.AutomationSection"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="SettingsStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <!-- A hint or note under a row: secondary text without the card description length rule. -->
+            <Style x:Key="AutomationNote" TargetType="TextBlock" BasedOn="{StaticResource CardDesc}"/>
+            <Style x:Key="AutomationSubTitle" TargetType="TextBlock" BasedOn="{StaticResource CardTitle}">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <!-- Automation: every setting that decides what runs by itself, and when. -->
+        <TextBlock x:Name="AutomationHeader" Text="{Binding Loc[SettingsAutomationGroup]}" Style="{StaticResource SectionHeader}" Margin="2,4,0,6"/>
+
+        <!-- Background tasks and the conditions every automatic run obeys. -->
+        <Border x:Name="AutomationBackgroundCard" Style="{StaticResource Card}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="ArrowSync24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationBackgroundTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationBackgroundTitle]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationBackgroundDesc]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[AutomationBackgroundTip]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="BackgroundTasksToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding BackgroundTasks}"
+                                     AutomationProperties.Name="{Binding Loc[AutomationBackgroundTitle]}"/>
+                </Grid>
+                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,6,0,0" Text="{Binding Loc[AutomationBackgroundOffHint]}"
+                           Visibility="{Binding ShowBackgroundOffHint, Converter={StaticResource BoolToVisibility}}"/>
+                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,6,0,0" Text="{Binding Loc[AutomationBackgroundFailed]}"
+                           Visibility="{Binding ShowBackgroundFailed, Converter={StaticResource BoolToVisibility}}"/>
+                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,6,0,0" Text="{Binding Loc[AutomationBackgroundPortableHint]}"
+                           Visibility="{Binding ShowPortableHint, Converter={StaticResource BoolToVisibility}}"/>
+                <StackPanel Visibility="{Binding ShowServiceRow, Converter={StaticResource BoolToVisibility}}">
+                    <Border Style="{StaticResource CardSeparator}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ui:SymbolIcon Grid.Column="0" Symbol="ShieldTask24" Style="{StaticResource CardIcon}"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationServiceTip]}">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationServiceTitle]}"/>
+                            <WrapPanel>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationServiceDesc]}"/>
+                                <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                               ToolTip="{Binding Loc[AutomationServiceTip]}"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <ui:ToggleSwitch x:Name="UseServiceToggle" Grid.Column="2" VerticalAlignment="Center"
+                                         IsChecked="{Binding UseService}"
+                                         AutomationProperties.Name="{Binding Loc[AutomationServiceTitle]}"/>
+                    </Grid>
+                    <Grid Margin="34,6,0,0" Visibility="{Binding ServiceConfigPending, Converter={StaticResource BoolToVisibility}}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Style="{StaticResource AutomationNote}" VerticalAlignment="Center" Margin="0"
+                                   Text="{Binding Loc[ServiceConfigPending]}"/>
+                        <ui:Button x:Name="ServiceConfigApplyButton" Grid.Column="1" Appearance="Secondary" Margin="12,0,0,0"
+                                   Content="{Binding Loc[ServiceConfigApply]}"
+                                   Command="{Binding ApplyServiceConfigCommand}"/>
+                    </Grid>
+                </StackPanel>
+                <Border Style="{StaticResource CardSeparator}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="PlugConnected24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationOnlyOnAcTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationOnlyOnAcTitle]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationOnlyOnAcDesc]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[AutomationOnlyOnAcTip]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="OnlyOnAcToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding OnlyOnAc}"
+                                     AutomationProperties.Name="{Binding Loc[AutomationOnlyOnAcTitle]}"/>
+                </Grid>
+                <Border Style="{StaticResource CardSeparator}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="DataUsage24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsMeteredTitle]}"/>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="MeteredToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding RespectMetered}"
+                                     AutomationProperties.Name="{Binding Loc[SettingsMeteredTitle]}"/>
+                </Grid>
+                <Border Style="{StaticResource CardSeparator}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="AlertOff24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationQuietTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationQuietTitle]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationQuietDesc]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[AutomationQuietTip]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="QuietWhileBusyToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding QuietWhileBusy}"
+                                     AutomationProperties.Name="{Binding Loc[AutomationQuietTitle]}"/>
+                </Grid>
+                <Border Style="{StaticResource CardSeparator}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Timer24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationStartDelayTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationStartDelayTitle]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationStartDelayDesc]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[AutomationStartDelayTip]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ComboBox x:Name="StartupDelayCombo" Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="120" HorizontalAlignment="Right"
+                              AutomationProperties.Name="{Binding Loc[AutomationStartDelayTitle]}"
+                              ItemsSource="{Binding StartupDelayOptions}"
+                              DisplayMemberPath="Display" SelectedValuePath="Value"
+                              SelectedValue="{Binding StartupDelayMinutes}"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- When the app looks for updates by itself. -->
+        <Border x:Name="AutomationScanCard" Style="{StaticResource Card}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="CalendarClock24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationScanTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationScanTitle]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationScanDesc]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[AutomationScanTip]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    
+                </Grid>
+                <controls:ScheduleEditor x:Name="ScanScheduleEditor" Margin="34,10,0,0" HorizontalAlignment="Left"
+                                         DataContext="{Binding ScanSchedule}"/>
+                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,6,0,0" Text="{Binding Loc[AutomationScanNotRunningHint]}"
+                           Visibility="{Binding ShowScanNotRunningHint, Converter={StaticResource BoolToVisibility}}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Automatic updates: off by default; the rest only shows once it is on. -->
+        <Border x:Name="AutoUpdateCard" Style="{StaticResource Card}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="ArrowDownload24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutoUpdateTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoUpdateTitle]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutoUpdateDesc]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[AutoUpdateTip]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    <ui:ToggleSwitch x:Name="AutoUpdateToggle" Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding AutoUpdateEnabled}"
+                                     AutomationProperties.Name="{Binding Loc[AutoUpdateTitle]}"/>
+                </Grid>
+                <StackPanel Visibility="{Binding AutoUpdateEnabled, Converter={StaticResource BoolToVisibility}}">
+                    <Border Style="{StaticResource CardSeparator}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ui:SymbolIcon Grid.Column="0" Symbol="Settings24" Style="{StaticResource CardIcon}"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationModeTitle]}"/>
+                        </StackPanel>
+                        <ComboBox x:Name="AutoUpdateModeCombo" Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="120" HorizontalAlignment="Right"
+                                  AutomationProperties.Name="{Binding Loc[AutomationModeTitle]}"
+                                  ItemsSource="{Binding ModeOptions}"
+                                  DisplayMemberPath="Display" SelectedValuePath="Value"
+                                  SelectedValue="{Binding AutoUpdateMode}"/>
+                    </Grid>
+                    <controls:ScheduleEditor x:Name="AutoUpdateScheduleEditor" Margin="34,10,0,0" HorizontalAlignment="Left"
+                                             DataContext="{Binding AutoUpdateSchedule}"/>
+                    <Border Style="{StaticResource CardSeparator}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ui:SymbolIcon Grid.Column="0" Symbol="TaskListSquareLtr24" Style="{StaticResource CardIcon}"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoUpdateWhichTitle]}"/>
+                        </StackPanel>
+                        <ComboBox x:Name="AutoUpdateScopeCombo" Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="120" HorizontalAlignment="Right"
+                                  AutomationProperties.Name="{Binding Loc[AutoUpdateWhichTitle]}"
+                                  ItemsSource="{Binding ScopeOptions}"
+                                  DisplayMemberPath="Display" SelectedValuePath="Value"
+                                  SelectedValue="{Binding AutoUpdateOnlyListed}"/>
+                    </Grid>
+                    <Expander x:Name="AutoUpdateListExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0"
+                              Padding="0" Margin="34,6,16,0" HorizontalContentAlignment="Stretch"
+                              Visibility="{Binding AutoUpdateOnlyListed, Converter={StaticResource BoolToVisibility}}">
+                        <Expander.Header>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoUpdateListTitle]}"/>
+                        </Expander.Header>
+                        <StackPanel Margin="0,6,0,2">
+                            <TextBlock Style="{StaticResource AutomationNote}" Margin="0,0,0,4" Text="{Binding Loc[AutoUpdateListEmpty]}"
+                                       Visibility="{Binding HasNoListedPrograms, Converter={StaticResource BoolToVisibility}}"/>
+                            <ItemsControl ItemsSource="{Binding ListedPrograms}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            <ui:Button Grid.Column="1" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}"
+                                                       Command="{Binding ReleaseCommand}"
+                                                       AutomationProperties.Name="{Binding Name}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Expander>
+                    <Border Style="{StaticResource CardSeparator}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ui:SymbolIcon Grid.Column="0" Symbol="Play24" Style="{StaticResource CardIcon}"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutoUpdateSkipRunningTip]}">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoUpdateSkipRunningTitle]}"/>
+                            <WrapPanel>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutoUpdateSkipRunningDesc]}"/>
+                                <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                               ToolTip="{Binding Loc[AutoUpdateSkipRunningTip]}"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <ui:ToggleSwitch x:Name="SkipRunningToggle" Grid.Column="2" VerticalAlignment="Center"
+                                         IsChecked="{Binding SkipRunning}"
+                                         AutomationProperties.Name="{Binding Loc[AutoUpdateSkipRunningTitle]}"/>
+                    </Grid>
+                    <Border Style="{StaticResource CardSeparator}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ui:SymbolIcon Grid.Column="0" Symbol="Warning24" Style="{StaticResource CardIcon}"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoUpdateOnlyCriticalTitle]}"/>
+                        </StackPanel>
+                        <ui:ToggleSwitch x:Name="OnlyCriticalToggle" Grid.Column="2" VerticalAlignment="Center"
+                                         IsChecked="{Binding OnlyCritical}"
+                                         AutomationProperties.Name="{Binding Loc[AutoUpdateOnlyCriticalTitle]}"/>
+                    </Grid>
+                    <Border Style="{StaticResource CardSeparator}"/>
+                    <Expander x:Name="AutoUpdateSourcesExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0"
+                              Padding="0" Margin="0,0,16,0" HorizontalContentAlignment="Stretch">
+                        <Expander.Header>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon Grid.Column="0" Symbol="Apps24" Style="{StaticResource CardIcon}"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoUpdateSourcesTitle]}"/>
+                                    <TextBlock Style="{StaticResource AutomationNote}" Text="{Binding AutoUpdateSourcesSummary}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Expander.Header>
+                        <Border Margin="34,10,0,2" Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}"
+                                CornerRadius="6" Padding="10">
+                            <ItemsControl ItemsSource="{Binding AutoUpdateSources}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <ToggleButton Style="{StaticResource FilterChip}" Content="{Binding Display}"
+                                                      IsChecked="{Binding IsChecked}" Margin="0,0,8,8"
+                                                      AutomationProperties.Name="{Binding Display}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                    </Expander>
+                    <Border Style="{StaticResource CardSeparator}"/>
+                    <Expander x:Name="AutoUpdateExcludedExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0"
+                              Padding="0" Margin="0,0,16,0" HorizontalContentAlignment="Stretch">
+                        <Expander.Header>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon Grid.Column="0" Symbol="EyeOff24" Style="{StaticResource CardIcon}"/>
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                                           Text="{Binding Loc[AutoUpdateExcludedTitle]}"/>
+                            </Grid>
+                        </Expander.Header>
+                        <StackPanel Margin="34,10,0,2">
+                            <TextBlock Style="{StaticResource AutomationNote}" Margin="0,0,0,4" Text="{Binding Loc[AutoUpdateExcludedEmpty]}"
+                                       Visibility="{Binding HasNoExcludedPrograms, Converter={StaticResource BoolToVisibility}}"/>
+                            <ItemsControl ItemsSource="{Binding ExcludedPrograms}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,2">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            <ui:Button Grid.Column="1" Appearance="Secondary" Command="{Binding ReleaseCommand}"
+                                                       Content="{Binding DataContext.Loc[AutoUpdateExcludedRelease], RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                       AutomationProperties.Name="{Binding Name}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Expander>
+                    <TextBlock Style="{StaticResource AutomationNote}" Margin="34,10,0,0" Text="{Binding Loc[AutoUpdateAdminNote]}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Automatic cleanup: one plan per profile, each with its own schedule. -->
+        <Border x:Name="AutoCleanupCard" Style="{StaticResource Card}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Eraser24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutoCleanupTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoCleanupTitle]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutoCleanupDesc]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[AutoCleanupTip]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    
+                </Grid>
+                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,6,0,0" Text="{Binding Loc[AutoCleanupNeverNote]}"/>
+                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,10,0,0" Text="{Binding Loc[AutoCleanupEmpty]}"
+                           Visibility="{Binding HasNoCleanupPlans, Converter={StaticResource BoolToVisibility}}"/>
+                <ItemsControl x:Name="CleanupPlansList" ItemsSource="{Binding CleanupPlans}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <Border Style="{StaticResource CardSeparator}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ui:SymbolIcon Grid.Column="0" Symbol="Eraser24" Style="{StaticResource CardIcon}"/>
+                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                                               Text="{Binding Loc[AutoCleanupProfile]}"/>
+                                    <ComboBox Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="160" HorizontalAlignment="Right"
+                                              AutomationProperties.Name="{Binding Loc[AutoCleanupProfile]}"
+                                              ItemsSource="{Binding DataContext.CleanupProfileChoices, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                              DisplayMemberPath="Name" SelectedValuePath="Id"
+                                              SelectedValue="{Binding ProfileId}"/>
+                                    <ui:Button Grid.Column="3" Margin="8,0,0,0" Appearance="Transparent" Icon="{ui:SymbolIcon Delete24}"
+                                               Command="{Binding RemoveCommand}"
+                                               AutomationProperties.Name="{Binding Loc[AutoCleanupRemove]}"
+                                               ToolTip="{Binding Loc[AutoCleanupRemove]}"/>
+                                </Grid>
+                                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,6,0,0" Text="{Binding Loc[AutoCleanupProfileMissing]}"
+                                           Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                           Visibility="{Binding ProfileMissing, Converter={StaticResource BoolToVisibility}}"/>
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ui:SymbolIcon Grid.Column="0" Symbol="Settings24" Style="{StaticResource CardIcon}"/>
+                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                                               Text="{Binding Loc[AutomationModeTitle]}"/>
+                                    <ComboBox Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="120" HorizontalAlignment="Right"
+                                              AutomationProperties.Name="{Binding Loc[AutomationModeTitle]}"
+                                              ItemsSource="{Binding DataContext.ModeOptions, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                              DisplayMemberPath="Display" SelectedValuePath="Value"
+                                              SelectedValue="{Binding Mode}"/>
+                                </Grid>
+                                <Grid Margin="34,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <controls:ScheduleEditor DataContext="{Binding Schedule}" HorizontalAlignment="Left"/>
+                                    <ui:Button Grid.Column="1" Appearance="Transparent" VerticalAlignment="Top"
+                                               Content="{Binding Loc[AutoCleanupEditProfile]}"
+                                               Command="{Binding EditProfileCommand}"/>
+                                </Grid>
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ui:SymbolIcon Grid.Column="0" Symbol="Power24" Style="{StaticResource CardIcon}"/>
+                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                                               Text="{Binding Loc[AutoCleanupTitle]}"/>
+                                    <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding Enabled}"
+                                                     AutomationProperties.Name="{Binding Loc[AutoCleanupTitle]}"/>
+                                </Grid>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ui:Button x:Name="AddCleanupPlanButton" Margin="34,12,0,0" HorizontalAlignment="Left" Appearance="Secondary"
+                           Icon="{ui:SymbolIcon Add24}" Content="{Binding Loc[AutoCleanupAdd]}"
+                           Command="{Binding AddCleanupPlanCommand}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Timers for the tasks the user built in the custom tasks window. -->
+        <Border x:Name="CustomTaskTimersCard" Style="{StaticResource Card}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="TaskListSquareLtr24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[CustomTaskTimersTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[CustomTaskTimersTitle]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[CustomTaskTimersDesc]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[CustomTaskTimersTip]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    
+                </Grid>
+                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,10,0,0" Text="{Binding Loc[CustomTaskTimersEmpty]}"
+                           Visibility="{Binding HasNoCustomTasks, Converter={StaticResource BoolToVisibility}}"/>
+                <ItemsControl x:Name="CustomTaskTimersList" ItemsSource="{Binding CustomTaskTimers}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <Border Style="{StaticResource CardSeparator}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ui:SymbolIcon Grid.Column="0" Symbol="Timer24" Style="{StaticResource CardIcon}"/>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Style="{StaticResource AutomationNote}" Text="{Binding Loc[CustomTaskMissing]}"
+                                                   Visibility="{Binding IsMissing, Converter={StaticResource BoolToVisibility}}"/>
+                                    </StackPanel>
+                                    <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding Enabled}"
+                                                     AutomationProperties.Name="{Binding Name}"/>
+                                </Grid>
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ui:SymbolIcon Grid.Column="0" Symbol="Settings24" Style="{StaticResource CardIcon}"/>
+                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                                               Text="{Binding Loc[AutomationModeTitle]}"/>
+                                    <ComboBox Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="120" HorizontalAlignment="Right"
+                                              AutomationProperties.Name="{Binding Loc[AutomationModeTitle]}"
+                                              ItemsSource="{Binding DataContext.ModeOptions, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                              DisplayMemberPath="Display" SelectedValuePath="Value"
+                                              SelectedValue="{Binding Mode}"/>
+                                </Grid>
+                                <controls:ScheduleEditor Margin="34,8,0,0" DataContext="{Binding Schedule}" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <!-- Programs the startup guard switched off again; hidden until the guard ships. -->
+        <Border x:Name="StartupGuardCard" Style="{StaticResource Card}" Visibility="Collapsed">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="ShieldLock24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[StartupGuardTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[StartupGuardTitle]}"/>
+                        <WrapPanel>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[StartupGuardDesc]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[StartupGuardTip]}"/>
+                        </WrapPanel>
+                    </StackPanel>
+                    
+                </Grid>
+                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,10,0,0" Text="{Binding Loc[StartupGuardEmpty]}"
+                           Visibility="{Binding HasNoStartupPins, Converter={StaticResource BoolToVisibility}}"/>
+                <ItemsControl x:Name="StartupPinsList" ItemsSource="{Binding StartupPins}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <Border Style="{StaticResource CardSeparator}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <ui:SymbolIcon Grid.Column="0" Symbol="Pin24" Style="{StaticResource CardIcon}"/>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Style="{StaticResource AutomationNote}" Text="{Binding CountText}"
+                                                   Visibility="{Binding HasCount, Converter={StaticResource BoolToVisibility}}"/>
+                                    </StackPanel>
+                                    <ui:Button Grid.Column="2" Appearance="Secondary" VerticalAlignment="Center"
+                                               Content="{Binding DataContext.Loc[StartupGuardRelease], RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                               Command="{Binding ReleaseCommand}"
+                                               AutomationProperties.Name="{Binding Name}"/>
+                                </Grid>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

@@ -2,6 +2,8 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using UltimateUpdater.Models.Settings;
+using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Views.Settings;
 
 namespace UltimateUpdater.Review;
@@ -30,11 +32,62 @@ internal static partial class ReviewCatalog
 
         foreach (var (tag, id) in SettingsSections)
             Add(list, $"settings.{id}", SettingsArea, $"Settings, section {id}, every card opened", s => Task.FromResult(SettingsScene(s, tag)));
+
+        Add(list, "settings-automation", SettingsArea, "Settings, Automation section from its header, every card opened and filled",
+            s => Task.FromResult(SettingsScene(s, "AutomationHeader", SeedAutomation)));
+        Add(list, "settings-automation-plans", SettingsArea, "Settings, cleanup plans, own task timers and kept-off programs, filled",
+            s => Task.FromResult(SettingsScene(s, "AutomationHeader", SeedAutomation, "AutoCleanupCard")));
     }
 
-    private static ReviewScene SettingsScene(ReviewSession session, string? sectionTag)
+    /// <summary>The Automation section with everything on it: update run with a list, an exclusion and a source,
+    /// three cleanup plans of different schedule kinds, a timer for a task that is gone, two kept-off programs.</summary>
+    private static void SeedAutomation(SettingsService settings)
     {
-        var viewModel = session.NewSettingsViewModel(out _);
+        var automation = settings.Current.Automation;
+        automation.BackgroundTasks = true;
+        automation.ScanSchedule = new AutomationSchedule { Kind = ScheduleKind.Interval, IntervalHours = 12 };
+        automation.Update.Enabled = true;
+        automation.Update.Mode = AutomationMode.Automatic;
+        automation.Update.Schedule = new AutomationSchedule { Kind = ScheduleKind.Weekly, Day = DayOfWeek.Wednesday, TimeOfDay = "18:30" };
+        automation.Update.OnlyListed = true;
+        automation.Update.ListedKeys = ["winget:Contoso.Editor", "winget:Fabrikam.Player"];
+        automation.Update.ExcludedKeys = ["winget:Northwind.Suite"];
+
+        automation.CleanupPlans =
+        [
+            new CleanupPlan
+            {
+                ProfileId = CleanupProfileIds.Standard,
+                Schedule = new AutomationSchedule { Kind = ScheduleKind.Daily, TimeOfDay = "07:15" },
+            },
+            new CleanupPlan
+            {
+                ProfileId = CleanupProfileIds.Thorough,
+                Mode = AutomationMode.Automatic,
+                Schedule = new AutomationSchedule { Kind = ScheduleKind.Weekly, Day = DayOfWeek.Saturday, TimeOfDay = "22:00" },
+            },
+            new CleanupPlan
+            {
+                ProfileId = "user:deleted-profile",
+                Enabled = false,
+                Schedule = new AutomationSchedule { Kind = ScheduleKind.AtLogon, LogonDelayMinutes = 30 },
+            },
+        ];
+        automation.CustomTaskTimers =
+        [
+            new CustomTaskTimer { TaskId = Guid.NewGuid().ToString(), Schedule = new AutomationSchedule { Kind = ScheduleKind.Off } },
+        ];
+        settings.Current.StartupManager.Pins =
+        [
+            new StartupPin { Location = "HKCU Run", Name = "Contoso Sync", PinnedAt = DateTimeOffset.UtcNow },
+            new StartupPin { Location = "Startup folder", Name = "Fabrikam Player Helper With A Rather Long Name", PinnedAt = DateTimeOffset.UtcNow },
+        ];
+    }
+
+    private static ReviewScene SettingsScene(
+        ReviewSession session, string? sectionTag, Action<SettingsService>? seed = null, string? targetName = null)
+    {
+        var viewModel = session.NewSettingsViewModel(out _, seed);
         var window = new SettingsWindow(viewModel);
         var scene = new ReviewScene { Window = window, IsSettings = true };
         if (sectionTag is null)
@@ -45,9 +98,21 @@ internal static partial class ReviewCatalog
             foreach (var expander in Descendants<Expander>(window).ToList())
                 expander.IsExpanded = true;
 
+            // The kept-off programs card stays collapsed until the startup manager exists; the review shows its rows anyway.
+            if (seed is not null && window.FindName("StartupGuardCard") is FrameworkElement guard)
+                guard.Visibility = Visibility.Visible;
+
             await ReviewPump.SettleAsync(900);
-            var entry = window.SettingsNav.Items.OfType<ListBoxItem>().First(i => (string)i.Tag == sectionTag);
-            window.ScrollToSection(entry);
+            if (targetName is not null)
+            {
+                window.ScrollToSection(targetName);
+            }
+            else
+            {
+                var entry = window.SettingsNav.Items.OfType<ListBoxItem>().First(i => (string)i.Tag == sectionTag);
+                window.ScrollToSection(entry);
+            }
+
             await ReviewPump.SettleAsync(900);
         };
         return scene;

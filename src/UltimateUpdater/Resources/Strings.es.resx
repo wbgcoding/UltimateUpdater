@@ -290,24 +290,6 @@
   <data name="SettingsScanGroup" xml:space="preserve">
     <value>Búsqueda</value>
   </data>
-  <data name="SettingsIntervalLabel" xml:space="preserve">
-    <value>Búsqueda automática cada</value>
-  </data>
-  <data name="SettingsIntervalOff" xml:space="preserve">
-    <value>Desactivada</value>
-  </data>
-  <data name="SettingsIntervalHours6" xml:space="preserve">
-    <value>6 horas</value>
-  </data>
-  <data name="SettingsIntervalHours12" xml:space="preserve">
-    <value>12 horas</value>
-  </data>
-  <data name="SettingsIntervalDaily" xml:space="preserve">
-    <value>24 horas</value>
-  </data>
-  <data name="SettingsIntervalWeekly" xml:space="preserve">
-    <value>7 días</value>
-  </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
     <value>Buscar al iniciar</value>
   </data>
@@ -458,9 +440,6 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Todavía no hay ningún punto de restauración de este programa</value>
-  </data>
-  <data name="SettingsIntervalDesc" xml:space="preserve">
-    <value>Con qué frecuencia se buscan actualizaciones en segundo plano.</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Buscar una vez cada vez que se inicie la aplicación.</value>
@@ -4171,5 +4150,293 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="CleanupHibernationConsequence" xml:space="preserve">
     <value>Hasta que la actives de nuevo, la hibernación y el inicio rápido no están disponibles.</value>
+  </data>
+  <data name="AutoCleanupRemove" xml:space="preserve">
+    <value>Quitar plan</value>
+  </data>
+  <data name="AutoUpdateScopeAll" xml:space="preserve">
+    <value>Todas las actualizaciones</value>
+  </data>
+  <data name="AutoUpdateSourcesAll" xml:space="preserve">
+    <value>Todas las fuentes</value>
+  </data>
+  <data name="AutoUpdateSourcesCount" xml:space="preserve">
+    <value>{0} fuentes</value>
+  </data>
+  <data name="AutomationModeAsk" xml:space="preserve">
+    <value>Preguntarme antes</value>
+  </data>
+  <data name="ScheduleKindOff" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="ScheduleKindDaily" xml:space="preserve">
+    <value>Cada día</value>
+  </data>
+  <data name="ScheduleKindWeekly" xml:space="preserve">
+    <value>Cada semana</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>Cada hora</value>
+  </data>
+  <data name="ScheduleEveryHours" xml:space="preserve">
+    <value>Cada {0} horas</value>
+  </data>
+  <data name="ScheduleEveryDays" xml:space="preserve">
+    <value>Cada {0} días</value>
+  </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Próxima ejecución: {0}</value>
+  </data>
+  <data name="ScheduleLastRun" xml:space="preserve">
+    <value>Última ejecución: {0}</value>
+  </data>
+  <data name="ScheduleNeverRun" xml:space="preserve">
+    <value>Aún no se ha ejecutado</value>
+  </data>
+  <data name="ScheduleKindInterval" xml:space="preserve">
+    <value>A intervalos</value>
+  </data>
+  <data name="ScheduleKindAtLogon" xml:space="preserve">
+    <value>Al iniciar sesión</value>
+  </data>
+  <data name="ScheduleTimeInvalid" xml:space="preserve">
+    <value>Escribe una hora como 08:30.</value>
+  </data>
+  <data name="ScheduleLogonNow" xml:space="preserve">
+    <value>de inmediato</value>
+  </data>
+  <data name="ScheduleLogonDelay" xml:space="preserve">
+    <value>después de {0} minutos</value>
+  </data>
+  <data name="ScheduleNextRunAtLogon" xml:space="preserve">
+    <value>Próxima ejecución: al iniciar sesión la próxima vez</value>
+  </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>a las</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>el</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Programación</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Intervalo</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Día</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Retraso tras iniciar sesión</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>Por ejemplo 08:30</value>
+  </data>
+  <data name="SettingsAutomationGroup" xml:space="preserve">
+    <value>Automatización</value>
+  </data>
+  <data name="AutomationBackgroundTitle" xml:space="preserve">
+    <value>Trabajar en segundo plano</value>
+  </data>
+  <data name="AutomationBackgroundDesc" xml:space="preserve">
+    <value>Las ejecuciones programadas funcionan con la app cerrada.</value>
+  </data>
+  <data name="AutomationBackgroundTip" xml:space="preserve">
+    <value>Las ejecuciones programadas también se realizan con la app cerrada. Las inicia un pequeño servicio de Windows o el Programador de tareas de Windows.</value>
+  </data>
+  <data name="AutomationBackgroundOffHint" xml:space="preserve">
+    <value>Desactivado: las ejecuciones programadas solo se realizan mientras la app está abierta o en la bandeja.</value>
+  </data>
+  <data name="AutomationBackgroundFailed" xml:space="preserve">
+    <value>Windows no aceptó la tarea en segundo plano. Las ejecuciones programadas solo se realizan mientras la app está abierta.</value>
+  </data>
+  <data name="AutomationBackgroundPortableHint" xml:space="preserve">
+    <value>Copia portátil: desactívalo antes de borrar esta carpeta, o Windows seguirá intentando iniciarla.</value>
+  </data>
+  <data name="AutomationServiceTitle" xml:space="preserve">
+    <value>Usar el servicio en segundo plano</value>
+  </data>
+  <data name="AutomationServiceDesc" xml:space="preserve">
+    <value>Las ejecuciones pueden usar derechos de administrador sin preguntar.</value>
+  </data>
+  <data name="AutomationServiceTip" xml:space="preserve">
+    <value>Permite que las ejecuciones totalmente automáticas incluyan pasos que necesitan derechos de administrador, sin preguntar cada vez. Desactivado: el Programador de tareas de Windows inicia las ejecuciones y esos pasos esperan por ti.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
+    <value>Solo con corriente</value>
+  </data>
+  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
+    <value>Con batería, las ejecuciones esperan al cargador.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTip" xml:space="preserve">
+    <value>Con batería, las búsquedas, actualizaciones y limpiezas programadas esperan hasta que se conecte el cargador.</value>
+  </data>
+  <data name="AutomationQuietTitle" xml:space="preserve">
+    <value>Esperar durante juegos y presentaciones</value>
+  </data>
+  <data name="AutomationQuietDesc" xml:space="preserve">
+    <value>Las ejecuciones esperan mientras estás ocupado.</value>
+  </data>
+  <data name="AutomationQuietTip" xml:space="preserve">
+    <value>Mientras haya una app a pantalla completa, una presentación o No molestar activos, las ejecuciones programadas y los avisos esperan hasta que termine.</value>
+  </data>
+  <data name="AutomationStartDelayTitle" xml:space="preserve">
+    <value>Esperar tras iniciar sesión</value>
+  </data>
+  <data name="AutomationStartDelayDesc" xml:space="preserve">
+    <value>Da tiempo a Windows para estabilizarse.</value>
+  </data>
+  <data name="AutomationStartDelayTip" xml:space="preserve">
+    <value>Las búsquedas y ejecuciones al iniciar sesión empiezan este tiempo más tarde, para que Windows se estabilice primero.</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>No esperar</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} minutos</value>
+  </data>
+  <data name="AutomationScanTitle" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="AutomationScanDesc" xml:space="preserve">
+    <value>Revisa todas las fuentes. No instala nada.</value>
+  </data>
+  <data name="AutomationScanTip" xml:space="preserve">
+    <value>Revisa todas las fuentes y te avisa de lo nuevo. No instala nada.</value>
+  </data>
+  <data name="AutomationScanNotRunningHint" xml:space="preserve">
+    <value>La app no se ejecuta en segundo plano, así que esto solo ocurre mientras está abierta.</value>
+  </data>
+  <data name="AutomationModeTitle" xml:space="preserve">
+    <value>Cuando llegue el momento</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Totalmente automático</value>
+  </data>
+  <data name="AutoUpdateTitle" xml:space="preserve">
+    <value>Instalar actualizaciones automáticamente</value>
+  </data>
+  <data name="AutoUpdateDesc" xml:space="preserve">
+    <value>Instala las actualizaciones que cumplen tus filtros.</value>
+  </data>
+  <data name="AutoUpdateTip" xml:space="preserve">
+    <value>Busca según esta programación e instala las actualizaciones que cumplen los filtros de abajo. Las ignoradas y aplazadas se omiten.</value>
+  </data>
+  <data name="AutoUpdateWhichTitle" xml:space="preserve">
+    <value>Qué actualizaciones</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Solo los programas de mi lista</value>
+  </data>
+  <data name="AutoUpdateListTitle" xml:space="preserve">
+    <value>Mi lista</value>
+  </data>
+  <data name="AutoUpdateListEmpty" xml:space="preserve">
+    <value>Aún no hay programas. En la ventana principal, haz clic derecho en una fila y elige Actualizar automáticamente.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
+    <value>Omitir programas en ejecución</value>
+  </data>
+  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
+    <value>Un programa en ejecución nunca se cierra.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
+    <value>En modo totalmente automático un programa en ejecución siempre se omite, nunca se cierra.</value>
+  </data>
+  <data name="AutoUpdateOnlyCriticalTitle" xml:space="preserve">
+    <value>Solo actualizaciones críticas</value>
+  </data>
+  <data name="AutoUpdateSourcesTitle" xml:space="preserve">
+    <value>Fuentes</value>
+  </data>
+  <data name="AutoUpdateExcludedTitle" xml:space="preserve">
+    <value>Nunca automáticamente</value>
+  </data>
+  <data name="AutoUpdateExcludedEmpty" xml:space="preserve">
+    <value>Nada excluido.</value>
+  </data>
+  <data name="AutoUpdateExcludedRelease" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="AutoUpdateAdminNote" xml:space="preserve">
+    <value>Las actualizaciones que necesitan derechos de administrador se instalan mediante el servicio en segundo plano. Sin él se omiten, y un aviso te deja dar los derechos con un clic.</value>
+  </data>
+  <data name="AutoCleanupTitle" xml:space="preserve">
+    <value>Limpiar automáticamente</value>
+  </data>
+  <data name="AutoCleanupDesc" xml:space="preserve">
+    <value>Cada plan ejecuta un perfil según su programación.</value>
+  </data>
+  <data name="AutoCleanupTip" xml:space="preserve">
+    <value>Cada plan ejecuta uno de tus perfiles de limpieza con su propia programación.</value>
+  </data>
+  <data name="AutoCleanupNeverNote" xml:space="preserve">
+    <value>Los planes automáticos nunca tocan las filas rojas ni las filas donde eliges entradas sueltas. La ventana de limpieza marca estas filas.</value>
+  </data>
+  <data name="AutoCleanupAdd" xml:space="preserve">
+    <value>Añadir plan</value>
+  </data>
+  <data name="AutoCleanupProfile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>¿Quitar este plan de limpieza?</value>
+  </data>
+  <data name="AutoCleanupEmpty" xml:space="preserve">
+    <value>Aún no hay planes.</value>
+  </data>
+  <data name="AutoCleanupProfileMissing" xml:space="preserve">
+    <value>Este perfil ya no existe. Elige otro.</value>
+  </data>
+  <data name="AutoCleanupEditProfile" xml:space="preserve">
+    <value>Editar perfil</value>
+  </data>
+  <data name="CustomTaskTimersTitle" xml:space="preserve">
+    <value>Tareas de limpieza propias</value>
+  </data>
+  <data name="CustomTaskTimersDesc" xml:space="preserve">
+    <value>Da a una tarea su propia programación.</value>
+  </data>
+  <data name="CustomTaskTimersTip" xml:space="preserve">
+    <value>Da a una tarea su propia programación, por ejemplo para archivar una carpeta cada semana.</value>
+  </data>
+  <data name="CustomTaskTimersEmpty" xml:space="preserve">
+    <value>Aún no tienes tareas propias. Créalas en la ventana de limpieza.</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Tarea eliminada</value>
+  </data>
+  <data name="StartupGuardTitle" xml:space="preserve">
+    <value>Siempre desactivados al iniciar</value>
+  </data>
+  <data name="StartupGuardDesc" xml:space="preserve">
+    <value>El inicio automático sigue apagado, incluso tras actualizar.</value>
+  </data>
+  <data name="StartupGuardTip" xml:space="preserve">
+    <value>Estos programas mantienen su inicio automático desactivado, aunque una actualización lo vuelva a activar.</value>
+  </data>
+  <data name="StartupGuardEmpty" xml:space="preserve">
+    <value>Ningún programa. Elígelos en la ventana de inicio con Mantener siempre desactivado.</value>
+  </data>
+  <data name="StartupGuardRelease" xml:space="preserve">
+    <value>Liberar</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>Desactivado de nuevo {0} veces</value>
+  </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>¿Seguir comprobando en segundo plano?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater puede seguir ejecutando sus búsquedas programadas después de cerrarlo, para que sigas enterándote de las novedades.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Comprobar en segundo plano</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Solo con la app abierta</value>
   </data>
 </root>

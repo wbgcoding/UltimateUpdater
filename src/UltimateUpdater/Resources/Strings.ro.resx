@@ -290,24 +290,6 @@
   <data name="SettingsScanGroup" xml:space="preserve">
     <value>Scanare</value>
   </data>
-  <data name="SettingsIntervalLabel" xml:space="preserve">
-    <value>Scanare automată la fiecare</value>
-  </data>
-  <data name="SettingsIntervalOff" xml:space="preserve">
-    <value>Dezactivat</value>
-  </data>
-  <data name="SettingsIntervalHours6" xml:space="preserve">
-    <value>6 ore</value>
-  </data>
-  <data name="SettingsIntervalHours12" xml:space="preserve">
-    <value>12 ore</value>
-  </data>
-  <data name="SettingsIntervalDaily" xml:space="preserve">
-    <value>24 ore</value>
-  </data>
-  <data name="SettingsIntervalWeekly" xml:space="preserve">
-    <value>7 zile</value>
-  </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
     <value>Scanare la pornire</value>
   </data>
@@ -458,9 +440,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Niciun punct de restaurare de la acest program încă</value>
-  </data>
-  <data name="SettingsIntervalDesc" xml:space="preserve">
-    <value>Cât de des se verifică actualizările în fundal.</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Scanează o dată la fiecare pornire a aplicației.</value>
@@ -4171,5 +4150,293 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupHibernationConsequence" xml:space="preserve">
     <value>Până când o reactivezi, hibernarea și pornirea rapidă nu sunt disponibile.</value>
+  </data>
+  <data name="AutoCleanupRemove" xml:space="preserve">
+    <value>Elimină planul</value>
+  </data>
+  <data name="AutoUpdateScopeAll" xml:space="preserve">
+    <value>Toate actualizările</value>
+  </data>
+  <data name="AutoUpdateSourcesAll" xml:space="preserve">
+    <value>Toate sursele</value>
+  </data>
+  <data name="AutoUpdateSourcesCount" xml:space="preserve">
+    <value>{0} surse</value>
+  </data>
+  <data name="AutomationModeAsk" xml:space="preserve">
+    <value>Întreabă-mă mai întâi</value>
+  </data>
+  <data name="ScheduleKindOff" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="ScheduleKindDaily" xml:space="preserve">
+    <value>Zilnic</value>
+  </data>
+  <data name="ScheduleKindWeekly" xml:space="preserve">
+    <value>Săptămânal</value>
+  </data>
+  <data name="ScheduleEveryHour" xml:space="preserve">
+    <value>În fiecare oră</value>
+  </data>
+  <data name="ScheduleEveryHours" xml:space="preserve">
+    <value>La fiecare {0} ore</value>
+  </data>
+  <data name="ScheduleEveryDays" xml:space="preserve">
+    <value>La fiecare {0} zile</value>
+  </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Următoarea rulare: {0}</value>
+  </data>
+  <data name="ScheduleLastRun" xml:space="preserve">
+    <value>Ultima rulare: {0}</value>
+  </data>
+  <data name="ScheduleNeverRun" xml:space="preserve">
+    <value>Încă nu a rulat</value>
+  </data>
+  <data name="ScheduleKindInterval" xml:space="preserve">
+    <value>La interval</value>
+  </data>
+  <data name="ScheduleKindAtLogon" xml:space="preserve">
+    <value>La conectare</value>
+  </data>
+  <data name="ScheduleTimeInvalid" xml:space="preserve">
+    <value>Introdu o oră, de exemplu 08:30.</value>
+  </data>
+  <data name="ScheduleLogonNow" xml:space="preserve">
+    <value>imediat</value>
+  </data>
+  <data name="ScheduleLogonDelay" xml:space="preserve">
+    <value>după {0} minute</value>
+  </data>
+  <data name="ScheduleNextRunAtLogon" xml:space="preserve">
+    <value>Următoarea rulare: la următoarea conectare</value>
+  </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>la</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>în</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Programare</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Zi</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Oră</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Întârziere după conectare</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>De exemplu 08:30</value>
+  </data>
+  <data name="SettingsAutomationGroup" xml:space="preserve">
+    <value>Automatizare</value>
+  </data>
+  <data name="AutomationBackgroundTitle" xml:space="preserve">
+    <value>Rulează în fundal</value>
+  </data>
+  <data name="AutomationBackgroundDesc" xml:space="preserve">
+    <value>Rulările programate merg și cu aplicația închisă.</value>
+  </data>
+  <data name="AutomationBackgroundTip" xml:space="preserve">
+    <value>Rulările programate au loc și când aplicația este închisă. Le pornește un mic serviciu Windows sau Planificatorul de activități Windows.</value>
+  </data>
+  <data name="AutomationBackgroundOffHint" xml:space="preserve">
+    <value>Oprit: rulările programate au loc doar cât timp aplicația este deschisă sau în zona de notificare.</value>
+  </data>
+  <data name="AutomationBackgroundFailed" xml:space="preserve">
+    <value>Windows nu a acceptat activitatea din fundal. Rulările programate au loc doar cât timp aplicația este deschisă.</value>
+  </data>
+  <data name="AutomationBackgroundPortableHint" xml:space="preserve">
+    <value>Copie portabilă: oprește asta înainte să ștergi acest dosar, altfel Windows continuă să încerce să o pornească.</value>
+  </data>
+  <data name="AutomationServiceTitle" xml:space="preserve">
+    <value>Folosește serviciul din fundal</value>
+  </data>
+  <data name="AutomationServiceDesc" xml:space="preserve">
+    <value>Rulările pot folosi drepturi de administrator fără să întrebe.</value>
+  </data>
+  <data name="AutomationServiceTip" xml:space="preserve">
+    <value>Lasă rulările complet automate să includă pași care cer drepturi de administrator, fără să întrebe de fiecare dată. Oprit: Planificatorul de activități Windows pornește rulările, iar acei pași te așteaptă pe tine.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
+    <value>Doar când e conectat la priză</value>
+  </data>
+  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
+    <value>Pe baterie, rulările așteaptă încărcătorul.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTip" xml:space="preserve">
+    <value>Pe baterie, căutările, actualizările și curățările programate așteaptă până se conectează încărcătorul.</value>
+  </data>
+  <data name="AutomationQuietTitle" xml:space="preserve">
+    <value>Așteaptă în timpul jocurilor și prezentărilor</value>
+  </data>
+  <data name="AutomationQuietDesc" xml:space="preserve">
+    <value>Rulările așteaptă cât ești ocupat.</value>
+  </data>
+  <data name="AutomationQuietTip" xml:space="preserve">
+    <value>Cât timp este activă o aplicație pe tot ecranul, o prezentare sau Nu deranja, rulările programate și mesajele așteaptă până se termină.</value>
+  </data>
+  <data name="AutomationStartDelayTitle" xml:space="preserve">
+    <value>Așteaptă după conectare</value>
+  </data>
+  <data name="AutomationStartDelayDesc" xml:space="preserve">
+    <value>Dă Windows timp să se stabilizeze.</value>
+  </data>
+  <data name="AutomationStartDelayTip" xml:space="preserve">
+    <value>Căutările și rulările de la conectare pornesc cu această întârziere, ca Windows să se stabilizeze mai întâi.</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>Nu aștepta</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} minute</value>
+  </data>
+  <data name="AutomationScanTitle" xml:space="preserve">
+    <value>Caută actualizări</value>
+  </data>
+  <data name="AutomationScanDesc" xml:space="preserve">
+    <value>Verifică toate sursele. Nu instalează nimic.</value>
+  </data>
+  <data name="AutomationScanTip" xml:space="preserve">
+    <value>Verifică toate sursele și îți spune ce este nou. Nu instalează nimic.</value>
+  </data>
+  <data name="AutomationScanNotRunningHint" xml:space="preserve">
+    <value>Aplicația nu rulează în fundal, deci asta se întâmplă doar cât timp este deschisă.</value>
+  </data>
+  <data name="AutomationModeTitle" xml:space="preserve">
+    <value>Când vine momentul</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Complet automat</value>
+  </data>
+  <data name="AutoUpdateTitle" xml:space="preserve">
+    <value>Instalează actualizările automat</value>
+  </data>
+  <data name="AutoUpdateDesc" xml:space="preserve">
+    <value>Instalează actualizările care se potrivesc filtrelor.</value>
+  </data>
+  <data name="AutoUpdateTip" xml:space="preserve">
+    <value>Caută după acest program și instalează actualizările care se potrivesc filtrelor de mai jos. Cele ignorate și amânate sunt lăsate deoparte.</value>
+  </data>
+  <data name="AutoUpdateWhichTitle" xml:space="preserve">
+    <value>Ce actualizări</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Doar programele din lista mea</value>
+  </data>
+  <data name="AutoUpdateListTitle" xml:space="preserve">
+    <value>Lista mea</value>
+  </data>
+  <data name="AutoUpdateListEmpty" xml:space="preserve">
+    <value>Niciun program încă. În fereastra principală, dă clic dreapta pe un rând și alege Actualizează automat.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
+    <value>Sari peste programele care rulează</value>
+  </data>
+  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
+    <value>Un program care rulează nu este închis niciodată.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
+    <value>În modul complet automat, un program care rulează este întotdeauna sărit, niciodată închis.</value>
+  </data>
+  <data name="AutoUpdateOnlyCriticalTitle" xml:space="preserve">
+    <value>Doar actualizări critice</value>
+  </data>
+  <data name="AutoUpdateSourcesTitle" xml:space="preserve">
+    <value>Surse</value>
+  </data>
+  <data name="AutoUpdateExcludedTitle" xml:space="preserve">
+    <value>Niciodată automat</value>
+  </data>
+  <data name="AutoUpdateExcludedEmpty" xml:space="preserve">
+    <value>Nimic exclus.</value>
+  </data>
+  <data name="AutoUpdateExcludedRelease" xml:space="preserve">
+    <value>Elimină</value>
+  </data>
+  <data name="AutoUpdateAdminNote" xml:space="preserve">
+    <value>Actualizările care cer drepturi de administrator se instalează prin serviciul din fundal. Fără el sunt sărite, iar un mesaj îți permite să dai drepturi de administrator dintr-un clic.</value>
+  </data>
+  <data name="AutoCleanupTitle" xml:space="preserve">
+    <value>Curăță automat</value>
+  </data>
+  <data name="AutoCleanupDesc" xml:space="preserve">
+    <value>Fiecare plan rulează un profil după programul său.</value>
+  </data>
+  <data name="AutoCleanupTip" xml:space="preserve">
+    <value>Fiecare plan rulează unul dintre profilurile tale de curățare după propriul program.</value>
+  </data>
+  <data name="AutoCleanupNeverNote" xml:space="preserve">
+    <value>Planurile automate nu ating niciodată rândurile roșii sau rândurile în care alegi intrări individuale. Fereastra de curățare marchează aceste rânduri.</value>
+  </data>
+  <data name="AutoCleanupAdd" xml:space="preserve">
+    <value>Adaugă plan</value>
+  </data>
+  <data name="AutoCleanupProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Elimini acest plan de curățare?</value>
+  </data>
+  <data name="AutoCleanupEmpty" xml:space="preserve">
+    <value>Niciun plan încă.</value>
+  </data>
+  <data name="AutoCleanupProfileMissing" xml:space="preserve">
+    <value>Acest profil nu mai există. Alege altul.</value>
+  </data>
+  <data name="AutoCleanupEditProfile" xml:space="preserve">
+    <value>Editează profilul</value>
+  </data>
+  <data name="CustomTaskTimersTitle" xml:space="preserve">
+    <value>Sarcini de curățare proprii</value>
+  </data>
+  <data name="CustomTaskTimersDesc" xml:space="preserve">
+    <value>Dă unei sarcini propriul program.</value>
+  </data>
+  <data name="CustomTaskTimersTip" xml:space="preserve">
+    <value>Dă unei sarcini propriul program, de exemplu ca să arhivezi un dosar în fiecare săptămână.</value>
+  </data>
+  <data name="CustomTaskTimersEmpty" xml:space="preserve">
+    <value>Nu ai încă sarcini proprii. Creează-le în fereastra de curățare.</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Sarcină ștearsă</value>
+  </data>
+  <data name="StartupGuardTitle" xml:space="preserve">
+    <value>Mereu oprite la pornire</value>
+  </data>
+  <data name="StartupGuardDesc" xml:space="preserve">
+    <value>Pornirea automată rămâne oprită, chiar și după actualizări.</value>
+  </data>
+  <data name="StartupGuardTip" xml:space="preserve">
+    <value>La aceste programe pornirea automată rămâne oprită, chiar dacă o actualizare o pornește la loc.</value>
+  </data>
+  <data name="StartupGuardEmpty" xml:space="preserve">
+    <value>Niciun program. Alege-le în fereastra de pornire cu Păstrează mereu oprit.</value>
+  </data>
+  <data name="StartupGuardRelease" xml:space="preserve">
+    <value>Eliberează</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>Oprit din nou de {0} ori</value>
+  </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Continui verificarea în fundal?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater poate continua căutările programate și după ce îl închizi, ca să afli în continuare despre actualizările noi.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Verifică în fundal</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Doar cât timp aplicația e deschisă</value>
   </data>
 </root>

@@ -6,15 +6,19 @@ namespace UltimateUpdater.Tests;
 public partial class WindowLayoutTests
 {
     /// <summary>Lays a Settings window out at the given width by hand (an unshown window has no layout
-    /// yet) and returns it with its scroll viewer and section list.</summary>
+    /// yet) and returns it with its scroll viewer and section list. <paramref name="seed"/> fills the settings first
+    /// (and picks the language itself).</summary>
     private static (SettingsWindow Window, System.Windows.Controls.ScrollViewer Scroll, ListBox Nav) LayOutSettingsWindow(
-        double width)
+        double width, Action<SettingsService>? seed = null)
     {
         var logging = new LoggingService();
         // A settings file of its own: the default path follows AppPaths, which other tests in the same run
         // move and fill, so the page could open with whatever state they left behind.
         var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
-        LocalizationService.Instance.Apply("en");
+        if (seed is null)
+            LocalizationService.Instance.Apply("en");
+        else
+            seed(settings);
 
         var viewModel = new SettingsViewModel(
             settings, logging, new ThemeService(), new AutostartService(logging), ["winget"]);

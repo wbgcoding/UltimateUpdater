@@ -106,18 +106,6 @@ public partial class SettingsViewModelTests
     public void An_unlisted_history_retention_is_shown_as_the_next_offered_one(int stored, int shown) =>
         Assert.Equal(shown, Create().NearestHistoryRetention(stored));
 
-    /// <summary>The scan interval dropdown offers five values; a hand-edited one snaps to the closest, and
-    /// a positive value never turns into "Off".</summary>
-    [Theory]
-    [InlineData(0, 0)]
-    [InlineData(-5, 0)]
-    [InlineData(720, 720)]
-    [InlineData(60, 360)]
-    [InlineData(1000, 720)]
-    [InlineData(100000, 10080)]
-    public void An_unlisted_scan_interval_snaps_to_the_closest_offered_one(int stored, int shown) =>
-        Assert.Equal(shown, Create().NearestScanInterval(stored));
-
     /// <summary>Same round-up rule as the log retention: never fewer backups than the stored count.</summary>
     [Theory]
     [InlineData(5, 5)]
@@ -128,17 +116,15 @@ public partial class SettingsViewModelTests
         Assert.Equal(shown, Create().NearestRegistryBackupRetention(stored));
 
     [Fact]
-    public void Unlisted_interval_and_backup_count_never_leave_a_dropdown_blank_after_construction()
+    public void An_unlisted_backup_count_never_leaves_a_dropdown_blank_after_construction()
     {
         var logging = new LoggingService();
         var path = Path.Combine(TestTempRun.Create("wu-settings-viewmodel-"), "settings.json");
         var settings = new SettingsService(logging, path);
-        settings.Current.Automation.ScanSchedule = new AutomationSchedule { Kind = ScheduleKind.Interval, IntervalHours = 1 };
         settings.Current.RegistryCleanup.RetentionCount = 7;
 
         var viewModel = new SettingsViewModel(settings, logging, new ThemeService(), new AutostartService(logging));
 
-        Assert.Contains(viewModel.IntervalOptions, o => o.Minutes == viewModel.ScanIntervalMinutes);
         Assert.Contains(viewModel.RetentionCountOptions, o => o.Count == viewModel.RegistryBackupRetentionCount);
     }
 
@@ -283,57 +269,16 @@ public partial class SettingsViewModelTests
         Assert.True(reloaded.Current.Sources.GetValueOrDefault("a-source-from-a-later-version", true));
     }
 
-    /// <summary>
-    /// The interval list is the one set of labels in the settings window that does not come from a
-    /// Loc[...] binding, so a language switch must explicitly relabel it, otherwise it keeps the old
-    /// language until the window is closed and reopened, in the very window that switches the language.
-    /// </summary>
-    [Fact]
-    public void Switching_the_language_relabels_the_interval_options()
-    {
-        // Applied explicitly: the view model only reflects the stored language, so assigning the one
-        // already stored is a no-op and would leave whatever culture ran last in place.
-        LocalizationService.Instance.Apply("de");
-
-        var viewModel = Create();
-        viewModel.SelectedLanguage = "de";
-
-        var option = viewModel.IntervalOptions[3];
-        var german = option.Display;
-
-        var relabelled = false;
-        ((INotifyPropertyChanged)option).PropertyChanged += (_, args) =>
-        {
-            if (args.PropertyName == nameof(SettingsViewModel.IntervalOption.Display))
-                relabelled = true;
-        };
-
-        viewModel.SelectedLanguage = "en";
-
-        Assert.True(relabelled, "The interval options were never told their label changed.");
-        Assert.NotEqual(german, option.Display);
-        Assert.Equal("24 hours", option.Display);
-    }
-
-    [Fact]
-    public void Interval_options_cover_the_documented_choices()
-    {
-        var minutes = Create().IntervalOptions.Select(o => o.Minutes).ToArray();
-
-        Assert.Equal([0, 360, 720, 1440, 10080], minutes);
-    }
-
     /// <summary>WPF's ComboBoxItem automation peer falls back to the bound object's ToString() for
     /// the item's accessible name whenever the item is not itself a string, without an override here,
     /// a screen reader announced the full ".NET type name" instead of the visible text (found live on
-    /// the VM with the UI Automation reader, all four settings dropdowns backed by these three option types).
+    /// the VM with the UI Automation reader, the settings dropdowns backed by these option types).
     /// Before the fix this asserted the type name; ToString() had no override at all.</summary>
     [Fact]
     public void Option_types_used_as_combobox_items_have_their_display_text_as_ToString()
     {
         var viewModel = Create();
 
-        Assert.Equal(viewModel.IntervalOptions[0].Display, viewModel.IntervalOptions[0].ToString());
         Assert.Equal(viewModel.RetentionCountOptions[0].Display, viewModel.RetentionCountOptions[0].ToString());
         Assert.Equal(viewModel.LogRetentionOptions[0].Display, viewModel.LogRetentionOptions[0].ToString());
     }
