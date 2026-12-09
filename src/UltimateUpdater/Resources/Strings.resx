@@ -3908,6 +3908,9 @@ Continue with admin rights?</value>
   <data name="HistoryReinstall" xml:space="preserve">
     <value>Reinstall</value>
   </data>
+  <data name="HistoryTryAgainTooltip" xml:space="preserve">
+    <value>Queues this update again in the main window.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Install {0} again with winget? It is downloaded fresh.</value>
   </data>

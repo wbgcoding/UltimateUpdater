@@ -3908,6 +3908,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="HistoryReinstall" xml:space="preserve">
     <value>再インストール</value>
   </data>
+  <data name="HistoryTryAgainTooltip" xml:space="preserve">
+    <value>メインウィンドウでこの更新をもう一度キューに追加します。</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>winget で {0} をもう一度インストールしますか？新しくダウンロードされます。</value>
   </data>

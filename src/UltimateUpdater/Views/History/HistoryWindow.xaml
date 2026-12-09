@@ -5,7 +5,7 @@
         xmlns:behaviors="clr-namespace:UltimateUpdater.Views.Behaviors"
         Title="{Binding Loc[HistoryTitle]}"
         Width="1040"
-        MinHeight="320" MinWidth="838"
+        MinHeight="320" MinWidth="866"
         SizeToContent="Height" MaxHeight="640"
         ExtendsContentIntoTitleBar="True"
         WindowStartupLocation="CenterOwner"
@@ -158,8 +158,8 @@
 
                     <!-- Header columns must stay in step with the row template below, so both pull from the same
                          App.xaml GridLength resources. The five fixed ones (When/Source/Version/Size/Result:
-                         130+110+170+90+110) add up to 610, plus the trailing 28px details column, 638. The
-                         window's MinWidth is 838 because the star Name column needs 152 and the card's side
+                         130+110+170+90+110) add up to 610, plus the trailing 56px details column, 666. The
+                         window's MinWidth is 866 because the star Name column needs 152 and the card's side
                          insets take 48; below that the right-hand cells clip with no horizontal scrollbar. The
                          trailing details column has no header content; it only keeps the row's details-button
                          column from shifting columns 0-5 out of step with the header. -->
@@ -393,7 +393,7 @@
                                          a rollback candidate is by definition a SUCCEEDED install), so
                                          both can safely share this one trailing column. -->
                                     <ui:Button x:Name="HistoryDetailsButton" Grid.Column="6" Margin="4,0,0,0" Padding="4" Appearance="Transparent"
-                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"
                                                Click="OnShowErrorDetail"
                                                Visibility="{Binding Failed, Converter={StaticResource BoolToVisibility}}"
                                                ToolTip="{Binding ShowDetailsTooltip}"
@@ -401,11 +401,24 @@
                                         <ui:SymbolIcon Symbol="Info24" FontSize="14"/>
                                     </ui:Button>
 
+                                    <!-- Queues the failed update again while the main table still offers it:
+                                         same package, same target version. Sits left of the details button
+                                         (the trailing column is wide enough for both). -->
+                                    <ui:Button x:Name="HistoryTryAgainButton"
+                                               Grid.Column="6" Margin="0" Padding="4" Appearance="Transparent"
+                                               HorizontalAlignment="Left" VerticalAlignment="Center"
+                                               Command="{Binding TryAgainCommand}"
+                                               Visibility="{Binding CanTryAgain, Converter={StaticResource BoolToVisibility}}"
+                                               ToolTip="{Binding TryAgainTooltip}"
+                                               AutomationProperties.Name="{Binding TryAgainHeader}">
+                                        <ui:SymbolIcon Symbol="ArrowClockwise24" FontSize="14"/>
+                                    </ui:Button>
+
                                     <!-- "back to the previous version", offered only on the
                                          entry that produced the currently installed version. -->
                                     <ui:Button x:Name="HistoryDowngradeButton"
                                                Grid.Column="6" Margin="4,0,0,0" Padding="4" Appearance="Transparent"
-                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"
                                                Command="{Binding DowngradeCommand}"
                                                Visibility="{Binding CanDowngrade, Converter={StaticResource BoolToVisibility}}"
                                                ToolTip="{Binding DowngradeHeader}"
@@ -418,7 +431,7 @@
                                          two buttons above in the shared trailing column. -->
                                     <ui:Button x:Name="HistoryRestoreLeftoversButton"
                                                Grid.Column="6" Margin="4,0,0,0" Padding="4" Appearance="Transparent"
-                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"
                                                Command="{Binding RestoreLeftoversCommand}"
                                                Visibility="{Binding CanRestoreLeftovers, Converter={StaticResource BoolToVisibility}}"
                                                ToolTip="{Binding RestoreLeftoversHeader}"
@@ -431,7 +444,7 @@
                                          the buttons above in the shared trailing column. -->
                                     <ui:Button x:Name="HistoryReinstallButton"
                                                Grid.Column="6" Margin="4,0,0,0" Padding="4" Appearance="Transparent"
-                                               VerticalAlignment="Center"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center"
                                                Command="{Binding ReinstallCommand}"
                                                Visibility="{Binding CanReinstall, Converter={StaticResource BoolToVisibility}}"
                                                ToolTip="{Binding ReinstallHeader}"

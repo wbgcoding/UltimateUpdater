@@ -44,7 +44,9 @@ public partial class MainViewModel
                 entry => DowngradeFromHistory(entry.SourceId, entry.ItemId, entry.Name, entry.ToVersion, entry.FromVersion!),
                 _settings,
                 RestoreLeftoversFromHistoryAsync,
-                ReinstallFromHistoryAsync);
+                ReinstallFromHistoryAsync,
+                FindRowForHistory,
+                TryAgainFromHistory);
         }
         finally
         {

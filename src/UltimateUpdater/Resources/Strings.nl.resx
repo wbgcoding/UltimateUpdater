@@ -3908,6 +3908,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="HistoryReinstall" xml:space="preserve">
     <value>Opnieuw installeren</value>
   </data>
+  <data name="HistoryTryAgainTooltip" xml:space="preserve">
+    <value>Zet deze update opnieuw in de wachtrij in het hoofdvenster.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} opnieuw installeren met winget? Het wordt opnieuw gedownload.</value>
   </data>

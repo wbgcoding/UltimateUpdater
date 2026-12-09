@@ -271,8 +271,8 @@
             <GridLength x:Key="HistoryVersionColWidthArrow">14</GridLength>
             <GridLength x:Key="HistoryColWidthSize">90</GridLength>
             <GridLength x:Key="HistoryColWidthResult">110</GridLength>
-            <!-- Fixed rather than Auto: an Auto column sizes per Grid instance, so a visible details button on one row would shift that row's columns out of step. -->
-            <GridLength x:Key="HistoryColWidthDetails">28</GridLength>
+            <!-- Fixed rather than Auto: an Auto column sizes per Grid instance, so a visible details button on one row would shift that row's columns out of step. Wide enough for two icon buttons: details and try again sit side by side on a failed row. -->
+            <GridLength x:Key="HistoryColWidthDetails">56</GridLength>
 
             <!-- WPF-UI's ui:Button declares its own PressedForeground, defaulting to black, which the pressed trigger writes onto the label and icon in every theme. Setting it fixes that. DynamicResource so a changed accent follows. -->
             <!-- BasedOn names WPF-UI's keyed base style (DefaultUiButtonStyle), not "{x:Type ui:Button}": deriving from the implicit style of the very type is a self-reference that WPF resolves to nothing. -->

@@ -3908,6 +3908,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="HistoryReinstall" xml:space="preserve">
     <value>Erneut installieren</value>
   </data>
+  <data name="HistoryTryAgainTooltip" xml:space="preserve">
+    <value>Stellt dieses Update im Hauptfenster erneut in die Warteschlange.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} erneut mit winget installieren? Es wird frisch heruntergeladen.</value>
   </data>

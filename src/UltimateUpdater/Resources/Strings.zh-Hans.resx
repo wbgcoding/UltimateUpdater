@@ -3908,6 +3908,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="HistoryReinstall" xml:space="preserve">
     <value>重新安装</value>
   </data>
+  <data name="HistoryTryAgainTooltip" xml:space="preserve">
+    <value>在主窗口中将此更新重新加入队列。</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>用 winget 重新安装 {0}？将重新下载。</value>
   </data>

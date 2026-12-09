@@ -3908,6 +3908,9 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="HistoryReinstall" xml:space="preserve">
     <value>Zainstaluj ponownie</value>
   </data>
+  <data name="HistoryTryAgainTooltip" xml:space="preserve">
+    <value>Ponownie dodaje tę aktualizację do kolejki w oknie głównym.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Zainstalować {0} ponownie przez winget? Zostanie pobrany od nowa.</value>
   </data>

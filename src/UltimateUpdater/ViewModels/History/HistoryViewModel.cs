@@ -6,13 +6,15 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Uninstall;
+using UltimateUpdater.ViewModels.Main;
 
 namespace UltimateUpdater.ViewModels.History;
 
 public sealed partial class HistoryRowViewModel(
     HistoryEntry entry, bool canDowngrade = false, Action<HistoryEntry>? onDowngrade = null,
     int unchangedCount = 0, Func<HistoryEntry, Task>? onRestoreLeftovers = null,
-    Func<HistoryEntry, Task>? onReinstall = null)
+    Func<HistoryEntry, Task>? onReinstall = null,
+    Func<HistoryEntry, UpdateRowViewModel?>? findRow = null, Action<UpdateRowViewModel>? onTryAgain = null)
     : ObservableObject
 {
     public string When => entry.Timestamp.LocalDateTime.ToString("g", CultureInfo.CurrentUICulture);
@@ -137,9 +139,28 @@ public sealed partial class HistoryRowViewModel(
     [RelayCommand(CanExecute = nameof(CanReinstall))]
     private Task Reinstall() => onReinstall?.Invoke(entry) ?? Task.CompletedTask;
 
+    /// <summary>A failed install can be queued again from here while the main table still offers that very update (same package, same target version); the main view model answers that through <c>findRow</c>.</summary>
+    public bool CanTryAgain => onTryAgain is not null && Failed && findRow?.Invoke(entry) is not null;
+
+    public string TryAgainHeader => LocalizationService.Instance["TryAgain"];
+
+    public string TryAgainTooltip => LocalizationService.Instance["HistoryTryAgainTooltip"];
+
+    /// <summary>No CanExecute: the button's visibility already follows <see cref="CanTryAgain"/>, and the row is looked up again at the click, so a row that vanished meanwhile does nothing.</summary>
+    [RelayCommand]
+    private void TryAgain()
+    {
+        if (onTryAgain is not null && findRow?.Invoke(entry) is { } row)
+            onTryAgain(row);
+
+        OnPropertyChanged(nameof(CanTryAgain));
+    }
+
     /// <summary>The result word is read from the resources in code, so a language change has to re-raise it.</summary>
     public void RefreshLocalizedText()
     {
+        OnPropertyChanged(nameof(TryAgainHeader));
+        OnPropertyChanged(nameof(TryAgainTooltip));
         OnPropertyChanged(nameof(RestoreLeftoversHeader));
         OnPropertyChanged(nameof(ReinstallHeader));
         OnPropertyChanged(nameof(When));
@@ -245,8 +266,10 @@ public partial class HistoryViewModel : ObservableObject
         Action<HistoryEntry>? onDowngrade = null,
         SettingsService? settings = null,
         Func<HistoryEntry, Task>? onRestoreLeftovers = null,
-        Func<HistoryEntry, Task>? onReinstall = null)
-        : this(history.Read(), pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall)
+        Func<HistoryEntry, Task>? onReinstall = null,
+        Func<HistoryEntry, UpdateRowViewModel?>? findRow = null,
+        Action<UpdateRowViewModel>? onTryAgain = null)
+        : this(history.Read(), pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall, findRow, onTryAgain)
     {
     }
 
@@ -257,19 +280,23 @@ public partial class HistoryViewModel : ObservableObject
         Action<HistoryEntry>? onDowngrade = null,
         SettingsService? settings = null,
         Func<HistoryEntry, Task>? onRestoreLeftovers = null,
-        Func<HistoryEntry, Task>? onReinstall = null)
+        Func<HistoryEntry, Task>? onReinstall = null,
+        Func<HistoryEntry, UpdateRowViewModel?>? findRow = null,
+        Action<UpdateRowViewModel>? onTryAgain = null)
     {
         var read = await Task.Run(() => history.Read());
-        return new HistoryViewModel(read, pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall);
+        return new HistoryViewModel(read, pinningCapableSourceIds, onDowngrade, settings, onRestoreLeftovers, onReinstall, findRow, onTryAgain);
     }
 
-    private HistoryViewModel(
+    internal HistoryViewModel(
         IReadOnlyList<HistoryEntry> read,
         IReadOnlySet<string>? pinningCapableSourceIds,
         Action<HistoryEntry>? onDowngrade,
         SettingsService? settings,
         Func<HistoryEntry, Task>? onRestoreLeftovers,
-        Func<HistoryEntry, Task>? onReinstall)
+        Func<HistoryEntry, Task>? onReinstall,
+        Func<HistoryEntry, UpdateRowViewModel?>? findRow = null,
+        Action<UpdateRowViewModel>? onTryAgain = null)
     {
         _settings = settings;
 
@@ -304,7 +331,7 @@ public partial class HistoryViewModel : ObservableObject
         }
 
         Entries = new ObservableCollection<HistoryRowViewModel>(
-            read.Select((e, i) => new HistoryRowViewModel(e, canDowngradeFlags[i], onDowngrade, unchangedCounts[i], onRestoreLeftovers, onReinstall)));
+            read.Select((e, i) => new HistoryRowViewModel(e, canDowngradeFlags[i], onDowngrade, unchangedCounts[i], onRestoreLeftovers, onReinstall, findRow, onTryAgain)));
 
         SourceFilters = Entries
             .Select(row => row.SourceId)

@@ -3908,6 +3908,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="HistoryReinstall" xml:space="preserve">
     <value>Yeniden yükle</value>
   </data>
+  <data name="HistoryTryAgainTooltip" xml:space="preserve">
+    <value>Bu güncellemeyi ana pencerede yeniden kuyruğa ekler.</value>
+  </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} winget ile yeniden yüklensin mi? Baştan indirilir.</value>
   </data>
