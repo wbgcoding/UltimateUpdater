@@ -3932,4 +3932,16 @@ Continue with admin rights?</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>I will remind you at {0}.</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>The running update finishes; the next one waits until you resume.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>Paused: {0} waiting</value>
+  </data>
 </root>

@@ -3932,4 +3932,16 @@ Continuar com direitos de administrador?</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>Vou lembrar-te às {0}.</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Retomar</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>A atualização em curso termina; a seguinte espera até retomares.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>Em pausa: {0} em espera</value>
+  </data>
 </root>

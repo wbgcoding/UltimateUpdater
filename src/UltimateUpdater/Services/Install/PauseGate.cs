@@ -9,12 +9,47 @@ namespace UltimateUpdater.Services.Install;
 public sealed class PauseGate
 {
     private readonly ManualResetEventSlim _open = new(initialState: true);
+    private readonly Lock _gate = new();
+    private TaskCompletionSource? _released;
 
     public bool IsPaused => !_open.IsSet;
 
-    public void Pause() => _open.Reset();
+    public void Pause()
+    {
+        lock (_gate)
+        {
+            _open.Reset();
+            _released ??= new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        }
+    }
 
-    public void Resume() => _open.Set();
+    public void Resume()
+    {
+        TaskCompletionSource? released;
+        lock (_gate)
+        {
+            _open.Set();
+            released = _released;
+            _released = null;
+        }
+
+        released?.TrySetResult();
+    }
+
+    /// <summary>The async twin of <see cref="Wait"/>: returns at once when running, waits without holding a thread while paused, throws when the token is cancelled.</summary>
+    public Task WaitAsync(CancellationToken cancellationToken)
+    {
+        lock (_gate)
+        {
+            if (_released is null)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                return Task.CompletedTask;
+            }
+
+            return _released.Task.WaitAsync(cancellationToken);
+        }
+    }
 
     /// <summary>Blocks while paused. Returns at once when running, throws when the token is cancelled.</summary>
     public void Wait(CancellationToken cancellationToken)

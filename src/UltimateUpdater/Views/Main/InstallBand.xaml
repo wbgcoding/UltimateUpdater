@@ -34,6 +34,10 @@
             <TextBlock x:Name="ElevationPromptLine" Text="{Binding ElevationPromptText, Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,4"
                        Visibility="{Binding HasElevationPromptText, Converter={StaticResource BoolToVisibility}}"/>
+            <!-- The queue is held: running updates finish, the next ones wait until "Resume". -->
+            <TextBlock x:Name="QueuePausedLine" Text="{Binding QueuePausedText, Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" Margin="0,0,0,4"
+                       Visibility="{Binding IsQueuePaused, Converter={StaticResource BoolToVisibility}}"/>
             <!-- "When done": what the PC does once the run ended without a failure. Resets after every run. -->
             <StackPanel x:Name="AfterRunRow" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,4">
                 <TextBlock Text="{Binding Loc[AfterRunLabel]}" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"
@@ -54,6 +58,10 @@
                 <ui:Button DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0"
                            Command="{Binding CancelInstallCommand}" Appearance="Secondary" Padding="12,5"
                            Content="{Binding Loc[InstallProgressCancel]}"/>
+                <ui:Button x:Name="QueuePauseButton" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0"
+                           Command="{Binding TogglePauseCommand}" Appearance="Secondary" Padding="12,5"
+                           Content="{Binding QueuePauseText, Mode=OneWay}"
+                           ToolTip="{Binding Loc[QueuePauseTooltip]}"/>
 
                 <!-- Outer Grid is the DockPanel's own fill child; the two panels inside it occupy the
                      same cell and are never visible at once (an exact switch,

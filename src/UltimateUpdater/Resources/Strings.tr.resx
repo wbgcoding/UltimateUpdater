@@ -3932,4 +3932,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>Sana {0} saatinde hatırlatacağım.</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Duraklat</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Devam et</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>Çalışan güncelleme tamamlanır; sonraki, devam edene kadar bekler.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>Duraklatıldı: {0} bekliyor</value>
+  </data>
 </root>

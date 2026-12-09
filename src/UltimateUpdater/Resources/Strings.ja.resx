@@ -3932,4 +3932,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>{0} にお知らせします。</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>実行中の更新は完了まで続き、次の更新は再開するまで待機します。</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>一時停止中: {0} 件待機中</value>
+  </data>
 </root>

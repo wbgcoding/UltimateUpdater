@@ -14,9 +14,9 @@ public partial class MainViewModel
     private bool IsMainWindowActive() =>
         (MainWindowActiveOverride ?? (() => Application.Current?.MainWindow?.IsActive == true))();
 
-    /// <summary>Installing: <see cref="TaskbarItemProgressState.Normal"/>. Scanning: indeterminate (a scan has no known total). After a failed run: <see cref="TaskbarItemProgressState.Error"/>, red and full, until the window is activated. Otherwise none.</summary>
+    /// <summary>Installing: <see cref="TaskbarItemProgressState.Normal"/>, <see cref="TaskbarItemProgressState.Paused"/> (yellow) while the queue is held. Scanning: indeterminate (a scan has no known total). After a failed run: <see cref="TaskbarItemProgressState.Error"/>, red and full, until the window is activated. Otherwise none.</summary>
     public TaskbarItemProgressState TaskbarState =>
-        IsInstalling && InstallTotalCount > 0 ? TaskbarItemProgressState.Normal
+        IsInstalling && InstallTotalCount > 0 ? (IsQueuePaused ? TaskbarItemProgressState.Paused : TaskbarItemProgressState.Normal)
         : IsScanning ? TaskbarItemProgressState.Indeterminate
         : _taskbarFailed ? TaskbarItemProgressState.Error
         : TaskbarItemProgressState.None;

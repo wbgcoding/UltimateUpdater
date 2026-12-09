@@ -160,6 +160,7 @@ public partial class MainViewModel
         OnPropertyChanged(nameof(HasInstallSpeed));
         OnPropertyChanged(nameof(CurrentInstallRow));
         OnPropertyChanged(nameof(HasCurrentInstall));
+        OnPropertyChanged(nameof(QueuePausedText));
 
         SyncQueueRows();
         SyncRunningRows();

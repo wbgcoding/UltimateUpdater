@@ -64,7 +64,8 @@ public static class InstallWorker
     public static async Task<bool> RunJobAsync(
         InstallJob? job, StreamWriter writer, string jobId, LoggingService logging,
         CancellationToken cancellationToken, IReadOnlyList<IUpdateSource>? sources = null,
-        ConcurrentDictionary<string, CancellationTokenSource>? itemCancellations = null)
+        ConcurrentDictionary<string, CancellationTokenSource>? itemCancellations = null,
+        PauseGate? pause = null)
     {
         // An explicit "items": null overwrites the default initializer, so Items.Count alone would throw.
         if (job is null || job.Items is null || job.Items.Count == 0)
@@ -167,7 +168,7 @@ public static class InstallWorker
         // blindly: re-clamped here regardless of what was sent.
         var maxParallel = Math.Clamp(job.MaxParallelInstalls, 1, MaxParallelInstallsCap);
 
-        var state = new JobRunState(writer, jobId, sources, job, logging, cancellationToken, itemCancellations);
+        var state = new JobRunState(writer, jobId, sources, job, logging, cancellationToken, itemCancellations, pause);
 
         using (var throttle = new SemaphoreSlim(maxParallel, maxParallel))
         {
@@ -187,7 +188,7 @@ public static class InstallWorker
         // every concurrent group has finished.
         foreach (var retryItem in state.DrainSerialRetries())
         {
-            if (state.LostApp || cancellationToken.IsCancellationRequested)
+            if (!await WaitWhilePausedAsync(pause, cancellationToken) || state.LostApp || cancellationToken.IsCancellationRequested)
                 break;
 
             await RunOneItemAsync(retryItem, state, isRetry: true);
@@ -202,7 +203,7 @@ public static class InstallWorker
     private sealed class JobRunState(
         StreamWriter writer, string jobId, IReadOnlyList<IUpdateSource> sources, InstallJob job,
         LoggingService logging, CancellationToken cancellationToken,
-        ConcurrentDictionary<string, CancellationTokenSource>? itemCancellations)
+        ConcurrentDictionary<string, CancellationTokenSource>? itemCancellations, PauseGate? pause)
     {
         public StreamWriter Writer { get; } = writer;
         public string JobId { get; } = jobId;
@@ -211,6 +212,7 @@ public static class InstallWorker
         public LoggingService Logging { get; } = logging;
         public CancellationToken CancellationToken { get; } = cancellationToken;
         public ConcurrentDictionary<string, CancellationTokenSource>? ItemCancellations { get; } = itemCancellations;
+        public PauseGate? Pause { get; } = pause;
 
         public volatile bool LostApp;
 
@@ -237,7 +239,7 @@ public static class InstallWorker
                 if (state.LostApp || state.CancellationToken.IsCancellationRequested)
                     break;
 
-                if (!await TryEnterAsync(throttle, state.CancellationToken))
+                if (!await TryEnterAsync(throttle, state.CancellationToken, state.Pause))
                     break;
 
                 try
@@ -259,7 +261,7 @@ public static class InstallWorker
             if (state.LostApp || state.CancellationToken.IsCancellationRequested)
                 break;
 
-            if (!await TryEnterAsync(throttle, state.CancellationToken))
+            if (!await TryEnterAsync(throttle, state.CancellationToken, state.Pause))
                 break;
 
             var captured = jobItem;
@@ -516,11 +518,32 @@ public static class InstallWorker
     /// instead of throwing. The caller's foreach checks the token before every item; this covers the moment
     /// between that check and getting a slot.
     /// </summary>
-    private static async Task<bool> TryEnterAsync(SemaphoreSlim throttle, CancellationToken cancellationToken)
+    private static async Task<bool> TryEnterAsync(SemaphoreSlim throttle, CancellationToken cancellationToken, PauseGate? pause = null)
     {
+        // A paused queue starts nothing new: the wait comes before the slot is taken, so an item already running is untouched.
+        if (!await WaitWhilePausedAsync(pause, cancellationToken))
+            return false;
+
         try
         {
             await throttle.WaitAsync(cancellationToken);
+            return true;
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>Waits while the queue is paused. False when a stop ended the wait (a stop wins over a pause, the job never stays parked); true to go on.</summary>
+    private static async Task<bool> WaitWhilePausedAsync(PauseGate? pause, CancellationToken cancellationToken)
+    {
+        if (pause is null)
+            return true;
+
+        try
+        {
+            await pause.WaitAsync(cancellationToken);
             return true;
         }
         catch (OperationCanceledException)

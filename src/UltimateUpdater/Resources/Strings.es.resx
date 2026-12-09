@@ -3932,4 +3932,16 @@ Esto no se puede deshacer.</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>Te lo recordaré a las {0}.</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Reanudar</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>La actualización en curso termina; la siguiente espera hasta que reanudes.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>En pausa: {0} en espera</value>
+  </data>
 </root>

@@ -3932,4 +3932,16 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>Ich erinnere dich um {0}.</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Pausieren</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Fortsetzen</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>Das laufende Update läuft zu Ende; das nächste wartet, bis du fortsetzt.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>Pausiert: {0} warten</value>
+  </data>
 </root>

@@ -142,6 +142,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
         DiagnosticsBundle.ScanStatuses = () => [.. _liveStatuses.Values];
         _installQueue.StatusChanged += OnInstallStatusChanged;
         _installQueue.SecondAttemptStarted += OnSecondAttemptStarted;
+        _installQueue.PausedChanged += OnQueuePausedChanged;
 
         // Drains found items into the table in batches while a scan runs.
         _flushTimer = new DispatcherTimer(DispatcherPriority.Background)
@@ -269,6 +270,8 @@ public partial class MainViewModel : ObservableObject, IRowActions
         OnPropertyChanged(nameof(InstallSpeedText));
         OnPropertyChanged(nameof(QueuePanelHeaderText));
         OnPropertyChanged(nameof(RebootInfoText));
+        OnPropertyChanged(nameof(QueuePauseText));
+        OnPropertyChanged(nameof(QueuePausedText));
         OnPropertyChanged(nameof(CleanupReminderText));
         OnPropertyChanged(nameof(CachedResultAgeText));
         OnPropertyChanged(nameof(SourceFilterChipLabel));

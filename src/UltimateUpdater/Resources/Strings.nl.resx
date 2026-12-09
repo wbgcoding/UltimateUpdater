@@ -3932,4 +3932,16 @@ Doorgaan met beheerdersrechten?</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>Ik herinner je om {0}.</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Pauzeren</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Hervatten</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>De lopende update wordt afgerond; de volgende wacht tot je hervat.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>Gepauzeerd: {0} wachten</value>
+  </data>
 </root>

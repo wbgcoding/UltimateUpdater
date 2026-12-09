@@ -3932,4 +3932,16 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>我会在 {0} 提醒你。</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>正在运行的更新会完成，下一个更新将等到你继续后再开始。</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>已暂停：{0} 项等待中</value>
+  </data>
 </root>

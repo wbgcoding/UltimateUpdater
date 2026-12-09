@@ -3932,4 +3932,16 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>Przypomnę ci o {0}.</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Wstrzymaj</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Wznów</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>Trwająca aktualizacja zakończy się, a następna poczeka, aż wznowisz.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>Wstrzymano: oczekuje {0}</value>
+  </data>
 </root>

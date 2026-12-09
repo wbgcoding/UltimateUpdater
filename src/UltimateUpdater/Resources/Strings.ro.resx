@@ -3932,4 +3932,16 @@ Continuați cu drepturi de administrator?</value>
   <data name="RebootRemindSet" xml:space="preserve">
     <value>Îți voi reaminti la {0}.</value>
   </data>
+  <data name="QueuePause" xml:space="preserve">
+    <value>Pauză</value>
+  </data>
+  <data name="QueueResume" xml:space="preserve">
+    <value>Reia</value>
+  </data>
+  <data name="QueuePauseTooltip" xml:space="preserve">
+    <value>Actualizarea în curs se termină; următoarea așteaptă până o reiei.</value>
+  </data>
+  <data name="QueuePausedText" xml:space="preserve">
+    <value>În pauză: {0} în așteptare</value>
+  </data>
 </root>
