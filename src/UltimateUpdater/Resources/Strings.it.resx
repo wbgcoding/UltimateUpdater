@@ -1153,6 +1153,15 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>I file eliminati non possono essere recuperati.</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Questi passaggi riparano o ottimizzano Windows e non eliminano file. Possono richiedere un po' di tempo.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>Eseguire 1 passaggio?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>Eseguire {0} passaggi?</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Totale: {0}</value>
   </data>

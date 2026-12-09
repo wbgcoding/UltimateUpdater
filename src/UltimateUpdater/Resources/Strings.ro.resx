@@ -1153,6 +1153,15 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Fișierele șterse nu pot fi recuperate.</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Acești pași repară sau optimizează Windows și nu șterg fișiere. Pot dura o vreme.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>Rulezi 1 pas?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>Rulezi {0} pași?</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Total: {0}</value>
   </data>

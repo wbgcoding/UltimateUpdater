@@ -1153,6 +1153,15 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Usuniętych plików nie można odzyskać.</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Te kroki naprawiają lub optymalizują system Windows i nie usuwają plików. Mogą chwilę potrwać.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>Wykonać 1 krok?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>Wykonać {0} kroki(ów)?</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Łącznie: {0}</value>
   </data>

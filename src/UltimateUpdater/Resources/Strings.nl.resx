@@ -1153,6 +1153,15 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Verwijderde bestanden kunnen niet worden hersteld.</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Deze stappen herstellen of optimaliseren Windows en verwijderen geen bestanden. Ze kunnen even duren.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>1 stap uitvoeren?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>{0} stappen uitvoeren?</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Totaal: {0}</value>
   </data>

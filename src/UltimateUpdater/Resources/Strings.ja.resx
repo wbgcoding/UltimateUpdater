@@ -1153,6 +1153,15 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>削除したファイルは復元できません。</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>これらのステップは Windows の修復または最適化を行い、ファイルは削除しません。しばらく時間がかかることがあります。</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>1 件のステップを実行しますか？</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>{0} 件のステップを実行しますか？</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>合計：{0}</value>
   </data>

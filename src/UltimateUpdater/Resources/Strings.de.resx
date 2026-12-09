@@ -1153,6 +1153,15 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Gelöschte Daten lassen sich nicht wiederherstellen.</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Diese Schritte reparieren oder optimieren Windows und löschen keine Dateien. Sie können eine Weile dauern.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>1 Schritt ausführen?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>{0} Schritte ausführen?</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Gesamt: {0}</value>
   </data>

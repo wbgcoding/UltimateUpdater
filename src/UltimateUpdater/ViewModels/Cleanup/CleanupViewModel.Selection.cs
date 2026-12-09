@@ -280,6 +280,19 @@ public partial class CleanupViewModel
     /// <summary>Headline and warning of the second confirmation. The recycle wording is true only when every selected file deletion lands in the recycle bin; elevated targets, the recycle bin row and kinds that always delete permanently keep the permanent wording for the whole selection.</summary>
     public (string Headline, string Warning) BuildConfirmationTexts()
     {
+        // Repair and optimisation steps delete no file: asking "Delete 0 B permanently?" there would be the wrong question.
+        var ticked = Items.Where(IsInRunScope).ToList();
+        if (ticked.Count > 0 && ticked.All(i => i.Target.Kind is CleanupKind.SystemRepair or CleanupKind.Defragmentation))
+        {
+            // A repair step a ticked superset already covers (component cleanup under reset base) does not run, so it is not counted.
+            var steps = ApplyComponentCleanupSupersedeRule(ticked.Where(i => i.Target.Kind == CleanupKind.SystemRepair).ToList()).Count
+                + ticked.Count(i => i.Target.Kind == CleanupKind.Defragmentation);
+
+            return (
+                steps == 1 ? Loc["CleanupConfirmHeadlineStepsOne"] : string.Format(Loc["CleanupConfirmHeadlineSteps"], steps),
+                Loc["CleanupConfirmWarningSteps"]);
+        }
+
         var recycle = _settings.Current.CleanupRecycleInsteadOfDelete && Items.Where(IsInRunScope).All(i =>
             i.Target.Kind switch
             {

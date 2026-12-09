@@ -1153,6 +1153,15 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Deleted files cannot be recovered.</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>These steps repair or optimise Windows and delete no files. They can take a while.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>Run 1 step?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>Run {0} steps?</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Total: {0}</value>
   </data>

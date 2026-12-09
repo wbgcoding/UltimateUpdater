@@ -1153,6 +1153,15 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Los archivos eliminados no se pueden recuperar.</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Estos pasos reparan u optimizan Windows y no eliminan archivos. Pueden tardar un poco.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>¿Ejecutar 1 paso?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>¿Ejecutar {0} pasos?</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Cantidad total: {0}</value>
   </data>

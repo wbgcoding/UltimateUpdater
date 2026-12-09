@@ -1153,6 +1153,15 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Os arquivos excluídos não podem ser recuperados.</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Estes passos reparam ou otimizam o Windows e não excluem arquivos. Podem demorar um pouco.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>Executar 1 passo?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>Executar {0} passos?</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Total: {0}</value>
   </data>

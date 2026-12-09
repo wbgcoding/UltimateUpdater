@@ -1153,6 +1153,15 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>已删除的文件无法恢复。</value>
   </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>这些步骤会修复或优化 Windows，不会删除任何文件。可能需要一些时间。</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>要执行 1 个步骤吗？</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>要执行 {0} 个步骤吗？</value>
+  </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>总计：{0}</value>
   </data>
