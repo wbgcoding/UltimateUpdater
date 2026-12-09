@@ -83,6 +83,15 @@ public sealed partial class HistoryRowViewModel(
 
     public DateTimeOffset Timestamp => entry.Timestamp;
 
+    /// <summary>The id of the install run that wrote the entry; null for an entry from before runs were recorded.</summary>
+    public string? RunId => entry.RunId;
+
+    /// <summary>The run this row belongs to, set once by <see cref="HistoryViewModel"/>; the grouped list groups on it.</summary>
+    public HistoryRunGroup? Run { get; internal set; }
+
+    /// <summary>First sort key of the grouped list: the run's start, so the groups stay together and newest first whatever column the rows sort by.</summary>
+    public DateTimeOffset RunSortWhen => Run?.Start ?? entry.Timestamp;
+
     /// <summary>A handoff, a package the manager has no fitting version for, and a row the user stopped are not failures: they do not count toward "show only failed" or paint in the failure colour.</summary>
     public bool Failed => !entry.Success && !entry.IsManualHandoff && !entry.IsNotApplicable && !entry.IsCancelled;
 
@@ -305,8 +314,13 @@ public partial class HistoryViewModel : ObservableObject
             .ToList();
         _activeSourceIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // the new buttons start unpressed
 
+        Runs = BuildRuns(Entries);
+        groupRuns = settings?.Current.Ui.HistoryGrouped ?? true;
+
         EntriesView = CollectionViewSource.GetDefaultView(Entries);
         EntriesView.Filter = Matches;
+        if (groupRuns)
+            EntriesView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(HistoryRowViewModel.Run)));
 
         // Newest first by default.
         ApplySort();
@@ -494,6 +508,8 @@ public partial class HistoryViewModel : ObservableObject
         };
 
         EntriesView.SortDescriptions.Clear();
+        if (GroupRuns)
+            EntriesView.SortDescriptions.Add(new SortDescription(nameof(HistoryRowViewModel.RunSortWhen), ListSortDirection.Descending));
         if (hasValue is not null)
             EntriesView.SortDescriptions.Add(new SortDescription(hasValue, ListSortDirection.Descending));
         EntriesView.SortDescriptions.Add(new SortDescription(
@@ -518,6 +534,9 @@ public partial class HistoryViewModel : ObservableObject
 
         foreach (var filter in SourceFilters)
             filter.RefreshLocalizedText();
+
+        foreach (var run in Runs)
+            run.RefreshLocalizedText();
 
         // Source and result sort by their translated text, so the order may differ in the new language.
         ApplySort();

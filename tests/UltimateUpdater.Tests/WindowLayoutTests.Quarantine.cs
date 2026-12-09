@@ -44,7 +44,7 @@ public partial class WindowLayoutTests
                 },
             };
 
-            var viewModel = new HistoryViewModel(HistoryWith(entries), onRestoreLeftovers: _ => Task.CompletedTask);
+            var viewModel = new HistoryViewModel(HistoryWith(entries), onRestoreLeftovers: _ => Task.CompletedTask) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, $"history-restore-leftovers-{language}", 820, 520);
@@ -100,7 +100,7 @@ public partial class WindowLayoutTests
                 },
             };
 
-            var viewModel = new HistoryViewModel(HistoryWith(entries), onReinstall: _ => Task.CompletedTask);
+            var viewModel = new HistoryViewModel(HistoryWith(entries), onReinstall: _ => Task.CompletedTask) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, $"history-reinstall-{theme}", 820, 520);

@@ -236,6 +236,15 @@
   <data name="HistoryOnlyFailed" xml:space="preserve">
     <value>仅显示失败项</value>
   </data>
+  <data name="HistoryRunHeader" xml:space="preserve">
+    <value>{0}：{1} 项已更新</value>
+  </data>
+  <data name="HistoryRunHeaderFailed" xml:space="preserve">
+    <value>{0}：{1} 项已更新，{2} 项失败</value>
+  </data>
+  <data name="HistoryGroupRuns" xml:space="preserve">
+    <value>按运行分组</value>
+  </data>
   <data name="HistoryNoMatches" xml:space="preserve">
     <value>没有符合搜索条件的条目。</value>
   </data>

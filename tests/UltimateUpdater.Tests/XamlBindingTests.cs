@@ -82,7 +82,8 @@ public class XamlBindingTests
             "HistoryWindow.xaml",
             typeof(HistoryViewModel),
             typeof(HistoryRowViewModel),
-            typeof(HistorySourceFilter));
+            typeof(HistorySourceFilter),
+            typeof(HistoryRunGroup));
 
     private static void AssertBindingsResolve(string fileName, params Type[] candidates)
     {

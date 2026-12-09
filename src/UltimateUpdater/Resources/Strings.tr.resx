@@ -236,6 +236,15 @@
   <data name="HistoryOnlyFailed" xml:space="preserve">
     <value>Yalnızca başarısız</value>
   </data>
+  <data name="HistoryRunHeader" xml:space="preserve">
+    <value>{0}: {1} güncellendi</value>
+  </data>
+  <data name="HistoryRunHeaderFailed" xml:space="preserve">
+    <value>{0}: {1} güncellendi, {2} başarısız</value>
+  </data>
+  <data name="HistoryGroupRuns" xml:space="preserve">
+    <value>Çalıştırmaya göre grupla</value>
+  </data>
   <data name="HistoryNoMatches" xml:space="preserve">
     <value>Aramanızla eşleşen kayıt yok.</value>
   </data>

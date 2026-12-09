@@ -236,6 +236,15 @@
   <data name="HistoryOnlyFailed" xml:space="preserve">
     <value>Échecs uniquement</value>
   </data>
+  <data name="HistoryRunHeader" xml:space="preserve">
+    <value>{0} : {1} mises à jour</value>
+  </data>
+  <data name="HistoryRunHeaderFailed" xml:space="preserve">
+    <value>{0} : {1} mises à jour, {2} en échec</value>
+  </data>
+  <data name="HistoryGroupRuns" xml:space="preserve">
+    <value>Grouper par exécution</value>
+  </data>
   <data name="HistoryNoMatches" xml:space="preserve">
     <value>Aucune entrée ne correspond à votre recherche.</value>
   </data>

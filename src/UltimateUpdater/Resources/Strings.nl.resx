@@ -236,6 +236,15 @@
   <data name="HistoryOnlyFailed" xml:space="preserve">
     <value>Alleen mislukt</value>
   </data>
+  <data name="HistoryRunHeader" xml:space="preserve">
+    <value>{0}: {1} bijgewerkt</value>
+  </data>
+  <data name="HistoryRunHeaderFailed" xml:space="preserve">
+    <value>{0}: {1} bijgewerkt, {2} mislukt</value>
+  </data>
+  <data name="HistoryGroupRuns" xml:space="preserve">
+    <value>Groeperen per run</value>
+  </data>
   <data name="HistoryNoMatches" xml:space="preserve">
     <value>Geen items komen overeen met uw zoekopdracht.</value>
   </data>

@@ -103,7 +103,7 @@ public partial class WindowLayoutTests
         WpfHarness.OnUiThread(() =>
         {
             LocalizationService.Instance.Apply("en");
-            var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries()));
+            var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries())) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService()) { Width = 820, Height = 520, ShowInTaskbar = false };
             window.Show();
             try
@@ -157,7 +157,7 @@ public partial class WindowLayoutTests
         WpfHarness.OnUiThread(() =>
         {
             LocalizationService.Instance.Apply(language);
-            var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries()));
+            var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries())) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, $"history-{language}", 820, 520);
@@ -226,7 +226,7 @@ public partial class WindowLayoutTests
                 Error = i % 3 == 0 ? "Installation fehlgeschlagen." : null,
             }).ToList();
 
-            var viewModel = new HistoryViewModel(HistoryWith(entries));
+            var viewModel = new HistoryViewModel(HistoryWith(entries)) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             var content = (FrameworkElement)window.Content;
             // Well under what 20 rows need, so the list's own ScrollViewer must actually scroll.
@@ -310,7 +310,7 @@ public partial class WindowLayoutTests
             };
 
             var pinningCapable = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "winget" };
-            var viewModel = new HistoryViewModel(HistoryWith(entries), pinningCapable, _ => { });
+            var viewModel = new HistoryViewModel(HistoryWith(entries), pinningCapable, _ => { }) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, "history-downgrade-button", 820, 520);
@@ -362,7 +362,7 @@ public partial class WindowLayoutTests
                 },
             };
 
-            var viewModel = new HistoryViewModel(HistoryWith(entries));
+            var viewModel = new HistoryViewModel(HistoryWith(entries)) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, "history-version-arrow-alignment-de", 820, 520);
@@ -411,7 +411,7 @@ public partial class WindowLayoutTests
         WpfHarness.OnUiThread(() =>
         {
             LocalizationService.Instance.Apply("de");
-            var viewModel = new HistoryViewModel(HistoryWith([]));
+            var viewModel = new HistoryViewModel(HistoryWith([])) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             result = WpfHarness.RenderWindow(window, "history-empty-de", 820, 520);
         });
@@ -443,7 +443,7 @@ public partial class WindowLayoutTests
                     FromVersion = "3.1.0", ToVersion = "3.2.0", Success = true,
                 },
             };
-            var viewModel = new HistoryViewModel(HistoryWith(entries));
+            var viewModel = new HistoryViewModel(HistoryWith(entries)) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             var content = (FrameworkElement)window.Content;
 
@@ -477,7 +477,7 @@ public partial class WindowLayoutTests
         WpfHarness.OnUiThread(() =>
         {
             LocalizationService.Instance.Apply("de");
-            var viewModel = new HistoryViewModel(HistoryWith([]));
+            var viewModel = new HistoryViewModel(HistoryWith([])) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             var content = (FrameworkElement)window.Content;
 
@@ -514,7 +514,7 @@ public partial class WindowLayoutTests
         WpfHarness.OnUiThread(() =>
         {
             LocalizationService.Instance.Apply(language);
-            var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries()));
+            var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries())) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             result = WpfHarness.RenderWindow(
                 window, $"history-narrow-{language}", (int)window.MinWidth, (int)window.MinHeight);
@@ -533,7 +533,7 @@ public partial class WindowLayoutTests
         {
             LocalizationService.Instance.Apply("de");
             ApplyTheme("light");
-            var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries()));
+            var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries())) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             result = WpfHarness.RenderWindow(window, "history-light-de", 820, 520);
         });
@@ -1346,7 +1346,7 @@ public partial class WindowLayoutTests
                 window.Close();
             }
             {
-                var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries()));
+                var viewModel = new HistoryViewModel(HistoryWith(HistoryEntries())) { GroupRuns = false };
                 var window = new HistoryWindow(viewModel, new LoggingService());
                 results.Add(("history", WpfHarness.RenderWindow(window,
                     "history-scale150-de", (int)(window.Width * 1.5), (int)(window.MaxHeight * 1.5), scale: 1.5)));

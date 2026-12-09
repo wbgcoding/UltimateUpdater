@@ -236,6 +236,15 @@
   <data name="HistoryOnlyFailed" xml:space="preserve">
     <value>失敗のみ</value>
   </data>
+  <data name="HistoryRunHeader" xml:space="preserve">
+    <value>{0}: {1} 件更新</value>
+  </data>
+  <data name="HistoryRunHeaderFailed" xml:space="preserve">
+    <value>{0}: {1} 件更新、{2} 件失敗</value>
+  </data>
+  <data name="HistoryGroupRuns" xml:space="preserve">
+    <value>実行ごとにグループ化</value>
+  </data>
   <data name="HistoryNoMatches" xml:space="preserve">
     <value>検索条件に一致する項目がありません。</value>
   </data>

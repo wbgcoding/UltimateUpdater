@@ -279,6 +279,9 @@ public sealed class UiSettings
     /// <summary>How the main table is grouped: "category" (by kind of update) or "source" (by where it came from). An unknown value reads as "category".</summary>
     public string GroupBy { get; set; } = "category";
 
+    /// <summary>The update history window shows its entries in collapsible runs (one install run per group); off gives the flat list. A factory reset turns it back on.</summary>
+    public bool HistoryGrouped { get; set; } = true;
+
     /// <summary>When the last scan that ran to the end finished (UTC); null until one has. Drives the "Checked today at ..." line, so it survives a restart. A factory reset clears it.</summary>
     public DateTimeOffset? LastScanCompleted { get; set; }
 

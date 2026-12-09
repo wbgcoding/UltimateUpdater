@@ -236,6 +236,15 @@
   <data name="HistoryOnlyFailed" xml:space="preserve">
     <value>Doar cele eșuate</value>
   </data>
+  <data name="HistoryRunHeader" xml:space="preserve">
+    <value>{0}: {1} actualizate</value>
+  </data>
+  <data name="HistoryRunHeaderFailed" xml:space="preserve">
+    <value>{0}: {1} actualizate, {2} eșuate</value>
+  </data>
+  <data name="HistoryGroupRuns" xml:space="preserve">
+    <value>Grupează după rulare</value>
+  </data>
   <data name="HistoryNoMatches" xml:space="preserve">
     <value>Nicio intrare nu corespunde căutării.</value>
   </data>

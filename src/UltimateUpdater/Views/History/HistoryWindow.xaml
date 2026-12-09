@@ -116,6 +116,8 @@
 
                     <ToggleButton Style="{StaticResource FilterChip}" Content="{Binding Loc[HistoryOnlyFailed]}"
                                   IsChecked="{Binding ShowOnlyFailed}"/>
+                    <ToggleButton Style="{StaticResource FilterChip}" Content="{Binding Loc[HistoryGroupRuns]}"
+                                  IsChecked="{Binding GroupRuns}"/>
                 </WrapPanel>
             </DockPanel>
 
@@ -249,7 +251,8 @@
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                              HorizontalContentAlignment="Stretch"
                              VirtualizingPanel.IsVirtualizing="True"
-                             VirtualizingPanel.VirtualizationMode="Recycling">
+                             VirtualizingPanel.VirtualizationMode="Recycling"
+                             VirtualizingPanel.IsVirtualizingWhenGrouping="True">
                         <!-- The row's own inset lives ONLY here (16 each side, matching the header
                              Grid's own 16/16 margin exactly) so the two grids get the identical available
                              width for the star Name column; the row template below carries no horizontal
@@ -438,6 +441,107 @@
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
+                        <!-- One collapsible group per install run. The header names the run; a run with a failure
+                             opens by itself (HistoryRunGroup.IsExpanded) and the user's fold state is kept on the
+                             group object, so a refresh of the list never reopens what was folded. -->
+                        <ListBox.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.ContainerStyle>
+                                    <Style TargetType="GroupItem">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="GroupItem">
+                                                    <Border BorderThickness="0,0,0,1"
+                                                            BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+                                                        <Expander Margin="0" Padding="0" BorderThickness="0"
+                                                                  Background="Transparent" HorizontalContentAlignment="Stretch"
+                                                                  IsExpanded="{Binding Name.IsExpanded, Mode=TwoWay}">
+                                                            <Expander.Template>
+                                                                <ControlTemplate TargetType="Expander">
+                                                                    <StackPanel>
+                                                                        <ToggleButton x:Name="HistoryRunToggle" Focusable="True"
+                                                                                      HorizontalAlignment="Stretch"
+                                                                                      HorizontalContentAlignment="Stretch"
+                                                                                      AutomationProperties.Name="{Binding Name.Header}"
+                                                                                      IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                                                            <ToggleButton.Template>
+                                                                                <ControlTemplate TargetType="ToggleButton">
+                                                                                    <Border x:Name="Hit" Background="Transparent" CornerRadius="4"
+                                                                                            BorderThickness="1" BorderBrush="Transparent">
+                                                                                        <ContentPresenter HorizontalAlignment="Stretch"/>
+                                                                                    </Border>
+                                                                                    <ControlTemplate.Triggers>
+                                                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                                            <Setter TargetName="Hit" Property="BorderBrush"
+                                                                                                    Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+                                                                                        </Trigger>
+                                                                                    </ControlTemplate.Triggers>
+                                                                                </ControlTemplate>
+                                                                            </ToggleButton.Template>
+                                                                            <ContentPresenter ContentSource="Header"/>
+                                                                        </ToggleButton>
+                                                                        <ContentPresenter x:Name="ExpandSite" Visibility="Collapsed"/>
+                                                                    </StackPanel>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsExpanded" Value="True">
+                                                                            <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Expander.Template>
+                                                            <Expander.Header>
+                                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                                                                            MinHeight="36" Margin="16,0,0,0">
+                                                                    <Path Margin="0,0,10,0"
+                                                                          Data="M0,0 L5,5 L10,0" StrokeThickness="1.5"
+                                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                                          StrokeLineJoin="Round" VerticalAlignment="Center"
+                                                                          Stroke="{DynamicResource TextFillColorTertiaryBrush}"
+                                                                          RenderTransformOrigin="0.5,0.5">
+                                                                        <Path.Style>
+                                                                            <Style TargetType="Path">
+                                                                                <Setter Property="RenderTransform">
+                                                                                    <Setter.Value>
+                                                                                        <RotateTransform Angle="0"/>
+                                                                                    </Setter.Value>
+                                                                                </Setter>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsExpanded, RelativeSource={RelativeSource AncestorType=Expander}}" Value="True">
+                                                                                        <Setter Property="RenderTransform">
+                                                                                            <Setter.Value>
+                                                                                                <RotateTransform Angle="180"/>
+                                                                                            </Setter.Value>
+                                                                                        </Setter>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Path.Style>
+                                                                    </Path>
+                                                                    <TextBlock x:Name="HistoryRunHeader" Text="{Binding Name.Header}"
+                                                                               FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center">
+                                                                        <TextBlock.Style>
+                                                                            <Style TargetType="TextBlock">
+                                                                                <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding Name.HasFailure}" Value="True">
+                                                                                        <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </TextBlock.Style>
+                                                                    </TextBlock>
+                                                                </StackPanel>
+                                                            </Expander.Header>
+                                                            <ItemsPresenter/>
+                                                        </Expander>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </GroupStyle.ContainerStyle>
+                            </GroupStyle>
+                        </ListBox.GroupStyle>
                     </ListBox>
                 </Grid>
             </Border>

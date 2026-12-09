@@ -236,6 +236,15 @@
   <data name="HistoryOnlyFailed" xml:space="preserve">
     <value>Tylko nieudane</value>
   </data>
+  <data name="HistoryRunHeader" xml:space="preserve">
+    <value>{0}: zaktualizowano {1}</value>
+  </data>
+  <data name="HistoryRunHeaderFailed" xml:space="preserve">
+    <value>{0}: zaktualizowano {1}, niepowodzeń: {2}</value>
+  </data>
+  <data name="HistoryGroupRuns" xml:space="preserve">
+    <value>Grupuj według uruchomienia</value>
+  </data>
   <data name="HistoryNoMatches" xml:space="preserve">
     <value>Żadne wpisy nie pasują do wyszukiwania.</value>
   </data>

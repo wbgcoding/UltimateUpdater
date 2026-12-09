@@ -372,7 +372,7 @@ public partial class WindowLayoutTests
                 SourceId = "winget", ItemId = $"Vendor.App{i}", Name = $"Application {i}",
                 FromVersion = "1.0.0", ToVersion = "1.0.1", Success = true,
             }).ToList();
-            var viewModel = new HistoryViewModel(HistoryWith(entries));
+            var viewModel = new HistoryViewModel(HistoryWith(entries)) { GroupRuns = false };
             var window = new HistoryWindow(viewModel, new LoggingService());
             var content = (FrameworkElement)window.Content;
             AssertRendered(WpfHarness.RenderWindow(window, "history-scrollbar-thumb-en", 820, 520));
