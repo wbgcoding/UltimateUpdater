@@ -25,10 +25,16 @@ public static partial class CleanupCatalog
         return roots is null ? [] : OwnDataTargets(roots);
     }
 
+    /// <summary>How often this thread resolved the own-data roots from <c>AppPaths</c> (test probe: the service must never).</summary>
+    [ThreadStatic]
+    internal static int OwnDataResolveCount;
+
     private static CleanupSafety.OwnDataRoots? ResolveOwnDataRoots()
     {
         if (ElevationService.IsElevatedWorkerProcess)
             return null;
+
+        OwnDataResolveCount++;
 
         var roots = CleanupSafety.OwnDataRoots.TryCreate(
             AppPaths.LocalDirectory, AppPaths.DataDirectory, RegistryCleanupSettings.DefaultBackupFolder);

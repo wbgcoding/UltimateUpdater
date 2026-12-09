@@ -34,8 +34,8 @@ public static partial class CleanupCatalog
     /// can only shrink it. <paramref name="usersRoot"/> is a test seam for the profiles folder.
     /// </summary>
     internal static IReadOnlyList<CleanupTarget> BuildFor(
-        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot = null) =>
-        WithDisjointPaths(BuildCatalog(logWarning, callerTempPaths, usersRoot));
+        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot = null, bool ownData = true) =>
+        WithDisjointPaths(BuildCatalog(logWarning, callerTempPaths, usersRoot, ownData));
 
     /// <summary>
     /// Gives every target sole ownership of its own bytes. Some of the catalogue's directories nest inside
@@ -88,7 +88,7 @@ public static partial class CleanupCatalog
     internal static readonly TimeSpan CacheMinFileAge = TimeSpan.FromHours(1);
 
     private static IReadOnlyList<CleanupTarget> BuildCatalog(
-        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot)
+        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot, bool ownData)
     {
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -363,7 +363,7 @@ public static partial class CleanupCatalog
                 RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "CleanupHibernationConsequence"),
 
             .. DeveloperTargets(profile),
-            .. OwnDataTargets(),
+            .. (ownData ? OwnDataTargets() : []),
             .. LauncherTargets(logWarning),
             .. BrowserTargets(),
 
