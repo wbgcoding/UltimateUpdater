@@ -17,7 +17,10 @@ public partial class WindowLayoutTests
         {
             var (viewModel, theme, settings) = CreateMainViewModel(language);
             Populate(viewModel);
-            var row = viewModel.UpdatesView.Cast<UpdateRowViewModel>().First();
+            // The bar hides itself after 8 s on the system clock; a render pass under CPU load can take that
+            // long and would find the bar gone. A hand-driven clock never expires it.
+            viewModel.UndoClock = new HandDrivenTimeProvider(DateTimeOffset.UnixEpoch);
+            var row =viewModel.UpdatesView.Cast<UpdateRowViewModel>().First();
             viewModel.ShowUndoFor(viewModel.CaptureMarks([row]), new string('W', 120) + " 12.34.56.78 ignored.");
 
             var window = new MainWindow(viewModel, theme, settings);
