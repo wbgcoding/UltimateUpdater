@@ -1,5 +1,8 @@
 using System.IO;
+using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Cli;
+using UltimateUpdater.Services.Sources;
+using UltimateUpdater.Services.Uninstall;
 
 namespace UltimateUpdater;
 
@@ -48,7 +51,7 @@ public partial class App : Application
                 try
                 {
                     CliRunMarker.Hold();
-                    exitCode = await new CliRunner(console, logging).RunAsync(command, CancellationToken.None);
+                    exitCode = await new CliRunner(console, logging, BuildCliServices(command, args, logging)).RunAsync(command, CancellationToken.None);
                 }
                 finally
                 {
@@ -66,5 +69,45 @@ public partial class App : Application
         Environment.ExitCode = exitCode;
         Shutdown(exitCode);
         return true;
+    }
+
+    /// <summary>
+    /// The same parts the window uses, built only for what the command needs. Output is English whatever language the
+    /// window is set to, so a script can parse it. <c>--mock-sources</c> swaps in the fake sources (and tells the install
+    /// queue not to elevate for them), exactly as the window does.
+    /// </summary>
+    private CliServices BuildCliServices(CliCommand command, string[] args, LoggingService logging)
+    {
+        LocalizationService.Instance.Apply("en");
+        var settings = new SettingsService(logging);
+
+        var needsScan = command.Kind == CliCommandKind.Install
+            || (command.Kind == CliCommandKind.List && command.ListTarget == CliListTarget.Updates);
+        var needsPrograms = command.Kind == CliCommandKind.List && command.ListTarget == CliListTarget.Programs;
+        var needsProfiles = command.Kind == CliCommandKind.Cleanup
+            || (command.Kind == CliCommandKind.List && command.ListTarget == CliListTarget.Profiles);
+
+        ScanOrchestrator? scan = null;
+        if (needsScan)
+        {
+            Services.Security.MalwareScanner.ScanDownloads = settings.Current.Security.ScanDownloads;
+            var sources = args.Contains("--mock-sources")
+                ? MockUpdateSource.CreateAll(showcase: false)
+                : SourceRegistry.CreateAll(logging);
+            scan = new ScanOrchestrator(
+                sources, logging, id => settings.Current.Sources.GetValueOrDefault(id, true),
+                maxParallelSources: () => settings.Current.Scan.MaxParallelSources);
+        }
+
+        return new CliServices
+        {
+            Settings = settings,
+            Scan = scan,
+            Profiles = needsProfiles ? new CleanupProfileStore(settings, logging) : null,
+            ReadPrograms = needsPrograms
+                ? token => new InstalledProgramInventory(
+                    WindowsRegistryView.Instance, new AppxPackageReader(), new WingetListReader()).ReadAsync(token)
+                : null,
+        };
     }
 }

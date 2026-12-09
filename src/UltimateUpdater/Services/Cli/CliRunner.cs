@@ -5,7 +5,7 @@ namespace UltimateUpdater.Services.Cli;
 /// constructor, so a test drives it with fake sources and a recording output; the app wires the real ones (see
 /// <c>App.Cli.cs</c>). Output is English and stable (scripts parse it); the language of the window never reaches it.
 /// </summary>
-internal sealed partial class CliRunner(ICliOutput output, LoggingService logging)
+internal sealed partial class CliRunner(ICliOutput output, LoggingService logging, CliServices? services = null)
 {
     /// <summary>Everything went through, or there was nothing to do.</summary>
     public const int ExitDone = 0;
@@ -97,8 +97,6 @@ internal sealed partial class CliRunner(ICliOutput output, LoggingService loggin
     };
 
     // The three commands arrive with the next steps; until then each one says so and fails the call.
-    private Task<int> ListAsync(CliCommand command, CancellationToken cancellationToken) => Task.FromResult(NotYet());
-
     private Task<int> InstallAsync(CliCommand command, CancellationToken cancellationToken) => Task.FromResult(NotYet());
 
     private Task<int> CleanupAsync(CliCommand command, CancellationToken cancellationToken) => Task.FromResult(NotYet());

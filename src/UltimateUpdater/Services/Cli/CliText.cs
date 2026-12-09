@@ -19,4 +19,21 @@ internal static class CliText
             .FirstOrDefault(l => l.Length > 0) ?? string.Empty;
         return line.Length > maxLength ? line[..maxLength].TrimEnd() + "..." : line;
     }
+
+    /// <summary>
+    /// One value for a line: <see cref="OneLine"/> with every control and line separator character turned into a space,
+    /// so a name or version from a package manager can never break the column layout or start a second line.
+    /// </summary>
+    public static string Field(string? text)
+    {
+        var line = OneLine(text);
+        if (line.Length == 0)
+            return line;
+
+        return string.Create(line.Length, line, static (span, source) =>
+        {
+            for (var i = 0; i < source.Length; i++)
+                span[i] = char.IsControl(source[i]) || source[i] is '\u2028' or '\u2029' ? ' ' : source[i];
+        });
+    }
 }
