@@ -3917,4 +3917,28 @@ Continue with admin rights?</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>You can then only go back to the newest restore point.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Old logs, crash files and the icon cache of this app. Old backups are listed too but stay unticked.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>The icon cache is rebuilt when needed; old logs and crash files are gone for good.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Without the backup you cannot undo that earlier registry or driver cleanup.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: old logs</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: crash files</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: icon cache</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: old registry backups</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: old driver backups</value>
+  </data>
 </root>

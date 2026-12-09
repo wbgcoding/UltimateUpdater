@@ -3917,4 +3917,28 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>Depois disso, só será possível voltar ao ponto de restauração mais recente.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Registos antigos, ficheiros de falha e a cache de ícones desta aplicação. As cópias de segurança antigas também aparecem, mas ficam por marcar.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>A cache de ícones é recriada quando necessário; os registos antigos e os ficheiros de falha perdem-se para sempre.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Sem a cópia de segurança, não é possível anular essa limpeza anterior do registo ou dos controladores.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: registos antigos</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: ficheiros de falha</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: cache de ícones</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: cópias antigas do registo</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: cópias antigas de controladores</value>
+  </data>
 </root>

@@ -3917,4 +3917,28 @@ Esto no se puede deshacer.</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>Después solo podrás volver al punto de restauración más reciente.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Registros antiguos, archivos de bloqueo y la caché de iconos de esta aplicación. Las copias de seguridad antiguas también aparecen, pero quedan sin marcar.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>La caché de iconos se vuelve a crear cuando hace falta; los registros antiguos y los archivos de bloqueo se pierden definitivamente.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Sin la copia de seguridad no se puede deshacer esa limpieza anterior del registro o de los controladores.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: registros antiguos</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: archivos de bloqueo</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: caché de iconos</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: copias antiguas del registro</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: copias antiguas de controladores</value>
+  </data>
 </root>

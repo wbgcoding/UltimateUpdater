@@ -3917,4 +3917,28 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>Dopo potrai tornare solo al punto di ripristino più recente.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Vecchi registri, file di arresto anomalo e cache delle icone di questa app. Anche i vecchi backup sono elencati, ma restano deselezionati.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>La cache delle icone viene ricreata quando serve; i vecchi registri e i file di arresto anomalo vanno persi per sempre.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Senza il backup non è possibile annullare quella precedente pulizia del registro o dei driver.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: vecchi registri</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: file di arresto anomalo</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: cache delle icone</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: vecchi backup del registro</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: vecchi backup dei driver</value>
+  </data>
 </root>

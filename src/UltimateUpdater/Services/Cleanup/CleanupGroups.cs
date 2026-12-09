@@ -47,6 +47,11 @@ public static class CleanupGroups
         ["build-tool-cache"] = CleanupGroupKey.Caches,
         ["launcher-caches"] = CleanupGroupKey.Caches,
         ["developer-caches-extra"] = CleanupGroupKey.Caches,
+        ["app-own-logs"] = CleanupGroupKey.Caches,
+        ["app-own-crash-dumps"] = CleanupGroupKey.Caches,
+        ["app-own-icon-cache"] = CleanupGroupKey.Caches,
+        ["app-own-registry-backups"] = CleanupGroupKey.Caches,
+        ["app-own-driver-backups"] = CleanupGroupKey.Caches,
         ["app-cache-sweep"] = CleanupGroupKey.Caches,
         ["pip-install-leftovers"] = CleanupGroupKey.Caches,
 

@@ -3917,4 +3917,28 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>Bundan sonra yalnızca en yeni geri yükleme noktasına dönebilirsin.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Bu uygulamanın eski günlükleri, çökme dosyaları ve simge önbelleği. Eski yedekler de burada listelenir ama işaretsiz kalır.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>Simge önbelleği gerektiğinde yeniden oluşturulur; eski günlükler ve çökme dosyaları kalıcı olarak silinir.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Yedek olmadan önceki kayıt defteri veya sürücü temizliğini geri alamazsınız.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: eski günlükler</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: çökme dosyaları</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: simge önbelleği</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: eski kayıt defteri yedekleri</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: eski sürücü yedekleri</value>
+  </data>
 </root>

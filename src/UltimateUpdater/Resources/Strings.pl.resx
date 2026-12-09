@@ -3917,4 +3917,28 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>Potem będzie można wrócić tylko do najnowszego punktu przywracania.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Stare dzienniki, pliki awarii i pamięć podręczna ikon tej aplikacji. Stare kopie zapasowe też są na liście, ale pozostają niezaznaczone.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>Pamięć podręczna ikon zostanie odtworzona w razie potrzeby; stare dzienniki i pliki awarii znikną bezpowrotnie.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Bez kopii zapasowej nie da się cofnąć tego wcześniejszego czyszczenia rejestru lub sterowników.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: stare dzienniki</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: pliki awarii</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: pamięć podręczna ikon</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: stare kopie zapasowe rejestru</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: stare kopie zapasowe sterowników</value>
+  </data>
 </root>

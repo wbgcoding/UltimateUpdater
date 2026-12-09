@@ -294,6 +294,8 @@ public class CleanupSafetyTests
             "old-python-versions",
             "old-dotnet-versions",
             "old-restore-points",
+            "app-own-registry-backups",
+            "app-own-driver-backups",
             "app-cache-sweep",
             "leftover-programs",
             // ResetBase removes the ability to uninstall an installed Windows update, the most

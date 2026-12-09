@@ -328,7 +328,7 @@ public static partial class CleanupSafety
         // before the protected-folder lookups below (every check here is an AND, so the order changes no
         // answer): almost every folder the app-cache sweep asks about fails this cheap name test, and should
         // not first pay for a dozen GetFolderPath calls.
-        if (!LooksLikeTempOrCache(full))
+        if (!LooksLikeTempOrCache(full) && !IsOwnDataCleanupPath(full))
         {
             reason = "not a temp or cache location";
             return false;
@@ -862,6 +862,9 @@ public static partial class CleanupSafety
         // A file belonging to a running program's extraction root, or to this app's own data, deleting
         // one of those is how a temp cleanup crashes the very app doing the cleaning.
         if (IsOwnPath(filePath))
+            return false;
+
+        if (!IsOwnDataFileAllowed(filePath))
             return false;
 
         if (!Path.GetFileName(directory).Equals("Explorer", StringComparison.OrdinalIgnoreCase))

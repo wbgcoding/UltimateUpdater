@@ -284,6 +284,18 @@ public class CleanupGroupsTests
     }
 
     [Fact]
+    public void The_own_data_rows_are_in_caches_and_follow_each_other()
+    {
+        var ids = CleanupCatalog.Build().Select(t => t.Id).ToList();
+        string[] own = ["app-own-logs", "app-own-crash-dumps", "app-own-icon-cache", "app-own-registry-backups", "app-own-driver-backups"];
+        var byId = CleanupCatalog.Build().ToDictionary(t => t.Id);
+
+        foreach (var id in own)
+            Assert.Equal(CleanupGroupKey.Caches, CleanupGroups.For(byId[id]));
+        Assert.Equal(own, ids.Skip(ids.IndexOf(own[0])).Take(own.Length));
+    }
+
+    [Fact]
     public void Drive_optimisation_is_in_maintenance_and_repair()
     {
         var defrag = new CleanupTarget(

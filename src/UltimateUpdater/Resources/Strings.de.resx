@@ -3917,4 +3917,28 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>Danach kannst du nur noch zum neuesten Wiederherstellungspunkt zurück.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Alte Protokolle, Absturzdateien und der Symbol-Cache dieser App. Alte Sicherungen stehen auch hier, bleiben aber nicht angehakt.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>Der Symbol-Cache wird bei Bedarf neu aufgebaut; alte Protokolle und Absturzdateien sind endgültig weg.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Ohne die Sicherung lässt sich die frühere Registry- oder Treiberbereinigung nicht mehr rückgängig machen.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: alte Protokolle</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: Absturzdateien</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: Symbol-Cache</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: alte Registry-Sicherungen</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: alte Treibersicherungen</value>
+  </data>
 </root>

@@ -3917,4 +3917,28 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>După aceea vei putea reveni doar la cel mai nou punct de restaurare.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Jurnale vechi, fișiere de blocare și memoria cache de pictograme a acestei aplicații. Copiile de siguranță vechi apar și ele, dar rămân nebifate.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>Memoria cache de pictograme se reconstruiește la nevoie; jurnalele vechi și fișierele de blocare dispar definitiv.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Fără copia de siguranță nu poți anula acea curățare anterioară a registrului sau a driverelor.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: jurnale vechi</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: fișiere de blocare</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: memorie cache de pictograme</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: copii de siguranță vechi ale registrului</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: copii de siguranță vechi ale driverelor</value>
+  </data>
 </root>

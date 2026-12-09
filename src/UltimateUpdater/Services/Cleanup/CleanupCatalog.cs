@@ -357,6 +357,7 @@ public static partial class CleanupCatalog
                 RiskLevel: CleanupRiskLevel.Considered, ConsequenceKey: "CleanupRestorePointsConsequence", NeedsElevation: true),
 
             .. DeveloperTargets(profile),
+            .. OwnDataTargets(),
             .. LauncherTargets(logWarning),
             .. BrowserTargets(),
 

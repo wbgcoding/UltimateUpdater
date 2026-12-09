@@ -3917,4 +3917,28 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>その後は、最新の復元ポイントにしか戻せなくなります。</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>このアプリの古いログ、クラッシュファイル、アイコンキャッシュです。古いバックアップも表示されますが、チェックは入りません。</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>アイコンキャッシュは必要に応じて作り直されます。古いログとクラッシュファイルは完全に失われます。</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>バックアップがないと、以前のレジストリまたはドライバーのクリーンアップを元に戻せません。</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: 古いログ</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: クラッシュファイル</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: アイコンキャッシュ</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: 古いレジストリバックアップ</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: 古いドライバーバックアップ</value>
+  </data>
 </root>

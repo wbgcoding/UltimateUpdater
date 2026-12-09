@@ -3917,4 +3917,28 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>之后只能回到最新的还原点。</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>此应用的旧日志、崩溃文件和图标缓存。旧备份也会列出，但默认不勾选。</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>图标缓存会在需要时重建；旧日志和崩溃文件将被永久删除。</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>没有备份，就无法撤销之前的注册表或驱动程序清理。</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater：旧日志</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater：崩溃文件</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater：图标缓存</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater：旧注册表备份</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater：旧驱动程序备份</value>
+  </data>
 </root>

@@ -3917,4 +3917,28 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>Daarna kun je alleen nog terug naar het nieuwste herstelpunt.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Oude logboeken, crashbestanden en de pictogramcache van deze app. Oude back-ups staan hier ook, maar blijven uitgevinkt.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>De pictogramcache wordt zo nodig opnieuw opgebouwd; oude logboeken en crashbestanden zijn voorgoed weg.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Zonder de back-up kun je die eerdere opschoning van het register of de stuurprogramma's niet ongedaan maken.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater: oude logboeken</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater: crashbestanden</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater: pictogramcache</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater: oude registerback-ups</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater: oude stuurprogramma-back-ups</value>
+  </data>
 </root>

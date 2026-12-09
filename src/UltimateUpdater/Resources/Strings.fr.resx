@@ -3917,4 +3917,28 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupRestorePointsConsequence" xml:space="preserve">
     <value>Tu ne pourras alors revenir qu'au point de restauration le plus récent.</value>
   </data>
+  <data name="CleanupAppOwnDataDesc" xml:space="preserve">
+    <value>Anciens journaux, fichiers de plantage et cache d'icônes de cette application. Les anciennes sauvegardes figurent aussi ici, mais restent décochées.</value>
+  </data>
+  <data name="CleanupAppOwnDataConsequence" xml:space="preserve">
+    <value>Le cache d'icônes est reconstruit au besoin ; les anciens journaux et fichiers de plantage sont définitivement perdus.</value>
+  </data>
+  <data name="CleanupAppOwnDataBackupsConsequence" xml:space="preserve">
+    <value>Sans la sauvegarde, tu ne peux plus annuler ce nettoyage précédent du registre ou des pilotes.</value>
+  </data>
+  <data name="CleanupOwnLogs" xml:space="preserve">
+    <value>Ultimate Updater : anciens journaux</value>
+  </data>
+  <data name="CleanupOwnCrashDumps" xml:space="preserve">
+    <value>Ultimate Updater : fichiers de plantage</value>
+  </data>
+  <data name="CleanupOwnIconCache" xml:space="preserve">
+    <value>Ultimate Updater : cache d'icônes</value>
+  </data>
+  <data name="CleanupOwnRegistryBackups" xml:space="preserve">
+    <value>Ultimate Updater : anciennes sauvegardes du registre</value>
+  </data>
+  <data name="CleanupOwnDriverBackups" xml:space="preserve">
+    <value>Ultimate Updater : anciennes sauvegardes de pilotes</value>
+  </data>
 </root>
