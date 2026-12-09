@@ -76,6 +76,9 @@ internal sealed partial class CliRunner
             scan.ProviderStatusChanged -= OnStatus;
         }
 
+        // The orchestrator ends a cancelled scan quietly with what it had; a stopped run must not print that as a result.
+        cancellationToken.ThrowIfCancellationRequested();
+
         var failed = 0;
         var ran = 0;
         var failedSources = new HashSet<string>(StringComparer.Ordinal);

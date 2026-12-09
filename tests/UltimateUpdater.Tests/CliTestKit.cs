@@ -52,7 +52,7 @@ internal sealed class CliTestKit : IDisposable
 
     /// <summary>A runner over a real scan of the given fake sources (and, when given, a real install queue over them).</summary>
     public CliRunner Runner(
-        IReadOnlyList<FakeSource> sources, bool withQueue = false, TimeProvider? time = null, Func<IReadOnlyList<string>>? runningProcesses = null)
+        IReadOnlyList<IUpdateSource> sources, bool withQueue = false, TimeProvider? time = null, Func<IReadOnlyList<string>>? runningProcesses = null)
     {
         var orchestrator = new ScanOrchestrator(sources, Logging, _ => true);
         return new CliRunner(Output, Logging, new CliServices
@@ -66,11 +66,13 @@ internal sealed class CliTestKit : IDisposable
         });
     }
 
-    public Task<int> RunAsync(CliRunner runner, params string[] args)
+    public Task<int> RunAsync(CliRunner runner, params string[] args) => RunAsync(runner, CancellationToken.None, args);
+
+    public Task<int> RunAsync(CliRunner runner, CancellationToken cancellationToken, params string[] args)
     {
         var parsed = CliArguments.Parse(args);
         Assert.NotNull(parsed.Command);
-        return runner.RunAsync(parsed.Command!, CancellationToken.None);
+        return runner.RunAsync(parsed.Command!, cancellationToken);
     }
 
     public sealed class RecordingOutput : ICliOutput

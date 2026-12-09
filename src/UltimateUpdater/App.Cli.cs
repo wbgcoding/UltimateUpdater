@@ -57,13 +57,18 @@ public partial class App : Application
             }
             else
             {
+                // Ctrl+C and a closing console cancel the run through its token, so it stops cleanly.
+                using var interrupt = new CliInterrupt();
                 try
                 {
                     CliRunMarker.Hold();
-                    exitCode = await new CliRunner(console, logging, BuildCliServices(command, logging)).RunAsync(command, CancellationToken.None);
+                    exitCode = await new CliRunner(console, logging, BuildCliServices(command, logging)).RunAsync(command, interrupt.Token);
                 }
                 finally
                 {
+                    // The elevated helper goes first: the lock must outlive everything this run started, or a second run
+                    // could begin beside a helper that is still winding down.
+                    await ReleaseElevatedAsync();
                     CliRunMarker.Release();
                     SingleInstanceService.Release();
                 }
@@ -78,6 +83,22 @@ public partial class App : Application
         Environment.ExitCode = exitCode;
         Shutdown(exitCode);
         return true;
+    }
+
+    /// <summary>Closes the run's elevated helper (it never throws) and waits a bounded time for it, so the lock is released last.</summary>
+    private async Task ReleaseElevatedAsync()
+    {
+        if (_elevated is null)
+            return;
+
+        try
+        {
+            await _elevated.DisposeAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(5));
+        }
+        catch (TimeoutException)
+        {
+            // The exit path waits for it once more; the process ends right after either way.
+        }
     }
 
     /// <summary>

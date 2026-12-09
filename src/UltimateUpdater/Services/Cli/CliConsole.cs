@@ -79,7 +79,14 @@ public sealed class CliConsole : ICliOutput, IDisposable
                 : new ConsoleSink(device, owned: true);
         }
 
-        return new CliConsole(Create(StdOutputHandle, "CONOUT$"), Create(StdErrorHandle, "CONOUT$"));
+        var console = new CliConsole(Create(StdOutputHandle, "CONOUT$"), Create(StdErrorHandle, "CONOUT$"));
+
+        // Redirected output never needed the parent's console, but Ctrl+C is only delivered to a process that is attached to
+        // it. Attaching writes nothing and shows nothing; a start without a parent console simply fails here.
+        if (!attached)
+            _ = AttachConsole(AttachParentProcess);
+
+        return console;
     }
 
     public void WriteLine(string line) => _out.Write(Clean(line));
