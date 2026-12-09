@@ -22,6 +22,12 @@ internal static class StartupImpactWorker
     /// <summary>Test seam: replaces the real read, given the account's SID.</summary>
     internal static readonly AsyncLocal<Func<string, StartupImpactSnapshot?>?> ReadForTest = new();
 
+    /// <summary>The Detail of a read refused because the worker runs as another account than the app.</summary>
+    internal const string OtherAccountDetail = "other-account";
+
+    /// <summary>Test seam: replaces the read of the app's account SID.</summary>
+    internal static readonly AsyncLocal<Func<string?>?> ServerSidForTest = new();
+
     /// <summary>True for an object without a single property, the only payload this job accepts.</summary>
     internal static bool IsEmptyObject(JsonElement payload) =>
         payload.ValueKind == JsonValueKind.Object && !payload.EnumerateObject().Any();
@@ -40,6 +46,16 @@ internal static class StartupImpactWorker
         if (sid is null)
         {
             Send(writer, jobId, null, "no-account");
+            return;
+        }
+
+        // Over-the-shoulder elevation runs this worker as the administrator account whose files are not the asking
+        // user's: answering would hand one account's measured program paths to another. Only an equal SID reads.
+        var serverSid = (ServerSidForTest.Value ?? PipePeer.ServerSid)();
+        if (!string.Equals(serverSid, sid, StringComparison.OrdinalIgnoreCase))
+        {
+            logging.Warn("Startup impact read refused: the worker runs as another account than the app.");
+            Send(writer, jobId, null, OtherAccountDetail);
             return;
         }
 

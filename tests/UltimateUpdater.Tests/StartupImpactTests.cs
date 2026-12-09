@@ -44,11 +44,13 @@ public sealed class StartupImpactTests : IDisposable
 
     // ---- worker kind ----
 
-    private static async Task<List<InstallProgressMessage>> RunWorker(JsonElement payload, Func<string, StartupImpactSnapshot?>? read)
+    private static async Task<List<InstallProgressMessage>> RunWorker(
+        JsonElement payload, Func<string, StartupImpactSnapshot?>? read, Func<string?>? appSid = null)
     {
         var buffer = new MemoryStream();
         var writer = new StreamWriter(buffer, new UTF8Encoding(false), leaveOpen: true) { AutoFlush = true };
         StartupImpactWorker.ReadForTest.Value = read;
+        StartupImpactWorker.ServerSidForTest.Value = appSid ?? (() => System.Security.Principal.WindowsIdentity.GetCurrent().User?.Value);
         try
         {
             await StartupImpactWorker.RunJobAsync(payload, writer, "job", new LoggingService(), CancellationToken.None);
@@ -56,6 +58,7 @@ public sealed class StartupImpactTests : IDisposable
         finally
         {
             StartupImpactWorker.ReadForTest.Value = null;
+            StartupImpactWorker.ServerSidForTest.Value = null;
         }
 
         buffer.Position = 0;
@@ -94,6 +97,39 @@ public sealed class StartupImpactTests : IDisposable
         Assert.Equal(40_000, result.StartupImpact.LastBootMs);
         Assert.StartsWith("S-1-", askedFor, StringComparison.Ordinal);
         Assert.Equal("done", messages[^1].Type);
+    }
+
+    [Theory]
+    [InlineData("S-1-5-21-1-2-3-1001")]
+    [InlineData(null)]
+    public async Task A_worker_running_as_another_account_than_the_app_reads_nothing(string? appSid)
+    {
+        var reads = 0;
+
+        var messages = await RunWorker(JsonSerializer.SerializeToElement(new { }, Json), _ =>
+        {
+            reads++;
+            return Snapshot();
+        }, () => appSid);
+
+        var result = messages.Single(m => m.Type == "result");
+        Assert.False(result.Success);
+        Assert.Equal(StartupImpactWorker.OtherAccountDetail, result.Detail);
+        Assert.Null(result.StartupImpact);
+        Assert.Equal(0, reads);
+    }
+
+    [Fact]
+    public void Without_an_authenticated_server_the_apps_account_is_unknown()
+    {
+        Assert.Null(PipePeer.ServerSid());
+    }
+
+    [Fact]
+    public void The_account_of_a_process_is_read_from_its_token()
+    {
+        Assert.Equal(System.Security.Principal.WindowsIdentity.GetCurrent().User?.Value, PipePeer.SidOfProcess(Environment.ProcessId));
+        Assert.Null(PipePeer.SidOfProcess(0));
     }
 
     [Theory]
