@@ -44,17 +44,18 @@ public class CleanupCatalogTests
     }
 
     [Fact]
-    public void Every_kind_a_browser_offers_has_one_row_and_firefox_has_no_history()
+    public void Every_kind_a_browser_offers_has_one_row_firefox_has_no_history_and_chromium_no_form_data()
     {
         var ids = BuildWithBrowsers().Select(t => t.Id).ToHashSet();
 
-        foreach (var kind in new[] { "cache", "history", "cookies", "sessions", "formdata" })
+        foreach (var kind in new[] { "cache", "history", "cookies", "sessions" })
             Assert.Contains($"browser:edge:{kind}", ids);
 
         foreach (var kind in new[] { "cache", "cookies", "sessions", "formdata" })
             Assert.Contains($"browser:firefox:{kind}", ids);
 
         Assert.DoesNotContain("browser:firefox:history", ids);
+        Assert.DoesNotContain("browser:edge:formdata", ids);
     }
 
     [Fact]

@@ -61,7 +61,9 @@ public static class BrowserDataSafety
         new("Current Tabs", false), new("Last Tabs", false),
     ];
 
-    private static readonly Entry[] ChromiumFormData = [new("Web Data", false), new("Web Data-journal", false)];
+    // Chromium keeps form suggestions in the same "Web Data" database as saved cards, addresses, search engines and
+    // the sign-in token service, and clearing single tables would mean opening that database: no form data row.
+    private static readonly Entry[] ChromiumFormData = [];
 
     private static readonly Entry[] FirefoxCache = [new("cache2", true)];
 
@@ -79,6 +81,7 @@ public static class BrowserDataSafety
         "Login Data", "Login Data For Account", "logins.json", "logins-backup.json", "key4.db", "key3.db",
         "Bookmarks", "Bookmarks.bak", "places.sqlite", "Favicons", "Extensions", "Local State", "Preferences",
         "Secure Preferences", "extensions", "prefs.js", "user.js", "Local Storage", "IndexedDB",
+        "Web Data", "Web Data-journal",
     ];
 
     /// <summary>The allowed entries of one data kind for one browser family. Firefox offers no history: its

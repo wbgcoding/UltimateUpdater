@@ -19,7 +19,7 @@ public class BrowserDataSafetyTests
     [
         "Login Data", "Login Data For Account", "logins.json", "key4.db", "key3.db", "Bookmarks", "places.sqlite",
         "Favicons", "Local State", "Preferences", "Secure Preferences", "prefs.js", "Extensions", "Local Storage",
-        "IndexedDB",
+        "IndexedDB", "Web Data", "Web Data-journal",
     ];
 
     public static TheoryData<BrowserFamily, BrowserDataKind> AllKinds()
@@ -76,6 +76,16 @@ public class BrowserDataSafetyTests
                 }
             }
         }
+    }
+
+    [Fact]
+    public void Chromium_offers_no_form_data_because_its_web_data_file_also_holds_cards_and_addresses()
+    {
+        Assert.False(BrowserDataSafety.IsOffered(BrowserFamily.Chromium, BrowserDataKind.FormData));
+        Assert.True(BrowserDataSafety.IsOffered(BrowserFamily.Firefox, BrowserDataKind.FormData));
+        Assert.True(BrowserDataSafety.IsProtectedName(Path.Combine(ChromiumProfile, "Web Data")));
+        Assert.False(BrowserDataSafety.IsAllowed(
+            Path.Combine(ChromiumProfile, "Web Data"), BrowserDataKind.FormData, ChromiumProfile, BrowserFamily.Chromium, Roots));
     }
 
     [Fact]
