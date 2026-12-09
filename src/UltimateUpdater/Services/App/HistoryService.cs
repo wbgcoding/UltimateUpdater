@@ -14,8 +14,9 @@ public sealed class HistoryEntry
     public static HistoryEntry ForItem(
         Models.UpdateItem item, Models.InstallAction action, bool success, string? error,
         bool isManualHandoff = false, bool isNotApplicable = false, string? detail = null,
-        bool isCancelled = false, bool versionUnchanged = false) => new()
+        bool isCancelled = false, bool versionUnchanged = false, string? runId = null) => new()
     {
+        RunId = runId,
         Timestamp = DateTimeOffset.Now,
         SourceId = item.SourceId,
         ItemId = item.Id,
@@ -37,6 +38,12 @@ public sealed class HistoryEntry
     };
 
     public DateTimeOffset Timestamp { get; set; }
+
+    /// <summary>Names the run the entry belongs to: every entry written for one install run (the user-scope
+    /// and the admin half alike) carries the same value, so the history window can show the run as one group.
+    /// Entries from before this field existed, and ones written outside a run, read as null.</summary>
+    public string? RunId { get; set; }
+
     public required string SourceId { get; set; }
     public required string ItemId { get; set; }
     public required string Name { get; set; }

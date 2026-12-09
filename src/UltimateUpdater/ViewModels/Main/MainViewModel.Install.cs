@@ -96,9 +96,22 @@ public partial class MainViewModel
         }
     }
 
+    /// <summary>The history run id of the install run in progress: created by the first thing that writes an entry for it (a skipped row before the queue starts, or the loop), shared by every turn and both elevation halves, dropped when the activity releases the shared machinery. Null while idle.</summary>
+    private string? _installRunId;
+
+    private string InstallRunId() => _installRunId ??= Guid.NewGuid().ToString("N");
+
+    /// <summary>A run id handed out to skipped rows must not outlive a call that ended up starting nothing: the next run would reuse it. Only while no activity owns the machinery (then the id belongs to the running batch).</summary>
+    private void DropIdleRunId()
+    {
+        if (!_installActivityRunning)
+            _installRunId = null;
+    }
+
     private void ReleaseInstallActivity()
     {
         _ownerEnded = false;
+        _installRunId = null;
         IsInstalling = false;
         _installActivityRunning = false;
         _installTimer?.Stop();
@@ -176,7 +189,10 @@ public partial class MainViewModel
 
         // The update may have started applying while the pre-flight window was up.
         if (RefusedWhileSelfUpdateApplies("Install", tellUser: !automaticRun))
+        {
+            DropIdleRunId();
             return new InstallEnqueueResult([], skippedBlocked);
+        }
 
         var resolved = ResolveLiveRows(resolvedCandidates)
             .Where(row => row.CanInstall
@@ -200,6 +216,7 @@ public partial class MainViewModel
 
         if (toAdd.Count == 0 && skippedBlocked.Count == 0)
         {
+            DropIdleRunId();
             // Nothing was queued; work that ended during the window may have been holding a waiting update back.
             ApplyWaitingSelfUpdateWhenIdle();
             return InstallEnqueueResult.Nothing;
@@ -221,6 +238,7 @@ public partial class MainViewModel
 
         if (toAdd.Count == 0)
         {
+            DropIdleRunId();
             ApplyWaitingSelfUpdateWhenIdle();
             return new InstallEnqueueResult([], skippedBlocked);
         }
@@ -405,7 +423,7 @@ public partial class MainViewModel
         row.BeginInstall();
         row.ApplyInstallStatus(new InstallItemStatus(row.SourceId, row.Item.Id, 0, message, false, message));
 
-        _history.Append(HistoryEntry.ForItem(row.Item, InstallAction.Install, success: false, error: message));
+        _history.Append(HistoryEntry.ForItem(row.Item, InstallAction.Install, success: false, error: message, runId: InstallRunId()));
     }
 
     /// <summary>A program that must not be closed (Git's own shells) uses the files the update would replace. The row ends Cancelled with the reason, not as a failure, so it never counts towards the repeated-failure flag and returns on the next scan.</summary>
@@ -419,7 +437,7 @@ public partial class MainViewModel
             IsCancelled = true,
         });
 
-        _history.Append(HistoryEntry.ForItem(row.Item, InstallAction.Install, success: false, error: message, isCancelled: true));
+        _history.Append(HistoryEntry.ForItem(row.Item, InstallAction.Install, success: false, error: message, isCancelled: true, runId: InstallRunId()));
     }
 
     /// <summary>Interactive path: the user chose "skip blocked", or "close and continue" did not get the program closed. Each row shows Cancelled with the reason and gets one cancelled history entry. Not a failure.</summary>
@@ -435,7 +453,7 @@ public partial class MainViewModel
                 IsCancelled = true,
             });
 
-            _history.Append(HistoryEntry.ForItem(row.Item, InstallAction.Install, success: false, error: message, isCancelled: true));
+            _history.Append(HistoryEntry.ForItem(row.Item, InstallAction.Install, success: false, error: message, isCancelled: true, runId: InstallRunId()));
         }
     }
 
@@ -484,7 +502,7 @@ public partial class MainViewModel
                     var adminBatch = snapshot.Where(r => InstallQueue.NeedsElevation(r.SourceId));
                     var userScope = snapshot.Where(r => !InstallQueue.NeedsElevation(r.SourceId));
                     var items = userScope.Select(r => r.Item).Concat(adminBatch.Select(r => r.Item)).ToList();
-                    running.Add(_installQueue.RunAsync(items, _installCts.Token));
+                    running.Add(_installQueue.RunAsync(items, _installCts.Token, runId: InstallRunId()));
                 }
 
                 if (running.Count == 0)

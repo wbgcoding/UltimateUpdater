@@ -126,6 +126,20 @@ public sealed partial class InstallQueue
     private readonly System.Collections.Concurrent.ConcurrentDictionary<string, (string? Error, string? Detail)> _deferredFailures =
         new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>The run id each row's history entries carry, set when a run starts and kept until the same row is
+    /// part of another run (a delayed re-check can still write its entry after its run returned). A row run
+    /// without an id has no entry here.</summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> _runIds =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    private void SetRunId(UpdateItem item, string? runId)
+    {
+        if (runId is null)
+            _runIds.TryRemove(Key(item), out _);
+        else
+            _runIds[Key(item)] = runId;
+    }
+
     private void DeferFailure(UpdateItem item, string? error, string? detail) =>
         _deferredFailures[Key(item)] = (error, detail);
 
@@ -147,7 +161,8 @@ public sealed partial class InstallQueue
         // Any entry for the row supersedes the first failure the retry round was holding back.
         _deferredFailures.TryRemove(Key(item), out _);
         var entry = HistoryEntry.ForItem(
-            item, action, success, error, isManualHandoff, isNotApplicable, detail, isCancelled, versionUnchanged);
+            item, action, success, error, isManualHandoff, isNotApplicable, detail, isCancelled, versionUnchanged,
+            _runIds.GetValueOrDefault(Key(item)));
 
         lock (_reportLock)
             _history.Append(entry);

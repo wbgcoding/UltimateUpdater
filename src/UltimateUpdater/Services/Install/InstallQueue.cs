@@ -353,8 +353,13 @@ public sealed partial class InstallQueue
     public async Task RunAsync(
         IReadOnlyList<UpdateItem> items,
         CancellationToken cancellationToken,
-        InstallAction action = InstallAction.Install)
+        InstallAction action = InstallAction.Install,
+        string? runId = null)
     {
+        // Every history entry this call writes for these rows carries the caller's run id (both halves alike).
+        foreach (var item in items)
+            SetRunId(item, runId);
+
         var userScope = items.Where(i => !RequiresElevation(i, action)).ToList();
         var adminScope = items.Where(i => RequiresElevation(i, action)).ToList();
 
