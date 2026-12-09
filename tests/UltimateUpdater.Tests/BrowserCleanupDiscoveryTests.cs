@@ -217,6 +217,26 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
     }
 
     [Fact]
+    public async Task A_browser_opened_during_the_run_stops_it_before_the_next_profile()
+    {
+        var first = EdgeProfile("Default");
+        var second = EdgeProfile("Profile 1");
+        var firstHistory = Write(Path.Combine(first, "History"));
+        var secondHistory = Write(Path.Combine(second, "History"));
+        var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
+        var service = NewService();
+        // The browser "starts" as soon as the first profile has been cleaned.
+        service.BrowserRunningProbe = _ => !File.Exists(firstHistory);
+
+        var outcome = await service.CleanAsync(TargetFor(edge, BrowserDataKind.History), null, CancellationToken.None);
+
+        Assert.False(File.Exists(firstHistory));
+        Assert.True(File.Exists(secondHistory));
+        Assert.False(outcome.BrowserRunning, "the first profile was cleaned, so the run is a partial success");
+        Assert.Equal(1, outcome.DeletedFiles);
+    }
+
+    [Fact]
     public async Task A_profile_the_user_deselected_is_left_alone()
     {
         var first = EdgeProfile("Default");

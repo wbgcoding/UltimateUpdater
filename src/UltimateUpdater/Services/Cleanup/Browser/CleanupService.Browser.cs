@@ -128,11 +128,20 @@ public partial class CleanupService
             ? new HashSet<string>(excludedEntryPaths, StringComparer.OrdinalIgnoreCase)
             : null;
         var tally = new BrowserTally();
+        var openedMeanwhile = false;
 
         foreach (var profile in spec.Browser.Profiles)
         {
             pause?.Wait(cancellationToken);
             cancellationToken.ThrowIfCancellationRequested();
+
+            // A paused or long run can outlast the first check: ask again before every profile.
+            if (running(spec.Browser.ProcessNames))
+            {
+                logging.Info($"Cleanup: '{target.Id}' stopped, {spec.Browser.DisplayName} was opened meanwhile.");
+                openedMeanwhile = true;
+                break;
+            }
 
             if (BrowserRootFor(spec, profile) is not { } root
                 || (excluded is not null && excluded.Contains(root))
@@ -165,7 +174,8 @@ public partial class CleanupService
 
         return new CleanupOutcome(
             tally.Freed, tally.Deleted, tally.Skipped, tally.SkippedBytes,
-            ProtectedFiles: tally.Protected, ProtectedBytes: tally.ProtectedBytes);
+            ProtectedFiles: tally.Protected, ProtectedBytes: tally.ProtectedBytes,
+            BrowserRunning: openedMeanwhile && tally.Deleted == 0);
     }
 
     private sealed class BrowserTally
