@@ -2,7 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-        xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls">
+        xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls"
+        xmlns:behaviors="clr-namespace:UltimateUpdater.Views.Behaviors">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -11,6 +12,8 @@
             <!-- A hint or note under a row: secondary text without the card description length rule. -->
             <Style x:Key="AutomationNote" TargetType="TextBlock" BasedOn="{StaticResource CardDesc}"/>
             <Style x:Key="AutomationSubTitle" TargetType="TextBlock" BasedOn="{StaticResource CardTitle}">
+                <!-- A heading inside a card, not a card title of its own: the search index skips it. -->
+                <Setter Property="behaviors:SettingsSearchIndexer.IsCardTitle" Value="False"/>
                 <Setter Property="FontWeight" Value="SemiBold"/>
             </Style>
         </ResourceDictionary>
