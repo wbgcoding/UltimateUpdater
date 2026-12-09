@@ -19,6 +19,8 @@ public partial class CleanupDeveloperCacheTests
         Folder(root, "conda-meta");
         Folder(root, "condabin");
         Folder(root, "pkgs");
+        Folder(root, "Scripts");
+        File.WriteAllText(Path.Combine(root, "Scripts", "conda.exe"), "x");
         return root;
     }
 
@@ -167,14 +169,31 @@ public partial class CleanupDeveloperCacheTests
         var outcome = await ServiceWith(tool, @"C:\tools\conda.exe").CleanAsync(ExtraRow(), progress: null, CancellationToken.None);
 
         var call = Assert.Single(tool.Calls);
-        Assert.Equal(@"C:\tools\conda.exe", call.Exe);
+        Assert.Equal(Path.Combine(conda, "Scripts", "conda.exe"), call.Exe);
         Assert.Equal(["clean", "--all", "--yes"], call.Args);
+        Assert.Equal(packages, Assert.Single(tool.Environments)!["CONDA_PKGS_DIRS"]);
         Assert.False(File.Exists(tarball));
         Assert.False(File.Exists(jar));
         Assert.True(outcome.DeletedFiles >= 2);
         Assert.Equal(
             Path.Combine(conda, "Scripts", "conda.exe"),
             ExtraRow().CleanCommands[packages].FallbackPath);
+    }
+
+    [Fact]
+    public async Task Conda_never_comes_from_the_path_and_is_not_started_without_its_own_executable()
+    {
+        var conda = MakeConda();
+        var packages = Path.Combine(conda, "pkgs");
+        var tarball = AgedFile(packages, "numpy.conda", TimeSpan.FromDays(3), 700);
+        File.Delete(Path.Combine(conda, "Scripts", "conda.exe"));
+        var tool = new FakeTool();
+
+        // A conda.exe on the PATH is there for the lookup, but the row must not use it.
+        await ServiceWith(tool, @"C:\tools\conda.exe").CleanAsync(ExtraRow(), progress: null, CancellationToken.None);
+
+        Assert.Empty(tool.Calls);
+        Assert.True(File.Exists(tarball));
     }
 
     [Fact]
@@ -208,7 +227,7 @@ public partial class CleanupDeveloperCacheTests
 
         Assert.False(CommandDenyList.IsDenied("conda.exe", command.Arguments, out _));
         Assert.False(CommandDenyList.IsDenied("docker.exe", CleanupService.DockerPruneArguments, out _));
-        Assert.False(CommandDenyList.IsDenied("docker.exe", ["system", "df", "--format", "{{json .}}"], out _));
+        Assert.False(CommandDenyList.IsDenied("docker.exe", ["--context", "default", "system", "df", "--format", "{{json .}}"], out _));
     }
 
     private CleanupTarget ExtraRowWithConda()
@@ -279,7 +298,7 @@ public partial class CleanupDeveloperCacheTests
         {
             Behaviour = (_, args) =>
             {
-                if (args is ["system", "df", ..])
+                if (args is [_, _, "system", "df", ..])
                     return new ProcessResult(0, DockerDf(cache), "");
 
                 cache = "0B";
@@ -296,16 +315,41 @@ public partial class CleanupDeveloperCacheTests
         var outcome = await service.CleanAsync(DockerRow(_profile), progress: null, CancellationToken.None);
 
         Assert.Equal(2_000_000_000, outcome.FreedBytes);
-        var prunes = tool.Calls.Where(c => c.Args[0] != "system").ToList();
+        var prunes = tool.Calls.Where(c => c.Args[2] != "system").ToList();
         var prune = Assert.Single(prunes);
-        Assert.Equal(["builder", "prune", "--force"], prune.Args);
+        Assert.Equal(["--context", "default", "builder", "prune", "--force"], prune.Args);
         Assert.Equal(@"C:\tools\docker.exe", prune.Exe);
         Assert.All(tool.Calls, call =>
         {
             Assert.DoesNotContain(call.Args, a => a is "image" or "container" or "volume" or "--all" or "-a" or "--volumes");
-            Assert.False(call.Args is ["system", "prune", ..]);
-            Assert.False(call.Args is ["system", not "df", ..]);
+            Assert.False(call.Args is [_, _, "system", "prune", ..]);
+            Assert.False(call.Args is [_, _, "system", not "df", ..]);
         });
+    }
+
+    [Fact]
+    public async Task Docker_is_always_asked_on_the_default_context_with_the_host_variable_emptied()
+    {
+        var cache = "2GB";
+        var tool = new FakeTool
+        {
+            Behaviour = (_, args) =>
+            {
+                if (args is [_, _, "system", "df", ..])
+                    return new ProcessResult(0, DockerDf(cache), "");
+
+                cache = "0B";
+                return new ProcessResult(0, "", "");
+            },
+        };
+        var service = ServiceWith(tool, @"C:\tools\docker.exe");
+
+        await service.ScanAsync(DockerRow(_profile), CancellationToken.None);
+        await service.CleanAsync(DockerRow(_profile), progress: null, CancellationToken.None);
+
+        Assert.True(tool.Calls.Count >= 3);
+        Assert.All(tool.Calls, call => Assert.Equal(["--context", "default"], call.Args[..2]));
+        Assert.All(tool.Environments, environment => Assert.Equal(string.Empty, environment!["DOCKER_HOST"]));
     }
 
     [Fact]
@@ -324,7 +368,7 @@ public partial class CleanupDeveloperCacheTests
         Assert.Equal(LocalizationService.Instance["CleanupDockerNotRunning"], Assert.Single(scan.Entries!).DisplayName);
         Assert.Equal("CleanupDockerNotRunning", outcome.SkipKey);
         Assert.Equal(0, outcome.FreedBytes);
-        Assert.All(tool.Calls, call => Assert.Equal("system", call.Args[0]));
+        Assert.All(tool.Calls, call => Assert.Equal("system", call.Args[2]));
     }
 
     [Fact]
@@ -361,7 +405,7 @@ public partial class CleanupDeveloperCacheTests
     {
         var tool = new FakeTool
         {
-            Behaviour = (_, args) => args[0] == "system"
+            Behaviour = (_, args) => args[2] == "system"
                 ? new ProcessResult(0, DockerDf("1GB"), "")
                 : new ProcessResult(3, "", "boom"),
         };

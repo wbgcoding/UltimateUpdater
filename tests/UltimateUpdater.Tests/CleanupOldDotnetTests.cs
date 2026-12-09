@@ -85,7 +85,7 @@ public sealed class CleanupOldDotnetTests : IDisposable
                 return Task.FromResult<IReadOnlyList<UninstallEntryResult>>(results);
             },
         };
-        service.ToolRunner = (exe, args, timeout, token) =>
+        service.ToolRunner = (exe, args, timeout, token, _) =>
         {
             var output = args[0] == "--list-sdks" ? SdkListing(versions).Replace("{ROOT}", _dotnet) : string.Empty;
             return Task.FromResult(new ProcessResult(0, output, string.Empty));

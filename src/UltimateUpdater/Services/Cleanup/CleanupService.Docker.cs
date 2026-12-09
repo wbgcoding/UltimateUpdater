@@ -16,11 +16,19 @@ public partial class CleanupService
     /// <summary>How long the cleanup waits for Docker to prune its build cache; past it Docker is left to finish.</summary>
     internal static readonly TimeSpan DockerPruneTimeout = TimeSpan.FromMinutes(10);
 
-    private static readonly string[] DockerMeasureArguments = ["system", "df", "--format", "{{json .}}"];
+    /// <summary>Docker is always asked on this machine's own engine: the default context, with the
+    /// <c>DOCKER_HOST</c> variable emptied for the child. Another context or host (a remote engine, a shared
+    /// build host) is never measured or pruned from here.</summary>
+    internal static readonly string[] DockerLocalEngine = ["--context", "default"];
+
+    private static readonly IReadOnlyDictionary<string, string> DockerEnvironment =
+        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["DOCKER_HOST"] = string.Empty };
+
+    private static readonly string[] DockerMeasureArguments = [.. DockerLocalEngine, "system", "df", "--format", "{{json .}}"];
 
     /// <summary>The one prune command: the build cache only. Never <c>system prune</c>, never images, containers
     /// or volumes.</summary>
-    internal static readonly string[] DockerPruneArguments = ["builder", "prune", "--force"];
+    internal static readonly string[] DockerPruneArguments = [.. DockerLocalEngine, "builder", "prune", "--force"];
 
     /// <summary>
     /// Measures Docker's build cache with <c>docker system df</c>. Read only. A Docker that is not installed,
@@ -77,7 +85,7 @@ public partial class CleanupService
         ProcessResult result;
         try
         {
-            result = await ToolRunner(tool, DockerPruneArguments, DockerPruneTimeout, cancellationToken);
+            result = await ToolRunner(tool, DockerPruneArguments, DockerPruneTimeout, cancellationToken, DockerEnvironment);
         }
         catch (Exception ex) when (ex is IOException or System.ComponentModel.Win32Exception
                                        or InvalidOperationException or UnauthorizedAccessException)
@@ -107,7 +115,7 @@ public partial class CleanupService
 
         try
         {
-            var result = await ToolRunner(tool, DockerMeasureArguments, DockerQueryTimeout, cancellationToken);
+            var result = await ToolRunner(tool, DockerMeasureArguments, DockerQueryTimeout, cancellationToken, DockerEnvironment);
             if (result.TimedOut || result.ExitCode != 0)
                 return null;
 

@@ -637,14 +637,15 @@ public partial class CleanupService
     internal Func<string, string?> TrustedToolResolver { get; set; } = ProcessRunner.ResolveTrusted;
 
     /// <summary>How a folder's clean command is started; tests replace it so no real tool runs.</summary>
-    internal Func<string, IReadOnlyList<string>, TimeSpan, CancellationToken, Task<ProcessResult>> ToolRunner { get; set; } =
-        (exe, arguments, timeout, token) => ProcessRunner.RunAsync(exe, arguments, timeout, token, killOnTimeout: false);
+    internal Func<string, IReadOnlyList<string>, TimeSpan, CancellationToken, IReadOnlyDictionary<string, string>?, Task<ProcessResult>> ToolRunner { get; set; } =
+        (exe, arguments, timeout, token, environment) =>
+            ProcessRunner.RunAsync(exe, arguments, timeout, token, environment, killOnTimeout: false);
 
     /// <summary>The tool for a folder's clean command: the trusted lookup first, then the one fixed fallback
     /// location, accepted only as a plain file reached through no link. Null when neither is usable.</summary>
     private string? ResolveCleanTool(DirectoryCleanCommand command)
     {
-        if (TrustedToolResolver(command.ToolName) is { } resolved)
+        if (!command.FallbackPathOnly && TrustedToolResolver(command.ToolName) is { } resolved)
             return resolved;
 
         if (command.FallbackPath is not { } fallback || !Path.IsPathFullyQualified(fallback))
@@ -766,7 +767,7 @@ public partial class CleanupService
             .ToList();
         try
         {
-            var result = await ToolRunner(tool, arguments, command.Timeout, cancellationToken);
+            var result = await ToolRunner(tool, arguments, command.Timeout, cancellationToken, command.Environment);
             if (result.TimedOut)
                 return $"{command.Label} ran past {command.Timeout.TotalSeconds:0} s; it was left to finish on its own";
 

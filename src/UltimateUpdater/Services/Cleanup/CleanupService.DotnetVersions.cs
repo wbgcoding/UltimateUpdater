@@ -61,7 +61,7 @@ public partial class CleanupService
         IReadOnlyList<DotnetInstall> installed;
         try
         {
-            installed = await DotnetVersionDiscovery.ListAsync(DotnetRoots(), ToolRunner, DotnetHostResolver, cancellationToken);
+            installed = await DotnetVersionDiscovery.ListAsync(DotnetRoots(), (exe, arguments, timeout, token) => ToolRunner(exe, arguments, timeout, token, null), DotnetHostResolver, cancellationToken);
         }
         catch (Exception ex) when (ex is IOException or System.ComponentModel.Win32Exception
                                        or InvalidOperationException or UnauthorizedAccessException)

@@ -250,11 +250,15 @@ public partial class CleanupDeveloperCacheTests : IDisposable
     private sealed class FakeTool
     {
         public readonly List<(string Exe, string[] Args)> Calls = [];
+        public readonly List<IReadOnlyDictionary<string, string>?> Environments = [];
         public Func<string, string[], ProcessResult> Behaviour = (_, _) => new ProcessResult(0, "", "");
 
-        public Task<ProcessResult> Run(string exe, IReadOnlyList<string> args, TimeSpan timeout, CancellationToken token)
+        public Task<ProcessResult> Run(
+            string exe, IReadOnlyList<string> args, TimeSpan timeout, CancellationToken token,
+            IReadOnlyDictionary<string, string>? environment)
         {
             Calls.Add((exe, [.. args]));
+            Environments.Add(environment);
             return Task.FromResult(Behaviour(exe, [.. args]));
         }
     }

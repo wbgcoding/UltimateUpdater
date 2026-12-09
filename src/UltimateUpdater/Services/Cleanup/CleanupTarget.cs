@@ -15,6 +15,14 @@ public sealed record RepairStep(string Executable, string[] Arguments, string La
 public sealed record DirectoryCleanCommand(
     string ToolName, string? FallbackPath, string[] Arguments, string Label, TimeSpan Timeout)
 {
+    /// <summary>True: the tool is only ever <see cref="FallbackPath"/> (a plain file reached through no link) and the
+    /// trusted lookup, which reads <c>PATH</c>, is never asked. For a tool that belongs to one checked installation.</summary>
+    public bool FallbackPathOnly { get; init; }
+
+    /// <summary>Variables set for the tool on top of the inherited environment, so a value from the user's environment
+    /// cannot point it at another folder.</summary>
+    public IReadOnlyDictionary<string, string>? Environment { get; init; }
+
     /// <summary>The argument that stands for the folder the command is run for.</summary>
     public const string FolderToken = "{folder}";
 

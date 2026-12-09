@@ -45,7 +45,7 @@ public class CleanupUvRunPolicyTests : IDisposable
     {
         var service = new CleanupService(new LoggingService(_log.Add));
         service.TrustedToolResolver = _ => @"C:\tools\uv.exe";
-        service.ToolRunner = (exe, args, _, _) =>
+        service.ToolRunner = (exe, args, _, _, _) =>
         {
             calls.Add(exe);
             return Task.FromResult(behaviour(exe, args));

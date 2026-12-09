@@ -44,9 +44,16 @@ public static partial class CleanupCatalog
         {
             var packages = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.Combine(condaRoot, "pkgs")));
             directories.Add(packages);
+
+            // The checked installation's own conda.exe, never one found through PATH, and told which package folder
+            // to clean (the variable wins over any .condarc), so the command cannot reach another cache.
             commands[packages] = new DirectoryCleanCommand(
                 "conda", Path.Combine(condaRoot, "Scripts", "conda.exe"),
-                ["clean", "--all", "--yes"], "conda clean", CondaCleanTimeout);
+                ["clean", "--all", "--yes"], "conda clean", CondaCleanTimeout)
+            {
+                FallbackPathOnly = true,
+                Environment = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) { ["CONDA_PKGS_DIRS"] = packages },
+            };
         }
 
         var targets = new List<CleanupTarget>
@@ -58,9 +65,13 @@ public static partial class CleanupCatalog
                 MinFileAge = CacheMinFileAge,
                 Directories = Existing(directories),
                 // What a build installed into Maven's repository on this machine cannot be downloaded again.
-                KeptFolders = root => MavenLocalArtifacts.IsRepository(root, mavenRepository)
-                    ? MavenLocalArtifacts.FindKeptFolders(root)
-                    : [],
+                // Gradle's distributions go whole or not at all, and not while a daemon may be using one.
+                KeptFolders = root =>
+                    MavenLocalArtifacts.IsRepository(root, mavenRepository) ? MavenLocalArtifacts.FindKeptFolders(root)
+                    : GradleDistributions.IsDistributionsRoot(root, gradleDistributions)
+                        ? GradleDistributions.FindKeptFolders(
+                            root, Path.Combine(profile, ".gradle"), GradleDistributionMinAge, DateTime.UtcNow)
+                        : [],
                 CleanCommands = commands.Where(c => Directory.Exists(c.Key))
                     .ToDictionary(c => c.Key, c => c.Value, StringComparer.OrdinalIgnoreCase),
                 DirectoryMinFileAge = new Dictionary<string, TimeSpan>(StringComparer.OrdinalIgnoreCase)
