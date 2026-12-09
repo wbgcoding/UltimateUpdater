@@ -695,8 +695,16 @@ public partial class WindowLayoutTests
             var autoScanCard = FindByName<Border>(content!, "AutoScanCard");
             Assert.NotNull(autoScanCard);
             AssertRightEdgesAlign(autoScanCard!,
-                FindByName<FrameworkElement>(autoScanCard!, "ScanOnStartToggle"),
-                FindByName<FrameworkElement>(autoScanCard!, "ScanMeteredToggle"));
+                FindByName<FrameworkElement>(autoScanCard!, "ScanOnStartToggle"));
+
+            var backgroundCard = FindByName<Border>(content!, "AutomationBackgroundCard");
+            Assert.NotNull(backgroundCard);
+            AssertRightEdgesAlign(backgroundCard!,
+                FindByName<FrameworkElement>(backgroundCard!, "BackgroundTasksToggle"),
+                FindByName<FrameworkElement>(backgroundCard!, "OnlyOnAcToggle"),
+                FindByName<FrameworkElement>(backgroundCard!, "MeteredToggle"),
+                FindByName<FrameworkElement>(backgroundCard!, "QuietWhileBusyToggle"),
+                FindByName<FrameworkElement>(backgroundCard!, "StartupDelayCombo"));
 
             var installCard = FindByName<Border>(content!, "InstallCard");
             Assert.NotNull(installCard);

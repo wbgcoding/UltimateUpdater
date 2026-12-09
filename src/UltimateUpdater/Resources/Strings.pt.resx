@@ -3881,14 +3881,8 @@ Continuar com direitos de administrador?</value>
   <data name="AutoCleanupRemove" xml:space="preserve">
     <value>Remover plano</value>
   </data>
-  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
-    <value>Remover este plano de limpeza? O próprio perfil é mantido.</value>
-  </data>
   <data name="AutoUpdateScopeAll" xml:space="preserve">
     <value>Todas as atualizações</value>
-  </data>
-  <data name="AutoUpdateScopeListed" xml:space="preserve">
-    <value>Apenas os programas da minha lista</value>
   </data>
   <data name="AutoUpdateSourcesAll" xml:space="preserve">
     <value>Todas as fontes</value>
@@ -3896,23 +3890,8 @@ Continuar com direitos de administrador?</value>
   <data name="AutoUpdateSourcesCount" xml:space="preserve">
     <value>{0} fontes</value>
   </data>
-  <data name="AutomationDelayNone" xml:space="preserve">
-    <value>Sem atraso</value>
-  </data>
-  <data name="AutomationDelayMinutes" xml:space="preserve">
-    <value>{0} min</value>
-  </data>
   <data name="AutomationModeAsk" xml:space="preserve">
     <value>Perguntar primeiro</value>
-  </data>
-  <data name="AutomationModeAutomatic" xml:space="preserve">
-    <value>Automaticamente</value>
-  </data>
-  <data name="CustomTaskMissing" xml:space="preserve">
-    <value>A tarefa já não existe</value>
-  </data>
-  <data name="StartupGuardCount" xml:space="preserve">
-    <value>Desativado de novo {0} vezes</value>
   </data>
   <data name="ScheduleKindOff" xml:space="preserve">
     <value>Desativado</value>
@@ -3982,5 +3961,197 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="ScheduleTimeTooltip" xml:space="preserve">
     <value>Por exemplo 08:30</value>
+  </data>
+  <data name="SettingsAutomationGroup" xml:space="preserve">
+    <value>Automatização</value>
+  </data>
+  <data name="AutomationBackgroundTitle" xml:space="preserve">
+    <value>Trabalhar em segundo plano</value>
+  </data>
+  <data name="AutomationBackgroundDesc" xml:space="preserve">
+    <value>As execuções agendadas funcionam com a app fechada.</value>
+  </data>
+  <data name="AutomationBackgroundTip" xml:space="preserve">
+    <value>As execuções agendadas também acontecem com a app fechada. Um pequeno serviço do Windows ou o Agendador de Tarefas do Windows inicia-as.</value>
+  </data>
+  <data name="AutomationBackgroundOffHint" xml:space="preserve">
+    <value>Desativado: as execuções agendadas só acontecem enquanto a app está aberta ou na bandeja.</value>
+  </data>
+  <data name="AutomationBackgroundFailed" xml:space="preserve">
+    <value>O Windows não aceitou a tarefa em segundo plano. As execuções agendadas só acontecem enquanto a app está aberta.</value>
+  </data>
+  <data name="AutomationBackgroundPortableHint" xml:space="preserve">
+    <value>Cópia portátil: desative isto antes de apagar esta pasta, ou o Windows continua a tentar iniciá-la.</value>
+  </data>
+  <data name="AutomationServiceTitle" xml:space="preserve">
+    <value>Usar o serviço em segundo plano</value>
+  </data>
+  <data name="AutomationServiceDesc" xml:space="preserve">
+    <value>As execuções podem usar direitos de administrador sem perguntar.</value>
+  </data>
+  <data name="AutomationServiceTip" xml:space="preserve">
+    <value>Permite que as execuções totalmente automáticas incluam passos que precisam de direitos de administrador, sem perguntar de cada vez. Desativado: o Agendador de Tarefas do Windows inicia as execuções e esses passos esperam por si.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
+    <value>Apenas ligado à corrente</value>
+  </data>
+  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
+    <value>Com bateria, as execuções esperam pelo carregador.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTip" xml:space="preserve">
+    <value>Com bateria, as pesquisas, atualizações e limpezas agendadas esperam até o carregador ser ligado.</value>
+  </data>
+  <data name="AutomationQuietTitle" xml:space="preserve">
+    <value>Esperar durante jogos e apresentações</value>
+  </data>
+  <data name="AutomationQuietDesc" xml:space="preserve">
+    <value>As execuções esperam enquanto está ocupado.</value>
+  </data>
+  <data name="AutomationQuietTip" xml:space="preserve">
+    <value>Enquanto uma app em ecrã inteiro, uma apresentação ou Não incomodar estiver ativo, as execuções agendadas e as mensagens esperam até terminar.</value>
+  </data>
+  <data name="AutomationStartDelayTitle" xml:space="preserve">
+    <value>Esperar após iniciar sessão</value>
+  </data>
+  <data name="AutomationStartDelayDesc" xml:space="preserve">
+    <value>Dá tempo ao Windows para estabilizar.</value>
+  </data>
+  <data name="AutomationStartDelayTip" xml:space="preserve">
+    <value>As pesquisas e execuções ao iniciar sessão começam este tempo mais tarde, para o Windows estabilizar primeiro.</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>Não esperar</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} minutos</value>
+  </data>
+  <data name="AutomationScanTitle" xml:space="preserve">
+    <value>Procurar atualizações</value>
+  </data>
+  <data name="AutomationScanDesc" xml:space="preserve">
+    <value>Verifica todas as fontes. Não instala nada.</value>
+  </data>
+  <data name="AutomationScanTip" xml:space="preserve">
+    <value>Verifica todas as fontes e avisa o que há de novo. Não instala nada.</value>
+  </data>
+  <data name="AutomationScanNotRunningHint" xml:space="preserve">
+    <value>A app não corre em segundo plano, por isso isto só acontece enquanto está aberta.</value>
+  </data>
+  <data name="AutomationModeTitle" xml:space="preserve">
+    <value>Quando chegar a hora</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Totalmente automático</value>
+  </data>
+  <data name="AutoUpdateTitle" xml:space="preserve">
+    <value>Instalar atualizações automaticamente</value>
+  </data>
+  <data name="AutoUpdateDesc" xml:space="preserve">
+    <value>Instala as atualizações que correspondem aos filtros.</value>
+  </data>
+  <data name="AutoUpdateTip" xml:space="preserve">
+    <value>Pesquisa segundo este agendamento e instala as atualizações que correspondem aos filtros abaixo. As ignoradas e adiadas ficam de fora.</value>
+  </data>
+  <data name="AutoUpdateWhichTitle" xml:space="preserve">
+    <value>Que atualizações</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Apenas os programas da minha lista</value>
+  </data>
+  <data name="AutoUpdateListTitle" xml:space="preserve">
+    <value>A minha lista</value>
+  </data>
+  <data name="AutoUpdateListEmpty" xml:space="preserve">
+    <value>Ainda não há programas. Na janela principal, clique com o botão direito numa linha e escolha Atualizar automaticamente.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
+    <value>Ignorar programas em execução</value>
+  </data>
+  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
+    <value>Um programa em execução nunca é fechado.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
+    <value>No modo totalmente automático, um programa em execução é sempre ignorado, nunca fechado.</value>
+  </data>
+  <data name="AutoUpdateOnlyCriticalTitle" xml:space="preserve">
+    <value>Apenas atualizações críticas</value>
+  </data>
+  <data name="AutoUpdateSourcesTitle" xml:space="preserve">
+    <value>Fontes</value>
+  </data>
+  <data name="AutoUpdateExcludedTitle" xml:space="preserve">
+    <value>Nunca automaticamente</value>
+  </data>
+  <data name="AutoUpdateExcludedEmpty" xml:space="preserve">
+    <value>Nada excluído.</value>
+  </data>
+  <data name="AutoUpdateExcludedRelease" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="AutoUpdateAdminNote" xml:space="preserve">
+    <value>As atualizações que precisam de direitos de administrador são instaladas através do serviço em segundo plano. Sem ele são ignoradas, e uma mensagem permite dar os direitos com um clique.</value>
+  </data>
+  <data name="AutoCleanupTitle" xml:space="preserve">
+    <value>Limpar automaticamente</value>
+  </data>
+  <data name="AutoCleanupDesc" xml:space="preserve">
+    <value>Cada plano executa um perfil segundo o seu agendamento.</value>
+  </data>
+  <data name="AutoCleanupTip" xml:space="preserve">
+    <value>Cada plano executa um dos seus perfis de limpeza com o seu próprio agendamento.</value>
+  </data>
+  <data name="AutoCleanupNeverNote" xml:space="preserve">
+    <value>Os planos automáticos nunca tocam em linhas vermelhas nem em linhas onde escolhe entradas individuais. A janela de limpeza assinala estas linhas.</value>
+  </data>
+  <data name="AutoCleanupAdd" xml:space="preserve">
+    <value>Adicionar plano</value>
+  </data>
+  <data name="AutoCleanupProfile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Remover este plano de limpeza?</value>
+  </data>
+  <data name="AutoCleanupEmpty" xml:space="preserve">
+    <value>Ainda não há planos.</value>
+  </data>
+  <data name="AutoCleanupProfileMissing" xml:space="preserve">
+    <value>Este perfil já não existe. Escolha outro.</value>
+  </data>
+  <data name="AutoCleanupEditProfile" xml:space="preserve">
+    <value>Editar perfil</value>
+  </data>
+  <data name="CustomTaskTimersTitle" xml:space="preserve">
+    <value>Tarefas de limpeza próprias</value>
+  </data>
+  <data name="CustomTaskTimersDesc" xml:space="preserve">
+    <value>Dá a uma tarefa o seu próprio agendamento.</value>
+  </data>
+  <data name="CustomTaskTimersTip" xml:space="preserve">
+    <value>Dê a uma tarefa o seu próprio agendamento, por exemplo para arquivar uma pasta todas as semanas.</value>
+  </data>
+  <data name="CustomTaskTimersEmpty" xml:space="preserve">
+    <value>Ainda não tem tarefas próprias. Crie-as na janela de limpeza.</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Tarefa eliminada</value>
+  </data>
+  <data name="StartupGuardTitle" xml:space="preserve">
+    <value>Sempre desativados no arranque</value>
+  </data>
+  <data name="StartupGuardDesc" xml:space="preserve">
+    <value>O arranque automático fica desligado, mesmo após atualizações.</value>
+  </data>
+  <data name="StartupGuardTip" xml:space="preserve">
+    <value>Nestes programas o arranque automático fica desligado, mesmo que uma atualização o volte a ligar.</value>
+  </data>
+  <data name="StartupGuardEmpty" xml:space="preserve">
+    <value>Nenhum programa. Escolha-os na janela de arranque com Manter sempre desligado.</value>
+  </data>
+  <data name="StartupGuardRelease" xml:space="preserve">
+    <value>Libertar</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>Desligado novamente {0} vezes</value>
   </data>
 </root>

@@ -46,6 +46,7 @@
                  PreviewMouseLeftButtonUp="OnNavClicked"
                  PreviewKeyDown="OnNavKeyDown">
             <ListBoxItem Tag="ScanHeader" Content="{Binding Loc[SettingsScanGroup]}"/>
+            <ListBoxItem Tag="AutomationHeader" Content="{Binding Loc[SettingsAutomationGroup]}"/>
             <ListBoxItem Tag="InstallHeader" Content="{Binding Loc[SettingsInstallGroup]}"/>
             <ListBoxItem Tag="CleanupHeader" Content="{Binding Loc[SettingsRegistryBackupGroup]}"/>
             <ListBoxItem Tag="DataHeader" Content="{Binding Loc[SettingsDataGroup]}"/>
@@ -63,6 +64,8 @@
             <StackPanel Margin="20,0,28,20">
 
                 <local:ScanSection/>
+
+                <local:AutomationSection/>
 
                 <local:InstallSection/>
 

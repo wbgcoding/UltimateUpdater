@@ -3881,14 +3881,8 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AutoCleanupRemove" xml:space="preserve">
     <value>プランを削除</value>
   </data>
-  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
-    <value>このクリーンアッププランを削除しますか？プロファイル自体は残ります。</value>
-  </data>
   <data name="AutoUpdateScopeAll" xml:space="preserve">
     <value>すべての更新</value>
-  </data>
-  <data name="AutoUpdateScopeListed" xml:space="preserve">
-    <value>リストにあるプログラムのみ</value>
   </data>
   <data name="AutoUpdateSourcesAll" xml:space="preserve">
     <value>すべてのソース</value>
@@ -3896,23 +3890,8 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AutoUpdateSourcesCount" xml:space="preserve">
     <value>{0} 個のソース</value>
   </data>
-  <data name="AutomationDelayNone" xml:space="preserve">
-    <value>遅延なし</value>
-  </data>
-  <data name="AutomationDelayMinutes" xml:space="preserve">
-    <value>{0} 分</value>
-  </data>
   <data name="AutomationModeAsk" xml:space="preserve">
     <value>先に確認する</value>
-  </data>
-  <data name="AutomationModeAutomatic" xml:space="preserve">
-    <value>自動</value>
-  </data>
-  <data name="CustomTaskMissing" xml:space="preserve">
-    <value>タスクは存在しません</value>
-  </data>
-  <data name="StartupGuardCount" xml:space="preserve">
-    <value>{0} 回オフに戻しました</value>
   </data>
   <data name="ScheduleKindOff" xml:space="preserve">
     <value>オフ</value>
@@ -3982,5 +3961,197 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="ScheduleTimeTooltip" xml:space="preserve">
     <value>例: 08:30</value>
+  </data>
+  <data name="SettingsAutomationGroup" xml:space="preserve">
+    <value>自動化</value>
+  </data>
+  <data name="AutomationBackgroundTitle" xml:space="preserve">
+    <value>バックグラウンドで実行</value>
+  </data>
+  <data name="AutomationBackgroundDesc" xml:space="preserve">
+    <value>アプリを閉じていても予定の実行が動きます。</value>
+  </data>
+  <data name="AutomationBackgroundTip" xml:space="preserve">
+    <value>アプリを閉じていても、予定された実行が行われます。小さな Windows サービスまたは Windows のタスク スケジューラが開始します。</value>
+  </data>
+  <data name="AutomationBackgroundOffHint" xml:space="preserve">
+    <value>オフ: 予定の実行は、アプリを開いている間かトレイにある間だけ行われます。</value>
+  </data>
+  <data name="AutomationBackgroundFailed" xml:space="preserve">
+    <value>Windows がバックグラウンドのタスクを受け付けませんでした。予定の実行は、アプリを開いている間だけ行われます。</value>
+  </data>
+  <data name="AutomationBackgroundPortableHint" xml:space="preserve">
+    <value>ポータブル版: このフォルダーを削除する前にオフにしてください。そうしないと Windows が起動を試み続けます。</value>
+  </data>
+  <data name="AutomationServiceTitle" xml:space="preserve">
+    <value>バックグラウンド サービスを使う</value>
+  </data>
+  <data name="AutomationServiceDesc" xml:space="preserve">
+    <value>確認なしで管理者権限を使えます。</value>
+  </data>
+  <data name="AutomationServiceTip" xml:space="preserve">
+    <value>完全自動の実行に、管理者権限が必要な手順を毎回確認なしで含められます。オフ: Windows のタスク スケジューラが実行を開始し、それらの手順はあなたの操作を待ちます。</value>
+  </data>
+  <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
+    <value>電源接続時のみ</value>
+  </data>
+  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
+    <value>バッテリー駆動中は充電器の接続を待ちます。</value>
+  </data>
+  <data name="AutomationOnlyOnAcTip" xml:space="preserve">
+    <value>バッテリー駆動中は、予定された検索、更新、クリーンアップは充電器が接続されるまで待ちます。</value>
+  </data>
+  <data name="AutomationQuietTitle" xml:space="preserve">
+    <value>ゲームやプレゼン中は待つ</value>
+  </data>
+  <data name="AutomationQuietDesc" xml:space="preserve">
+    <value>作業中は予定の実行が待ちます。</value>
+  </data>
+  <data name="AutomationQuietTip" xml:space="preserve">
+    <value>全画面アプリ、プレゼンテーション、または応答不可がアクティブな間は、予定の実行と通知は終わるまで待ちます。</value>
+  </data>
+  <data name="AutomationStartDelayTitle" xml:space="preserve">
+    <value>サインイン後に待つ</value>
+  </data>
+  <data name="AutomationStartDelayDesc" xml:space="preserve">
+    <value>先に Windows が落ち着くのを待ちます。</value>
+  </data>
+  <data name="AutomationStartDelayTip" xml:space="preserve">
+    <value>サインイン時の検索と実行はこの時間だけ遅れて始まり、先に Windows が落ち着きます。</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>待たない</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} 分</value>
+  </data>
+  <data name="AutomationScanTitle" xml:space="preserve">
+    <value>更新プログラムを検索</value>
+  </data>
+  <data name="AutomationScanDesc" xml:space="preserve">
+    <value>すべてのソースを確認します。何もインストールしません。</value>
+  </data>
+  <data name="AutomationScanTip" xml:space="preserve">
+    <value>すべてのソースを確認して、新しいものをお知らせします。何もインストールしません。</value>
+  </data>
+  <data name="AutomationScanNotRunningHint" xml:space="preserve">
+    <value>アプリはバックグラウンドで動作しないため、これはアプリを開いている間だけ行われます。</value>
+  </data>
+  <data name="AutomationModeTitle" xml:space="preserve">
+    <value>時間になったら</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>完全自動</value>
+  </data>
+  <data name="AutoUpdateTitle" xml:space="preserve">
+    <value>更新プログラムを自動でインストール</value>
+  </data>
+  <data name="AutoUpdateDesc" xml:space="preserve">
+    <value>フィルターに合う更新プログラムをインストールします。</value>
+  </data>
+  <data name="AutoUpdateTip" xml:space="preserve">
+    <value>このスケジュールで検索し、下のフィルターに合う更新プログラムをインストールします。無視した更新と延期した更新は対象外です。</value>
+  </data>
+  <data name="AutoUpdateWhichTitle" xml:space="preserve">
+    <value>対象の更新</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>リストのプログラムのみ</value>
+  </data>
+  <data name="AutoUpdateListTitle" xml:space="preserve">
+    <value>マイリスト</value>
+  </data>
+  <data name="AutoUpdateListEmpty" xml:space="preserve">
+    <value>まだプログラムはありません。メイン ウィンドウで行を右クリックし、自動的に更新を選びます。</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
+    <value>実行中のプログラムをスキップ</value>
+  </data>
+  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
+    <value>実行中のプログラムは閉じられません。</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
+    <value>完全自動モードでは、実行中のプログラムは常にスキップされ、閉じられることはありません。</value>
+  </data>
+  <data name="AutoUpdateOnlyCriticalTitle" xml:space="preserve">
+    <value>重要な更新のみ</value>
+  </data>
+  <data name="AutoUpdateSourcesTitle" xml:space="preserve">
+    <value>ソース</value>
+  </data>
+  <data name="AutoUpdateExcludedTitle" xml:space="preserve">
+    <value>自動では更新しない</value>
+  </data>
+  <data name="AutoUpdateExcludedEmpty" xml:space="preserve">
+    <value>除外はありません。</value>
+  </data>
+  <data name="AutoUpdateExcludedRelease" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="AutoUpdateAdminNote" xml:space="preserve">
+    <value>管理者権限が必要な更新は、バックグラウンド サービスを通じてインストールされます。サービスがない場合はスキップされ、通知からワンクリックで管理者権限を与えられます。</value>
+  </data>
+  <data name="AutoCleanupTitle" xml:space="preserve">
+    <value>自動でクリーンアップ</value>
+  </data>
+  <data name="AutoCleanupDesc" xml:space="preserve">
+    <value>各プランがスケジュールに従ってプロファイルを実行します。</value>
+  </data>
+  <data name="AutoCleanupTip" xml:space="preserve">
+    <value>各プランが、クリーンアップ プロファイルの 1 つを独自のスケジュールで実行します。</value>
+  </data>
+  <data name="AutoCleanupNeverNote" xml:space="preserve">
+    <value>自動プランは、赤い行や、個別の項目を選ぶ行には決して手を付けません。クリーンアップ ウィンドウにはこれらの行に印が付きます。</value>
+  </data>
+  <data name="AutoCleanupAdd" xml:space="preserve">
+    <value>プランを追加</value>
+  </data>
+  <data name="AutoCleanupProfile" xml:space="preserve">
+    <value>プロファイル</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>このクリーンアップ プランを削除しますか?</value>
+  </data>
+  <data name="AutoCleanupEmpty" xml:space="preserve">
+    <value>まだプランはありません。</value>
+  </data>
+  <data name="AutoCleanupProfileMissing" xml:space="preserve">
+    <value>このプロファイルはもう存在しません。別のものを選んでください。</value>
+  </data>
+  <data name="AutoCleanupEditProfile" xml:space="preserve">
+    <value>プロファイルを編集</value>
+  </data>
+  <data name="CustomTaskTimersTitle" xml:space="preserve">
+    <value>独自のクリーンアップ タスク</value>
+  </data>
+  <data name="CustomTaskTimersDesc" xml:space="preserve">
+    <value>タスクに独自のスケジュールを設定します。</value>
+  </data>
+  <data name="CustomTaskTimersTip" xml:space="preserve">
+    <value>タスクに独自のスケジュールを設定できます。たとえば、毎週フォルダーをアーカイブできます。</value>
+  </data>
+  <data name="CustomTaskTimersEmpty" xml:space="preserve">
+    <value>独自のタスクはまだありません。クリーンアップ ウィンドウで作成してください。</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>タスクは削除されました</value>
+  </data>
+  <data name="StartupGuardTitle" xml:space="preserve">
+    <value>起動時は常にオフ</value>
+  </data>
+  <data name="StartupGuardDesc" xml:space="preserve">
+    <value>更新後も自動起動はオフのままです。</value>
+  </data>
+  <data name="StartupGuardTip" xml:space="preserve">
+    <value>これらのプログラムは、更新で自動起動が再びオンになっても、オフのままに保たれます。</value>
+  </data>
+  <data name="StartupGuardEmpty" xml:space="preserve">
+    <value>プログラムはありません。スタートアップ ウィンドウで「常にオフにする」を選んで追加します。</value>
+  </data>
+  <data name="StartupGuardRelease" xml:space="preserve">
+    <value>解除</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>{0} 回オフに戻しました</value>
   </data>
 </root>

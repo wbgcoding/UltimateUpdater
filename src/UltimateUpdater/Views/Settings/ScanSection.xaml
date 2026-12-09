@@ -14,8 +14,8 @@
         <!-- Scan -->
         <TextBlock x:Name="ScanHeader" Text="{Binding Loc[SettingsScanGroup]}" Style="{StaticResource SectionHeader}" Margin="2,4,0,6"/>
 
-        <!-- One card for everything that decides when a scan runs by itself: a scan
-             at every start, and whether mobile data pauses the automatic ones. -->
+        <!-- The scan at every start. The schedule and the metered-connection switch live in
+             the Automation section. -->
         <Border x:Name="AutoScanCard" Style="{StaticResource Card}">
             <StackPanel>
                 <TextBlock Style="{StaticResource CardTitle}" FontWeight="SemiBold" Margin="0,0,0,10"
@@ -35,22 +35,6 @@
                     <ui:ToggleSwitch x:Name="ScanOnStartToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding ScanOnStart}"
                                      AutomationProperties.Name="{Binding Loc[SettingsScanOnStart]}"/>
-                </Grid>
-
-                <Border Style="{StaticResource CardSeparator}"/>
-
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <ui:SymbolIcon Grid.Column="0" Symbol="DataUsage24" Style="{StaticResource CardIcon}"/>
-                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
-                               Text="{Binding Loc[SettingsMeteredTitle]}"/>
-                    <ui:ToggleSwitch x:Name="ScanMeteredToggle" Grid.Column="2" VerticalAlignment="Center"
-                                     IsChecked="{Binding RespectMetered}"
-                                     AutomationProperties.Name="{Binding Loc[SettingsMeteredTitle]}"/>
                 </Grid>
             </StackPanel>
         </Border>

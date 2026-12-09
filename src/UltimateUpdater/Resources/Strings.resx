@@ -3881,14 +3881,8 @@ Continue with admin rights?</value>
   <data name="AutoCleanupRemove" xml:space="preserve">
     <value>Remove plan</value>
   </data>
-  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
-    <value>Remove this cleanup plan? The profile itself stays.</value>
-  </data>
   <data name="AutoUpdateScopeAll" xml:space="preserve">
     <value>All updates</value>
-  </data>
-  <data name="AutoUpdateScopeListed" xml:space="preserve">
-    <value>Only programs on my list</value>
   </data>
   <data name="AutoUpdateSourcesAll" xml:space="preserve">
     <value>All sources</value>
@@ -3896,23 +3890,8 @@ Continue with admin rights?</value>
   <data name="AutoUpdateSourcesCount" xml:space="preserve">
     <value>{0} sources</value>
   </data>
-  <data name="AutomationDelayNone" xml:space="preserve">
-    <value>No delay</value>
-  </data>
-  <data name="AutomationDelayMinutes" xml:space="preserve">
-    <value>{0} min</value>
-  </data>
   <data name="AutomationModeAsk" xml:space="preserve">
     <value>Ask me first</value>
-  </data>
-  <data name="AutomationModeAutomatic" xml:space="preserve">
-    <value>Automatically</value>
-  </data>
-  <data name="CustomTaskMissing" xml:space="preserve">
-    <value>Task no longer exists</value>
-  </data>
-  <data name="StartupGuardCount" xml:space="preserve">
-    <value>Switched off again {0} times</value>
   </data>
   <data name="ScheduleKindOff" xml:space="preserve">
     <value>Off</value>
@@ -3982,5 +3961,197 @@ Continue with admin rights?</value>
   </data>
   <data name="ScheduleTimeTooltip" xml:space="preserve">
     <value>For example 08:30</value>
+  </data>
+  <data name="SettingsAutomationGroup" xml:space="preserve">
+    <value>Automation</value>
+  </data>
+  <data name="AutomationBackgroundTitle" xml:space="preserve">
+    <value>Run in the background</value>
+  </data>
+  <data name="AutomationBackgroundDesc" xml:space="preserve">
+    <value>Scheduled runs also work with the app closed.</value>
+  </data>
+  <data name="AutomationBackgroundTip" xml:space="preserve">
+    <value>Scheduled runs also happen when the app is closed. A small Windows service or the Windows Task Scheduler starts them.</value>
+  </data>
+  <data name="AutomationBackgroundOffHint" xml:space="preserve">
+    <value>Off: scheduled runs only happen while the app is open or in the tray.</value>
+  </data>
+  <data name="AutomationBackgroundFailed" xml:space="preserve">
+    <value>Windows did not accept the background task. Scheduled runs only happen while the app is open.</value>
+  </data>
+  <data name="AutomationBackgroundPortableHint" xml:space="preserve">
+    <value>Portable copy: turn this off before you delete this folder, or Windows keeps trying to start it.</value>
+  </data>
+  <data name="AutomationServiceTitle" xml:space="preserve">
+    <value>Use the background service</value>
+  </data>
+  <data name="AutomationServiceDesc" xml:space="preserve">
+    <value>Runs may use admin rights without asking.</value>
+  </data>
+  <data name="AutomationServiceTip" xml:space="preserve">
+    <value>Lets fully automatic runs include steps that need admin rights, without asking each time. Off: the Windows Task Scheduler starts the runs and those steps wait for you.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
+    <value>Only when plugged in</value>
+  </data>
+  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
+    <value>On battery, scheduled runs wait for the charger.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTip" xml:space="preserve">
+    <value>On battery, scheduled scans, updates and cleanups wait until the charger is connected.</value>
+  </data>
+  <data name="AutomationQuietTitle" xml:space="preserve">
+    <value>Wait during games and presentations</value>
+  </data>
+  <data name="AutomationQuietDesc" xml:space="preserve">
+    <value>Scheduled runs wait while you are busy.</value>
+  </data>
+  <data name="AutomationQuietTip" xml:space="preserve">
+    <value>While a full screen app, a presentation or Do not disturb is active, scheduled runs and messages wait until it ends.</value>
+  </data>
+  <data name="AutomationStartDelayTitle" xml:space="preserve">
+    <value>Wait after sign-in</value>
+  </data>
+  <data name="AutomationStartDelayDesc" xml:space="preserve">
+    <value>Gives Windows time to settle first.</value>
+  </data>
+  <data name="AutomationStartDelayTip" xml:space="preserve">
+    <value>Scans and runs at sign-in start this much later, so Windows can settle first.</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>Don't wait</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} minutes</value>
+  </data>
+  <data name="AutomationScanTitle" xml:space="preserve">
+    <value>Scan for updates</value>
+  </data>
+  <data name="AutomationScanDesc" xml:space="preserve">
+    <value>Checks all sources. Installs nothing.</value>
+  </data>
+  <data name="AutomationScanTip" xml:space="preserve">
+    <value>Checks all sources and tells you what is new. Installs nothing.</value>
+  </data>
+  <data name="AutomationScanNotRunningHint" xml:space="preserve">
+    <value>The app does not run in the background, so this only happens while it is open.</value>
+  </data>
+  <data name="AutomationModeTitle" xml:space="preserve">
+    <value>When it is time</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Fully automatic</value>
+  </data>
+  <data name="AutoUpdateTitle" xml:space="preserve">
+    <value>Install updates automatically</value>
+  </data>
+  <data name="AutoUpdateDesc" xml:space="preserve">
+    <value>Installs the updates that match your filters.</value>
+  </data>
+  <data name="AutoUpdateTip" xml:space="preserve">
+    <value>Scans on this schedule and installs the updates that match the filters below. Ignored and postponed updates are left out.</value>
+  </data>
+  <data name="AutoUpdateWhichTitle" xml:space="preserve">
+    <value>Which updates</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Only the programs on my list</value>
+  </data>
+  <data name="AutoUpdateListTitle" xml:space="preserve">
+    <value>My list</value>
+  </data>
+  <data name="AutoUpdateListEmpty" xml:space="preserve">
+    <value>No programs yet. In the main window, right-click a row and choose Update automatically.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
+    <value>Skip programs that are running</value>
+  </data>
+  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
+    <value>A running program is never closed.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
+    <value>In fully automatic mode a running program is always skipped, never closed.</value>
+  </data>
+  <data name="AutoUpdateOnlyCriticalTitle" xml:space="preserve">
+    <value>Only critical updates</value>
+  </data>
+  <data name="AutoUpdateSourcesTitle" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="AutoUpdateExcludedTitle" xml:space="preserve">
+    <value>Never automatically</value>
+  </data>
+  <data name="AutoUpdateExcludedEmpty" xml:space="preserve">
+    <value>Nothing excluded.</value>
+  </data>
+  <data name="AutoUpdateExcludedRelease" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="AutoUpdateAdminNote" xml:space="preserve">
+    <value>Updates that need admin rights install through the background service. Without it they are skipped, and a message lets you give admin rights with one click.</value>
+  </data>
+  <data name="AutoCleanupTitle" xml:space="preserve">
+    <value>Clean up automatically</value>
+  </data>
+  <data name="AutoCleanupDesc" xml:space="preserve">
+    <value>Each plan runs one profile on its schedule.</value>
+  </data>
+  <data name="AutoCleanupTip" xml:space="preserve">
+    <value>Each plan runs one of your cleanup profiles on its own schedule.</value>
+  </data>
+  <data name="AutoCleanupNeverNote" xml:space="preserve">
+    <value>Automatic plans never touch red rows or rows where you pick single entries. The Cleanup window marks these rows.</value>
+  </data>
+  <data name="AutoCleanupAdd" xml:space="preserve">
+    <value>Add plan</value>
+  </data>
+  <data name="AutoCleanupProfile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Remove this cleanup plan?</value>
+  </data>
+  <data name="AutoCleanupEmpty" xml:space="preserve">
+    <value>No plans yet.</value>
+  </data>
+  <data name="AutoCleanupProfileMissing" xml:space="preserve">
+    <value>This profile no longer exists. Pick another one.</value>
+  </data>
+  <data name="AutoCleanupEditProfile" xml:space="preserve">
+    <value>Edit profile</value>
+  </data>
+  <data name="CustomTaskTimersTitle" xml:space="preserve">
+    <value>Own cleanup tasks</value>
+  </data>
+  <data name="CustomTaskTimersDesc" xml:space="preserve">
+    <value>Gives a task its own schedule.</value>
+  </data>
+  <data name="CustomTaskTimersTip" xml:space="preserve">
+    <value>Give a task its own schedule, for example to archive a folder every week.</value>
+  </data>
+  <data name="CustomTaskTimersEmpty" xml:space="preserve">
+    <value>You have no own tasks yet. Create them in the Cleanup window.</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Task deleted</value>
+  </data>
+  <data name="StartupGuardTitle" xml:space="preserve">
+    <value>Kept off at startup</value>
+  </data>
+  <data name="StartupGuardDesc" xml:space="preserve">
+    <value>Autostart stays off, even after updates.</value>
+  </data>
+  <data name="StartupGuardTip" xml:space="preserve">
+    <value>These programs keep their autostart switched off, even when an update turns it back on.</value>
+  </data>
+  <data name="StartupGuardEmpty" xml:space="preserve">
+    <value>No programs. Choose them in the Startup window with Always keep off.</value>
+  </data>
+  <data name="StartupGuardRelease" xml:space="preserve">
+    <value>Release</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>Switched off again {0} times</value>
   </data>
 </root>

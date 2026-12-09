@@ -3881,14 +3881,8 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AutoCleanupRemove" xml:space="preserve">
     <value>Planı kaldır</value>
   </data>
-  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
-    <value>Bu temizlik planı kaldırılsın mı? Profilin kendisi kalır.</value>
-  </data>
   <data name="AutoUpdateScopeAll" xml:space="preserve">
     <value>Tüm güncellemeler</value>
-  </data>
-  <data name="AutoUpdateScopeListed" xml:space="preserve">
-    <value>Yalnızca listemdeki programlar</value>
   </data>
   <data name="AutoUpdateSourcesAll" xml:space="preserve">
     <value>Tüm kaynaklar</value>
@@ -3896,23 +3890,8 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AutoUpdateSourcesCount" xml:space="preserve">
     <value>{0} kaynak</value>
   </data>
-  <data name="AutomationDelayNone" xml:space="preserve">
-    <value>Gecikme yok</value>
-  </data>
-  <data name="AutomationDelayMinutes" xml:space="preserve">
-    <value>{0} dk</value>
-  </data>
   <data name="AutomationModeAsk" xml:space="preserve">
     <value>Önce bana sor</value>
-  </data>
-  <data name="AutomationModeAutomatic" xml:space="preserve">
-    <value>Otomatik</value>
-  </data>
-  <data name="CustomTaskMissing" xml:space="preserve">
-    <value>Görev artık yok</value>
-  </data>
-  <data name="StartupGuardCount" xml:space="preserve">
-    <value>{0} kez yeniden kapatıldı</value>
   </data>
   <data name="ScheduleKindOff" xml:space="preserve">
     <value>Kapalı</value>
@@ -3982,5 +3961,197 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="ScheduleTimeTooltip" xml:space="preserve">
     <value>Örneğin 08:30</value>
+  </data>
+  <data name="SettingsAutomationGroup" xml:space="preserve">
+    <value>Otomasyon</value>
+  </data>
+  <data name="AutomationBackgroundTitle" xml:space="preserve">
+    <value>Arka planda çalış</value>
+  </data>
+  <data name="AutomationBackgroundDesc" xml:space="preserve">
+    <value>Zamanlanmış çalışmalar uygulama kapalıyken de işler.</value>
+  </data>
+  <data name="AutomationBackgroundTip" xml:space="preserve">
+    <value>Zamanlanmış çalışmalar uygulama kapalıyken de yapılır. Bunları küçük bir Windows hizmeti veya Windows Görev Zamanlayıcı başlatır.</value>
+  </data>
+  <data name="AutomationBackgroundOffHint" xml:space="preserve">
+    <value>Kapalı: zamanlanmış çalışmalar yalnızca uygulama açıkken veya tepsideyken yapılır.</value>
+  </data>
+  <data name="AutomationBackgroundFailed" xml:space="preserve">
+    <value>Windows arka plan görevini kabul etmedi. Zamanlanmış çalışmalar yalnızca uygulama açıkken yapılır.</value>
+  </data>
+  <data name="AutomationBackgroundPortableHint" xml:space="preserve">
+    <value>Taşınabilir kopya: Bu klasörü silmeden önce bunu kapat, yoksa Windows onu başlatmayı denemeye devam eder.</value>
+  </data>
+  <data name="AutomationServiceTitle" xml:space="preserve">
+    <value>Arka plan hizmetini kullan</value>
+  </data>
+  <data name="AutomationServiceDesc" xml:space="preserve">
+    <value>Çalışmalar sormadan yönetici haklarını kullanabilir.</value>
+  </data>
+  <data name="AutomationServiceTip" xml:space="preserve">
+    <value>Tam otomatik çalışmaların yönetici hakları gerektiren adımları her seferinde sormadan içermesini sağlar. Kapalı: Çalışmaları Windows Görev Zamanlayıcı başlatır ve bu adımlar senin onayını bekler.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
+    <value>Yalnızca prize takılıyken</value>
+  </data>
+  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
+    <value>Pildeyken çalışmalar şarj cihazını bekler.</value>
+  </data>
+  <data name="AutomationOnlyOnAcTip" xml:space="preserve">
+    <value>Pildeyken zamanlanmış aramalar, güncellemeler ve temizlikler şarj cihazı takılana kadar bekler.</value>
+  </data>
+  <data name="AutomationQuietTitle" xml:space="preserve">
+    <value>Oyunlar ve sunumlar sırasında bekle</value>
+  </data>
+  <data name="AutomationQuietDesc" xml:space="preserve">
+    <value>Sen meşgulken çalışmalar bekler.</value>
+  </data>
+  <data name="AutomationQuietTip" xml:space="preserve">
+    <value>Tam ekran bir uygulama, bir sunum veya Rahatsız etme etkinken zamanlanmış çalışmalar ve iletiler bitene kadar bekler.</value>
+  </data>
+  <data name="AutomationStartDelayTitle" xml:space="preserve">
+    <value>Oturum açtıktan sonra bekle</value>
+  </data>
+  <data name="AutomationStartDelayDesc" xml:space="preserve">
+    <value>Windows'a önce yerleşme süresi verir.</value>
+  </data>
+  <data name="AutomationStartDelayTip" xml:space="preserve">
+    <value>Oturum açılışındaki aramalar ve çalışmalar bu kadar geç başlar, böylece Windows önce yerleşir.</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>Bekleme</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} dakika</value>
+  </data>
+  <data name="AutomationScanTitle" xml:space="preserve">
+    <value>Güncellemeleri ara</value>
+  </data>
+  <data name="AutomationScanDesc" xml:space="preserve">
+    <value>Tüm kaynakları denetler. Hiçbir şey yüklemez.</value>
+  </data>
+  <data name="AutomationScanTip" xml:space="preserve">
+    <value>Tüm kaynakları denetler ve yenilikleri bildirir. Hiçbir şey yüklemez.</value>
+  </data>
+  <data name="AutomationScanNotRunningHint" xml:space="preserve">
+    <value>Uygulama arka planda çalışmıyor, bu yüzden bu yalnızca uygulama açıkken olur.</value>
+  </data>
+  <data name="AutomationModeTitle" xml:space="preserve">
+    <value>Zamanı geldiğinde</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>Tam otomatik</value>
+  </data>
+  <data name="AutoUpdateTitle" xml:space="preserve">
+    <value>Güncellemeleri otomatik yükle</value>
+  </data>
+  <data name="AutoUpdateDesc" xml:space="preserve">
+    <value>Filtrelere uyan güncellemeleri yükler.</value>
+  </data>
+  <data name="AutoUpdateTip" xml:space="preserve">
+    <value>Bu zamanlamaya göre arar ve aşağıdaki filtrelere uyan güncellemeleri yükler. Yok sayılan ve ertelenen güncellemeler dışarıda bırakılır.</value>
+  </data>
+  <data name="AutoUpdateWhichTitle" xml:space="preserve">
+    <value>Hangi güncellemeler</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>Yalnızca listemdeki programlar</value>
+  </data>
+  <data name="AutoUpdateListTitle" xml:space="preserve">
+    <value>Listem</value>
+  </data>
+  <data name="AutoUpdateListEmpty" xml:space="preserve">
+    <value>Henüz program yok. Ana pencerede bir satıra sağ tıklayıp Otomatik güncelle'yi seç.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
+    <value>Çalışan programları atla</value>
+  </data>
+  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
+    <value>Çalışan bir program asla kapatılmaz.</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
+    <value>Tam otomatik modda çalışan bir program her zaman atlanır, asla kapatılmaz.</value>
+  </data>
+  <data name="AutoUpdateOnlyCriticalTitle" xml:space="preserve">
+    <value>Yalnızca kritik güncellemeler</value>
+  </data>
+  <data name="AutoUpdateSourcesTitle" xml:space="preserve">
+    <value>Kaynaklar</value>
+  </data>
+  <data name="AutoUpdateExcludedTitle" xml:space="preserve">
+    <value>Asla otomatik</value>
+  </data>
+  <data name="AutoUpdateExcludedEmpty" xml:space="preserve">
+    <value>Hiçbir şey hariç tutulmadı.</value>
+  </data>
+  <data name="AutoUpdateExcludedRelease" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="AutoUpdateAdminNote" xml:space="preserve">
+    <value>Yönetici hakları gerektiren güncellemeler arka plan hizmeti üzerinden yüklenir. Hizmet yoksa atlanır ve bir ileti yönetici haklarını tek tıkla vermeni sağlar.</value>
+  </data>
+  <data name="AutoCleanupTitle" xml:space="preserve">
+    <value>Otomatik temizle</value>
+  </data>
+  <data name="AutoCleanupDesc" xml:space="preserve">
+    <value>Her plan bir profili kendi zamanlamasına göre çalıştırır.</value>
+  </data>
+  <data name="AutoCleanupTip" xml:space="preserve">
+    <value>Her plan temizleme profillerinden birini kendi zamanlamasına göre çalıştırır.</value>
+  </data>
+  <data name="AutoCleanupNeverNote" xml:space="preserve">
+    <value>Otomatik planlar kırmızı satırlara ve tek tek girdi seçtiğin satırlara asla dokunmaz. Temizleme penceresi bu satırları işaretler.</value>
+  </data>
+  <data name="AutoCleanupAdd" xml:space="preserve">
+    <value>Plan ekle</value>
+  </data>
+  <data name="AutoCleanupProfile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>Bu temizleme planı kaldırılsın mı?</value>
+  </data>
+  <data name="AutoCleanupEmpty" xml:space="preserve">
+    <value>Henüz plan yok.</value>
+  </data>
+  <data name="AutoCleanupProfileMissing" xml:space="preserve">
+    <value>Bu profil artık yok. Başka birini seç.</value>
+  </data>
+  <data name="AutoCleanupEditProfile" xml:space="preserve">
+    <value>Profili düzenle</value>
+  </data>
+  <data name="CustomTaskTimersTitle" xml:space="preserve">
+    <value>Kendi temizleme görevlerin</value>
+  </data>
+  <data name="CustomTaskTimersDesc" xml:space="preserve">
+    <value>Bir göreve kendi zamanlamasını verir.</value>
+  </data>
+  <data name="CustomTaskTimersTip" xml:space="preserve">
+    <value>Bir göreve kendi zamanlamasını ver, örneğin bir klasörü her hafta arşivlemek için.</value>
+  </data>
+  <data name="CustomTaskTimersEmpty" xml:space="preserve">
+    <value>Henüz kendi görevin yok. Onları temizleme penceresinde oluştur.</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>Görev silindi</value>
+  </data>
+  <data name="StartupGuardTitle" xml:space="preserve">
+    <value>Başlangıçta hep kapalı</value>
+  </data>
+  <data name="StartupGuardDesc" xml:space="preserve">
+    <value>Otomatik başlatma güncellemelerden sonra da kapalı kalır.</value>
+  </data>
+  <data name="StartupGuardTip" xml:space="preserve">
+    <value>Bu programların otomatik başlatması, bir güncelleme onu yeniden açsa bile kapalı kalır.</value>
+  </data>
+  <data name="StartupGuardEmpty" xml:space="preserve">
+    <value>Program yok. Bunları Başlangıç penceresinde Her zaman kapalı tut ile seç.</value>
+  </data>
+  <data name="StartupGuardRelease" xml:space="preserve">
+    <value>Serbest bırak</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>{0} kez yeniden kapatıldı</value>
   </data>
 </root>

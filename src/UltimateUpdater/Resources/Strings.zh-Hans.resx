@@ -3881,14 +3881,8 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AutoCleanupRemove" xml:space="preserve">
     <value>删除计划</value>
   </data>
-  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
-    <value>要删除此清理计划吗？配置文件本身会保留。</value>
-  </data>
   <data name="AutoUpdateScopeAll" xml:space="preserve">
     <value>所有更新</value>
-  </data>
-  <data name="AutoUpdateScopeListed" xml:space="preserve">
-    <value>仅限我列表中的程序</value>
   </data>
   <data name="AutoUpdateSourcesAll" xml:space="preserve">
     <value>所有来源</value>
@@ -3896,23 +3890,8 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AutoUpdateSourcesCount" xml:space="preserve">
     <value>{0} 个来源</value>
   </data>
-  <data name="AutomationDelayNone" xml:space="preserve">
-    <value>无延迟</value>
-  </data>
-  <data name="AutomationDelayMinutes" xml:space="preserve">
-    <value>{0} 分钟</value>
-  </data>
   <data name="AutomationModeAsk" xml:space="preserve">
     <value>先询问我</value>
-  </data>
-  <data name="AutomationModeAutomatic" xml:space="preserve">
-    <value>自动</value>
-  </data>
-  <data name="CustomTaskMissing" xml:space="preserve">
-    <value>任务已不存在</value>
-  </data>
-  <data name="StartupGuardCount" xml:space="preserve">
-    <value>已重新关闭 {0} 次</value>
   </data>
   <data name="ScheduleKindOff" xml:space="preserve">
     <value>关闭</value>
@@ -3982,5 +3961,197 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="ScheduleTimeTooltip" xml:space="preserve">
     <value>例如 08:30</value>
+  </data>
+  <data name="SettingsAutomationGroup" xml:space="preserve">
+    <value>自动化</value>
+  </data>
+  <data name="AutomationBackgroundTitle" xml:space="preserve">
+    <value>在后台运行</value>
+  </data>
+  <data name="AutomationBackgroundDesc" xml:space="preserve">
+    <value>应用关闭时计划运行也会进行。</value>
+  </data>
+  <data name="AutomationBackgroundTip" xml:space="preserve">
+    <value>即使应用已关闭，计划运行也会进行。由一个小型 Windows 服务或 Windows 任务计划程序启动。</value>
+  </data>
+  <data name="AutomationBackgroundOffHint" xml:space="preserve">
+    <value>关闭：计划运行仅在应用打开或位于托盘时进行。</value>
+  </data>
+  <data name="AutomationBackgroundFailed" xml:space="preserve">
+    <value>Windows 未接受该后台任务。计划运行仅在应用打开时进行。</value>
+  </data>
+  <data name="AutomationBackgroundPortableHint" xml:space="preserve">
+    <value>便携版：删除此文件夹之前请先关闭此项，否则 Windows 会一直尝试启动它。</value>
+  </data>
+  <data name="AutomationServiceTitle" xml:space="preserve">
+    <value>使用后台服务</value>
+  </data>
+  <data name="AutomationServiceDesc" xml:space="preserve">
+    <value>运行时可不经询问使用管理员权限。</value>
+  </data>
+  <data name="AutomationServiceTip" xml:space="preserve">
+    <value>让全自动运行包含需要管理员权限的步骤，而无需每次询问。关闭时：由 Windows 任务计划程序启动运行，这些步骤会等待你操作。</value>
+  </data>
+  <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
+    <value>仅在接通电源时</value>
+  </data>
+  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
+    <value>使用电池时，计划运行会等待接通电源。</value>
+  </data>
+  <data name="AutomationOnlyOnAcTip" xml:space="preserve">
+    <value>使用电池时，计划的搜索、更新和清理会等到接通电源后再进行。</value>
+  </data>
+  <data name="AutomationQuietTitle" xml:space="preserve">
+    <value>游戏和演示期间等待</value>
+  </data>
+  <data name="AutomationQuietDesc" xml:space="preserve">
+    <value>你忙碌时计划运行会等待。</value>
+  </data>
+  <data name="AutomationQuietTip" xml:space="preserve">
+    <value>全屏应用、演示文稿或勿扰模式处于活动状态时，计划运行和消息会等到其结束。</value>
+  </data>
+  <data name="AutomationStartDelayTitle" xml:space="preserve">
+    <value>登录后等待</value>
+  </data>
+  <data name="AutomationStartDelayDesc" xml:space="preserve">
+    <value>先让 Windows 稳定下来。</value>
+  </data>
+  <data name="AutomationStartDelayTip" xml:space="preserve">
+    <value>登录时的搜索和运行会延后这么久开始，让 Windows 先稳定下来。</value>
+  </data>
+  <data name="AutomationDelayNone" xml:space="preserve">
+    <value>不等待</value>
+  </data>
+  <data name="AutomationDelayMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="AutomationScanTitle" xml:space="preserve">
+    <value>搜索更新</value>
+  </data>
+  <data name="AutomationScanDesc" xml:space="preserve">
+    <value>检查所有来源，不安装任何内容。</value>
+  </data>
+  <data name="AutomationScanTip" xml:space="preserve">
+    <value>检查所有来源并告诉你有哪些新内容，不安装任何内容。</value>
+  </data>
+  <data name="AutomationScanNotRunningHint" xml:space="preserve">
+    <value>应用不在后台运行，因此这只会在应用打开时进行。</value>
+  </data>
+  <data name="AutomationModeTitle" xml:space="preserve">
+    <value>到时间时</value>
+  </data>
+  <data name="AutomationModeAutomatic" xml:space="preserve">
+    <value>全自动</value>
+  </data>
+  <data name="AutoUpdateTitle" xml:space="preserve">
+    <value>自动安装更新</value>
+  </data>
+  <data name="AutoUpdateDesc" xml:space="preserve">
+    <value>安装符合筛选条件的更新。</value>
+  </data>
+  <data name="AutoUpdateTip" xml:space="preserve">
+    <value>按此计划搜索，并安装符合下方筛选条件的更新。已忽略和已推迟的更新会被跳过。</value>
+  </data>
+  <data name="AutoUpdateWhichTitle" xml:space="preserve">
+    <value>哪些更新</value>
+  </data>
+  <data name="AutoUpdateScopeListed" xml:space="preserve">
+    <value>仅限我列表中的程序</value>
+  </data>
+  <data name="AutoUpdateListTitle" xml:space="preserve">
+    <value>我的列表</value>
+  </data>
+  <data name="AutoUpdateListEmpty" xml:space="preserve">
+    <value>还没有程序。在主窗口中右键单击某一行并选择“自动更新”。</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
+    <value>跳过正在运行的程序</value>
+  </data>
+  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
+    <value>正在运行的程序绝不会被关闭。</value>
+  </data>
+  <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
+    <value>在全自动模式下，正在运行的程序总是被跳过，绝不会被关闭。</value>
+  </data>
+  <data name="AutoUpdateOnlyCriticalTitle" xml:space="preserve">
+    <value>仅限关键更新</value>
+  </data>
+  <data name="AutoUpdateSourcesTitle" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="AutoUpdateExcludedTitle" xml:space="preserve">
+    <value>从不自动</value>
+  </data>
+  <data name="AutoUpdateExcludedEmpty" xml:space="preserve">
+    <value>没有排除项。</value>
+  </data>
+  <data name="AutoUpdateExcludedRelease" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="AutoUpdateAdminNote" xml:space="preserve">
+    <value>需要管理员权限的更新通过后台服务安装。没有该服务时会跳过它们，并通过一条消息让你一键授予管理员权限。</value>
+  </data>
+  <data name="AutoCleanupTitle" xml:space="preserve">
+    <value>自动清理</value>
+  </data>
+  <data name="AutoCleanupDesc" xml:space="preserve">
+    <value>每个计划按自己的时间运行一个配置。</value>
+  </data>
+  <data name="AutoCleanupTip" xml:space="preserve">
+    <value>每个计划按自己的时间运行你的一个清理配置。</value>
+  </data>
+  <data name="AutoCleanupNeverNote" xml:space="preserve">
+    <value>自动计划绝不会处理红色行，也不会处理需要你逐项选择的行。清理窗口会标出这些行。</value>
+  </data>
+  <data name="AutoCleanupAdd" xml:space="preserve">
+    <value>添加计划</value>
+  </data>
+  <data name="AutoCleanupProfile" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="AutoCleanupRemoveConfirm" xml:space="preserve">
+    <value>要移除此清理计划吗？</value>
+  </data>
+  <data name="AutoCleanupEmpty" xml:space="preserve">
+    <value>还没有计划。</value>
+  </data>
+  <data name="AutoCleanupProfileMissing" xml:space="preserve">
+    <value>此配置已不存在。请选择另一个。</value>
+  </data>
+  <data name="AutoCleanupEditProfile" xml:space="preserve">
+    <value>编辑配置</value>
+  </data>
+  <data name="CustomTaskTimersTitle" xml:space="preserve">
+    <value>自定义清理任务</value>
+  </data>
+  <data name="CustomTaskTimersDesc" xml:space="preserve">
+    <value>为任务设置单独的计划。</value>
+  </data>
+  <data name="CustomTaskTimersTip" xml:space="preserve">
+    <value>为任务设置单独的计划，例如每周归档一个文件夹。</value>
+  </data>
+  <data name="CustomTaskTimersEmpty" xml:space="preserve">
+    <value>你还没有自定义任务。请在清理窗口中创建。</value>
+  </data>
+  <data name="CustomTaskMissing" xml:space="preserve">
+    <value>任务已删除</value>
+  </data>
+  <data name="StartupGuardTitle" xml:space="preserve">
+    <value>始终禁止开机启动</value>
+  </data>
+  <data name="StartupGuardDesc" xml:space="preserve">
+    <value>即使更新后，开机启动也保持关闭。</value>
+  </data>
+  <data name="StartupGuardTip" xml:space="preserve">
+    <value>这些程序的开机启动会一直保持关闭，即使更新又将其打开。</value>
+  </data>
+  <data name="StartupGuardEmpty" xml:space="preserve">
+    <value>没有程序。请在启动窗口中使用“始终保持关闭”来选择。</value>
+  </data>
+  <data name="StartupGuardRelease" xml:space="preserve">
+    <value>解除</value>
+  </data>
+  <data name="StartupGuardCount" xml:space="preserve">
+    <value>已重新关闭 {0} 次</value>
   </data>
 </root>
