@@ -1129,6 +1129,12 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} wolne, +{1} po czyszczeniu</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>Więcej dysków: +{0}</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} wolne</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>Nie można było ukończyć czyszczenia</value>
   </data>

@@ -380,6 +380,9 @@ public partial class CleanupViewModel
 
             StopRunClock();
             WasStopped = cancelled;
+
+            // The run changed the disk: every affected drive is read again before the finished state shows.
+            RefreshDriveFree();
             Phase = CleanupPhase.Finished;
             _logging.Event(
                 ActivityLog.Cleanup,

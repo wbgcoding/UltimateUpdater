@@ -70,6 +70,8 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(ShowPauseButton));
         OnPropertyChanged(nameof(ShowResumeButton));
         OnPropertyChanged(nameof(HasFreeSpaceNow));
+        OnPropertyChanged(nameof(HasOtherDrives));
+        OnPropertyChanged(nameof(HasMoreDrives));
         OnPropertyChanged(nameof(HasLastCleanup));
         OnPropertyChanged(nameof(ShowsRunStatus));
         OnPropertyChanged(nameof(StatusKind));

@@ -1129,6 +1129,12 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} boş, temizlikten sonra +{1}</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>+{0} sürücü daha</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} boş</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>Temizlik tamamlanamadı</value>
   </data>

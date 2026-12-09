@@ -1129,6 +1129,12 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>空き {0}、クリーンアップ後は +{1}</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>ほか {0} ドライブ</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: 空き {1}</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>クリーンアップを完了できませんでした</value>
   </data>

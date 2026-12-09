@@ -1129,6 +1129,12 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} liberi, +{1} dopo la pulizia</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>+{0} altre unità</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} liberi</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>Impossibile completare la pulizia</value>
   </data>

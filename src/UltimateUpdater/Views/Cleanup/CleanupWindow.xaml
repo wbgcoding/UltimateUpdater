@@ -229,6 +229,22 @@
                            Visibility="{Binding HasFreeSpaceNow, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
+                <!-- Further drives the ticked rows reach (a second recycle bin, a defragmentation row):
+                     one line each, the rest as "+N more drives". -->
+                <ItemsControl x:Name="OtherDrivesList" ItemsSource="{Binding OtherDriveLines}" Margin="0,2,0,0"
+                              Visibility="{Binding HasOtherDrives, Converter={StaticResource BoolToVisibility}}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
+                                       Style="{StaticResource TabularNumberText}"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{Binding MoreDrivesText}" FontSize="11" Margin="0,2,0,0"
+                           Visibility="{Binding HasMoreDrives, Converter={StaticResource BoolToVisibility}}"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+
                 <TextBlock Text="{Binding Loc[CleanupLastRunLabel]}" FontSize="11" Margin="0,14,0,0"
                            Visibility="{Binding HasLastCleanup, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>

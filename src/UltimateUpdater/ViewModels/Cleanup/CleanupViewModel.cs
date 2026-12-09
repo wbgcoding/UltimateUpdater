@@ -99,6 +99,9 @@ public partial class CleanupViewModel : ObservableObject
         _cleanupHistory = history ?? new CleanupHistoryService(logging);
         _catalogBuilder = catalogBuilder ?? CleanupCatalog.Build;
 
+        // The system drive's free space at open; the affected set widens once rows are ticked.
+        RefreshDriveFree();
+
         CatalogReadyTask = LoadCatalogAsync();
 
         foreach (var entry in _cleanupHistory.Load())
@@ -245,6 +248,8 @@ public partial class CleanupViewModel : ObservableObject
         OnPropertyChanged(nameof(FileCountText));
         OnPropertyChanged(nameof(TopAreas));
         OnPropertyChanged(nameof(FreeSpaceNowText));
+        OnPropertyChanged(nameof(OtherDriveLines));
+        OnPropertyChanged(nameof(MoreDrivesText));
         OnPropertyChanged(nameof(LastCleanupText));
         OnPropertyChanged(nameof(EmptyCountText));
         OnPropertyChanged(nameof(TotalText));

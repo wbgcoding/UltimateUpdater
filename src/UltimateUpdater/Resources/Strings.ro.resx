@@ -1129,6 +1129,12 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} liberi, +{1} după curățare</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>+{0} unități în plus</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} liber</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>Curățarea nu a putut fi finalizată</value>
   </data>

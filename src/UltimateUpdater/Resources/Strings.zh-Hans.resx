@@ -1129,6 +1129,12 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>可用 {0}，清理后 +{1}</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>另有 {0} 个驱动器</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: 可用 {1}</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>清理无法完成</value>
   </data>

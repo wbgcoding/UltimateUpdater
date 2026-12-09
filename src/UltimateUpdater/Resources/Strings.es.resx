@@ -1129,6 +1129,12 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} libres, +{1} tras la limpieza</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>+{0} unidades más</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} libres</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>No se pudo completar la limpieza</value>
   </data>

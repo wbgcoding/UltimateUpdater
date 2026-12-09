@@ -215,38 +215,11 @@ public partial class CleanupViewModel
 
     public string TotalText => string.Format(Loc["CleanupFoundTotal"], ByteSize.Format(TotalBytes));
 
-    private static string SystemDriveName() =>
-        Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)) ?? "C:\\";
+    private static string SystemDriveName() => CleanupDriveSpace.SystemRoot();
 
     /// <summary>The caption above the right-hand header block ("Drive C:"); the root's trailing separator is dropped.</summary>
     public string DriveCaptionText =>
         string.Format(Loc["CleanupHeaderDrive"], SystemDriveName().TrimEnd(Path.DirectorySeparatorChar));
-
-    /// <summary>Null when the drive cannot be queried: a removed or unreadable volume must not throw here.</summary>
-    private static long? FreeSpaceOnSystemDrive()
-    {
-        try
-        {
-            return new DriveInfo(SystemDriveName()).AvailableFreeSpace;
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
-        {
-            return null;
-        }
-    }
-
-    /// <summary>What the drive has free, read once at open: good enough beside the ring while the user ticks boxes, and avoids a disk query per click.</summary>
-    private readonly long? _freeSpaceNow = FreeSpaceOnSystemDrive();
-
-    public bool HasFreeSpaceNow => IsChoosing && _freeSpaceNow is not null;
-
-    /// <summary>"216,5 GB frei, +156,8 MB nach Bereinigung": free space now and what the selection would add. The drive is named by <see cref="DriveCaptionText"/>.</summary>
-    public string FreeSpaceNowText => _freeSpaceNow is null
-        ? string.Empty
-        : BuildFreeSpaceNowText(_freeSpaceNow.Value, SelectedBytes);
-
-    internal string BuildFreeSpaceNowText(long freeBytes, long selectedBytes) =>
-        string.Format(Loc["CleanupFreeSpaceNow"], ByteSize.Format(freeBytes), ByteSize.Format(selectedBytes));
 
     private void RefreshTotals()
     {
@@ -259,6 +232,7 @@ public partial class CleanupViewModel
     /// <summary>Raises every figure that reads the ticks, the measurements or the filter.</summary>
     private void RaiseTotals()
     {
+        RefreshDriveFreeIfSetChanged();
         OnPropertyChanged(nameof(SelectedBytes));
         OnPropertyChanged(nameof(SelectedText));
         OnPropertyChanged(nameof(TotalBytes));
