@@ -4439,4 +4439,13 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Tylko przy otwartej aplikacji</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Szukaj w ustawieniach</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>Żadne ustawienie nie pasuje do "{0}".</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Wyniki wyszukiwania</value>
+  </data>
 </root>

@@ -30,6 +30,20 @@ internal static partial class ReviewCatalog
     {
         Add(list, "settings.top", SettingsArea, "Settings window as it opens", s => Task.FromResult(SettingsScene(s, null)));
 
+        Add(list, "settings.search", SettingsArea, "Settings search results", s =>
+        {
+            var scene = SettingsScene(s, null);
+            scene.AfterShown = async () =>
+            {
+                var window = (SettingsWindow)scene.Window;
+                window.RebuildSearch();
+                window.SettingsSearchBox.Text = "wiederherst";
+                window.RefreshSearch();
+                await ReviewPump.SettleAsync(300);
+            };
+            return Task.FromResult(scene);
+        });
+
         foreach (var (tag, id) in SettingsSections)
             Add(list, $"settings.{id}", SettingsArea, $"Settings, section {id}, every card opened", s => Task.FromResult(SettingsScene(s, tag)));
 

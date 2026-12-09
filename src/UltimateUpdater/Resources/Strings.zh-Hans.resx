@@ -4439,4 +4439,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>仅在应用打开时</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>搜索设置</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>没有与“{0}”匹配的设置。</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>搜索结果</value>
+  </data>
 </root>

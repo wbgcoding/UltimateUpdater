@@ -74,6 +74,9 @@
   <data name="HelpTip4" xml:space="preserve">
     <value>Mit In den Infobereich schließen in den Einstellungen sucht die App im Hintergrund weiter und meldet, wenn Updates warten.</value>
   </data>
+  <data name="HelpTip5" xml:space="preserve">
+    <value>Tippe in das Suchfeld oben in den Einstellungen, um jede Option zu finden, auch mit Tippfehler.</value>
+  </data>
   <data name="HelpKeysTitle" xml:space="preserve">
     <value>Tastenkürzel</value>
   </data>

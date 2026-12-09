@@ -41,7 +41,8 @@ public class XamlBindingTests
             typeof(PackageKeyRow),
             typeof(AutoUpdateSourceToggle),
             typeof(CleanupProfileOption),
-            typeof(ChoiceOption<int>));
+            typeof(ChoiceOption<int>),
+            typeof(SettingsSearchEntry));
 
     [Fact]
     public void ScheduleEditor_bindings_all_exist() =>

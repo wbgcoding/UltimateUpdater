@@ -4439,4 +4439,13 @@ Continuar com direitos de administrador?</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Só com a app aberta</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Pesquisar definições</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>Nenhuma definição corresponde a "{0}".</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Resultados da pesquisa</value>
+  </data>
 </root>

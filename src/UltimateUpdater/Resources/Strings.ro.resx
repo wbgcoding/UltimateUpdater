@@ -4439,4 +4439,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Doar cât timp aplicația e deschisă</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Caută în setări</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>Nicio setare nu corespunde cu "{0}".</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Rezultatele căutării</value>
+  </data>
 </root>

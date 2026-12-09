@@ -4439,4 +4439,13 @@ Continuer avec les droits administrateur ?</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Seulement quand l'app est ouverte</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Rechercher dans les paramètres</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>Aucun paramètre ne correspond à "{0}".</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Résultats de recherche</value>
+  </data>
 </root>

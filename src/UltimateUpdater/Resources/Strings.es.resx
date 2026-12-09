@@ -4439,4 +4439,13 @@ Esto no se puede deshacer.</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Solo con la app abierta</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Buscar ajustes</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>Ningún ajuste coincide con "{0}".</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Resultados de búsqueda</value>
+  </data>
 </root>

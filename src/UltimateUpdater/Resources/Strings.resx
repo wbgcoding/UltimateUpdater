@@ -4439,4 +4439,13 @@ Continue with admin rights?</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Only while the app is open</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Search settings</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>No setting matches "{0}".</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Search results</value>
+  </data>
 </root>

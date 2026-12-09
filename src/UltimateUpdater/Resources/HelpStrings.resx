@@ -74,6 +74,9 @@
   <data name="HelpTip4" xml:space="preserve">
     <value>With Close to tray instead of exiting in Settings, the app keeps checking in the background and tells you when updates are waiting.</value>
   </data>
+  <data name="HelpTip5" xml:space="preserve">
+    <value>Type in the search box at the top of Settings to find any option, even with a typo.</value>
+  </data>
   <data name="HelpKeysTitle" xml:space="preserve">
     <value>Keyboard shortcuts</value>
   </data>

@@ -4439,4 +4439,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Nur bei offener App</value>
   </data>
+  <data name="SettingsSearchPlaceholder" xml:space="preserve">
+    <value>Einstellungen durchsuchen</value>
+  </data>
+  <data name="SettingsSearchNoResults" xml:space="preserve">
+    <value>Keine Einstellung passt zu "{0}".</value>
+  </data>
+  <data name="SettingsSearchResultsName" xml:space="preserve">
+    <value>Suchergebnisse</value>
+  </data>
 </root>
