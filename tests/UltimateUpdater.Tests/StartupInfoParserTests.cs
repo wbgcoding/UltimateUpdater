@@ -51,6 +51,22 @@ public class StartupInfoParserTests
         Assert.Equal([new(@"c:\a\a.exe", 500, 2048), new(@"c:\b\b.exe", 0, 0)], found);
     }
 
+    [Theory]
+    [InlineData("""<Root><Process><Image>C:\A\a.exe</Image><CpuTime>1</CpuTime><CpuTime>2</CpuTime><DiskUsage>5</DiskUsage></Process></Root>""", 1, 5)]
+    [InlineData("""<Root><Process ImageName="C:\A\a.exe" CpuTime="7"><ImageName>C:\B\b.exe</ImageName><Cpu>9</Cpu><DiskUsage>3</DiskUsage></Process></Root>""", 7, 3)]
+    [InlineData("""<Root><Process><Path>C:\A\a.exe</Path><Image>C:\B\b.exe</Image><Path>C:\C\c.exe</Path><DiskUsage>1</DiskUsage><DiskUsage>2</DiskUsage></Process></Root>""", 0, 1)]
+    public void A_repeated_field_or_an_attribute_plus_a_child_of_one_name_ends_and_keeps_the_first_value(string xml, long cpu, long disk)
+    {
+        // A regression here spins forever, so the read runs on its own task with a deadline.
+        var read = Task.Run(() => StartupInfoParser.Parse(Bytes(xml)));
+        Assert.True(read.Wait(TimeSpan.FromSeconds(10)), "the parser did not finish");
+
+        var found = Assert.Single(read.Result!);
+        Assert.Equal(cpu, found.CpuMs);
+        Assert.Equal(disk, found.DiskBytes);
+        Assert.StartsWith(@"c:\a\a.exe", found.Path, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void An_unknown_shape_is_an_empty_result_not_an_error()
     {

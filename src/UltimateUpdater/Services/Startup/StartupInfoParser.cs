@@ -126,13 +126,15 @@ internal static partial class StartupInfoParser
                     continue;
                 }
 
+                // Every branch moves the reader on: a field that is already set (an attribute, or an earlier child of
+                // the same name) skips the element instead of leaving the reader where it is, which would spin forever.
                 var name = reader.LocalName;
-                if (Matches(name, ImageNames))
-                    image ??= reader.ReadElementContentAsString();
-                else if (Matches(name, CpuNames))
-                    cpu ??= reader.ReadElementContentAsString();
-                else if (Matches(name, DiskNames))
-                    disk ??= reader.ReadElementContentAsString();
+                if (image is null && Matches(name, ImageNames))
+                    image = reader.ReadElementContentAsString();
+                else if (cpu is null && Matches(name, CpuNames))
+                    cpu = reader.ReadElementContentAsString();
+                else if (disk is null && Matches(name, DiskNames))
+                    disk = reader.ReadElementContentAsString();
                 else
                     reader.Skip();
             }
