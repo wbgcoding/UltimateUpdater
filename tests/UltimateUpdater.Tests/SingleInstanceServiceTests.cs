@@ -124,6 +124,117 @@ public class SingleInstanceServiceTests
         }
     }
 
+    [Fact]
+    public void The_machine_wide_mutex_name_carries_the_user_and_the_global_prefix()
+    {
+        var name = SingleInstanceService.BuildGlobalMutexName("S-1-5-21-1-2-3-1001");
+
+        Assert.StartsWith("Global\\", name);
+        Assert.EndsWith("S-1-5-21-1-2-3-1001", name);
+        Assert.NotEqual(name, SingleInstanceService.BuildGlobalMutexName("S-1-5-21-1-2-3-1002"));
+        Assert.DoesNotContain('/', name);
+        Assert.DoesNotContain(':', SingleInstanceService.BuildGlobalMutexName("S-1\\..\\x/y:z"));
+    }
+
+    [Fact]
+    public void A_squatted_name_refuses_the_command_line_but_not_the_window()
+    {
+        var lines = new List<string>();
+        SingleInstanceService.CreateMutexForTest.Value = _ => throw new UnauthorizedAccessException("denied");
+        try
+        {
+            Assert.Equal(SingleInstanceService.LockResult.Unavailable,
+                SingleInstanceService.TryAcquireStrict(new LoggingService(lines.Add)));
+            Assert.Contains(lines, line => line.Contains("refusing to start", StringComparison.Ordinal));
+            Assert.True(SingleInstanceService.TryAcquire(new LoggingService(_ => { })));
+            SingleInstanceService.Release();
+        }
+        finally
+        {
+            SingleInstanceService.CreateMutexForTest.Value = null;
+        }
+    }
+
+    [Trait("Layer", "Integration")]
+    [Theory]
+    [InlineData("S-1-5-21-1-2-3-500")]
+    [InlineData(null)]
+    public void A_name_with_a_foreign_or_unreadable_owner_refuses_the_command_line(string? owner)
+    {
+        SingleInstanceService.CreateMutexForTest.Value = _ => (new Mutex(false), false);
+        SingleInstanceService.ReadMutexOwnerForTest.Value = _ => owner;
+        try
+        {
+            Assert.Equal(SingleInstanceService.LockResult.Unavailable,
+                SingleInstanceService.TryAcquireStrict(new LoggingService(_ => { })));
+        }
+        finally
+        {
+            SingleInstanceService.CreateMutexForTest.Value = null;
+            SingleInstanceService.ReadMutexOwnerForTest.Value = null;
+        }
+    }
+
+    [Trait("Layer", "Integration")]
+    [Fact]
+    public void A_copy_of_this_user_in_another_session_is_seen_through_the_machine_wide_name()
+    {
+        // The session-local name is free, the machine-wide one is held by this user: a run from the Task Scheduler (session 0)
+        // beside a window of the same user.
+        var held = new List<string>();
+        SingleInstanceService.CreateMutexForTest.Value = name =>
+        {
+            held.Add(name);
+            return name.StartsWith("Global\\", StringComparison.Ordinal) ? (new Mutex(false), false) : (new Mutex(false), true);
+        };
+        SingleInstanceService.ReadMutexOwnerForTest.Value = _ => System.Security.Principal.WindowsIdentity.GetCurrent().User!.Value;
+        try
+        {
+            Assert.Equal(SingleInstanceService.LockResult.AlreadyRunning,
+                SingleInstanceService.TryAcquireStrict(new LoggingService(_ => { })));
+            Assert.Equal(2, held.Count);
+            Assert.StartsWith("Local\\", held[0]);
+            Assert.StartsWith("Global\\", held[1]);
+        }
+        finally
+        {
+            SingleInstanceService.CreateMutexForTest.Value = null;
+            SingleInstanceService.ReadMutexOwnerForTest.Value = null;
+            SingleInstanceService.Release();
+        }
+    }
+
+    [Trait("Layer", "Integration")]
+    [Fact]
+    public void The_machine_wide_mutex_is_owned_by_this_user_and_closed_to_everybody_else()
+    {
+        var name = @"Local\uu-global-test-" + Guid.NewGuid().ToString("N");
+        var (mutex, createdNew) = SingleInstanceService.CreateOwnedGlobalMutex(name);
+        using (mutex)
+        {
+            Assert.True(createdNew);
+
+            var owner = SingleInstanceService.ReadMutexOwnerSid(name);
+            Assert.True(SingleInstanceService.IsExactUserOwner(owner));
+
+            var security = mutex.GetAccessControl();
+            var rules = security.GetAccessRules(true, false, typeof(System.Security.Principal.SecurityIdentifier));
+            var user = System.Security.Principal.WindowsIdentity.GetCurrent().User!;
+            Assert.All(rules.Cast<System.Security.AccessControl.MutexAccessRule>(), rule =>
+                Assert.Equal(user, rule.IdentityReference));
+        }
+    }
+
+    [Theory]
+    [InlineData(null, false)]
+    [InlineData("", false)]
+    [InlineData("S-1-5-32-544", false)]
+    public void Only_the_exact_user_counts_as_the_owner_of_the_machine_wide_name(string? owner, bool expected)
+    {
+        Assert.Equal(expected, SingleInstanceService.IsExactUserOwner(owner));
+        Assert.True(SingleInstanceService.IsExactUserOwner(System.Security.Principal.WindowsIdentity.GetCurrent().User!.Value));
+    }
+
     [Trait("Layer", "Integration")]
     [Fact]
     public void The_owner_read_route_recognises_a_mutex_created_by_this_user()

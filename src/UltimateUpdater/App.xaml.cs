@@ -237,6 +237,10 @@ public partial class App : Application
                 return;
             }
 
+            // The command line (--list, --install, --cleanup, --help) answers in the console and never opens a window.
+            if (await TryRunCommandLineAsync(e.Args, logging))
+                return;
+
             // A hidden scheduled run names its job; a refused id ends here, before any window or lock.
             if (!TryReadBackgroundLaunch(e.Args, logging))
             {
@@ -275,7 +279,9 @@ public partial class App : Application
                 else
                 {
                     logging.Warn("Another instance holds the lock but did not respond to the focus request.");
-                    Dialogs.Info(LocalizationService.Instance["AlreadyRunning"]);
+                    // A command line run holds the lock without a window: say that instead of "already running".
+                    var busyKey = Services.Cli.CliRunMarker.IsActive() ? "CliRunActiveDialog" : "AlreadyRunning";
+                    Dialogs.Info(LocalizationService.Instance[busyKey]);
                 }
 
                 Shutdown();

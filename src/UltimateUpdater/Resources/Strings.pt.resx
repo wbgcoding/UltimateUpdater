@@ -4448,4 +4448,13 @@ Continuar com direitos de administrador?</value>
   <data name="SettingsSearchResultsName" xml:space="preserve">
     <value>Resultados da pesquisa</value>
   </data>
+  <data name="CliAlreadyRunning" xml:space="preserve">
+    <value>O Ultimate Updater já está em execução. Fecha a janela e executa o comando novamente. (Código de erro {0})</value>
+  </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>O Ultimate Updater não consegue saber se outra cópia está em execução, porque o bloqueio é mantido por outro processo ou não pode ser aberto. Nada foi iniciado. (Código de erro {0})</value>
+  </data>
+  <data name="CliRunActiveDialog" xml:space="preserve">
+    <value>O Ultimate Updater está a executar uma tarefa da linha de comandos. Tenta novamente quando terminar.</value>
+  </data>
 </root>

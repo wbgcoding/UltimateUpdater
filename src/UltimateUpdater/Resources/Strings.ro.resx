@@ -4448,4 +4448,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="SettingsSearchResultsName" xml:space="preserve">
     <value>Rezultatele căutării</value>
   </data>
+  <data name="CliAlreadyRunning" xml:space="preserve">
+    <value>Ultimate Updater rulează deja. Închide fereastra și rulează din nou comanda. (Cod de eroare {0})</value>
+  </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>Ultimate Updater nu poate stabili dacă rulează o altă copie, deoarece blocarea sa este deținută de altceva sau nu poate fi deschisă. Nu a fost pornit nimic. (Cod de eroare {0})</value>
+  </data>
+  <data name="CliRunActiveDialog" xml:space="preserve">
+    <value>Ultimate Updater rulează o sarcină din linia de comandă. Încearcă din nou după ce se termină.</value>
+  </data>
 </root>

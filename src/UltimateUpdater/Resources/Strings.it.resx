@@ -4448,4 +4448,13 @@ Continuare con privilegi di amministratore?</value>
   <data name="SettingsSearchResultsName" xml:space="preserve">
     <value>Risultati della ricerca</value>
   </data>
+  <data name="CliAlreadyRunning" xml:space="preserve">
+    <value>Ultimate Updater è già in esecuzione. Chiudi la finestra ed esegui di nuovo il comando. (Codice di errore {0})</value>
+  </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>Ultimate Updater non può sapere se un'altra copia è in esecuzione, perché il suo blocco è tenuto da altro o non può essere aperto. Non è stato avviato nulla. (Codice di errore {0})</value>
+  </data>
+  <data name="CliRunActiveDialog" xml:space="preserve">
+    <value>Ultimate Updater sta eseguendo un'attività dalla riga di comando. Riprova quando ha finito.</value>
+  </data>
 </root>

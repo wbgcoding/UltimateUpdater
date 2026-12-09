@@ -4448,4 +4448,13 @@ Esto no se puede deshacer.</value>
   <data name="SettingsSearchResultsName" xml:space="preserve">
     <value>Resultados de búsqueda</value>
   </data>
+  <data name="CliAlreadyRunning" xml:space="preserve">
+    <value>Ultimate Updater ya se está ejecutando. Cierra la ventana y vuelve a ejecutar el comando. (Código de error {0})</value>
+  </data>
+  <data name="CliLockUnavailable" xml:space="preserve">
+    <value>Ultimate Updater no puede saber si otra copia se está ejecutando, porque su bloqueo lo mantiene otro proceso o no se puede abrir. No se ha iniciado nada. (Código de error {0})</value>
+  </data>
+  <data name="CliRunActiveDialog" xml:space="preserve">
+    <value>Ultimate Updater está ejecutando una tarea de la línea de comandos. Inténtalo de nuevo cuando termine.</value>
+  </data>
 </root>

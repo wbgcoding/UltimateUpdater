@@ -389,6 +389,9 @@ public static class ProcessRunner
             FileName = executable.Path,
             UseShellExecute = false,
             CreateNoWindow = true,
+            // Standard input is ours and closed right after the start (StartChild): left alone, the child would be handed
+            // this process's own, which on a command line run is the caller's terminal or pipe.
+            RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             StandardOutputEncoding = outputEncoding ?? Encoding.UTF8,
@@ -1304,6 +1307,8 @@ public static class ProcessRunner
             throw;
         }
 
+        CloseStandardInput(process);
+
         if (lowPriority)
         {
             // Right after the start rather than at creation, which the managed route cannot express; what
@@ -1331,6 +1336,20 @@ public static class ProcessRunner
         }
 
         return new ManagedChildProcess(process);
+    }
+
+    /// <summary>Ends the child's standard input at once: a tool that asks a question reads end-of-file instead of waiting
+    /// for input nobody can give. A child that already exited has nothing left to close.</summary>
+    internal static void CloseStandardInput(Process process)
+    {
+        try
+        {
+            process.StandardInput.Close();
+        }
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or ObjectDisposedException)
+        {
+            // The pipe is already broken or the child is gone: the goal (no input) holds anyway.
+        }
     }
 
     /// <summary>
