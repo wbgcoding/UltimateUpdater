@@ -10,6 +10,7 @@ using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Sources;
 using UltimateUpdater.Services.Uninstall;
+using UltimateUpdater.ViewModels.Settings;
 
 namespace UltimateUpdater.ViewModels.Main;
 
@@ -541,15 +542,41 @@ public partial class MainViewModel
         NpmChangelogLookup.LookupAsync(packageName, _logging, cancellationToken);
 
     [RelayCommand]
-    private void ShowSettings()
+    private void ShowSettings() => ShowSettingsAt(SettingsSection.Top);
+
+    /// <summary>
+    /// Opens the settings window scrolled to <paramref name="section"/>, or raises and scrolls the open one.
+    /// The cleanup window's automation button calls <c>ShowSettingsAt(SettingsSection.AutoCleanup)</c>; the startup
+    /// guard link uses <c>SettingsSection.StartupGuard</c>.
+    /// </summary>
+    internal void ShowSettingsAt(SettingsSection section)
     {
-        // An open settings window is only raised: a second view model would subscribe to the main window for nothing and its window would be thrown away by ShowOwned.
-        if (IsOpen<SettingsWindow>())
+        // An open settings window is only raised (and scrolled when a place was asked for): a second view model would subscribe to the main window for nothing and its window would be thrown away by ShowOwned.
+        var existing = Application.Current?.Windows.OfType<SettingsWindow>().FirstOrDefault(open => open.IsLoaded);
+        if (existing is not null)
+        {
+            existing.Activate();
+            if (section != SettingsSection.Top)
+                existing.ScrollToSection(section);
             return;
+        }
 
         // Non-modal, so the follow-up work belongs in the Closed callback: the line after ShowOwned does not mean the window is gone.
         var openStarted = System.Diagnostics.Stopwatch.GetTimestamp();
-        ShowOwned(new SettingsWindow(CreateSettingsViewModel()), onClosed: OnSettingsClosed, openStarted);
+        var window = new SettingsWindow(CreateSettingsViewModel());
+        if (section != SettingsSection.Top)
+        {
+            // The page has no size before it is rendered, so the scroll waits for the first frame.
+            void OnRendered(object? sender, EventArgs e)
+            {
+                window.ContentRendered -= OnRendered;
+                window.ScrollToSection(section);
+            }
+
+            window.ContentRendered += OnRendered;
+        }
+
+        ShowOwned(window, onClosed: OnSettingsClosed, openStarted);
     }
 
     internal SettingsViewModel CreateSettingsViewModel()

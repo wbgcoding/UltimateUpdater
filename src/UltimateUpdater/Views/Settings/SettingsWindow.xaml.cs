@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using UltimateUpdater.ViewModels.Settings;
 using Wpf.Ui.Controls;
 
 namespace UltimateUpdater.Views.Settings;
@@ -102,6 +103,58 @@ public partial class SettingsWindow : FluentWindow
         if (FindName((string)entry.Tag) is not FrameworkElement target)
             return;
 
+        ScrollTo(target);
+    }
+
+    /// <summary>Scrolls the named card or header to the top of the page and highlights the entry of its section;
+    /// an unknown name changes nothing. A card that is not shown (the startup guard card until it ships) falls back to its section header.</summary>
+    internal void ScrollToSection(string targetName)
+    {
+        if (FindName(targetName) is not FrameworkElement target)
+            return;
+
+        var entryTag = SettingsSections.EntryTag(targetName);
+        if (target.Visibility == Visibility.Collapsed && FindName(entryTag) is FrameworkElement header)
+            target = header;
+
+        SelectEntry(entryTag);
+        ScrollTo(target);
+    }
+
+    /// <summary>Opens the page at <paramref name="section"/>: <see cref="SettingsSection.Top"/> is the first entry at offset 0.</summary>
+    internal void ScrollToSection(SettingsSection section)
+    {
+        if (SettingsSections.TargetName(section) is { } name)
+        {
+            ScrollToSection(name);
+            return;
+        }
+
+        if (SettingsNav.Items.OfType<ListBoxItem>().FirstOrDefault() is { } first)
+            SelectEntry((string)first.Tag);
+        _navigationTarget = null;
+        SettingsScroll.ScrollToVerticalOffset(0);
+    }
+
+    private void SelectEntry(string tag)
+    {
+        var entry = SettingsNav.Items.OfType<ListBoxItem>().FirstOrDefault(item => (string)item.Tag == tag);
+        if (entry is null || ReferenceEquals(SettingsNav.SelectedItem, entry))
+            return;
+
+        _syncingNavigation = true;
+        try
+        {
+            SettingsNav.SelectedItem = entry;
+        }
+        finally
+        {
+            _syncingNavigation = false;
+        }
+    }
+
+    private void ScrollTo(FrameworkElement target)
+    {
         if (target is System.Windows.Controls.Expander expander)
             expander.IsExpanded = true;
 
