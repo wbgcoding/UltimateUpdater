@@ -14,7 +14,8 @@ public partial class WindowLayoutTests
 
         WpfHarness.OnUiThread(() =>
         {
-            LocalizationService.Instance.Apply("de");
+            // The harness view model puts the app into the language; the dialog reads it from there.
+            _ = CreateMainViewModel("de");
 
             var viewModel = new ErrorDetailViewModel(
                 "Firefox", "winget", "128.0.3 → 129.0.1", "Installer failed with error 0x80070005.", new LoggingService());
