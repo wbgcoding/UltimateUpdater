@@ -4025,4 +4025,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="IgnoreRemove" xml:space="preserve">
     <value>移除</value>
   </data>
+  <data name="CliAlreadyRunning" xml:space="preserve">
+    <value>Ultimate Updater 已在运行。请关闭窗口，然后重新运行该命令。（错误代码 {0}）</value>
+  </data>
+  <data name="CliRunActiveDialog" xml:space="preserve">
+    <value>Ultimate Updater 正在执行命令行任务。请在任务完成后重试。</value>
+  </data>
 </root>
