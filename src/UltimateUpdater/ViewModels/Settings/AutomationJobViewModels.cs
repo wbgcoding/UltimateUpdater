@@ -27,6 +27,9 @@ public sealed partial class CleanupPlanViewModel : ObservableObject
 
     internal CleanupPlan Plan => _plan;
 
+    /// <summary>The row's texts bind through this; the row's data context is not the page's view model.</summary>
+    public LocalizationService Loc => LocalizationService.Instance;
+
     public AutomationScheduleViewModel Schedule { get; }
 
     public bool Enabled
@@ -97,6 +100,9 @@ public sealed partial class CustomTaskTimerViewModel : ObservableObject
     private readonly Action<CustomTaskTimer> _store;
     private readonly Action _changed;
     private readonly Action<CustomTaskTimerViewModel> _remove;
+
+    /// <summary>The row's texts bind through this; the row's data context is not the page's view model.</summary>
+    public LocalizationService Loc => LocalizationService.Instance;
 
     internal CustomTaskTimerViewModel(
         CustomTaskTimer timer, string name, bool missing, AutomationScheduleViewModel schedule,

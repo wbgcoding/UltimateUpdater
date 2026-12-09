@@ -212,6 +212,14 @@ public partial class WindowLayoutTests
                     AssertCardControlsShareTheRightEdge(card!);
                 }
 
+                // the texts of a row template bind through the row's own view model: a binding that finds nothing
+                // leaves the title empty and nothing clips, so the titles are counted
+                var shown = AllDescendants<TextBlock>(root).Where(t => IsLaidOutAndShown(t, root)).Select(t => t.Text).ToList();
+                var loc = LocalizationService.Instance;
+                Assert.Equal(3, shown.Count(t => t == loc["AutoCleanupProfile"]));
+                Assert.Equal(4, shown.Count(t => t == loc["AutoCleanupTitle"]));  // the card title and one per plan
+                Assert.Equal(5, shown.Count(t => t == loc["AutomationModeTitle"]));
+
                 var problems = ClippedTexts(root, root.ActualWidth);
                 Assert.True(problems.Count == 0,
                     $"Automatik section ({language}, {theme}, {width}px): " + string.Join("; ", problems.Take(12)));

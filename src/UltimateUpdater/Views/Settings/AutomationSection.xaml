@@ -170,7 +170,7 @@
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <ui:SymbolIcon Grid.Column="0" Symbol="Calendar24" Style="{StaticResource CardIcon}"/>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="CalendarClock24" Style="{StaticResource CardIcon}"/>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationScanTip]}">
                         <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationScanTitle]}"/>
                         <WrapPanel>
