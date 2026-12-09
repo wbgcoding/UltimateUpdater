@@ -7,7 +7,14 @@ using System.Text.RegularExpressions;
 namespace UltimateUpdater.Services.Cleanup;
 
 /// <summary>One system restore point as Windows lists it.</summary>
-public sealed record RestorePointInfo(int SequenceNumber, DateTimeOffset CreatedAt, string Description);
+public sealed record RestorePointInfo(int SequenceNumber, DateTimeOffset CreatedAt, string Description)
+{
+    /// <summary>The creation time a store reports when Windows gave none or an unreadable one.</summary>
+    public static readonly DateTimeOffset UnreadableTime = DateTimeOffset.MinValue;
+
+    /// <summary>True when the creation time could not be read.</summary>
+    public bool HasUnreadableTime => CreatedAt == UnreadableTime;
+}
 
 /// <summary>Where the trimmer reads and removes restore points. The real one talks to Windows; tests stand in a fake.</summary>
 internal interface IRestorePointStore
@@ -29,14 +36,17 @@ internal interface IRestorePointStore
 /// </summary>
 internal sealed class RestorePointTrimmer(IRestorePointStore store, LoggingService logging)
 {
-    /// <summary>The restore points that would go: every one except the newest, oldest first. Empty with fewer than two.</summary>
+    /// <summary>The restore points that would go: every one except the newest, oldest first. Empty with fewer than two.
+    /// The newest is the highest sequence number: Windows hands them out in creation order, while a creation time moves
+    /// with the clock (a clock set back would make an old point look new).</summary>
     internal static IReadOnlyList<RestorePointInfo> Superseded(IReadOnlyList<RestorePointInfo> all) =>
         [.. all
-            .OrderByDescending(p => p.CreatedAt)
-            .ThenByDescending(p => p.SequenceNumber)
+            .OrderByDescending(p => p.SequenceNumber)
             .Skip(1)
-            .OrderBy(p => p.CreatedAt)
-            .ThenBy(p => p.SequenceNumber)];
+            .OrderBy(p => p.SequenceNumber)];
+
+    /// <summary>A list with a point whose creation time cannot be read is not trusted: nothing is removed from it.</summary>
+    private static bool HasUnreadableTime(IReadOnlyList<RestorePointInfo> all) => all.Any(p => p.HasUnreadableTime);
 
     /// <summary>How many restore points would go and about how much space they use. The figure is the volume's used space
     /// shared out by count, so it is an estimate and is shown as "about".</summary>
@@ -45,6 +55,9 @@ internal sealed class RestorePointTrimmer(IRestorePointStore store, LoggingServi
         try
         {
             var all = store.List();
+            if (HasUnreadableTime(all))
+                return (0, 0);
+
             var superseded = Superseded(all);
             if (superseded.Count == 0)
                 return (0, 0);
@@ -52,8 +65,7 @@ internal sealed class RestorePointTrimmer(IRestorePointStore store, LoggingServi
             var used = store.UsedBytes() ?? 0;
             return (superseded.Count, used * superseded.Count / all.Count);
         }
-        catch (Exception ex) when (ex is ManagementException or UnauthorizedAccessException or COMException
-                                       or InvalidOperationException)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
             logging.Info($"Cleanup: the restore points could not be listed: {ex.Message}");
             return (0, 0);
@@ -67,10 +79,16 @@ internal sealed class RestorePointTrimmer(IRestorePointStore store, LoggingServi
         IReadOnlyList<RestorePointInfo> superseded;
         try
         {
-            superseded = Superseded(store.List());
+            var all = store.List();
+            if (HasUnreadableTime(all))
+            {
+                logging.Warn("Cleanup: a restore point has no readable creation time, so none were removed.");
+                return CleanupOutcome.Failure();
+            }
+
+            superseded = Superseded(all);
         }
-        catch (Exception ex) when (ex is ManagementException or UnauthorizedAccessException or COMException
-                                       or InvalidOperationException)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
             logging.Warn($"Cleanup: the restore points could not be listed: {ex.Message}");
             return CleanupOutcome.Failure();
@@ -79,27 +97,36 @@ internal sealed class RestorePointTrimmer(IRestorePointStore store, LoggingServi
         if (superseded.Count == 0)
             return new CleanupOutcome(0, 0, 0);
 
-        var before = store.UsedBytes();
+        long? before = null;
         var removed = 0;
         var refused = 0;
-        foreach (var point in superseded)
+        try
         {
-            if (cancellationToken.IsCancellationRequested)
-                return Finish(before, removed, refused, stopped: true);
+            before = store.UsedBytes();
+            foreach (var point in superseded)
+            {
+                if (cancellationToken.IsCancellationRequested)
+                    return Finish(before, removed, refused, stopped: true);
 
-            progress?.Report(new CleanupProgress(point.Description, (removed + refused) * 100d / superseded.Count, 0));
-            if (store.Remove(point.SequenceNumber))
-            {
-                removed++;
+                progress?.Report(new CleanupProgress(point.Description, (removed + refused) * 100d / superseded.Count, 0));
+                if (store.Remove(point.SequenceNumber))
+                {
+                    removed++;
+                }
+                else
+                {
+                    refused++;
+                    logging.Info($"Cleanup: restore point {point.SequenceNumber} was not removed.");
+                }
             }
-            else
-            {
-                refused++;
-                logging.Info($"Cleanup: restore point {point.SequenceNumber} was not removed.");
-            }
+
+            return Finish(before, removed, refused, stopped: false);
         }
-
-        return Finish(before, removed, refused, stopped: false);
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logging.Warn($"Cleanup: removing the restore points stopped on an error: {ex.Message}");
+            return removed == 0 ? CleanupOutcome.Failure() : new CleanupOutcome(0, removed, refused + 1);
+        }
     }
 
     private CleanupOutcome Finish(long? before, int removed, int refused, bool stopped)
@@ -131,17 +158,32 @@ internal sealed partial class WindowsRestorePointStore : IRestorePointStore
         {
             using (item)
             {
-                var created = item["CreationTime"] is string text
-                    ? ManagementDateTimeConverter.ToDateTime(text)
-                    : DateTime.MinValue;
                 result.Add(new RestorePointInfo(
                     Convert.ToInt32(item["SequenceNumber"], System.Globalization.CultureInfo.InvariantCulture),
-                    new DateTimeOffset(created),
+                    ParseTime(item["CreationTime"] as string),
                     item["Description"] as string ?? string.Empty));
             }
         }
 
         return result;
+    }
+
+    /// <summary>The creation time of a restore point, or <see cref="RestorePointInfo.UnreadableTime"/> when Windows gave none
+    /// or one that does not parse.</summary>
+    internal static DateTimeOffset ParseTime(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return RestorePointInfo.UnreadableTime;
+
+        try
+        {
+            var created = ManagementDateTimeConverter.ToDateTime(text);
+            return created == DateTime.MinValue ? RestorePointInfo.UnreadableTime : new DateTimeOffset(created);
+        }
+        catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException)
+        {
+            return RestorePointInfo.UnreadableTime;
+        }
     }
 
     public bool Remove(int sequenceNumber) => SRRemoveRestorePoint(sequenceNumber) == 0;

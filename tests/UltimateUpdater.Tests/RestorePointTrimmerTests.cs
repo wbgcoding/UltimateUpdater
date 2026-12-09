@@ -13,12 +13,17 @@ public class RestorePointTrimmerTests
         public long Used { get; set; } = 3000;
         public long PerPoint { get; set; } = 1000;
         public bool ListThrows { get; set; }
+        public bool RemoveThrows { get; set; }
+        public bool UsedThrows { get; set; }
 
         public IReadOnlyList<RestorePointInfo> List() =>
             ListThrows ? throw new InvalidOperationException("no access") : [.. Points];
 
         public bool Remove(int sequenceNumber)
         {
+            if (RemoveThrows)
+                throw new System.Runtime.InteropServices.COMException("gone");
+
             if (Refused.Contains(sequenceNumber))
                 return false;
 
@@ -28,7 +33,7 @@ public class RestorePointTrimmerTests
             return true;
         }
 
-        public long? UsedBytes() => Used;
+        public long? UsedBytes() => UsedThrows ? throw new FormatException("bad size") : Used;
     }
 
     private static RestorePointInfo Point(int sequence, int daysAgo) =>
@@ -46,7 +51,7 @@ public class RestorePointTrimmerTests
     [Fact]
     public void Keeps_exactly_the_newest()
     {
-        // Listed out of order on purpose: the newest is chosen by creation time, not by list position.
+        // Listed out of order on purpose: the newest is chosen by sequence number, not by list position.
         var store = StoreWith(Point(7, 2), Point(9, 0), Point(5, 9), Point(8, 1));
 
         var outcome = Trimmer(store).Trim(null, CancellationToken.None);
@@ -70,6 +75,65 @@ public class RestorePointTrimmerTests
         Assert.Empty(store.Removed);
         Assert.Equal(0, outcome.DeletedFiles);
         Assert.False(outcome.Failed);
+    }
+
+    [Fact]
+    public void A_clock_set_back_does_not_make_an_old_point_the_newest()
+    {
+        // Point 3 was made last but carries an older creation time (the clock moved back): it is still the newest one.
+        var store = StoreWith(Point(1, 5), Point(2, 4), Point(3, 20));
+
+        Trimmer(store).Trim(null, CancellationToken.None);
+
+        Assert.Equal([1, 2], store.Removed);
+        Assert.Equal(3, Assert.Single(store.Points).SequenceNumber);
+    }
+
+    [Fact]
+    public void A_point_with_an_unreadable_time_refuses_the_whole_trim()
+    {
+        var store = StoreWith(Point(1, 3), new RestorePointInfo(2, RestorePointInfo.UnreadableTime, "no time"), Point(3, 0));
+
+        var outcome = Trimmer(store).Trim(null, CancellationToken.None);
+
+        Assert.True(outcome.Failed);
+        Assert.Empty(store.Removed);
+        Assert.Equal(3, store.Points.Count);
+        Assert.Equal((0, 0L), Trimmer(store).Measure());
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("not a date")]
+    [InlineData("99999999999999.000000+000")]
+    public void A_creation_time_that_does_not_parse_reads_as_unreadable_and_never_throws(string? text)
+    {
+        Assert.True(new RestorePointInfo(1, WindowsRestorePointStore.ParseTime(text), string.Empty).HasUnreadableTime);
+    }
+
+    [Fact]
+    public void A_creation_time_that_parses_is_kept()
+    {
+        var parsed = WindowsRestorePointStore.ParseTime("20261208120000.000000+000");
+
+        Assert.False(new RestorePointInfo(1, parsed, string.Empty).HasUnreadableTime);
+        Assert.Equal(2026, parsed.Year);
+    }
+
+    [Fact]
+    public void A_store_that_throws_never_escapes_the_trimmer()
+    {
+        var removing = StoreWith(Point(1, 2), Point(2, 1), Point(3, 0));
+        removing.RemoveThrows = true;
+        var outcome = Trimmer(removing).Trim(null, CancellationToken.None);
+        Assert.True(outcome.Failed);
+        Assert.Equal(3, removing.Points.Count);
+
+        var measuring = StoreWith(Point(1, 1), Point(2, 0));
+        measuring.UsedThrows = true;
+        Assert.Equal((0, 0L), Trimmer(measuring).Measure());
+        Assert.True(Trimmer(measuring).Trim(null, CancellationToken.None).Failed);
     }
 
     [Fact]
