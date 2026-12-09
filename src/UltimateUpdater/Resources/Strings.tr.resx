@@ -1132,6 +1132,15 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>+{0} sürücü daha</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Sürücünün değeri farklı olabilir: Diğer programlar aynı anda yazar ve küçük dosyalar diskte boyutlarından daha fazla yer kaplar.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} sürücüsünde şimdi {1} boş alan var</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} sürücüsünde şimdi {1} boş alan var (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0}: {1} boş</value>
   </data>

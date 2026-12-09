@@ -1132,6 +1132,15 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>+{0} weitere Laufwerke</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Die Zahl des Laufwerks kann abweichen: Andere Programme schreiben gleichzeitig, und kleine Dateien belegen mehr Platz, als sie groß sind.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} hat jetzt {1} frei</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} hat jetzt {1} frei (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0}: {1} frei</value>
   </data>

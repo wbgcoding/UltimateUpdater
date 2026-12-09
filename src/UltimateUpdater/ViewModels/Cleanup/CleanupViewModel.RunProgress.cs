@@ -72,6 +72,7 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(HasFreeSpaceNow));
         OnPropertyChanged(nameof(HasOtherDrives));
         OnPropertyChanged(nameof(HasMoreDrives));
+        RaiseRealGain();
         OnPropertyChanged(nameof(HasLastCleanup));
         OnPropertyChanged(nameof(ShowsRunStatus));
         OnPropertyChanged(nameof(StatusKind));

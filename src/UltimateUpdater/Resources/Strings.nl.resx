@@ -1132,6 +1132,15 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>+{0} andere schijven</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Het cijfer van de schijf kan afwijken: andere programma's schrijven tegelijk en kleine bestanden nemen op schijf meer ruimte in dan hun grootte.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} heeft nu {1} vrij</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} heeft nu {1} vrij (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0}: {1} vrij</value>
   </data>

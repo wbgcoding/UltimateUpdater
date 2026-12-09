@@ -1132,6 +1132,15 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>另有 {0} 个驱动器</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>驱动器显示的数字可能不同：其他程序会同时写入，小文件在磁盘上占用的空间也比其大小更多。</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} 现在有 {1} 可用空间</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} 现在有 {1} 可用空间 (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0}: 可用 {1}</value>
   </data>

@@ -1132,6 +1132,15 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>+{0} autres lecteurs</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Le chiffre du lecteur peut différer : d'autres programmes écrivent en même temps, et les petits fichiers occupent plus de place sur le disque que leur taille.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} dispose maintenant de {1} libres</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} dispose maintenant de {1} libres (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0} : {1} libres</value>
   </data>

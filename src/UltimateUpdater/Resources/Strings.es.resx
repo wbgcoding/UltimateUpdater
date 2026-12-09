@@ -1132,6 +1132,15 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>+{0} unidades más</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>La cifra de la unidad puede diferir: otros programas escriben al mismo tiempo y los archivos pequeños ocupan más espacio en disco que su tamaño.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} ahora tiene {1} libres</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} ahora tiene {1} libres (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0}: {1} libres</value>
   </data>

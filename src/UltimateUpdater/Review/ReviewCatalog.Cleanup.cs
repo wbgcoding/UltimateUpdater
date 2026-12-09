@@ -124,6 +124,21 @@ internal static partial class ReviewCatalog
                 await Task.Delay(1500);
             })));
 
+        // The same finished run with the drive's free space made up: 6 GB more than before, so the real-gain line and its explanation show.
+        Add(list, "cleanup.finished-gain", CleanupArea, "Cleanup run finished, the drive's real free space and the explanation shown", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.FromMilliseconds(30), async viewModel =>
+            {
+                var freeNow = 84_000_000_000L;
+                viewModel.IsLocalFixedReader = _ => true;
+                viewModel.FreeBytesReader = _ => freeNow;
+                await viewModel.PrescanAsync();
+                await viewModel.RunCleanupAsync();
+                await WaitUntilAsync(() => viewModel.IsFinished, 30);
+                freeNow += 6_000_000_000L;
+                viewModel.RefreshDriveFree();
+                await Task.Delay(1500);
+            })));
+
         Add(list, "cleanup.stopped", CleanupArea, "Cleanup run stopped half way", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.FromSeconds(4), async viewModel =>
             {

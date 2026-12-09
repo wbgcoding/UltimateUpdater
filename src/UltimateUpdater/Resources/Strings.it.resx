@@ -1132,6 +1132,15 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>+{0} altre unità</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Il valore dell'unità può differire: altri programmi scrivono nello stesso momento e i file piccoli occupano su disco più spazio della loro dimensione.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} ora ha {1} liberi</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} ora ha {1} liberi (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0}: {1} liberi</value>
   </data>

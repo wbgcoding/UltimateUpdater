@@ -250,6 +250,7 @@ public partial class CleanupViewModel : ObservableObject
         OnPropertyChanged(nameof(FreeSpaceNowText));
         OnPropertyChanged(nameof(OtherDriveLines));
         OnPropertyChanged(nameof(MoreDrivesText));
+        RaiseRealGain();
         OnPropertyChanged(nameof(LastCleanupText));
         OnPropertyChanged(nameof(EmptyCountText));
         OnPropertyChanged(nameof(TotalText));

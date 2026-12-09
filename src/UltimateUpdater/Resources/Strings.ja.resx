@@ -1132,6 +1132,15 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>ほか {0} ドライブ</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>ドライブの数値は異なる場合があります。他のプログラムが同時に書き込むことがあり、小さなファイルはサイズよりも多くのディスク領域を使うためです。</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} の空きは {1} になりました</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} の空きは {1} になりました (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0}: 空き {1}</value>
   </data>

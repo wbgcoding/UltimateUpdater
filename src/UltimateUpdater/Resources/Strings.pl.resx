@@ -1132,6 +1132,15 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>Więcej dysków: +{0}</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Wartość dla dysku może się różnić: inne programy zapisują dane w tym samym czasie, a małe pliki zajmują na dysku więcej miejsca, niż wynosi ich rozmiar.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} ma teraz {1} wolnego miejsca</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} ma teraz {1} wolnego miejsca (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0}: {1} wolne</value>
   </data>

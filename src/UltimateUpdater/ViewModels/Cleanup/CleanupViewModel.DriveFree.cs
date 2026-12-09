@@ -37,6 +37,7 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(OtherDriveLines));
         OnPropertyChanged(nameof(HasMoreDrives));
         OnPropertyChanged(nameof(MoreDrivesText));
+        RaiseRealGain();
     }
 
     /// <summary>The roots the current selection can change, system drive first.</summary>

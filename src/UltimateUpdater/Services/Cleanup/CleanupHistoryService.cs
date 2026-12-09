@@ -57,6 +57,12 @@ public sealed class CleanupHistoryEntry
     /// <c>schedule:&lt;id&gt;</c>); null for a run from the window.</summary>
     public string? Origin { get; set; }
 
+    /// <summary>Free bytes on the system drive right before the run; null in older records or when the drive could not be read.</summary>
+    public long? FreeBefore { get; set; }
+
+    /// <summary>Free bytes on the system drive when the run ended; null as <see cref="FreeBefore"/>.</summary>
+    public long? FreeAfter { get; set; }
+
     public List<CleanupHistoryArea> Areas { get; set; } = [];
 }
 

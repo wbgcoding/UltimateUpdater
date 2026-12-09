@@ -26,11 +26,11 @@ public partial class CleanupViewModelTests
             DriveLetter = drive + ":",
         };
 
-    private static CleanupViewModel CreateWithTargets(params CleanupTarget[] targets)
+    private CleanupViewModel CreateWithTargets(params CleanupTarget[] targets)
     {
         var logging = new LoggingService();
         var viewModel = new CleanupViewModel(
-            new RecordingCleanupService(logging), logging, CreateSettings(), history: null,
+            new RecordingCleanupService(logging), logging, CreateSettings(), history: CreateHistory(),
             catalogBuilder: _ => targets);
         WpfHarness.WaitForCleanupCatalog(viewModel);
         viewModel.IsLocalFixedReader = _ => true;

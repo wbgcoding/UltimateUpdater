@@ -323,6 +323,9 @@ public partial class CleanupViewModel
         var diskCleanupLane = selected.Where(i => LaneFor(i.Target.Kind) == CleanupLane.DiskCleanup).ToList();
         var defragLane = selected.Where(i => LaneFor(i.Target.Kind) == CleanupLane.Defrag).ToList();
 
+        // The starting figure of the real-gain comparison, read before anything of this run touches the disk.
+        RecordFreeBeforeRun();
+
         // One restore-point decision for the run, started before any lane so it runs in parallel with the repair, disk-cleanup and defrag lanes. Only the file lane removes anything, so only it waits on the result.
         var restorePointTask = NeedsRestorePointForRun(selected, elevationRefused)
             ? CreateRestorePointAsync(_cleanCts.Token)

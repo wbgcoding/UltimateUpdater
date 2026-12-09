@@ -1132,6 +1132,15 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
     <value>+{0} unități în plus</value>
   </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Cifra unității poate diferi: alte programe scriu în același timp, iar fișierele mici ocupă pe disc mai mult spațiu decât dimensiunea lor.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} are acum {1} liber</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} are acum {1} liber (+{2})</value>
+  </data>
   <data name="CleanupFreeSpaceDrive" xml:space="preserve">
     <value>{0}: {1} liber</value>
   </data>
