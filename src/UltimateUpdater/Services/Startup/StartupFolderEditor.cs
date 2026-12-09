@@ -44,6 +44,9 @@ internal sealed record StartupFolderEditorOptions
     public string UserFolder { get; init; } =
         Environment.GetFolderPath(Environment.SpecialFolder.Startup, Environment.SpecialFolderOption.DoNotVerify);
 
+    /// <summary>The all-users startup folder, read (never written) here to keep the old command of an edited shortcut; null when the shell names none.</summary>
+    public string? CommonFolder { get; init; } = KnownFolderPaths.CommonStartup();
+
     /// <summary>The sub path of HKCU the StartupApproved key lives below. Empty for the real hive; a test uses its own subkey.</summary>
     public string UserRootPath { get; init; } = string.Empty;
 
@@ -139,11 +142,18 @@ internal sealed class StartupFolderEditor
 
         if (common)
         {
-            return await RunAdminAsync(new StartupFolderRequest
+            // The old command is read before anything is sent (the common folder is readable without admin rights): the
+            // helper overwrites the shortcut in place, so this is the only copy an undo can come from.
+            var oldCommon = ReadCommonCommand(entry.Name);
+            var done = await RunAdminAsync(new StartupFolderRequest
             {
                 Action = StartupFolderRequest.Edit, Name = entry.Name, Target = target, Arguments = arguments ?? string.Empty,
                 CallerSid = CallerSid(),
             }, entry.Name, backupApprovedKey: false, cancellationToken);
+
+            return done.Outcome == StartupFolderOutcome.Done && oldCommon is { } was
+                ? done with { Undo = new StartupFolderEditUndo(entry.Location, entry.Name, was.Target, was.Arguments) }
+                : done;
         }
 
         try
@@ -314,6 +324,23 @@ internal sealed class StartupFolderEditor
         }
 
         return new StartupFolderResult(StartupFolderOutcome.Done, resultName);
+    }
+
+    /// <summary>The stored target and arguments of a shortcut of the common folder, or null when it cannot be read.</summary>
+    private (string Target, string Arguments)? ReadCommonCommand(string name)
+    {
+        try
+        {
+            if (_options.CommonFolder is not { Length: > 0 } folder || !StartupFolderRules.IsPlainName(name))
+                return null;
+
+            var path = Path.Combine(folder, name);
+            return File.Exists(path) ? StartMenuShortcuts.ReadCommand(path) : null;
+        }
+        catch (Exception ex) when (IsExpected(ex))
+        {
+            return null;
+        }
     }
 
     private static bool MachineApprovedKeyExists()

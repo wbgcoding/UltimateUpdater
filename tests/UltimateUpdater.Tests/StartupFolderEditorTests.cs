@@ -20,6 +20,7 @@ public sealed class StartupFolderEditorTests : IDisposable
 
     private readonly string _rootPath = @"Software\wu-test-startup-folder-" + Guid.NewGuid().ToString("N");
     private readonly string _folder = Directory.CreateTempSubdirectory("wu-startup-").FullName;
+    private readonly string _common = Directory.CreateTempSubdirectory("wu-startup-common-").FullName;
     private readonly string _targets = Directory.CreateTempSubdirectory("wu-startup-targets-").FullName;
     private readonly List<string> _recycled = [];
     private readonly List<IReadOnlyList<string>> _backups = [];
@@ -30,6 +31,7 @@ public sealed class StartupFolderEditorTests : IDisposable
         Registry.CurrentUser.DeleteSubKeyTree(_rootPath, throwOnMissingSubKey: false);
         Directory.Delete(_folder, recursive: true);
         Directory.Delete(_targets, recursive: true);
+        Directory.Delete(_common, recursive: true);
     }
 
     private sealed class FakeAdmin : IStartupAdminHost
@@ -57,6 +59,7 @@ public sealed class StartupFolderEditorTests : IDisposable
     private StartupFolderEditor Editor(FakeAdmin? admin = null, bool recycleWorks = true) => new(new LoggingService(), new StartupFolderEditorOptions
     {
         UserFolder = _folder,
+        CommonFolder = _common,
         UserRootPath = _rootPath,
         UserSid = "S-1-5-21-1-2-3-1001",
         Admin = admin,
@@ -288,6 +291,34 @@ public sealed class StartupFolderEditorTests : IDisposable
         Assert.Equal(target, item.GetProperty("target").GetString());
         Assert.Equal("S-1-5-21-1-2-3-1001", item.GetProperty("callerSid").GetString());
         Assert.Equal(5, item.EnumerateObject().Count());
+    }
+
+    [Fact]
+    public async Task A_common_folder_edit_hands_back_the_old_command_read_before_the_helper_ran()
+    {
+        var first = Target("first.exe");
+        StartMenuShortcuts.WriteLink(Path.Combine(_common, "Chat.lnk"), first, "--old", keepExisting: false);
+        var admin = new FakeAdmin { Answer = Result(true) };
+
+        var result = await Editor(admin).EditShortcutAsync(Entry("Chat.lnk", StartupLocation.StartupFolderCommon), Target("second.exe"), "--new");
+
+        Assert.Equal(StartupFolderOutcome.Done, result.Outcome);
+        Assert.Equal(first, result.Undo?.Target, ignoreCase: true);
+        Assert.Equal("--old", result.Undo?.Arguments);
+        Assert.Equal(StartupLocation.StartupFolderCommon, result.Undo?.Location);
+        Assert.Equal("Chat.lnk", result.Undo?.Name);
+    }
+
+    [Fact]
+    public async Task A_failed_common_folder_edit_offers_no_undo()
+    {
+        StartMenuShortcuts.WriteLink(Path.Combine(_common, "Chat.lnk"), Target("first.exe"), "--old", keepExisting: false);
+        var admin = new FakeAdmin { Answer = Result(false) };
+
+        var result = await Editor(admin).EditShortcutAsync(Entry("Chat.lnk", StartupLocation.StartupFolderCommon), Target("second.exe"), null);
+
+        Assert.NotEqual(StartupFolderOutcome.Done, result.Outcome);
+        Assert.Null(result.Undo);
     }
 
     [Fact]
