@@ -24,6 +24,8 @@ public interface ICliOutput
 /// </summary>
 public sealed class CliConsole : ICliOutput, IDisposable
 {
+    private const int StdInputHandle = -10;
+    private const uint HandleFlagInherit = 1;
     private const int StdOutputHandle = -11;
     private const int StdErrorHandle = -12;
     private const int AttachParentProcess = -1;
@@ -86,8 +88,34 @@ public sealed class CliConsole : ICliOutput, IDisposable
         if (!attached)
             _ = AttachConsole(AttachParentProcess);
 
+        MakeStandardHandlesPrivate();
         return console;
     }
+
+    /// <summary>
+    /// Takes the inherit flag off this process's own standard handles. A tool the run starts must never be handed the
+    /// caller's output pipe, file or terminal (it could write into it, or hold it open after the run ends so the caller's
+    /// pipeline never sees the end); every child gets pipes of its own instead. Returns how many handles were changed.
+    /// </summary>
+    internal static int MakeStandardHandlesPrivate()
+    {
+        var changed = 0;
+        foreach (var which in new[] { StdInputHandle, StdOutputHandle, StdErrorHandle })
+        {
+            if (MakeNotInheritable(GetStdHandle(which)))
+                changed++;
+        }
+
+        return changed;
+    }
+
+    /// <summary>Clears the inherit flag of one handle; false for an invalid or unsuitable handle.</summary>
+    internal static bool MakeNotInheritable(IntPtr handle) =>
+        handle != IntPtr.Zero && handle != new IntPtr(-1) && SetHandleInformation(handle, HandleFlagInherit, 0);
+
+    /// <summary>True when a child started with inherited handles would get this one.</summary>
+    internal static bool IsInheritable(IntPtr handle) =>
+        GetHandleInformation(handle, out var flags) && (flags & HandleFlagInherit) != 0;
 
     public void WriteLine(string line) => _out.Write(Clean(line));
 
@@ -192,6 +220,14 @@ public sealed class CliConsole : ICliOutput, IDisposable
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern uint GetFileType(IntPtr handle);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetHandleInformation(IntPtr handle, uint mask, uint flags);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetHandleInformation(IntPtr handle, out uint flags);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
