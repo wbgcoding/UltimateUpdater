@@ -3971,6 +3971,12 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>自動起動の変更 1 件</value>
   </data>
+  <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
+    <value>この変更には管理者権限が必要なため、キャンセルされました。</value>
+  </data>
+  <data name="AutostartChangeFailed" xml:space="preserve">
+    <value>変更を適用できませんでした。</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>1時間後に通知</value>
   </data>

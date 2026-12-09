@@ -3971,6 +3971,12 @@ Esto no se puede deshacer.</value>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 cambio de inicio automático</value>
   </data>
+  <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
+    <value>El cambio necesita permisos de administrador y se canceló.</value>
+  </data>
+  <data name="AutostartChangeFailed" xml:space="preserve">
+    <value>No se pudo aplicar el cambio.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Recordármelo en 1 hora</value>
   </data>

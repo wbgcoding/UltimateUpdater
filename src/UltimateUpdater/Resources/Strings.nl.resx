@@ -3971,6 +3971,12 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 wijziging aan automatisch starten</value>
   </data>
+  <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
+    <value>De wijziging heeft beheerdersrechten nodig en is geannuleerd.</value>
+  </data>
+  <data name="AutostartChangeFailed" xml:space="preserve">
+    <value>De wijziging kon niet worden toegepast.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Herinner me over 1 uur</value>
   </data>

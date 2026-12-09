@@ -3971,6 +3971,12 @@ Continuați cu drepturi de administrator?</value>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 modificare de pornire automată</value>
   </data>
+  <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
+    <value>Modificarea are nevoie de drepturi de administrator și a fost anulată.</value>
+  </data>
+  <data name="AutostartChangeFailed" xml:space="preserve">
+    <value>Modificarea nu a putut fi aplicată.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Reamintește-mi peste 1 oră</value>
   </data>

@@ -3971,6 +3971,12 @@ Continuare con privilegi di amministratore?</value>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 modifica all'avvio automatico</value>
   </data>
+  <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
+    <value>La modifica richiede i diritti di amministratore ed è stata annullata.</value>
+  </data>
+  <data name="AutostartChangeFailed" xml:space="preserve">
+    <value>Non è stato possibile applicare la modifica.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Ricordamelo tra 1 ora</value>
   </data>

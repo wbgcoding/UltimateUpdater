@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using static UltimateUpdater.Services.Platform.ComLateBound;
 
@@ -28,7 +29,7 @@ internal sealed class StartupTaskControl : IStartupTaskControl
     internal const int PathNotFound = unchecked((int)0x80070003);
 
     /// <summary>A task path is a backslash-rooted path of plain segments: no drive, no dots, no control characters.</summary>
-    internal static bool IsValidTaskPath(string? path)
+    internal static bool IsValidTaskPath([NotNullWhen(true)] string? path)
     {
         if (string.IsNullOrEmpty(path) || path.Length > 260 || path[0] != '\\' || path.Length == 1 || path[^1] == '\\')
             return false;

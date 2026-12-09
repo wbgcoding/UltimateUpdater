@@ -23,7 +23,7 @@ public static partial class ElevatedWorker
     private static readonly ConcurrentDictionary<string, SemaphoreSlim> Lanes = new();
 
     private static SemaphoreSlim LaneFor(string kind) =>
-        Lanes.GetOrAdd(kind, _ => new SemaphoreSlim(1, 1));
+        Lanes.GetOrAdd(StartupWorker.IsStartupKind(kind) ? StartupWorker.LaneName : kind, _ => new SemaphoreSlim(1, 1));
 
     /// <summary>
     /// The cross-category exclusion on top of the per-kind lane: an elevated install only waits on the two

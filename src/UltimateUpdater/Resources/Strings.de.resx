@@ -3971,6 +3971,12 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 Autostart-Änderung</value>
   </data>
+  <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
+    <value>Die Änderung braucht Admin-Rechte und wurde abgebrochen.</value>
+  </data>
+  <data name="AutostartChangeFailed" xml:space="preserve">
+    <value>Die Änderung konnte nicht angewendet werden.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>In 1 Stunde erinnern</value>
   </data>

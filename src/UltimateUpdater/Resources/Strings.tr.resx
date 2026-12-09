@@ -3971,6 +3971,12 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
     <value>1 otomatik başlatma değişikliği</value>
   </data>
+  <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
+    <value>Değişiklik yönetici hakları gerektiriyor ve iptal edildi.</value>
+  </data>
+  <data name="AutostartChangeFailed" xml:space="preserve">
+    <value>Değişiklik uygulanamadı.</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>1 saat sonra hatırlat</value>
   </data>

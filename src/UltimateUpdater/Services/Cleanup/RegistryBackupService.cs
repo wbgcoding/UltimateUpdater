@@ -66,7 +66,8 @@ public static partial class RegistryBackupService
     /// </summary>
     internal static async Task<RegistryBackupResult?> BackupRootsBeforeWriteAsync(
         IReadOnlyList<string> rootKeys, string backupFolder, int retentionCount, LoggingService logging,
-        CancellationToken cancellationToken, string? allowedRoot = null, int maxValueBytes = MaxValueBytes)
+        CancellationToken cancellationToken, string? allowedRoot = null, int maxValueBytes = MaxValueBytes,
+        bool valuesOnly = false)
     {
         if (rootKeys.Count == 0)
             return null;
@@ -137,7 +138,7 @@ public static partial class RegistryBackupService
             // backup stays a plain, importable .reg file.
             try
             {
-                var section = ExportKeyTreeTextOrNull(rootKey, logging, cancellationToken, maxValueBytes: maxValueBytes);
+                var section = ExportKeyTreeTextOrNull(rootKey, logging, cancellationToken, maxValueBytes: maxValueBytes, valuesOnly: valuesOnly);
                 if (section is null)
                 {
                     // A link (or a key gone since the check): nothing was read, so nothing under it may be
@@ -287,7 +288,7 @@ public static partial class RegistryBackupService
     /// one on the last segment).</summary>
     internal static string? ExportKeyTreeTextOrNull(
         string rootKey, LoggingService? logging = null, CancellationToken cancellationToken = default,
-        long maxExportBytes = MaxExportBytes, int maxValueBytes = MaxValueBytes)
+        long maxExportBytes = MaxExportBytes, int maxValueBytes = MaxValueBytes, bool valuesOnly = false)
     {
         var sb = new StringBuilder(RegHeader).Append("\r\n").Append("\r\n");
 
@@ -318,7 +319,7 @@ public static partial class RegistryBackupService
             return null;
 
         using (key)
-            ExportKeyRecursive(key, rootKey, sb, depth: 0, logging, cancellationToken, maxExportBytes, maxValueBytes);
+            ExportKeyRecursive(key, rootKey, sb, depth: 0, logging, cancellationToken, maxExportBytes, maxValueBytes, valuesOnly);
 
         return sb.ToString();
     }
@@ -368,7 +369,7 @@ public static partial class RegistryBackupService
 
     private static void ExportKeyRecursive(
         RegistryKey key, string keyPath, StringBuilder sb, int depth, LoggingService? logging, CancellationToken cancellationToken,
-        long maxExportBytes, int maxValueBytes)
+        long maxExportBytes, int maxValueBytes, bool valuesOnly = false)
     {
         // Per key, not per root: one root can hold a very large tree, and Stop must not wait for all of it.
         // Cancelling abandons the export, so the caller deletes nothing.
@@ -383,6 +384,10 @@ public static partial class RegistryBackupService
         }
 
         sb.Append("\r\n");
+
+        // Only the key's own values (a service key whose subkeys the user cannot read): nothing below it is walked.
+        if (valuesOnly)
+            return;
 
         foreach (var subKeyName in key.GetSubKeyNames())
         {
@@ -404,7 +409,7 @@ public static partial class RegistryBackupService
             if (child is null)
                 continue; // vanished, or a confirmed real link (already logged by OpenKeyForExport)
 
-            ExportKeyRecursive(child, childPath, sb, depth + 1, logging, cancellationToken, maxExportBytes, maxValueBytes);
+            ExportKeyRecursive(child, childPath, sb, depth + 1, logging, cancellationToken, maxExportBytes, maxValueBytes, valuesOnly);
         }
     }
 

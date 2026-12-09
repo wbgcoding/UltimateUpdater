@@ -40,6 +40,9 @@ internal sealed record StartupChangerOptions
     /// <summary>Exports the given key roots (shorthand text such as <c>HKCU\Software\...</c>) to an undo file; null = nothing was saved.</summary>
     public Func<IReadOnlyList<string>, CancellationToken, Task<RegistryBackupService.RegistryBackupResult?>>? Backup { get; init; }
 
+    /// <summary>The same for keys saved with their own values only (a service key; its subkeys are not readable unelevated).</summary>
+    public Func<IReadOnlyList<string>, CancellationToken, Task<RegistryBackupService.RegistryBackupResult?>>? BackupValues { get; init; }
+
     /// <summary>Moves a file to the recycle bin; true when it moved.</summary>
     public Func<string, bool>? Recycle { get; init; }
 
@@ -51,6 +54,9 @@ internal sealed record StartupChangerOptions
     public Action<string>? OpenUri { get; init; }
 
     public IStartupTaskControl? Tasks { get; init; }
+
+    /// <summary>The admin helper; null = machine-scope changes cannot be sent (a copy without a session).</summary>
+    public IStartupAdminHost? Admin { get; init; }
 }
 
 /// <summary>
@@ -59,7 +65,7 @@ internal sealed record StartupChangerOptions
 /// remove a broken entry with an undo copy. Anything that needs admin rights (machine scope, services, a task the
 /// account may not edit) returns <see cref="StartupChangeOutcome.NeedsElevation"/> and nothing is touched here.
 /// </summary>
-internal sealed class StartupChanger
+internal sealed partial class StartupChanger
 {
     private const string OwnTaskPrefix = "UltimateUpdater ";
     private const string MicrosoftTasks = @"\Microsoft\";
@@ -68,14 +74,18 @@ internal sealed class StartupChanger
     private readonly LoggingService _logging;
     private readonly StartupChangerOptions _options;
     private readonly Func<IReadOnlyList<string>, CancellationToken, Task<RegistryBackupService.RegistryBackupResult?>> _backup;
+    private readonly Func<IReadOnlyList<string>, CancellationToken, Task<RegistryBackupService.RegistryBackupResult?>> _backupValues;
     private readonly Func<string, bool> _recycle;
     private readonly Action<string, string?> _launch;
     private readonly Action<string> _openFolder;
     private readonly Action<string> _openUri;
     private readonly IStartupTaskControl _tasks;
+    private readonly IStartupAdminHost? _admin;
 
-    public StartupChanger(LoggingService logging, RegistryCleanupSettings? registryBackup = null)
-        : this(logging, new StartupChangerOptions(), registryBackup)
+    public StartupChanger(LoggingService logging, RegistryCleanupSettings? registryBackup = null,
+        Elevation.ElevatedHost? elevated = null)
+        : this(logging, new StartupChangerOptions { Admin = elevated is null ? null : new ElevatedStartupAdminHost(elevated) },
+            registryBackup)
     {
     }
 
@@ -87,11 +97,14 @@ internal sealed class StartupChanger
         var retention = registryBackup?.RetentionCount ?? 5;
         _backup = options.Backup ?? ((roots, token) =>
             RegistryBackupService.BackupRootsBeforeWriteAsync(roots, folder, retention, logging, token));
+        _backupValues = options.BackupValues ?? ((roots, token) =>
+            RegistryBackupService.BackupRootsBeforeWriteAsync(roots, folder, retention, logging, token, valuesOnly: true));
         _recycle = options.Recycle ?? (path => RecycleBinDeleter.DeleteToRecycleBin(path, logging));
         _launch = options.Launch ?? ((target, arguments) => UriLauncher.LaunchDetached(target, logging, arguments: arguments));
         _openFolder = options.OpenFolder ?? (path => UriLauncher.LaunchFolderDetached(path, logging));
         _openUri = options.OpenUri ?? (uri => UriLauncher.LaunchDetached(uri, logging));
         _tasks = options.Tasks ?? new StartupTaskControl();
+        _admin = options.Admin;
     }
 
     /// <summary>
@@ -283,7 +296,7 @@ internal sealed class StartupChanger
             return StartupChangeOutcome.Refused;
 
         // The app's own tasks are managed by the app's own settings, never from this list.
-        if (entry.IsOwn || path![(path.LastIndexOf('\\') + 1)..].StartsWith(OwnTaskPrefix, StringComparison.OrdinalIgnoreCase))
+        if (entry.IsOwn || path[(path.LastIndexOf('\\') + 1)..].StartsWith(OwnTaskPrefix, StringComparison.OrdinalIgnoreCase))
             return StartupChangeOutcome.Refused;
 
         if (path.StartsWith(MicrosoftTasks, StringComparison.OrdinalIgnoreCase) || entry.Locked)
