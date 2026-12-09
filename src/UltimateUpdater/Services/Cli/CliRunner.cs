@@ -97,8 +97,6 @@ internal sealed partial class CliRunner(ICliOutput output, LoggingService loggin
     };
 
     // The three commands arrive with the next steps; until then each one says so and fails the call.
-    private Task<int> InstallAsync(CliCommand command, CancellationToken cancellationToken) => Task.FromResult(NotYet());
-
     private Task<int> CleanupAsync(CliCommand command, CancellationToken cancellationToken) => Task.FromResult(NotYet());
 
     private int NotYet() => Usage("this command is not available yet");

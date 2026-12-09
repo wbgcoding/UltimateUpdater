@@ -51,7 +51,8 @@ internal sealed class CliTestKit : IDisposable
         };
 
     /// <summary>A runner over a real scan of the given fake sources (and, when given, a real install queue over them).</summary>
-    public CliRunner Runner(IReadOnlyList<FakeSource> sources, bool withQueue = false, TimeProvider? time = null)
+    public CliRunner Runner(
+        IReadOnlyList<FakeSource> sources, bool withQueue = false, TimeProvider? time = null, Func<IReadOnlyList<string>>? runningProcesses = null)
     {
         var orchestrator = new ScanOrchestrator(sources, Logging, _ => true);
         return new CliRunner(Output, Logging, new CliServices
@@ -60,7 +61,7 @@ internal sealed class CliTestKit : IDisposable
             History = History,
             Scan = orchestrator,
             Queue = withQueue ? new InstallQueue(sources, Settings, History, Logging, null, isMockSession: true) : null,
-            Blockers = withQueue ? new Services.Install.InstallBlockers(runningProcessNames: () => []) : null,
+            Blockers = withQueue ? new Services.Install.InstallBlockers(runningProcessNames: runningProcesses ?? (() => [])) : null,
             Time = time ?? TimeProvider.System,
         });
     }

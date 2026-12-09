@@ -1,6 +1,7 @@
 using System.IO;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Cli;
+using UltimateUpdater.Services.Elevation;
 using UltimateUpdater.Services.Sources;
 using UltimateUpdater.Services.Uninstall;
 
@@ -88,6 +89,9 @@ public partial class App : Application
             || (command.Kind == CliCommandKind.List && command.ListTarget == CliListTarget.Profiles);
 
         ScanOrchestrator? scan = null;
+        InstallQueue? queue = null;
+        Services.Install.InstallBlockers? blockers = null;
+        HistoryService? history = null;
         if (needsScan)
         {
             Services.Security.MalwareScanner.ScanDownloads = settings.Current.Security.ScanDownloads;
@@ -97,12 +101,29 @@ public partial class App : Application
             scan = new ScanOrchestrator(
                 sources, logging, id => settings.Current.Sources.GetValueOrDefault(id, true),
                 maxParallelSources: () => settings.Current.Scan.MaxParallelSources);
+
+            if (command.Kind == CliCommandKind.Install)
+            {
+                // As early as the window does it: before anything can start an elevated job.
+                ElevationService.LockSelfImage(logging);
+                history = new HistoryService(logging);
+
+                // The one administrator prompt for the run, shared by every admin item, disposed with the app.
+                _elevated = new ElevatedHost(logging);
+                queue = new InstallQueue(sources, settings, history, logging, _elevated, isMockSession: args.Contains("--mock-sources"));
+                blockers = new Services.Install.InstallBlockers(
+                    new Services.Sources.Shared.InstallLocationResolver(WindowsRegistryView.Instance),
+                    packagedApps: new Services.Platform.PackagedApps(WindowsRegistryView.Instance));
+            }
         }
 
         return new CliServices
         {
             Settings = settings,
             Scan = scan,
+            Queue = queue,
+            Blockers = blockers,
+            History = history,
             Profiles = needsProfiles ? new CleanupProfileStore(settings, logging) : null,
             ReadPrograms = needsPrograms
                 ? token => new InstalledProgramInventory(
