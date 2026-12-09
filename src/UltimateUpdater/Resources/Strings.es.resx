@@ -4154,4 +4154,16 @@ Esto no se puede deshacer.</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>Desactivado de nuevo {0} veces</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>¿Seguir comprobando en segundo plano?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater puede seguir ejecutando sus búsquedas programadas después de cerrarlo, para que sigas enterándote de las novedades.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Comprobar en segundo plano</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Solo con la app abierta</value>
+  </data>
 </root>

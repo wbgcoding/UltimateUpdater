@@ -4154,4 +4154,16 @@ Continuar com direitos de administrador?</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>Desligado novamente {0} vezes</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Continuar a verificar em segundo plano?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>O Ultimate Updater pode continuar a executar as pesquisas agendadas depois de o fechar, para que continue a saber das novas atualizações.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Verificar em segundo plano</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Só com a app aberta</value>
+  </data>
 </root>

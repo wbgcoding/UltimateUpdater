@@ -4154,4 +4154,16 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>Wyłączono ponownie {0} razy</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Sprawdzać dalej w tle?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater może dalej wykonywać zaplanowane wyszukiwania po zamknięciu, abyś nadal dowiadywał się o nowych aktualizacjach.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Sprawdzaj w tle</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Tylko przy otwartej aplikacji</value>
+  </data>
 </root>

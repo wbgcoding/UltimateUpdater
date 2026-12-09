@@ -43,6 +43,17 @@ internal static partial class ReviewCatalog
             DialogKind.Question, "Ultimate Updater", "Keep the changes?", "The settings were changed and not saved.", "Save", "Discard",
             tertiaryText: "Keep editing"));
 
+        Add(list, "dialog-background-ask", DialogArea, "First-close question: keep checking in the background", s =>
+        {
+            var loc = LocalizationService.Instance;
+            return Task.FromResult(new ReviewScene
+            {
+                Window = new MessageDialogWindow(new MessageDialogViewModel(
+                    DialogKind.Question, "Ultimate Updater", loc["BackgroundAskTitle"], loc["BackgroundAskText"],
+                    loc["BackgroundAskYes"], loc["BackgroundAskNo"])),
+            });
+        });
+
         Add(list, "dialog.preflight", DialogArea, "Install pre-flight with a critical line and an action", s =>
         {
             var lines = new List<InstallPreflightLineViewModel>

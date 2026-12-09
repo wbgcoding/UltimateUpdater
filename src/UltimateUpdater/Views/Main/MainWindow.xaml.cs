@@ -78,13 +78,28 @@ public partial class MainWindow : FluentWindow
                 return;
 
             // Closing the window during an install would end the process, and the elevated worker stops with the app, abandoning an approved batch. Close-to-tray keeps the interval scanner alive; a real exit comes from the tray menu.
-            if (viewModel.IsInstalling || _settings.Current.Ui.CloseToTray || app.StartedInTray
-                || (app.StartedInBackground && viewModel.WorkIsRunning))
+            var hidesInstead = viewModel.IsInstalling || _settings.Current.Ui.CloseToTray || app.StartedInTray
+                || (app.StartedInBackground && viewModel.WorkIsRunning);
+            if (hidesInstead)
             {
                 args.Cancel = true;
                 _logging?.Info("Main window closing: hidden to tray");
                 Hide();
                 _logging?.Info("Main window hidden");
+                return;
+            }
+
+            // The question comes once, on the first close that would end the app; the close waits for the answer.
+            if (_askingBackground)
+            {
+                args.Cancel = true;
+                return;
+            }
+
+            if (FirstCloseQuestion.ShouldAsk(_settings.Current.Automation, App.IsUnattended, hidesInstead))
+            {
+                args.Cancel = true;
+                _ = AskBackgroundThenExitAsync(app);
                 return;
             }
 
@@ -97,6 +112,49 @@ public partial class MainWindow : FluentWindow
             if (!app.IsExiting)
                 args.Cancel = true;
         };
+    }
+
+    /// <summary>True while the first-close question is on screen, so a second close does not stack another.</summary>
+    private bool _askingBackground;
+
+    /// <summary>Asks whether scheduled scans should keep running in the background. True = yes, false = no, null = dismissed; tests replace it so no dialog is shown.</summary>
+    internal Func<Task<bool?>> AskBackground { get; set; } = AskBackgroundWithDialog;
+
+    private static Task<bool?> AskBackgroundWithDialog()
+    {
+        var loc = LocalizationService.Instance;
+        var yes = Dialogs.Confirm(
+            loc["BackgroundAskTitle"],
+            loc["BackgroundAskText"],
+            confirmText: loc["BackgroundAskYes"],
+            cancelText: loc["BackgroundAskNo"]);
+        return Task.FromResult<bool?>(yes);
+    }
+
+    /// <summary>The close was cancelled to ask: records the answer, then exits as the close would have.</summary>
+    private async Task AskBackgroundThenExitAsync(App app)
+    {
+        _askingBackground = true;
+        try
+        {
+            var answer = await AskBackground();
+            var sync = _viewModel.AutomationLinks?.SyncNow ?? (() => Task.CompletedTask);
+            await FirstCloseQuestion.ApplyAnswer(answer, _settings.Current.Automation, sync);
+            _settings.Save();
+            _logging?.Info($"First close question answered: {(answer == true ? "background" : answer == false ? "app open only" : "dismissed")}");
+        }
+        catch (Exception ex)
+        {
+            // The question must never keep the app from closing.
+            _logging?.Warn($"First close question failed: {ex.Message}");
+        }
+        finally
+        {
+            _askingBackground = false;
+        }
+
+        _logging?.Info("Main window closing: exiting the app");
+        app.ExitApplication();
     }
 
     /// <summary>Test seam: the real hook waits for the next composited frame via <see cref="System.Windows.Media.CompositionTarget.Rendering"/>, which a headless render test never gets, so a test runs its callback synchronously instead.</summary>

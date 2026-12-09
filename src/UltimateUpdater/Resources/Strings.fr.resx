@@ -4154,4 +4154,16 @@ Continuer avec les droits administrateur ?</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>Désactivé à nouveau {0} fois</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Continuer la vérification en arrière-plan ?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater peut continuer à lancer ses recherches planifiées après sa fermeture, pour que vous soyez toujours informé des nouvelles mises à jour.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Vérifier en arrière-plan</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Seulement quand l'app est ouverte</value>
+  </data>
 </root>

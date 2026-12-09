@@ -4154,4 +4154,16 @@ Doorgaan met beheerdersrechten?</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>{0} keer opnieuw uitgezet</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Op de achtergrond blijven controleren?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater kan zijn geplande zoekacties blijven uitvoeren nadat je het hebt gesloten, zodat je nieuwe updates blijft zien.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Op de achtergrond controleren</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Alleen als de app open is</value>
+  </data>
 </root>

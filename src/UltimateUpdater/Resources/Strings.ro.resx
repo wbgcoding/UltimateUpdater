@@ -4154,4 +4154,16 @@ Continuați cu drepturi de administrator?</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>Oprit din nou de {0} ori</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Continui verificarea în fundal?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater poate continua căutările programate și după ce îl închizi, ca să afli în continuare despre actualizările noi.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Verifică în fundal</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Doar cât timp aplicația e deschisă</value>
+  </data>
 </root>

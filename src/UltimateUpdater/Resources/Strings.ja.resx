@@ -4154,4 +4154,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>{0} 回オフに戻しました</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>バックグラウンドで確認を続けますか？</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>閉じた後も Ultimate Updater が予定された検索を続けるので、新しい更新を見逃しません。</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>バックグラウンドで確認</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>アプリを開いている間だけ</value>
+  </data>
 </root>

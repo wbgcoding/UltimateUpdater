@@ -4154,4 +4154,16 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>{0}-mal wieder ausgeschaltet</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Im Hintergrund weiter prüfen?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater kann geplante Suchen auch nach dem Schließen ausführen, damit du weiter von neuen Updates erfährst.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Im Hintergrund prüfen</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Nur bei offener App</value>
+  </data>
 </root>

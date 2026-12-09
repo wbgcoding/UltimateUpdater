@@ -4154,4 +4154,16 @@ Continue with admin rights?</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>Switched off again {0} times</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Keep checking in the background?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater can keep running its scheduled scans after you close it, so you still hear about new updates.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Check in the background</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Only while the app is open</value>
+  </data>
 </root>

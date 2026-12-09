@@ -4154,4 +4154,16 @@ Continuare con privilegi di amministratore?</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>Disattivato di nuovo {0} volte</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Continuare a controllare in background?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater può continuare a eseguire le ricerche programmate anche dopo la chiusura, così sei sempre informato sui nuovi aggiornamenti.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Controlla in background</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Solo ad app aperta</value>
+  </data>
 </root>

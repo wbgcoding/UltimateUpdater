@@ -4154,4 +4154,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="StartupGuardCount" xml:space="preserve">
     <value>{0} kez yeniden kapatıldı</value>
   </data>
+  <data name="BackgroundAskTitle" xml:space="preserve">
+    <value>Arka planda denetlemeye devam edilsin mi?</value>
+  </data>
+  <data name="BackgroundAskText" xml:space="preserve">
+    <value>Ultimate Updater kapattıktan sonra da planlanmış taramalarını sürdürebilir, böylece yeni güncellemelerden haberdar olursun.</value>
+  </data>
+  <data name="BackgroundAskYes" xml:space="preserve">
+    <value>Arka planda denetle</value>
+  </data>
+  <data name="BackgroundAskNo" xml:space="preserve">
+    <value>Yalnızca uygulama açıkken</value>
+  </data>
 </root>
