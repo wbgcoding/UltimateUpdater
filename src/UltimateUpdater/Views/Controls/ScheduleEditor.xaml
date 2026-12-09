@@ -1,0 +1,81 @@
+<UserControl x:Class="UltimateUpdater.Views.Controls.ScheduleEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             Focusable="False">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/UltimateUpdater;component/Views/Settings/SettingsStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Inside a wrapping row the dropdowns sit left to right, not pushed to the card's right edge. -->
+            <Style x:Key="ScheduleCombo" TargetType="ComboBox" BasedOn="{StaticResource CardCombo}">
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="0,0,8,0"/>
+            </Style>
+
+            <Style x:Key="ScheduleWord" TargetType="TextBlock" BasedOn="{StaticResource CardTitle}">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="0,0,8,0"/>
+                <Setter Property="TextWrapping" Value="NoWrap"/>
+            </Style>
+
+            <DataTemplate x:Key="ScheduleOptionTemplate">
+                <TextBlock Text="{Binding Display}"/>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <!-- The DataContext is one AutomationScheduleViewModel. The first row wraps when the card is narrow;
+         the line below it names the next and the last run. -->
+    <StackPanel>
+        <WrapPanel Orientation="Horizontal">
+            <ComboBox x:Name="KindCombo" Style="{StaticResource ScheduleCombo}"
+                      ItemsSource="{Binding KindOptions}" ItemTemplate="{StaticResource ScheduleOptionTemplate}"
+                      SelectedValuePath="Value" SelectedValue="{Binding Kind}"
+                      AutomationProperties.Name="{Binding Loc[ScheduleKindLabel]}"/>
+
+            <ComboBox x:Name="IntervalCombo" Style="{StaticResource ScheduleCombo}"
+                      Visibility="{Binding ShowInterval, Converter={StaticResource BoolToVisibility}}"
+                      ItemsSource="{Binding IntervalOptions}" ItemTemplate="{StaticResource ScheduleOptionTemplate}"
+                      SelectedValuePath="Value" SelectedValue="{Binding IntervalHours}"
+                      AutomationProperties.Name="{Binding Loc[ScheduleIntervalLabel]}"/>
+
+            <TextBlock x:Name="OnWord" Style="{StaticResource ScheduleWord}"
+                       Visibility="{Binding ShowDay, Converter={StaticResource BoolToVisibility}}"
+                       Text="{Binding Loc[ScheduleOn], Mode=OneWay}"/>
+            <ComboBox x:Name="DayCombo" Style="{StaticResource ScheduleCombo}"
+                      Visibility="{Binding ShowDay, Converter={StaticResource BoolToVisibility}}"
+                      ItemsSource="{Binding DayOptions}" ItemTemplate="{StaticResource ScheduleOptionTemplate}"
+                      SelectedValuePath="Value" SelectedValue="{Binding Day}"
+                      AutomationProperties.Name="{Binding Loc[ScheduleDayLabel]}"/>
+
+            <TextBlock x:Name="AtWord" Style="{StaticResource ScheduleWord}"
+                       Visibility="{Binding ShowTime, Converter={StaticResource BoolToVisibility}}"
+                       Text="{Binding Loc[ScheduleAt], Mode=OneWay}"/>
+            <!-- Committed on Enter, on leaving the box and when the page goes away (code-behind), so a time typed
+                 right before the window closes is not dropped. -->
+            <ui:TextBox x:Name="TimeBox" Width="64" Margin="0,0,8,0" VerticalAlignment="Center"
+                        Visibility="{Binding ShowTime, Converter={StaticResource BoolToVisibility}}"
+                        Text="{Binding TimeText, UpdateSourceTrigger=LostFocus}"
+                        InputScope="Digits" MaxLength="5"
+                        ToolTip="{Binding Loc[ScheduleTimeTooltip]}"
+                        AutomationProperties.Name="{Binding Loc[ScheduleTimeLabel]}"/>
+
+            <ComboBox x:Name="LogonDelayCombo" Style="{StaticResource ScheduleCombo}"
+                      Visibility="{Binding ShowLogonDelay, Converter={StaticResource BoolToVisibility}}"
+                      ItemsSource="{Binding LogonDelayOptions}" ItemTemplate="{StaticResource ScheduleOptionTemplate}"
+                      SelectedValuePath="Value" SelectedValue="{Binding LogonDelayMinutes}"
+                      AutomationProperties.Name="{Binding Loc[ScheduleLogonDelayLabel]}"/>
+        </WrapPanel>
+
+        <TextBlock x:Name="TimeError" Style="{StaticResource CardDesc}"
+                   Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                   Visibility="{Binding TimeInvalid, Converter={StaticResource BoolToVisibility}}"
+                   Text="{Binding TimeErrorText, Mode=OneWay}"/>
+        <TextBlock x:Name="StatusLine" Style="{StaticResource CardDesc}"
+                   Text="{Binding StatusText, Mode=OneWay}"/>
+    </StackPanel>
+</UserControl>

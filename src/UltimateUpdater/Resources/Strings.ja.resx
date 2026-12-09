@@ -3959,4 +3959,28 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ScheduleNextRunAtLogon" xml:space="preserve">
     <value>次回の実行: 次回のサインイン時</value>
   </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>曜日</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>スケジュール</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>間隔</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>曜日</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>サインイン後の遅延</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>例: 08:30</value>
+  </data>
 </root>

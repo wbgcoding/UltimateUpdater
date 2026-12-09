@@ -3959,4 +3959,28 @@ Continuare con privilegi di amministratore?</value>
   <data name="ScheduleNextRunAtLogon" xml:space="preserve">
     <value>Prossima esecuzione: al prossimo accesso</value>
   </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>alle</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>il</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Pianificazione</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Intervallo</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Giorno</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Orario</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Ritardo dopo l'accesso</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>Ad esempio 08:30</value>
+  </data>
 </root>

@@ -3959,4 +3959,28 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ScheduleNextRunAtLogon" xml:space="preserve">
     <value>下次运行：下次登录时</value>
   </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>在</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>计划</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>间隔</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>登录后的延迟</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>例如 08:30</value>
+  </data>
 </root>

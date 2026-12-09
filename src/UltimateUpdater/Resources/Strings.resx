@@ -3959,4 +3959,28 @@ Continue with admin rights?</value>
   <data name="ScheduleNextRunAtLogon" xml:space="preserve">
     <value>Next run: at the next sign-in</value>
   </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>at</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Delay after sign-in</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>For example 08:30</value>
+  </data>
 </root>

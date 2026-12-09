@@ -3959,4 +3959,28 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ScheduleNextRunAtLogon" xml:space="preserve">
     <value>Volgende keer: bij het volgende aanmelden</value>
   </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>om</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>op</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Dag</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Tijd</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Vertraging na het aanmelden</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>Bijvoorbeeld 08:30</value>
+  </data>
 </root>

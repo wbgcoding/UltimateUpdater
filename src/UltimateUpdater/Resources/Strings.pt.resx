@@ -3959,4 +3959,28 @@ Continuar com direitos de administrador?</value>
   <data name="ScheduleNextRunAtLogon" xml:space="preserve">
     <value>Próxima execução: no próximo início de sessão</value>
   </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>às</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>em</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Agendamento</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Intervalo</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Dia</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Atraso após iniciar sessão</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>Por exemplo 08:30</value>
+  </data>
 </root>

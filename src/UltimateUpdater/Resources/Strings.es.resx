@@ -3959,4 +3959,28 @@ Esto no se puede deshacer.</value>
   <data name="ScheduleNextRunAtLogon" xml:space="preserve">
     <value>Próxima ejecución: al iniciar sesión la próxima vez</value>
   </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>a las</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>el</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Programación</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Intervalo</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Día</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Retraso tras iniciar sesión</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>Por ejemplo 08:30</value>
+  </data>
 </root>

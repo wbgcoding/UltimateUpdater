@@ -3959,4 +3959,28 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ScheduleNextRunAtLogon" xml:space="preserve">
     <value>Następne uruchomienie: przy następnym logowaniu</value>
   </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>o</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>w</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Harmonogram</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Odstęp</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Dzień</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Godzina</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Opóźnienie po zalogowaniu</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>Na przykład 08:30</value>
+  </data>
 </root>

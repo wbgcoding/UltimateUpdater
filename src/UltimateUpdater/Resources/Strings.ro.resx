@@ -3959,4 +3959,28 @@ Continuați cu drepturi de administrator?</value>
   <data name="ScheduleNextRunAtLogon" xml:space="preserve">
     <value>Următoarea rulare: la următoarea conectare</value>
   </data>
+  <data name="ScheduleAt" xml:space="preserve">
+    <value>la</value>
+  </data>
+  <data name="ScheduleOn" xml:space="preserve">
+    <value>în</value>
+  </data>
+  <data name="ScheduleKindLabel" xml:space="preserve">
+    <value>Programare</value>
+  </data>
+  <data name="ScheduleIntervalLabel" xml:space="preserve">
+    <value>Interval</value>
+  </data>
+  <data name="ScheduleDayLabel" xml:space="preserve">
+    <value>Zi</value>
+  </data>
+  <data name="ScheduleTimeLabel" xml:space="preserve">
+    <value>Oră</value>
+  </data>
+  <data name="ScheduleLogonDelayLabel" xml:space="preserve">
+    <value>Întârziere după conectare</value>
+  </data>
+  <data name="ScheduleTimeTooltip" xml:space="preserve">
+    <value>De exemplu 08:30</value>
+  </data>
 </root>
