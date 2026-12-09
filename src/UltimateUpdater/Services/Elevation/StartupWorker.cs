@@ -306,6 +306,16 @@ internal static partial class StartupWorker
             return "dependents-unreadable";
         }
 
+        return CheckDependents(item, running);
+    }
+
+    /// <summary>
+    /// The verdict on one reading of the running dependents: critical or own refuses, one the payload did not list
+    /// refuses. Shared by the validation and by the apply, which reads the set again and must never stop one that
+    /// started in between.
+    /// </summary>
+    private static string? CheckDependents(StartupChangeRequest item, IReadOnlyList<string> running)
+    {
         var listed = new HashSet<string>(item.Dependents ?? [], StringComparer.OrdinalIgnoreCase);
         foreach (var dependent in running)
         {
@@ -405,8 +415,13 @@ internal static partial class StartupWorker
                 system.Services.Start(item.Name!);
                 break;
             case StartupChangeRequest.ServiceStop:
-                // Dependents first, as validated: running, not critical, listed by the caller.
-                foreach (var dependent in system.Services.RunningDependents(item.Name!))
+                // Dependents first. The set is read again here (one may have started since the validation) and judged by
+                // the same rule: a dependent that is critical, the app's own or not listed stops the whole stop.
+                var live = system.Services.RunningDependents(item.Name!);
+                if (CheckDependents(item, live) is { } changed)
+                    throw new InvalidOperationException(changed);
+
+                foreach (var dependent in live)
                     system.Services.Stop(dependent);
 
                 system.Services.Stop(item.Name!);

@@ -37,7 +37,18 @@ public class StartupWorkerTests
         public void SetStartType(string name, StartupServiceStartType startType) => Record($"starttype {name}={startType}");
         public void Start(string name) => Record($"start {name}");
         public void Stop(string name) => Record($"stop {name}");
-        public IReadOnlyList<string> RunningDependents(string name) => Dependents.TryGetValue(name, out var d) ? d : [];
+        public Dictionary<string, string[]> DependentsAfterFirstRead { get; } = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> _dependentsRead = new(StringComparer.OrdinalIgnoreCase);
+
+        public IReadOnlyList<string> RunningDependents(string name)
+        {
+            // A second read of the same service sees what started in the meantime, when a test says so.
+            if (!_dependentsRead.Add(name) && DependentsAfterFirstRead.TryGetValue(name, out var later))
+                return later;
+
+            return Dependents.TryGetValue(name, out var d) ? d : [];
+        }
+
         public bool Exists(string taskPath) => TasksPresent.Contains(taskPath);
         public void SetEnabled(string taskPath, bool enabled) => Record($"task {taskPath}={enabled}");
         public void Run(string taskPath) => Record($"run {taskPath}");
@@ -184,6 +195,24 @@ public class StartupWorkerTests
         var request = new StartupChangeRequest { Action = StartupChangeRequest.ServiceStop, Name = "Spooler", Dependents = [] };
 
         Assert.Equal(["dependent-not-listed"], Details(await Run(system, request)));
+        Assert.Empty(system.Calls);
+    }
+
+    [Theory]
+    [InlineData("Fax")]
+    [InlineData("RpcSs")]
+    [InlineData("UltimateUpdaterService")]
+    public async Task A_dependent_that_started_after_the_validation_is_never_stopped(string started)
+    {
+        var system = new FakeSystem();
+        system.Dependents["Spooler"] = ["Print"];
+        system.DependentsAfterFirstRead["Spooler"] = ["Print", started];
+
+        var request = new StartupChangeRequest { Action = StartupChangeRequest.ServiceStop, Name = "Spooler", Dependents = ["Print"] };
+
+        var messages = await Run(system, request);
+
+        Assert.False(messages.Single(m => m.Type == "result").Success);
         Assert.Empty(system.Calls);
     }
 
