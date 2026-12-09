@@ -150,6 +150,7 @@ public sealed class StartupPin
 {
     public string Location { get; set; } = "";
     public string Name { get; set; } = "";
-    public string? ExecutableFileName { get; set; }
+    /// <summary>The full path of the program the entry started when it was pinned; null for a shell or script host, which names no program.</summary>
+    public string? ExecutablePath { get; set; }
     public DateTimeOffset PinnedAt { get; set; }
 }

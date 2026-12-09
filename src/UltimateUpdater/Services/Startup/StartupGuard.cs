@@ -61,7 +61,7 @@ internal sealed class StartupGuard
         {
             Location = location,
             Name = entry.Name,
-            ExecutableFileName = ExecutableNameOf(entry.ExecutablePath),
+            ExecutablePath = FallbackPathOf(entry.ExecutablePath),
             PinnedAt = now,
         });
         return true;
@@ -122,7 +122,8 @@ internal sealed class StartupGuard
     }
 
     /// <summary>The entry of the pin: the same name in the same location, else a renamed value that starts the same
-    /// program (the file name of the pinned executable).</summary>
+    /// program: the same FULL path of the pinned executable, and only when exactly one entry does. A bare file name is
+    /// never enough (Squirrel apps all start through an Update.exe, many through javaw.exe).</summary>
     private static StartupEntry? Find(IReadOnlyList<StartupEntry> entries, StartupPin pin, StartupLocation location)
     {
         var candidates = entries.Where(entry => CanPin(entry) && entry.Location == location).ToList();
@@ -130,19 +131,21 @@ internal sealed class StartupGuard
         if (byName is not null)
             return byName;
 
-        if (string.IsNullOrWhiteSpace(pin.ExecutableFileName))
+        if (FallbackPathOf(pin.ExecutablePath) is not { } pinned)
             return null;
 
-        return candidates.FirstOrDefault(entry => string.Equals(
-            ExecutableNameOf(entry.ExecutablePath), pin.ExecutableFileName, StringComparison.OrdinalIgnoreCase));
+        var same = candidates.Where(entry => string.Equals(
+            FallbackPathOf(entry.ExecutablePath), pinned, StringComparison.OrdinalIgnoreCase)).Take(2).ToList();
+        return same.Count == 1 ? same[0] : null;
     }
 
-    private static string? ExecutableNameOf(string? path)
+    /// <summary>The full path to recognise a renamed entry by; null when there is none or the program is a shell, script host or runtime that runs whatever its arguments say.</summary>
+    private static string? FallbackPathOf(string? path)
     {
-        if (string.IsNullOrWhiteSpace(path))
+        if (string.IsNullOrWhiteSpace(path) || GenericHostPrograms.IsGenericHost(path))
             return null;
 
-        var name = Path.GetFileName(path.Trim());
-        return name.Length == 0 ? null : name;
+        var full = path.Trim().Trim('"');
+        return Path.IsPathFullyQualified(full) ? full : null;
     }
 }

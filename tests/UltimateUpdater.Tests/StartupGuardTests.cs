@@ -63,7 +63,7 @@ public sealed class StartupGuardTests : IDisposable
     {
         Location = location.ToString(),
         Name = name,
-        ExecutableFileName = exe,
+        ExecutablePath = exe,
     };
 
     private byte[]? Approval(string subKey, string name)
@@ -120,7 +120,7 @@ public sealed class StartupGuardTests : IDisposable
     [Fact]
     public void A_renamed_value_with_the_same_program_is_matched()
     {
-        var pin = Pin("Discord", exe: "Update.exe");
+        var pin = Pin("Discord", exe: @"C:\Apps\Discord\Update.exe");
 
         var count = Guard(Entry("Discord Updater", enabled: true)).Enforce([pin]);
 
@@ -130,9 +130,61 @@ public sealed class StartupGuardTests : IDisposable
     }
 
     [Fact]
+    public void Two_programs_that_share_a_file_name_are_never_taken_for_each_other()
+    {
+        // Discord and Slack both start through an Update.exe; only the full path tells them apart.
+        var pin = Pin("Discord", exe: @"C:\Apps\Discord\Update.exe");
+        var slack = Entry("Slack", enabled: true, exe: @"C:\Apps\Slack\Update.exe");
+
+        var count = Guard(slack).Enforce([pin]);
+
+        Assert.Equal(0, count);
+        Assert.Null(Approval(ApprovedRun, "Slack"));
+        Assert.Equal(0, _state.GetGuardEnforcements(StartupGuard.KeyOf(pin)));
+    }
+
+    [Fact]
+    public void A_renamed_value_is_matched_by_full_path_even_next_to_another_program_with_the_same_file_name()
+    {
+        var pin = Pin("Discord", exe: @"C:\Apps\Discord\Update.exe");
+
+        var count = Guard(
+            Entry("Slack", enabled: true, exe: @"C:\Apps\Slack\Update.exe"),
+            Entry("Discord Updater", enabled: true)).Enforce([pin]);
+
+        Assert.Equal(1, count);
+        Assert.Null(Approval(ApprovedRun, "Slack"));
+        Assert.False(StartupApprovedCodec.IsEnabled(Approval(ApprovedRun, "Discord Updater")!));
+    }
+
+    [Fact]
+    public void A_path_shared_by_two_other_entries_is_ambiguous_and_matches_none()
+    {
+        var pin = Pin("Discord", exe: @"C:\Apps\Discord\Update.exe");
+
+        var count = Guard(Entry("One", enabled: true), Entry("Two", enabled: true)).Enforce([pin]);
+
+        Assert.Equal(0, count);
+    }
+
+    [Theory]
+    [InlineData(@"C:\Windows\System32\wscript.exe")]
+    [InlineData(@"C:\Program Files\Java\bin\javaw.exe")]
+    [InlineData(@"C:\Windows\System32\rundll32.exe")]
+    public void A_shell_or_script_host_is_never_recorded_as_the_program_of_a_pin_and_never_matches(string host)
+    {
+        var settings = new StartupManagerSettings();
+        Assert.True(StartupGuard.TryPin(settings, Entry("Thing", enabled: true, exe: host), DateTimeOffset.UnixEpoch));
+        Assert.Null(settings.Pins[0].ExecutablePath);
+
+        var hostPin = Pin("Thing", exe: host);
+        Assert.Equal(0, Guard(Entry("Other", enabled: true, exe: host)).Enforce([hostPin]));
+    }
+
+    [Fact]
     public void A_renamed_value_is_not_matched_in_another_location()
     {
-        var pin = Pin("Discord", StartupLocation.RunUser, exe: "Update.exe");
+        var pin = Pin("Discord", StartupLocation.RunUser, exe: @"C:\Apps\Discord\Update.exe");
 
         var count = Guard(Entry("Discord Updater", enabled: true, StartupLocation.StartupFolderUser)).Enforce([pin]);
 
@@ -239,7 +291,7 @@ public sealed class StartupGuardTests : IDisposable
         var pin = Assert.Single(settings.Pins);
         Assert.Equal("RunUser", pin.Location);
         Assert.Equal("Discord", pin.Name);
-        Assert.Equal("Update.exe", pin.ExecutableFileName);
+        Assert.Equal(@"C:\Apps\Discord\Update.exe", pin.ExecutablePath);
         Assert.Equal(DateTimeOffset.UnixEpoch, pin.PinnedAt);
     }
 

@@ -110,8 +110,8 @@ internal static class AutomationSettingsNormalizer
         {
             pin.Location = Cap(pin.Location);
             pin.Name = Cap(pin.Name);
-            if (pin.ExecutableFileName is { } exe)
-                pin.ExecutableFileName = Cap(exe);
+            if (pin.ExecutablePath is { } exe)
+                pin.ExecutablePath = Cap(exe);
         }
     }
 
