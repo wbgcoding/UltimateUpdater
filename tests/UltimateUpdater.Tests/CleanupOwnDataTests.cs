@@ -267,11 +267,11 @@ public class CleanupOwnDataTests : IDisposable
     [Fact]
     public void Only_the_allow_list_gets_a_backup_folder_past_the_name_rule()
     {
-        var backups = Path.Combine(@"C:\Users\nobody\AppData\Roaming\UltimateUpdater", "registry-backups");
+        var backups = Path.Combine(@"C:\Users\someone\AppData\Roaming\UltimateUpdater", "registry-backups");
 
         CleanupSafety.IsSafeToEmpty(backups, out var without);
         CleanupSafety.OwnDataRootsForTest.Value =
-            CleanupSafety.OwnDataRoots.TryCreate(@"C:\Users\nobody\AppData\Local\UltimateUpdater", @"C:\Users\nobody\AppData\Roaming\UltimateUpdater", backups);
+            CleanupSafety.OwnDataRoots.TryCreate(@"C:\Users\someone\AppData\Local\UltimateUpdater", @"C:\Users\someone\AppData\Roaming\UltimateUpdater", backups);
         CleanupSafety.IsSafeToEmpty(backups, out var with);
         CleanupSafety.IsSafeToEmpty(Path.GetDirectoryName(backups)!, out var parent);
         CleanupSafety.IsSafeToEmpty(Path.Combine(backups, "sub"), out var below);
