@@ -77,6 +77,8 @@ public static partial class ElevatedWorker
         HibernationWorker.JobKind => false,
         // Registry switches, service and task changes: one at a time on their own lane, beside installs and cleanups.
         StartupWorker.ChangeKind => true,
+        // A read of the startup measurement files: nothing is changed, so it runs beside everything else.
+        StartupImpactWorker.JobKind => false,
         _ => true,
     };
 
@@ -100,7 +102,8 @@ public static partial class ElevatedWorker
         kind is "install" or "uninstall-program" or "uninstall-restore" or "cleanup" or "cleanup-repair" or "cleanup-diskcleanup"
             or "cleanup-defrag" or "cleanup-registry" or CustomTaskWorker.JobKind or HibernationWorker.JobKind or "control"
         || BackgroundService.ServiceWorker.IsServiceKind(kind)
-        || StartupWorker.IsStartupKind(kind);
+        || StartupWorker.IsStartupKind(kind)
+        || kind == StartupImpactWorker.JobKind;
 
     private static readonly ConcurrentDictionary<string, JobControl> Active = new();
 
@@ -434,6 +437,8 @@ public static partial class ElevatedWorker
                 await BackgroundService.ServiceWorker.RunJobAsync(job.Kind, job.Payload, writer, job.Id, logging);
             else if (job.Kind == StartupWorker.ChangeKind)
                 await StartupWorker.RunChangeJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
+            else if (job.Kind == StartupImpactWorker.JobKind)
+                await StartupImpactWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else
                 await RunCleanupAsync(job, writer, logging, control);
         }

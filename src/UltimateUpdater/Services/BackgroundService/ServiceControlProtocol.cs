@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using UltimateUpdater.Models;
 using UltimateUpdater.Models.Settings;
 
 namespace UltimateUpdater.Services.BackgroundService;
@@ -22,6 +23,10 @@ internal static partial class ServiceControlProtocol
     internal const string ViaServiceArgument = "--via-service";
 
     internal const int MaxLineBytes = 16 * 1024;
+
+    /// <summary>The longest answer line a client reads: room for the 2000 programs of a startup impact answer. Requests stay at <see cref="MaxLineBytes"/>.</summary>
+    internal const int MaxAnswerBytes = 2 * 1024 * 1024;
+
     internal static readonly TimeSpan ReadTimeout = TimeSpan.FromSeconds(10);
 
     internal const string VerbPing = "ping";
@@ -57,7 +62,11 @@ internal static partial class ServiceControlProtocol
     /// <param name="Config">The protected config of the caller's account.</param>
     /// <param name="ClientPid">The process id read off the pipe, never from the request.</param>
     /// <param name="StartWorker">Starts the elevated worker for (pipe name, client pid); the real one needs a session.</param>
-    internal sealed record Caller(ServiceConfig Config, int ClientPid, Func<string, int, LaunchResult> StartWorker);
+    /// <param name="Sid">The caller's account, read off the pipe's client token, never from the request.</param>
+    /// <param name="ReadImpact">Reads the startup measurement of one account (read-only); null where the service has no reader.</param>
+    internal sealed record Caller(
+        ServiceConfig Config, int ClientPid, Func<string, int, LaunchResult> StartWorker,
+        string? Sid = null, Func<string, StartupImpactSnapshot?>? ReadImpact = null);
 
     internal sealed class Request
     {
@@ -72,6 +81,9 @@ internal static partial class ServiceControlProtocol
         public string? Version { get; set; }
         public int? Pid { get; set; }
         public string? Error { get; set; }
+
+        /// <summary>Answer to <c>startup-impact</c> only.</summary>
+        public StartupImpactSnapshot? StartupImpact { get; set; }
     }
 
     /// <summary>
@@ -100,9 +112,30 @@ internal static partial class ServiceControlProtocol
         {
             VerbPing => new Answer { Ok = true, Version = Version },
             VerbStartWorker => StartWorker(request, caller),
-            VerbStartupImpact => Error(ErrorNotAvailable),
+            VerbStartupImpact => StartupImpact(caller),
             _ => Error(ErrorRefused),
         });
+    }
+
+    /// <summary>
+    /// The startup measurement of the caller's own account. Read-only and without any input from the request: the
+    /// account is the pipe client's token user, the folder is fixed.
+    /// </summary>
+    private static Answer StartupImpact(Caller caller)
+    {
+        if (caller.Sid is null || caller.ReadImpact is null)
+            return Error(ErrorNotAvailable);
+
+        try
+        {
+            return caller.ReadImpact(caller.Sid) is { } snapshot
+                ? new Answer { Ok = true, StartupImpact = snapshot }
+                : Error(ErrorNotAvailable);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            return Error(ErrorFailed);
+        }
     }
 
     private static Answer StartWorker(Request request, Caller caller)
@@ -148,7 +181,7 @@ internal static partial class ServiceControlProtocol
     /// One line from a pipe, at most <see cref="MaxLineBytes"/> bytes: null for none, an empty one or a longer one (the
     /// read stops as soon as the limit is passed, whatever the peer keeps sending). Both ends read this way.
     /// </summary>
-    internal static async Task<string?> ReadLineAsync(Stream stream, CancellationToken cancellation)
+    internal static async Task<string?> ReadLineAsync(Stream stream, CancellationToken cancellation, int maxBytes = MaxLineBytes)
     {
         var collected = new List<byte>();
         var buffer = new byte[512];
@@ -164,7 +197,7 @@ internal static partial class ServiceControlProtocol
                     return collected.Count == 0 ? null : Encoding.UTF8.GetString([.. collected]).TrimEnd('\r');
 
                 collected.Add(buffer[i]);
-                if (collected.Count > MaxLineBytes)
+                if (collected.Count > maxBytes)
                     return null;
             }
         }

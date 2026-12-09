@@ -40,6 +40,9 @@ public partial class App : Application
 
     internal bool IsExiting => _isExiting;
 
+    /// <summary>The startup impact figures (cache, service and worker routes) for the Startup window.</summary>
+    internal Services.Startup.StartupImpactCoordinator? StartupImpact { get; private set; }
+
     /// <summary>Set once the UI is up, so a real exit can ask before it ends installs or a cleanup run.</summary>
     private MainViewModel? _mainViewModel;
 
@@ -364,6 +367,17 @@ public partial class App : Application
         // One administrator prompt for the whole session: the first admin job starts the helper, everything
         // after it (installs, removals, cleanup) goes to that same process.
         _elevated = new ElevatedHost(logging);
+        // A session that is up for something else reads the startup measurement along, once per boot and without a prompt.
+        var startupImpact = new Services.Startup.StartupImpactCoordinator(
+            new Services.Startup.StartupImpactStore(Services.Startup.StartupImpactStore.DefaultPath, logging), logging,
+            () => DateTimeOffset.UtcNow, () => DateTimeOffset.UtcNow - TimeSpan.FromMilliseconds(Environment.TickCount64));
+        StartupImpact = startupImpact;
+        if (!isMockSession)
+        {
+            var impactHost = new Services.Startup.ElevatedStartupImpactHost(_elevated);
+            _elevated.BecameIdle += () => _ = Background.Run(
+                startupImpact.PiggybackAsync(impactHost, CancellationToken.None), logging, "startup impact read");
+        }
         var installQueue = new InstallQueue(sources, settings, history, logging, _elevated, isMockSession);
 
         // Removes the .old image a previous portable self-update left behind, for a start that did not come

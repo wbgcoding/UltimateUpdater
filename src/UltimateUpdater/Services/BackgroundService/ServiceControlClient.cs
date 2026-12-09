@@ -2,6 +2,7 @@ using System.IO;
 using System.IO.Pipes;
 using System.Security.Principal;
 using System.Text;
+using UltimateUpdater.Models;
 using UltimateUpdater.Services.Processes;
 
 namespace UltimateUpdater.Services.BackgroundService;
@@ -36,6 +37,22 @@ internal sealed class ServiceControlClient(
     /// <summary>The program version the service reports, or null when it did not answer as the genuine service.</summary>
     internal async Task<string?> PingAsync(CancellationToken cancellation) =>
         (await AskAsync(ServiceControlProtocol.BuildRequest(ServiceControlProtocol.VerbPing), cancellation))?.Version;
+
+    /// <summary>
+    /// The startup measurement of the signed-in account as the service reads it (no prompt), or null when the service
+    /// did not answer or could not read it.
+    /// </summary>
+    internal async Task<StartupImpactSnapshot?> StartupImpactAsync(CancellationToken cancellation)
+    {
+        var answer = await AskAsync(ServiceControlProtocol.BuildRequest(ServiceControlProtocol.VerbStartupImpact), cancellation);
+        if (answer is { Ok: true, StartupImpact: { } snapshot })
+            return snapshot;
+
+        if (answer is not null)
+            logging.Info($"The service gave no startup impact ({answer.Error ?? "no reason"}).");
+
+        return null;
+    }
 
     /// <summary>Asks for the elevated worker of one job; the answer's process id, or null (the reason is logged).</summary>
     internal async Task<int?> StartWorkerAsync(string workerPipeName, string jobId, CancellationToken cancellation)
@@ -73,7 +90,7 @@ internal sealed class ServiceControlClient(
             await pipe.WriteAsync(Encoding.UTF8.GetBytes(request + "\n"), answerTimeout.Token);
             await pipe.FlushAsync(answerTimeout.Token);
 
-            var line = await ServiceControlProtocol.ReadLineAsync(pipe, answerTimeout.Token);
+            var line = await ServiceControlProtocol.ReadLineAsync(pipe, answerTimeout.Token, ServiceControlProtocol.MaxAnswerBytes);
             return line is { Length: > 0 } ? ServiceControlProtocol.ParseAnswer(line) : null;
         }
         catch (Exception ex) when (ex is IOException or OperationCanceledException or TimeoutException

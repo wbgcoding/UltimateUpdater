@@ -171,7 +171,7 @@ public sealed class ServiceControlProtocolTests
     }
 
     [Fact]
-    public void The_startup_impact_verb_is_not_available_yet()
+    public void The_startup_impact_verb_is_not_available_without_a_reader()
     {
         var starter = new Starter(new LaunchResult(1, NotStarted.None));
 

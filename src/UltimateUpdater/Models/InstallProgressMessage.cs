@@ -82,4 +82,7 @@ public sealed class InstallProgressMessage
 
     /// <summary>On the "result" of a cleanup-custom-task job: the size of the files left alone.</summary>
     public long TaskSkippedBytes { get; set; }
+
+    /// <summary>On the "result" of an autostart-impact job: the measured programs and the last boot duration; null elsewhere.</summary>
+    public StartupImpactSnapshot? StartupImpact { get; set; }
 }
