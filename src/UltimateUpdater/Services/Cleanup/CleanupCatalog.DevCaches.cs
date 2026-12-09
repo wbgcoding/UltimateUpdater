@@ -31,11 +31,12 @@ public static partial class CleanupCatalog
     internal static IReadOnlyList<CleanupTarget> DeveloperTargets(string profile, string? condaExe, bool dockerInstalled)
     {
         var gradleDistributions = Path.Combine(profile, ".gradle", "wrapper", "dists");
+        var mavenRepository = Path.Combine(profile, ".m2", "repository");
         var directories = new List<string>
         {
             Path.Combine(profile, ".gradle", "caches"),
             gradleDistributions,
-            Path.Combine(profile, ".m2", "repository"),
+            mavenRepository,
         };
 
         var commands = new Dictionary<string, DirectoryCleanCommand>(StringComparer.OrdinalIgnoreCase);
@@ -56,6 +57,10 @@ public static partial class CleanupCatalog
             {
                 MinFileAge = CacheMinFileAge,
                 Directories = Existing(directories),
+                // What a build installed into Maven's repository on this machine cannot be downloaded again.
+                KeptFolders = root => MavenLocalArtifacts.IsRepository(root, mavenRepository)
+                    ? MavenLocalArtifacts.FindKeptFolders(root)
+                    : [],
                 CleanCommands = commands.Where(c => Directory.Exists(c.Key))
                     .ToDictionary(c => c.Key, c => c.Value, StringComparer.OrdinalIgnoreCase),
                 DirectoryMinFileAge = new Dictionary<string, TimeSpan>(StringComparer.OrdinalIgnoreCase)

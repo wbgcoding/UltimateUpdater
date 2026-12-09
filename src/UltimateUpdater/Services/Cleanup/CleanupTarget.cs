@@ -98,6 +98,23 @@ public sealed record CleanupTarget(
     public IReadOnlyList<string> ExcludedDirectories { get; init; } = [];
 
     /// <summary>
+    /// Folders below one root of <see cref="Directories"/> that only the machine's CURRENT state can name and that the
+    /// run must leave alone (Maven's locally installed artifacts): asked per root at scan and clean time, never
+    /// remembered from catalogue build time. Null for every target without such a rule.
+    /// </summary>
+    public Func<string, IReadOnlyList<string>>? KeptFolders { get; init; }
+
+    /// <summary>The folders to leave inside <paramref name="root"/>: the fixed list plus what <see cref="KeptFolders"/> finds now.</summary>
+    internal IReadOnlyList<string> ExcludedBelow(string root)
+    {
+        if (KeptFolders is null)
+            return ExcludedDirectories;
+
+        var kept = KeptFolders(root);
+        return kept.Count == 0 ? ExcludedDirectories : [.. ExcludedDirectories, .. kept];
+    }
+
+    /// <summary>
     /// Resource keys for the WORDS a formatted description needs (e.g. "USB drive", "SSD"),
     /// kept apart from <see cref="DescriptionKey"/> itself so nothing has to guess whether a given argument
     /// is a resource key or a literal value. Empty for every ordinary, plain-lookup target.

@@ -118,7 +118,7 @@ public partial class CleanupService
 
             // Size and write time come out of the directory listing itself; asking each file again
             // (a FileInfo per file) was one more disk round trip per file on a tree of hundreds of thousands.
-            foreach (var found in EnumerateFileDetails(directory, target.ExcludedDirectories, cancellationToken))
+            foreach (var found in EnumerateFileDetails(directory, target.ExcludedBelow(directory), cancellationToken))
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -328,7 +328,8 @@ public partial class CleanupService
             var thisDirectory = directoryIndex++;
             var directory = candidate;
             var directoryCutoff = AgeCutoffUtc(target, directory, DateTime.UtcNow);
-            var files = EnumerateFileDetails(candidate, target.ExcludedDirectories, cancellationToken).ToList();
+            var excludedBelow = target.ExcludedBelow(directory);
+            var files = EnumerateFileDetails(candidate, excludedBelow, cancellationToken).ToList();
             var filesDone = 0;
             var lastReport = System.Diagnostics.Stopwatch.GetTimestamp();
 
@@ -417,7 +418,7 @@ public partial class CleanupService
             // so anything unexpected still inside it (new content written after the file pass' snapshot, or
             // a file that pass skipped as locked/protected) makes the call fail, and that failure is the
             // safety: the directory and its new content simply stay.
-            var allSubdirectories = EnumerateAllDirectories(directory, target.ExcludedDirectories)
+            var allSubdirectories = EnumerateAllDirectories(directory, excludedBelow)
                 .OrderByDescending(d => d.Count(c => c == Path.DirectorySeparatorChar));
 
             foreach (var subdirectory in allSubdirectories)
