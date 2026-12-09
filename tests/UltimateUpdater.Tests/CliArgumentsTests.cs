@@ -124,6 +124,28 @@ public class CliArgumentsTests
         Assert.False(CliArguments.Parse(["--list"]).Command!.MockSources);
     }
 
+    [Theory]
+    [InlineData("--MOCK-SOURCES")]
+    [InlineData("--Mock-Sources")]
+    public void The_mock_switch_is_read_in_any_case_so_the_command_decides_not_the_raw_arguments(string spelling)
+    {
+        var install = CliArguments.Parse(["--install", "all", spelling]).Command!;
+
+        Assert.True(install.MockSources);
+    }
+
+    [Theory]
+    [InlineData("--cleanup", "standard", "--mock-sources")]
+    [InlineData("--mock-sources", "--cleanup", "standard")]
+    [InlineData("--cleanup", "--MOCK-SOURCES", "standard")]
+    public void A_cleanup_refuses_the_mock_switch_because_it_would_still_run_for_real(params string[] args)
+    {
+        var result = CliArguments.Parse(args);
+
+        Assert.Null(result.Command);
+        Assert.Contains("--mock-sources", result.Error);
+    }
+
     [Fact]
     public void List_defaults_to_updates_and_reads_kind_and_json()
     {

@@ -60,7 +60,7 @@ public partial class App : Application
                 try
                 {
                     CliRunMarker.Hold();
-                    exitCode = await new CliRunner(console, logging, BuildCliServices(command, args, logging)).RunAsync(command, CancellationToken.None);
+                    exitCode = await new CliRunner(console, logging, BuildCliServices(command, logging)).RunAsync(command, CancellationToken.None);
                 }
                 finally
                 {
@@ -85,7 +85,7 @@ public partial class App : Application
     /// window is set to, so a script can parse it. <c>--mock-sources</c> swaps in the fake sources (and tells the install
     /// queue not to elevate for them), exactly as the window does.
     /// </summary>
-    private CliServices BuildCliServices(CliCommand command, string[] args, LoggingService logging)
+    private CliServices BuildCliServices(CliCommand command, LoggingService logging)
     {
         LocalizationService.Instance.Apply("en");
         var settings = new SettingsService(logging);
@@ -104,7 +104,7 @@ public partial class App : Application
         if (needsScan)
         {
             Services.Security.MalwareScanner.ScanDownloads = settings.Current.Security.ScanDownloads;
-            var sources = args.Contains("--mock-sources")
+            var sources = command.MockSources
                 ? MockUpdateSource.CreateAll(showcase: false)
                 : SourceRegistry.CreateAll(logging);
             scan = new ScanOrchestrator(
@@ -119,7 +119,7 @@ public partial class App : Application
 
                 // The one administrator prompt for the run, shared by every admin item, disposed with the app.
                 _elevated = new ElevatedHost(logging);
-                queue = new InstallQueue(sources, settings, history, logging, _elevated, isMockSession: args.Contains("--mock-sources"));
+                queue = new InstallQueue(sources, settings, history, logging, _elevated, isMockSession: command.MockSources);
                 blockers = new Services.Install.InstallBlockers(
                     new Services.Sources.Shared.InstallLocationResolver(WindowsRegistryView.Instance),
                     packagedApps: new Services.Platform.PackagedApps(WindowsRegistryView.Instance));

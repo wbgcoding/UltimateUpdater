@@ -181,6 +181,10 @@ public static class CliArguments
 
     private static CliParseResult ParseCleanup(List<string> words, bool mock)
     {
+        // The fake sources only exist for scans; a cleanup would still run for real, so the switch is refused, not ignored.
+        if (mock)
+            return Fail("--mock-sources does not go with --cleanup");
+
         if (words.Count == 0)
             return Fail("--cleanup needs a profile");
 
@@ -192,7 +196,7 @@ public static class CliArguments
             || profile.Any(char.IsControl))
             return Fail("not a profile: " + Shown(words[0]));
 
-        return Ok(new CliCommand(CliCommandKind.Cleanup) { Profile = profile, MockSources = mock });
+        return Ok(new CliCommand(CliCommandKind.Cleanup) { Profile = profile });
     }
 
     /// <summary>
