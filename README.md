@@ -109,6 +109,10 @@ tiers and the cleanup categories in detail.
 
 Requirements: Windows 10 1809 or newer. The .NET runtime is included, nothing else is needed.
 
+Command line: the same exe lists, installs and cleans from a terminal, for example `UltimateUpdater.exe --list`,
+`UltimateUpdater.exe --install all` or `UltimateUpdater.exe --cleanup standard`. It needs the window and tray copy closed
+and reports through exit codes; see the [Command line](docs/MANUAL.md#command-line) section of the manual.
+
 Check a download against `SHA256SUMS.txt` from the same release:
 
 ```powershell

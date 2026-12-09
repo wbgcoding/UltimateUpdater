@@ -115,6 +115,28 @@ Windows accent colour" hands that choice to Windows instead, so the app follows 
 Windows settings, live. The two coloured dark themes keep their own colour, and Windows high contrast
 always uses the system colours.
 
+## Command line
+
+The same exe also works from a terminal. It lists updates, installs them and runs a cleanup without opening a window. It uses the same sources, settings and installer logic as the window, and writes to the same install history.
+
+```
+UltimateUpdater.exe --list [updates|programs|profiles] [--json]
+UltimateUpdater.exe --install <source:id> [<source:id> ...]
+UltimateUpdater.exe --install all [--include-major]
+UltimateUpdater.exe --cleanup <profile>
+UltimateUpdater.exe --help
+```
+
+- `--list` prints the available updates (the default), the installed programs, or the cleanup profiles. With `--json` the output is a JSON array instead of text, with the same fields on every row. Updates you ignored or snoozed are left out. Rows that are held back or a major version jump are listed with a mark in brackets, as are rows that need administrator rights, critical updates, and rows you have to open yourself in their launcher or the Store.
+- `--install` installs the named updates. An id is the key `--list` prints, written `source:id`, for example `winget:Git.Git` or `npm:typescript`. Every id is checked against a fresh scan first: one id that names nothing stops the whole call before anything is installed. Launcher and Store rows are not installed; they are reported as skipped. A program that is running and would be overwritten is skipped, never closed, and comes back on the next run.
+- `--install all` installs every update that is not ignored, not snoozed, not held back and not a major version jump. `--include-major` adds the major jumps.
+- `--cleanup <profile>` runs a cleanup profile, given by its id (`standard`, `thorough`, or the id of one of your own) or by its name. Areas that need a person to look at them first are skipped and named with the reason.
+- `--list --json` is meant for scripts. In PowerShell: `.\UltimateUpdater.exe --list --json | ConvertFrom-Json`. In cmd, run it with `start /wait "" UltimateUpdater.exe --list` so the prompt waits for the output and the exit code.
+
+Exit codes: 0 done, 1 at least one item failed (or every source failed to scan), 2 wrong arguments, an unknown id or an unknown profile, 3 Ultimate Updater is already running.
+
+The window or tray copy must be closed first: the command line refuses with exit code 3 while one is running, and two command line runs at once refuse the same way. Updates that need administrator rights show one Windows prompt for the whole run, exactly like the window. A scan that finds no internet connection says so on standard error and skips the sources that need it. The command line never restarts the PC (it only says "A restart is needed to finish.") and cannot uninstall programs.
+
 ## Where the data lives
 
 Installed: `%APPDATA%\UltimateUpdater`. Portable: a `data` folder next to the executable. If that
