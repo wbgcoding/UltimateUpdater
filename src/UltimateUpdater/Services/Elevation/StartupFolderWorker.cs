@@ -72,7 +72,9 @@ internal interface IStartupFolderSystem
 /// folder (all users). It is the only job that writes a file besides the cleanup kinds. What it can reach is narrow:
 /// a direct child of the folder that the shell names (never a path from the pipe), no link on the way, one item per job,
 /// a recycle instead of a delete, an edited target only in an administrator-only location, a rename that keeps the
-/// extension and never replaces a file. It starts no program.
+/// extension and never replaces a file. It starts no program. An edit refuses a shell, script host or loader as the
+/// target and any argument that names a place which is not an administrator-only file, and the written link never
+/// carries the "run as administrator" flag.
 /// </summary>
 internal static class StartupFolderWorker
 {
@@ -163,8 +165,16 @@ internal static class StartupFolderWorker
                 if (!StartupFolderRules.IsValidTargetSpelling(item.Target))
                     return "target";
 
+                // A shell, script host or loader takes its work from the arguments, and an all-users entry would run
+                // that for every account at sign-in: never a target here, whatever the arguments say.
+                if (GenericHostPrograms.IsGenericHost(item.Target))
+                    return "target-host";
+
                 if (!StartupFolderRules.IsValidArguments(item.Arguments))
                     return "arguments";
+
+                if (!StartupFolderRules.ArgumentsReferenceOnlyTrustedPaths(item.Arguments, system.IsTrustedTarget))
+                    return "arguments-not-trusted";
 
                 if (system.ResolveFile(item.Name) is null)
                     return "no-such-entry";

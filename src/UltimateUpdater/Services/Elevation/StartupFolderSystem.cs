@@ -13,7 +13,7 @@ namespace UltimateUpdater.Services.Elevation;
 /// The folder is writable by administrators only, so nothing in it can be swapped between a check and the change by
 /// anyone this job does not already trust.
 /// </summary>
-internal sealed class StartupFolderSystem(LoggingService logging) : IStartupFolderSystem
+internal sealed class StartupFolderSystem(LoggingService logging, string? folderForTest = null) : IStartupFolderSystem
 {
     public (string Sid, string Name) CurrentAccount
     {
@@ -32,6 +32,11 @@ internal sealed class StartupFolderSystem(LoggingService logging) : IStartupFold
         var path = Path.Combine(folder, name);
         try
         {
+            // The file must be listed under exactly this name. A short (8.3) alias opens the same file but is not its
+            // name: a rename keyed by the alias would miss the entry's StartupApproved value and leave it orphaned.
+            if (!Directory.EnumerateFiles(folder).Any(f => string.Equals(Path.GetFileName(f), name, StringComparison.OrdinalIgnoreCase)))
+                return null;
+
             // A direct child: the folder part of the combined path is the folder itself and nothing else.
             if (!string.Equals(Path.GetDirectoryName(Path.GetFullPath(path)), folder, StringComparison.OrdinalIgnoreCase))
                 return null;
@@ -84,7 +89,7 @@ internal sealed class StartupFolderSystem(LoggingService logging) : IStartupFold
     }
 
     public void EditLink(string path, string target, string arguments) =>
-        StartMenuShortcuts.WriteLink(path, target, arguments, keepExisting: true);
+        StartMenuShortcuts.WriteLink(path, target, arguments, keepExisting: true, dropRunAs: true);
 
     public void Rename(string path, string newName)
     {
@@ -118,7 +123,7 @@ internal sealed class StartupFolderSystem(LoggingService logging) : IStartupFold
 
     public bool Recycle(string path) => RecycleBinDeleter.DeleteToRecycleBin(path, logging);
 
-    private static string? FolderPath() => KnownFolderPaths.CommonStartup() is { } folder
+    private string? FolderPath() => (folderForTest ?? KnownFolderPaths.CommonStartup()) is { } folder
         ? Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder))
         : null;
 

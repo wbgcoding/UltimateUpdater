@@ -335,6 +335,33 @@ public sealed class StartupFolderEditorTests : IDisposable
     }
 
     [Fact]
+    public async Task A_common_folder_edit_to_a_script_host_or_an_untrusted_argument_never_raises_the_prompt()
+    {
+        var admin = new FakeAdmin();
+        var editor = Editor(admin);
+        var common = Entry("Chat.lnk", StartupLocation.StartupFolderCommon);
+        var host = Path.Combine(Environment.SystemDirectory, "cmd.exe");
+        var untrusted = Path.Combine(_targets, "payload.ini");
+        File.WriteAllText(untrusted, "x");
+
+        Assert.Equal(StartupFolderOutcome.Refused, (await editor.EditShortcutAsync(common, host, "/c start")).Outcome);
+        Assert.Equal(StartupFolderOutcome.Refused, (await editor.EditShortcutAsync(common, Target(), $"--config \"{untrusted}\"")).Outcome);
+        Assert.Equal(StartupFolderOutcome.Refused, (await editor.EditShortcutAsync(common, Target(), "--url https://example.org/x")).Outcome);
+        Assert.Empty(admin.Sent);
+    }
+
+    [Fact]
+    public async Task A_users_own_folder_edit_is_not_limited_to_the_rules_of_the_common_folder()
+    {
+        var editor = Editor();
+        editor.AddShortcut(Target("first.exe"), "--a", "Chat");
+
+        var result = await editor.EditShortcutAsync(Entry("Chat.lnk"), Target(), "--url https://example.org/x");
+
+        Assert.Equal(StartupFolderOutcome.Done, result.Outcome);
+    }
+
+    [Fact]
     public async Task A_common_folder_change_without_a_helper_needs_elevation()
     {
         var result = await Editor().DeleteAsync(Entry("Chat.lnk", StartupLocation.StartupFolderCommon));

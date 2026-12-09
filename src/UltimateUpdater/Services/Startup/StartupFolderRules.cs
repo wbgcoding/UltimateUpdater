@@ -55,4 +55,87 @@ internal static class StartupFolderRules
 
     internal static bool IsValidArguments(string? arguments) =>
         arguments is null || (arguments.Length <= MaxArgumentsLength && !arguments.Any(char.IsControl));
+
+    /// <summary>
+    /// For a shortcut every account will run: true when the argument line names no path or address that is not
+    /// vouched for. Every part that looks like a location must be a drive path that <paramref name="isTrustedPath"/>
+    /// accepts (an existing file in an administrator-only place); a URL, a network path, a relative path, an
+    /// environment reference (it expands to a different place per account) or a path with "..", forward slashes or
+    /// no drive fails. A word without any separator (a switch, a file name next to the target) passes.
+    /// </summary>
+    internal static bool ArgumentsReferenceOnlyTrustedPaths(string? arguments, Func<string, bool> isTrustedPath)
+    {
+        if (string.IsNullOrWhiteSpace(arguments))
+            return true;
+
+        foreach (var token in ArgumentTokens(arguments))
+        {
+            foreach (var part in token.Split('=', ',', ';', '|', '<', '>', '&'))
+            {
+                if (part.Length == 0)
+                    continue;
+
+                if (part.Contains("://", StringComparison.Ordinal) || part.Contains(@"\\", StringComparison.Ordinal)
+                    || part.Contains('%'))
+                {
+                    return false;
+                }
+
+                var drive = DriveStart(part);
+                if (drive >= 0)
+                {
+                    var path = part[drive..];
+                    if (!IsValidTargetSpelling(path) || !isTrustedPath(path))
+                        return false;
+
+                    continue;
+                }
+
+                if (part.Contains('\\') || part.TrimStart('/').Contains('/'))
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>The index of the first "X:\" or "X:/" in the text, or -1.</summary>
+    private static int DriveStart(string text)
+    {
+        for (var i = 0; i + 2 < text.Length; i++)
+        {
+            if (char.IsAsciiLetter(text[i]) && text[i + 1] == ':' && text[i + 2] is '\\' or '/')
+                return i;
+        }
+
+        return -1;
+    }
+
+    /// <summary>The words of an argument line, split at blanks outside double quotes; the quotes themselves are dropped.</summary>
+    private static IEnumerable<string> ArgumentTokens(string arguments)
+    {
+        var current = new System.Text.StringBuilder();
+        var quoted = false;
+        foreach (var c in arguments)
+        {
+            if (c == '"')
+            {
+                quoted = !quoted;
+            }
+            else if (!quoted && char.IsWhiteSpace(c))
+            {
+                if (current.Length > 0)
+                    yield return current.ToString();
+
+                current.Clear();
+            }
+            else
+            {
+                current.Append(c);
+            }
+        }
+
+        if (current.Length > 0)
+            yield return current.ToString();
+    }
 }

@@ -133,6 +133,82 @@ public class StartupFolderWorkerTests
     }
 
     [Theory]
+    [InlineData(@"C:\Windows\System32\cmd.exe")]
+    [InlineData(@"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe")]
+    [InlineData(@"C:\Program Files\PowerShell\7\pwsh.exe")]
+    [InlineData(@"C:\Windows\System32\wscript.exe")]
+    [InlineData(@"C:\Windows\System32\cscript.exe")]
+    [InlineData(@"C:\Windows\System32\mshta.exe")]
+    [InlineData(@"C:\Windows\System32\rundll32.exe")]
+    [InlineData(@"C:\Windows\System32\regsvr32.exe")]
+    [InlineData(@"C:\Windows\System32\msiexec.exe")]
+    [InlineData(@"C:\Windows\System32\conhost.exe")]
+    [InlineData(@"C:\Windows\System32\forfiles.exe")]
+    [InlineData(@"C:\Windows\explorer.exe")]
+    [InlineData(@"C:\Windows\System32\bash.exe")]
+    [InlineData(@"C:\Windows\System32\CMD.EXE")]
+    [InlineData(@"C:\Program Files\Chat\run.vbs")]
+    [InlineData(@"C:\Program Files\Chat\run.ps1")]
+    [InlineData(@"C:\Program Files\Chat\setup.msi")]
+    public async Task A_shell_script_host_or_loader_is_refused_as_the_target_even_in_a_trusted_place(string target)
+    {
+        var system = new FakeFolder();
+        system.TrustedTargets.Add(target);
+
+        var messages = await Run(system, Edit(target: target, arguments: ""));
+
+        Assert.Equal("target-host", Detail(messages));
+        Assert.Empty(system.Calls);
+    }
+
+    [Theory]
+    [InlineData(@"/c C:\Users\Public\x.bat")]
+    [InlineData(@"-File C:\Users\Public\x.ps1")]
+    [InlineData(@"--cfg=C:\Users\Public\x.ini")]
+    [InlineData(@"/x:C:\Users\Public\x")]
+    [InlineData(@"""C:\Users\Public\x y.exe"" --go")]
+    [InlineData("http://evil.example/x.exe")]
+    [InlineData("--url=https://evil.example/x")]
+    [InlineData("file:///C:/Users/Public/x")]
+    [InlineData(@"\\server\share\x.exe")]
+    [InlineData(@"..\x.exe")]
+    [InlineData(@"sub\x.dll")]
+    [InlineData(@"%TEMP%\x.exe")]
+    [InlineData("%APPDATA%")]
+    [InlineData("C:/Users/Public/x.exe")]
+    [InlineData(@"C:\Program Files\Chat\..\..\Users\Public\x.exe")]
+    [InlineData("/tmp/x")]
+    [InlineData(@"--a,C:\Users\Public\x")]
+    public async Task An_argument_that_names_a_place_that_is_not_a_trusted_file_is_refused(string arguments)
+    {
+        var system = new FakeFolder();
+
+        var messages = await Run(system, Edit(arguments: arguments));
+
+        Assert.Equal("arguments-not-trusted", Detail(messages));
+        Assert.Empty(system.Calls);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("--min")]
+    [InlineData("/min")]
+    [InlineData("--mode=tray --delay 5")]
+    [InlineData("--a,b;c")]
+    [InlineData(@"-config ""C:\Program Files\Chat\conf.ini""")]
+    [InlineData(@"--data=""C:\Program Files\Chat\conf.ini""")]
+    public async Task Arguments_without_a_place_or_naming_a_trusted_file_are_applied(string arguments)
+    {
+        var system = new FakeFolder();
+        system.TrustedTargets.Add(@"C:\Program Files\Chat\conf.ini");
+
+        var messages = await Run(system, Edit(arguments: arguments));
+
+        Assert.True(messages.Single(m => m.Type == "result").Success);
+        Assert.Single(system.Calls);
+    }
+
+    [Theory]
     [InlineData(@"\\server\share\tool.exe")]
     [InlineData("tool.exe")]
     [InlineData(@"C:\Program Files\Chat\..\..\Users\x\tool.exe")]

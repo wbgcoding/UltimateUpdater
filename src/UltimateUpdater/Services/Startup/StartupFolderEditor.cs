@@ -140,6 +140,13 @@ internal sealed class StartupFolderEditor
             return new StartupFolderResult(StartupFolderOutcome.Refused);
         }
 
+        // The helper refuses these too; checking here keeps a request that cannot pass from raising the prompt.
+        if (common && (GenericHostPrograms.IsGenericHost(target)
+            || !StartupFolderRules.ArgumentsReferenceOnlyTrustedPaths(arguments, new StartupFolderSystem(_logging).IsTrustedTarget)))
+        {
+            return new StartupFolderResult(StartupFolderOutcome.Refused);
+        }
+
         if (common)
         {
             // The old command is read before anything is sent (the common folder is readable without admin rights): the
