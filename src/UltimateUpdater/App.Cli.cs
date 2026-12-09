@@ -28,6 +28,9 @@ public partial class App : Application
         // Nothing may ask a question: a dialog nobody can see would hold the run for ever.
         Dialogs.SuppressInteractiveDialogs = true;
 
+        // Before any service exists: child tools must not read code or config from the caller's folder.
+        CliStartup.EnterSafeWorkingDirectory();
+
         using var console = CliConsole.Open();
         var exitCode = CliRunner.ExitUsage;
         try

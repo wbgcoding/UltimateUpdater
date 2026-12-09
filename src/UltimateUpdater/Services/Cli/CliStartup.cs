@@ -14,6 +14,27 @@ internal static class CliStartup
 {
     private const long MaxSettingsBytes = 4L * 1024 * 1024;
 
+    /// <summary>
+    /// Moves the process into the system folder. A command line run starts in whatever folder the caller stands in, and
+    /// the tools it launches (pip, dotnet tool, cargo, vcpkg, rustup, bun) read code or configuration from the current
+    /// directory and its parents; a repository the user merely changed into must never steer them. Called before any
+    /// service is built. <paramref name="setCurrent"/> is the test seam; the default sets the real working directory.
+    /// </summary>
+    public static void EnterSafeWorkingDirectory(Action<string>? setCurrent = null)
+    {
+        var target = Environment.SystemDirectory;
+        try
+        {
+            (setCurrent ?? SetCurrentDirectory)(target);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            // The caller's folder may be gone or locked; the run goes on and its children keep that folder.
+        }
+    }
+
+    private static void SetCurrentDirectory(string path) => Environment.CurrentDirectory = path;
+
     /// <summary>The "already running" line in the app language, naming exit code 3.</summary>
     public static string AlreadyRunningText(string languageSetting)
     {
