@@ -752,6 +752,78 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
+    /// <summary>
+    /// Step 2 of the progress window with residue: a removed program that still has a service, a scheduled task and an
+    /// autostart entry lists them under its leftovers, display only, with a button into the startup window. Every part must
+    /// be laid out and stay inside the window.
+    /// </summary>
+    [Theory]
+    [InlineData("de", "dark", false)]
+    [InlineData("de", "light", true)]
+    [InlineData("en", "dark", true)]
+    [InlineData("en", "light", false)]
+    public void Uninstall_progress_window_lists_residue_next_to_the_leftovers(string language, string theme, bool narrow)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme(theme);
+
+            var owner = CreateUninstallerViewModel();
+            var rows = owner.AllRows.Where(row => row.Selectable && !row.IsRisky).Take(1).ToList();
+            rows[0].State = UninstallRowState.Removed;
+            owner.RunFinished = true;
+            owner.LeftoversRemoved = 0;
+            owner.LeftoversRestorable = true;
+            var group = new UninstallLeftoverGroupViewModel(rows[0].Entry,
+            [
+                new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
+                    @"C:\Users\someone\AppData\Local\Another Program Cache", "Another", true, 4096, Reason: LeftoverReason.NameOnly), true, null) { Opener = _ => { } },
+            ]);
+            var entry = rows[0].Entry;
+            group.Residue.Add(new UninstallResidueRowViewModel(new UninstallResidue(entry, UninstallResidueKind.Service, "AnotherUpdateService",
+                @"C:\Program Files\Another Program With A Very Long Folder Name\Updater\another-update-service-host.exe", true), (_, _) => { }));
+            group.Residue.Add(new UninstallResidueRowViewModel(new UninstallResidue(entry, UninstallResidueKind.Task, "AnotherProgramNightlyCheck",
+                @"C:\Program Files\Another Program With A Very Long Folder Name\check.exe", false), (_, _) => { }));
+            group.Residue.Add(new UninstallResidueRowViewModel(new UninstallResidue(entry, UninstallResidueKind.Autostart, "AnotherTray",
+                @"C:\Program Files\Another Program With A Very Long Folder Name\tray.exe", true), (_, _) => { }));
+            owner.LeftoverGroups.Add(group);
+            owner.UpdateLeftoverState();
+            var progress = new UninstallProgressViewModel(owner, rows);
+
+            var window = new UninstallProgressWindow(progress);
+            var content = (FrameworkElement)window.Content;
+            var width = narrow ? (int)window.MinWidth : (int)window.Width;
+            var height = narrow ? (int)window.MinHeight : (int)window.Height;
+            result = WpfHarness.RenderWindow(window, $"uninstall-progress-residue-{theme}-{language}{(narrow ? "-narrow" : string.Empty)}", width, height);
+
+            foreach (var name in new[] { "ResidueTitle", "ResidueHint" })
+                AssertInside(content, FindByName<FrameworkElement>(content, name), name);
+            foreach (var name in new[] { "ResidueKindLine", "ResidueNameLine", "ResidueStateLine", "ResiduePathLine" })
+            {
+                var lines = FindAllByName<FrameworkElement>(content, name);
+                Assert.Equal(3, lines.Count);
+                Assert.All(lines, line => AssertInside(content, line, name));
+            }
+            var opens = FindAllByName<FrameworkElement>(content, "ResidueOpenButton");
+            Assert.Equal(3, opens.Count);
+            Assert.All(opens, button => AssertInside(content, button, "ResidueOpenButton"));
+            progress.Dispose();
+        });
+
+        AssertRendered(result);
+    }
+
+    private static void AssertInside(FrameworkElement content, FrameworkElement? element, string name)
+    {
+        Assert.NotNull(element);
+        Assert.True(element!.ActualWidth > 0 && element.ActualHeight > 0, $"{name} was not laid out");
+        var origin = element.TransformToAncestor(content).Transform(new Point(0, 0));
+        Assert.True(origin.X >= 0 && origin.X + element.ActualWidth <= content.ActualWidth + 0.5, $"{name} leaves the window horizontally");
+    }
+
     /// <summary>The leftover search in the progress window: running (spinner, elapsed time), with found folders and found nothing.</summary>
     [Theory]
     [InlineData("de", "dark", false, "running")]

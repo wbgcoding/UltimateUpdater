@@ -4754,4 +4754,28 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater wykonuje zadanie z wiersza poleceń. Spróbuj ponownie, gdy się zakończy.</value>
   </data>
+  <data name="UninstallerResidueTitle" xml:space="preserve">
+    <value>Nadal zarejestrowane po usunięciu</value>
+  </data>
+  <data name="UninstallerResidueService" xml:space="preserve">
+    <value>Usługa</value>
+  </data>
+  <data name="UninstallerResidueTask" xml:space="preserve">
+    <value>Zaplanowane zadanie</value>
+  </data>
+  <data name="UninstallerResidueAutostart" xml:space="preserve">
+    <value>Wpis autostartu</value>
+  </data>
+  <data name="UninstallerResidueEnabled" xml:space="preserve">
+    <value>aktywny</value>
+  </data>
+  <data name="UninstallerResidueDisabled" xml:space="preserve">
+    <value>wyłączony</value>
+  </data>
+  <data name="UninstallerResidueOpenAutostart" xml:space="preserve">
+    <value>Otwórz okno Autostart</value>
+  </data>
+  <data name="UninstallerResidueHint" xml:space="preserve">
+    <value>Te wpisy nadal uruchamiają usunięte pliki. Wyłącz je w oknie Autostart.</value>
+  </data>
 </root>

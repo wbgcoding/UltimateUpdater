@@ -38,6 +38,7 @@ public partial class MainViewModel
             _uninstallerViewModel.ProgressRequested = ShowUninstallProgress;
             _uninstallerViewModel.SelfUninstallBlocker = SelfUninstallBlockText;
             _uninstallerViewModel.RestartRequest = RequestUninstallRestartAsync;
+            _uninstallerViewModel.StartupRequested = ShowStartupManagerAt;
             WatchUninstallProgress();
             SyncUninstallRun();
         }

@@ -45,6 +45,14 @@ public interface IUninstallerBackend
     Task<IReadOnlyList<UninstallLeftoverGroup>> FindLeftoversAsync(
         IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken);
 
+    /// <summary>
+    /// The services, scheduled tasks and autostart entries that still start a file inside a removed program's install
+    /// folder. Read only; the default finds none. Slow: never called on the UI thread.
+    /// </summary>
+    Task<IReadOnlyList<UninstallResidue>> FindResidueAsync(
+        IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken) =>
+        Task.FromResult<IReadOnlyList<UninstallResidue>>([]);
+
     /// <summary>Removes the given leftovers (the ticked ones). Items that could not be removed count as skipped.</summary>
     Task<UninstallLeftoverResult> RemoveLeftoversAsync(
         IReadOnlyList<UninstallLeftoverGroup> groups, CancellationToken cancellationToken);
@@ -149,6 +157,10 @@ public sealed class UninstallerBackend(
     public Task<IReadOnlyList<UninstallLeftoverGroup>> FindLeftoversAsync(
         IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken) =>
         _leftovers.FindAsync(removed, cancellationToken);
+
+    public Task<IReadOnlyList<UninstallResidue>> FindResidueAsync(
+        IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken) =>
+        new UninstallResidueScanner(new Startup.StartupInventory(logging), logging).FindAsync(removed, cancellationToken);
 
     public async Task<UninstallLeftoverResult> RemoveOldProgramFoldersAsync(IReadOnlyList<string> paths, CancellationToken cancellationToken)
     {

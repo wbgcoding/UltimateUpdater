@@ -21,7 +21,8 @@ public partial class UninstallerViewModelTests
         string version = "1.0",
         string publisher = "Acme",
         bool runnable = true,
-        bool selectable = true) =>
+        bool selectable = true,
+        string location = "") =>
         new(
             new InstalledProgramEntry
             {
@@ -32,6 +33,7 @@ public partial class UninstallerViewModelTests
                 Version = version,
                 SizeBytes = size,
                 InstallDate = installed,
+                InstallLocation = location,
             },
             runnable
                 ? new UninstallPlan { Method = UninstallMethod.QuietString, Executable = @"C:\Program Files\X\u.exe", Elevated = true }
@@ -51,6 +53,13 @@ public partial class UninstallerViewModelTests
         public Func<IReadOnlyList<InstalledProgramEntry>, IReadOnlyList<UninstallLeftoverGroup>> Leftovers { get; set; } = _ => [];
 
         public Func<IReadOnlyList<UninstallLeftoverGroup>, Task<UninstallLeftoverResult>>? RemoveLeftovers { get; set; }
+
+        /// <summary>What the check for services, tasks and autostart entries finds for the removed entries; none by default.</summary>
+        public Func<IReadOnlyList<InstalledProgramEntry>, IReadOnlyList<UninstallResidue>> Residue { get; set; } = _ => [];
+
+        public Task<IReadOnlyList<UninstallResidue>> FindResidueAsync(
+            IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken) =>
+            Task.FromResult(Residue(removed));
 
         public List<IReadOnlyList<UninstallLeftoverGroup>> RemovedGroups { get; } = [];
 

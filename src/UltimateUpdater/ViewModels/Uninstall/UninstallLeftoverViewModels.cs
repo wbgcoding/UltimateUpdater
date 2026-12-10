@@ -86,4 +86,11 @@ public sealed class UninstallLeftoverGroupViewModel(InstalledProgramEntry entry,
     public string Name => Entry.Name;
 
     public ObservableCollection<UninstallLeftoverItemViewModel> Items { get; } = [.. items];
+
+    /// <summary>What of this program still starts at boot or sign-in (display only, no checkboxes); empty for most programs.</summary>
+    public ObservableCollection<UninstallResidueRowViewModel> Residue { get; } = [];
+
+    public bool HasResidue => Residue.Count > 0;
+
+    public LocalizationService Loc => LocalizationService.Instance;
 }

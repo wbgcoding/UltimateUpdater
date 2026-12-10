@@ -149,6 +149,7 @@ public sealed partial class UninstallerViewModel
     private void ClearLeftovers()
     {
         LeftoverGroups.Clear();
+        _residue = [];
         LeftoversRemoved = 0;
         LeftoversKept = false;
         LeftoversFreedBytes = 0;
@@ -180,6 +181,7 @@ public sealed partial class UninstallerViewModel
             LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(group.Entry, items));
         }
 
+        AttachResidue();
         UpdateLeftoverState();
     }
 
@@ -193,7 +195,22 @@ public sealed partial class UninstallerViewModel
         UpdateLeftoverState();
         try
         {
-            var groups = await _backend.FindLeftoversAsync([.. removedRows.Select(row => row.Entry)], CancellationToken.None);
+            var removed = removedRows.Select(row => row.Entry).ToList();
+
+            // The residue read runs beside the folder scan; its failure never costs the leftovers (it logs and answers nothing).
+            var residueRead = FindResidueAsync(removed);
+            IReadOnlyList<UninstallLeftoverGroup> groups;
+            try
+            {
+                groups = await _backend.FindLeftoversAsync(removed, CancellationToken.None);
+            }
+            catch
+            {
+                _residue = await residueRead;
+                throw;
+            }
+
+            _residue = await residueRead;
             SetLeftovers(groups);
         }
         catch (Exception ex)
@@ -287,7 +304,7 @@ public sealed partial class UninstallerViewModel
             foreach (var item in group.Items.Where(item => gone.Contains(item.Item)).ToList())
                 group.Items.Remove(item);
 
-            if (group.Items.Count == 0)
+            if (group.Items.Count == 0 && !group.HasResidue)
                 LeftoverGroups.Remove(group);
         }
 
@@ -298,6 +315,9 @@ public sealed partial class UninstallerViewModel
     {
         foreach (var item in LeftoverGroups.SelectMany(group => group.Items))
             item.RefreshText();
+
+        foreach (var row in LeftoverGroups.SelectMany(group => group.Residue))
+            row.RefreshText();
 
         OnPropertyChanged(nameof(SummaryText));
         OnPropertyChanged(nameof(RestorableText));

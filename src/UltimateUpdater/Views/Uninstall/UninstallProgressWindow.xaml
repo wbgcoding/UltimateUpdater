@@ -220,6 +220,52 @@
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
+                                    <!-- Still registered after the removal: services, tasks and autostart entries that start a removed file. Display only; the button opens the Startup window. -->
+                                    <StackPanel x:Name="ResidueBlock" Margin="0,6,0,0">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Residue.Count}" Value="0">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <TextBlock x:Name="ResidueTitle" Text="{Binding Loc[UninstallerResidueTitle]}" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0"
+                                                   TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <TextBlock x:Name="ResidueHint" Text="{Binding Loc[UninstallerResidueHint]}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,4"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <ItemsControl ItemsSource="{Binding Residue}" IsTabStop="False" Focusable="False">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,0,0,6">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="124"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock x:Name="ResidueKindLine" Grid.Column="0" Text="{Binding KindText}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                                                   ToolTip="{Binding KindText}" Margin="0,0,8,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                        <TextBlock x:Name="ResidueNameLine" Grid.Column="1" Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                                                   ToolTip="{Binding Name}" Margin="0,0,10,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                        <TextBlock x:Name="ResidueStateLine" Grid.Column="2" Text="{Binding StateText}" FontSize="12" HorizontalAlignment="Right"
+                                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                        <TextBlock x:Name="ResiduePathLine" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Path}" FontSize="11"
+                                                                   TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                        <ui:Button x:Name="ResidueOpenButton" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Appearance="Transparent" Padding="0,4"
+                                                                   HorizontalAlignment="Left" Command="{Binding OpenStartupCommand}" Content="{Binding Loc[UninstallerResidueOpenAutostart]}"
+                                                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                                                   Visibility="{Binding CanOpenStartup, Converter={StaticResource BoolToVisibility}}"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
                                 </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>

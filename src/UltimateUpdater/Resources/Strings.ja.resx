@@ -4754,4 +4754,28 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater はコマンドラインのタスクを実行中です。終了してからもう一度お試しください。</value>
   </data>
+  <data name="UninstallerResidueTitle" xml:space="preserve">
+    <value>削除後も登録されています</value>
+  </data>
+  <data name="UninstallerResidueService" xml:space="preserve">
+    <value>サービス</value>
+  </data>
+  <data name="UninstallerResidueTask" xml:space="preserve">
+    <value>スケジュール済みタスク</value>
+  </data>
+  <data name="UninstallerResidueAutostart" xml:space="preserve">
+    <value>スタートアップ項目</value>
+  </data>
+  <data name="UninstallerResidueEnabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="UninstallerResidueDisabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="UninstallerResidueOpenAutostart" xml:space="preserve">
+    <value>スタートアップ画面を開く</value>
+  </data>
+  <data name="UninstallerResidueHint" xml:space="preserve">
+    <value>これらは削除されたファイルをまだ起動します。スタートアップ画面でオフにしてください。</value>
+  </data>
 </root>

@@ -4754,4 +4754,28 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater führt gerade einen Befehl aus der Kommandozeile aus. Versuche es erneut, wenn er fertig ist.</value>
   </data>
+  <data name="UninstallerResidueTitle" xml:space="preserve">
+    <value>Nach dem Entfernen noch eingetragen</value>
+  </data>
+  <data name="UninstallerResidueService" xml:space="preserve">
+    <value>Dienst</value>
+  </data>
+  <data name="UninstallerResidueTask" xml:space="preserve">
+    <value>Geplante Aufgabe</value>
+  </data>
+  <data name="UninstallerResidueAutostart" xml:space="preserve">
+    <value>Autostart-Eintrag</value>
+  </data>
+  <data name="UninstallerResidueEnabled" xml:space="preserve">
+    <value>aktiv</value>
+  </data>
+  <data name="UninstallerResidueDisabled" xml:space="preserve">
+    <value>aus</value>
+  </data>
+  <data name="UninstallerResidueOpenAutostart" xml:space="preserve">
+    <value>Autostart-Fenster öffnen</value>
+  </data>
+  <data name="UninstallerResidueHint" xml:space="preserve">
+    <value>Diese starten noch Dateien, die entfernt wurden. Schalte sie im Autostart-Fenster ab.</value>
+  </data>
 </root>

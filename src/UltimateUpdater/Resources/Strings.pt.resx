@@ -4754,4 +4754,28 @@ Continuar com direitos de administrador?</value>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>O Ultimate Updater está a executar uma tarefa da linha de comandos. Tenta novamente quando terminar.</value>
   </data>
+  <data name="UninstallerResidueTitle" xml:space="preserve">
+    <value>Ainda registrado após a remoção</value>
+  </data>
+  <data name="UninstallerResidueService" xml:space="preserve">
+    <value>Serviço</value>
+  </data>
+  <data name="UninstallerResidueTask" xml:space="preserve">
+    <value>Tarefa agendada</value>
+  </data>
+  <data name="UninstallerResidueAutostart" xml:space="preserve">
+    <value>Item de inicialização</value>
+  </data>
+  <data name="UninstallerResidueEnabled" xml:space="preserve">
+    <value>ativo</value>
+  </data>
+  <data name="UninstallerResidueDisabled" xml:space="preserve">
+    <value>desativado</value>
+  </data>
+  <data name="UninstallerResidueOpenAutostart" xml:space="preserve">
+    <value>Abrir a janela de Inicialização</value>
+  </data>
+  <data name="UninstallerResidueHint" xml:space="preserve">
+    <value>Estes itens ainda iniciam arquivos que foram removidos. Desative-os na janela de Inicialização.</value>
+  </data>
 </root>

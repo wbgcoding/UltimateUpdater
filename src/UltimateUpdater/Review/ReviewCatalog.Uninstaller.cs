@@ -92,6 +92,13 @@ internal static partial class ReviewCatalog
         return new UninstallProgressWindow(viewModel.Progress);
     }
 
+    private static void Residue(UninstallerViewModel viewModel, int group, UninstallResidueKind kind, string name, string path, bool enabled)
+    {
+        var target = viewModel.LeftoverGroups[group];
+        target.Residue.Add(new UninstallResidueRowViewModel(
+            new UninstallResidue(target.Entry, kind, name, path, enabled), (_, _) => { }));
+    }
+
     private static void AddUninstaller(List<ReviewSurface> list)
     {
         Add(list, "uninstaller.progress-preparing", UninstallerArea, "Uninstall progress while the restore point is made: every program waiting, a bar without a figure", s =>
@@ -173,6 +180,29 @@ internal static partial class ReviewCatalog
                     new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Shortcut, LeftoverLane.Machine,
                         @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Another Program.lnk", "Another", true, 2048, Reason: LeftoverReason.ShortcutIntoInstallFolder), true, null) { Opener = _ => { } },
                 ]));
+                viewModel.UpdateLeftoverState();
+            });
+            return Task.FromResult(new ReviewScene { Window = window });
+        });
+
+        Add(list, "uninstaller.progress-residue", UninstallerArea, "Uninstall progress step 2 with Still registered: a service, a task and an autostart entry under one program next to a leftover, one program with only an autostart entry, the Open Autostart window buttons", s =>
+        {
+            var window = ProgressWindow(s, (viewModel, rows) =>
+            {
+                rows[0].State = UninstallRowState.Removed;
+                rows[1].State = UninstallRowState.Removed;
+                viewModel.RunFinished = true;
+                viewModel.StartupRequested = (_, _) => { };
+                viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[0].Entry,
+                [
+                    new UninstallLeftoverItemViewModel(new LeftoverItem(LeftoverKind.Folder, LeftoverLane.User,
+                        @"C:\Example\AppData\Roaming\Example\Profiles", "profile", true, 48L * 1024 * 1024, true, LeftoverReason.InstallFolder), true, null) { Opener = _ => { } },
+                ]));
+                viewModel.LeftoverGroups.Add(new UninstallLeftoverGroupViewModel(rows[1].Entry, []));
+                Residue(viewModel, 0, UninstallResidueKind.Service, "Example Update Service", @"C:\Program Files\Example\updater\example-update-service-with-a-long-name.exe", true);
+                Residue(viewModel, 0, UninstallResidueKind.Task, "Example Update Task", @"C:\Program Files\Example\updater.exe", false);
+                Residue(viewModel, 0, UninstallResidueKind.Autostart, "Example", @"C:\Program Files\Example\example.exe", true);
+                Residue(viewModel, 1, UninstallResidueKind.Autostart, "Discord", @"C:\Users\Example\AppData\Local\Discord\Update.exe", true);
                 viewModel.UpdateLeftoverState();
             });
             return Task.FromResult(new ReviewScene { Window = window });

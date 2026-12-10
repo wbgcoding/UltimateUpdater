@@ -31,6 +31,39 @@ public partial class MainViewModel
         ShowOwned(new StartupWindow(EnsureStartupViewModel()), openStarted: openStarted, independent: true);
     }
 
+    /// <summary>
+    /// Opens the Startup window (or raises the open one) on the tab of <paramref name="kind"/> with <paramref name="name"/>
+    /// in its search box: the uninstaller's "Still registered" lines lead here. It only shows; nothing is changed.
+    /// </summary>
+    internal void ShowStartupManagerAt(StartupKind kind, string name)
+    {
+        var tab = kind switch
+        {
+            StartupKind.Service => StartupTab.Services,
+            StartupKind.Task => StartupTab.Tasks,
+            _ => StartupTab.Apps,
+        };
+
+        var open = Application.Current?.Windows.OfType<StartupWindow>().FirstOrDefault(window => window.IsLoaded);
+        if (open?.DataContext is StartupViewModel shown)
+        {
+            open.Activate();
+            ShowEntry(shown, tab, name);
+            return;
+        }
+
+        var openStarted = System.Diagnostics.Stopwatch.GetTimestamp();
+        var model = EnsureStartupViewModel();
+        ShowEntry(model, tab, name);
+        ShowOwned(new StartupWindow(model), openStarted: openStarted, independent: true);
+    }
+
+    private static void ShowEntry(StartupViewModel model, StartupTab tab, string name)
+    {
+        model.ActiveSection = model.Sections.First(section => section.Kind == tab);
+        model.SearchText = name;
+    }
+
     /// <summary>A fresh view model with the main window's wiring: "Uninstall" opens the uninstaller on the program, the pins link opens its Settings card.</summary>
     internal StartupViewModel EnsureStartupViewModel()
     {

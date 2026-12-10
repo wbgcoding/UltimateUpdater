@@ -4754,4 +4754,28 @@ Esto no se puede deshacer.</value>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater está ejecutando una tarea de la línea de comandos. Inténtalo de nuevo cuando termine.</value>
   </data>
+  <data name="UninstallerResidueTitle" xml:space="preserve">
+    <value>Aún registrado tras la desinstalación</value>
+  </data>
+  <data name="UninstallerResidueService" xml:space="preserve">
+    <value>Servicio</value>
+  </data>
+  <data name="UninstallerResidueTask" xml:space="preserve">
+    <value>Tarea programada</value>
+  </data>
+  <data name="UninstallerResidueAutostart" xml:space="preserve">
+    <value>Entrada de inicio</value>
+  </data>
+  <data name="UninstallerResidueEnabled" xml:space="preserve">
+    <value>activo</value>
+  </data>
+  <data name="UninstallerResidueDisabled" xml:space="preserve">
+    <value>desactivado</value>
+  </data>
+  <data name="UninstallerResidueOpenAutostart" xml:space="preserve">
+    <value>Abrir la ventana de Inicio</value>
+  </data>
+  <data name="UninstallerResidueHint" xml:space="preserve">
+    <value>Siguen iniciando archivos que se eliminaron. Desactívalos en la ventana de Inicio.</value>
+  </data>
 </root>

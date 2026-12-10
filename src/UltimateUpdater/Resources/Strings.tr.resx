@@ -4754,4 +4754,28 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CliRunActiveDialog" xml:space="preserve">
     <value>Ultimate Updater bir komut satırı görevi çalıştırıyor. Bittiğinde tekrar dene.</value>
   </data>
+  <data name="UninstallerResidueTitle" xml:space="preserve">
+    <value>Kaldırmadan sonra hâlâ kayıtlı</value>
+  </data>
+  <data name="UninstallerResidueService" xml:space="preserve">
+    <value>Hizmet</value>
+  </data>
+  <data name="UninstallerResidueTask" xml:space="preserve">
+    <value>Zamanlanmış görev</value>
+  </data>
+  <data name="UninstallerResidueAutostart" xml:space="preserve">
+    <value>Başlangıç girdisi</value>
+  </data>
+  <data name="UninstallerResidueEnabled" xml:space="preserve">
+    <value>etkin</value>
+  </data>
+  <data name="UninstallerResidueDisabled" xml:space="preserve">
+    <value>kapalı</value>
+  </data>
+  <data name="UninstallerResidueOpenAutostart" xml:space="preserve">
+    <value>Başlangıç penceresini aç</value>
+  </data>
+  <data name="UninstallerResidueHint" xml:space="preserve">
+    <value>Bunlar kaldırılan dosyaları hâlâ başlatıyor. Başlangıç penceresinden kapatın.</value>
+  </data>
 </root>
