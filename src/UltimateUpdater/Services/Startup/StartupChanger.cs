@@ -278,6 +278,9 @@ internal sealed partial class StartupChanger
         return StartupChangeOutcome.Done;
     }
 
+    /// <summary>Opens Windows' own startup apps page, where the switch of a Store app lives.</summary>
+    public void OpenWindowsSettings() => _openUri(StartupAppsSettingsUri);
+
     /// <summary>Opens a web search for the entry's name and publisher in the default browser.</summary>
     public bool SearchWeb(StartupEntry entry)
     {

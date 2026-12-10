@@ -3956,8 +3956,296 @@ Continue with admin rights?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>The change could not be applied.</value>
   </data>
+  <data name="StartupTabApps" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="StartupColName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StartupColPublisher" xml:space="preserve">
+    <value>Publisher</value>
+  </data>
+  <data name="StartupColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="StartupColImpact" xml:space="preserve">
+    <value>Startup impact</value>
+  </data>
+  <data name="StartupColStartType" xml:space="preserve">
+    <value>Start type</value>
+  </data>
+  <data name="StartupColTrigger" xml:space="preserve">
+    <value>Trigger</value>
+  </data>
+  <data name="StartupColLastRun" xml:space="preserve">
+    <value>Last run</value>
+  </data>
+  <data name="StartupColNextRun" xml:space="preserve">
+    <value>Next run</value>
+  </data>
+  <data name="StartupMeasure" xml:space="preserve">
+    <value>Measure startup impact</value>
+  </data>
+  <data name="StartupMeasureTip" xml:space="preserve">
+    <value>Reads the same values as the Task Manager. Windows keeps them readable for administrators only, so this asks for admin rights once.</value>
+  </data>
+  <data name="StartupHideSystem" xml:space="preserve">
+    <value>Hide system entries</value>
+  </data>
+  <data name="StartupSearch" xml:space="preserve">
+    <value>Search startup entries</value>
+  </data>
+  <data name="StartupMenuManagePins" xml:space="preserve">
+    <value>Manage in Settings</value>
+  </data>
+  <data name="StartupTabServices" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="StartupTabTasks" xml:space="preserve">
+    <value>Scheduled tasks</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="StartupServiceRunning" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="StartupServiceStopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="StartupTypeAutomatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="StartupTypeDelayed" xml:space="preserve">
+    <value>Automatic (delayed)</value>
+  </data>
+  <data name="StartupTypeManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="StartupTypeDisabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="StartupTriggerLogon" xml:space="preserve">
+    <value>At sign-in</value>
+  </data>
+  <data name="StartupTriggerBoot" xml:space="preserve">
+    <value>At startup</value>
+  </data>
+  <data name="StartupTriggerTime" xml:space="preserve">
+    <value>On a schedule</value>
+  </data>
+  <data name="StartupTriggerOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="StartupNever" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="StartupImpactHigh" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="StartupImpactMedium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="StartupImpactLow" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="StartupImpactNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="StartupImpactNotMeasured" xml:space="preserve">
+    <value>Not measured</value>
+  </data>
+  <data name="StartupLastBoot" xml:space="preserve">
+    <value>Last startup took {0} s</value>
+  </data>
+  <data name="StartupMeasureNoData" xml:space="preserve">
+    <value>Windows has no measurements yet. They appear after a few restarts.</value>
+  </data>
+  <data name="StartupHiddenCount" xml:space="preserve">
+    <value>{0} system entries hidden</value>
+  </data>
+  <data name="StartupEmptyApps" xml:space="preserve">
+    <value>No programs start with Windows.</value>
+  </data>
+  <data name="StartupEmptyFiltered" xml:space="preserve">
+    <value>Nothing matches the search.</value>
+  </data>
+  <data name="StartupLoadFailed" xml:space="preserve">
+    <value>Could not read this list: {0}</value>
+  </data>
+  <data name="StartupUnreadableTasks" xml:space="preserve">
+    <value>{0} tasks could not be read without admin rights.</value>
+  </data>
+  <data name="StartupMenuEnable" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="StartupMenuDisable" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="StartupMenuKeepOff" xml:space="preserve">
+    <value>Always keep off</value>
+  </data>
+  <data name="StartupMenuKeepOffRelease" xml:space="preserve">
+    <value>Stop keeping off</value>
+  </data>
+  <data name="StartupMenuOpenFolder" xml:space="preserve">
+    <value>Open file location</value>
+  </data>
+  <data name="StartupMenuStart" xml:space="preserve">
+    <value>Start now</value>
+  </data>
+  <data name="StartupMenuUninstall" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="StartupMenuSearchWeb" xml:space="preserve">
+    <value>Search the web</value>
+  </data>
+  <data name="StartupMenuCopyCommand" xml:space="preserve">
+    <value>Copy command</value>
+  </data>
+  <data name="StartupMenuRemoveBroken" xml:space="preserve">
+    <value>Remove broken entry</value>
+  </data>
+  <data name="StartupMenuServiceStart" xml:space="preserve">
+    <value>Start service</value>
+  </data>
+  <data name="StartupMenuServiceStop" xml:space="preserve">
+    <value>Stop service</value>
+  </data>
+  <data name="StartupMenuServiceRestart" xml:space="preserve">
+    <value>Restart service</value>
+  </data>
+  <data name="StartupMenuStartType" xml:space="preserve">
+    <value>Start type</value>
+  </data>
+  <data name="StartupMenuOpenServices" xml:space="preserve">
+    <value>Open Services</value>
+  </data>
+  <data name="StartupMenuTaskRun" xml:space="preserve">
+    <value>Run now</value>
+  </data>
+  <data name="StartupMenuTaskDelete" xml:space="preserve">
+    <value>Delete task</value>
+  </data>
+  <data name="StartupMenuOpenScheduler" xml:space="preserve">
+    <value>Open Task Scheduler</value>
+  </data>
+  <data name="StartupOpenWindowsSettings" xml:space="preserve">
+    <value>Open in Windows Settings</value>
+  </data>
+  <data name="StartupKeptOffBadge" xml:space="preserve">
+    <value>Kept off</value>
+  </data>
+  <data name="StartupConfirmServiceTitle" xml:space="preserve">
+    <value>Change a Windows service?</value>
+  </data>
+  <data name="StartupConfirmServiceText" xml:space="preserve">
+    <value>{0} is part of Windows. If something stops working afterwards, set the start type back to {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceOtherText" xml:space="preserve">
+    <value>{0} may be needed by the program it belongs to. If something stops working afterwards, set the start type back to {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceStopTitle" xml:space="preserve">
+    <value>Stop this service?</value>
+  </data>
+  <data name="StartupConfirmServiceStopText" xml:space="preserve">
+    <value>Stopping {0} can interrupt what depends on it until it starts again or Windows restarts.</value>
+  </data>
+  <data name="StartupConfirmRiskyTitle" xml:space="preserve">
+    <value>Switch off security software?</value>
+  </data>
+  <data name="StartupConfirmRiskyText" xml:space="preserve">
+    <value>{0} protects this PC. Without it at startup, the protection may start late or not at all.</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskTitle" xml:space="preserve">
+    <value>Delete this task?</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskText" xml:space="preserve">
+    <value>{0} is removed from the Task Scheduler. This can't be undone here.</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenTitle" xml:space="preserve">
+    <value>Remove this entry?</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenText" xml:space="preserve">
+    <value>The program {0} no longer exists. The entry is saved first, so it can be restored.</value>
+  </data>
+  <data name="StartupConfirmChange" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="StartupConfirmDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="StartupConfirmRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="StartupNeedsAdminCancelled" xml:space="preserve">
+    <value>Admin rights were not granted, nothing was changed.</value>
+  </data>
+  <data name="StartupChangeFailed" xml:space="preserve">
+    <value>{0} could not be changed: {1}</value>
+  </data>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Moved to the recycle bin of the administrator account {0}.</value>
+  </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Add a program to your startup folder</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Add startup entry</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Edit startup entry</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Arguments (optional)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>This file does not exist.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Edit target and arguments</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Rename startup entry</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Delete this startup entry?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} moves to the recycle bin. You can restore it from there.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Entries for all users may only start programs from protected folders such as Program Files.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Undo</value>
   </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Remind me in 1 hour</value>

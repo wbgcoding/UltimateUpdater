@@ -90,6 +90,51 @@ rights. Quarantine folders older than 14 days are deleted at the next removal. A
 
 A row of the update table can be removed from its context menu too. Rows of sources that have an uninstall of their own (winget, Scoop, Chocolatey and similar) always offer it. A row found through its GitHub repository, or a game launcher itself, offers Uninstall only when it matches exactly one installed program by name (and publisher, where both are known). With two possible matches, or none, the entry is simply not there, so nothing is ever removed by a guess. Drivers, Windows updates and the games of a launcher never get it. The installed programs are read when you first open such a menu and kept until the next scan finishes. The removal asks first, makes the restore point the backup setting asks for, and lands in the history like a removal from the uninstall window.
 
+## Startup window
+
+The Startup button in the toolbar (Ctrl+T) opens a window of its own that lists what starts with Windows, in three
+tabs: apps, services and scheduled tasks. Like the uninstall window it stays open while you work in the main window.
+The window reads the same places Task Manager and Windows Settings read. Apps come from the Run keys of the registry,
+the two startup folders and the Store apps that ask for a startup slot. Services show their start type and whether
+they are running; tasks show their triggers (sign-in, startup, time), the last run and the next run.
+
+A row shows the name, the publisher, whether it is on or off and, for apps, how much it slows the start down. A small
+dot before the name marks care: amber for a Windows or Microsoft component, a driver helper, an entry for all
+users or a file that no longer exists, red for security software and what Windows depends on. Hovering the row says why. A lock means Windows
+depends on the entry, so nothing can be changed from here. Windows' own entries are hidden by default and counted at the
+bottom; clear Hide system entries to see them dimmed.
+
+The right-click menu of a row does the work:
+
+- **Apps:** switch off or on the same way Task Manager does, so both always show the same state. Start now, open the
+  folder, search the web, copy the command, and Uninstall, which opens the uninstall window with the name already in its
+  search box. An entry whose file is gone can be removed from here. Store apps are controlled by Windows, so their item
+  opens the Windows Settings page instead.
+- **Services:** start, stop, restart and change the start type (automatic, delayed, manual, disabled). Stopping, restarting
+  and changing the start type ask first with a red confirmation; a service Windows depends on cannot be changed at all.
+- **Tasks:** switch off or on, run now, delete (confirmed first) and open the Task Scheduler.
+- **Startup folders:** the Add button creates a shortcut in your startup folder. A shortcut there can be edited, renamed or
+  deleted from its menu, in your own folder and in the all users folder. A deleted shortcut goes to the recycle bin, and
+  Undo in the line under the header brings it back. The all users folder needs admin rights.
+
+**Always keep off** is for programs that switch their autostart back on after every update. The entry is switched off at
+once and again at every sign-in, a minute after it. A kept-off row carries a Kept off badge; Stop keeping off in its menu
+and the list under Settings, Automation, Kept off at startup release it. Only an app entry can be kept off, matched by its
+full path, never by a bare program name.
+
+Anything outside your own account (all users entries, services, tasks) goes through the one elevated helper and shows a
+single Windows prompt. Declining it changes nothing. Tasks that need admin rights even to read are counted in a line
+above the table.
+
+**Startup impact** (High, Medium, Low, None) is what Windows measured for each app at the last startups, the same
+values Task Manager shows. Windows only lets administrators read them. With the background service installed the window
+fills the column by itself when it opens. Without the service, for example in a portable copy, press Measure startup
+impact: it asks for admin rights once and reads the values. The line beside it shows how long the last startup took. A
+new installation has no measurements until Windows has seen a few restarts, and the column says so.
+
+Toolbar button and Ctrl+T open the window; Ctrl+F searches, F5 reads the tab again and F1 opens the help page. The window
+remembers the tab and the Hide system entries choice.
+
 ## Cleanup categories
 
 The cleanup window groups its targets into seven sections. None of them touches your own folders
@@ -106,6 +151,43 @@ and nothing runs until you press the button and confirm.
 | System repair | `sfc /scannow` and a DISM health scan, run as separate selectable steps, both off by default | Yes |
 | Registry | Orphaned uninstall entries and other safe-to-remove registry leftovers, only ever after a registry backup is written | Yes |
 | Drivers | Devices that are no longer connected but still carry a third-party driver, and third-party driver packages no device uses; never inbox drivers, every package exported to the data folder first (a copy also stays in `%ProgramData%\UltimateUpdater\driver-backups`), the backups of the last five runs are kept, all rows off by default; in the same section, older Python versions (off by default) | Yes |
+
+## Automation
+
+Settings, Automation lets the app act on a schedule: look for updates, install them, clean up, or run one of your own
+cleanup tasks. Nothing there installs or cleans anything until you turn it on; a scheduled scan only tells you what is
+new.
+
+**What runs when.** Each job has its own schedule: every few hours, daily at a time, weekly on a day, or a few minutes after
+you sign in. A run that was missed because the PC was off or a condition held it back stays due and happens as soon as it
+can. The jobs are: Scan for updates, Install updates automatically (with its own filters: a list of programs or
+everything except the ones you exclude, only critical updates, which sources, skip programs that are running), Clean up
+automatically (one plan per cleanup profile) and Own cleanup tasks (a timer for a task you created in the Cleanup window).
+
+**Ask or automatic.** Each job has a switch for what happens when it is time. Ask me first only shows a message that
+the work is waiting, and a click on it opens the window. Fully automatic does the work. It never closes a program that is
+running: an update whose program is open is skipped and comes back on the next run. Cleanup plans never touch red rows or
+rows where you pick single entries.
+
+**Admin rights.** Steps that need admin rights, such as machine wide updates or cleaning the system, run without
+asking only through the background service (below). Without it they are skipped, and one window offers them together so one
+Windows prompt covers all of them. The app itself always runs without admin rights.
+
+**Conditions.** Scheduled runs wait while the PC is on battery (Only when plugged in), while a full screen app, a
+presentation or Do not disturb is active (Wait during games and presentations), and on a metered connection. Wait after
+sign-in delays the runs that start at sign-in by the minutes you pick, so Windows can settle first. A held back run waits
+at most four hours.
+
+**Background.** Run in the background lets the schedule work with the app closed. For an installed copy for all users the
+app can use its own small Windows service, set up the first time something needs it after one explanatory window and
+one Windows prompt; Use the background service switches it off again and removes it, and the Windows Task Scheduler
+takes over. Every other copy (installed for one user, portable) uses tasks of the Windows Task Scheduler named
+UltimateUpdater followed by the job, which start the exe hidden in the tray, run the one job and close again fifteen minutes
+after their last message. If the app is already open, that open copy takes the job. Turning Run in the background off
+removes the tasks; uninstalling the app removes the service.
+
+**Portable copy.** The tasks point at the folder the exe is in. Turn Run in the background off before you move or delete
+that folder, otherwise Windows keeps trying to start a file that is gone.
 
 ## Appearance
 

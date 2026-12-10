@@ -101,6 +101,18 @@ internal sealed partial class StartupChanger
             ? new StartupChangeRequest { Action = action, Name = service, Dependents = dependents }
             : null;
 
+    /// <summary>The change that sets a service to the given start type, or null for an entry that is not a service.</summary>
+    internal static StartupChangeRequest? StartTypeRequest(StartupEntry entry, StartupServiceStartType type) =>
+        entry.Kind == StartupKind.Service && entry.ServiceName is { } service
+            ? new StartupChangeRequest { Action = StartupChangeRequest.ServiceStartType, Name = service, StartType = type.ToString() }
+            : null;
+
+    /// <summary>The change that deletes a task, or null for an entry that is not a task.</summary>
+    internal static StartupChangeRequest? TaskDeleteRequest(StartupEntry entry) =>
+        entry.Kind == StartupKind.Task && entry.TaskPath is { } path
+            ? new StartupChangeRequest { Action = StartupChangeRequest.TaskDelete, Path = path }
+            : null;
+
     internal static StartupChangeRequest? TaskRunRequest(StartupEntry entry) =>
         entry.Kind == StartupKind.Task && entry.TaskPath is { } path
             ? new StartupChangeRequest { Action = StartupChangeRequest.TaskRun, Path = path }

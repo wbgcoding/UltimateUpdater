@@ -3956,8 +3956,296 @@ Continuare con privilegi di amministratore?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Non è stato possibile applicare la modifica.</value>
   </data>
+  <data name="StartupTabApps" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Avvio automatico</value>
+  </data>
+  <data name="StartupColName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="StartupColPublisher" xml:space="preserve">
+    <value>Editore</value>
+  </data>
+  <data name="StartupColStatus" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="StartupColImpact" xml:space="preserve">
+    <value>Impatto all'avvio</value>
+  </data>
+  <data name="StartupColStartType" xml:space="preserve">
+    <value>Tipo di avvio</value>
+  </data>
+  <data name="StartupColTrigger" xml:space="preserve">
+    <value>Trigger</value>
+  </data>
+  <data name="StartupColLastRun" xml:space="preserve">
+    <value>Ultima esecuzione</value>
+  </data>
+  <data name="StartupColNextRun" xml:space="preserve">
+    <value>Prossima esecuzione</value>
+  </data>
+  <data name="StartupMeasure" xml:space="preserve">
+    <value>Misura l'impatto all'avvio</value>
+  </data>
+  <data name="StartupMeasureTip" xml:space="preserve">
+    <value>Legge gli stessi valori di Gestione attività. Windows li rende disponibili solo agli amministratori, quindi chiede una volta i diritti di amministratore.</value>
+  </data>
+  <data name="StartupHideSystem" xml:space="preserve">
+    <value>Nascondi voci di sistema</value>
+  </data>
+  <data name="StartupSearch" xml:space="preserve">
+    <value>Cerca nell'avvio automatico</value>
+  </data>
+  <data name="StartupMenuManagePins" xml:space="preserve">
+    <value>Gestisci nelle impostazioni</value>
+  </data>
+  <data name="StartupTabServices" xml:space="preserve">
+    <value>Servizi</value>
+  </data>
+  <data name="StartupTabTasks" xml:space="preserve">
+    <value>Attività pianificate</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Attivato</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="StartupServiceRunning" xml:space="preserve">
+    <value>In esecuzione</value>
+  </data>
+  <data name="StartupServiceStopped" xml:space="preserve">
+    <value>Arrestato</value>
+  </data>
+  <data name="StartupTypeAutomatic" xml:space="preserve">
+    <value>Automatico</value>
+  </data>
+  <data name="StartupTypeDelayed" xml:space="preserve">
+    <value>Automatico (ritardato)</value>
+  </data>
+  <data name="StartupTypeManual" xml:space="preserve">
+    <value>Manuale</value>
+  </data>
+  <data name="StartupTypeDisabled" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="StartupTriggerLogon" xml:space="preserve">
+    <value>All'accesso</value>
+  </data>
+  <data name="StartupTriggerBoot" xml:space="preserve">
+    <value>All'avvio</value>
+  </data>
+  <data name="StartupTriggerTime" xml:space="preserve">
+    <value>Pianificato</value>
+  </data>
+  <data name="StartupTriggerOther" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="StartupNever" xml:space="preserve">
+    <value>Mai</value>
+  </data>
+  <data name="StartupImpactHigh" xml:space="preserve">
+    <value>Alto</value>
+  </data>
+  <data name="StartupImpactMedium" xml:space="preserve">
+    <value>Medio</value>
+  </data>
+  <data name="StartupImpactLow" xml:space="preserve">
+    <value>Basso</value>
+  </data>
+  <data name="StartupImpactNone" xml:space="preserve">
+    <value>Nessuno</value>
+  </data>
+  <data name="StartupImpactNotMeasured" xml:space="preserve">
+    <value>Non misurato</value>
+  </data>
+  <data name="StartupLastBoot" xml:space="preserve">
+    <value>L'ultimo avvio è durato {0} s</value>
+  </data>
+  <data name="StartupMeasureNoData" xml:space="preserve">
+    <value>Windows non ha ancora misurazioni. Compaiono dopo alcuni riavvii.</value>
+  </data>
+  <data name="StartupHiddenCount" xml:space="preserve">
+    <value>{0} voci di sistema nascoste</value>
+  </data>
+  <data name="StartupEmptyApps" xml:space="preserve">
+    <value>Nessun programma si avvia con Windows.</value>
+  </data>
+  <data name="StartupEmptyFiltered" xml:space="preserve">
+    <value>Nessun risultato per la ricerca.</value>
+  </data>
+  <data name="StartupLoadFailed" xml:space="preserve">
+    <value>Impossibile leggere questo elenco: {0}</value>
+  </data>
+  <data name="StartupUnreadableTasks" xml:space="preserve">
+    <value>{0} attività non sono state leggibili senza diritti di amministratore.</value>
+  </data>
+  <data name="StartupMenuEnable" xml:space="preserve">
+    <value>Attiva</value>
+  </data>
+  <data name="StartupMenuDisable" xml:space="preserve">
+    <value>Disattiva</value>
+  </data>
+  <data name="StartupMenuKeepOff" xml:space="preserve">
+    <value>Tieni sempre disattivato</value>
+  </data>
+  <data name="StartupMenuKeepOffRelease" xml:space="preserve">
+    <value>Non tenere più disattivato</value>
+  </data>
+  <data name="StartupMenuOpenFolder" xml:space="preserve">
+    <value>Apri percorso file</value>
+  </data>
+  <data name="StartupMenuStart" xml:space="preserve">
+    <value>Avvia ora</value>
+  </data>
+  <data name="StartupMenuUninstall" xml:space="preserve">
+    <value>Disinstalla</value>
+  </data>
+  <data name="StartupMenuSearchWeb" xml:space="preserve">
+    <value>Cerca sul web</value>
+  </data>
+  <data name="StartupMenuCopyCommand" xml:space="preserve">
+    <value>Copia comando</value>
+  </data>
+  <data name="StartupMenuRemoveBroken" xml:space="preserve">
+    <value>Rimuovi voce non valida</value>
+  </data>
+  <data name="StartupMenuServiceStart" xml:space="preserve">
+    <value>Avvia servizio</value>
+  </data>
+  <data name="StartupMenuServiceStop" xml:space="preserve">
+    <value>Arresta servizio</value>
+  </data>
+  <data name="StartupMenuServiceRestart" xml:space="preserve">
+    <value>Riavvia servizio</value>
+  </data>
+  <data name="StartupMenuStartType" xml:space="preserve">
+    <value>Tipo di avvio</value>
+  </data>
+  <data name="StartupMenuOpenServices" xml:space="preserve">
+    <value>Apri Servizi</value>
+  </data>
+  <data name="StartupMenuTaskRun" xml:space="preserve">
+    <value>Esegui ora</value>
+  </data>
+  <data name="StartupMenuTaskDelete" xml:space="preserve">
+    <value>Elimina attività</value>
+  </data>
+  <data name="StartupMenuOpenScheduler" xml:space="preserve">
+    <value>Apri Utilità di pianificazione</value>
+  </data>
+  <data name="StartupOpenWindowsSettings" xml:space="preserve">
+    <value>Apri nelle impostazioni di Windows</value>
+  </data>
+  <data name="StartupKeptOffBadge" xml:space="preserve">
+    <value>Resta disattivato</value>
+  </data>
+  <data name="StartupConfirmServiceTitle" xml:space="preserve">
+    <value>Modificare un servizio di Windows?</value>
+  </data>
+  <data name="StartupConfirmServiceText" xml:space="preserve">
+    <value>{0} fa parte di Windows. Se in seguito qualcosa smette di funzionare, reimposta il tipo di avvio su {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceOtherText" xml:space="preserve">
+    <value>{0} potrebbe servire al programma a cui appartiene. Se in seguito qualcosa smette di funzionare, reimposta il tipo di avvio su {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceStopTitle" xml:space="preserve">
+    <value>Arrestare questo servizio?</value>
+  </data>
+  <data name="StartupConfirmServiceStopText" xml:space="preserve">
+    <value>Arrestare {0} può interrompere ciò che ne dipende fino al riavvio del servizio o di Windows.</value>
+  </data>
+  <data name="StartupConfirmRiskyTitle" xml:space="preserve">
+    <value>Disattivare il software di sicurezza?</value>
+  </data>
+  <data name="StartupConfirmRiskyText" xml:space="preserve">
+    <value>{0} protegge questo PC. Senza di esso all'avvio, la protezione può partire in ritardo o non partire affatto.</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskTitle" xml:space="preserve">
+    <value>Eliminare questa attività?</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskText" xml:space="preserve">
+    <value>{0} viene rimossa dall'Utilità di pianificazione. Qui non è possibile annullare l'operazione.</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenTitle" xml:space="preserve">
+    <value>Rimuovere questa voce?</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenText" xml:space="preserve">
+    <value>Il programma {0} non esiste più. La voce viene prima salvata, quindi può essere ripristinata.</value>
+  </data>
+  <data name="StartupConfirmChange" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="StartupConfirmDelete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="StartupConfirmRemove" xml:space="preserve">
+    <value>Rimuovi</value>
+  </data>
+  <data name="StartupNeedsAdminCancelled" xml:space="preserve">
+    <value>I diritti di amministratore non sono stati concessi, non è stato modificato nulla.</value>
+  </data>
+  <data name="StartupChangeFailed" xml:space="preserve">
+    <value>Impossibile modificare {0}: {1}</value>
+  </data>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Spostato nel cestino dell'account amministratore {0}.</value>
+  </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Aggiungi un programma alla tua cartella di avvio</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Aggiungi voce di avvio</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Modifica voce di avvio</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Programma</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Argomenti (facoltativo)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Sfoglia</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Questo file non esiste.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Modifica destinazione e argomenti</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Rinomina</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Rinomina voce di avvio</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Eliminare questa voce di avvio?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} viene spostato nel cestino. Puoi ripristinarlo da lì.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Le voci per tutti gli utenti possono avviare solo programmi da cartelle protette, come Programmi.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Annulla</value>
   </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Ricordamelo tra 1 ora</value>

@@ -3956,8 +3956,296 @@ Continuați cu drepturi de administrator?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Modificarea nu a putut fi aplicată.</value>
   </data>
+  <data name="StartupTabApps" xml:space="preserve">
+    <value>Aplicații</value>
+  </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Pornire automată</value>
+  </data>
+  <data name="StartupColName" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="StartupColPublisher" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="StartupColStatus" xml:space="preserve">
+    <value>Stare</value>
+  </data>
+  <data name="StartupColImpact" xml:space="preserve">
+    <value>Impact la pornire</value>
+  </data>
+  <data name="StartupColStartType" xml:space="preserve">
+    <value>Tip de pornire</value>
+  </data>
+  <data name="StartupColTrigger" xml:space="preserve">
+    <value>Declanșator</value>
+  </data>
+  <data name="StartupColLastRun" xml:space="preserve">
+    <value>Ultima rulare</value>
+  </data>
+  <data name="StartupColNextRun" xml:space="preserve">
+    <value>Următoarea rulare</value>
+  </data>
+  <data name="StartupMeasure" xml:space="preserve">
+    <value>Măsoară impactul la pornire</value>
+  </data>
+  <data name="StartupMeasureTip" xml:space="preserve">
+    <value>Citește aceleași valori ca Managerul de activități. Windows le oferă doar administratorilor, de aceea cere o singură dată drepturi de administrator.</value>
+  </data>
+  <data name="StartupHideSystem" xml:space="preserve">
+    <value>Ascunde intrările de sistem</value>
+  </data>
+  <data name="StartupSearch" xml:space="preserve">
+    <value>Caută în pornirea automată</value>
+  </data>
+  <data name="StartupMenuManagePins" xml:space="preserve">
+    <value>Gestionează în setări</value>
+  </data>
+  <data name="StartupTabServices" xml:space="preserve">
+    <value>Servicii</value>
+  </data>
+  <data name="StartupTabTasks" xml:space="preserve">
+    <value>Activități programate</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Activat</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="StartupServiceRunning" xml:space="preserve">
+    <value>Rulează</value>
+  </data>
+  <data name="StartupServiceStopped" xml:space="preserve">
+    <value>Oprit</value>
+  </data>
+  <data name="StartupTypeAutomatic" xml:space="preserve">
+    <value>Automat</value>
+  </data>
+  <data name="StartupTypeDelayed" xml:space="preserve">
+    <value>Automat (întârziat)</value>
+  </data>
+  <data name="StartupTypeManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="StartupTypeDisabled" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="StartupTriggerLogon" xml:space="preserve">
+    <value>La autentificare</value>
+  </data>
+  <data name="StartupTriggerBoot" xml:space="preserve">
+    <value>La pornirea sistemului</value>
+  </data>
+  <data name="StartupTriggerTime" xml:space="preserve">
+    <value>Conform unui program</value>
+  </data>
+  <data name="StartupTriggerOther" xml:space="preserve">
+    <value>Altele</value>
+  </data>
+  <data name="StartupNever" xml:space="preserve">
+    <value>Niciodată</value>
+  </data>
+  <data name="StartupImpactHigh" xml:space="preserve">
+    <value>Mare</value>
+  </data>
+  <data name="StartupImpactMedium" xml:space="preserve">
+    <value>Mediu</value>
+  </data>
+  <data name="StartupImpactLow" xml:space="preserve">
+    <value>Redus</value>
+  </data>
+  <data name="StartupImpactNone" xml:space="preserve">
+    <value>Niciunul</value>
+  </data>
+  <data name="StartupImpactNotMeasured" xml:space="preserve">
+    <value>Nemăsurat</value>
+  </data>
+  <data name="StartupLastBoot" xml:space="preserve">
+    <value>Ultima pornire a durat {0} s</value>
+  </data>
+  <data name="StartupMeasureNoData" xml:space="preserve">
+    <value>Windows nu are încă măsurători. Apar după câteva reporniri.</value>
+  </data>
+  <data name="StartupHiddenCount" xml:space="preserve">
+    <value>{0} intrări de sistem ascunse</value>
+  </data>
+  <data name="StartupEmptyApps" xml:space="preserve">
+    <value>Niciun program nu pornește odată cu Windows.</value>
+  </data>
+  <data name="StartupEmptyFiltered" xml:space="preserve">
+    <value>Nimic nu se potrivește căutării.</value>
+  </data>
+  <data name="StartupLoadFailed" xml:space="preserve">
+    <value>Lista nu a putut fi citită: {0}</value>
+  </data>
+  <data name="StartupUnreadableTasks" xml:space="preserve">
+    <value>{0} activități nu au putut fi citite fără drepturi de administrator.</value>
+  </data>
+  <data name="StartupMenuEnable" xml:space="preserve">
+    <value>Activează</value>
+  </data>
+  <data name="StartupMenuDisable" xml:space="preserve">
+    <value>Dezactivează</value>
+  </data>
+  <data name="StartupMenuKeepOff" xml:space="preserve">
+    <value>Păstrează mereu dezactivat</value>
+  </data>
+  <data name="StartupMenuKeepOffRelease" xml:space="preserve">
+    <value>Nu mai păstra dezactivat</value>
+  </data>
+  <data name="StartupMenuOpenFolder" xml:space="preserve">
+    <value>Deschide locația fișierului</value>
+  </data>
+  <data name="StartupMenuStart" xml:space="preserve">
+    <value>Pornește acum</value>
+  </data>
+  <data name="StartupMenuUninstall" xml:space="preserve">
+    <value>Dezinstalează</value>
+  </data>
+  <data name="StartupMenuSearchWeb" xml:space="preserve">
+    <value>Caută pe web</value>
+  </data>
+  <data name="StartupMenuCopyCommand" xml:space="preserve">
+    <value>Copiază comanda</value>
+  </data>
+  <data name="StartupMenuRemoveBroken" xml:space="preserve">
+    <value>Elimină intrarea defectă</value>
+  </data>
+  <data name="StartupMenuServiceStart" xml:space="preserve">
+    <value>Pornește serviciul</value>
+  </data>
+  <data name="StartupMenuServiceStop" xml:space="preserve">
+    <value>Oprește serviciul</value>
+  </data>
+  <data name="StartupMenuServiceRestart" xml:space="preserve">
+    <value>Repornește serviciul</value>
+  </data>
+  <data name="StartupMenuStartType" xml:space="preserve">
+    <value>Tip de pornire</value>
+  </data>
+  <data name="StartupMenuOpenServices" xml:space="preserve">
+    <value>Deschide Servicii</value>
+  </data>
+  <data name="StartupMenuTaskRun" xml:space="preserve">
+    <value>Rulează acum</value>
+  </data>
+  <data name="StartupMenuTaskDelete" xml:space="preserve">
+    <value>Șterge activitatea</value>
+  </data>
+  <data name="StartupMenuOpenScheduler" xml:space="preserve">
+    <value>Deschide Planificatorul de activități</value>
+  </data>
+  <data name="StartupOpenWindowsSettings" xml:space="preserve">
+    <value>Deschide în Setările Windows</value>
+  </data>
+  <data name="StartupKeptOffBadge" xml:space="preserve">
+    <value>Rămâne dezactivat</value>
+  </data>
+  <data name="StartupConfirmServiceTitle" xml:space="preserve">
+    <value>Modifici un serviciu Windows?</value>
+  </data>
+  <data name="StartupConfirmServiceText" xml:space="preserve">
+    <value>{0} face parte din Windows. Dacă după aceea ceva nu mai funcționează, readu tipul de pornire la {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceOtherText" xml:space="preserve">
+    <value>{0} poate fi necesar programului căruia îi aparține. Dacă după aceea ceva nu mai funcționează, readu tipul de pornire la {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceStopTitle" xml:space="preserve">
+    <value>Oprești acest serviciu?</value>
+  </data>
+  <data name="StartupConfirmServiceStopText" xml:space="preserve">
+    <value>Oprirea {0} poate întrerupe ceea ce depinde de el până la următoarea pornire sau repornirea Windows.</value>
+  </data>
+  <data name="StartupConfirmRiskyTitle" xml:space="preserve">
+    <value>Dezactivezi software-ul de securitate?</value>
+  </data>
+  <data name="StartupConfirmRiskyText" xml:space="preserve">
+    <value>{0} protejează acest PC. Fără pornirea automată, protecția poate porni târziu sau deloc.</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskTitle" xml:space="preserve">
+    <value>Ștergi această activitate?</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskText" xml:space="preserve">
+    <value>{0} este eliminată din Planificatorul de activități. Aici nu se poate anula.</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenTitle" xml:space="preserve">
+    <value>Elimini această intrare?</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenText" xml:space="preserve">
+    <value>Programul {0} nu mai există. Intrarea este salvată mai întâi, deci poate fi restaurată.</value>
+  </data>
+  <data name="StartupConfirmChange" xml:space="preserve">
+    <value>Modifică</value>
+  </data>
+  <data name="StartupConfirmDelete" xml:space="preserve">
+    <value>Șterge</value>
+  </data>
+  <data name="StartupConfirmRemove" xml:space="preserve">
+    <value>Elimină</value>
+  </data>
+  <data name="StartupNeedsAdminCancelled" xml:space="preserve">
+    <value>Drepturile de administrator nu au fost acordate, nu s-a modificat nimic.</value>
+  </data>
+  <data name="StartupChangeFailed" xml:space="preserve">
+    <value>{0} nu a putut fi modificat: {1}</value>
+  </data>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Mutat în coșul de reciclare al contului de administrator {0}.</value>
+  </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Adaugă</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Adaugă un program în folderul tău de pornire</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Adaugă o intrare de pornire</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Editează intrarea de pornire</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Argumente (opțional)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Răsfoiește</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Acest fișier nu există.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Editează ținta și argumentele</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Redenumește</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Redenumește intrarea de pornire</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Șterge</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Ștergi această intrare de pornire?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} se mută în coșul de reciclare. Îl poți restaura de acolo.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Intrările pentru toți utilizatorii pot porni doar programe din foldere protejate, precum Program Files.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Anulează</value>
   </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Reamintește-mi peste 1 oră</value>

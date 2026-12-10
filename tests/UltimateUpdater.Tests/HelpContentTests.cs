@@ -63,11 +63,13 @@ public class HelpContentTests
         {
             HelpContent.Reset();
             var before = HelpContent.Sections.Count;
-            Assert.DoesNotContain(HelpContent.Sections, section => section.Topic == HelpTopic.Autostart);
+            Assert.Single(HelpContent.Sections, section => section.Topic == HelpTopic.Autostart);
 
-            HelpContent.Register(new ShortcutSection(HelpTopic.Autostart, "HelpKeysMain", [new("A", "HelpKeyHelp")]));
+            // A topic with two sections and no title match gets the new one appended.
+            HelpContent.Register(new ShortcutSection(HelpTopic.Main, "HelpKeyHelp", [new("A", "HelpKeyHelp")]));
             Assert.Equal(before + 1, HelpContent.Sections.Count);
 
+            // A topic with one section takes the new lines whatever the title.
             HelpContent.Register(new ShortcutSection(HelpTopic.Autostart, "HelpKeysTable", [new("B", "HelpKeyCloseWindow")]));
             var autostart = HelpContent.Sections.Where(section => section.Topic == HelpTopic.Autostart).ToList();
             Assert.Equal(before + 1, HelpContent.Sections.Count);

@@ -9,6 +9,10 @@ public interface IStartupInventory
     Task<IReadOnlyList<StartupEntry>> ReadAppsAsync(CancellationToken cancellationToken);
     Task<IReadOnlyList<StartupEntry>> ReadServicesAsync(CancellationToken cancellationToken);
     Task<IReadOnlyList<StartupEntry>> ReadTasksAsync(CancellationToken cancellationToken);
+
+    /// <summary>The tasks and how many the read could not open without administrator rights (0 when the source cannot tell).</summary>
+    async Task<(IReadOnlyList<StartupEntry> Entries, int Unreadable)> ReadTasksWithUnreadableAsync(CancellationToken cancellationToken) =>
+        (await ReadTasksAsync(cancellationToken).ConfigureAwait(false), 0);
 }
 
 public sealed class StartupInventory(LoggingService logging) : IStartupInventory
@@ -25,6 +29,12 @@ public sealed class StartupInventory(LoggingService logging) : IStartupInventory
 
     public async Task<IReadOnlyList<StartupEntry>> ReadTasksAsync(CancellationToken cancellationToken) =>
         (await ReadTasksWithSummaryAsync(cancellationToken).ConfigureAwait(false)).Entries;
+
+    async Task<(IReadOnlyList<StartupEntry> Entries, int Unreadable)> IStartupInventory.ReadTasksWithUnreadableAsync(CancellationToken cancellationToken)
+    {
+        var result = await ReadTasksWithSummaryAsync(cancellationToken).ConfigureAwait(false);
+        return (result.Entries, result.UnreadableCount);
+    }
 
     internal Task<ScheduledTaskReadResult> ReadTasksWithSummaryAsync(CancellationToken cancellationToken) =>
         Task.Run(async () =>

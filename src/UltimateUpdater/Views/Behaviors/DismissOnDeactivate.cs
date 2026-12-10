@@ -21,7 +21,7 @@ public static class DismissOnDeactivate
     /// </summary>
     /// <param name="canDismiss">
     /// Optional veto, asked at click time, for a dialog that must stay open while a stray click could do
-    /// harm. No window passes one today.
+    /// harm: the diagnostics preview while it saves, the startup shortcut dialog once something was typed.
     /// </param>
     public static void Attach(Window window, Func<bool>? canDismiss = null)
     {
