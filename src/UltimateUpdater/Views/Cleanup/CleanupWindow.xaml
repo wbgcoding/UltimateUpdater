@@ -123,6 +123,39 @@
                         </Style>
                     </ui:Button.Style>
                 </ui:Button>
+                <!-- The same report as text on the clipboard; the icon turns into a check mark for a moment. -->
+                <ui:Button x:Name="CleanupCopyReportButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           Margin="8,0,0,0" VerticalAlignment="Center"
+                           Command="{Binding CopyReportCommand}"
+                           ToolTip="{Binding CopyReportTooltip, Mode=OneWay}"
+                           AutomationProperties.Name="{Binding Loc[CleanupCopyReport], Mode=OneWay}">
+                    <ui:Button.Icon>
+                        <ui:SymbolIcon Symbol="Copy24" FontSize="18">
+                            <ui:SymbolIcon.Style>
+                                <Style TargetType="ui:SymbolIcon">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ReportJustCopied}" Value="True">
+                                            <Setter Property="Symbol" Value="Checkmark24"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:SymbolIcon.Style>
+                        </ui:SymbolIcon>
+                    </ui:Button.Icon>
+                    <ui:Button.Style>
+                        <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusKind}" Value="Done">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding StatusKind}" Value="Stopped">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:Button.Style>
+                </ui:Button>
             </StackPanel>
         </Grid>
 

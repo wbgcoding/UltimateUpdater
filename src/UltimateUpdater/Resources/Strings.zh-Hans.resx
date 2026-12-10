@@ -1120,6 +1120,15 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDurationUnderMinute" xml:space="preserve">
     <value>不到一分钟</value>
   </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>将此次清理复制为文本</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>复制报告</value>
+  </data>
   <data name="CleanupDurationMinutes" xml:space="preserve">
     <value>{0} 分钟</value>
   </data>

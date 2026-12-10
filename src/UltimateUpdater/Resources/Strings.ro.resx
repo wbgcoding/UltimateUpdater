@@ -1120,6 +1120,15 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="CleanupDurationUnderMinute" xml:space="preserve">
     <value>sub un minut</value>
   </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Copiat</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Copiază această curățare ca text</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Copiază raportul</value>
+  </data>
   <data name="CleanupDurationMinutes" xml:space="preserve">
     <value>{0} min</value>
   </data>

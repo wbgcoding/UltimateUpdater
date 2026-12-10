@@ -276,6 +276,7 @@ public partial class CleanupViewModel : ObservableObject
         OnPropertyChanged(nameof(AreaOfTotalText));
         OnPropertyChanged(nameof(FreedText));
         OnPropertyChanged(nameof(LiveFreedText));
+        OnPropertyChanged(nameof(CopyReportTooltip));
 
         foreach (var item in Items)
             item.RefreshLocalizedText();

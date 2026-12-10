@@ -1120,6 +1120,15 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="CleanupDurationUnderMinute" xml:space="preserve">
     <value>menos de un minuto</value>
   </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Copiado</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Copiar esta limpieza como texto</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Copiar informe</value>
+  </data>
   <data name="CleanupDurationMinutes" xml:space="preserve">
     <value>{0} min</value>
   </data>

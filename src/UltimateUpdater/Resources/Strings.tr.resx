@@ -1120,6 +1120,15 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="CleanupDurationUnderMinute" xml:space="preserve">
     <value>bir dakikadan az</value>
   </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Kopyalandı</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Bu temizliği metin olarak kopyala</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Raporu kopyala</value>
+  </data>
   <data name="CleanupDurationMinutes" xml:space="preserve">
     <value>{0} dk</value>
   </data>

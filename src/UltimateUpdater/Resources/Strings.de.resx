@@ -1120,6 +1120,15 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="CleanupDurationUnderMinute" xml:space="preserve">
     <value>unter einer Minute</value>
   </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Kopiert</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Diese Bereinigung als Text kopieren</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Bericht kopieren</value>
+  </data>
   <data name="CleanupDurationMinutes" xml:space="preserve">
     <value>{0} Min.</value>
   </data>

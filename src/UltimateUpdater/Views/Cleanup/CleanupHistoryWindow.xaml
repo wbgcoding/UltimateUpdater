@@ -156,6 +156,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryFreed"/>
                                         <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
 
                                     <TextBlock Grid.Column="0" Text="{Binding WhenText}" FontSize="13"
@@ -183,6 +184,27 @@
                                          margin keeps it clear of WPF-UI's own default chevron, which this
                                          unstyled Expander draws past the header content's own right edge. -->
                                     <ui:Button Grid.Column="3" Appearance="Transparent" Padding="6"
+                                               VerticalAlignment="Center"
+                                               Command="{Binding CopyReportCommand}"
+                                               ToolTip="{Binding CopyTooltip, Mode=OneWay}"
+                                               AutomationProperties.Name="{Binding CopyTooltip, Mode=OneWay}">
+                                        <Grid>
+                                            <ui:SymbolIcon Symbol="Copy24" FontSize="14">
+                                                <ui:SymbolIcon.Style>
+                                                    <Style TargetType="ui:SymbolIcon">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsCopied}" Value="True">
+                                                                <Setter Property="Visibility" Value="Hidden"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ui:SymbolIcon.Style>
+                                            </ui:SymbolIcon>
+                                            <ui:SymbolIcon Symbol="Checkmark24" FontSize="14"
+                                                           Visibility="{Binding IsCopied, Converter={StaticResource BoolToVisibility}}"/>
+                                        </Grid>
+                                    </ui:Button>
+                                    <ui:Button Grid.Column="4" Appearance="Transparent" Padding="6"
                                                Margin="0,0,28,0"
                                                VerticalAlignment="Center"
                                                Command="{Binding DeleteCommand}"

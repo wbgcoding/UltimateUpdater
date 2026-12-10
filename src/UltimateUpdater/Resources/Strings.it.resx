@@ -1120,6 +1120,15 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="CleanupDurationUnderMinute" xml:space="preserve">
     <value>meno di un minuto</value>
   </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Copiato</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Copia questa pulizia come testo</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Copia rapporto</value>
+  </data>
   <data name="CleanupDurationMinutes" xml:space="preserve">
     <value>{0} min</value>
   </data>
