@@ -76,6 +76,7 @@ public sealed partial class StartupViewModel : ObservableObject, IDisposable
         _settings.SaveDeferred();
         RaiseHidden();
         OnPropertyChanged(nameof(ShowsPinsLink));
+        OnPropertyChanged(nameof(ShowsAddButton));
         OnPropertyChanged(nameof(ShowsAppColumns));
         OnPropertyChanged(nameof(ShowsServiceColumns));
         OnPropertyChanged(nameof(ShowsTaskColumns));

@@ -36,6 +36,7 @@ public sealed partial class StartupViewModel
 
         IsBusy = true;
         ClearStatus();
+        SetUndo(string.Empty, null);
         try
         {
             await change();

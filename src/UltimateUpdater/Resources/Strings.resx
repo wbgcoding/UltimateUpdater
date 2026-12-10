@@ -4193,6 +4193,60 @@ Continue with admin rights?</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Moved to the recycle bin of the administrator account {0}.</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Add a program to your startup folder</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Add startup entry</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Edit startup entry</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Arguments (optional)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>This file does not exist.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Edit target and arguments</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Rename startup entry</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Delete this startup entry?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} moves to the recycle bin. You can restore it from there.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Entries for all users may only start programs from protected folders such as Program Files.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Remind me in 1 hour</value>
   </data>

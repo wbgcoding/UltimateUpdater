@@ -4193,6 +4193,60 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>已移至管理员帐户 {0} 的回收站。</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>将程序添加到你的启动文件夹</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>添加启动项</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>编辑启动项</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>程序</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>参数(可选)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>此文件不存在。</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>编辑目标和参数</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>重命名启动项</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>要删除此启动项吗?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} 将移到回收站。你可以从那里还原。</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>面向所有用户的启动项只能启动位于受保护文件夹(如 Program Files)中的程序。</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>1 小时后提醒我</value>
   </data>

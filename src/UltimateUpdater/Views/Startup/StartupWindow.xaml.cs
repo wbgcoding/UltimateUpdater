@@ -34,6 +34,7 @@ public partial class StartupWindow
             }
         };
         Closed += (_, _) => viewModel.Dispose();
+        viewModel.ShortcutDialog = ShowShortcutDialogAsync;
 
         DialogKeyboard.CloseOnEscape(this, viewModel.TryClearSearchOnEscape);
         TitleBarHelp.BindF1(this, HelpTopic.Autostart);
@@ -49,6 +50,16 @@ public partial class StartupWindow
             SearchBox.SelectAll();
             e.Handled = true;
         }
+    }
+
+    /// <summary>Shows the add, edit or rename dialog (owned, non-modal) and answers true when the user saved it.</summary>
+    private Task<bool> ShowShortcutDialogAsync(StartupShortcutDialogViewModel dialogModel)
+    {
+        var done = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var dialog = new StartupShortcutDialog(dialogModel) { Owner = this };
+        dialog.Closed += (_, _) => done.TrySetResult(dialog.Saved);
+        dialog.Show();
+        return done.Task;
     }
 
     /// <summary>The row menu is about to open: it is filled from the row's current command list, and a row with nothing to offer opens none.</summary>

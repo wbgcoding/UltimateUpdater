@@ -4193,6 +4193,60 @@ Continuar com direitos de administrador?</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Movido para a reciclagem da conta de administrador {0}.</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Adicionar</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Adicionar um programa à sua pasta de inicialização</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Adicionar entrada de inicialização</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Editar entrada de inicialização</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Programa</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Argumentos (opcional)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Procurar</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Este arquivo não existe.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Salvar</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Editar destino e argumentos</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Renomear</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Renomear entrada de inicialização</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Excluir esta entrada de inicialização?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} vai para a lixeira. Você pode restaurá-lo de lá.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>As entradas para todos os usuários só podem iniciar programas de pastas protegidas, como Arquivos de Programas.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Desfazer</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Lembrar daqui a 1 hora</value>
   </data>

@@ -4193,6 +4193,60 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>In den Papierkorb des Administratorkontos {0} verschoben.</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Ein Programm zu deinem Autostart-Ordner hinzufügen</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Autostart-Eintrag hinzufügen</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Autostart-Eintrag bearbeiten</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Programm</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Argumente (optional)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Durchsuchen</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Diese Datei gibt es nicht.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Ziel und Argumente bearbeiten</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Umbenennen</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Autostart-Eintrag umbenennen</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Diesen Autostart-Eintrag löschen?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} kommt in den Papierkorb. Von dort kannst du ihn wiederherstellen.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Einträge für alle Benutzer dürfen nur Programme aus geschützten Ordnern wie Programme starten.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>In 1 Stunde erinnern</value>
   </data>

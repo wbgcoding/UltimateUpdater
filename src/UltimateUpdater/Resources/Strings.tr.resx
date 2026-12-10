@@ -4193,6 +4193,60 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Yönetici hesabı {0} için geri dönüşüm kutusuna taşındı.</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Başlangıç klasörüne bir program ekle</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Başlangıç girdisi ekle</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Başlangıç girdisini düzenle</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Bağımsız değişkenler (isteğe bağlı)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Gözat</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Bu dosya yok.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Hedefi ve bağımsız değişkenleri düzenle</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Yeniden adlandır</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Başlangıç girdisini yeniden adlandır</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Bu başlangıç girdisi silinsin mi?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} geri dönüşüm kutusuna taşınır. Oradan geri yükleyebilirsin.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Tüm kullanıcılar için girdiler yalnızca Program Files gibi korumalı klasörlerdeki programları başlatabilir.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>1 saat sonra hatırlat</value>
   </data>

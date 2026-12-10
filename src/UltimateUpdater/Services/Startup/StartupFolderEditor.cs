@@ -333,6 +333,28 @@ internal sealed class StartupFolderEditor
         return new StartupFolderResult(StartupFolderOutcome.Done, resultName);
     }
 
+    /// <summary>The stored target and arguments of a shortcut entry of either startup folder (to prefill the edit dialog), or null when it cannot be read.</summary>
+    public (string Target, string Arguments)? ReadShortcut(StartupEntry entry)
+    {
+        if (!IsFolderEntry(entry, out var common)
+            || !string.Equals(StartupFolderRules.ExtensionOf(entry.Name), ".lnk", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        if (common)
+            return ReadCommonCommand(entry.Name);
+
+        try
+        {
+            return UserFile(entry.Name) is { } path ? StartMenuShortcuts.ReadCommand(path) : null;
+        }
+        catch (Exception ex) when (IsExpected(ex))
+        {
+            return null;
+        }
+    }
+
     /// <summary>The stored target and arguments of a shortcut of the common folder, or null when it cannot be read.</summary>
     private (string Target, string Arguments)? ReadCommonCommand(string name)
     {

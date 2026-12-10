@@ -4193,6 +4193,60 @@ Continuare con privilegi di amministratore?</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Spostato nel cestino dell'account amministratore {0}.</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Aggiungi un programma alla tua cartella di avvio</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Aggiungi voce di avvio</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Modifica voce di avvio</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Programma</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Argomenti (facoltativo)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Sfoglia</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Questo file non esiste.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Modifica destinazione e argomenti</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Rinomina</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Rinomina voce di avvio</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Eliminare questa voce di avvio?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} viene spostato nel cestino. Puoi ripristinarlo da lì.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Le voci per tutti gli utenti possono avviare solo programmi da cartelle protette, come Programmi.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Ricordamelo tra 1 ora</value>
   </data>

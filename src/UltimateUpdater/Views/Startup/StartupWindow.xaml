@@ -239,6 +239,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <ui:TextBox x:Name="SearchBox" Grid.Column="0" MinWidth="170"
                         PlaceholderText="{Binding Loc[StartupSearch]}"
@@ -259,6 +260,13 @@
             <ui:Button x:Name="RefreshButton" Grid.Column="4" Command="{Binding RefreshCommand}" Appearance="Secondary" Margin="8,0,0,0"
                        Icon="{ui:SymbolIcon ArrowClockwise24}" Content="{Binding Loc[UninstallerRefresh]}"
                        ToolTip="{Binding Loc[UninstallerRefreshTip]}" AutomationProperties.Name="{Binding Loc[UninstallerRefresh]}"/>
+            <!-- A new shortcut in the own startup folder; only the apps tab lists them. -->
+            <ui:Button x:Name="AddButton" Grid.Column="5" Appearance="Secondary" Margin="8,0,0,0"
+                       Icon="{ui:SymbolIcon AddCircle24}" Command="{Binding AddShortcutCommand}"
+                       Content="{Binding Loc[StartupAddButton]}"
+                       ToolTip="{Binding Loc[StartupAddTooltip]}" AutomationProperties.Name="{Binding Loc[StartupAddButton]}"
+                       AutomationProperties.HelpText="{Binding Loc[StartupAddTooltip]}"
+                       Visibility="{Binding ShowsAddButton, Converter={StaticResource BoolToVisibility}}"/>
         </Grid>
 
         <Grid Grid.Row="2" Margin="18,6,24,4">
@@ -286,6 +294,13 @@
                 <TextBlock x:Name="LastBootLine" Text="{Binding LastBootText}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                            Visibility="{Binding HasLastBoot, Converter={StaticResource BoolToVisibility}}"/>
+                <!-- The last edit or rename can be put back until the next change. -->
+                <ui:Button x:Name="UndoButton" Appearance="Transparent" Padding="8,0" Margin="12,0,0,0" MinHeight="0" Height="26" FontSize="12"
+                           Command="{Binding UndoCommand}" Content="{Binding Loc[StartupUndo]}"
+                           Icon="{ui:SymbolIcon ArrowUndo24}"
+                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                           AutomationProperties.Name="{Binding Loc[StartupUndo]}"
+                           Visibility="{Binding HasUndo, Converter={StaticResource BoolToVisibility}}"/>
                 <!-- Which entries are kept off lives in the settings; this opens that card. -->
                 <ui:Button x:Name="ManagePinsButton" Appearance="Transparent" Padding="8,0" Margin="12,0,0,0" MinHeight="0" Height="26" FontSize="12"
                            Command="{Binding ManagePinsCommand}" Content="{Binding Loc[StartupMenuManagePins]}"

@@ -4193,6 +4193,60 @@ Doorgaan met beheerdersrechten?</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Verplaatst naar de prullenbak van het beheerdersaccount {0}.</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Een programma toevoegen aan je opstartmap</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Opstartitem toevoegen</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Opstartitem bewerken</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Programma</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Argumenten (optioneel)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Bladeren</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Dit bestand bestaat niet.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Doel en argumenten bewerken</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Hernoemen</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Opstartitem hernoemen</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Dit opstartitem verwijderen?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} gaat naar de prullenbak. Je kunt het daar herstellen.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Items voor alle gebruikers mogen alleen programma's starten uit beveiligde mappen zoals Program Files.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Ongedaan maken</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Herinner me over 1 uur</value>
   </data>

@@ -156,4 +156,46 @@ public partial class WindowLayoutTests
             Assert.Equal(0, FindByName<ListBox>(content, "RowList")!.Items.Count);
         });
     }
+
+    /// <summary>The add, edit and rename dialog in both languages and themes: every field and the buttons fit, a missing file shows its hint.</summary>
+    [Theory]
+    [InlineData("en", "light", StartupShortcutMode.Add)]
+    [InlineData("de", "dark", StartupShortcutMode.Add)]
+    [InlineData("en", "dark", StartupShortcutMode.Edit)]
+    [InlineData("de", "light", StartupShortcutMode.Rename)]
+    public void Startup_shortcut_dialog_renders(string language, string theme, StartupShortcutMode mode)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme(theme);
+
+            var model = mode switch
+            {
+                StartupShortcutMode.Add => new StartupShortcutDialogViewModel(mode, "My tool", @"C:\Missing\folder\tool.exe", "--minimized"),
+                StartupShortcutMode.Edit => new StartupShortcutDialogViewModel(mode, "Discord", @"C:\Windows\notepad.exe", "--start-minimized"),
+                _ => new StartupShortcutDialogViewModel(mode, "Discord", string.Empty, string.Empty, ".lnk", "Discord.lnk"),
+            };
+            var window = new StartupShortcutDialog(model);
+            var content = (FrameworkElement)window.Content;
+            result = WpfHarness.RenderWindow(window, $"startup-dialog-{mode}-{theme}-{language}", (int)window.Width, 340);
+
+            foreach (var name in new[] { "NameBox", "SaveButton" })
+            {
+                var element = FindByName<FrameworkElement>(content, name);
+                Assert.NotNull(element);
+                Assert.True(element!.ActualWidth > 0 && element.ActualHeight > 0, $"{name} was not laid out");
+                var origin = element.TransformToAncestor(content).Transform(new Point(0, 0));
+                Assert.True(origin.X + element.ActualWidth <= content.ActualWidth + 0.5, $"{name} leaves the dialog");
+            }
+
+            var target = FindByName<FrameworkElement>(content, "TargetBox");
+            var targetGroup = (FrameworkElement)((FrameworkElement)target!.Parent).Parent;
+            Assert.Equal(mode != StartupShortcutMode.Rename, targetGroup.Visibility == Visibility.Visible);
+        });
+
+        AssertRendered(result);
+    }
 }

@@ -4193,6 +4193,60 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>管理者アカウント {0} のごみ箱に移動しました。</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>プログラムをスタートアップ フォルダーに追加します</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>スタートアップ項目を追加</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>スタートアップ項目を編集</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>プログラム</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>引数 (省略可)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>参照</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>このファイルは存在しません。</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>リンク先と引数を編集</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>名前の変更</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>スタートアップ項目の名前を変更</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>このスタートアップ項目を削除しますか?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} はごみ箱に移動されます。ごみ箱から元に戻せます。</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>すべてのユーザー向けの項目では、Program Files などの保護されたフォルダーにあるプログラムのみ起動できます。</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>1時間後に通知</value>
   </data>

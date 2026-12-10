@@ -20,6 +20,7 @@ public abstract class StartupViewModelFixture : IDisposable
     protected readonly FakeInventory _inventory = new();
     protected readonly FakeAdmin _admin = new();
     protected readonly List<string> _opened = [];
+    protected readonly List<string> _recycled = [];
     protected readonly SettingsService _settings;
     protected readonly List<StartupViewModel> _models = [];
 
@@ -89,7 +90,21 @@ public abstract class StartupViewModelFixture : IDisposable
         var guard = new StartupGuard(
             _logging, new AutomationStateStore(_logging, Path.Combine(_folder, "state.json")),
             _ => _inventory.Apps, (_, _) => StartupChangeOutcome.Done);
-        var folders = new StartupFolderEditor(_logging, new StartupFolderEditorOptions { UserFolder = _folder, CommonFolder = _folder });
+        var folders = new StartupFolderEditor(_logging, new StartupFolderEditorOptions
+        {
+            UserFolder = _folder,
+            CommonFolder = _folder,
+            Admin = _admin,
+            Backup = FakeBackup,
+            UserSid = "S-1-5-21-1-2-3-1001",
+            UserRootPath = @"Software\UltimateUpdaterTests\" + Path.GetFileName(_folder),
+            Recycle = path =>
+            {
+                _recycled.Add(path);
+                File.Delete(path);
+                return true;
+            },
+        });
         var model = new StartupViewModel(_inventory, changer, folders, _settings, _logging, guard)
         {
             Confirm = (_, _, _) => true,

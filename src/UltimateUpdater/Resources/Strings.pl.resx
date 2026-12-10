@@ -4193,6 +4193,60 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Przeniesiono do kosza konta administratora {0}.</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Dodaj program do swojego folderu autostartu</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Dodaj wpis autostartu</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Edytuj wpis autostartu</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Nazwa</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Argumenty (opcjonalnie)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Przeglądaj</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Ten plik nie istnieje.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Edytuj cel i argumenty</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Zmień nazwę</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Zmień nazwę wpisu autostartu</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Usunąć ten wpis autostartu?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} trafia do kosza. Możesz go stamtąd przywrócić.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Wpisy dla wszystkich użytkowników mogą uruchamiać tylko programy z chronionych folderów, takich jak Program Files.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Cofnij</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Przypomnij za godzinę</value>
   </data>

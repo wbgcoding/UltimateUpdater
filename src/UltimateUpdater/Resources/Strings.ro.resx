@@ -4193,6 +4193,60 @@ Continuați cu drepturi de administrator?</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Mutat în coșul de reciclare al contului de administrator {0}.</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Adaugă</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Adaugă un program în folderul tău de pornire</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Adaugă o intrare de pornire</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Editează intrarea de pornire</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Argumente (opțional)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Răsfoiește</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Acest fișier nu există.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Salvează</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Editează ținta și argumentele</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Redenumește</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Redenumește intrarea de pornire</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Șterge</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Ștergi această intrare de pornire?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} se mută în coșul de reciclare. Îl poți restaura de acolo.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Intrările pentru toți utilizatorii pot porni doar programe din foldere protejate, precum Program Files.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Anulează</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Reamintește-mi peste 1 oră</value>
   </data>

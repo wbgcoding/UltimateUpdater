@@ -4193,6 +4193,60 @@ Continuer avec les droits administrateur ?</value>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Déplacé vers la corbeille du compte administrateur {0}.</value>
   </data>
+  <data name="StartupAddButton" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="StartupAddTooltip" xml:space="preserve">
+    <value>Ajouter un programme à ton dossier de démarrage</value>
+  </data>
+  <data name="StartupShortcutAddTitle" xml:space="preserve">
+    <value>Ajouter une entrée de démarrage</value>
+  </data>
+  <data name="StartupShortcutEditTitle" xml:space="preserve">
+    <value>Modifier l'entrée de démarrage</value>
+  </data>
+  <data name="StartupShortcutName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="StartupShortcutTarget" xml:space="preserve">
+    <value>Programme</value>
+  </data>
+  <data name="StartupShortcutArguments" xml:space="preserve">
+    <value>Arguments (facultatif)</value>
+  </data>
+  <data name="StartupShortcutBrowse" xml:space="preserve">
+    <value>Parcourir</value>
+  </data>
+  <data name="StartupShortcutTargetMissing" xml:space="preserve">
+    <value>Ce fichier n'existe pas.</value>
+  </data>
+  <data name="StartupShortcutSave" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="StartupMenuEditShortcut" xml:space="preserve">
+    <value>Modifier la cible et les arguments</value>
+  </data>
+  <data name="StartupMenuRename" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="StartupRenameTitle" xml:space="preserve">
+    <value>Renommer l'entrée de démarrage</value>
+  </data>
+  <data name="StartupMenuDeleteEntry" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryTitle" xml:space="preserve">
+    <value>Supprimer cette entrée de démarrage ?</value>
+  </data>
+  <data name="StartupConfirmDeleteEntryText" xml:space="preserve">
+    <value>{0} est placé dans la corbeille. Tu peux l'y restaurer.</value>
+  </data>
+  <data name="StartupCommonTargetRefused" xml:space="preserve">
+    <value>Les entrées pour tous les utilisateurs ne peuvent lancer que des programmes situés dans des dossiers protégés, comme Program Files.</value>
+  </data>
+  <data name="StartupUndo" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
   <data name="RebootRemindHour" xml:space="preserve">
     <value>Me le rappeler dans 1 heure</value>
   </data>
