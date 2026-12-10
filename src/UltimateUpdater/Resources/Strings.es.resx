@@ -3959,6 +3959,48 @@ Esto no se puede deshacer.</value>
   <data name="StartupTabApps" xml:space="preserve">
     <value>Aplicaciones</value>
   </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="StartupColName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="StartupColPublisher" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="StartupColStatus" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="StartupColImpact" xml:space="preserve">
+    <value>Impacto en el inicio</value>
+  </data>
+  <data name="StartupColStartType" xml:space="preserve">
+    <value>Tipo de inicio</value>
+  </data>
+  <data name="StartupColTrigger" xml:space="preserve">
+    <value>Desencadenador</value>
+  </data>
+  <data name="StartupColLastRun" xml:space="preserve">
+    <value>Última ejecución</value>
+  </data>
+  <data name="StartupColNextRun" xml:space="preserve">
+    <value>Próxima ejecución</value>
+  </data>
+  <data name="StartupMeasure" xml:space="preserve">
+    <value>Medir el impacto en el inicio</value>
+  </data>
+  <data name="StartupMeasureTip" xml:space="preserve">
+    <value>Lee los mismos valores que el Administrador de tareas. Windows solo los pone a disposición de los administradores, por eso pide derechos de administrador una vez.</value>
+  </data>
+  <data name="StartupHideSystem" xml:space="preserve">
+    <value>Ocultar entradas del sistema</value>
+  </data>
+  <data name="StartupSearch" xml:space="preserve">
+    <value>Buscar en el inicio</value>
+  </data>
+  <data name="StartupMenuManagePins" xml:space="preserve">
+    <value>Administrar en Configuración</value>
+  </data>
   <data name="StartupTabServices" xml:space="preserve">
     <value>Servicios</value>
   </data>

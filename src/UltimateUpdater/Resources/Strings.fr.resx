@@ -3959,6 +3959,48 @@ Continuer avec les droits administrateur ?</value>
   <data name="StartupTabApps" xml:space="preserve">
     <value>Applications</value>
   </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Démarrage</value>
+  </data>
+  <data name="StartupColName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="StartupColPublisher" xml:space="preserve">
+    <value>Éditeur</value>
+  </data>
+  <data name="StartupColStatus" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="StartupColImpact" xml:space="preserve">
+    <value>Impact au démarrage</value>
+  </data>
+  <data name="StartupColStartType" xml:space="preserve">
+    <value>Type de démarrage</value>
+  </data>
+  <data name="StartupColTrigger" xml:space="preserve">
+    <value>Déclencheur</value>
+  </data>
+  <data name="StartupColLastRun" xml:space="preserve">
+    <value>Dernière exécution</value>
+  </data>
+  <data name="StartupColNextRun" xml:space="preserve">
+    <value>Prochaine exécution</value>
+  </data>
+  <data name="StartupMeasure" xml:space="preserve">
+    <value>Mesurer l'impact au démarrage</value>
+  </data>
+  <data name="StartupMeasureTip" xml:space="preserve">
+    <value>Lit les mêmes valeurs que le Gestionnaire des tâches. Windows ne les met à disposition que des administrateurs, d'où une demande de droits d'administrateur, une seule fois.</value>
+  </data>
+  <data name="StartupHideSystem" xml:space="preserve">
+    <value>Masquer les entrées système</value>
+  </data>
+  <data name="StartupSearch" xml:space="preserve">
+    <value>Rechercher dans le démarrage</value>
+  </data>
+  <data name="StartupMenuManagePins" xml:space="preserve">
+    <value>Gérer dans les paramètres</value>
+  </data>
   <data name="StartupTabServices" xml:space="preserve">
     <value>Services</value>
   </data>

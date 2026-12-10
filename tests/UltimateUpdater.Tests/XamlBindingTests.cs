@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
+using UltimateUpdater.ViewModels.Startup;
 using UltimateUpdater.ViewModels.Uninstall;
 
 namespace UltimateUpdater.Tests;
@@ -78,6 +79,14 @@ public class XamlBindingTests
             typeof(UninstallRowViewModel),
             typeof(UninstallLeftoverGroupViewModel),
             typeof(UninstallLeftoverItemViewModel));
+
+    [Fact]
+    public void StartupWindow_bindings_all_exist() =>
+        AssertBindingsResolve(
+            "StartupWindow.xaml",
+            typeof(StartupViewModel),
+            typeof(StartupSectionViewModel),
+            typeof(StartupRowViewModel));
 
     [Fact]
     public void CleanupHistoryWindow_bindings_all_exist() =>

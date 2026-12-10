@@ -3959,6 +3959,48 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="StartupTabApps" xml:space="preserve">
     <value>应用</value>
   </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>启动项</value>
+  </data>
+  <data name="StartupColName" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="StartupColPublisher" xml:space="preserve">
+    <value>发布者</value>
+  </data>
+  <data name="StartupColStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="StartupColImpact" xml:space="preserve">
+    <value>启动影响</value>
+  </data>
+  <data name="StartupColStartType" xml:space="preserve">
+    <value>启动类型</value>
+  </data>
+  <data name="StartupColTrigger" xml:space="preserve">
+    <value>触发器</value>
+  </data>
+  <data name="StartupColLastRun" xml:space="preserve">
+    <value>上次运行</value>
+  </data>
+  <data name="StartupColNextRun" xml:space="preserve">
+    <value>下次运行</value>
+  </data>
+  <data name="StartupMeasure" xml:space="preserve">
+    <value>测量启动影响</value>
+  </data>
+  <data name="StartupMeasureTip" xml:space="preserve">
+    <value>读取与任务管理器相同的数值。Windows 只向管理员提供这些数据,所以会请求一次管理员权限。</value>
+  </data>
+  <data name="StartupHideSystem" xml:space="preserve">
+    <value>隐藏系统项</value>
+  </data>
+  <data name="StartupSearch" xml:space="preserve">
+    <value>搜索启动项</value>
+  </data>
+  <data name="StartupMenuManagePins" xml:space="preserve">
+    <value>在设置中管理</value>
+  </data>
   <data name="StartupTabServices" xml:space="preserve">
     <value>服务</value>
   </data>

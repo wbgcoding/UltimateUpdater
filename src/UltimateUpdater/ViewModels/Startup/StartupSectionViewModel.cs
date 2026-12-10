@@ -43,7 +43,7 @@ public sealed partial class StartupSectionViewModel : ObservableObject
 
     public int TotalCount => All.Count;
 
-    public string Header => $"{Title} ({Rows.Count})";
+    public string Header => HasLoaded ? $"{Title} ({Rows.Count})" : Title;
 
     /// <summary>True for the tab on show. Set through the owner's <see cref="StartupViewModel.ActiveSection"/>; the tab's radio button writes it too.</summary>
     [ObservableProperty]
@@ -64,7 +64,7 @@ public sealed partial class StartupSectionViewModel : ObservableObject
 
     /// <summary>The first read ended with a list (possibly an empty one).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowsEmptyText), nameof(EmptyText))]
+    [NotifyPropertyChangedFor(nameof(ShowsEmptyText), nameof(EmptyText), nameof(Header))]
     private bool hasLoaded;
 
     /// <summary>The line shown when the read failed; empty otherwise.</summary>

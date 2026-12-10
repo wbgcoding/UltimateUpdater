@@ -3959,6 +3959,48 @@ Continue with admin rights?</value>
   <data name="StartupTabApps" xml:space="preserve">
     <value>Apps</value>
   </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Startup</value>
+  </data>
+  <data name="StartupColName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StartupColPublisher" xml:space="preserve">
+    <value>Publisher</value>
+  </data>
+  <data name="StartupColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="StartupColImpact" xml:space="preserve">
+    <value>Startup impact</value>
+  </data>
+  <data name="StartupColStartType" xml:space="preserve">
+    <value>Start type</value>
+  </data>
+  <data name="StartupColTrigger" xml:space="preserve">
+    <value>Trigger</value>
+  </data>
+  <data name="StartupColLastRun" xml:space="preserve">
+    <value>Last run</value>
+  </data>
+  <data name="StartupColNextRun" xml:space="preserve">
+    <value>Next run</value>
+  </data>
+  <data name="StartupMeasure" xml:space="preserve">
+    <value>Measure startup impact</value>
+  </data>
+  <data name="StartupMeasureTip" xml:space="preserve">
+    <value>Reads the same values as the Task Manager. Windows keeps them readable for administrators only, so this asks for admin rights once.</value>
+  </data>
+  <data name="StartupHideSystem" xml:space="preserve">
+    <value>Hide system entries</value>
+  </data>
+  <data name="StartupSearch" xml:space="preserve">
+    <value>Search startup entries</value>
+  </data>
+  <data name="StartupMenuManagePins" xml:space="preserve">
+    <value>Manage in Settings</value>
+  </data>
   <data name="StartupTabServices" xml:space="preserve">
     <value>Services</value>
   </data>

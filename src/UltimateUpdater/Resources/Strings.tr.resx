@@ -3959,6 +3959,48 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="StartupTabApps" xml:space="preserve">
     <value>Uygulamalar</value>
   </data>
+  <data name="StartupTitle" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="StartupColName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="StartupColPublisher" xml:space="preserve">
+    <value>Yayımcı</value>
+  </data>
+  <data name="StartupColStatus" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="StartupColImpact" xml:space="preserve">
+    <value>Başlangıç etkisi</value>
+  </data>
+  <data name="StartupColStartType" xml:space="preserve">
+    <value>Başlatma türü</value>
+  </data>
+  <data name="StartupColTrigger" xml:space="preserve">
+    <value>Tetikleyici</value>
+  </data>
+  <data name="StartupColLastRun" xml:space="preserve">
+    <value>Son çalışma</value>
+  </data>
+  <data name="StartupColNextRun" xml:space="preserve">
+    <value>Sonraki çalışma</value>
+  </data>
+  <data name="StartupMeasure" xml:space="preserve">
+    <value>Başlangıç etkisini ölç</value>
+  </data>
+  <data name="StartupMeasureTip" xml:space="preserve">
+    <value>Görev Yöneticisi ile aynı değerleri okur. Windows bunları yalnızca yöneticilere açar, bu yüzden bir kez yönetici hakları ister.</value>
+  </data>
+  <data name="StartupHideSystem" xml:space="preserve">
+    <value>Sistem girdilerini gizle</value>
+  </data>
+  <data name="StartupSearch" xml:space="preserve">
+    <value>Başlangıç öğelerinde ara</value>
+  </data>
+  <data name="StartupMenuManagePins" xml:space="preserve">
+    <value>Ayarlarda yönet</value>
+  </data>
   <data name="StartupTabServices" xml:space="preserve">
     <value>Hizmetler</value>
   </data>

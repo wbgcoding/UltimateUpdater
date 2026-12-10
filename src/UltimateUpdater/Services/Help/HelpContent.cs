@@ -1,3 +1,4 @@
+using UltimateUpdater.ViewModels.Startup;
 using UltimateUpdater.ViewModels.Uninstall;
 using UltimateUpdater.Views.Behaviors;
 
@@ -71,6 +72,7 @@ public static class HelpContent
         new(HelpTopic.Main, "HelpKeysTable", [.. KeyboardShortcuts.TableRowKeys]),
         new(HelpTopic.Cleanup, "CleanupTitle", WindowKeys()),
         new(HelpTopic.Uninstaller, "UninstallerTitle", [.. UninstallerShortcuts.All.Select(line => new KeyboardShortcuts.HelpLine(line.Keys, line.DescriptionKey))]),
+        new(HelpTopic.Autostart, "StartupTitle", [.. StartupShortcuts.All.Select(line => new KeyboardShortcuts.HelpLine(line.Keys, line.DescriptionKey))]),
     ];
 
     /// <summary>Esc and F1: what every secondary window answers to.</summary>

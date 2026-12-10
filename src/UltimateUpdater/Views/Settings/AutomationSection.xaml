@@ -270,6 +270,7 @@
                                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                             <ui:Button Grid.Column="1" Appearance="Transparent" Icon="{ui:SymbolIcon Dismiss16}"
                                                        Command="{Binding ReleaseCommand}"
+                                                       ToolTip="{Binding DataContext.Loc[StartupMenuKeepOffRelease], RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                        AutomationProperties.Name="{Binding Name}"/>
                                         </Grid>
                                     </DataTemplate>

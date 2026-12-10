@@ -151,6 +151,23 @@ public sealed partial class StartupViewModel : ObservableObject, IDisposable
 
     private void ClearStatus() => SetStatus(string.Empty, false);
 
+    /// <summary>The log the window writes its own faults to (a fault in a continuation it owns).</summary>
+    internal LoggingService Logging => _logging;
+
+    /// <summary>A row menu entry was clicked: its action runs, and a fault shows as the status line instead of ending the app.</summary>
+    internal async Task InvokeMenuItemAsync(StartupMenuItem item)
+    {
+        try
+        {
+            await item.InvokeAsync();
+        }
+        catch (Exception ex)
+        {
+            _logging.Error("Startup window: a menu action faulted.", ex);
+            SetStatus(LocalizationService.Instance["AutostartChangeFailed"], true);
+        }
+    }
+
     [RelayCommand]
     private Task RefreshAsync() => LoadAsync(ActiveSection, force: true);
 
