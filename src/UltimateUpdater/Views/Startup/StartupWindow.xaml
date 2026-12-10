@@ -205,7 +205,7 @@
                 <DataTemplate.Triggers>
                     <!-- A system entry shown while the filter is off: dimmed, the locked ones carry the lock besides. -->
                     <DataTrigger Binding="{Binding IsGreyed}" Value="True">
-                        <Setter TargetName="RowContent" Property="Opacity" Value="0.6"/>
+                        <Setter TargetName="RowContent" Property="Opacity" Value="0.7"/>
                     </DataTrigger>
                 </DataTemplate.Triggers>
             </DataTemplate>

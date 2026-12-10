@@ -68,12 +68,17 @@ public partial class StartupWindow
         if (sender is not FrameworkElement { DataContext: StartupRowViewModel row, ContextMenu: { } menu })
             return;
 
+        FillRowMenu(menu, row);
+        if (menu.Items.Count == 0)
+            e.Handled = true;
+    }
+
+    /// <summary>Replaces the menu's items with the row's current command list (also what the review harness opens a menu with).</summary>
+    internal void FillRowMenu(System.Windows.Controls.ContextMenu menu, StartupRowViewModel row)
+    {
         menu.Items.Clear();
         foreach (var item in row.Menu)
             menu.Items.Add(BuildItem(item));
-
-        if (menu.Items.Count == 0)
-            e.Handled = true;
     }
 
     private System.Windows.Controls.MenuItem BuildItem(StartupMenuItem entry)

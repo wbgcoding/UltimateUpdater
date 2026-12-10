@@ -12,7 +12,7 @@ public partial class WindowLayoutTests
     /// <summary>A realistic inventory behind the Startup window: ordinary rows, long names, a Risky and a locked one, services and tasks.</summary>
     private sealed class StartupRenderFixture : StartupViewModelFixture
     {
-        public StartupViewModel Create(StartupTab tab, bool showSystem)
+        public StartupViewModel Create(StartupTab tab, bool showSystem, bool many = false)
         {
             _inventory.Apps.AddRange(
             [
@@ -40,6 +40,8 @@ public partial class WindowLayoutTests
                 NewTask("Consolidator", @"\Microsoft\Windows\Customer Experience Improvement Program\") with { Triggers = StartupTaskTriggers.Boot, IsSystem = true },
             ]);
             _inventory.Unreadable = 3;
+            if (many)
+                AddManyApps();
 
             var model = Model();
             model.HideSystemEntries = !showSystem;
@@ -48,6 +50,26 @@ public partial class WindowLayoutTests
             if (tab != StartupTab.Apps)
                 model.RefreshCommand.ExecuteAsync(null).GetAwaiter().GetResult();
             return model;
+        }
+
+        /// <summary>Tops the apps up to forty: red and yellow dots, locked, system (greyed while shown), broken, switched off and kept off.</summary>
+        private void AddManyApps()
+        {
+            for (var i = 1; i <= 34; i++)
+            {
+                var entry = App($"Sample app {i:00}", system: i % 5 == 0, locked: i % 10 == 0) with
+                {
+                    Publisher = i % 6 == 0 ? null : "Example Publisher",
+                    Enabled = i % 4 != 0,
+                    Impact = (StartupImpact)(i % 5),
+                    TargetMissing = i % 11 == 0,
+                    Risk = i % 7 == 0 ? CleanupRiskLevel.Risky : i % 3 == 0 ? CleanupRiskLevel.Considered : CleanupRiskLevel.Safe,
+                    RiskReason = i % 7 == 0 ? StartupRiskReason.Security : i % 3 == 0 ? StartupRiskReason.MachineScope : StartupRiskReason.None,
+                };
+                _inventory.Apps.Add(entry);
+                if (i % 8 == 0)
+                    StartupGuard.TryPin(_settings.Current.StartupManager, entry, DateTimeOffset.Now);
+            }
         }
     }
 
