@@ -187,11 +187,17 @@
                       </StackPanel>
                     </ui:Button.Content>
                 </ui:Button>
-                <!-- The label is set from MainWindow.UpdateToolbarUninstallerLabel: shown only in a window wide enough for the filter chips to stay on the search row. -->
+                <!-- The label is set from MainWindow.UpdateToolbarLabels: shown only in a window wide enough for the filter chips to stay on the search row. -->
                 <ui:Button x:Name="ToolbarUninstallerButton" Command="{Binding ShowUninstallerCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"
                            ToolTip="{Binding Loc[UninstallerTitle], Converter={StaticResource ShortcutTooltip}, ConverterParameter=UninstallerTitle}"
                            AutomationProperties.Name="{Binding Loc[UninstallerTitle]}">
                     <ui:Button.Icon><ui:SymbolIcon x:Name="ToolbarUninstallerIcon" Symbol="Delete24" FontSize="20"/></ui:Button.Icon>
+                </ui:Button>
+                <!-- The label is set from MainWindow.UpdateToolbarLabels: shown only in a window wide enough for the filter chips to stay on the search row. -->
+                <ui:Button x:Name="ToolbarStartupButton" Command="{Binding ShowStartupManagerCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"
+                           ToolTip="{Binding Loc[StartupTitle], Converter={StaticResource ShortcutTooltip}, ConverterParameter=StartupTitle}"
+                           AutomationProperties.Name="{Binding Loc[StartupTitle]}">
+                    <ui:Button.Icon><ui:SymbolIcon x:Name="ToolbarStartupIcon" Symbol="Rocket24" FontSize="20"/></ui:Button.Icon>
                 </ui:Button>
                 <ui:Button Command="{Binding ShowHistoryCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"
                            ToolTip="{Binding Loc[HistoryButton], Converter={StaticResource ShortcutTooltip}, ConverterParameter=HistoryButton}"
@@ -208,7 +214,7 @@
             <WrapPanel x:Name="ToolbarWrapPanel" Orientation="Horizontal" VerticalAlignment="Center">
                 <!-- Delay on the binding: the table is only re-shaped once typing settles, so re-filtering
                      never stutters mid-word. -->
-                <ui:TextBox x:Name="SearchBox" Width="260" Margin="0,0,16,4"
+                <ui:TextBox x:Name="SearchBox" Width="208" Margin="0,0,16,4"
                             PlaceholderText="{Binding Loc[SearchPlaceholder]}"
                             Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged, Delay=180}"
                             PreviewKeyDown="OnSearchPreviewKeyDown"

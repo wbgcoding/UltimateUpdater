@@ -52,9 +52,9 @@ public partial class MainWindow : FluentWindow
 
         Toolbar.ToolbarWrapPanel.SizeChanged += (_, _) => UpdateFilterChipLabels();
         LocalizationService.Instance.PropertyChanged += (_, _) => ScheduleFilterChipLabelUpdate();
-        SizeChanged += (_, _) => UpdateToolbarUninstallerLabel();
-        LocalizationService.Instance.PropertyChanged += (_, _) => UpdateToolbarUninstallerLabel();
-        Loaded += (_, _) => UpdateToolbarUninstallerLabel();
+        SizeChanged += (_, _) => UpdateToolbarLabels();
+        LocalizationService.Instance.PropertyChanged += (_, _) => UpdateToolbarLabels();
+        Loaded += (_, _) => UpdateToolbarLabels();
 
         Activated += OnMainWindowActivated;
 
@@ -274,27 +274,39 @@ public partial class MainWindow : FluentWindow
 
         if (e.PropertyName is nameof(MainViewModel.IsUninstallRunning) or nameof(MainViewModel.ToolbarUninstallerText) or "")
         {
-            UpdateToolbarUninstallerLabel();
+            UpdateToolbarLabels();
             UpdateUninstallerIconPulse();
         }
     }
 
     /// <summary>Narrowest window width that shows the uninstaller button's text; below it the button keeps its icon and tooltip, so the filter chips stay on the search row.</summary>
-    private const double UninstallerLabelMinWidth = 1100;
+    internal const double UninstallerLabelMinWidth = 1100;
 
-    private void UpdateToolbarUninstallerLabel()
+    /// <summary>Narrowest window width that shows the Startup button's text (the uninstaller's label is already there, so this one needs more room).</summary>
+    internal const double StartupLabelMinWidth = 1240;
+
+    private void UpdateToolbarLabels()
     {
         // A language switch can come from any thread (a worker job applies its own language).
         if (!Dispatcher.CheckAccess())
         {
-            Dispatcher.BeginInvoke(UpdateToolbarUninstallerLabel);
+            Dispatcher.BeginInvoke(UpdateToolbarLabels);
             return;
         }
 
-        var label = ActualWidth >= UninstallerLabelMinWidth ? _viewModel.ToolbarUninstallerText : null;
-        if (!Equals(Toolbar.ToolbarUninstallerButton.Content, label))
-            Toolbar.ToolbarUninstallerButton.Content = label;
+        var (showUninstaller, showStartup) = ToolbarLabelsShownAt(ActualWidth);
+        var uninstaller = showUninstaller ? _viewModel.ToolbarUninstallerText : null;
+        if (!Equals(Toolbar.ToolbarUninstallerButton.Content, uninstaller))
+            Toolbar.ToolbarUninstallerButton.Content = uninstaller;
+
+        var startup = showStartup ? _viewModel.Loc["StartupTitle"] : null;
+        if (!Equals(Toolbar.ToolbarStartupButton.Content, startup))
+            Toolbar.ToolbarStartupButton.Content = startup;
     }
+
+    /// <summary>Which toolbar buttons show their text in a window of this width; the others keep icon and tooltip.</summary>
+    internal static (bool Uninstaller, bool Startup) ToolbarLabelsShownAt(double windowWidth) =>
+        (windowWidth >= UninstallerLabelMinWidth, windowWidth >= StartupLabelMinWidth);
 
     /// <summary>The uninstaller button's icon breathes while a run goes on, so it is visible with every window closed. Off with the system's animations setting; a plain animation on the icon's own opacity.</summary>
     private void UpdateUninstallerIconPulse()

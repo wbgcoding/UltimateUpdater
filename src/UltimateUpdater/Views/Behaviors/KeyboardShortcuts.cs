@@ -25,6 +25,7 @@ public static class KeyboardShortcuts
         new("SearchPlaceholder", "Ctrl+F", Key.F, ModifierKeys.Control),
         new("CleanupTitle", "Ctrl+L", Key.L, ModifierKeys.Control),
         new("UninstallerTitle", "Ctrl+U", Key.U, ModifierKeys.Control),
+        new("StartupTitle", "Ctrl+T", Key.T, ModifierKeys.Control),
         new("HistoryButton", "Ctrl+H", Key.H, ModifierKeys.Control),
         new("SettingsButton", "Ctrl+,", Key.OemComma, ModifierKeys.Control),
         new("HelpTitle", "F1", Key.F1, ModifierKeys.None),
