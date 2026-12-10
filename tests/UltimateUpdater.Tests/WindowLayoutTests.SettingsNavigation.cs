@@ -46,9 +46,9 @@ public partial class WindowLayoutTests
 
         // The scroll viewer copies extent and viewport from its presenter after layout, in a step of its own;
         // late in a long run that step had not run yet (sized 604x672, extent 0, viewport 0). Pump the
-        // dispatcher until it has, 3 s at most, as a shown window's own message loop would.
+        // dispatcher until it has, as a shown window's own message loop would.
         var scroll = (System.Windows.Controls.ScrollViewer)window.FindName("SettingsScroll")!;
-        var deadline = DateTime.UtcNow.AddSeconds(3);
+        var deadline = DateTime.UtcNow + SettingsLayoutWait;
         while (scroll.ViewportHeight <= 0 && DateTime.UtcNow < deadline)
         {
             System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(
@@ -60,6 +60,12 @@ public partial class WindowLayoutTests
 
         return (window, scroll, (ListBox)window.FindName("SettingsNav")!);
     }
+
+    /// <summary>How long the settings tests wait for a layout step to arrive. The waits poll a condition, so
+    /// a quiet run leaves them at once; the long bound is for a run in which the shared dispatcher still
+    /// works through the trees earlier tests left behind and a pump takes seconds, where a 3 s bound ran
+    /// out before the page had been measured or scrolled.</summary>
+    private static readonly TimeSpan SettingsLayoutWait = TimeSpan.FromSeconds(30);
 
     /// <summary>The top of the visual tree an element sits in: the host <see cref="LayOutSettingsWindow(SettingsViewModel, double, Action{SettingsWindow}?)"/> laid the page out in.</summary>
     internal static FrameworkElement VisualRoot(FrameworkElement element)
@@ -94,8 +100,8 @@ public partial class WindowLayoutTests
             nav.SelectedItem = entry;
 
             // Wait for the page to arrive instead of reading it after one layout pass: the tolerance stays
-            // 1.5 px, only the moment of reading is polled (dispatcher pumped, 3 s at most).
-            var deadline = DateTime.UtcNow.AddSeconds(3);
+            // 1.5 px, only the moment of reading is polled (dispatcher pumped, up to SettingsLayoutWait).
+            var deadline = DateTime.UtcNow + SettingsLayoutWait;
             while (true)
             {
                 scroll.UpdateLayout();
