@@ -549,8 +549,8 @@
             </StackPanel>
         </Border>
 
-        <!-- Programs the startup guard switched off again; hidden until the guard ships. -->
-        <Border x:Name="StartupGuardCard" Style="{StaticResource Card}" Visibility="Collapsed">
+        <!-- Programs the startup guard switched off again. -->
+        <Border x:Name="StartupGuardCard" Style="{StaticResource Card}">
             <StackPanel>
                 <Grid>
                     <Grid.ColumnDefinitions>

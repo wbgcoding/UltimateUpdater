@@ -3956,6 +3956,198 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Değişiklik uygulanamadı.</value>
   </data>
+  <data name="StartupTabApps" xml:space="preserve">
+    <value>Uygulamalar</value>
+  </data>
+  <data name="StartupTabServices" xml:space="preserve">
+    <value>Hizmetler</value>
+  </data>
+  <data name="StartupTabTasks" xml:space="preserve">
+    <value>Zamanlanmış görevler</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
+  <data name="StartupServiceRunning" xml:space="preserve">
+    <value>Çalışıyor</value>
+  </data>
+  <data name="StartupServiceStopped" xml:space="preserve">
+    <value>Durduruldu</value>
+  </data>
+  <data name="StartupTypeAutomatic" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="StartupTypeDelayed" xml:space="preserve">
+    <value>Otomatik (gecikmeli)</value>
+  </data>
+  <data name="StartupTypeManual" xml:space="preserve">
+    <value>El ile</value>
+  </data>
+  <data name="StartupTypeDisabled" xml:space="preserve">
+    <value>Devre dışı</value>
+  </data>
+  <data name="StartupTriggerLogon" xml:space="preserve">
+    <value>Oturum açıldığında</value>
+  </data>
+  <data name="StartupTriggerBoot" xml:space="preserve">
+    <value>Başlangıçta</value>
+  </data>
+  <data name="StartupTriggerTime" xml:space="preserve">
+    <value>Zamanlamaya göre</value>
+  </data>
+  <data name="StartupTriggerOther" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="StartupNever" xml:space="preserve">
+    <value>Hiç</value>
+  </data>
+  <data name="StartupImpactHigh" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="StartupImpactMedium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="StartupImpactLow" xml:space="preserve">
+    <value>Düşük</value>
+  </data>
+  <data name="StartupImpactNone" xml:space="preserve">
+    <value>Yok</value>
+  </data>
+  <data name="StartupImpactNotMeasured" xml:space="preserve">
+    <value>Ölçülmedi</value>
+  </data>
+  <data name="StartupLastBoot" xml:space="preserve">
+    <value>Son başlatma {0} sn sürdü</value>
+  </data>
+  <data name="StartupMeasureNoData" xml:space="preserve">
+    <value>Windows henüz ölçüm yapmadı. Birkaç yeniden başlatmadan sonra görünür.</value>
+  </data>
+  <data name="StartupHiddenCount" xml:space="preserve">
+    <value>{0} sistem girdisi gizlendi</value>
+  </data>
+  <data name="StartupEmptyApps" xml:space="preserve">
+    <value>Windows ile başlayan program yok.</value>
+  </data>
+  <data name="StartupEmptyFiltered" xml:space="preserve">
+    <value>Aramayla eşleşen bir şey yok.</value>
+  </data>
+  <data name="StartupLoadFailed" xml:space="preserve">
+    <value>Bu liste okunamadı: {0}</value>
+  </data>
+  <data name="StartupUnreadableTasks" xml:space="preserve">
+    <value>{0} görev yönetici hakları olmadan okunamadı.</value>
+  </data>
+  <data name="StartupMenuEnable" xml:space="preserve">
+    <value>Etkinleştir</value>
+  </data>
+  <data name="StartupMenuDisable" xml:space="preserve">
+    <value>Devre dışı bırak</value>
+  </data>
+  <data name="StartupMenuKeepOff" xml:space="preserve">
+    <value>Her zaman kapalı tut</value>
+  </data>
+  <data name="StartupMenuKeepOffRelease" xml:space="preserve">
+    <value>Kapalı tutmayı bırak</value>
+  </data>
+  <data name="StartupMenuOpenFolder" xml:space="preserve">
+    <value>Dosya konumunu aç</value>
+  </data>
+  <data name="StartupMenuStart" xml:space="preserve">
+    <value>Şimdi başlat</value>
+  </data>
+  <data name="StartupMenuUninstall" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="StartupMenuSearchWeb" xml:space="preserve">
+    <value>Web'de ara</value>
+  </data>
+  <data name="StartupMenuCopyCommand" xml:space="preserve">
+    <value>Komutu kopyala</value>
+  </data>
+  <data name="StartupMenuRemoveBroken" xml:space="preserve">
+    <value>Bozuk girdiyi kaldır</value>
+  </data>
+  <data name="StartupMenuServiceStart" xml:space="preserve">
+    <value>Hizmeti başlat</value>
+  </data>
+  <data name="StartupMenuServiceStop" xml:space="preserve">
+    <value>Hizmeti durdur</value>
+  </data>
+  <data name="StartupMenuServiceRestart" xml:space="preserve">
+    <value>Hizmeti yeniden başlat</value>
+  </data>
+  <data name="StartupMenuStartType" xml:space="preserve">
+    <value>Başlangıç türü</value>
+  </data>
+  <data name="StartupMenuOpenServices" xml:space="preserve">
+    <value>Hizmetler'i aç</value>
+  </data>
+  <data name="StartupMenuTaskRun" xml:space="preserve">
+    <value>Şimdi çalıştır</value>
+  </data>
+  <data name="StartupMenuTaskDelete" xml:space="preserve">
+    <value>Görevi sil</value>
+  </data>
+  <data name="StartupMenuOpenScheduler" xml:space="preserve">
+    <value>Görev Zamanlayıcı'yı aç</value>
+  </data>
+  <data name="StartupOpenWindowsSettings" xml:space="preserve">
+    <value>Windows Ayarları'nda aç</value>
+  </data>
+  <data name="StartupKeptOffBadge" xml:space="preserve">
+    <value>Kapalı tutuluyor</value>
+  </data>
+  <data name="StartupConfirmServiceTitle" xml:space="preserve">
+    <value>Bir Windows hizmeti değiştirilsin mi?</value>
+  </data>
+  <data name="StartupConfirmServiceText" xml:space="preserve">
+    <value>{0} Windows'un bir parçasıdır. Sonrasında bir şey çalışmazsa başlangıç türünü tekrar {1} yapın.</value>
+  </data>
+  <data name="StartupConfirmServiceOtherText" xml:space="preserve">
+    <value>{0}, ait olduğu program tarafından gerekli olabilir. Sonrasında bir şey çalışmazsa başlangıç türünü tekrar {1} yapın.</value>
+  </data>
+  <data name="StartupConfirmServiceStopTitle" xml:space="preserve">
+    <value>Bu hizmet durdurulsun mu?</value>
+  </data>
+  <data name="StartupConfirmServiceStopText" xml:space="preserve">
+    <value>{0} durdurulursa ona bağlı olanlar, yeniden başlayana veya Windows yeniden başlatılana kadar kesintiye uğrayabilir.</value>
+  </data>
+  <data name="StartupConfirmRiskyTitle" xml:space="preserve">
+    <value>Güvenlik yazılımı kapatılsın mı?</value>
+  </data>
+  <data name="StartupConfirmRiskyText" xml:space="preserve">
+    <value>{0} bu bilgisayarı korur. Başlangıçta çalışmazsa koruma geç başlayabilir veya hiç başlamayabilir.</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskTitle" xml:space="preserve">
+    <value>Bu görev silinsin mi?</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskText" xml:space="preserve">
+    <value>{0} Görev Zamanlayıcı'dan kaldırılır. Bu burada geri alınamaz.</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenTitle" xml:space="preserve">
+    <value>Bu girdi kaldırılsın mı?</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenText" xml:space="preserve">
+    <value>{0} programı artık yok. Girdi önce kaydedilir, böylece geri yüklenebilir.</value>
+  </data>
+  <data name="StartupConfirmChange" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="StartupConfirmDelete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="StartupConfirmRemove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="StartupNeedsAdminCancelled" xml:space="preserve">
+    <value>Yönetici hakları verilmedi, hiçbir şey değiştirilmedi.</value>
+  </data>
+  <data name="StartupChangeFailed" xml:space="preserve">
+    <value>{0} değiştirilemedi: {1}</value>
+  </data>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Yönetici hesabı {0} için geri dönüşüm kutusuna taşındı.</value>
   </data>

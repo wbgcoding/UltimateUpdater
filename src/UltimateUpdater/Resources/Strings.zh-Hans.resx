@@ -3956,6 +3956,198 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>无法应用此更改。</value>
   </data>
+  <data name="StartupTabApps" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="StartupTabServices" xml:space="preserve">
+    <value>服务</value>
+  </data>
+  <data name="StartupTabTasks" xml:space="preserve">
+    <value>计划任务</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="StartupServiceRunning" xml:space="preserve">
+    <value>正在运行</value>
+  </data>
+  <data name="StartupServiceStopped" xml:space="preserve">
+    <value>已停止</value>
+  </data>
+  <data name="StartupTypeAutomatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="StartupTypeDelayed" xml:space="preserve">
+    <value>自动(延迟启动)</value>
+  </data>
+  <data name="StartupTypeManual" xml:space="preserve">
+    <value>手动</value>
+  </data>
+  <data name="StartupTypeDisabled" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="StartupTriggerLogon" xml:space="preserve">
+    <value>登录时</value>
+  </data>
+  <data name="StartupTriggerBoot" xml:space="preserve">
+    <value>启动时</value>
+  </data>
+  <data name="StartupTriggerTime" xml:space="preserve">
+    <value>按计划</value>
+  </data>
+  <data name="StartupTriggerOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="StartupNever" xml:space="preserve">
+    <value>从未</value>
+  </data>
+  <data name="StartupImpactHigh" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="StartupImpactMedium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="StartupImpactLow" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="StartupImpactNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="StartupImpactNotMeasured" xml:space="preserve">
+    <value>未测量</value>
+  </data>
+  <data name="StartupLastBoot" xml:space="preserve">
+    <value>上次启动用时 {0} 秒</value>
+  </data>
+  <data name="StartupMeasureNoData" xml:space="preserve">
+    <value>Windows 还没有测量数据。重启几次后就会出现。</value>
+  </data>
+  <data name="StartupHiddenCount" xml:space="preserve">
+    <value>已隐藏 {0} 个系统项</value>
+  </data>
+  <data name="StartupEmptyApps" xml:space="preserve">
+    <value>没有程序随 Windows 启动。</value>
+  </data>
+  <data name="StartupEmptyFiltered" xml:space="preserve">
+    <value>没有符合搜索的内容。</value>
+  </data>
+  <data name="StartupLoadFailed" xml:space="preserve">
+    <value>无法读取此列表:{0}</value>
+  </data>
+  <data name="StartupUnreadableTasks" xml:space="preserve">
+    <value>没有管理员权限,无法读取 {0} 个任务。</value>
+  </data>
+  <data name="StartupMenuEnable" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="StartupMenuDisable" xml:space="preserve">
+    <value>禁用</value>
+  </data>
+  <data name="StartupMenuKeepOff" xml:space="preserve">
+    <value>始终保持关闭</value>
+  </data>
+  <data name="StartupMenuKeepOffRelease" xml:space="preserve">
+    <value>不再保持关闭</value>
+  </data>
+  <data name="StartupMenuOpenFolder" xml:space="preserve">
+    <value>打开文件位置</value>
+  </data>
+  <data name="StartupMenuStart" xml:space="preserve">
+    <value>立即启动</value>
+  </data>
+  <data name="StartupMenuUninstall" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="StartupMenuSearchWeb" xml:space="preserve">
+    <value>在网上搜索</value>
+  </data>
+  <data name="StartupMenuCopyCommand" xml:space="preserve">
+    <value>复制命令</value>
+  </data>
+  <data name="StartupMenuRemoveBroken" xml:space="preserve">
+    <value>删除失效项</value>
+  </data>
+  <data name="StartupMenuServiceStart" xml:space="preserve">
+    <value>启动服务</value>
+  </data>
+  <data name="StartupMenuServiceStop" xml:space="preserve">
+    <value>停止服务</value>
+  </data>
+  <data name="StartupMenuServiceRestart" xml:space="preserve">
+    <value>重新启动服务</value>
+  </data>
+  <data name="StartupMenuStartType" xml:space="preserve">
+    <value>启动类型</value>
+  </data>
+  <data name="StartupMenuOpenServices" xml:space="preserve">
+    <value>打开服务</value>
+  </data>
+  <data name="StartupMenuTaskRun" xml:space="preserve">
+    <value>立即运行</value>
+  </data>
+  <data name="StartupMenuTaskDelete" xml:space="preserve">
+    <value>删除任务</value>
+  </data>
+  <data name="StartupMenuOpenScheduler" xml:space="preserve">
+    <value>打开任务计划程序</value>
+  </data>
+  <data name="StartupOpenWindowsSettings" xml:space="preserve">
+    <value>在 Windows 设置中打开</value>
+  </data>
+  <data name="StartupKeptOffBadge" xml:space="preserve">
+    <value>保持关闭</value>
+  </data>
+  <data name="StartupConfirmServiceTitle" xml:space="preserve">
+    <value>要更改 Windows 服务吗？</value>
+  </data>
+  <data name="StartupConfirmServiceText" xml:space="preserve">
+    <value>{0} 属于 Windows。如果之后有功能出问题,请把启动类型改回 {1}。</value>
+  </data>
+  <data name="StartupConfirmServiceOtherText" xml:space="preserve">
+    <value>{0} 可能是它所属的程序所需要的。如果之后有功能出问题,请把启动类型改回 {1}。</value>
+  </data>
+  <data name="StartupConfirmServiceStopTitle" xml:space="preserve">
+    <value>要停止此服务吗？</value>
+  </data>
+  <data name="StartupConfirmServiceStopText" xml:space="preserve">
+    <value>停止 {0} 可能会中断依赖它的功能,直到它再次启动或 Windows 重启。</value>
+  </data>
+  <data name="StartupConfirmRiskyTitle" xml:space="preserve">
+    <value>要关闭安全软件吗？</value>
+  </data>
+  <data name="StartupConfirmRiskyText" xml:space="preserve">
+    <value>{0} 保护这台电脑。如果它不随系统启动,保护可能会延迟启动或根本不启动。</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskTitle" xml:space="preserve">
+    <value>要删除此任务吗？</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskText" xml:space="preserve">
+    <value>{0} 将从任务计划程序中移除。此操作无法在这里撤销。</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenTitle" xml:space="preserve">
+    <value>要删除此项吗？</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenText" xml:space="preserve">
+    <value>程序 {0} 已不存在。此项会先被备份,因此可以恢复。</value>
+  </data>
+  <data name="StartupConfirmChange" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="StartupConfirmDelete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="StartupConfirmRemove" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="StartupNeedsAdminCancelled" xml:space="preserve">
+    <value>未授予管理员权限,没有更改任何内容。</value>
+  </data>
+  <data name="StartupChangeFailed" xml:space="preserve">
+    <value>无法更改 {0}:{1}</value>
+  </data>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>已移至管理员帐户 {0} 的回收站。</value>
   </data>

@@ -3956,6 +3956,198 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>Nie udało się zastosować zmiany.</value>
   </data>
+  <data name="StartupTabApps" xml:space="preserve">
+    <value>Aplikacje</value>
+  </data>
+  <data name="StartupTabServices" xml:space="preserve">
+    <value>Usługi</value>
+  </data>
+  <data name="StartupTabTasks" xml:space="preserve">
+    <value>Zaplanowane zadania</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Włączone</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Wyłączone</value>
+  </data>
+  <data name="StartupServiceRunning" xml:space="preserve">
+    <value>Uruchomiona</value>
+  </data>
+  <data name="StartupServiceStopped" xml:space="preserve">
+    <value>Zatrzymana</value>
+  </data>
+  <data name="StartupTypeAutomatic" xml:space="preserve">
+    <value>Automatyczny</value>
+  </data>
+  <data name="StartupTypeDelayed" xml:space="preserve">
+    <value>Automatyczny (opóźniony)</value>
+  </data>
+  <data name="StartupTypeManual" xml:space="preserve">
+    <value>Ręczny</value>
+  </data>
+  <data name="StartupTypeDisabled" xml:space="preserve">
+    <value>Wyłączony</value>
+  </data>
+  <data name="StartupTriggerLogon" xml:space="preserve">
+    <value>Przy logowaniu</value>
+  </data>
+  <data name="StartupTriggerBoot" xml:space="preserve">
+    <value>Przy uruchamianiu systemu</value>
+  </data>
+  <data name="StartupTriggerTime" xml:space="preserve">
+    <value>Według harmonogramu</value>
+  </data>
+  <data name="StartupTriggerOther" xml:space="preserve">
+    <value>Inne</value>
+  </data>
+  <data name="StartupNever" xml:space="preserve">
+    <value>Nigdy</value>
+  </data>
+  <data name="StartupImpactHigh" xml:space="preserve">
+    <value>Wysoki</value>
+  </data>
+  <data name="StartupImpactMedium" xml:space="preserve">
+    <value>Średni</value>
+  </data>
+  <data name="StartupImpactLow" xml:space="preserve">
+    <value>Niski</value>
+  </data>
+  <data name="StartupImpactNone" xml:space="preserve">
+    <value>Brak</value>
+  </data>
+  <data name="StartupImpactNotMeasured" xml:space="preserve">
+    <value>Nie zmierzono</value>
+  </data>
+  <data name="StartupLastBoot" xml:space="preserve">
+    <value>Ostatnie uruchomienie trwało {0} s</value>
+  </data>
+  <data name="StartupMeasureNoData" xml:space="preserve">
+    <value>System Windows nie ma jeszcze pomiarów. Pojawią się po kilku ponownych uruchomieniach.</value>
+  </data>
+  <data name="StartupHiddenCount" xml:space="preserve">
+    <value>Ukryto elementów systemowych: {0}</value>
+  </data>
+  <data name="StartupEmptyApps" xml:space="preserve">
+    <value>Żaden program nie uruchamia się z systemem Windows.</value>
+  </data>
+  <data name="StartupEmptyFiltered" xml:space="preserve">
+    <value>Nic nie pasuje do wyszukiwania.</value>
+  </data>
+  <data name="StartupLoadFailed" xml:space="preserve">
+    <value>Nie można odczytać tej listy: {0}</value>
+  </data>
+  <data name="StartupUnreadableTasks" xml:space="preserve">
+    <value>Nie można odczytać zadań ({0}) bez uprawnień administratora.</value>
+  </data>
+  <data name="StartupMenuEnable" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="StartupMenuDisable" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="StartupMenuKeepOff" xml:space="preserve">
+    <value>Zawsze trzymaj wyłączone</value>
+  </data>
+  <data name="StartupMenuKeepOffRelease" xml:space="preserve">
+    <value>Przestań trzymać wyłączone</value>
+  </data>
+  <data name="StartupMenuOpenFolder" xml:space="preserve">
+    <value>Otwórz lokalizację pliku</value>
+  </data>
+  <data name="StartupMenuStart" xml:space="preserve">
+    <value>Uruchom teraz</value>
+  </data>
+  <data name="StartupMenuUninstall" xml:space="preserve">
+    <value>Odinstaluj</value>
+  </data>
+  <data name="StartupMenuSearchWeb" xml:space="preserve">
+    <value>Szukaj w internecie</value>
+  </data>
+  <data name="StartupMenuCopyCommand" xml:space="preserve">
+    <value>Kopiuj polecenie</value>
+  </data>
+  <data name="StartupMenuRemoveBroken" xml:space="preserve">
+    <value>Usuń uszkodzony wpis</value>
+  </data>
+  <data name="StartupMenuServiceStart" xml:space="preserve">
+    <value>Uruchom usługę</value>
+  </data>
+  <data name="StartupMenuServiceStop" xml:space="preserve">
+    <value>Zatrzymaj usługę</value>
+  </data>
+  <data name="StartupMenuServiceRestart" xml:space="preserve">
+    <value>Uruchom usługę ponownie</value>
+  </data>
+  <data name="StartupMenuStartType" xml:space="preserve">
+    <value>Typ uruchomienia</value>
+  </data>
+  <data name="StartupMenuOpenServices" xml:space="preserve">
+    <value>Otwórz Usługi</value>
+  </data>
+  <data name="StartupMenuTaskRun" xml:space="preserve">
+    <value>Uruchom teraz</value>
+  </data>
+  <data name="StartupMenuTaskDelete" xml:space="preserve">
+    <value>Usuń zadanie</value>
+  </data>
+  <data name="StartupMenuOpenScheduler" xml:space="preserve">
+    <value>Otwórz Harmonogram zadań</value>
+  </data>
+  <data name="StartupOpenWindowsSettings" xml:space="preserve">
+    <value>Otwórz w ustawieniach systemu Windows</value>
+  </data>
+  <data name="StartupKeptOffBadge" xml:space="preserve">
+    <value>Pozostaje wyłączone</value>
+  </data>
+  <data name="StartupConfirmServiceTitle" xml:space="preserve">
+    <value>Zmienić usługę systemu Windows?</value>
+  </data>
+  <data name="StartupConfirmServiceText" xml:space="preserve">
+    <value>{0} jest częścią systemu Windows. Jeśli potem coś przestanie działać, przywróć typ uruchomienia {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceOtherText" xml:space="preserve">
+    <value>{0} może być potrzebna programowi, do którego należy. Jeśli potem coś przestanie działać, przywróć typ uruchomienia {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceStopTitle" xml:space="preserve">
+    <value>Zatrzymać tę usługę?</value>
+  </data>
+  <data name="StartupConfirmServiceStopText" xml:space="preserve">
+    <value>Zatrzymanie {0} może przerwać działanie tego, co od niej zależy, do ponownego uruchomienia usługi lub systemu Windows.</value>
+  </data>
+  <data name="StartupConfirmRiskyTitle" xml:space="preserve">
+    <value>Wyłączyć oprogramowanie zabezpieczające?</value>
+  </data>
+  <data name="StartupConfirmRiskyText" xml:space="preserve">
+    <value>{0} chroni ten komputer. Bez uruchamiania go razem z systemem ochrona może ruszyć późno lub wcale.</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskTitle" xml:space="preserve">
+    <value>Usunąć to zadanie?</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskText" xml:space="preserve">
+    <value>{0} zostanie usunięte z Harmonogramu zadań. Tego nie można tu cofnąć.</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenTitle" xml:space="preserve">
+    <value>Usunąć ten wpis?</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenText" xml:space="preserve">
+    <value>Program {0} już nie istnieje. Wpis jest najpierw zapisywany, więc można go przywrócić.</value>
+  </data>
+  <data name="StartupConfirmChange" xml:space="preserve">
+    <value>Zmień</value>
+  </data>
+  <data name="StartupConfirmDelete" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="StartupConfirmRemove" xml:space="preserve">
+    <value>Usuń</value>
+  </data>
+  <data name="StartupNeedsAdminCancelled" xml:space="preserve">
+    <value>Nie przyznano uprawnień administratora, nic nie zmieniono.</value>
+  </data>
+  <data name="StartupChangeFailed" xml:space="preserve">
+    <value>Nie można zmienić {0}: {1}</value>
+  </data>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Przeniesiono do kosza konta administratora {0}.</value>
   </data>

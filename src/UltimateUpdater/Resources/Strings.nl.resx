@@ -3956,6 +3956,198 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>De wijziging kon niet worden toegepast.</value>
   </data>
+  <data name="StartupTabApps" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="StartupTabServices" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="StartupTabTasks" xml:space="preserve">
+    <value>Geplande taken</value>
+  </data>
+  <data name="StartupEnabled" xml:space="preserve">
+    <value>Ingeschakeld</value>
+  </data>
+  <data name="StartupDisabled" xml:space="preserve">
+    <value>Uitgeschakeld</value>
+  </data>
+  <data name="StartupServiceRunning" xml:space="preserve">
+    <value>Actief</value>
+  </data>
+  <data name="StartupServiceStopped" xml:space="preserve">
+    <value>Gestopt</value>
+  </data>
+  <data name="StartupTypeAutomatic" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="StartupTypeDelayed" xml:space="preserve">
+    <value>Automatisch (vertraagd)</value>
+  </data>
+  <data name="StartupTypeManual" xml:space="preserve">
+    <value>Handmatig</value>
+  </data>
+  <data name="StartupTypeDisabled" xml:space="preserve">
+    <value>Uitgeschakeld</value>
+  </data>
+  <data name="StartupTriggerLogon" xml:space="preserve">
+    <value>Bij aanmelden</value>
+  </data>
+  <data name="StartupTriggerBoot" xml:space="preserve">
+    <value>Bij opstarten</value>
+  </data>
+  <data name="StartupTriggerTime" xml:space="preserve">
+    <value>Volgens schema</value>
+  </data>
+  <data name="StartupTriggerOther" xml:space="preserve">
+    <value>Overig</value>
+  </data>
+  <data name="StartupNever" xml:space="preserve">
+    <value>Nooit</value>
+  </data>
+  <data name="StartupImpactHigh" xml:space="preserve">
+    <value>Hoog</value>
+  </data>
+  <data name="StartupImpactMedium" xml:space="preserve">
+    <value>Gemiddeld</value>
+  </data>
+  <data name="StartupImpactLow" xml:space="preserve">
+    <value>Laag</value>
+  </data>
+  <data name="StartupImpactNone" xml:space="preserve">
+    <value>Geen</value>
+  </data>
+  <data name="StartupImpactNotMeasured" xml:space="preserve">
+    <value>Niet gemeten</value>
+  </data>
+  <data name="StartupLastBoot" xml:space="preserve">
+    <value>De laatste start duurde {0} s</value>
+  </data>
+  <data name="StartupMeasureNoData" xml:space="preserve">
+    <value>Windows heeft nog geen metingen. Ze verschijnen na een paar keer opnieuw opstarten.</value>
+  </data>
+  <data name="StartupHiddenCount" xml:space="preserve">
+    <value>{0} systeemitems verborgen</value>
+  </data>
+  <data name="StartupEmptyApps" xml:space="preserve">
+    <value>Er worden geen programma's met Windows gestart.</value>
+  </data>
+  <data name="StartupEmptyFiltered" xml:space="preserve">
+    <value>Niets komt overeen met de zoekopdracht.</value>
+  </data>
+  <data name="StartupLoadFailed" xml:space="preserve">
+    <value>Deze lijst kon niet worden gelezen: {0}</value>
+  </data>
+  <data name="StartupUnreadableTasks" xml:space="preserve">
+    <value>{0} taken konden niet worden gelezen zonder beheerdersrechten.</value>
+  </data>
+  <data name="StartupMenuEnable" xml:space="preserve">
+    <value>Inschakelen</value>
+  </data>
+  <data name="StartupMenuDisable" xml:space="preserve">
+    <value>Uitschakelen</value>
+  </data>
+  <data name="StartupMenuKeepOff" xml:space="preserve">
+    <value>Altijd uit laten</value>
+  </data>
+  <data name="StartupMenuKeepOffRelease" xml:space="preserve">
+    <value>Niet meer uit laten</value>
+  </data>
+  <data name="StartupMenuOpenFolder" xml:space="preserve">
+    <value>Bestandslocatie openen</value>
+  </data>
+  <data name="StartupMenuStart" xml:space="preserve">
+    <value>Nu starten</value>
+  </data>
+  <data name="StartupMenuUninstall" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="StartupMenuSearchWeb" xml:space="preserve">
+    <value>Zoeken op het web</value>
+  </data>
+  <data name="StartupMenuCopyCommand" xml:space="preserve">
+    <value>Opdracht kopiëren</value>
+  </data>
+  <data name="StartupMenuRemoveBroken" xml:space="preserve">
+    <value>Defect item verwijderen</value>
+  </data>
+  <data name="StartupMenuServiceStart" xml:space="preserve">
+    <value>Service starten</value>
+  </data>
+  <data name="StartupMenuServiceStop" xml:space="preserve">
+    <value>Service stoppen</value>
+  </data>
+  <data name="StartupMenuServiceRestart" xml:space="preserve">
+    <value>Service opnieuw starten</value>
+  </data>
+  <data name="StartupMenuStartType" xml:space="preserve">
+    <value>Opstarttype</value>
+  </data>
+  <data name="StartupMenuOpenServices" xml:space="preserve">
+    <value>Services openen</value>
+  </data>
+  <data name="StartupMenuTaskRun" xml:space="preserve">
+    <value>Nu uitvoeren</value>
+  </data>
+  <data name="StartupMenuTaskDelete" xml:space="preserve">
+    <value>Taak verwijderen</value>
+  </data>
+  <data name="StartupMenuOpenScheduler" xml:space="preserve">
+    <value>Taakplanner openen</value>
+  </data>
+  <data name="StartupOpenWindowsSettings" xml:space="preserve">
+    <value>Openen in Windows-instellingen</value>
+  </data>
+  <data name="StartupKeptOffBadge" xml:space="preserve">
+    <value>Blijft uit</value>
+  </data>
+  <data name="StartupConfirmServiceTitle" xml:space="preserve">
+    <value>Een Windows-service wijzigen?</value>
+  </data>
+  <data name="StartupConfirmServiceText" xml:space="preserve">
+    <value>{0} maakt deel uit van Windows. Werkt er daarna iets niet meer, zet het opstarttype dan terug op {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceOtherText" xml:space="preserve">
+    <value>{0} wordt mogelijk door het bijbehorende programma gebruikt. Werkt er daarna iets niet meer, zet het opstarttype dan terug op {1}.</value>
+  </data>
+  <data name="StartupConfirmServiceStopTitle" xml:space="preserve">
+    <value>Deze service stoppen?</value>
+  </data>
+  <data name="StartupConfirmServiceStopText" xml:space="preserve">
+    <value>Als {0} wordt gestopt, kan wat ervan afhangt uitvallen totdat de service weer start of Windows opnieuw opstart.</value>
+  </data>
+  <data name="StartupConfirmRiskyTitle" xml:space="preserve">
+    <value>Beveiligingssoftware uitschakelen?</value>
+  </data>
+  <data name="StartupConfirmRiskyText" xml:space="preserve">
+    <value>{0} beschermt deze pc. Zonder automatisch starten kan de bescherming laat of helemaal niet starten.</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskTitle" xml:space="preserve">
+    <value>Deze taak verwijderen?</value>
+  </data>
+  <data name="StartupConfirmDeleteTaskText" xml:space="preserve">
+    <value>{0} wordt uit de Taakplanner verwijderd. Dit kan hier niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenTitle" xml:space="preserve">
+    <value>Dit item verwijderen?</value>
+  </data>
+  <data name="StartupConfirmRemoveBrokenText" xml:space="preserve">
+    <value>Het programma {0} bestaat niet meer. Het item wordt eerst opgeslagen, zodat het kan worden hersteld.</value>
+  </data>
+  <data name="StartupConfirmChange" xml:space="preserve">
+    <value>Wijzigen</value>
+  </data>
+  <data name="StartupConfirmDelete" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="StartupConfirmRemove" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="StartupNeedsAdminCancelled" xml:space="preserve">
+    <value>Er zijn geen beheerdersrechten verleend, er is niets gewijzigd.</value>
+  </data>
+  <data name="StartupChangeFailed" xml:space="preserve">
+    <value>{0} kon niet worden gewijzigd: {1}</value>
+  </data>
   <data name="StartupFolderRecycledOtherAccount" xml:space="preserve">
     <value>Verplaatst naar de prullenbak van het beheerdersaccount {0}.</value>
   </data>
