@@ -1108,6 +1108,21 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="CleanupRetryingLocked" xml:space="preserve">
     <value>Bestanden die in gebruik waren nog één keer proberen…</value>
   </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Op de accu: deze stap kan lang duren.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Op de accu</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Sommige aangevinkte stappen kunnen lang duren. Sluit de stroomkabel aan zodat de accu niet halverwege leeg raakt.</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Toch starten</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Nu niet</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} bestand was in gebruik en is overgeslagen.</value>
   </data>

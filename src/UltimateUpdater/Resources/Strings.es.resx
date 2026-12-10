@@ -1108,6 +1108,21 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="CleanupRetryingLocked" xml:space="preserve">
     <value>Reintentando los archivos que estaban en uso…</value>
   </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Con batería: este paso puede tardar mucho.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Funcionando con batería</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Algunos pasos marcados pueden tardar mucho. Conecta el cable de alimentación para que la batería no se agote a mitad.</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Iniciar de todos modos</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Ahora no</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} archivo estaba en uso y se omitió.</value>
   </data>

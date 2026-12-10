@@ -1108,6 +1108,21 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="CleanupRetryingLocked" xml:space="preserve">
     <value>Ponawiam próbę dla plików, które były w użyciu…</value>
   </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Praca na baterii: ten krok może trwać długo.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Praca na baterii</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Niektóre zaznaczone kroki mogą trwać długo. Podłącz kabel zasilający, aby bateria nie rozładowała się w połowie.</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Uruchom mimo to</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Nie teraz</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} plik był używany i został pominięty.</value>
   </data>

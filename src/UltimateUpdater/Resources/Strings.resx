@@ -1108,6 +1108,21 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="CleanupRetryingLocked" xml:space="preserve">
     <value>Trying files that were in use once more…</value>
   </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Running on battery: this step can take a long time.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Running on battery</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Some ticked steps can take a long time. Connect the power cable so the battery does not run out in the middle.</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Start anyway</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Not now</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} file was in use and was skipped.</value>
   </data>

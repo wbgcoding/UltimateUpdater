@@ -1108,6 +1108,21 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="CleanupRetryingLocked" xml:space="preserve">
     <value>Se mai încearcă o dată fișierele care erau în uz…</value>
   </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Pe baterie: acest pas poate dura mult.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Pe baterie</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Unii pași bifați pot dura mult. Conectează cablul de alimentare ca bateria să nu se golească pe parcurs.</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Pornește oricum</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Nu acum</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} fișier era în uz și a fost omis.</value>
   </data>

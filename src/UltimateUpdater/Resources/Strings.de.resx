@@ -1108,6 +1108,21 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="CleanupRetryingLocked" xml:space="preserve">
     <value>Versuche Dateien, die in Benutzung waren, noch einmal…</value>
   </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Läuft auf Akku: Dieser Schritt kann lange dauern.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Läuft auf Akku</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Einige angehakte Schritte können lange dauern. Schließ das Netzkabel an, damit der Akku nicht mittendrin leer wird.</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Trotzdem starten</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Jetzt nicht</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} Datei war in Benutzung und wurde übersprungen.</value>
   </data>

@@ -317,6 +317,12 @@
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </Grid>
 
+                <!-- A long step is ticked while the PC runs on its battery alone. -->
+                <TextBlock x:Name="BatteryHintLine" Margin="0,4,12,0" Text="{Binding BatteryHintText, Mode=OneWay}"
+                           FontSize="11" TextWrapping="Wrap"
+                           Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                           Visibility="{Binding ShowsBatteryHint, Converter={StaticResource BoolToVisibility}}"/>
+
                 <!-- Only the component cleanup card gets the analysis block: a plain ContentControl whose
                      content is set by a trigger, so the other cards never build (or name) its elements. -->
                 <ContentControl Margin="0,6,12,0" Focusable="False">

@@ -1108,6 +1108,21 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupRetryingLocked" xml:space="preserve">
     <value>正在再试一次之前被占用的文件…</value>
   </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>正在使用电池：此步骤可能需要很长时间。</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>正在使用电池</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>勾选的部分步骤可能需要很长时间。请连接电源线，以免电池中途耗尽。</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>仍然开始</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>暂不</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} 个文件正在使用中，已跳过。</value>
   </data>

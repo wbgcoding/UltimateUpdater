@@ -1108,6 +1108,21 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRetryingLocked" xml:space="preserve">
     <value>使用中だったファイルをもう一度試しています…</value>
   </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>バッテリー駆動中：この手順には時間がかかることがあります。</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>バッテリー駆動中</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>チェックした手順の一部には時間がかかることがあります。途中でバッテリーが切れないよう、電源ケーブルを接続してください。</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>このまま開始</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>今はしない</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} 件のファイルが使用中のためスキップされました。</value>
   </data>

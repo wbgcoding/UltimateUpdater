@@ -1108,6 +1108,21 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="CleanupRetryingLocked" xml:space="preserve">
     <value>Nouvel essai sur les fichiers qui étaient utilisés…</value>
   </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Sur batterie : cette étape peut être longue.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Sur batterie</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Certaines étapes cochées peuvent être longues. Branche le câble d'alimentation pour que la batterie ne se vide pas en cours de route.</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Démarrer quand même</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Pas maintenant</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} fichier était en cours d'utilisation et a été ignoré.</value>
   </data>
