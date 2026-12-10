@@ -1117,6 +1117,21 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>チェックした手順の一部には時間がかかることがあります。途中でバッテリーが切れないよう、電源ケーブルを接続してください。</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>1分未満</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0}分</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>前回 {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>このPCでの過去の実行から見積もっています。初回は大まかな値を使います。</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>約{0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>このまま開始</value>
   </data>

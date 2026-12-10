@@ -1117,6 +1117,21 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>Unii pași bifați pot dura mult. Conectează cablul de alimentare ca bateria să nu se golească pe parcurs.</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>sub un minut</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>data trecută {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Estimat din rulările anterioare pe acest PC; prima rulare folosește valori aproximative.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Aproximativ {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>Pornește oricum</value>
   </data>

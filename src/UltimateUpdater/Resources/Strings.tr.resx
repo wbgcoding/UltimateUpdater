@@ -1117,6 +1117,21 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>İşaretli bazı adımlar uzun sürebilir. Pilin yarıda bitmemesi için güç kablosunu tak.</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>bir dakikadan az</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} dk</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>son seferde {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Bu bilgisayardaki önceki çalıştırmalardan tahmin edilir; ilk çalıştırmada yaklaşık değerler kullanılır.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Yaklaşık {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>Yine de başlat</value>
   </data>

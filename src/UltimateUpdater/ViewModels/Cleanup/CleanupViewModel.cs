@@ -107,6 +107,9 @@ public partial class CleanupViewModel : ObservableObject
         foreach (var entry in _cleanupHistory.Load())
             History.Add(new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry));
 
+        // A row measured while the catalogue loaded may already have built the estimator from an empty history.
+        _durationEstimator = null;
+
         // Runs only while a cleanup does (started/stopped by RunCleanupAsync); an idle dialog owns no timer.
         _entryProgressTimer = new System.Windows.Threading.DispatcherTimer(
             System.Windows.Threading.DispatcherPriority.Background, _dispatcher)
@@ -246,6 +249,7 @@ public partial class CleanupViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedCountText));
         OnPropertyChanged(nameof(SelectedOfFoundText));
         OnPropertyChanged(nameof(FileCountText));
+        OnPropertyChanged(nameof(EstimatedDurationText));
         OnPropertyChanged(nameof(TopAreas));
         OnPropertyChanged(nameof(FreeSpaceNowText));
         OnPropertyChanged(nameof(OtherDriveLines));

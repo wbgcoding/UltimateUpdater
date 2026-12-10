@@ -1117,6 +1117,21 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>Some ticked steps can take a long time. Connect the power cable so the battery does not run out in the middle.</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>under a minute</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>last time {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Estimated from earlier runs on this PC; the first run uses rough values.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>About {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>Start anyway</value>
   </data>

@@ -41,6 +41,7 @@ public partial class CleanupViewModel
                     FreedBytes = i.FreedBytes,
                     SkippedBytes = i.SkippedBytes,
                     ProtectedBytes = i.ProtectedBytes,
+                    DurationMs = i.RunState == CleanupTargetState.Done && i.RunDuration is { } took ? (long)took.TotalMilliseconds : null,
                     RepairResult = i.RepairResult,
                     NotDone = i.RunState != CleanupTargetState.Done,
                     NoteKey = i.SkipReason?.Key,
@@ -114,6 +115,7 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(HasFreedAnything));
         OnPropertyChanged(nameof(HasNotFreedAnything));
         OnPropertyChanged(nameof(HistorySlices));
+        InvalidateDurations();
     }
 
     /// <summary>One row's delete button; the file is rewritten right away, so a crash right after does not resurrect it.</summary>

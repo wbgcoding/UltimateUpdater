@@ -25,6 +25,10 @@ public sealed class CleanupHistoryArea
     /// <summary>The refused share of <see cref="SkippedBytes"/>; zero in entries written before it existed.</summary>
     public long ProtectedBytes { get; set; }
 
+    /// <summary>How long the area took from its start to its end, in milliseconds; null for an area that was not
+    /// done and for entries written before this existed. The basis of <see cref="CleanupDurationEstimator"/>.</summary>
+    public long? DurationMs { get; set; }
+
     /// <summary>How a system file or image check ended; null for every other area and for runs where the
     /// tool gave no verdict (and for files written before this existed).</summary>
     public RepairResult? RepairResult { get; set; }

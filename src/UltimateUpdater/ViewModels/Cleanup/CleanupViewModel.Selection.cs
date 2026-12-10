@@ -247,6 +247,7 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(FreeSpaceNowText));
         OnPropertyChanged(nameof(EmptyCountText));
         OnPropertyChanged(nameof(HasEmpty));
+        RaiseDurations();
         UpdateSelectionModified();
     }
 

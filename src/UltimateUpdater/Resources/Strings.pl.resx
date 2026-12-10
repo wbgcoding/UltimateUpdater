@@ -1117,6 +1117,21 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>Niektóre zaznaczone kroki mogą trwać długo. Podłącz kabel zasilający, aby bateria nie rozładowała się w połowie.</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>poniżej minuty</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>poprzednio {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Oszacowano na podstawie wcześniejszych uruchomień na tym komputerze; przy pierwszym uruchomieniu użyto wartości przybliżonych.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Około {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>Uruchom mimo to</value>
   </data>

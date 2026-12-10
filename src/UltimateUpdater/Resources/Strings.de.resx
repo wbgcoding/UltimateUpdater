@@ -1117,6 +1117,21 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>Einige angehakte Schritte können lange dauern. Schließ das Netzkabel an, damit der Akku nicht mittendrin leer wird.</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>unter einer Minute</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>zuletzt {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Geschätzt aus früheren Läufen auf diesem PC; beim ersten Lauf grobe Werte.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Etwa {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>Trotzdem starten</value>
   </data>

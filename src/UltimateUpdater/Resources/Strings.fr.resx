@@ -1117,6 +1117,21 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>Certaines étapes cochées peuvent être longues. Branche le câble d'alimentation pour que la batterie ne se vide pas en cours de route.</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>moins d'une minute</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>dernière fois {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Estimé d'après les exécutions précédentes sur ce PC ; la première exécution utilise des valeurs approximatives.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Environ {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>Démarrer quand même</value>
   </data>

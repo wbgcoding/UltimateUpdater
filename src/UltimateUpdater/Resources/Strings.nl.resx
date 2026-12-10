@@ -1117,6 +1117,21 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>Sommige aangevinkte stappen kunnen lang duren. Sluit de stroomkabel aan zodat de accu niet halverwege leeg raakt.</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>minder dan een minuut</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>vorige keer {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Geschat op basis van eerdere runs op deze pc; de eerste run gebruikt ruwe waarden.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Ongeveer {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>Toch starten</value>
   </data>

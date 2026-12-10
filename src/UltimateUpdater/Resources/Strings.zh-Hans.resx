@@ -1117,6 +1117,21 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>勾选的部分步骤可能需要很长时间。请连接电源线，以免电池中途耗尽。</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>不到一分钟</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>上次 {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>根据此电脑上之前的运行情况估算；首次运行使用粗略值。</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>约 {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>仍然开始</value>
   </data>

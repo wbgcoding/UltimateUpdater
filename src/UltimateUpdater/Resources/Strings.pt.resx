@@ -1117,6 +1117,21 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>Algumas etapas marcadas podem demorar muito. Conecte o cabo de alimentação para que a bateria não acabe no meio.</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>menos de um minuto</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>da última vez {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Estimado com base em execuções anteriores neste PC; a primeira execução usa valores aproximados.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Cerca de {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>Iniciar mesmo assim</value>
   </data>

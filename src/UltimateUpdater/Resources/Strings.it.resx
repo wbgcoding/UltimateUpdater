@@ -1117,6 +1117,21 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="CleanupBatteryBody" xml:space="preserve">
     <value>Alcuni passaggi selezionati possono richiedere molto tempo. Collega il cavo di alimentazione per evitare che la batteria si scarichi a metà.</value>
   </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>meno di un minuto</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>ultima volta {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Stimato dalle esecuzioni precedenti su questo PC; la prima volta usa valori approssimativi.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Circa {0}</value>
+  </data>
   <data name="CleanupBatteryContinue" xml:space="preserve">
     <value>Avvia comunque</value>
   </data>

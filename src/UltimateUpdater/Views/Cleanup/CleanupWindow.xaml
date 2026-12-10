@@ -164,6 +164,12 @@
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 <TextBlock Text="{Binding FileCountText}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                <!-- What the ticked areas would take, from this PC's earlier runs; only while choosing. -->
+                <TextBlock x:Name="EstimatedDurationLine" Text="{Binding EstimatedDurationText, Mode=OneWay}"
+                           FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"
+                           ToolTip="{Binding Loc[CleanupEstimatedDurationTooltip], Mode=OneWay}"
+                           Visibility="{Binding ShowsEstimatedDuration, Converter={StaticResource BoolToVisibility}}"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
                 <!-- A small bar list of the top three areas, each bar scaled against the biggest of the
                      three so a modest selection still reads. -->
