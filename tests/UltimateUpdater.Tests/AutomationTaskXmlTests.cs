@@ -58,6 +58,15 @@ public class AutomationTaskXmlTests
     }
 
     [Fact]
+    public void A_logon_trigger_names_the_current_user_so_it_is_neither_any_user_nor_refused_to_a_standard_user()
+    {
+        var trigger = Trigger(Parse(Request(new AutomationSchedule { Kind = ScheduleKind.AtLogon, LogonDelayMinutes = 10 })));
+
+        Assert.Equal(Sid, trigger.Element(Ns + "UserId")!.Value);
+        Assert.Equal(["Enabled", "UserId", "Delay"], trigger.Elements().Select(e => e.Name.LocalName));
+    }
+
+    [Fact]
     public void An_off_schedule_has_no_trigger()
     {
         Assert.Empty(Parse(Request(new AutomationSchedule { Kind = ScheduleKind.Off })).Element(Ns + "Triggers")!.Elements());

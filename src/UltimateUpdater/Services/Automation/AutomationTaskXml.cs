@@ -98,7 +98,7 @@ internal static partial class AutomationTaskXml
             builder.Append("    <Version>").Append(Escape(version)).Append("</Version>\n");
         builder.Append("  </RegistrationInfo>\n");
         builder.Append("  <Triggers>\n");
-        AppendTrigger(builder, request.Schedule, start);
+        AppendTrigger(builder, request.Schedule, start, request.Sid);
         builder.Append("  </Triggers>\n");
         builder.Append("  <Principals>\n");
         builder.Append("    <Principal id=\"Author\">\n");
@@ -136,7 +136,7 @@ internal static partial class AutomationTaskXml
         return builder.ToString();
     }
 
-    private static void AppendTrigger(StringBuilder builder, AutomationSchedule schedule, DateTime start)
+    private static void AppendTrigger(StringBuilder builder, AutomationSchedule schedule, DateTime start, string sid)
     {
         var time = ParseTime(schedule.TimeOfDay);
         switch (schedule.Kind)
@@ -176,6 +176,9 @@ internal static partial class AutomationTaskXml
             case ScheduleKind.AtLogon:
                 builder.Append("    <LogonTrigger>\n");
                 builder.Append("      <Enabled>true</Enabled>\n");
+                // Without a user the trigger means "any user": a standard user cannot register it, and an elevated registration
+                // would fire this account's job at every account's sign-in.
+                builder.Append("      <UserId>").Append(Escape(sid)).Append("</UserId>\n");
                 builder.Append("      <Delay>PT").Append(Math.Clamp(schedule.LogonDelayMinutes, 0, 240).ToString(CultureInfo.InvariantCulture)).Append("M</Delay>\n");
                 builder.Append("    </LogonTrigger>\n");
                 break;
