@@ -123,7 +123,7 @@ internal static partial class AutomationTaskXml
         builder.Append("    <Hidden>false</Hidden>\n");
         builder.Append("    <RunOnlyIfIdle>false</RunOnlyIfIdle>\n");
         builder.Append("    <WakeToRun>false</WakeToRun>\n");
-        builder.Append("    <ExecutionTimeLimit>PT4H</ExecutionTimeLimit>\n");
+        builder.Append("    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>\n");
         builder.Append("    <Priority>7</Priority>\n");
         builder.Append("  </Settings>\n");
         builder.Append("  <Actions Context=\"Author\">\n");

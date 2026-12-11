@@ -85,7 +85,8 @@ public class AutomationTaskXmlTests
         Assert.Equal("7", settings.Element(Ns + "Priority")!.Value);
         Assert.Equal("true", settings.Element(Ns + "StartWhenAvailable")!.Value);
         Assert.Equal("IgnoreNew", settings.Element(Ns + "MultipleInstancesPolicy")!.Value);
-        Assert.Equal("PT4H", settings.Element(Ns + "ExecutionTimeLimit")!.Value);
+        // No limit: the run waits up to the logon delay plus 4 h for its conditions, then installs; a limit would kill it mid-install.
+        Assert.Equal("PT0S", settings.Element(Ns + "ExecutionTimeLimit")!.Value);
         Assert.Equal("false", settings.Element(Ns + "Hidden")!.Value);
         Assert.Equal("false", settings.Element(Ns + "IdleSettings")!.Element(Ns + "StopOnIdleEnd")!.Value);
         Assert.Equal(Sid, principal.Element(Ns + "UserId")!.Value);
