@@ -145,6 +145,52 @@ public static partial class CleanupSafety
         return true;
     }
 
+    /// <summary>
+    /// <see cref="IsOwnPath"/>, except for the app's own data rows. A portable copy keeps its logs, dumps, icon cache and
+    /// backups under <c>data</c> beside the exe, inside the program's own folder, so the plain own-path rule would refuse
+    /// every one of those rows. Exactly the folders of <see cref="OwnDataRoots.CleanableFolders"/> (and what lies below
+    /// them) and a crash dump directly in the logs folder are let through, and only while no protected path (the
+    /// extraction folder, the program's folder itself) lies at or below that folder. The program's folder, the data
+    /// folder, today's logs and the settings stay refused.
+    /// </summary>
+    internal static bool IsOwnPathOutsideOwnData(string path)
+    {
+        if (!IsOwnPath(path))
+            return false;
+
+        if (CurrentOwnDataRoots is not { } roots)
+            return true;
+
+        string full;
+        try
+        {
+            full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return true;
+        }
+
+        foreach (var folder in roots.CleanableFolders)
+        {
+            if (SamePath(full, folder) || IsBelow(full, folder))
+                return HoldsProtectedPath(folder);
+        }
+
+        if (Path.GetDirectoryName(full) is { } parent
+            && SamePath(parent, roots.LogsFolder)
+            && IsCrashDumpName(Path.GetFileName(full)))
+        {
+            return HoldsProtectedPath(roots.LogsFolder) || CurrentOwnPaths.Any(own => SamePath(own, full));
+        }
+
+        return true;
+    }
+
+    /// <summary>True when a protected path is this folder or lies below it (emptying the folder would take it along).</summary>
+    private static bool HoldsProtectedPath(string folder) =>
+        CurrentOwnPaths.Any(own => SamePath(own, folder) || IsBelow(own, folder));
+
     private static bool IsCrashDumpName(string name) =>
         name.StartsWith(CrashDumpWriter.Prefix, StringComparison.OrdinalIgnoreCase)
         && name.EndsWith(CrashDumpWriter.Extension, StringComparison.OrdinalIgnoreCase);

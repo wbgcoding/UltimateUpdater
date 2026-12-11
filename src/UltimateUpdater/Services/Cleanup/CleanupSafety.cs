@@ -317,8 +317,8 @@ public static partial class CleanupSafety
             return false;
         }
 
-        // Never empty a directory that is ours (or another running app's extraction root).
-        if (IsOwnPath(full))
+        // Never empty a directory that is ours (or another running app's extraction root); only the app's own data rows inside a portable copy are let through.
+        if (IsOwnPathOutsideOwnData(full))
         {
             reason = "inside the program's own folder or its single-file extraction folder";
             return false;
@@ -438,7 +438,7 @@ public static partial class CleanupSafety
                 return false;
             }
 
-            if (IsOwnPath(full))
+            if (IsOwnPathOutsideOwnData(full))
             {
                 reason = "inside the program's own folder or its single-file extraction folder";
                 return false;
@@ -861,7 +861,7 @@ public static partial class CleanupSafety
     {
         // A file belonging to a running program's extraction root, or to this app's own data, deleting
         // one of those is how a temp cleanup crashes the very app doing the cleaning.
-        if (IsOwnPath(filePath))
+        if (IsOwnPathOutsideOwnData(filePath))
             return false;
 
         if (!IsOwnDataFileAllowed(filePath))
