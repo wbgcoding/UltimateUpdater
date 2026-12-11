@@ -147,6 +147,13 @@ public partial class SettingsViewModel : ObservableObject
         }
     }
 
+    /// <summary>True while the service is being removed (the Windows prompt is open): the switch waits, so a second click cannot leave the setting on with the service gone.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ServiceSwitchEnabled))]
+    private bool _serviceChangeBusy;
+
+    public bool ServiceSwitchEnabled => !ServiceChangeBusy;
+
     /// <summary>The service switch is offered: background tasks are on and this is a per-machine install.</summary>
     public bool ShowServiceRow => BackgroundTasks && (_links?.ServiceOffered?.Invoke() ?? false);
 
@@ -298,6 +305,22 @@ public partial class SettingsViewModel : ObservableObject
         if (_loadingAutomation)
             return;
 
+        if (ServiceChangeBusy)
+        {
+            // A removal waits for its prompt: a toggle meanwhile is taken back (the switch is disabled, this covers keyboard and automation).
+            _loadingAutomation = true;
+            try
+            {
+                UseService = !value;
+            }
+            finally
+            {
+                _loadingAutomation = false;
+            }
+
+            return;
+        }
+
         // Asked before the setting changes: turning it off makes the route fall back, and then nothing is left to remove.
         var removeNow = !value && (_links?.ServiceRouteActive?.Invoke() ?? false) && _links.RemoveService is not null;
         Apply(s => s.Automation.UseService = value);
@@ -308,6 +331,7 @@ public partial class SettingsViewModel : ObservableObject
     private async Task RemoveServiceAsync()
     {
         var removed = false;
+        ServiceChangeBusy = true;
         try
         {
             removed = await _links!.RemoveService!();
@@ -315,6 +339,10 @@ public partial class SettingsViewModel : ObservableObject
         catch (Exception ex)
         {
             _logging.Error("Removing the background service from the settings failed", ex);
+        }
+        finally
+        {
+            ServiceChangeBusy = false;
         }
 
         // Declined or failed: the service is still there, so the switch says so. The setup told the user why.

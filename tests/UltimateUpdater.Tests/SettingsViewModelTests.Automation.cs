@@ -47,6 +47,38 @@ public partial class SettingsViewModelTests
     }
 
     [Fact]
+    public async Task The_service_switch_waits_while_its_removal_runs_and_ignores_a_toggle_meanwhile()
+    {
+        var (viewModel, settings) = CreateWithSettings();
+        var prompt = new TaskCompletionSource<bool>();
+        viewModel.AttachAutomation(new SettingsAutomationLinks
+        {
+            ServiceRouteActive = () => true,
+            RemoveService = () => prompt.Task,
+        });
+        Assert.True(viewModel.UseService);
+        Assert.True(viewModel.ServiceSwitchEnabled);
+
+        viewModel.UseService = false;
+
+        Assert.False(viewModel.ServiceSwitchEnabled);
+        Assert.False(settings.Current.Automation.UseService);
+
+        // Switched back on while the prompt is open: taken back, the setting stays off.
+        viewModel.UseService = true;
+
+        Assert.False(viewModel.UseService);
+        Assert.False(settings.Current.Automation.UseService);
+
+        prompt.SetResult(true);
+        await Task.Yield();
+
+        Assert.True(viewModel.ServiceSwitchEnabled);
+        Assert.False(viewModel.UseService);
+        Assert.False(settings.Current.Automation.UseService);
+    }
+
+    [Fact]
     public void Ten_cleanup_plans_disable_adding_more()
     {
         var (viewModel, settings) = CreateWithSettings();

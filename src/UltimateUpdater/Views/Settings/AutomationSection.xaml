@@ -69,7 +69,7 @@
                             </WrapPanel>
                         </StackPanel>
                         <ui:ToggleSwitch x:Name="UseServiceToggle" Grid.Column="2" VerticalAlignment="Center"
-                                         IsChecked="{Binding UseService}"
+                                         IsChecked="{Binding UseService}" IsEnabled="{Binding ServiceSwitchEnabled}"
                                          AutomationProperties.Name="{Binding Loc[AutomationServiceTitle]}"/>
                     </Grid>
                     <Grid Margin="34,6,0,0" Visibility="{Binding ServiceConfigPending, Converter={StaticResource BoolToVisibility}}">
