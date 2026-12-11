@@ -54,6 +54,7 @@ public class CleanupPrescanTests
         {
             Clock = clock ?? (() => DateTime.Now),
         };
+        viewModel.ReadHibernation = () => new HibernationState(false, 0);
         WpfHarness.WaitForCleanupCatalog(viewModel);
         return new Rig(viewModel, service, host, () => Volatile.Read(ref requests));
     }
@@ -148,7 +149,11 @@ public class CleanupPrescanTests
 
         await rig.ViewModel.StartOpenScanAsync();
 
-        Assert.Equal(rig.ViewModel.Items.Count, rig.Service.Scanned.Distinct().Count());
+        // The hibernation info row is read by the view model itself, never handed to the scan service.
+        var measuredByService = rig.ViewModel.Items
+            .Where(i => i.Target.Kind != CleanupKind.HibernationInfo)
+            .Select(i => i.Target.Id);
+        Assert.Equal(measuredByService.Order(), rig.Service.Scanned.Distinct().Order());
         Assert.Null(rig.ViewModel.PrescanFinishedAt);
     }
 

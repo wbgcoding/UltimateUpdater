@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
 
@@ -79,9 +80,10 @@ public class CleanupPrescanRenderTests
                 elevated: new ElevatedHost(logging))
             {
                 Clock = () => new DateTime(2026, 3, 4, 14, 5, 0),
+                ReadHibernation = () => new HibernationState(false, 0),
             };
             WpfHarness.WaitForCleanupCatalog(viewModel);
-            viewModel.PrescanAsync().GetAwaiter().GetResult();
+            WpfHarness.WaitPumping(viewModel.PrescanAsync());
 
             var window = new CleanupWindow(viewModel);
             var label = window.FindName("MeasuredAtLabel") as TextBlock;
@@ -96,7 +98,7 @@ public class CleanupPrescanRenderTests
                 new DateTime(2026, 3, 4, 14, 5, 0).ToString("t", System.Globalization.CultureInfo.CurrentUICulture),
                 label.Text);
 
-            viewModel.RescanCommand.ExecuteAsync(null).GetAwaiter().GetResult();
+            WpfHarness.WaitPumping(viewModel.RescanCommand.ExecuteAsync(null));
 
             Assert.Equal(Visibility.Collapsed, label.Visibility);
         });
