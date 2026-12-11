@@ -22,6 +22,9 @@ public sealed partial class CustomCleanupExecutor
     private const uint OpenExisting = 3;
     private const uint OpenReparsePoint = 0x00200000;
 
+    /// <summary>Test seam: wraps the stream a copy or archive is written to, so a failing disk can be simulated.</summary>
+    internal static readonly AsyncLocal<Func<Stream, Stream>?> OutputWrapperForTest = new();
+
     /// <summary>Writes and publishes the copy. The caller keeps the returned output open until the source delete is
     /// settled and takes the published copy back through it when the source stays.</summary>
     private static PendingOutput WriteAndPublishFile(CustomCleanupTask task, ListedFile file, PinnedFile source,
@@ -37,8 +40,17 @@ public sealed partial class CustomCleanupExecutor
         {
             if (zip)
             {
-                using var archive = new ZipArchive(output.Stream, ZipArchiveMode.Create, leaveOpen: true);
-                WriteEntry(archive, file.Name, task.CompressionLevel, source, ct);
+                var archive = new ZipArchive(output.Stream, ZipArchiveMode.Create, leaveOpen: true);
+                try
+                {
+                    WriteEntry(archive, file.Name, task.CompressionLevel, source, ct);
+                }
+                catch
+                {
+                    DisposeQuietly(archive);
+                    throw;
+                }
+                archive.Dispose();
             }
             else
             {
@@ -95,16 +107,20 @@ public sealed partial class CustomCleanupExecutor
                         tally.ReportArchiveEntry(file.Name, next);
                     }
                 }
-                finally
+                catch
                 {
-                    archive.Dispose();
+                    DisposeQuietly(archive);
+                    throw;
                 }
+                archive.Dispose();
 
                 if (included.Count > 0)
                     output.Publish(ct);
             }
             catch (Exception ex) when (IsFileFailure(ex))
             {
+                // A Stop that shows up as a failure of closing the archive is still a Stop.
+                ct.ThrowIfCancellationRequested();
                 // A failed entry can leave a partly written ZIP. Keep every source if publication fails.
                 foreach (var source in included)
                     tally.Skip(source.Length);
@@ -158,8 +174,27 @@ public sealed partial class CustomCleanupExecutor
     private static void WriteEntry(ZipArchive archive, string entryName, CompressionLevel level, PinnedFile source, CancellationToken ct)
     {
         // Windows preserves trailing spaces and dots in some extended paths. Keep the listed relative name.
-        using var stream = archive.CreateEntry(entryName, level).Open();
-        source.CopyTo(stream, ct);
+        var stream = archive.CreateEntry(entryName, level).Open();
+        try
+        {
+            source.CopyTo(stream, ct);
+        }
+        catch
+        {
+            DisposeQuietly(stream);
+            throw;
+        }
+        stream.Dispose();
+    }
+
+    /// <summary>
+    /// Closes a half-written archive or entry while an exception is already on its way out. Closing writes the rest
+    /// of the ZIP and can fail too (disk full); that must not replace the reason we are leaving, a Stop above all.
+    /// </summary>
+    private static void DisposeQuietly(IDisposable writer)
+    {
+        try { writer.Dispose(); }
+        catch (Exception ex) when (IsFileFailure(ex)) { }
     }
 
     private static void RenameToFreeName(SafeFileHandle source, string destination, string name, bool zip, CancellationToken ct)
@@ -332,7 +367,8 @@ public sealed partial class CustomCleanupExecutor
     {
         private bool _published;
         private bool _taken;
-        public FileStream Stream => stream;
+        private readonly Stream _writer = OutputWrapperForTest.Value?.Invoke(stream) ?? stream;
+        public Stream Stream => _writer;
 
         public static PendingOutput Create(MoveTarget destination, string name, bool zip, CancellationToken ct)
         {
@@ -412,7 +448,8 @@ public sealed partial class CustomCleanupExecutor
             }
             finally
             {
-                stream.Dispose();
+                try { stream.Dispose(); }
+                catch (Exception ex) when (IsFileFailure(ex)) { }
             }
         }
     }
