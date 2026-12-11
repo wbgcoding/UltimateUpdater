@@ -3954,7 +3954,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>更新履歴を消去しますか?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>すべてのエントリを削除します。アンインストールの取り消しにまだ必要なエントリは残ります。</value>
+    <value>エントリを削除します。ただし、アンインストールの取り消しにまだ必要なものと、各プログラムの最新のインストール(以前のバージョンに戻す提案のため)は残ります。</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>winget で {0} をもう一度インストールしますか？新しくダウンロードされます。</value>
@@ -5188,5 +5188,17 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>自動クリーンアップの対象外</value>
+  </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>このタイマーを削除</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>タイマーの上限に達したため、このタイマーは保存されませんでした。先に不要なタイマーを削除してください。</value>
+  </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>新しいバージョンがありますが、ARM64 用のこのポータブル版は自分で更新できません。リリースページからセットアップを入手してください。</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>新しいバージョンがあります。セットアップを入手してください</value>
   </data>
 </root>

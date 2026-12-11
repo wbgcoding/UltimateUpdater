@@ -125,6 +125,10 @@ public partial class SettingsViewModel : ObservableObject
 
     public bool HasNoCustomTasks => CustomTaskTimers.Count == 0;
 
+    /// <summary>A timer could not be kept because the settings already hold the most they allow.</summary>
+    [ObservableProperty]
+    private bool customTaskTimerCapReached;
+
     public bool HasNoStartupPins => StartupPins.Count == 0;
 
     public bool HasNoListedPrograms => ListedPrograms.Count == 0;
@@ -142,6 +146,13 @@ public partial class SettingsViewModel : ObservableObject
                 : string.Format(Loc["AutoUpdateSourcesCount"], chosen);
         }
     }
+
+    /// <summary>True while the service is being removed (the Windows prompt is open): the switch waits, so a second click cannot leave the setting on with the service gone.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ServiceSwitchEnabled))]
+    private bool _serviceChangeBusy;
+
+    public bool ServiceSwitchEnabled => !ServiceChangeBusy;
 
     /// <summary>The service switch is offered: background tasks are on and this is a per-machine install.</summary>
     public bool ShowServiceRow => BackgroundTasks && (_links?.ServiceOffered?.Invoke() ?? false);
@@ -294,6 +305,22 @@ public partial class SettingsViewModel : ObservableObject
         if (_loadingAutomation)
             return;
 
+        if (ServiceChangeBusy)
+        {
+            // A removal waits for its prompt: a toggle meanwhile is taken back (the switch is disabled, this covers keyboard and automation).
+            _loadingAutomation = true;
+            try
+            {
+                UseService = !value;
+            }
+            finally
+            {
+                _loadingAutomation = false;
+            }
+
+            return;
+        }
+
         // Asked before the setting changes: turning it off makes the route fall back, and then nothing is left to remove.
         var removeNow = !value && (_links?.ServiceRouteActive?.Invoke() ?? false) && _links.RemoveService is not null;
         Apply(s => s.Automation.UseService = value);
@@ -304,6 +331,7 @@ public partial class SettingsViewModel : ObservableObject
     private async Task RemoveServiceAsync()
     {
         var removed = false;
+        ServiceChangeBusy = true;
         try
         {
             removed = await _links!.RemoveService!();
@@ -311,6 +339,10 @@ public partial class SettingsViewModel : ObservableObject
         catch (Exception ex)
         {
             _logging.Error("Removing the background service from the settings failed", ex);
+        }
+        finally
+        {
+            ServiceChangeBusy = false;
         }
 
         // Declined or failed: the service is still there, so the switch says so. The setup told the user why.
@@ -549,6 +581,7 @@ public partial class SettingsViewModel : ObservableObject
     private void RebuildTimers()
     {
         CustomTaskTimers.Clear();
+        CustomTaskTimerCapReached = false;
         var stored = _settings.Current.Automation.CustomTaskTimers;
         IReadOnlyList<CustomCleanupTask> tasks;
         try
@@ -591,14 +624,24 @@ public partial class SettingsViewModel : ObservableObject
             return;
 
         var stored = _settings.Current.Automation.CustomTaskTimers;
-        if (!stored.Contains(timer) && stored.Count < AutomationSettingsNormalizer.MaxCustomTaskTimers)
-            stored.Add(timer);
+        if (stored.Contains(timer))
+            return;
+
+        // The limit holds in the settings too; a timer past it is not kept, so the page says so instead of looking saved.
+        if (stored.Count >= AutomationSettingsNormalizer.MaxCustomTaskTimers)
+        {
+            CustomTaskTimerCapReached = true;
+            return;
+        }
+
+        Apply(s => s.Automation.CustomTaskTimers.Add(timer));
     }
 
     private void RemoveTimer(CustomTaskTimerViewModel viewModel)
     {
         Apply(s => s.Automation.CustomTaskTimers.Remove(viewModel.Timer));
         CustomTaskTimers.Remove(viewModel);
+        CustomTaskTimerCapReached = false;
         OnPropertyChanged(nameof(HasNoCustomTasks));
     }
 

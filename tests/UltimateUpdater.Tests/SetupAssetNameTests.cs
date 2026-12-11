@@ -20,7 +20,7 @@ public sealed class SetupAssetNameTests
 
     private static SelfUpdateService Service(bool installed) =>
         new(new HttpClient(), new LoggingService(), new SelfUpdateOutcomeTests.ScriptedChannel(),
-            publicKeyPem: null, isInstalled: () => installed);
+            publicKeyPem: null, isInstalled: () => installed, architecture: Architecture.X64);
 
     private static ReleaseInfo Release(params string[] assetNames)
     {

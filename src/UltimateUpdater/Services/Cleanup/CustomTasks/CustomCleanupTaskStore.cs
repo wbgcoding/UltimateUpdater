@@ -37,6 +37,13 @@ public sealed class CustomCleanupTaskStore
             return _settings.Current.CustomCleanupTasks.Find(task => task.Id == id)?.Copy();
     }
 
+    /// <summary>True while a task with this id (as a timer stores it) exists.</summary>
+    public bool Exists(string taskId)
+    {
+        lock (_settings.CustomCleanupTasksLock)
+            return _settings.Current.CustomCleanupTasks.Any(task => string.Equals(task.Id.ToString(), taskId, StringComparison.OrdinalIgnoreCase));
+    }
+
     /// <summary>
     /// Saves a task by id and assigns an id to a new task. Returns a resource key on path refusal, or null
     /// when the change is accepted. A write failure is logged and the change stays available this session.

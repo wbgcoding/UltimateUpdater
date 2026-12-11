@@ -26,6 +26,30 @@ public partial class MainViewModelTests
     }
 
     [Fact]
+    public void Switching_the_filtered_source_off_in_settings_clears_the_filter_and_unticks_its_rows()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var viewModel = CreateTwoSourceTable(out _);
+            viewModel.FilterBySourceCommand.Execute("winget");
+            foreach (var row in viewModel.Updates.Where(r => r.Item.SourceId == "winget"))
+                row.IsSelected = true;
+            Assert.Equal("winget", viewModel.SourceFilter);
+
+            var settings = viewModel.CreateSettingsViewModel();
+            settings.SourceToggles.Single(t => t.Id == "winget").IsEnabled = false;
+
+            typeof(MainViewModel).GetMethod("OnSettingsClosed", BindingFlags.NonPublic | BindingFlags.Instance)!
+                .Invoke(viewModel, null);
+
+            Assert.Null(viewModel.SourceFilter);
+            Assert.False(viewModel.HasSourceFilter);
+            Assert.DoesNotContain(viewModel.Updates, r => r.Item.SourceId == "winget" && r.IsSelected);
+            Assert.Equal(["npm"], VisibleSourceIds(viewModel));
+        });
+    }
+
+    [Fact]
     public void A_pill_chip_counts_only_the_rows_of_its_source_that_still_offer_an_update()
     {
         WpfHarness.OnUiThread(() =>

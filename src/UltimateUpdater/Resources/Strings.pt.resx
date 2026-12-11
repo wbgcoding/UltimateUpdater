@@ -3954,7 +3954,7 @@ Continuar com direitos de administrador?</value>
     <value>Limpar o histórico de atualizações?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Remove todas as entradas. As que ainda são necessárias para desfazer uma desinstalação são mantidas.</value>
+    <value>Remove as entradas, exceto as que ainda são necessárias para desfazer uma desinstalação e a última instalação de cada programa, que mantém a oferta de voltar à versão anterior.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Instalar {0} novamente com o winget? Ele é baixado de novo.</value>
@@ -5188,5 +5188,17 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Não faz parte das limpezas automáticas</value>
+  </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Remover este temporizador</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>O limite de temporizadores foi atingido, por isso este não foi guardado. Remova primeiro um temporizador de que já não precisa.</value>
+  </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Há uma nova versão, mas esta cópia portátil para ARM64 não consegue atualizar-se sozinha. Obtenha o instalador na página de versões.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Nova versão disponível, obtenha o instalador</value>
   </data>
 </root>

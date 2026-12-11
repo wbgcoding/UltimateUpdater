@@ -3954,7 +3954,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Update-Verlauf leeren?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Entfernt alle Einträge. Einträge, die noch zum Rückgängigmachen einer Deinstallation gebraucht werden, bleiben.</value>
+    <value>Entfernt die Einträge, außer denen, die noch zum Rückgängigmachen einer Deinstallation gebraucht werden, und der letzten Installation jedes Programms, damit das Angebot zum Downgrade bleibt.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} erneut mit winget installieren? Es wird frisch heruntergeladen.</value>
@@ -5188,5 +5188,17 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Nicht Teil automatischer Bereinigungen</value>
+  </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Diesen Timer entfernen</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Das Limit an Timern ist erreicht, deshalb wurde dieser nicht gespeichert. Entferne zuerst einen Timer, den du nicht mehr brauchst.</value>
+  </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Eine neue Version ist verfügbar, aber diese portable Kopie für ARM64 kann sich nicht selbst aktualisieren. Hol dir das Setup von der Release-Seite.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Neue Version verfügbar, hol dir das Setup</value>
   </data>
 </root>

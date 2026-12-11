@@ -2,7 +2,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using UltimateUpdater.Services.Help;
 using UltimateUpdater.ViewModels.Settings;
+using UltimateUpdater.Views.Behaviors;
 using Wpf.Ui.Controls;
 
 namespace UltimateUpdater.Views.Settings;
@@ -33,6 +35,7 @@ public partial class SettingsWindow : FluentWindow
         DialogSizing.FitToWorkArea(this);
         DialogKeyboard.CloseOnEscape(this, HandleSearchEscape);
         InitializeSearch();
+        TitleBarHelp.BindF1(this, HelpTopic.Settings);
 
         // clicking away from a dialog that only shows things closes it
         DismissOnDeactivate.Attach(this);

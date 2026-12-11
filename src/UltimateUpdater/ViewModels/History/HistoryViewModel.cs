@@ -142,8 +142,8 @@ public sealed partial class HistoryRowViewModel(
     /// <summary>A failed install can be queued again from here while the main table still offers that very update (same package, same target version); the main view model answers that through <c>findRow</c>.</summary>
     public bool CanTryAgain => onTryAgain is not null && Failed && findRow?.Invoke(entry) is not null;
 
-    /// <summary>The entry a "clear history" keeps: it is still needed to undo something.</summary>
-    internal bool IsNeededForUndo => HistoryService.IsNeededForUndo(entry, DateTime.Now);
+    /// <summary>The entry behind the row; "Clear history" decides over the entries, not the rows.</summary>
+    internal HistoryEntry Entry => entry;
 
     public string TryAgainHeader => LocalizationService.Instance["TryAgain"];
 

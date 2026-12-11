@@ -8,17 +8,28 @@ public partial class HistoryViewModel
     /// <summary>Null for a view model built over a plain entry list (tests); then there is nothing to clear on disk.</summary>
     private readonly HistoryService? _history;
 
-    /// <summary>The "Clear history" button is enabled while at least one listed entry would go (see <see cref="HistoryService.IsNeededForUndo"/>).</summary>
-    public bool CanClearUpdates => _history is not null && Entries.Any(row => !row.IsNeededForUndo);
+    /// <summary>The rows a "Clear history" would drop (see <see cref="HistoryService.EntriesKeptOnClear"/>).</summary>
+    private List<HistoryRowViewModel> RowsRemovedByClear()
+    {
+        var kept = HistoryService.EntriesKeptOnClear(Entries.Select(row => row.Entry).ToList(), DateTime.Now);
+        return Entries.Where(row => !kept.Contains(row.Entry)).ToList();
+    }
+
+    /// <summary>The "Clear history" button is enabled while at least one listed entry would go.</summary>
+    public bool CanClearUpdates => _history is not null && RowsRemovedByClear().Count > 0;
 
     /// <summary>The confirmation lives in HistoryWindow's code-behind (the window owns the dialog, the view model the action). The file is rewritten first; the list changes only when that worked.</summary>
     [RelayCommand(CanExecute = nameof(CanClearUpdates))]
     private void ClearUpdates()
     {
-        if (_history is null || !_history.ClearUpdates())
+        if (_history is null)
             return;
 
-        var removed = Entries.Where(row => !row.IsNeededForUndo).ToList();
+        // Decided before the file changes: the rows the clear drops are the ones the same rule drops on disk.
+        var removed = RowsRemovedByClear();
+        if (!_history.ClearUpdates())
+            return;
+
         foreach (var row in removed)
             Entries.Remove(row);
 

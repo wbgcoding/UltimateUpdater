@@ -3954,7 +3954,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Cancellare la cronologia degli aggiornamenti?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Rimuove tutte le voci. Quelle ancora necessarie per annullare una disinstallazione vengono mantenute.</value>
+    <value>Rimuove le voci, tranne quelle ancora necessarie per annullare una disinstallazione e l'ultima installazione di ogni programma, che mantiene l'offerta di tornare alla versione precedente.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Installare di nuovo {0} con winget? Viene scaricato da zero.</value>
@@ -5188,5 +5188,17 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Non incluso nelle pulizie automatiche</value>
+  </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Rimuovi questo timer</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Il limite dei timer è stato raggiunto, quindi questo non è stato salvato. Rimuovi prima un timer che non ti serve più.</value>
+  </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>È disponibile una nuova versione, ma questa copia portatile per ARM64 non può aggiornarsi da sola. Scarica il programma di installazione dalla pagina delle release.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Nuova versione disponibile, scarica il programma di installazione</value>
   </data>
 </root>

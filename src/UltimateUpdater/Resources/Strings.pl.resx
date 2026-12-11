@@ -3954,7 +3954,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Wyczyścić historię aktualizacji?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Usuwa wszystkie wpisy. Wpisy potrzebne jeszcze do cofnięcia odinstalowania zostają.</value>
+    <value>Usuwa wpisy, z wyjątkiem tych, które są jeszcze potrzebne do cofnięcia odinstalowania, oraz ostatniej instalacji każdego programu, dzięki czemu zostaje propozycja powrotu do poprzedniej wersji.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Zainstalować {0} ponownie przez winget? Zostanie pobrany od nowa.</value>
@@ -5188,5 +5188,17 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Nie wchodzi w skład automatycznych czyszczeń</value>
+  </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Usuń ten timer</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Osiągnięto limit timerów, więc ten nie został zapisany. Najpierw usuń timer, którego już nie potrzebujesz.</value>
+  </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Jest nowa wersja, ale ta przenośna kopia dla ARM64 nie potrafi sama się zaktualizować. Pobierz instalator ze strony wydań.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Dostępna nowa wersja, pobierz instalator</value>
   </data>
 </root>

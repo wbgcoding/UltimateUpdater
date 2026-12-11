@@ -138,6 +138,22 @@ public class AutomationTaskSyncTests
     }
 
     [Fact]
+    public void A_timer_whose_own_task_is_gone_gets_no_scheduler_task()
+    {
+        var daily = new AutomationSchedule { Kind = ScheduleKind.Daily };
+        var settings = Settings(s =>
+        {
+            s.CustomTaskTimers.Add(new CustomTaskTimer { TaskId = "t1", Schedule = daily });
+            s.CustomTaskTimers.Add(new CustomTaskTimer { TaskId = "t2", Schedule = daily });
+        });
+
+        var wanted = AutomationTaskSync.Desired(settings, new StartupManagerSettings(), Exe, Sid, id => id == "t1");
+
+        Assert.Contains(Name("Task-t1"), wanted.Keys);
+        Assert.DoesNotContain(Name("Task-t2"), wanted.Keys);
+    }
+
+    [Fact]
     public async Task An_unchanged_task_is_not_rewritten_even_when_windows_reformats_its_xml()
     {
         var client = new FakeClient();

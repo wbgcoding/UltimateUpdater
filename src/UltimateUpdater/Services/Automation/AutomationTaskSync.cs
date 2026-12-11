@@ -23,6 +23,7 @@ internal sealed class AutomationTaskSync : IDisposable
     private readonly string _sid;
     private readonly Func<string?> _exePath;
     private readonly Func<DateTime> _now;
+    private readonly Func<string, bool>? _customTaskExists;
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly System.Threading.Timer _debounce;
     private string? _syncedSignature;
@@ -33,8 +34,9 @@ internal sealed class AutomationTaskSync : IDisposable
     public AutomationTaskSync(
         ITaskSchedulerClient client, Func<AutomationSettings> automation, Func<StartupManagerSettings> startup,
         Func<bool> serviceRouteActive, LoggingService? logging = null, string? sid = null,
-        Func<string?>? exePath = null, Func<DateTime>? now = null)
+        Func<string?>? exePath = null, Func<DateTime>? now = null, Func<string, bool>? customTaskExists = null)
     {
+        _customTaskExists = customTaskExists;
         _client = client;
         _automation = automation;
         _startup = startup;
@@ -77,13 +79,15 @@ internal sealed class AutomationTaskSync : IDisposable
         var exe = _exePath() ?? string.Empty;
         var wanted = _serviceRouteActive()
             ? []
-            : Desired(_automation(), _startup(), exe, _sid).Select(pair => $"{pair.Key}={AutomationTaskXml.Fingerprint(pair.Value)}");
+            : Desired(_automation(), _startup(), exe, _sid, _customTaskExists).Select(pair => $"{pair.Key}={AutomationTaskXml.Fingerprint(pair.Value)}");
         return string.Join('|', wanted.Order(StringComparer.Ordinal));
     }
 
     /// <summary>The tasks the settings want, by task name. Pure: no machine access.</summary>
+    /// <param name="customTaskExists">Whether the own task behind a timer still exists; a timer of a deleted task gets no scheduler task. Null counts every task as present.</param>
     internal static IReadOnlyDictionary<string, AutomationTaskRequest> Desired(
-        AutomationSettings automation, StartupManagerSettings startup, string exePath, string sid)
+        AutomationSettings automation, StartupManagerSettings startup, string exePath, string sid,
+        Func<string, bool>? customTaskExists = null)
     {
         var wanted = new Dictionary<string, AutomationTaskRequest>(StringComparer.Ordinal);
         if (!automation.BackgroundTasks)
@@ -106,7 +110,7 @@ internal sealed class AutomationTaskSync : IDisposable
         foreach (var plan in automation.CleanupPlans.Where(plan => plan.Enabled))
             Add("cleanup-" + plan.Id, plan.Schedule);
 
-        foreach (var timer in automation.CustomTaskTimers.Where(timer => timer.Enabled))
+        foreach (var timer in automation.CustomTaskTimers.Where(timer => timer.Enabled && (customTaskExists?.Invoke(timer.TaskId) ?? true)))
             Add("task-" + timer.TaskId, timer.Schedule);
 
         if (startup.Pins.Count > 0)
@@ -160,7 +164,7 @@ internal sealed class AutomationTaskSync : IDisposable
         // The service owns every schedule: leftover tasks would run each job a second time.
         var wanted = _serviceRouteActive() || string.IsNullOrEmpty(exe)
             ? new Dictionary<string, AutomationTaskRequest>()
-            : new Dictionary<string, AutomationTaskRequest>(Desired(settings, _startup(), exe, _sid));
+            : new Dictionary<string, AutomationTaskRequest>(Desired(settings, _startup(), exe, _sid, _customTaskExists));
 
         if (string.IsNullOrEmpty(exe) && settings.BackgroundTasks && !_serviceRouteActive())
         {

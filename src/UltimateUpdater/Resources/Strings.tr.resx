@@ -3954,7 +3954,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Güncelleme geçmişi temizlensin mi?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Tüm girdileri kaldırır. Bir kaldırma işlemini geri almak için hâlâ gereken girdiler korunur.</value>
+    <value>Kayıtları siler; bir kaldırmayı geri almak için hâlâ gereken kayıtlar ve her programın son kurulumu (önceki sürüme dönme teklifi için) kalır.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} winget ile yeniden yüklensin mi? Baştan indirilir.</value>
@@ -5188,5 +5188,17 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Otomatik temizliklere dahil değil</value>
+  </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Bu zamanlayıcıyı kaldır</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Zamanlayıcı sınırına ulaşıldı, bu yüzden bu kaydedilmedi. Önce artık ihtiyacın olmayan bir zamanlayıcıyı kaldır.</value>
+  </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Yeni bir sürüm var, ancak ARM64 için bu taşınabilir kopya kendini güncelleyemez. Kurulum dosyasını sürüm sayfasından alın.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Yeni sürüm var, kurulum dosyasını alın</value>
   </data>
 </root>

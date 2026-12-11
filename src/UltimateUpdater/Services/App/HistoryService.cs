@@ -556,16 +556,37 @@ public sealed class HistoryService
     }
 
     /// <summary>
-    /// True for an entry the history must keep when it is cleared: a rollback (the way back to the version before)
-    /// and a leftovers entry whose quarantine folder can still be restored.
+    /// True for an entry the history must keep when it is cleared on its own: a leftovers entry whose quarantine
+    /// folder can still be restored. The install entries that keep a Downgrade offer alive depend on the other
+    /// entries, see <see cref="EntriesKeptOnClear"/>.
     /// </summary>
     internal static bool IsNeededForUndo(HistoryEntry entry, DateTime now) =>
-        entry.IsRollback
-        || Uninstall.QuarantineStore.IsRestorable(entry.QuarantineUser, now)
+        Uninstall.QuarantineStore.IsRestorable(entry.QuarantineUser, now)
         || Uninstall.QuarantineStore.IsRestorable(entry.QuarantineMachine, now);
 
     /// <summary>
-    /// "Clear history": removes every entry except those <see cref="IsNeededForUndo"/>, from the active and the
+    /// The entries a "Clear history" over <paramref name="entries"/> keeps: every <see cref="IsNeededForUndo"/>
+    /// entry, plus the newest <see cref="QualifiesForRollback"/> install per item, so the Downgrade offer of a
+    /// row survives the clear. Compared by reference.
+    /// </summary>
+    internal static HashSet<HistoryEntry> EntriesKeptOnClear(IEnumerable<HistoryEntry> entries, DateTime now)
+    {
+        var all = entries as IReadOnlyList<HistoryEntry> ?? entries.ToList();
+        var newest = new Dictionary<string, HistoryEntry>(StringComparer.Ordinal);
+        foreach (var entry in all.Where(QualifiesForRollback))
+        {
+            if (!newest.TryGetValue(RollbackKey(entry), out var current) || entry.Timestamp >= current.Timestamp)
+                newest[RollbackKey(entry)] = entry;
+        }
+
+        var kept = new HashSet<HistoryEntry>(ReferenceEqualityComparer.Instance);
+        kept.UnionWith(all.Where(entry => IsNeededForUndo(entry, now)));
+        kept.UnionWith(newest.Values);
+        return kept;
+    }
+
+    /// <summary>
+    /// "Clear history": removes every entry except those <see cref="EntriesKeptOnClear"/> names, from the active and the
     /// rotated file alike, in one atomic rewrite. False when the files could not be read or written completely;
     /// nothing is lost then.
     /// </summary>
@@ -584,7 +605,8 @@ public sealed class HistoryService
                     return false;
 
                 var now = DateTime.Now;
-                var kept = entries.Where(e => IsNeededForUndo(e, now)).ToList();
+                var keep = EntriesKeptOnClear(entries, now);
+                var kept = entries.Where(keep.Contains).ToList();
                 if (kept.Count == entries.Count)
                     return true;
 

@@ -156,8 +156,26 @@ public partial class MainViewModel
         SelectedLanguage = _settings.Current.Ui.Language;
 
         // Sources are switched from the settings window too, and the pills read their state only at creation.
+        var switchedOff = new List<string>();
         foreach (var (sourceId, pill) in _providerStatusById)
-            pill.IsEnabled = IsSourceEnabled(sourceId);
+        {
+            var enabled = IsSourceEnabled(sourceId);
+            if (pill.IsEnabled && !enabled)
+                switchedOff.Add(sourceId);
+            pill.IsEnabled = enabled;
+        }
+
+        if (switchedOff.Count > 0)
+        {
+            // Same as the pill menu's switch: a source that is off shows no rows, so a filter on it would only show an empty table, and a hidden row must not stay ticked and be installed anyway.
+            if (SourceFilter is { } active && switchedOff.Contains(active, StringComparer.OrdinalIgnoreCase))
+                SourceFilter = null;
+
+            SetSelected(Updates.Where(r => switchedOff.Contains(r.Item.SourceId, StringComparer.OrdinalIgnoreCase)).ToList(), selected: false);
+            ApplyFilter();
+            RefreshHeader();
+            RefreshSelectionState();
+        }
 
         ResyncIgnoreState();
 

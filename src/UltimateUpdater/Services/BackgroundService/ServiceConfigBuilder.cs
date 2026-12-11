@@ -17,10 +17,11 @@ internal static class ServiceConfigBuilder
     /// <param name="selectionOf">The ticked row ids of a cleanup profile.</param>
     /// <param name="adminRowIds">The cleanup rows that need administrator rights and may run unattended (<c>CleanupHeadlessRules.UnattendedAdminRowIds</c>); a ticked row outside this set never enters the config.</param>
     /// <param name="ignoredKeys">The package keys the user ignored or snoozed; the ones of admin sources travel in the scope.</param>
+    /// <param name="customTaskExists">Whether the own task behind a timer still exists; a timer of a deleted task is left out. Null counts every task as present.</param>
     internal static ServiceConfig Build(
         AutomationSettings automation, bool startupGuard,
         Func<string, IReadOnlySet<string>> selectionOf, IReadOnlySet<string> adminRowIds,
-        IEnumerable<string>? ignoredKeys = null)
+        IEnumerable<string>? ignoredKeys = null, Func<string, bool>? customTaskExists = null)
     {
         var config = new ServiceConfig { StartupDelayMinutes = automation.StartupDelayMinutes };
         if (!automation.BackgroundTasks)
@@ -72,7 +73,7 @@ internal static class ServiceConfigBuilder
 
         config.AdminScope.CleanupRowIds = [.. rows];
 
-        foreach (var timer in automation.CustomTaskTimers.Where(timer => timer.Enabled))
+        foreach (var timer in automation.CustomTaskTimers.Where(timer => timer.Enabled && (customTaskExists?.Invoke(timer.TaskId) ?? true)))
             Add("task-" + timer.TaskId, timer.Schedule, timer.Mode);
 
         if (startupGuard)

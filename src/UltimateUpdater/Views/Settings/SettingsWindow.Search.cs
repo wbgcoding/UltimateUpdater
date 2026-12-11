@@ -121,7 +121,7 @@ public partial class SettingsWindow
             return;
         }
 
-        // A card that is not shown (the startup guard card until it ships) cannot be scrolled to.
+        // A card that is not shown cannot be scrolled to.
         var shown = _searchEntries.Where(entry => entry.Anchor is not UIElement { Visibility: Visibility.Collapsed });
         var matches = SettingsSearchIndex.Search(shown, query);
         SettingsSearchResults.ItemsSource = matches;

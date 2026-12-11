@@ -3954,7 +3954,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Ștergi istoricul actualizărilor?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Elimină toate intrările. Intrările încă necesare pentru a anula o dezinstalare rămân.</value>
+    <value>Elimină intrările, cu excepția celor încă necesare pentru a anula o dezinstalare și a ultimei instalări a fiecărui program, care își păstrează oferta de revenire la versiunea anterioară.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Instalezi din nou {0} cu winget? Se descarcă de la zero.</value>
@@ -5188,5 +5188,17 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Nu face parte din curățările automate</value>
+  </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Elimină acest temporizator</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Limita de temporizatoare a fost atinsă, așa că acesta nu a fost salvat. Elimină mai întâi un temporizator de care nu mai ai nevoie.</value>
+  </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Este disponibilă o versiune nouă, dar această copie portabilă pentru ARM64 nu se poate actualiza singură. Descarcă programul de instalare de pe pagina de versiuni.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Versiune nouă disponibilă, descarcă programul de instalare</value>
   </data>
 </root>

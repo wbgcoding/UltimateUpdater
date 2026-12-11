@@ -3954,7 +3954,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Effacer l'historique des mises à jour ?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Supprime toutes les entrées. Celles qui servent encore à annuler une désinstallation sont conservées.</value>
+    <value>Supprime les entrées, sauf celles encore nécessaires pour annuler une désinstallation et la dernière installation de chaque programme, qui conserve son offre de retour à la version précédente.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Installer {0} à nouveau avec winget ? Il est téléchargé à nouveau.</value>
@@ -5188,5 +5188,17 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Exclu des nettoyages automatiques</value>
+  </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Supprimer ce minuteur</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>La limite de minuteurs est atteinte, celui-ci n'a donc pas été enregistré. Supprimez d'abord un minuteur dont vous n'avez plus besoin.</value>
+  </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Une nouvelle version est disponible, mais cette copie portable pour ARM64 ne peut pas se mettre à jour toute seule. Récupérez le programme d'installation sur la page des versions.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Nouvelle version disponible, récupérez le programme d'installation</value>
   </data>
 </root>
