@@ -356,23 +356,28 @@ public partial class CleanupService
                 // explicitly. The loop above checks the token BETWEEN steps instead (unlike the
                 // defrag step, which passes its real token straight through). The timeout kills too, so it
                 // is set far beyond any healthy run and only ever ends a step that is truly stuck.
+                var stallLimit = StallLimitFor(exe);
+                logging.Info($"Cleanup: {label} started (time limit {Minutes(RepairTimeout)}, "
+                    + $"stall limit {(stallLimit is { } limit ? Minutes(limit) : "none")}).");
+                var stepClock = System.Diagnostics.Stopwatch.StartNew();
                 var result = await RunStreamedStepAsync(
-                    exe, args, label, stepBase, share, progress, RepairTimeout, CancellationToken.None);
+                    exe, args, label, stepBase, share, progress, RepairTimeout, CancellationToken.None, stallLimit);
+                var took = Minutes(stepClock.Elapsed);
 
                 if (result.TimedOut)
                 {
-                    logging.Warn($"Cleanup: {label} timed out.");
+                    logging.Warn($"Cleanup: {label} timed out after {took}.");
                     timedOut = true;
                 }
                 else if (result.ExitCode != 0)
                 {
-                    logging.Info($"Cleanup: {label} finished with exit code {result.ExitCode}.");
+                    logging.Info($"Cleanup: {label} finished with exit code {result.ExitCode} after {took}.");
                     // 3010 is "done, restart needed": a success. The first other code is the one reported.
                     if (result.ExitCode != RestartRequiredExitCode)
                         failingExit ??= result.ExitCode;
                 }
                 else
-                    logging.Info($"Cleanup: {label} completed.");
+                    logging.Info($"Cleanup: {label} completed after {took}.");
 
                 if (!result.TimedOut)
                 {
@@ -383,6 +388,13 @@ public partial class CleanupService
             catch (OperationCanceledException)
             {
                 throw;
+            }
+            catch (ProcessIdleTimeoutException ex)
+            {
+                // The runner has already ended the tool. A stall is reported like a timeout (the cleanup
+                // window shows "timed out"), never as a failure of the system.
+                logging.Warn($"Cleanup: {label} stalled: no output for {Minutes(ex.IdleTimeout)}, stopped.");
+                timedOut = true;
             }
             catch (Exception ex) when (ex is IOException or System.ComponentModel.Win32Exception or InvalidOperationException)
             {
@@ -486,7 +498,8 @@ public partial class CleanupService
     /// </summary>
     private static Task<ProcessResult> RunStreamedStepAsync(
         string exe, IReadOnlyList<string> args, string label, double stepBase, double share,
-        IProgress<CleanupProgress>? progress, TimeSpan timeout, CancellationToken cancellationToken)
+        IProgress<CleanupProgress>? progress, TimeSpan timeout, CancellationToken cancellationToken,
+        TimeSpan? idleTimeout = null)
     {
         var reached = 0.0;
         var hasReadableProgress = false;
@@ -544,6 +557,7 @@ public partial class CleanupService
                 }
             },
             cancellationToken,
+            idleTimeout: idleTimeout,
             outputEncoding: Encoding.Latin1);
     }
 

@@ -113,6 +113,39 @@ public class CleanupToolFailureTests : IDisposable
     }
 
     [Fact]
+    public async Task A_dism_step_that_goes_silent_is_ended_as_stalled_and_logged()
+    {
+        // The file name decides: only a tool called dism is watched for silence.
+        var silent = Script("dism.cmd", "ping -n 30 127.0.0.1 >nul");
+        var lines = new List<string>();
+        var logging = new LoggingService(lines.Add);
+
+        var outcome = await new CleanupService(logging) { DismStallTimeout = TimeSpan.FromMilliseconds(800) }
+            .CleanAsync(RepairTarget(new RepairStep(silent, [], "Restore health")), null, CancellationToken.None);
+
+        Assert.True(outcome.TimedOut);
+        Assert.False(outcome.Failed);
+        Assert.Contains(lines, l => l.Contains("Restore health started") && l.Contains("stall limit"));
+        Assert.Contains(lines, l => l.Contains("Restore health stalled: no output"));
+    }
+
+    [Fact]
+    public async Task A_silent_tool_other_than_dism_is_not_cut_off_by_the_stall_watch()
+    {
+        var quiet = Script("sfc.cmd", "ping -n 3 127.0.0.1 >nul");
+        var lines = new List<string>();
+        var logging = new LoggingService(lines.Add);
+
+        var outcome = await new CleanupService(logging) { DismStallTimeout = TimeSpan.FromMilliseconds(300) }
+            .CleanAsync(RepairTarget(new RepairStep(quiet, [], "Scan")), null, CancellationToken.None);
+
+        Assert.False(outcome.TimedOut);
+        Assert.False(outcome.Failed);
+        Assert.Contains(lines, l => l.Contains("Scan started") && l.Contains("stall limit none"));
+        Assert.Contains(lines, l => l.Contains("Scan completed after"));
+    }
+
+    [Fact]
     public async Task Defrag_with_a_failing_exit_code_is_a_failed_outcome_with_that_code()
     {
         var script = Script("defrag-fail.cmd", "exit /b 2");

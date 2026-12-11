@@ -1,5 +1,6 @@
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Sources;
+using UltimateUpdater.Services.Sources.Windows;
 
 namespace UltimateUpdater.Services.Scan;
 
@@ -568,6 +569,18 @@ public sealed class ScanOrchestrator
                 status.State = ProviderScanState.Error;
                 status.ErrorMessage = string.Format(
                     LocalizationService.Instance["ScanSourceTooSlow"], (int)ex.IdleTimeout.TotalSeconds);
+                status.Detail = ex.Message;
+                Report(status, generation);
+            }
+            catch (WindowsUpdateBusyException ex)
+            {
+                // Windows is servicing and the update search does not answer: the ordinary error state, with the
+                // plain reason on the pill instead of the generic failure line.
+                if (IsCurrent(generation))
+                    Interlocked.Increment(ref _failedThisRun);
+                _logging.Info($"Scan of '{source.Id}' stopped waiting: {ex.Message}");
+                status.State = ProviderScanState.Error;
+                status.ErrorMessage = LocalizationService.Instance["ScanWindowsUpdateBusy"];
                 status.Detail = ex.Message;
                 Report(status, generation);
             }

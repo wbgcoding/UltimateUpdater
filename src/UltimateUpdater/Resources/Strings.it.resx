@@ -2060,6 +2060,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Nessuna risposta da {0} secondi</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows è occupato con la manutenzione, riprova più tardi</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Nessuna connessione a internet. Sono state controllate solo le fonti locali.</value>
   </data>

@@ -2060,6 +2060,9 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Brak odpowiedzi od {0} sekund</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>System Windows jest zajęty obsługą, spróbuj ponownie później</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Brak połączenia z internetem. Sprawdzono tylko źródła lokalne.</value>
   </data>

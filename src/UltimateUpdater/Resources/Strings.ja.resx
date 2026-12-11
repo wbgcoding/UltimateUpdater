@@ -2060,6 +2060,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>{0} 秒間応答がありません</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windowsがメンテナンス中です。しばらくしてからお試しください</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>インターネット接続がありません。ローカルのソースのみ確認しました。</value>
   </data>

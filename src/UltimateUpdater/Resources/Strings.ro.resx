@@ -2060,6 +2060,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Niciun răspuns de {0} secunde</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows este ocupat cu întreținerea, încercați din nou mai târziu</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Nicio conexiune la internet. Doar sursele locale au fost verificate.</value>
   </data>

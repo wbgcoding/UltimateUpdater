@@ -2060,6 +2060,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Geen reactie gedurende {0} seconden</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows is bezig met onderhoud, probeer het later opnieuw</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Geen internetverbinding. Alleen lokale bronnen zijn gecontroleerd.</value>
   </data>

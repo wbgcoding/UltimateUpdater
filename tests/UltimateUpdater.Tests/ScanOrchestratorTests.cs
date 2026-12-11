@@ -735,6 +735,28 @@ public class ScanOrchestratorTests
         Assert.Single(found);
     }
 
+    [Fact]
+    public async Task A_busy_windows_update_reports_the_busy_message_without_stopping_others()
+    {
+        var sources = new IUpdateSource[]
+        {
+            new StubSource("windowsupdate", throws: new UltimateUpdater.Services.Sources.Windows.WindowsUpdateBusyException(TimeSpan.FromMinutes(10))),
+            new StubSource("good", items: [Item("good", "A")]),
+        };
+
+        var statuses = new List<ProviderStatus>();
+        var orchestrator = new ScanOrchestrator(sources, new LoggingService());
+        orchestrator.ProviderStatusChanged += s => { lock (statuses) statuses.Add(s); };
+
+        await orchestrator.RunAsync(CancellationToken.None);
+
+        var busy = statuses.Last(s => s.SourceId == "windowsupdate");
+        Assert.Equal(ProviderScanState.Error, busy.State);
+        Assert.Equal(LocalizationService.Instance["ScanWindowsUpdateBusy"], busy.ErrorMessage);
+        Assert.Contains("10", busy.Detail);
+        Assert.Contains(statuses, s => s.SourceId == "good" && s.State == ProviderScanState.Done);
+    }
+
     /// <summary>
     /// The exact race: <c>ScanOneAsync</c>'s per-item loop checks <c>IsCurrent(generation)</c> and then
     /// invokes <c>ItemFound</c> as two separate statements, with nothing stopping a NEW run's generation

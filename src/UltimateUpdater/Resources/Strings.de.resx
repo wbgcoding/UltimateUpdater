@@ -2060,6 +2060,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Seit {0} Sekunden keine Antwort</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows ist mit Wartungsarbeiten beschäftigt, später erneut versuchen</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Keine Internetverbindung. Es wurden nur lokale Quellen geprüft.</value>
   </data>

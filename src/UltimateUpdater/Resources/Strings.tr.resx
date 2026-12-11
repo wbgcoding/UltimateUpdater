@@ -2060,6 +2060,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>{0} saniyedir yanıt yok</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows bakım işlemiyle meşgul, daha sonra yeniden deneyin</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>İnternet bağlantısı yok. Yalnızca yerel kaynaklar kontrol edildi.</value>
   </data>

@@ -2060,6 +2060,9 @@ Continue with admin rights?</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>No response for {0} seconds</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows is busy servicing, try again later</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>No internet connection. Only local sources were checked.</value>
   </data>

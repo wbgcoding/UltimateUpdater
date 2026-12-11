@@ -2060,6 +2060,9 @@ Esto no se puede deshacer.</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Sin respuesta durante {0} segundos</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows está ocupado con tareas de mantenimiento, inténtalo más tarde</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Sin conexión a internet. Solo se comprobaron las fuentes locales.</value>
   </data>

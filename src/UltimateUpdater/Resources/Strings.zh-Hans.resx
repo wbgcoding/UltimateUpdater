@@ -2060,6 +2060,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>{0} 秒内无响应</value>
   </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows 正忙于维护，请稍后重试</value>
+  </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>没有网络连接。仅检查了本地来源。</value>
   </data>
