@@ -110,6 +110,11 @@ public partial class CleanupService
     /// line reads as zero.</summary>
     private async Task<long?> ReadDockerBuildCacheBytesAsync(CancellationToken cancellationToken)
     {
+        // A docker found on %PATH% may sit in a user-writable folder: an elevated app never runs it, not even to
+        // measure (the prune and the directory command rule refuse the same case).
+        if (ElevationService.IsElevatedWorkerProcess || ElevationService.IsElevated)
+            return null;
+
         if (TrustedToolResolver("docker") is not { } tool)
             return null;
 

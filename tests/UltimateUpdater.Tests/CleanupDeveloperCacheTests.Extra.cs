@@ -401,6 +401,20 @@ public partial class CleanupDeveloperCacheTests
     }
 
     [Fact]
+    public async Task An_elevated_scan_never_runs_the_docker_tool_and_reads_not_available()
+    {
+        var tool = new FakeTool { Behaviour = (_, _) => new ProcessResult(0, DockerDf("1GB"), "") };
+        var service = ServiceWith(tool, @"C:\tools\docker.exe");
+
+        ElevationService.IsElevatedForTest.Value = true;
+        var scan = await service.ScanAsync(DockerRow(_profile), CancellationToken.None);
+
+        Assert.Empty(tool.Calls);
+        Assert.Equal(0, scan.Bytes);
+        Assert.Equal(LocalizationService.Instance["CleanupDockerNotRunning"], Assert.Single(scan.Entries!).DisplayName);
+    }
+
+    [Fact]
     public async Task A_failing_prune_is_reported_as_failed_and_frees_nothing()
     {
         var tool = new FakeTool
