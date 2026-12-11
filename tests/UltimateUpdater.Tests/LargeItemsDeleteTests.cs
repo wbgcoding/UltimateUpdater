@@ -287,6 +287,34 @@ public sealed class LargeItemsDeleteTests : IDisposable
         Assert.Equal(expected, LargeItemPin.IsInRecycleBin(finalPath));
 
     [Fact]
+    public void A_subfolder_swapped_for_a_junction_after_the_files_went_keeps_the_folder_and_what_it_points_at()
+    {
+        var outside = Make(@"outside\precious.bin");
+        Make(@"tree\a.bin");
+        var sub = Path.Combine(_root, "tree", "sub");
+        Directory.CreateDirectory(sub);
+
+        LargeItemDeleter.BeforeEmptyFoldersForTest.Value = _ =>
+        {
+            Directory.Delete(sub);
+            TestLinks.CreateJunction(sub, Path.GetDirectoryName(outside)!);
+        };
+
+        try
+        {
+            var outcome = Delete(Path.Combine(_root, "tree"), isFolder: true);
+
+            Assert.Equal(LargeItemActionResult.Failed, outcome.Result);
+            Assert.True(File.Exists(outside));
+            Assert.True(Directory.Exists(Path.Combine(_root, "tree")));
+        }
+        finally
+        {
+            LargeItemDeleter.BeforeEmptyFoldersForTest.Value = null;
+        }
+    }
+
+    [Fact]
     public void A_drive_root_is_never_a_candidate()
     {
         var root = Path.GetPathRoot(_root)!;

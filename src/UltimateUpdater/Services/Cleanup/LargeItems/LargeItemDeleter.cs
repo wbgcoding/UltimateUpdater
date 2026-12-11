@@ -152,6 +152,9 @@ internal static class LargeItemDeleter
         }
     }
 
+    /// <summary>Test seam, invoked with the folder right after its files went and before its subfolders are removed.</summary>
+    internal static readonly AsyncLocal<Action<string>?> BeforeEmptyFoldersForTest = new();
+
     private static bool Exists(string full, bool isFolder) => isFolder ? Directory.Exists(full) : File.Exists(full);
 
     private static bool IsReparsePoint(string full) =>
@@ -237,11 +240,18 @@ internal static class LargeItemDeleter
                     }
                 }
 
+            BeforeEmptyFoldersForTest.Value?.Invoke(full);
+
             foreach (var directory in directories.Skip(1).OrderByDescending(d => d.Count(c => c == Path.DirectorySeparatorChar)))
             {
                 try
                 {
-                    VerifiedDelete.TryDeleteEmptyDirectory(rootFinal, directory);
+                    // A subfolder that was swapped for a link or resolves outside the root is refused: it stays.
+                    if (VerifiedDelete.TryDeleteEmptyDirectory(rootFinal, directory)
+                        is not (VerifiedDelete.Outcome.Deleted or VerifiedDelete.Outcome.Vanished))
+                    {
+                        kept = true;
+                    }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
