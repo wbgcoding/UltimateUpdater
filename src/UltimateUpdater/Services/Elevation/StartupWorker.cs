@@ -91,6 +91,12 @@ internal static partial class StartupWorker
     private const string OwnTaskPrefix = "UltimateUpdater ";
     private const string MicrosoftTasks = @"\Microsoft\";
 
+    private static readonly string[] ProtectedTaskPrefixes =
+    [
+        @"\Microsoft\Windows\Windows Defender\", @"\Microsoft\Windows\WindowsUpdate\",
+        @"\Microsoft\Windows\UpdateOrchestrator\", @"\Microsoft\Windows\SystemRestore\",
+    ];
+
     /// <summary>The Error text of a failed item; a resx key, the raw reason travels in Detail.</summary>
     internal const string FailedKey = "AutostartChangeFailed";
 
@@ -217,7 +223,7 @@ internal static partial class StartupWorker
                 return item.Enabled is null || item.Name is not null || item.StartType is not null || item.Hive is not null
                     || item.Subkey is not null || item.Dependents is not null
                     ? "task-fields"
-                    : ValidateTask(item.Path, system, allowMicrosoft: true);
+                    : ValidateTask(item.Path, system, allowMicrosoft: true, disabling: item.Enabled == false);
             case StartupChangeRequest.TaskDelete or StartupChangeRequest.TaskRun:
                 return item.Enabled is not null || item.Name is not null || item.StartType is not null || item.Hive is not null
                     || item.Subkey is not null || item.Dependents is not null
@@ -332,7 +338,7 @@ internal static partial class StartupWorker
         return null;
     }
 
-    internal static string? ValidateTask(string? path, IStartupSystem system, bool allowMicrosoft)
+    internal static string? ValidateTask(string? path, IStartupSystem system, bool allowMicrosoft, bool disabling = false)
     {
         if (!StartupTaskControl.IsValidTaskPath(path))
             return "task-path";
@@ -340,6 +346,11 @@ internal static partial class StartupWorker
         var leaf = path[(path.LastIndexOf('\\') + 1)..];
         if (leaf.StartsWith(OwnTaskPrefix, StringComparison.OrdinalIgnoreCase))
             return "task-own";
+
+        // Defender scans and signature updates, Windows Update and its orchestrator and restore points keep the PC safe and
+        // patched: switching one off is never offered, whatever the caller says.
+        if (disabling && ProtectedTaskPrefixes.Any(prefix => path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)))
+            return "task-protected";
 
         if (!allowMicrosoft && path.StartsWith(MicrosoftTasks, StringComparison.OrdinalIgnoreCase))
             return "task-microsoft";

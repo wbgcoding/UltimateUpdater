@@ -249,6 +249,24 @@ public class StartupWorkerTests
         Assert.Empty(system.Calls);
     }
 
+    [Theory]
+    [InlineData(@"\Microsoft\Windows\Windows Defender\Windows Defender Scheduled Scan")]
+    [InlineData(@"\Microsoft\Windows\windows defender\Windows Defender Cache Maintenance")]
+    [InlineData(@"\Microsoft\Windows\WindowsUpdate\Scheduled Start")]
+    [InlineData(@"\Microsoft\Windows\UpdateOrchestrator\Schedule Scan")]
+    [InlineData(@"\Microsoft\Windows\SystemRestore\SR")]
+    public async Task A_protection_or_update_task_of_windows_is_never_switched_off_but_may_be_switched_on(string path)
+    {
+        var system = new FakeSystem();
+        system.TasksPresent.Add(path);
+
+        Assert.Equal(["task-protected"], Details(await Run(system, new StartupChangeRequest { Action = StartupChangeRequest.TaskEnabled, Path = path, Enabled = false })));
+        Assert.Empty(system.Calls);
+
+        Assert.Equal(["ok"], Details(await Run(system, new StartupChangeRequest { Action = StartupChangeRequest.TaskEnabled, Path = path, Enabled = true })));
+        Assert.Equal([$"task {path}=True"], system.Calls);
+    }
+
     [Fact]
     public async Task One_bad_item_refuses_the_whole_job_and_nothing_is_applied()
     {
