@@ -4877,4 +4877,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDaysAgo" xml:space="preserve">
     <value>{0} 天前</value>
   </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>移除的最大文件夹</value>
+  </data>
 </root>

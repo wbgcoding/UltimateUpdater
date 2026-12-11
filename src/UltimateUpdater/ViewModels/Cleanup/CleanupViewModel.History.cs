@@ -46,6 +46,9 @@ public partial class CleanupViewModel
                     NotDone = i.RunState != CleanupTargetState.Done,
                     NoteKey = i.SkipReason?.Key,
                     NoteArguments = i.SkipReason?.Argument is { } argument ? [argument] : [],
+                    TopRemovedFolders = i.RunState == CleanupTargetState.Idle ? [] : CleanupHistoryFolder.Top(
+                        i.Entries.Where(e => e.State == EntryState.Cleaned)
+                            .Select(e => new CleanupHistoryFolder(e.Model.Path, e.FreedBytes))),
                 }).ToList(),
             };
 

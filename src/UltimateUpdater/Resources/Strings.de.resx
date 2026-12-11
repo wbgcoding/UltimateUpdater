@@ -4877,4 +4877,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupDaysAgo" xml:space="preserve">
     <value>vor {0} Tagen</value>
   </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Größte entfernte Ordner</value>
+  </data>
 </root>

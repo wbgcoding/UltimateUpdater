@@ -6,6 +6,9 @@ using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.ViewModels.Cleanup;
 
+/// <summary>One removed folder of an area: its path as it was shown and the size the run credited.</summary>
+public sealed record CleanupHistoryFolderViewModel(string Path, string SizeText);
+
 /// <summary>One area inside a past run, as the expanded detail shows it.</summary>
 public sealed class CleanupHistoryAreaViewModel : ObservableObject
 {
@@ -14,7 +17,17 @@ public sealed class CleanupHistoryAreaViewModel : ObservableObject
     public CleanupHistoryAreaViewModel(CleanupHistoryArea area)
     {
         _area = area;
+        Folders = area.TopRemovedFolders
+            .Select(f => new CleanupHistoryFolderViewModel(f.Path, ByteSize.Format(f.Bytes)))
+            .ToList();
     }
+
+    /// <summary>The largest folders this area removed, biggest first; empty when none were kept.</summary>
+    public IReadOnlyList<CleanupHistoryFolderViewModel> Folders { get; }
+
+    public bool HasFolders => Folders.Count > 0;
+
+    public string FoldersHeader => LocalizationService.Instance["CleanupHistoryFoldersHeader"];
 
     /// <summary>The area's name in the current language; the record stores the key. A per-drive defragmentation area also stores its drive display name as a formatting argument (<see cref="CleanupHistoryArea.TitleArguments"/>), so a history row shows the drive instead of a raw "{0}".</summary>
     public string Title => FormatTitle(_area.TitleKey, _area.TitleArguments);
@@ -65,6 +78,7 @@ public sealed class CleanupHistoryAreaViewModel : ObservableObject
         OnPropertyChanged(nameof(FreedText));
         OnPropertyChanged(nameof(SkippedText));
         OnPropertyChanged(nameof(NoteText));
+        OnPropertyChanged(nameof(FoldersHeader));
     }
 }
 

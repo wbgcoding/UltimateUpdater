@@ -4,6 +4,20 @@ using System.Text.Json;
 
 namespace UltimateUpdater.Services.Cleanup;
 
+/// <summary>One removed folder of a run: the path as the cleanup window showed it and the bytes the run credited to it.</summary>
+public sealed record CleanupHistoryFolder(string Path, long Bytes)
+{
+    /// <summary>How many folders an area keeps.</summary>
+    public const int MaxPerArea = 20;
+
+    /// <summary>The biggest <see cref="MaxPerArea"/> of the given folders, biggest first; folders that freed nothing are left out.</summary>
+    public static List<CleanupHistoryFolder> Top(IEnumerable<CleanupHistoryFolder> folders) =>
+        folders.Where(f => f.Bytes > 0 && !string.IsNullOrEmpty(f.Path))
+            .OrderByDescending(f => f.Bytes)
+            .Take(MaxPerArea)
+            .ToList();
+}
+
 /// <summary>What one area gave up during one run.</summary>
 public sealed class CleanupHistoryArea
 {
@@ -44,6 +58,10 @@ public sealed class CleanupHistoryArea
 
     /// <summary>Formatting arguments for <see cref="NoteKey"/>.</summary>
     public List<string> NoteArguments { get; set; } = [];
+
+    /// <summary>The largest folders this run removed in the area (at most <see cref="CleanupHistoryFolder.MaxPerArea"/>, biggest first). Stored as plain paths in the user's own data file, like every other record here. Empty for areas without folders, for entries written before this existed and for entries whose lists the size guard dropped.</summary>
+    public List<CleanupHistoryFolder> TopRemovedFolders { get; set; } = [];
+
 }
 
 /// <summary>One cleanup run.</summary>
@@ -167,7 +185,16 @@ public sealed class CleanupHistoryService
         // A file that parses can still hold a null element or a null area list (hand-edited, half restored).
         return entries?
             .Where(e => e is not null)
-            .Select(e => { e.Areas ??= []; return e; })
+            .Select(e =>
+            {
+                e.Areas ??= [];
+                foreach (var area in e.Areas.Where(a => a is not null))
+                {
+                    area.TopRemovedFolders = area.TopRemovedFolders?.Where(f => f is { Path: not null }).ToList() ?? [];
+                }
+
+                return e;
+            })
             .OrderByDescending(e => e.Timestamp)
             .ToList() ?? [];
     }
@@ -219,7 +246,31 @@ public sealed class CleanupHistoryService
     /// mid-write must never truncate the only record of what a cleanup removed.</summary>
     private void SaveAtomic(List<CleanupHistoryEntry> entries)
     {
-        AtomicFile.WriteAllText(_path, JsonSerializer.Serialize(entries, JsonOptions));
+        AtomicFile.WriteAllText(_path, SerializeWithinLimit(entries));
+    }
+
+    /// <summary>
+    /// The file text, kept below <see cref="MaxFileBytes"/> (a bigger file is refused on read and the whole history would be lost): while it is too big, the folder lists
+    /// are dropped from the oldest entry first, newest last, so recent runs keep their proof the longest. Entry and area records stay.
+    /// </summary>
+    internal static string SerializeWithinLimit(List<CleanupHistoryEntry> entries)
+    {
+        var text = JsonSerializer.Serialize(entries, JsonOptions);
+        for (var i = entries.Count - 1; i >= 0 && Encoding.UTF8.GetByteCount(text) > MaxFileBytes; i--)
+        {
+            // Entries are newest first, so the end of the list is the oldest.
+            var dropped = false;
+            foreach (var area in entries[i].Areas.Where(a => a.TopRemovedFolders.Count > 0))
+            {
+                area.TopRemovedFolders = [];
+                dropped = true;
+            }
+
+            if (dropped)
+                text = JsonSerializer.Serialize(entries, JsonOptions);
+        }
+
+        return text;
     }
 
     public void Clear()

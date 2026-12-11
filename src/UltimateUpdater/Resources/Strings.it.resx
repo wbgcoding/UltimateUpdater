@@ -4877,4 +4877,7 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupDaysAgo" xml:space="preserve">
     <value>{0} giorni fa</value>
   </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Cartelle rimosse più grandi</value>
+  </data>
 </root>

@@ -305,4 +305,87 @@ public class CleanupHistoryServiceTests : IDisposable
         Assert.Equal(12_345, areas[0].DurationMs);
         Assert.Null(areas[1].DurationMs);
     }
+
+    private static CleanupHistoryArea AreaWithFolders(int folders, int pathLength = 20) => new()
+    {
+        Id = "user-temp",
+        TitleKey = "x",
+        TopRemovedFolders = Enumerable.Range(1, folders)
+            .Select(i => new CleanupHistoryFolder("C:/data/" + new string('f', pathLength) + i, i * 1000L))
+            .ToList(),
+    };
+
+    [Fact]
+    public void Top_folders_round_trip_and_are_capped_at_20()
+    {
+        var path = TempHistoryPath();
+        var service = new CleanupHistoryService(new LoggingService(), path);
+        var entry = Entry(DateTimeOffset.UtcNow);
+        entry.Areas = [new CleanupHistoryArea
+        {
+            Id = "user-temp",
+            TitleKey = "x",
+            TopRemovedFolders = CleanupHistoryFolder.Top(Enumerable.Range(1, 35)
+                .Select(i => new CleanupHistoryFolder("C:/cache/folder" + i, i * 100L))),
+        }];
+
+        service.Append(entry);
+
+        var loaded = new CleanupHistoryService(new LoggingService(), path).Load().Single().Areas.Single().TopRemovedFolders;
+        Assert.Equal(20, loaded.Count);
+        Assert.Equal(new CleanupHistoryFolder("C:/cache/folder35", 3500), loaded[0]);
+        Assert.Equal(new CleanupHistoryFolder("C:/cache/folder16", 1600), loaded[^1]);
+        Assert.Equal(loaded.OrderByDescending(f => f.Bytes).ToList(), loaded);
+    }
+
+    [Fact]
+    public void Folders_that_freed_nothing_are_not_kept()
+    {
+        var top = CleanupHistoryFolder.Top([new("C:/a", 0), new("", 50), new("C:/b", 5)]);
+
+        Assert.Equal([new CleanupHistoryFolder("C:/b", 5)], top);
+    }
+
+    [Fact]
+    public void An_entry_written_before_the_folder_lists_existed_loads_with_an_empty_list()
+    {
+        var path = TempHistoryPath();
+        File.WriteAllText(path, """[{"timestamp":"2026-01-01T00:00:00+00:00","areas":[{"id":"a","titleKey":"x","freedBytes":5}]}]""");
+
+        var area = new CleanupHistoryService(new LoggingService(), path).Load().Single().Areas.Single();
+
+        Assert.Empty(area.TopRemovedFolders);
+    }
+
+    [Fact]
+    public void Oversize_history_drops_folder_lists_of_old_entries_first()
+    {
+        var path = TempHistoryPath();
+        var service = new CleanupHistoryService(new LoggingService(), path);
+        var baseTime = new DateTimeOffset(2026, 3, 1, 12, 0, 0, TimeSpan.Zero);
+
+        // Each entry carries 20 folders of 2 000 characters: roughly 40 KB, so 40 of them pass the 1 MiB limit.
+        for (var run = 0; run < 40; run++)
+        {
+            var entry = Entry(baseTime.AddDays(run));
+            entry.Areas = [AreaWithFolders(20, pathLength: 2000)];
+            service.Append(entry);
+        }
+
+        Assert.True(new FileInfo(path).Length <= CleanupHistoryService.MaxFileBytes);
+        var loaded = new CleanupHistoryService(new LoggingService(), path).Load();
+        Assert.Equal(40, loaded.Count);
+
+        // Newest first: the newest keep their lists, the oldest lost theirs, and the lists vanish in age order.
+        var kept = loaded.Select(e => e.Areas.Single().TopRemovedFolders.Count > 0).ToList();
+        Assert.True(kept[0]);
+        Assert.False(kept[^1]);
+        var firstDropped = kept.IndexOf(false);
+        Assert.All(kept.Skip(firstDropped), k => Assert.False(k));
+        Assert.All(kept.Take(firstDropped), k => Assert.True(k));
+
+        // What is dropped is only the list: the area itself stays.
+        Assert.Equal("user-temp", loaded[^1].Areas.Single().Id);
+    }
+
 }

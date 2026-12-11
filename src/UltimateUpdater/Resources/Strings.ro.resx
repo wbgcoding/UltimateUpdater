@@ -4877,4 +4877,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupDaysAgo" xml:space="preserve">
     <value>acum {0} zile</value>
   </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Cele mai mari foldere eliminate</value>
+  </data>
 </root>

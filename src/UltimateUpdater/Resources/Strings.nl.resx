@@ -4877,4 +4877,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupDaysAgo" xml:space="preserve">
     <value>{0} dagen geleden</value>
   </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Grootste verwijderde mappen</value>
+  </data>
 </root>

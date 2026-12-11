@@ -4877,4 +4877,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupDaysAgo" xml:space="preserve">
     <value>{0} gün önce</value>
   </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Kaldırılan en büyük klasörler</value>
+  </data>
 </root>
