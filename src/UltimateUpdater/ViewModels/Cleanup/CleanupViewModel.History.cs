@@ -30,6 +30,8 @@ public partial class CleanupViewModel
                 SkippedBytes = SkippedBytes,
                 Stopped = stopped,
                 Origin = RunOrigin,
+                FreeBefore = SystemFreeBefore,
+                FreeAfter = SystemFreeBefore is null ? null : SystemFreeAfter,
                 // An area the run never put on its list (folded into another one) is not part of the run.
                 Areas = ran.Where(i => i.RunState != CleanupTargetState.Idle).Select(i => new CleanupHistoryArea
                 {
@@ -39,6 +41,7 @@ public partial class CleanupViewModel
                     FreedBytes = i.FreedBytes,
                     SkippedBytes = i.SkippedBytes,
                     ProtectedBytes = i.ProtectedBytes,
+                    DurationMs = i.RunState == CleanupTargetState.Done && i.RunDuration is { } took ? (long)took.TotalMilliseconds : null,
                     RepairResult = i.RepairResult,
                     NotDone = i.RunState != CleanupTargetState.Done,
                     NoteKey = i.SkipReason?.Key,
@@ -112,6 +115,7 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(HasFreedAnything));
         OnPropertyChanged(nameof(HasNotFreedAnything));
         OnPropertyChanged(nameof(HistorySlices));
+        InvalidateDurations();
     }
 
     /// <summary>One row's delete button; the file is rewritten right away, so a crash right after does not resurrect it.</summary>

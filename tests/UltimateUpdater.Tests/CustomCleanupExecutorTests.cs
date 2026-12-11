@@ -257,6 +257,56 @@ public class CustomCleanupExecutorTests : IDisposable
     }
 
     [Fact]
+    public async Task A_file_released_before_the_retry_is_deleted()
+    {
+        var task = NewTask();
+        var busy = AddFile(task.SourceFolder, "busy.bin", 42);
+        AddFile(task.SourceFolder, "free.bin", 10);
+        var held = File.Open(busy, FileMode.Open, FileAccess.Read, FileShare.None);
+        var previousDelay = CleanupService.RetryDelay;
+        CleanupService.RetryDelay = TimeSpan.Zero;
+        CleanupService.BeforeRetryForTest.Value = () => held.Dispose();
+        try
+        {
+            var result = await Run(task);
+
+            AssertDone(result, 2);
+            Assert.False(File.Exists(busy));
+        }
+        finally
+        {
+            CleanupService.BeforeRetryForTest.Value = null;
+            CleanupService.RetryDelay = previousDelay;
+            held.Dispose();
+        }
+    }
+
+    [Fact]
+    public async Task A_file_still_held_at_the_retry_stays_skipped_once()
+    {
+        var task = NewTask();
+        var busy = AddFile(task.SourceFolder, "busy.bin", 42);
+        AddFile(task.SourceFolder, "free.bin", 10);
+        using var held = File.Open(busy, FileMode.Open, FileAccess.Read, FileShare.None);
+        var previousDelay = CleanupService.RetryDelay;
+        CleanupService.RetryDelay = TimeSpan.Zero;
+        try
+        {
+            var result = await Run(task);
+
+            Assert.Null(result.RefusedReasonKey);
+            Assert.Equal(1, result.Files);
+            Assert.Equal(1, result.SkippedFiles);
+            Assert.Equal(42L, result.SkippedBytes);
+            Assert.True(File.Exists(busy));
+        }
+        finally
+        {
+            CleanupService.RetryDelay = previousDelay;
+        }
+    }
+
+    [Fact]
     public async Task Cancelling_before_archive_publication_keeps_sources_and_removes_the_partial_file()
     {
         var task = NewMove(CustomTaskZipMode.OneArchive);

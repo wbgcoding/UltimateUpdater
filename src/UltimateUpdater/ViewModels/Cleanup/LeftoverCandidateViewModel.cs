@@ -24,10 +24,18 @@ public sealed partial class LeftoverCandidateViewModel(LeftoverCandidateDto cand
 
     public string SizeText => ByteSize.Format(candidate.SizeBytes);
 
+    /// <summary>"Takes up X on the drive (Y of file content)" when the two figures differ by more than 5 %,
+    /// otherwise nothing (the size then needs no explanation).</summary>
+    public string? SizeTooltip => SizeExplanation.Text(candidate.SizeBytes, candidate.LogicalBytes);
+
     public DateTimeOffset NewestWriteTime => candidate.NewestWriteTime;
 
     public string LastTouchedText =>
         string.Format(LocalizationService.Instance["CleanupLeftoverLastUsed"], NewestWriteTime.ToLocalTime().ToString("d", CultureInfo.CurrentUICulture));
 
-    public void RefreshLocalizedText() => OnPropertyChanged(nameof(LastTouchedText));
+    public void RefreshLocalizedText()
+    {
+        OnPropertyChanged(nameof(LastTouchedText));
+        OnPropertyChanged(nameof(SizeTooltip));
+    }
 }

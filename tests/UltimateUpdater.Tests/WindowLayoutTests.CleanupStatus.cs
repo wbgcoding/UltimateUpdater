@@ -35,6 +35,9 @@ public partial class WindowLayoutTests
         var reportVisible = false;
         var reportTop = double.NaN;
         var reportSharesHistoryRow = false;
+        var copyVisible = false;
+        var copyBesideReport = false;
+        var copyHasName = false;
 
         WpfHarness.OnUiThread(() =>
         {
@@ -129,6 +132,13 @@ public partial class WindowLayoutTests
                 reportVisible = report.Visibility == Visibility.Visible;
                 reportTop = report.TranslatePoint(new Point(0, 0), titleRow).Y;
                 reportSharesHistoryRow = ReferenceEquals(report.Parent, history.Parent);
+
+                // "Copy report" sits right after "Open report", visible in the same states, and is named for a screen reader.
+                var copy = FindByName<FrameworkElement>(content, "CleanupCopyReportButton")!;
+                copyVisible = copy.Visibility == Visibility.Visible && copy.ActualWidth > 0;
+                copyBesideReport = ReferenceEquals(copy.Parent, report.Parent)
+                    && copy.TranslatePoint(new Point(0, 0), titleRow).X >= report.TranslatePoint(new Point(report.ActualWidth, 0), titleRow).X - 0.5;
+                copyHasName = !string.IsNullOrWhiteSpace(System.Windows.Automation.AutomationProperties.GetName(copy));
             }
         });
 
@@ -146,6 +156,10 @@ public partial class WindowLayoutTests
         Assert.True(reportSharesHistoryRow, "the report button is not on the history button's line");
         if (reportVisible)
             Assert.True(Math.Abs(reportTop) < 0.5, $"the report button starts {reportTop:F1}px below the title row's top edge");
+        Assert.Equal(reportVisible, copyVisible);
+        if (copyVisible)
+            Assert.True(copyBesideReport, "the copy button is not right after the report button");
+        Assert.True(copyHasName, "the copy button has no accessible name");
         Assert.True(bandHeight >= 228 - 0.5, $"the header band is {bandHeight:F0}px high");
     }
 

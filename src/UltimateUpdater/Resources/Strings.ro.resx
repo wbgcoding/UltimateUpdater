@@ -1084,6 +1084,51 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>Fișiere omise (în uz): {0}.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Se mai încearcă o dată fișierele care erau în uz…</value>
+  </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Pe baterie: acest pas poate dura mult.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Pe baterie</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Unii pași bifați pot dura mult. Conectează cablul de alimentare ca bateria să nu se golească pe parcurs.</value>
+  </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>sub un minut</value>
+  </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Copiat</value>
+  </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Ocupă {0} pe unitate ({1} de conținut al fișierelor).</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Copiază această curățare ca text</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Copiază raportul</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>data trecută {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Estimat din rulările anterioare pe acest PC; prima rulare folosește valori aproximative.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Aproximativ {0}</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Pornește oricum</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Nu acum</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} fișier era în uz și a fost omis.</value>
   </data>
@@ -1108,6 +1153,21 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} liberi, +{1} după curățare</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>+{0} unități în plus</value>
+  </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Cifra unității poate diferi: alte programe scriu în același timp, iar fișierele mici ocupă pe disc mai mult spațiu decât dimensiunea lor.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} are acum {1} liber</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} are acum {1} liber (+{2})</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} liber</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>Curățarea nu a putut fi finalizată</value>
   </data>
@@ -1116,6 +1176,15 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Fișierele șterse nu pot fi recuperate.</value>
+  </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Acești pași repară sau optimizează Windows și nu șterg fișiere. Pot dura o vreme.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>Rulezi 1 pas?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>Rulezi {0} pași?</value>
   </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Total: {0}</value>

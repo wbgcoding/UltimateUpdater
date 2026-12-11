@@ -31,7 +31,7 @@
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
 
             <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding SizeText}"
-                       FontSize="12" VerticalAlignment="Center"
+                       FontSize="12" VerticalAlignment="Center" ToolTip="{Binding SizeTooltip, Mode=OneWay}"
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
             <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"

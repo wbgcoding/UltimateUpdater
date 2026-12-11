@@ -156,11 +156,11 @@ public class LeftoverAgeWalkTests : IDisposable
     {
         var real = Path.Combine(_root, "real");
         Directory.CreateDirectory(real);
-        File.WriteAllBytes(Path.Combine(real, "a.bin"), new byte[10]);
+        File.WriteAllBytes(Path.Combine(real, "a.bin"), new byte[10_000]);
         var link = Path.Combine(_root, "link");
         TestLinks.CreateJunction(link, real);
 
-        Assert.Equal(10, DirectorySizeWalker.Measure(real, 3, 100));
+        Assert.Equal(TestSizes.Allocated(Path.Combine(real, "a.bin")), DirectorySizeWalker.Measure(real, 3, 100));
         Assert.Equal(0, DirectorySizeWalker.Measure(link, 3, 100));
     }
 

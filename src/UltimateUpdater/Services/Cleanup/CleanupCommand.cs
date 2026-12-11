@@ -62,6 +62,10 @@ public sealed class CleanupCommand
     /// </summary>
     public List<string> ExcludedEntryPaths { get; set; } = new();
 
+    /// <summary>A "clean" only: after its own pass the worker tries the files it found in use once more
+    /// (the same safety checks, on its own list; no path travels over the pipe). Off by default.</summary>
+    public bool RetryInUseOnce { get; set; }
+
     /// <summary>Recycle-bin "clean" only: the rows the user saw in the dialog and left ticked. An item that
     /// reached the bin after the scan is not in it and is never deleted. Null for every other command.</summary>
     public List<string>? ConfirmedEntryPaths { get; set; }

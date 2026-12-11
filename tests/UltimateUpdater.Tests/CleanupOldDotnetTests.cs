@@ -16,9 +16,9 @@ public sealed class CleanupOldDotnetTests : IDisposable
         _dotnet = Path.Combine(_root, "dotnet");
         Directory.CreateDirectory(_dotnet);
         File.WriteAllText(Path.Combine(_dotnet, "dotnet.exe"), "x");
-        Sdk("8.0.100", 1000);
-        Sdk("8.0.101", 500);
-        Sdk("8.0.204", 200);
+        Sdk("8.0.100", 100_000);
+        Sdk("8.0.101", 50_000);
+        Sdk("8.0.204", 20_000);
         ElevationService.IsElevatedForTest.Value = false;
     }
 
@@ -115,8 +115,10 @@ public sealed class CleanupOldDotnetTests : IDisposable
         var entry = Assert.Single(scan.Entries!);
         Assert.Equal(FolderOf("8.0.100"), entry.Path);
         Assert.Equal("Microsoft .NET SDK 8.0.100 (x64)", entry.DisplayName);
-        Assert.Equal(1000, entry.Bytes);
-        Assert.Equal(1000, scan.Bytes);
+        var onDisk = TestSizes.AllocatedUnder(FolderOf("8.0.100"));
+        Assert.True(onDisk > 0);
+        Assert.Equal(onDisk, entry.Bytes);
+        Assert.Equal(onDisk, scan.Bytes);
     }
 
     [Fact]
@@ -162,10 +164,12 @@ public sealed class CleanupOldDotnetTests : IDisposable
     {
         var rig = new Rig { OnRemoved = _ => Directory.Delete(FolderOf("8.0.100"), recursive: true) };
         var service = ServiceWith(rig, "8.0.100", "8.0.101");
+        var onDisk = TestSizes.AllocatedUnder(FolderOf("8.0.100"));
+        Assert.True(onDisk > 0);
 
         var outcome = await service.CleanAsync(Target, null, CancellationToken.None, confirmedEntryPaths: [FolderOf("8.0.100")]);
 
-        Assert.Equal(1000, outcome.FreedBytes);
+        Assert.Equal(onDisk, outcome.FreedBytes);
         Assert.Equal(1, outcome.DeletedFiles);
     }
 

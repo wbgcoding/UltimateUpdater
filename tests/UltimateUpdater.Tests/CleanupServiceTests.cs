@@ -1222,10 +1222,12 @@ public class CleanupServiceTests : IDisposable
     [Fact]
     public async Task Windows_old_is_measured_from_the_folders_that_exist_and_never_through_a_link()
     {
-        var old = PartFolder("Windows.old", ("a.bin", 1000), ("b.bin", 500));
+        var old = PartFolder("Windows.old", ("a.bin", 100_000), ("b.bin", 50_000));
         Directory.CreateDirectory(Path.Combine(old, "sub"));
-        File.WriteAllBytes(Path.Combine(old, "sub", "c.bin"), new byte[250]);
-        var bt = PartFolder("$Windows.~BT", ("d.bin", 300));
+        File.WriteAllBytes(Path.Combine(old, "sub", "c.bin"), new byte[25_000]);
+        var bt = PartFolder("$Windows.~BT", ("d.bin", 30_000));
+        var oldOnDisk = TestSizes.AllocatedUnder(old);
+        var btOnDisk = TestSizes.AllocatedUnder(bt);
         var gone = Path.Combine(_root, "parts", "$Windows.~WS");
         var outside = PartFolder("outside-old", ("secret.bin", 9999));
         var link = Path.Combine(_root, "parts", "link-old");
@@ -1242,9 +1244,9 @@ public class CleanupServiceTests : IDisposable
             var scan = await service.ScanAsync(WindowsOldRow(), CancellationToken.None);
 
             Assert.Equal(2, scan.Entries!.Count);
-            Assert.Equal(1750, scan.Entries.Single(e => e.Path == old).Bytes);
-            Assert.Equal(300, scan.Entries.Single(e => e.Path == bt).Bytes);
-            Assert.Equal(2050, scan.Bytes);
+            Assert.Equal(oldOnDisk, scan.Entries.Single(e => e.Path == old).Bytes);
+            Assert.Equal(btOnDisk, scan.Entries.Single(e => e.Path == bt).Bytes);
+            Assert.Equal(oldOnDisk + btOnDisk, scan.Bytes);
             Assert.Equal("Windows.old", scan.Entries.Single(e => e.Path == old).DisplayName);
             Assert.True(File.Exists(Path.Combine(old, "a.bin")));
             Assert.True(File.Exists(Path.Combine(outside, "secret.bin")));
@@ -1270,7 +1272,8 @@ public class CleanupServiceTests : IDisposable
     [Fact]
     public void The_previous_windows_row_is_measured_by_its_own_scan_and_not_by_the_disk_cleanup_parts()
     {
-        var old = PartFolder("Windows.old2", ("a.bin", 700));
+        var old = PartFolder("Windows.old2", ("a.bin", 700_000));
+        var onDisk = TestSizes.Allocated(Path.Combine(old, "a.bin"));
         var service = new CleanupService(_logging)
         {
             WindowsOldFolders = () => [old],
@@ -1283,7 +1286,7 @@ public class CleanupServiceTests : IDisposable
         File.Delete(Path.Combine(old, "a.bin"));
         var freed = service.FreedByParts(before, CancellationToken.None, service.MeasureWindowsOld);
 
-        Assert.Equal(700, freed.FreedBytes);
+        Assert.Equal(onDisk, freed.FreedBytes);
         Assert.Empty(service.MeasureDiskCleanupParts(CancellationToken.None));
     }
 

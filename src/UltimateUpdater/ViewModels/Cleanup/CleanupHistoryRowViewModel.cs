@@ -30,6 +30,9 @@ public sealed class CleanupHistoryAreaViewModel : ObservableObject
 
     public override string ToString() => Title;
 
+    /// <summary>The stored area, for the copied report.</summary>
+    internal CleanupHistoryArea Area => _area;
+
     /// <summary>The raw resource key, kept alongside <see cref="Title"/> so the history overview can group
     /// areas from different runs by category without re-localizing first.</summary>
     public string TitleKey => _area.TitleKey;
@@ -137,6 +140,7 @@ public sealed partial class CleanupHistoryRowViewModel : ObservableObject
         OnPropertyChanged(nameof(SummaryText));
         OnPropertyChanged(nameof(StoppedText));
         OnPropertyChanged(nameof(DeleteTooltip));
+        OnPropertyChanged(nameof(CopyTooltip));
 
         foreach (var area in Areas)
             area.RefreshLocalizedText();

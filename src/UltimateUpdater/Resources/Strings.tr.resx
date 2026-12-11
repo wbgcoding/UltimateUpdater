@@ -1084,6 +1084,51 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} dosya kullanımda olduğu için atlandı.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Kullanımda olan dosyalar bir kez daha deneniyor…</value>
+  </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Pilde çalışıyor: bu adım uzun sürebilir.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Pilde çalışıyor</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>İşaretli bazı adımlar uzun sürebilir. Pilin yarıda bitmemesi için güç kablosunu tak.</value>
+  </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>bir dakikadan az</value>
+  </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Kopyalandı</value>
+  </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Sürücüde {0} yer kaplıyor ({1} dosya içeriği).</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Bu temizliği metin olarak kopyala</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Raporu kopyala</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} dk</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>son seferde {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Bu bilgisayardaki önceki çalıştırmalardan tahmin edilir; ilk çalıştırmada yaklaşık değerler kullanılır.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Yaklaşık {0}</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Yine de başlat</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Şimdi değil</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} dosya kullanımda olduğu için atlandı.</value>
   </data>
@@ -1108,6 +1153,21 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} boş, temizlikten sonra +{1}</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>+{0} sürücü daha</value>
+  </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Sürücünün değeri farklı olabilir: Diğer programlar aynı anda yazar ve küçük dosyalar diskte boyutlarından daha fazla yer kaplar.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} sürücüsünde şimdi {1} boş alan var</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} sürücüsünde şimdi {1} boş alan var (+{2})</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} boş</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>Temizlik tamamlanamadı</value>
   </data>
@@ -1116,6 +1176,15 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Silinen dosyalar kurtarılamaz.</value>
+  </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Bu adımlar Windows'u onarır veya iyileştirir ve hiçbir dosyayı silmez. Biraz zaman alabilirler.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>1 adım çalıştırılsın mı?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>{0} adım çalıştırılsın mı?</value>
   </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Toplam: {0}</value>

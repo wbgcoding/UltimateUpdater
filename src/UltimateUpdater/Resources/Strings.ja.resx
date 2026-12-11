@@ -1084,6 +1084,51 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} 件のファイルが使用中のためスキップされました。</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>使用中だったファイルをもう一度試しています…</value>
+  </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>バッテリー駆動中：この手順には時間がかかることがあります。</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>バッテリー駆動中</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>チェックした手順の一部には時間がかかることがあります。途中でバッテリーが切れないよう、電源ケーブルを接続してください。</value>
+  </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>1分未満</value>
+  </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>ドライブ上の使用量は {0} です (ファイルの内容は {1})。</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>このクリーンアップをテキストとしてコピー</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>レポートをコピー</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0}分</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>前回 {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>このPCでの過去の実行から見積もっています。初回は大まかな値を使います。</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>約{0}</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>このまま開始</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>今はしない</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} 件のファイルが使用中のためスキップされました。</value>
   </data>
@@ -1108,6 +1153,21 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>空き {0}、クリーンアップ後は +{1}</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>ほか {0} ドライブ</value>
+  </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>ドライブの数値は異なる場合があります。他のプログラムが同時に書き込むことがあり、小さなファイルはサイズよりも多くのディスク領域を使うためです。</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} の空きは {1} になりました</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} の空きは {1} になりました (+{2})</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: 空き {1}</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>クリーンアップを完了できませんでした</value>
   </data>
@@ -1116,6 +1176,15 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>削除したファイルは復元できません。</value>
+  </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>これらのステップは Windows の修復または最適化を行い、ファイルは削除しません。しばらく時間がかかることがあります。</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>1 件のステップを実行しますか？</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>{0} 件のステップを実行しますか？</value>
   </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>合計：{0}</value>

@@ -1084,6 +1084,51 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} Dateien waren in Benutzung und wurden übersprungen.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Versuche Dateien, die in Benutzung waren, noch einmal…</value>
+  </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Läuft auf Akku: Dieser Schritt kann lange dauern.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Läuft auf Akku</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Einige angehakte Schritte können lange dauern. Schließ das Netzkabel an, damit der Akku nicht mittendrin leer wird.</value>
+  </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>unter einer Minute</value>
+  </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Kopiert</value>
+  </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Belegt {0} auf dem Laufwerk ({1} Dateiinhalt).</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Diese Bereinigung als Text kopieren</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Bericht kopieren</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} Min.</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>zuletzt {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Geschätzt aus früheren Läufen auf diesem PC; beim ersten Lauf grobe Werte.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Etwa {0}</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Trotzdem starten</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Jetzt nicht</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} Datei war in Benutzung und wurde übersprungen.</value>
   </data>
@@ -1108,6 +1153,21 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} frei, +{1} nach Bereinigung</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>+{0} weitere Laufwerke</value>
+  </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Die Zahl des Laufwerks kann abweichen: Andere Programme schreiben gleichzeitig, und kleine Dateien belegen mehr Platz, als sie groß sind.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} hat jetzt {1} frei</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} hat jetzt {1} frei (+{2})</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} frei</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>Die Bereinigung konnte nicht abgeschlossen werden</value>
   </data>
@@ -1116,6 +1176,15 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   </data>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Gelöschte Daten lassen sich nicht wiederherstellen.</value>
+  </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Diese Schritte reparieren oder optimieren Windows und löschen keine Dateien. Sie können eine Weile dauern.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>1 Schritt ausführen?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>{0} Schritte ausführen?</value>
   </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Gesamt: {0}</value>

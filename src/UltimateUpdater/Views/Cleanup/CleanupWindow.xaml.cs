@@ -327,6 +327,10 @@ public partial class CleanupWindow
     {
         var loc = LocalizationService.Instance;
 
+        // On battery alone with a long step ticked: one question first; declining leaves everything as it was.
+        if (!_viewModel.ConfirmBatteryBeforeRun())
+            return;
+
         var (headline, warning) = _viewModel.BuildConfirmationTexts();
         var confirmed = Dialogs.Confirm(
             headline,

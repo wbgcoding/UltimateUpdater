@@ -1084,6 +1084,51 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} bestanden waren in gebruik en zijn overgeslagen.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Bestanden die in gebruik waren nog één keer proberen…</value>
+  </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Op de accu: deze stap kan lang duren.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Op de accu</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Sommige aangevinkte stappen kunnen lang duren. Sluit de stroomkabel aan zodat de accu niet halverwege leeg raakt.</value>
+  </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>minder dan een minuut</value>
+  </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Gekopieerd</value>
+  </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Neemt {0} in beslag op de schijf ({1} aan bestandsinhoud).</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Deze opruiming als tekst kopiëren</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Rapport kopiëren</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>vorige keer {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Geschat op basis van eerdere runs op deze pc; de eerste run gebruikt ruwe waarden.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Ongeveer {0}</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Toch starten</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Nu niet</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} bestand was in gebruik en is overgeslagen.</value>
   </data>
@@ -1108,6 +1153,21 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} vrij, +{1} na het opruimen</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>+{0} andere schijven</value>
+  </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>Het cijfer van de schijf kan afwijken: andere programma's schrijven tegelijk en kleine bestanden nemen op schijf meer ruimte in dan hun grootte.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} heeft nu {1} vrij</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} heeft nu {1} vrij (+{2})</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} vrij</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>Het opschonen kon niet worden voltooid</value>
   </data>
@@ -1116,6 +1176,15 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Verwijderde bestanden kunnen niet worden hersteld.</value>
+  </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Deze stappen herstellen of optimaliseren Windows en verwijderen geen bestanden. Ze kunnen even duren.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>1 stap uitvoeren?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>{0} stappen uitvoeren?</value>
   </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Totaal: {0}</value>

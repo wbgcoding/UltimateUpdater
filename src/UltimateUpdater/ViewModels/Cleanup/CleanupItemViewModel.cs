@@ -105,6 +105,12 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     public bool ShowsConsequenceLine =>
         IsSelected && Target.RiskLevel != CleanupRiskLevel.Safe && !string.IsNullOrWhiteSpace(ConsequenceText);
 
+    /// <summary>A long step is ticked while the PC runs on its battery alone: one cautious line under the row. Read on each tick, so plugging in and ticking again clears it.</summary>
+    public bool ShowsBatteryHint =>
+        IsSelected && CleanupPowerCheck.IsLongStep(Target) && CleanupPowerCheck.IsOnBatteryOnly();
+
+    public string BatteryHintText => LocalizationService.Instance["CleanupBatteryRowHint"];
+
     public string RiskLevelText => LocalizationService.Instance[RiskLevelKey(Target.RiskLevel)];
 
     public string RiskTooltip => BuildRiskTooltip(Target.RiskLevel, ConsequenceText);
@@ -338,6 +344,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(Description));
         OnPropertyChanged(nameof(ConsequenceText));
         OnPropertyChanged(nameof(ShowsConsequenceLine));
+        OnPropertyChanged(nameof(BatteryHintText));
+        OnPropertyChanged(nameof(LastDurationText));
         OnPropertyChanged(nameof(RiskLevelText));
         OnPropertyChanged(nameof(RiskTooltip));
         OnPropertyChanged(nameof(SelectedEntryRiskHint));
@@ -398,6 +406,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
         OnPropertyChanged(nameof(ChosenSizeText));
         OnPropertyChanged(nameof(ShowsConsequenceLine));
+        OnPropertyChanged(nameof(ShowsBatteryHint));
         RaiseSelectedRisk();
         _onSelectionChanged();
     }

@@ -148,7 +148,8 @@ public sealed partial class CleanupHeadlessRunner(
             return Previewed(
                 plan.NotDone.Count > 0 ? CleanupRunOutcome.CompletedWithSkips : CleanupRunOutcome.Completed,
                 rows,
-                plan.NotDone);
+                plan.NotDone,
+                viewModel.EstimateDuration(plan.Ticked));
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -168,10 +169,10 @@ public sealed partial class CleanupHeadlessRunner(
 
     private CleanupPreview Previewed(
         CleanupRunOutcome outcome, IReadOnlyList<CleanupPreviewRow> rows,
-        IReadOnlyList<CleanupNotDoneTarget>? notDone = null)
+        IReadOnlyList<CleanupNotDoneTarget>? notDone = null, TimeSpan? estimatedDuration = null)
     {
         var preview = new CleanupPreview(
-            outcome, rows.Where(r => r.WillRun).Sum(r => r.Bytes), rows, notDone ?? [], EstimatedDuration: null);
+            outcome, rows.Where(r => r.WillRun).Sum(r => r.Bytes), rows, notDone ?? [], estimatedDuration);
         logging.Info(
             $"Cleanup preview: {outcome}, {ByteSize.Format(preview.FoundBytes)} found, "
             + $"{preview.Rows.Count(r => r.WillRun)} to clean, {preview.NotDone.Count} left out.");

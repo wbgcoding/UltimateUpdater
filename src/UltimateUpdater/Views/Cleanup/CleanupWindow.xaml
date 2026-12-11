@@ -123,6 +123,39 @@
                         </Style>
                     </ui:Button.Style>
                 </ui:Button>
+                <!-- The same report as text on the clipboard; the icon turns into a check mark for a moment. -->
+                <ui:Button x:Name="CleanupCopyReportButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           Margin="8,0,0,0" VerticalAlignment="Center"
+                           Command="{Binding CopyReportCommand}"
+                           ToolTip="{Binding CopyReportTooltip, Mode=OneWay}"
+                           AutomationProperties.Name="{Binding Loc[CleanupCopyReport], Mode=OneWay}">
+                    <ui:Button.Icon>
+                        <ui:SymbolIcon Symbol="Copy24" FontSize="18">
+                            <ui:SymbolIcon.Style>
+                                <Style TargetType="ui:SymbolIcon">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ReportJustCopied}" Value="True">
+                                            <Setter Property="Symbol" Value="Checkmark24"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:SymbolIcon.Style>
+                        </ui:SymbolIcon>
+                    </ui:Button.Icon>
+                    <ui:Button.Style>
+                        <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusKind}" Value="Done">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding StatusKind}" Value="Stopped">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:Button.Style>
+                </ui:Button>
             </StackPanel>
         </Grid>
 
@@ -163,6 +196,12 @@
                            Style="{StaticResource TabularNumberText}"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 <TextBlock Text="{Binding FileCountText}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                <!-- What the ticked areas would take, from this PC's earlier runs; only while choosing. -->
+                <TextBlock x:Name="EstimatedDurationLine" Text="{Binding EstimatedDurationText, Mode=OneWay}"
+                           FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"
+                           ToolTip="{Binding Loc[CleanupEstimatedDurationTooltip], Mode=OneWay}"
+                           Visibility="{Binding ShowsEstimatedDuration, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
                 <!-- A small bar list of the top three areas, each bar scaled against the biggest of the
@@ -228,6 +267,22 @@
                            Style="{StaticResource TabularNumberText}"
                            Visibility="{Binding HasFreeSpaceNow, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+                <!-- Further drives the ticked rows reach (a second recycle bin, a defragmentation row):
+                     one line each, the rest as "+N more drives". -->
+                <ItemsControl x:Name="OtherDrivesList" ItemsSource="{Binding OtherDriveLines}" Margin="0,2,0,0"
+                              Visibility="{Binding HasOtherDrives, Converter={StaticResource BoolToVisibility}}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
+                                       Style="{StaticResource TabularNumberText}"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{Binding MoreDrivesText}" FontSize="11" Margin="0,2,0,0"
+                           Visibility="{Binding HasMoreDrives, Converter={StaticResource BoolToVisibility}}"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
                 <TextBlock Text="{Binding Loc[CleanupLastRunLabel]}" FontSize="11" Margin="0,14,0,0"
                            Visibility="{Binding HasLastCleanup, Converter={StaticResource BoolToVisibility}}"
@@ -375,6 +430,25 @@
                                Visibility="{Binding IsFinished, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 </Grid>
+
+                <!-- After the run: what the drives really have now, read from the disk, with the reason the
+                     figure may differ from "freed" (shown only when it does). -->
+                <StackPanel x:Name="CleanupRealGainBlock" Margin="0,6,0,0"
+                            Visibility="{Binding HasRealGain, Converter={StaticResource BoolToVisibility}}">
+                    <ItemsControl x:Name="RealGainList" ItemsSource="{Binding RealGainLines}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
+                                           Style="{StaticResource TabularNumberText}"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="RealGainExplain" Text="{Binding RealGainExplainText}" FontSize="11"
+                               TextWrapping="Wrap" Margin="0,4,0,0"
+                               Visibility="{Binding ShowsRealGainExplanation, Converter={StaticResource BoolToVisibility}}"
+                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                </StackPanel>
             </StackPanel>
 
             <Grid x:Name="CleanupRingBox" Grid.Column="1" Width="240" Height="240" HorizontalAlignment="Center"

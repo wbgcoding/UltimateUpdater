@@ -1084,6 +1084,51 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} 个文件正在使用中，已跳过。</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>正在再试一次之前被占用的文件…</value>
+  </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>正在使用电池：此步骤可能需要很长时间。</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>正在使用电池</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>勾选的部分步骤可能需要很长时间。请连接电源线，以免电池中途耗尽。</value>
+  </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>不到一分钟</value>
+  </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>在驱动器上占用 {0}(文件内容 {1})。</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>将此次清理复制为文本</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>复制报告</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>上次 {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>根据此电脑上之前的运行情况估算；首次运行使用粗略值。</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>约 {0}</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>仍然开始</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>暂不</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} 个文件正在使用中，已跳过。</value>
   </data>
@@ -1108,6 +1153,21 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>可用 {0}，清理后 +{1}</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>另有 {0} 个驱动器</value>
+  </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>驱动器显示的数字可能不同：其他程序会同时写入，小文件在磁盘上占用的空间也比其大小更多。</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} 现在有 {1} 可用空间</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} 现在有 {1} 可用空间 (+{2})</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: 可用 {1}</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>清理无法完成</value>
   </data>
@@ -1116,6 +1176,15 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>已删除的文件无法恢复。</value>
+  </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>这些步骤会修复或优化 Windows，不会删除任何文件。可能需要一些时间。</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>要执行 1 个步骤吗？</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>要执行 {0} 个步骤吗？</value>
   </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>总计：{0}</value>

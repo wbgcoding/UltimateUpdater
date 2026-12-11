@@ -1084,6 +1084,51 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="CleanupSkippedFiles" xml:space="preserve">
     <value>{0} arquivos estavam em uso e foram ignorados.</value>
   </data>
+  <data name="CleanupRetryingLocked" xml:space="preserve">
+    <value>Tentando mais uma vez os arquivos que estavam em uso…</value>
+  </data>
+  <data name="CleanupBatteryRowHint" xml:space="preserve">
+    <value>Na bateria: esta etapa pode demorar muito.</value>
+  </data>
+  <data name="CleanupBatteryHeadline" xml:space="preserve">
+    <value>Na bateria</value>
+  </data>
+  <data name="CleanupBatteryBody" xml:space="preserve">
+    <value>Algumas etapas marcadas podem demorar muito. Conecte o cabo de alimentação para que a bateria não acabe no meio.</value>
+  </data>
+  <data name="CleanupDurationUnderMinute" xml:space="preserve">
+    <value>menos de um minuto</value>
+  </data>
+  <data name="CleanupCopied" xml:space="preserve">
+    <value>Copiado</value>
+  </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Ocupa {0} na unidade ({1} de conteúdo de ficheiros).</value>
+  </data>
+  <data name="CleanupCopyReportTooltip" xml:space="preserve">
+    <value>Copiar esta limpeza como texto</value>
+  </data>
+  <data name="CleanupCopyReport" xml:space="preserve">
+    <value>Copiar relatório</value>
+  </data>
+  <data name="CleanupDurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="CleanupRowDuration" xml:space="preserve">
+    <value>da última vez {0}</value>
+  </data>
+  <data name="CleanupEstimatedDurationTooltip" xml:space="preserve">
+    <value>Estimado com base em execuções anteriores neste PC; a primeira execução usa valores aproximados.</value>
+  </data>
+  <data name="CleanupEstimatedDuration" xml:space="preserve">
+    <value>Cerca de {0}</value>
+  </data>
+  <data name="CleanupBatteryContinue" xml:space="preserve">
+    <value>Iniciar mesmo assim</value>
+  </data>
+  <data name="CleanupBatteryWait" xml:space="preserve">
+    <value>Agora não</value>
+  </data>
   <data name="CleanupSkippedFilesOne" xml:space="preserve">
     <value>{0} arquivo estava em uso e foi ignorado.</value>
   </data>
@@ -1108,6 +1153,21 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="CleanupFreeSpaceNow" xml:space="preserve">
     <value>{0} livres, +{1} após a limpeza</value>
   </data>
+  <data name="CleanupFreeSpaceMoreDrives" xml:space="preserve">
+    <value>+{0} unidades a mais</value>
+  </data>
+  <data name="CleanupRealGainExplain" xml:space="preserve">
+    <value>O valor da unidade pode diferir: outros programas gravam ao mesmo tempo e os arquivos pequenos ocupam mais espaço em disco do que o seu tamanho.</value>
+  </data>
+  <data name="CleanupRealGainNegative" xml:space="preserve">
+    <value>{0} agora tem {1} livres</value>
+  </data>
+  <data name="CleanupRealGain" xml:space="preserve">
+    <value>{0} agora tem {1} livres (+{2})</value>
+  </data>
+  <data name="CleanupFreeSpaceDrive" xml:space="preserve">
+    <value>{0}: {1} livres</value>
+  </data>
   <data name="CleanupFailedHeadline" xml:space="preserve">
     <value>Não foi possível concluir a limpeza</value>
   </data>
@@ -1116,6 +1176,15 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   </data>
   <data name="CleanupConfirmWarning" xml:space="preserve">
     <value>Os arquivos excluídos não podem ser recuperados.</value>
+  </data>
+  <data name="CleanupConfirmWarningSteps" xml:space="preserve">
+    <value>Estes passos reparam ou otimizam o Windows e não excluem arquivos. Podem demorar um pouco.</value>
+  </data>
+  <data name="CleanupConfirmHeadlineStepsOne" xml:space="preserve">
+    <value>Executar 1 passo?</value>
+  </data>
+  <data name="CleanupConfirmHeadlineSteps" xml:space="preserve">
+    <value>Executar {0} passos?</value>
   </data>
   <data name="CleanupConfirmTotal" xml:space="preserve">
     <value>Total: {0}</value>

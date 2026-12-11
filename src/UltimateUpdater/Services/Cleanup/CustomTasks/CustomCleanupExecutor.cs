@@ -88,6 +88,9 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
             return new(files.Count, files.Sum(file => file.Length), 0, 0, null);
 
         var tally = new RunTally(progress, files.Count);
+        var skippedFiles = new List<ListedFile>();
+        MoveTarget? retryTarget = null;
+        var retryable = true;
         if (destinationPath is not null && files.Count > 0)
         {
             var destination = CustomCleanupPathValidator.Validate(
@@ -100,14 +103,30 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
 
             var target = new MoveTarget(rechecked, destinationPins.FinalPath,
                 string.Equals(Path.GetPathRoot(sourcePath), Path.GetPathRoot(rechecked), StringComparison.OrdinalIgnoreCase));
+            retryTarget = target;
             if (task.Zip == CustomTaskZipMode.OneArchive)
+            {
+                // One archive is written in one go: a file it could not take is not tried again on its own.
+                retryable = false;
                 MoveIntoOneArchive(task, sourcePath, sourcePins.FinalPath, files, filter, target, now, tally, ct);
+            }
             else
-                RunFiles(task, sourcePins.FinalPath, files, filter, target, now, tally, ct);
+            {
+                RunFiles(task, sourcePins.FinalPath, files, filter, target, now, tally, ct, skippedFiles);
+            }
         }
         else
         {
-            RunFiles(task, sourcePins.FinalPath, files, filter, target: null, now, tally, ct);
+            RunFiles(task, sourcePins.FinalPath, files, filter, target: null, now, tally, ct, skippedFiles);
+        }
+
+        // Files another program held get one more try after a pause, through the very same checks.
+        if (retryable && skippedFiles.Count > 0)
+        {
+            ct.WaitHandle.WaitOne(CleanupService.RetryDelay);
+            ct.ThrowIfCancellationRequested();
+            CleanupService.BeforeRetryForTest.Value?.Invoke();
+            RunFiles(task, sourcePins.FinalPath, skippedFiles, filter, retryTarget, now, tally, ct, retrying: true);
         }
 
         if (task.RemoveEmptySubfolders)
@@ -126,11 +145,17 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
     }
 
     private void RunFiles(CustomCleanupTask task, string rootFinal, IReadOnlyList<ListedFile> files,
-        TaskFilter filter, MoveTarget? target, DateTime now, RunTally tally, CancellationToken ct)
+        TaskFilter filter, MoveTarget? target, DateTime now, RunTally tally, CancellationToken ct,
+        List<ListedFile>? skippedOut = null, bool retrying = false)
     {
         foreach (var file in files)
         {
             ct.ThrowIfCancellationRequested();
+
+            // The second attempt takes the file back out of the skipped figure first; a file that is skipped again is counted again.
+            if (retrying)
+                tally.Unskip(file.Length);
+            var skippedBefore = tally.SkippedFiles;
             try
             {
                 var readData = target is { } destination && (!destination.SameDrive || task.Zip != CustomTaskZipMode.None);
@@ -145,7 +170,12 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
                 tally.Skip(file.Length);
             }
 
-            tally.Advance(file.Name);
+            if (skippedOut is not null && tally.SkippedFiles > skippedBefore && skippedOut.Count < CleanupService.MaxInUsePaths)
+                skippedOut.Add(file);
+
+            // The second attempt is no new step: the bar already counted this file once.
+            if (!retrying)
+                tally.Advance(file.Name);
         }
     }
 
@@ -346,10 +376,19 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
             _bytes += bytes;
         }
 
+        public int SkippedFiles => _skippedFiles;
+
         public void Skip(long bytes)
         {
             _skippedFiles++;
             _skippedBytes += bytes;
+        }
+
+        /// <summary>Takes one skipped file back out of the figures before its second attempt.</summary>
+        public void Unskip(long bytes)
+        {
+            _skippedFiles = Math.Max(0, _skippedFiles - 1);
+            _skippedBytes = Math.Max(0, _skippedBytes - bytes);
         }
 
         public void ReportArchiveEntry(string name, int attempted) => Report(name, 50.0 * attempted / total);

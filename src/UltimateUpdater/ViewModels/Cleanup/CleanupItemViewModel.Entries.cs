@@ -257,6 +257,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     private long _omittedEntryBytes;
     private IReadOnlyList<RecycleBinDriveSummary> _recycleBinDrives = [];
 
+    /// <summary>The drive roots the last recycle-bin scan found a bin on; empty for every other row.</summary>
+    internal IEnumerable<string> RecycleBinDriveRoots => _recycleBinDrives.Select(d => d.Root);
+
     /// <summary>The line under the whole list, suppressed while every drive states its own share in its group header.</summary>
     public bool HasOmittedEntries => _omittedEntryCount > 0 && !GroupsByDrive;
 

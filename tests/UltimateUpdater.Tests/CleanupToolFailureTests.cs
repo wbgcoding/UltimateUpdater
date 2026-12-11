@@ -213,7 +213,8 @@ public class CleanupToolFailureTests : IDisposable
     {
         var folder = Path.Combine(_root, "Windows.old");
         Directory.CreateDirectory(folder);
-        File.WriteAllBytes(Path.Combine(folder, "a.bin"), new byte[1200]);
+        File.WriteAllBytes(Path.Combine(folder, "a.bin"), new byte[1_200_000]);
+        var onDisk = TestSizes.Allocated(Path.Combine(folder, "a.bin"));
         var args = Path.Combine(_root, "args.txt");
         var script = Script("cleanmgr-old.cmd", $"echo %* > \"{args}\"\r\ndel \"{Path.Combine(folder, "a.bin")}\"");
         var written = new List<(int Number, string[] Handlers)>();
@@ -232,7 +233,7 @@ public class CleanupToolFailureTests : IDisposable
             null, CancellationToken.None);
 
         Assert.False(outcome.Failed);
-        Assert.Equal(1200, outcome.FreedBytes);
+        Assert.Equal(onDisk, outcome.FreedBytes);
         Assert.Contains("/sagerun:4712", File.ReadAllText(args), StringComparison.Ordinal);
         var profile = Assert.Single(written);
         Assert.Equal(4712, profile.Number);

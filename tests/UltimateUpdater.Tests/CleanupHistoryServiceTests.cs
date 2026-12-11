@@ -286,4 +286,23 @@ public class CleanupHistoryServiceTests : IDisposable
         Assert.Single(Directory.GetFiles(directory, "*.corrupt*.json"));
         Assert.Single(service.Load());
     }
+
+    [Fact]
+    public void Duration_round_trips()
+    {
+        var path = TempHistoryPath();
+        var service = new CleanupHistoryService(new LoggingService(), path);
+        var entry = Entry(DateTimeOffset.UtcNow);
+        entry.Areas =
+        [
+            new CleanupHistoryArea { Id = "temp", TitleKey = "x", DurationMs = 12_345 },
+            new CleanupHistoryArea { Id = "skipped", TitleKey = "x", NotDone = true },
+        ];
+
+        service.Append(entry);
+
+        var areas = new CleanupHistoryService(new LoggingService(), path).Load().Single().Areas;
+        Assert.Equal(12_345, areas[0].DurationMs);
+        Assert.Null(areas[1].DurationMs);
+    }
 }

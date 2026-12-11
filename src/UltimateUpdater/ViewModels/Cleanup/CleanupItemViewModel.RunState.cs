@@ -55,8 +55,42 @@ public sealed partial class CleanupItemViewModel : ObservableObject
             _ => "CleanupStateWaiting",
         }];
 
+    /// <summary>What this PC took for the area on earlier runs (the median of the last few); set by the window's view model from the history, null when it never finished the area.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsLastDuration))]
+    [NotifyPropertyChangedFor(nameof(LastDurationText))]
+    private TimeSpan? lastRunTook;
+
+    public bool ShowsLastDuration => LastRunTook is not null;
+
+    /// <summary>"last time 3 min", under the row's description.</summary>
+    public string LastDurationText => LastRunTook is { } took
+        ? string.Format(LocalizationService.Instance["CleanupRowDuration"], CleanupDurationText.Format(took, floorAtMinute: false))
+        : string.Empty;
+
+    private long _runStartedTicks;
+
+    /// <summary>How long the area took in the latest run, from "running" to "done"; null until it finished. A skipped or stopped area ended early and says nothing about its length.</summary>
+    internal TimeSpan? RunDuration { get; private set; }
+
     partial void OnRunStateChanged(CleanupTargetState value)
     {
+        switch (value)
+        {
+            case CleanupTargetState.Running:
+                _runStartedTicks = System.Diagnostics.Stopwatch.GetTimestamp();
+                RunDuration = null;
+                break;
+            case CleanupTargetState.Done when _runStartedTicks != 0:
+                RunDuration = System.Diagnostics.Stopwatch.GetElapsedTime(_runStartedTicks);
+                _runStartedTicks = 0;
+                break;
+            default:
+                _runStartedTicks = 0;
+                RunDuration = null;
+                break;
+        }
+
         OnPropertyChanged(nameof(ShowsRunState));
         OnPropertyChanged(nameof(RunStateIsSuccess));
         OnPropertyChanged(nameof(RunStateIsCaution));

@@ -280,6 +280,7 @@ public partial class CleanupViewModel
         SkippedBytes = 0;
         ProtectedFiles = 0;
         ProtectedBytes = 0;
+        _retryCandidates.Clear();
 
         var elevatedTargets = ElevatedItems(selected);
 
@@ -323,6 +324,9 @@ public partial class CleanupViewModel
         var diskCleanupLane = selected.Where(i => LaneFor(i.Target.Kind) == CleanupLane.DiskCleanup).ToList();
         var defragLane = selected.Where(i => LaneFor(i.Target.Kind) == CleanupLane.Defrag).ToList();
 
+        // The starting figure of the real-gain comparison, read before anything of this run touches the disk.
+        RecordFreeBeforeRun();
+
         // One restore-point decision for the run, started before any lane so it runs in parallel with the repair, disk-cleanup and defrag lanes. Only the file lane removes anything, so only it waits on the result.
         var restorePointTask = NeedsRestorePointForRun(selected, elevationRefused)
             ? CreateRestorePointAsync(_cleanCts.Token)
@@ -339,6 +343,9 @@ public partial class CleanupViewModel
                 () => RunLaneInOrderAsync(diskCleanupLane, elevatedTargets, _cleanCts.Token),
                 () => RunLaneInOrderAsync(defragLane, elevatedTargets, _cleanCts.Token),
                 restorePointTask));
+
+            // Every lane is done: what was in use gets one more try before the result is shown.
+            await RetryLockedFilesAsync(_cleanCts.Token);
         }
         catch (OperationCanceledException)
         {
@@ -380,6 +387,9 @@ public partial class CleanupViewModel
 
             StopRunClock();
             WasStopped = cancelled;
+
+            // The run changed the disk: every affected drive is read again before the finished state shows.
+            RefreshDriveFree();
             Phase = CleanupPhase.Finished;
             _logging.Event(
                 ActivityLog.Cleanup,
@@ -496,6 +506,9 @@ public partial class CleanupViewModel
                     ProtectedFiles: outcome.ProtectedFiles + localOutcome.ProtectedFiles,
                     ProtectedBytes: outcome.ProtectedBytes + localOutcome.ProtectedBytes);
             }
+
+            // Files another program held get one more try once every lane is done.
+            RememberInUseFiles(item, frozen, outcome);
 
             // The live part already counted is swapped for the outcome's own figure.
             settled = true;

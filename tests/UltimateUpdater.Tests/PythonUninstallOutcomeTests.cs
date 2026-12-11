@@ -207,8 +207,10 @@ public class PythonUninstallOutcomeTests : IDisposable
     {
         ElevationService.IsElevatedForTest.Value = false;
         var (registry, selected, uninstallers) = ThreeInterpreters();
-        FillSitePackages(selected[0], 1000);
-        FillSitePackages(selected[1], 2000);
+        FillSitePackages(selected[0], 100_000);
+        FillSitePackages(selected[1], 200_000);
+        var onDisk = TestSizes.AllocatedUnder(Path.Combine(Path.GetDirectoryName(selected[1])!, "Lib", "site-packages"));
+        Assert.True(onDisk > 0);
         PythonVersionCleanupExecutor.RunnerForTest.Value = (file, _, _, _) =>
             Task.FromResult(new ProcessResult(string.Equals(file, uninstallers[0], StringComparison.OrdinalIgnoreCase) ? 1 : 0, "", ""));
 
@@ -216,6 +218,6 @@ public class PythonUninstallOutcomeTests : IDisposable
 
         Assert.Equal(1, outcome.DeletedFiles);
         Assert.Equal(1, outcome.SkippedFiles);
-        Assert.Equal(2000, outcome.FreedBytes);
+        Assert.Equal(onDisk, outcome.FreedBytes);
     }
 }

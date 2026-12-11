@@ -116,6 +116,7 @@ public partial class CleanupViewModel
             ExcludedEntryPaths = command == "clean" && targets is [{ } onlyItem]
                 ? SelectionFor(onlyItem).ExcludedPaths.ToList()
                 : [],
+            RetryInUseOnce = command == "clean",
             ConfirmedEntryPaths = command == "clean" && targets is [{ Target.Kind: CleanupKind.RecycleBin } onlyBin]
                 ? SelectionFor(onlyBin).ConfirmedEntryPaths?.ToList()
                 : null,

@@ -150,11 +150,27 @@ public partial class WindowLayoutTests
             foreach (var item in viewModel.Items)
                 item.IsScanning = false;
 
+            // The run left the drive with 3 GB more free than the run reports freed: the real gain and its explanation show.
+            var freeNow = 100_000_000_000L;
+            viewModel.IsLocalFixedReader = _ => true;
+            viewModel.FreeBytesReader = _ => freeNow;
+            viewModel.RecordFreeBeforeRun();
+            freeNow += 3_000_000_000L;
+            viewModel.RefreshDriveFree();
             viewModel.Phase = CleanupPhase.Finished;
 
             var window = new CleanupWindow(viewModel) { DisplayPercent = 100 };
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, "cleanup-finished-de", (int)window.Width, (int)window.Height);
+
+            var gainList = FindByName<ItemsControl>(content, "RealGainList");
+            var explain = FindByName<TextBlock>(content, "RealGainExplain");
+            Assert.NotNull(gainList);
+            Assert.NotNull(explain);
+            Assert.True(gainList!.ActualHeight > 0, "the real-gain line is not laid out");
+            Assert.True(explain!.ActualHeight > 0 && explain.Visibility == Visibility.Visible, "the explanation is not shown");
+            var gainRight = gainList.TransformToAncestor(content).Transform(new Point(0, 0)).X + gainList.ActualWidth;
+            Assert.True(gainRight <= content.ActualWidth, $"the real-gain line leaves the window ({gainRight:0.0})");
 
             var rescan = FindByName<Button>(content, "RescanButton");
             var clean = FindByName<Button>(content, "CleanButton");

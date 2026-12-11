@@ -99,10 +99,16 @@ public partial class CleanupViewModel : ObservableObject
         _cleanupHistory = history ?? new CleanupHistoryService(logging);
         _catalogBuilder = catalogBuilder ?? CleanupCatalog.Build;
 
+        // The system drive's free space at open; the affected set widens once rows are ticked.
+        RefreshDriveFree();
+
         CatalogReadyTask = LoadCatalogAsync();
 
         foreach (var entry in _cleanupHistory.Load())
             History.Add(new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry));
+
+        // A row measured while the catalogue loaded may already have built the estimator from an empty history.
+        _durationEstimator = null;
 
         // Runs only while a cleanup does (started/stopped by RunCleanupAsync); an idle dialog owns no timer.
         _entryProgressTimer = new System.Windows.Threading.DispatcherTimer(
@@ -243,8 +249,12 @@ public partial class CleanupViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedCountText));
         OnPropertyChanged(nameof(SelectedOfFoundText));
         OnPropertyChanged(nameof(FileCountText));
+        OnPropertyChanged(nameof(EstimatedDurationText));
         OnPropertyChanged(nameof(TopAreas));
         OnPropertyChanged(nameof(FreeSpaceNowText));
+        OnPropertyChanged(nameof(OtherDriveLines));
+        OnPropertyChanged(nameof(MoreDrivesText));
+        RaiseRealGain();
         OnPropertyChanged(nameof(LastCleanupText));
         OnPropertyChanged(nameof(EmptyCountText));
         OnPropertyChanged(nameof(TotalText));
@@ -266,6 +276,7 @@ public partial class CleanupViewModel : ObservableObject
         OnPropertyChanged(nameof(AreaOfTotalText));
         OnPropertyChanged(nameof(FreedText));
         OnPropertyChanged(nameof(LiveFreedText));
+        OnPropertyChanged(nameof(CopyReportTooltip));
 
         foreach (var item in Items)
             item.RefreshLocalizedText();
