@@ -29,7 +29,8 @@ internal readonly record struct LargeItemActionOutcome(LargeItemActionResult Res
 /// a link, and the leaf itself no link. A permanent delete then goes through handles opened and checked first
 /// (<see cref="VerifiedDelete"/> under a locked parent or root), so a folder swapped for a junction in between
 /// is refused instead of followed. Links inside a deleted folder are never entered and keep the folder alive.
-/// Never elevated.
+/// A recycle hands the path to the shell, which cannot take a handle: a pin proves the leaf right before and
+/// says afterwards whether that very object reached the bin. Never elevated.
 /// </summary>
 internal static class LargeItemDeleter
 {
@@ -41,7 +42,13 @@ internal static class LargeItemDeleter
         Delete(path, isFolder, LargeItemProtection.IsProtected, logging);
 
     internal static LargeItemActionOutcome Recycle(
-        string path, bool isFolder, Func<string, bool, bool> isProtected, LoggingService logging, CancellationToken ct)
+        string path, bool isFolder, Func<string, bool, bool> isProtected, LoggingService logging, CancellationToken ct) =>
+        Recycle(path, isFolder, isProtected, logging, ct, RecycleBinDeleter.DeleteToRecycleBin);
+
+    /// <summary>The recycle with the shell call injectable (test seam).</summary>
+    internal static LargeItemActionOutcome Recycle(
+        string path, bool isFolder, Func<string, bool, bool> isProtected, LoggingService logging, CancellationToken ct,
+        Func<string, LoggingService, CancellationToken, bool> recycleByShell)
     {
         if (!TryRecheck(path, isFolder, isProtected, out var full, out var early))
             return early;
@@ -54,11 +61,30 @@ internal static class LargeItemDeleter
             return new(LargeItemActionResult.Refused, 0);
         }
 
+        // The shell resolves the path again, so the leaf is proven by a handle right before the call and the same
+        // handle says afterwards where that object went (see LargeItemPin).
+        using var pin = LargeItemPin.TryOpen(full, isFolder);
+        if (pin is null)
+        {
+            if (!Exists(full, isFolder))
+                return new(LargeItemActionResult.Vanished, 0);
+
+            logging.Warn($"Large items: '{full}' is not the plain item that was listed; left alone.");
+            return new(LargeItemActionResult.Refused, 0);
+        }
+
         try
         {
-            return RecycleBinDeleter.DeleteToRecycleBin(full, logging, ct)
-                ? new(LargeItemActionResult.Done, 0)
-                : new(Exists(full, isFolder) ? LargeItemActionResult.Failed : LargeItemActionResult.Vanished, 0);
+            if (!recycleByShell(full, logging, ct))
+                return new(Exists(full, isFolder) ? LargeItemActionResult.Failed : LargeItemActionResult.Vanished, 0);
+
+            if (!pin.EndedUpInRecycleBin())
+            {
+                logging.Warn($"Large items: '{full}' changed while it was recycled; the item that was listed is still there.");
+                return new(LargeItemActionResult.Failed, 0);
+            }
+
+            return new(LargeItemActionResult.Done, 0);
         }
         catch (UnauthorizedAccessException)
         {

@@ -185,6 +185,107 @@ public sealed class LargeItemsDeleteTests : IDisposable
         Assert.True(Directory.Exists(link));
     }
 
+    private LargeItemActionOutcome Recycle(
+        string path, bool isFolder, Func<string, LoggingService, CancellationToken, bool> shell) =>
+        LargeItemDeleter.Recycle(path, isFolder, NotProtected, _logging, CancellationToken.None, shell);
+
+    [Fact]
+    public void A_folder_swapped_for_a_junction_just_before_the_recycle_is_refused_and_the_shell_never_called()
+    {
+        var outside = Make(@"outside\precious.bin");
+        var victim = Path.Combine(_root, "victim");
+        Directory.CreateDirectory(victim);
+        File.WriteAllBytes(Path.Combine(victim, "x.bin"), new byte[10]);
+
+        // The window after the checks and the parent lock, before the pin is opened: the parent is what gets locked.
+        CleanupSafety.BeforeLockOpenForTest.Value = path =>
+        {
+            if (string.Equals(path, _root, StringComparison.OrdinalIgnoreCase))
+            {
+                Directory.Delete(victim, recursive: true);
+                TestLinks.CreateJunction(victim, Path.GetDirectoryName(outside)!);
+            }
+        };
+
+        var called = false;
+        var outcome = Recycle(victim, isFolder: true, (_, _, _) => called = true);
+
+        Assert.Equal(LargeItemActionResult.Refused, outcome.Result);
+        Assert.False(called);
+        Assert.True(File.Exists(outside));
+    }
+
+    [Fact]
+    public void A_leaf_swapped_for_a_junction_during_the_shell_call_is_never_reported_as_recycled()
+    {
+        var outside = Make(@"outside\precious.bin");
+        var victim = Path.Combine(_root, "victim");
+        Directory.CreateDirectory(victim);
+        File.WriteAllBytes(Path.Combine(victim, "x.bin"), new byte[10]);
+        var moved = victim + ".moved";
+
+        // The shell resolves the path again: here it finds a junction and removes just that link.
+        var outcome = Recycle(victim, isFolder: true, (path, _, _) =>
+        {
+            Directory.Move(path, moved);
+            TestLinks.CreateJunction(path, Path.GetDirectoryName(outside)!);
+            Directory.Delete(path); // a junction goes as a link, its target is not touched
+            return true;
+        });
+
+        Assert.Equal(LargeItemActionResult.Failed, outcome.Result);
+        Assert.True(File.Exists(outside));
+        Assert.True(File.Exists(Path.Combine(moved, "x.bin")));
+    }
+
+    [Fact]
+    public void A_file_the_shell_could_not_recycle_is_a_failure_and_stays()
+    {
+        var file = Make(@"files\kept.bin");
+
+        var outcome = Recycle(file, isFolder: false, (_, _, _) => false);
+
+        Assert.Equal(LargeItemActionResult.Failed, outcome.Result);
+        Assert.True(File.Exists(file));
+    }
+
+    [Fact]
+    public void A_missing_item_is_not_recycled_and_reported_as_gone()
+    {
+        var outcome = Recycle(Path.Combine(_root, "nope.bin"), isFolder: false, (_, _, _) => true);
+
+        Assert.Equal(LargeItemActionResult.Vanished, outcome.Result);
+    }
+
+    [Fact]
+    public void A_real_recycle_moves_the_pinned_file_into_the_bin_and_is_reported_done()
+    {
+        var file = Make("wu-recyclebin-large-" + Guid.NewGuid().ToString("N") + ".bin", 2048);
+        try
+        {
+            var outcome = LargeItemDeleter.Recycle(file, false, NotProtected, _logging, CancellationToken.None);
+
+            Assert.Equal(LargeItemActionResult.Done, outcome.Result);
+            Assert.False(File.Exists(file));
+        }
+        finally
+        {
+            File.Delete(file);
+            RecycledItemCleanup.Remove(file);
+        }
+    }
+
+    [Theory]
+    [InlineData(@"\\?\C:\$RECYCLE.BIN\S-1-5-21-1-2-3-1001\$RABC123", true)]
+    [InlineData(@"C:\$Recycle.Bin\S-1-5-21-1-2-3-1001\$RABC123.txt", true)]
+    [InlineData(@"\\?\D:\$RECYCLE.BIN\S-1-5-21-1-2-3-1001", true)]
+    [InlineData(@"\\?\C:\Users\x\wu-recyclebin-a.bin", false)]
+    [InlineData(@"\\?\C:\data\$RECYCLE.BIN", false)]
+    [InlineData(@"\\?\C:\Temp\$Recycle.Bin\S-1\x", false)]
+    [InlineData(@"\\?\C:\$RECYCLE.BIN", false)]
+    public void Only_a_path_below_a_volumes_recycle_bin_counts_as_recycled(string finalPath, bool expected) =>
+        Assert.Equal(expected, LargeItemPin.IsInRecycleBin(finalPath));
+
     [Fact]
     public void A_drive_root_is_never_a_candidate()
     {
