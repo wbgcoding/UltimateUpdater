@@ -1,4 +1,5 @@
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Formatting;
 
 namespace UltimateUpdater.Tests;
 
@@ -118,6 +119,50 @@ public class CleanupItemViewModelTests
             ]);
             Assert.True(normal.EntriesSelectable);
             Assert.True(Assert.Single(normal.Entries).CanToggle);
+        });
+    }
+
+    /// <summary>A scan that could not size a row (the restore points sharing their volume with other shadow copies) reads as unknown, never as a made-up figure.</summary>
+    [Fact]
+    public void A_scan_that_could_not_size_the_row_leaves_it_unknown()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var target = CleanupCatalog.Build().First(t => t.Kind == CleanupKind.RestorePoints);
+            var item = new CleanupItemViewModel(target, () => { }) { Bytes = 0, IsScanning = false };
+            Assert.False(item.HasUnknownSize);
+
+            var raised = new List<string?>();
+            item.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            item.SizeUnknownByScan = true;
+
+            Assert.True(item.HasUnknownSize);
+            Assert.Contains(nameof(CleanupItemViewModel.HasUnknownSize), raised);
+
+            item.SizeUnknownByScan = false;
+            Assert.False(item.HasUnknownSize);
+        });
+    }
+
+    /// <summary>Quarantined leftovers free nothing: the row names them as moved, not as freed.</summary>
+    [Fact]
+    public void A_row_that_only_quarantined_bytes_names_them_as_moved_not_freed()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply("en");
+            var target = CleanupCatalog.Build().First(t => t.Kind == CleanupKind.LeftoverInstalls);
+            var item = new CleanupItemViewModel(target, () => { });
+            Assert.Equal(ByteSize.Format(0), item.ProgressText);
+
+            item.QuarantinedBytes = 1024 * 1024;
+
+            Assert.Equal(0, item.FreedBytes);
+            Assert.Contains("quarantine", item.ProgressText);
+            Assert.Contains("1", item.ProgressText);
+
+            item.FreedBytes = 500;
+            Assert.DoesNotContain("quarantine", item.ProgressText);
         });
     }
 }

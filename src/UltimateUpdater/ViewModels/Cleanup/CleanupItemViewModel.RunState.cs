@@ -123,6 +123,10 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     [ObservableProperty]
     private long freedBytes;
 
+    /// <summary>What the leftover programs row moved into the quarantine: frees nothing for 14 days, so it is shown apart from <see cref="FreedBytes"/>.</summary>
+    [ObservableProperty]
+    private long quarantinedBytes;
+
     /// <summary>What stayed behind, in use or refused: shown so the row's figures add up.</summary>
     [ObservableProperty]
     private long skippedBytes;
@@ -142,7 +146,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     /// <summary>"12,4 MB / 310 MB": what has gone of what was measured.</summary>
     public string ProgressText =>
-        SelectedEntryBytes > 0 ? $"{ByteSize.Format(FreedBytes)} / {ByteSize.Format(SelectedEntryBytes)}" : ByteSize.Format(FreedBytes);
+        FreedBytes == 0 && QuarantinedBytes > 0
+            ? string.Format(LocalizationService.Instance["CleanupLeftoversQuarantined"], ByteSize.Format(QuarantinedBytes))
+            : SelectedEntryBytes > 0 ? $"{ByteSize.Format(FreedBytes)} / {ByteSize.Format(SelectedEntryBytes)}" : ByteSize.Format(FreedBytes);
 
     /// <summary>"3,2 MB in use, 1,1 MB protected": why this row freed less than it promised.</summary>
     public string SkippedText =>
@@ -175,4 +181,6 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     partial void OnPercentChanged(double value) => OnPropertyChanged(nameof(PercentText));
 
     partial void OnFreedBytesChanged(long value) => OnPropertyChanged(nameof(ProgressText));
+
+    partial void OnQuarantinedBytesChanged(long value) => OnPropertyChanged(nameof(ProgressText));
 }

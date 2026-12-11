@@ -4983,7 +4983,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Nu s-a putut elimina. Poate fi în uz sau poate necesita drepturi de administrator.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>Mutat în carantină pentru 14 zile</value>
+    <value>{0} mutați în carantină pentru 14 zile</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Sarcini personalizate</value>

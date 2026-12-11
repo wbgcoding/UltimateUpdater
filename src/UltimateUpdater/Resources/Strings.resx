@@ -4983,7 +4983,7 @@ Continue with admin rights?</value>
     <value>Could not remove it. It may be in use or need admin rights.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>Moved to quarantine for 14 days</value>
+    <value>{0} moved to quarantine for 14 days</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Custom tasks</value>

@@ -4983,7 +4983,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Impossibile rimuoverlo. Potrebbe essere in uso o richiedere i diritti di amministratore.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>Spostato in quarantena per 14 giorni</value>
+    <value>{0} spostati in quarantena per 14 giorni</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Attività personalizzate</value>

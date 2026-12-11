@@ -4983,7 +4983,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Nie udało się usunąć. Element może być używany lub wymagać uprawnień administratora.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>Przeniesiono do kwarantanny na 14 dni</value>
+    <value>Przeniesiono do kwarantanny na 14 dni: {0}</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Własne zadania</value>

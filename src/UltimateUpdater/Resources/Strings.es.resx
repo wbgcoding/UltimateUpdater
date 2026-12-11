@@ -4983,7 +4983,7 @@ Esto no se puede deshacer.</value>
     <value>No se pudo quitar. Puede estar en uso o requerir derechos de administrador.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>Movido a cuarentena durante 14 días</value>
+    <value>{0} movidos a cuarentena durante 14 días</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Tareas personalizadas</value>

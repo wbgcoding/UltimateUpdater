@@ -4983,7 +4983,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Das ließ sich nicht entfernen. Es ist vielleicht in Benutzung oder braucht Admin-Rechte.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>Für 14 Tage in Quarantäne verschoben</value>
+    <value>{0} für 14 Tage in Quarantäne verschoben</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Eigene Aufgaben</value>

@@ -305,6 +305,7 @@ public partial class CleanupViewModel
             item.IsDone = false;
             item.Percent = 0;
             item.FreedBytes = 0;
+            item.QuarantinedBytes = 0;
             item.SkippedBytes = 0;
             item.ProtectedBytes = 0;
             item.RepairResult = null;
@@ -419,6 +420,7 @@ public partial class CleanupViewModel
         item.RunState = CleanupTargetState.Running;
         item.Percent = 0;
         item.FreedBytes = 0;
+        item.QuarantinedBytes = 0;
 
         // What this target has told the run total so far: the total is the finished targets' outcomes plus the live part of each running one.
         long liveFreed = 0;
@@ -526,6 +528,7 @@ public partial class CleanupViewModel
             ProtectedFiles += outcome.ProtectedFiles;
             ProtectedBytes += outcome.ProtectedBytes;
             item.FreedBytes = outcome.FreedBytes;
+            item.QuarantinedBytes = outcome.QuarantinedBytes;
             item.ProtectedBytes = outcome.ProtectedBytes;
             item.SkippedBytes = outcome.SkippedBytes;
             item.RepairResult = outcome.RepairResult;

@@ -4983,7 +4983,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Verwijderen is niet gelukt. Het item is mogelijk in gebruik of vereist beheerdersrechten.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>Voor 14 dagen naar quarantaine verplaatst</value>
+    <value>{0} voor 14 dagen naar quarantaine verplaatst</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Eigen taken</value>

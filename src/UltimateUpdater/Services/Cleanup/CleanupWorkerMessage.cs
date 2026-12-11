@@ -77,6 +77,10 @@ public sealed class CleanupWorkerMessage
 
     public long OmittedEntryBytes { get; set; }
 
+    /// <summary>Set only on a "scan" message: the target found work but cannot tell its size (see
+    /// <see cref="CleanupScanResult.SizeUnknown"/>).</summary>
+    public bool SizeUnknown { get; set; }
+
     /// <summary>
     /// Set only on a message with <c>Type == "restorePointCreated"</c> (mirroring
     /// <see cref="UltimateUpdater.Models.InstallProgressMessage.RestorePointCreatedAt"/>): the moment the
@@ -122,4 +126,7 @@ public sealed class CleanupWorkerMessage
     /// <summary>Set only on a "result" message for the registry cleanup target: the NAME of the backup file the worker
     /// wrote before deleting, never a path; the app looks for it in its own backup folder.</summary>
     public string? RegistryBackupFileName { get; set; }
+
+    /// <summary>Set only on a "result" message for the leftover programs target: the bytes moved into the quarantine (nothing is freed by that).</summary>
+    public long QuarantinedBytes { get; set; }
 }

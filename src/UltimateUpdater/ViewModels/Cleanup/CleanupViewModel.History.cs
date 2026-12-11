@@ -46,10 +46,12 @@ public partial class CleanupViewModel
                     NotDone = i.RunState != CleanupTargetState.Done,
                     BackupReference = i.RunState == CleanupTargetState.Done ? BackupReferenceFor(i.Target.Id, i.BackupReference) : null,
                     NoteKey = i.SkipReason?.Key
-                        ?? (i.Target.Kind == CleanupKind.LeftoverInstalls && i.RunState == CleanupTargetState.Done && i.FreedBytes > 0
+                        ?? (i.Target.Kind == CleanupKind.LeftoverInstalls && i.RunState == CleanupTargetState.Done && i.QuarantinedBytes > 0
                             ? "CleanupLeftoversQuarantined"
                             : null),
-                    NoteArguments = i.SkipReason?.Argument is { } argument ? [argument] : [],
+                    NoteArguments = i.SkipReason?.Argument is { } argument ? [argument]
+                        : i.SkipReason is null && i.Target.Kind == CleanupKind.LeftoverInstalls && i.QuarantinedBytes > 0 ? [ByteSize.Format(i.QuarantinedBytes)]
+                        : [],
                     TopRemovedFolders = i.RunState == CleanupTargetState.Idle ? [] : CleanupHistoryFolder.Top(
                         i.Entries.Where(e => e.State == EntryState.Cleaned)
                             .Select(e => new CleanupHistoryFolder(e.Model.Path, e.FreedBytes))),

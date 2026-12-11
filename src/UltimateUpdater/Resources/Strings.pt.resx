@@ -4983,7 +4983,7 @@ Continuar com direitos de administrador?</value>
     <value>Não foi possível remover. Pode estar em uso ou exigir direitos de administrador.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>Movido para quarentena durante 14 dias</value>
+    <value>{0} movidos para quarentena durante 14 dias</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Tarefas personalizadas</value>
