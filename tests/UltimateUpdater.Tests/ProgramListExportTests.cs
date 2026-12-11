@@ -80,6 +80,22 @@ public class ProgramListExportTests
         Assert.Equal(expectedLine, ProgramListExport.BuildText([Item(name, "", "")]));
     }
 
+    [Theory]
+    [InlineData("Tool\t=1+1", "", "", "Tool =1+1")]
+    [InlineData("Tool\n=1+1", "", "", "Tool =1+1")]
+    [InlineData("Tool\r\n@SUM(A1)", "", "", "Tool  @SUM(A1)")]
+    [InlineData("Tool", "1.0\t=cmd", "", "Tool (1.0 =cmd)")]
+    [InlineData("Tool", "", "Acme\n+cmd", "Tool, Acme +cmd")]
+    [InlineData("\t=1+1", "", "", "'=1+1")]
+    public void Text_replaces_control_characters_so_no_pasted_cell_or_line_starts_like_a_formula(
+        string name, string version, string publisher, string expectedLine)
+    {
+        var text = ProgramListExport.BuildText([Item(name, publisher, version)]);
+
+        Assert.Equal(expectedLine, text);
+        Assert.DoesNotContain(text, char.IsControl);
+    }
+
     [Fact]
     public void Csv_never_contains_the_folder_or_the_command()
     {

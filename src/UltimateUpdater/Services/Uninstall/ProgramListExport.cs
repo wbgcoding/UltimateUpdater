@@ -22,12 +22,23 @@ public static class ProgramListExport
 
     private static string Line(ProgramListItem item)
     {
-        var line = string.IsNullOrWhiteSpace(item.Version) ? item.Name : $"{item.Name} ({item.Version})";
-        line = string.IsNullOrWhiteSpace(item.Publisher) ? line : $"{line}, {item.Publisher}";
+        var name = Plain(item.Name);
+        var version = Plain(item.Version);
+        var publisher = Plain(item.Publisher);
+        var line = string.IsNullOrWhiteSpace(version) ? name : $"{name} ({version})";
+        line = string.IsNullOrWhiteSpace(publisher) ? line : $"{line}, {publisher}";
 
         // Pasted into a spreadsheet cell, a line starting like a formula would run as one.
-        return line.Length > 0 && line[0] is '=' or '+' or '-' or '@' or '\t' or '\r' ? "'" + line : line;
+        return line.Length > 0 && line[0] is '=' or '+' or '-' or '@' ? "'" + line : line;
     }
+
+    /// <summary>
+    /// A registry text as one plain stretch: every control character (tab, line break, ...) becomes a space and the
+    /// ends are trimmed. A tab or line break inside a name would otherwise start a new spreadsheet cell or line on paste,
+    /// and that new cell could begin like a formula.
+    /// </summary>
+    private static string Plain(string text) =>
+        string.Concat(text.Select(c => char.IsControl(c) ? ' ' : c)).Trim();
 
     /// <summary>The CSV: a header row and one row per program, dates as ISO (yyyy-MM-dd) so a spreadsheet sorts them in any language.</summary>
     public static string BuildCsv(IEnumerable<ProgramListItem> items) =>
