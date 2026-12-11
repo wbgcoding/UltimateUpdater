@@ -172,11 +172,6 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new CleanupHistoryWindow(viewModel, expandNewest: true) });
         });
 
-                history.Append(new CleanupHistoryEntry { Timestamp = now.AddDays(-9), FreedBytes = 0, Stopped = true });
-            });
-            return Task.FromResult(new ReviewScene { Window = new CleanupHistoryWindow(viewModel, expandNewest: true) });
-        });
-
         // The last section with two saved tasks, expanded.
         Add(list, "cleanup.custom-tasks", CleanupArea, "Cleanup window with the custom tasks section and two tasks", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
