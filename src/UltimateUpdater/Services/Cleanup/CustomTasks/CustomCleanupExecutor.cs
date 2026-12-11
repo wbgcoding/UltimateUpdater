@@ -161,6 +161,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
             if (retrying)
                 tally.Unskip(file.Length);
             var skippedBefore = tally.SkippedFiles;
+            var skippedBytesBefore = tally.SkippedBytes;
             try
             {
                 var readData = target is { } destination && (!destination.SameDrive || task.Zip != CustomTaskZipMode.None);
@@ -176,7 +177,9 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
             }
 
             if (skippedOut is not null && tally.SkippedFiles > skippedBefore && skippedOut.Count < CleanupService.MaxInUsePaths)
-                skippedOut.Add(file);
+                // The retry list keeps the length that was actually tallied, so taking it back out nets to zero
+                // even when the file grew or shrank between the listing and the pin.
+                skippedOut.Add(file with { Length = tally.SkippedBytes - skippedBytesBefore });
 
             // The second attempt is no new step: the bar already counted this file once.
             if (!retrying)
@@ -233,9 +236,15 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
 
     private static readonly LoggingService QuietRecycleLog = new(static _ => { });
 
+    /// <summary>Test seam: a result other than null stands in for the delete of a pinned file (nothing is deleted).</summary>
+    internal static readonly AsyncLocal<Func<string, VerifiedDelete.Outcome?>?> DeleteOutcomeForTest = new();
+
     private static bool DeletePinned(string rootFinal, PinnedFile pinned, bool countLogicalSize, RunTally tally)
     {
-        if (VerifiedDelete.TryDeletePinnedFile(rootFinal, pinned.Path, pinned.Handle, out var bytes) == VerifiedDelete.Outcome.Deleted)
+        var bytes = 0L;
+        var outcome = DeleteOutcomeForTest.Value?.Invoke(pinned.Path)
+            ?? VerifiedDelete.TryDeletePinnedFile(rootFinal, pinned.Path, pinned.Handle, out bytes);
+        if (outcome == VerifiedDelete.Outcome.Deleted)
         {
             tally.Done(countLogicalSize ? pinned.Length : bytes);
             return true;
@@ -397,6 +406,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         }
 
         public int SkippedFiles => _skippedFiles;
+        public long SkippedBytes => _skippedBytes;
 
         public void Skip(long bytes)
         {

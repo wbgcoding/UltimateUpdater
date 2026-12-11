@@ -6,7 +6,7 @@ using UltimateUpdater.Services.Cleanup.CustomTasks;
 namespace UltimateUpdater.Tests;
 
 [Trait("Layer", "Integration")]
-public class CustomCleanupExecutorTests : IDisposable
+public partial class CustomCleanupExecutorTests : IDisposable
 {
     private readonly string _root = Directory.CreateTempSubdirectory("uu-custom-cleanup").FullName;
     private readonly List<string> _outputRoots = [];
@@ -506,6 +506,39 @@ public class CustomCleanupExecutorTests : IDisposable
         Assert.False(File.Exists(gone));
         using var archive = ZipFile.OpenRead(Path.Combine(task.DestinationFolder!, "output.zip"));
         Assert.Contains(archive.Entries, entry => entry.Name == "gone.bin");
+    }
+
+    [Fact]
+    public async Task A_file_that_changes_size_after_listing_nets_the_skipped_bytes_to_its_real_size()
+    {
+        var task = NewTask();
+        var path = AddFile(task.SourceFolder, "grows.bin", 40);
+        var previousDelay = CleanupService.RetryDelay;
+        CleanupService.RetryDelay = TimeSpan.Zero;
+        // The delete of the pinned file is refused on both attempts.
+        CustomCleanupExecutor.DeleteOutcomeForTest.Value = _ => VerifiedDelete.Outcome.Refused;
+        var gate = new PauseGate();
+        gate.Pause();
+        try
+        {
+            var run = _executor.RunAsync(task, null, CancellationToken.None, pause: gate);
+            await Task.Delay(400);
+            // The run has listed the file by now; it grows before the run pins it.
+            using (var append = new FileStream(path, FileMode.Append, FileAccess.Write))
+                append.Write(new byte[100]);
+            gate.Resume();
+
+            var result = await run.WaitAsync(TimeSpan.FromSeconds(30));
+
+            Assert.Equal(1, result.SkippedFiles);
+            Assert.Equal(140L, result.SkippedBytes);
+        }
+        finally
+        {
+            gate.Resume();
+            CustomCleanupExecutor.DeleteOutcomeForTest.Value = null;
+            CleanupService.RetryDelay = previousDelay;
+        }
     }
 
     private Task<CustomTaskRunResult> Run(CustomCleanupTask task) => _executor.RunAsync(task, null, CancellationToken.None);
