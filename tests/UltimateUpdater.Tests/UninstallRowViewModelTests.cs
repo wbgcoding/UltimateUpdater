@@ -145,9 +145,35 @@ public class UninstallRowViewModelTests
         refused.Reason = "Something else went wrong.";
         Assert.False(refused.ShowsOpenWindowsApps);
         refused.Reason = LocalizationService.Instance["UninstallRefusedUntrusted"];
+        Assert.False(refused.ShowsOpenWindowsApps);    // the text alone says nothing: only the planner's refusal counts
+        refused.WasRefused = true;
         Assert.True(refused.ShowsOpenWindowsApps);
-        refused.Reason = LocalizationService.Instance["UninstallNotRemovable"];
-        Assert.True(refused.ShowsOpenWindowsApps);
+    }
+
+    [Fact]
+    public void A_refused_row_keeps_the_Windows_Apps_button_after_a_language_switch()
+    {
+        var calls = new Calls();
+        var refused = RowOf(UninstallEntryKind.Program, selectable: true, calls);
+        var changed = new List<string?>();
+        refused.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        LocalizationService.Instance.Apply("en");
+        try
+        {
+            refused.Reason = LocalizationService.Instance["UninstallNotRemovable"];
+            refused.WasRefused = true;
+            refused.State = UninstallRowState.Failed;
+            Assert.True(refused.ShowsOpenWindowsApps);
+
+            LocalizationService.Instance.Apply("de");
+
+            Assert.True(refused.ShowsOpenWindowsApps);
+            Assert.Contains(nameof(UninstallRowViewModel.ShowsOpenWindowsApps), changed);
+        }
+        finally
+        {
+            LocalizationService.Instance.Apply("en");
+        }
     }
 
     [Fact]

@@ -171,6 +171,7 @@ public sealed partial class UninstallerViewModel
         foreach (var row in _all.Where(row => !row.IsDone))
         {
             row.Reason = null;
+            row.WasRefused = false;
             row.ResultDetail = null;
             row.State = UninstallRowState.Idle;
         }
@@ -371,6 +372,7 @@ public sealed partial class UninstallerViewModel
     private static void ApplyResult(UninstallRowViewModel row, UninstallEntryResult result)
     {
         row.Reason = result.Outcome == UninstallOutcome.Failed ? result.Reason : null;
+        row.WasRefused = result.Outcome == UninstallOutcome.Failed && result.Refused;
         row.ResultDetail = result.Outcome == UninstallOutcome.Failed ? result.Detail : null;
         row.State = result.Outcome switch
         {

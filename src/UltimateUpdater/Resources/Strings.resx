@@ -3719,6 +3719,9 @@ Continue with admin rights?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} could not be started.</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>Stop waiting</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>Install folder of the removed program</value>
   </data>

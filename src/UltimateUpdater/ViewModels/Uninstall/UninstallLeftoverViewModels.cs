@@ -79,13 +79,21 @@ public sealed partial class UninstallLeftoverItemViewModel(LeftoverItem item, bo
 }
 
 /// <summary>The leftovers of one removed program, listed under its name.</summary>
-public sealed class UninstallLeftoverGroupViewModel(InstalledProgramEntry entry, IEnumerable<UninstallLeftoverItemViewModel> items)
+public sealed class UninstallLeftoverGroupViewModel : ObservableObject
 {
-    public InstalledProgramEntry Entry { get; } = entry;
+    public UninstallLeftoverGroupViewModel(InstalledProgramEntry entry, IEnumerable<UninstallLeftoverItemViewModel> items)
+    {
+        Entry = entry;
+        Items = [.. items];
+        // Residue is filled after the group is shown: the panel bound to HasResidue must hear about it.
+        Residue.CollectionChanged += (_, _) => OnPropertyChanged(nameof(HasResidue));
+    }
+
+    public InstalledProgramEntry Entry { get; }
 
     public string Name => Entry.Name;
 
-    public ObservableCollection<UninstallLeftoverItemViewModel> Items { get; } = [.. items];
+    public ObservableCollection<UninstallLeftoverItemViewModel> Items { get; }
 
     /// <summary>What of this program still starts at boot or sign-in (display only, no checkboxes); empty for most programs.</summary>
     public ObservableCollection<UninstallResidueRowViewModel> Residue { get; } = [];

@@ -490,6 +490,9 @@ public class UninstallRunnerTests
         Assert.Equal("UninstallRefusedUntrusted", results[1].Reason);
         Assert.Equal(UninstallOutcome.Failed, results[0].Outcome);
         Assert.Equal(UninstallOutcome.Failed, results[1].Outcome);
+        Assert.True(results[0].Refused);
+        Assert.True(results[1].Refused);
+        Assert.False(results[2].Refused);
         Assert.Equal(["Ok"], h.Machine.Started);
         Assert.Empty(h.User.Started);
     }

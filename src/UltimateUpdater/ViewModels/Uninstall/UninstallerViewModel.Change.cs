@@ -39,7 +39,8 @@ public sealed partial class UninstallerViewModel
     /// <summary>Starts the change or repair of <paramref name="row"/> after the person agreed. Refused while another run is going; a window that cannot ask (headless run) answers no to the confirmation.</summary>
     internal async Task ChangeOrRepairAsync(UninstallRowViewModel row, UninstallMethod method)
     {
-        if (IsBusy)
+        // A row of the saved listing is read from a user-writable cache file: nothing starts before the fresh read confirmed it, and the plan below is made from the confirmed entry.
+        if (IsBusy || !row.IsVerified)
             return;
 
         var plan = method == UninstallMethod.Repair ? RowActions.PlanRepair(row.Entry) : RowActions.PlanChange(row.Entry);
@@ -49,17 +50,50 @@ public sealed partial class UninstallerViewModel
         if (!ConfirmChange(row, method, plan.Executable))
             return;
 
+        // The dialog pumps messages: a run or leftover step may have started meanwhile (a main-window row routed through this window); the vendor setup never runs beside it.
+        if (IsBusy || !row.IsVerified)
+            return;
+
         SelectionNote = string.Empty;
+        var result = UninstallChangeResult.NotStarted;
+        using var wait = new CancellationTokenSource();
+        _changeWait = wait;
         IsChanging = true;
         try
         {
-            var started = await Task.Run(() => RowActions.RunChange(plan, CancellationToken.None));
-            if (!started)
+            // The wait ends with the program's window, or here by "stop waiting" or the window's close; the program itself is never ended.
+            result = await Task.Run(() => RowActions.RunChange(plan, wait.Token));
+            if (!result.Started)
                 SelectionNote = string.Format(Loc["UninstallerChangeFailed"], row.Name);
         }
         finally
         {
+            _changeWait = null;
             IsChanging = false;
+        }
+
+        if (result.NeedsRestart)
+        {
+            // Only a note: the user started a repair, not a restart, so no countdown opens unasked.
+            Logging.Info("Uninstaller: the change or repair asks for a restart");
+            SelectionNote = string.Format(Loc["UninstallProgressNeedsRestart"], row.Name);
+        }
+    }
+
+    /// <summary>Cancels the wait of the change in progress, so a long-lived "change" program never holds the window busy for good.</summary>
+    private CancellationTokenSource? _changeWait;
+
+    /// <summary>"Stop waiting": ends only the wait (the busy state), never the program the change started.</summary>
+    [RelayCommand]
+    internal void StopWaitingForChange()
+    {
+        try
+        {
+            _changeWait?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+            // The wait ended on its own in the same moment.
         }
     }
 

@@ -16,22 +16,22 @@ internal static class UninstallChangeLauncher
     /// <summary>How long the app waits for the window to close before it stops waiting (the program is never ended).</summary>
     internal static readonly TimeSpan WaitLimit = TimeSpan.FromHours(2);
 
-    /// <summary>True when the program started. The wait for its end is cut short by <paramref name="cancellationToken"/>, which never ends the program.</summary>
-    public static async Task<bool> RunAsync(UninstallPlan plan, LoggingService logging, CancellationToken cancellationToken)
+    /// <summary>Whether the program started and, when the wait saw it end, its exit code. The wait for its end is cut short by <paramref name="cancellationToken"/>, which never ends the program.</summary>
+    public static async Task<UninstallChangeResult> RunAsync(UninstallPlan plan, LoggingService logging, CancellationToken cancellationToken)
     {
         if (!plan.IsRunnable || plan.Elevated || plan.Method is not (UninstallMethod.Change or UninstallMethod.Repair))
-            return false;
+            return UninstallChangeResult.NotStarted;
 
         if (!Path.IsPathFullyQualified(plan.Executable) || !UriLauncher.IsDriveLetterPath(plan.Executable) || !File.Exists(plan.Executable))
         {
             logging.Warn("A change or repair was not started: the program is not an existing absolute path.");
-            return false;
+            return UninstallChangeResult.NotStarted;
         }
 
         if (CommandDenyList.IsDenied(plan.Executable, plan.Arguments, out var reason))
         {
             logging.Warn($"A change or repair was refused: {reason}");
-            return false;
+            return UninstallChangeResult.NotStarted;
         }
 
         try
@@ -39,7 +39,7 @@ internal static class UninstallChangeLauncher
             var start = BuildStartInfo(plan);
             using var process = Process.Start(start);
             if (process is null)
-                return true;
+                return UninstallChangeResult.Ran();
 
             using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             limit.CancelAfter(WaitLimit);
@@ -52,13 +52,26 @@ internal static class UninstallChangeLauncher
                 // Stop waiting; the vendor window stays as it is.
             }
 
-            return true;
+            return UninstallChangeResult.Ran(ExitCodeOf(process));
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException or IOException)
         {
             // A refused consent prompt is a Win32Exception too; either way nothing started.
             logging.Warn($"A change or repair could not be started: {ex.Message}");
-            return false;
+            return UninstallChangeResult.NotStarted;
+        }
+    }
+
+    /// <summary>The exit code when the wait saw the program end; null while it still runs (a stopped wait) or when it cannot be read.</summary>
+    private static int? ExitCodeOf(Process process)
+    {
+        try
+        {
+            return process.HasExited ? process.ExitCode : null;
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+        {
+            return null;
         }
     }
 

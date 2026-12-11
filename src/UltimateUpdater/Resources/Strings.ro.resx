@@ -3719,6 +3719,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} nu a putut fi pornit.</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>Nu mai aștepta</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>Folderul de instalare al programului eliminat</value>
   </data>

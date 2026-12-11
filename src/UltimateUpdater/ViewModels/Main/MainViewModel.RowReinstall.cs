@@ -160,12 +160,14 @@ public partial class MainViewModel
         _reinstallingKeys.Add(key);
         try
         {
+            // The history file is user-writable: the id that will really be installed goes to the log before the lookup and into the confirm text.
+            _logging.Info($"Reinstall from history: '{entry.Name}' as winget id '{wingetId}'.");
             if (!await CanFetchFreshAsync(item, source))
                 return;
 
             var confirmed = ReinstallConfirmOverride?.Invoke() ?? Dialogs.Confirm(
                 Loc["HistoryReinstall"],
-                string.Format(Loc["HistoryReinstallConfirm"], entry.Name),
+                HistoryReinstallConfirmText(entry.Name, wingetId),
                 confirmText: Loc["HistoryReinstall"]);
             if (!confirmed)
             {
@@ -185,6 +187,10 @@ public partial class MainViewModel
             _reinstallingKeys.Remove(key);
         }
     }
+
+    /// <summary>The history reinstall's confirm text: the name from the history line and the winget id that is really installed.</summary>
+    internal string HistoryReinstallConfirmText(string name, string wingetId) =>
+        string.Format(Loc["HistoryReinstallConfirm"], $"{name} ({wingetId})");
 
     /// <summary>The reinstall's post-wait gate: the row no longer offers it, or other work took the row.</summary>
     private bool ReinstallRowGone(UpdateRowViewModel row) =>

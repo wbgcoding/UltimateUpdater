@@ -26,8 +26,8 @@ internal sealed class UninstallRowActions(LoggingService logging)
     /// <summary>The plan for repairing an MSI package.</summary>
     internal Func<InstalledProgramEntry, UninstallPlan> PlanRepair { get; set; } = UninstallPlanner.PlanRepair;
 
-    /// <summary>Starts a change or repair plan as the user; true when the program started. Never ends the program.</summary>
-    internal Func<UninstallPlan, CancellationToken, Task<bool>> RunChange { get; set; } =
+    /// <summary>Starts a change or repair plan as the user; says whether the program started and how it ended. Never ends the program.</summary>
+    internal Func<UninstallPlan, CancellationToken, Task<UninstallChangeResult>> RunChange { get; set; } =
         (plan, token) => UninstallChangeLauncher.RunAsync(plan, logging, token);
 
     /// <summary>Puts <paramref name="text"/> on the clipboard; false when another program holds it open at that moment.</summary>

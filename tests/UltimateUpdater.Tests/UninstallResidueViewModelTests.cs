@@ -42,6 +42,22 @@ public class UninstallResidueViewModelTests
     }
 
     [Fact]
+    public async Task Adding_residue_after_the_group_is_shown_raises_a_change_for_HasResidue()
+    {
+        var (vm, _) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("Foo"));
+        var entry = Assert.Single(vm.AllRows).Entry;
+        var group = new UninstallLeftoverGroupViewModel(entry, []);
+        var raised = new List<string?>();
+        group.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+        Assert.False(group.HasResidue);
+
+        group.Residue.Add(new UninstallResidueRowViewModel(Item(entry, UninstallResidueKind.Service, "FooSvc"), null));
+
+        Assert.True(group.HasResidue);
+        Assert.Contains(nameof(UninstallLeftoverGroupViewModel.HasResidue), raised);
+    }
+
+    [Fact]
     public async Task A_program_with_residue_but_no_leftover_gets_a_group_that_removes_nothing()
     {
         var (vm, backend) = await UninstallerViewModelTests.LoadedAsync(UninstallerViewModelTests.Listing("Foo"));

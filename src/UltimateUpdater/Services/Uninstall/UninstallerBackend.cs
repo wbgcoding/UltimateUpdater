@@ -158,9 +158,14 @@ public sealed class UninstallerBackend(
         IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken) =>
         _leftovers.FindAsync(removed, cancellationToken);
 
-    public Task<IReadOnlyList<UninstallResidue>> FindResidueAsync(
-        IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken) =>
-        new UninstallResidueScanner(new Startup.StartupInventory(logging), logging).FindAsync(removed, cancellationToken);
+    public async Task<IReadOnlyList<UninstallResidue>> FindResidueAsync(
+        IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken)
+    {
+        var installed = await Task.Run(
+            () => _leftovers.ReadClaimsAsync([.. removed.Select(entry => entry.Key)], cancellationToken), cancellationToken);
+        return await new UninstallResidueScanner(new Startup.StartupInventory(logging), logging)
+            .FindAsync(removed, installed, cancellationToken);
+    }
 
     public async Task<UninstallLeftoverResult> RemoveOldProgramFoldersAsync(IReadOnlyList<string> paths, CancellationToken cancellationToken)
     {

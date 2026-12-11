@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Services.Uninstall;
 
@@ -15,16 +16,16 @@ public sealed partial class UninstallRowViewModel
     /// </summary>
     public bool ShowsOpenWindowsApps =>
         (IsLocked && Entry.Kind is UninstallEntryKind.Program or UninstallEntryKind.StoreApp)
-        || (State == UninstallRowState.Failed && IsRefusalReason(Reason));
+        || (State == UninstallRowState.Failed && WasRefused);
+
+    /// <summary>True when the planner refused the removal (not removable or untrusted): a fact about the run, not a text, so a language switch never hides the Windows Settings button.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsOpenWindowsApps))]
+    private bool wasRefused;
 
     public string OpenWindowsAppsText => LocalizationService.Instance["UninstallerOpenWindowsApps"];
 
     public string OpenWindowsAppsTip => LocalizationService.Instance["UninstallerOpenWindowsAppsTip"];
-
-    private static bool IsRefusalReason(string? reason) =>
-        !string.IsNullOrWhiteSpace(reason)
-        && (reason == LocalizationService.Instance["UninstallNotRemovable"]
-            || reason == LocalizationService.Instance["UninstallRefusedUntrusted"]);
 
     private void RefreshWindowsAppsText()
     {

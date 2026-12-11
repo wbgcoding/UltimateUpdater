@@ -3719,6 +3719,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} başlatılamadı.</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>Beklemeyi bırak</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>Kaldırılan programın kurulum klasörü</value>
   </data>

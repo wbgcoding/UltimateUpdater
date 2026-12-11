@@ -3719,6 +3719,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} kon niet worden gestart.</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>Niet meer wachten</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>Installatiemap van het verwijderde programma</value>
   </data>

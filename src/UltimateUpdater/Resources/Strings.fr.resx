@@ -3719,6 +3719,9 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} n'a pas pu être démarré.</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>Ne plus attendre</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>Dossier d'installation du programme supprimé</value>
   </data>

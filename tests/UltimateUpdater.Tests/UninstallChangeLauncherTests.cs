@@ -73,9 +73,9 @@ public class UninstallChangeLauncherTests
         var elevated = new UninstallPlan { Method = UninstallMethod.Change, Executable = @"C:\Windows\System32\notepad.exe", Elevated = true };
         var relative = new UninstallPlan { Method = UninstallMethod.Change, Executable = "notepad.exe" };
 
-        Assert.False(await UninstallChangeLauncher.RunAsync(removal, logging, CancellationToken.None));
-        Assert.False(await UninstallChangeLauncher.RunAsync(elevated, logging, CancellationToken.None));
-        Assert.False(await UninstallChangeLauncher.RunAsync(relative, logging, CancellationToken.None));
-        Assert.False(await UninstallChangeLauncher.RunAsync(new UninstallPlan { Method = UninstallMethod.Refused }, logging, CancellationToken.None));
+        Assert.False((await UninstallChangeLauncher.RunAsync(removal, logging, CancellationToken.None)).Started);
+        Assert.False((await UninstallChangeLauncher.RunAsync(elevated, logging, CancellationToken.None)).Started);
+        Assert.False((await UninstallChangeLauncher.RunAsync(relative, logging, CancellationToken.None)).Started);
+        Assert.False((await UninstallChangeLauncher.RunAsync(new UninstallPlan { Method = UninstallMethod.Refused }, logging, CancellationToken.None)).Started);
     }
 }

@@ -34,9 +34,10 @@ public interface IUninstallExecutor
         InstalledProgramEntry entry, UninstallPlan plan, CancellationToken cancellationToken, CancellationToken stopWhenIdle);
 }
 
-/// <summary>The end of one entry: what happened and, for a failure, why in the user's words.</summary>
+/// <summary>The end of one entry: what happened and, for a failure, why in the user's words. <c>Refused</c>: the planner refused it, nothing was started.</summary>
 public sealed record UninstallEntryResult(
-    InstalledProgramEntry Entry, UninstallOutcome Outcome, string? Reason = null, string? Detail = null, int? ExitCode = null);
+    InstalledProgramEntry Entry, UninstallOutcome Outcome, string? Reason = null, string? Detail = null, int? ExitCode = null,
+    bool Refused = false);
 
 /// <summary>One state change of one entry, for the window's row. May arrive from any thread.</summary>
 public sealed record UninstallEntryUpdate(InstalledProgramEntry Entry, UninstallEntryState State, UninstallEntryResult? Result);
@@ -125,7 +126,7 @@ public sealed class UninstallRunner
             // The app's own removal ends the app: the uninstaller window starts it after the run, never through here.
             if (!plans[i].IsRunnable || plans[i].Method == UninstallMethod.SelfUninstall)
             {
-                Finish(i, new UninstallEntryResult(entries[i], UninstallOutcome.Failed, RefusalReason(plans[i].Refusal)));
+                Finish(i, new UninstallEntryResult(entries[i], UninstallOutcome.Failed, RefusalReason(plans[i].Refusal), Refused: true));
                 continue;
             }
 

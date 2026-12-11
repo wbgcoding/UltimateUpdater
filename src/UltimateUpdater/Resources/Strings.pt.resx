@@ -3719,6 +3719,9 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>Não foi possível iniciar {0}.</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>Parar de esperar</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>Pasta de instalação do programa removido</value>
   </data>

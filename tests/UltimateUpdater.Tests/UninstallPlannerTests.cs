@@ -587,7 +587,7 @@ public class UninstallPlannerTests
         Assert.True(plan.IsRunnable);
         Assert.Equal(UninstallMethod.Repair, plan.Method);
         Assert.Equal(Path.Combine(Environment.SystemDirectory, "msiexec.exe"), plan.Executable);
-        Assert.Equal(["/f", Msi], plan.Arguments);
+        Assert.Equal(["/f", "/norestart", Msi], plan.Arguments);
         Assert.False(plan.Elevated);
         Assert.True(plan.Interactive);
     }

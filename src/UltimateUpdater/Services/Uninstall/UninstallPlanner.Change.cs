@@ -65,7 +65,7 @@ public static partial class UninstallPlanner
         if (UninstallRiskClassifier.IsOwnEntry(entry.Key))
             return Refuse(UninstallRefusal.OwnEntry);
 
-        return PlanMsiAction(UninstallMethod.Repair, entry.MsiProductCode, ["/f"]);
+        return PlanMsiAction(UninstallMethod.Repair, entry.MsiProductCode, ["/f", "/norestart"]);
     }
 
     private static UninstallPlan PlanMsiAction(UninstallMethod method, string? productCode, string[] switches)
