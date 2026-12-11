@@ -49,6 +49,19 @@ public partial class InstallerScriptTests
     }
 
     [Fact]
+    public void The_purge_prompt_says_a_moved_data_folder_stays_and_never_deletes_the_pointer_target()
+    {
+        var step = Regex.Match(Script(), @"procedure CurUninstallStepChanged.*?\r?\nend;", RegexOptions.Singleline);
+        Assert.True(step.Success);
+        Assert.Contains(@"FileExists(SettingsPath + '\datapath.txt')", step.Value);
+        Assert.Contains("CustomMessage('PurgeUserDataMoved')", step.Value);
+        // The pointer file is only tested for, never read, and no DelTree takes anything but the two fixed folders.
+        Assert.DoesNotContain("LoadStringFromFile", step.Value);
+        Assert.DoesNotContain("datapath", string.Concat(Regex.Matches(step.Value, @"DelTree\([^)]*\)").Select(m => m.Value)));
+        Assert.Equal(2, Regex.Matches(step.Value, @"\bDelTree\(").Count);
+    }
+
+    [Fact]
     public void Every_language_has_the_purge_messages()
     {
         var script = Script();
@@ -58,7 +71,7 @@ public partial class InstallerScriptTests
         var names = Regex.Matches(languages.Groups[1].Value, "Name: \"([^\"]+)\"");
         Assert.NotEmpty(names);
         foreach (Match name in names)
-            foreach (var key in new[] { "PurgeUserDataPrompt", "PurgeUserDataSizes", "PurgeUserDataSettings", "PurgeUserDataLogs" })
+            foreach (var key in new[] { "PurgeUserDataPrompt", "PurgeUserDataSizes", "PurgeUserDataSettings", "PurgeUserDataLogs", "PurgeUserDataMoved" })
                 Assert.Matches(@"(?m)^" + Regex.Escape(name.Groups[1].Value + "." + key) + @"=.+$", messages.Groups[1].Value);
     }
 
