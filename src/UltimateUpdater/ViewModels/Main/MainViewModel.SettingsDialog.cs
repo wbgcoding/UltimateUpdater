@@ -67,6 +67,7 @@ public partial class MainViewModel
         // Removing an entry in the ignore list dialog takes effect in the table at once.
         settingsViewModel.IgnoreListChanged += ResyncIgnoreState;
         settingsViewModel.DataReset += OnDataReset;
+        settingsViewModel.CleanupHintChanged += RefreshCleanupHint;
 
         // The automation page reads the task sync, the service and the stored last runs of the running app.
         settingsViewModel.AttachAutomation(AutomationLinks ?? new SettingsAutomationLinks());
@@ -90,6 +91,7 @@ public partial class MainViewModel
         HideManual = _settings.Current.Ui.HideManual;
         GroupBy = NormalizeGroupBy(_settings.Current.Ui.GroupBy);
         ResetMainTableLayout();
+        RefreshCleanupHint();
     }
 
     /// <summary>Package key to display name for every row and child row, so the ignore list can show names instead of raw settings keys.</summary>

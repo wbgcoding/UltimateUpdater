@@ -86,6 +86,10 @@ public sealed class CleanupCommand
     /// </summary>
     public List<string> CallerTempPaths { get; set; } = new();
 
+    /// <summary>The user's own "only files older than" ages of the temp and cache rows (target id to hours). The worker
+    /// never trusts them: the catalogue clamps each to its row's bounds and ignores an id that is not an adjustable row.</summary>
+    public Dictionary<string, int>? MinFileAgeHours { get; set; }
+
     /// <summary>The unelevated app's user profile folder. The worker may run as another account, so its own
     /// profile is not the signed-in user's; the old-Python scan searches this one for virtual environments.
     /// Only ever read to count, never to delete.</summary>

@@ -582,9 +582,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Réduire dans la zone de notification au lieu de quitter</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Me rappeler quand un nettoyage est en retard</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Ouvrir</value>
   </data>
@@ -644,15 +641,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Nouveautés</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>Le dernier nettoyage date du {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Seulement cette fois</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Ne plus afficher</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>La mise à jour n'a pas pu être vérifiée et a été supprimée.</value>
@@ -2963,9 +2951,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Nombre de sources vérifiées en même temps. Plus de sources va plus vite mais sollicite davantage le processeur et le réseau.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Affiche un rappel dans la fenêtre principale lorsque le dernier nettoyage est ancien.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Il n'existe aucun moyen automatique de supprimer cette entrée</value>
   </data>
@@ -4846,5 +4831,89 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Ces éléments lancent encore des fichiers supprimés. Désactivez-les dans la fenêtre Démarrage.</value>
+  </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>heures</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Les fichiers plus récents sont conservés, car un programme peut encore les utiliser.</value>
+  </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Pas encore mesuré</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Mesurer avec les droits administrateur</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Les zones qui demandent les droits administrateur ne sont pas encore comptées.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Nettoyage : environ {0} peuvent être libérés en toute sécurité.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Nettoyage : le lecteur {0} est presque plein ({1} libres).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Indication sur le bouton de nettoyage</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Affiche un point lorsque beaucoup d'espace peut être libéré ou que le lecteur est presque plein.</value>
+  </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows a optimisé ce lecteur {0}.</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>Pas nécessaire pour le moment</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>Aucune optimisation trouvée.</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>aujourd'hui</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>hier</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>il y a {0} jours</value>
+  </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Plus gros dossiers supprimés</value>
+  </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Restaurer</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Remet ce que ce nettoyage a supprimé, depuis sa sauvegarde.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Restaurer {0} entrées ?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Les entrées qui existent de nouveau aujourd'hui restent telles quelles.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} restaurées, {1} déjà présentes.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>La sauvegarde de ce nettoyage n'existe plus.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} n'ont pas pu être restaurées.</value>
+  </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} entrées de l'ordinateur ne peuvent pas être restaurées, car aucune copie protégée n'existe.</value>
+  </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>tous les utilisateurs</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>cet utilisateur</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), commande de désinstallation : {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} d'entre elles sont des entrées de l'ordinateur. Leur commande de désinstallation pourra s'exécuter plus tard avec des droits d'administrateur.</value>
   </data>
 </root>

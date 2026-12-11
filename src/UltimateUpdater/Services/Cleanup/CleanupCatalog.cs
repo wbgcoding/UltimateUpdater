@@ -14,8 +14,9 @@ public static partial class CleanupCatalog
     /// drive skipped while gathering the defrag targets below (optional: every other caller of this method
     /// still works with none).
     /// </summary>
-    public static IReadOnlyList<CleanupTarget> Build(Action<string>? logWarning = null) =>
-        BuildFor(logWarning, null);
+    public static IReadOnlyList<CleanupTarget> Build(
+        Action<string>? logWarning = null, IReadOnlyDictionary<string, int>? minFileAgeHours = null) =>
+        BuildFor(logWarning, null, minFileAgeHours: minFileAgeHours);
 
     /// <summary>This process's own Temp folders: the redirected <c>%TEMP%</c> and the one under the local
     /// profile. The unelevated app sends them to the elevated worker (see <see cref="CleanupCommand.CallerTempPaths"/>).</summary>
@@ -32,10 +33,14 @@ public static partial class CleanupCatalog
     /// Temp would be listed (and cleaned with admin rights) as an "other user's" Temp. The paths are only ever
     /// used to take folders OUT of the all-users Temp list, never to add or delete anything, so a hostile value
     /// can only shrink it. <paramref name="usersRoot"/> is a test seam for the profiles folder.
+    /// <paramref name="minFileAgeHours"/> are the user's own "only files older than" ages (target id to hours); each
+    /// is clamped to its row's bounds here, which also keeps a value from the pipe inside them.
     /// </summary>
     internal static IReadOnlyList<CleanupTarget> BuildFor(
-        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot = null, bool ownData = true) =>
-        WithDisjointPaths(BuildCatalog(logWarning, callerTempPaths, usersRoot, ownData));
+        Action<string>? logWarning, IReadOnlyList<string>? callerTempPaths, string? usersRoot = null, bool ownData = true,
+        IReadOnlyDictionary<string, int>? minFileAgeHours = null) =>
+        CleanupMinFileAge.ApplyAll(
+            WithDisjointPaths(BuildCatalog(logWarning, callerTempPaths, usersRoot, ownData)), minFileAgeHours);
 
     /// <summary>
     /// Gives every target sole ownership of its own bytes. Some of the catalogue's directories nest inside

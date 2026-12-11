@@ -582,9 +582,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Chiudi nell'area di notifica invece di uscire</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Avvisa quando la pulizia è in ritardo</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Apri</value>
   </data>
@@ -644,15 +641,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Novità</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>L'ultima pulizia risale al {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Solo questa volta</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Non mostrare più</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>Impossibile verificare l'aggiornamento, che è stato scartato.</value>
@@ -2963,9 +2951,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Quante fonti vengono controllate contemporaneamente. Più fonti è più veloce, ma usa più processore e rete.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Mostra un promemoria nella finestra principale quando l'ultima pulizia risale a molto tempo fa.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Non esiste un modo automatico per rimuovere questa voce</value>
   </data>
@@ -4846,5 +4831,89 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Questi elementi avviano ancora file che sono stati rimossi. Disattivali nella finestra Avvio automatico.</value>
+  </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>I file più recenti restano, perché un programma potrebbe ancora usarli.</value>
+  </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Non ancora misurato</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Misura con i diritti di amministratore</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Le aree che richiedono i diritti di amministratore non sono ancora conteggiate.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Pulizia: circa {0} possono essere liberati in sicurezza.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Pulizia: l'unità {0} è quasi piena ({1} liberi).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Avviso sul pulsante di pulizia</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Mostra un punto quando si può liberare molto spazio o l'unità è quasi piena.</value>
+  </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows ha ottimizzato questa unità {0}.</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>Non necessario adesso</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>Nessuna ottimizzazione trovata.</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>oggi</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>ieri</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>{0} giorni fa</value>
+  </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Cartelle rimosse più grandi</value>
+  </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Rimette ciò che questa pulizia ha rimosso, dal suo backup.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Ripristinare {0} voci?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Le voci che oggi esistono di nuovo restano come sono.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} ripristinate, {1} già presenti.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>Il backup di questa pulizia non c'è più.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>Non è stato possibile ripristinarne {0}.</value>
+  </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>Non è possibile ripristinare {0} voci del computer perché non esiste una copia protetta.</value>
+  </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>tutti gli utenti</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>questo utente</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), comando di disinstallazione: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} di queste sono voci del computer. Il loro comando di disinstallazione potrebbe essere eseguito in seguito con diritti di amministratore.</value>
   </data>
 </root>

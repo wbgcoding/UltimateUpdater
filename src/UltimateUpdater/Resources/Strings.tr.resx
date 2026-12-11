@@ -582,9 +582,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Çıkmak yerine bildirim alanına kapat</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Temizlik geciktiğinde hatırlat</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Aç</value>
   </data>
@@ -644,15 +641,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Yenilikler</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>Son temizlik {0} tarihinde yapıldı.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Yalnızca bu sefer</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Bir daha gösterme</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>Güncelleme doğrulanamadı ve silindi.</value>
@@ -2963,9 +2951,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Aynı anda kaç kaynağın denetlendiği. Daha fazlası daha hızlıdır ama işlemciyi ve ağı daha çok kullanır.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Son temizlik uzun zaman önce yapıldıysa ana pencerede bir hatırlatma gösterir.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Bu girdiyi kaldırmanın otomatik bir yolu yok</value>
   </data>
@@ -4846,5 +4831,89 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Bunlar kaldırılan dosyaları hâlâ başlatıyor. Başlangıç penceresinden kapatın.</value>
+  </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>saat</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Daha yeni dosyalar kalır, çünkü bir program onları hâlâ kullanıyor olabilir.</value>
+  </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Henüz ölçülmedi</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Yönetici haklarıyla ölç</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Yönetici hakları gerektiren alanlar henüz toplama katılmadı.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Temizlik: yaklaşık {0} güvenle boşaltılabilir.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Temizlik: {0} sürücüsü neredeyse dolu ({1} boş).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Temizlik düğmesinde ipucu</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Çok yer boşaltılabildiğinde veya sürücü neredeyse dolduğunda bir nokta gösterir.</value>
+  </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows bu sürücüyü {0} en iyi duruma getirdi.</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>Şu an gerekli değil</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>Hiçbir en iyileştirme kaydı bulunamadı.</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>bugün</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>dün</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>{0} gün önce</value>
+  </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Kaldırılan en büyük klasörler</value>
+  </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Geri yükle</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Bu temizliğin kaldırdıklarını yedekten geri koyar.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>{0} girdi geri yüklensin mi?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Bugün yeniden var olan girdilere dokunulmaz.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} geri yüklendi, {1} zaten var.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>Bu temizliğin yedeği artık yok.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} geri yüklenemedi.</value>
+  </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} bilgisayar girdisi geri yüklenemez, çünkü bunların korumalı bir kopyası yok.</value>
+  </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>tüm kullanıcılar</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>bu kullanıcı</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), kaldırma komutu: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>Bunların {0} tanesi bilgisayar girdisidir. Kaldırma komutları daha sonra yönetici haklarıyla çalışabilir.</value>
   </data>
 </root>

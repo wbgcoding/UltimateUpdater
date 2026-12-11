@@ -17,7 +17,7 @@ public sealed class ElevatedJob
     public string Id { get; set; } = string.Empty;
 
     /// <summary>"install", "uninstall-program", "uninstall-restore", "cleanup" (and its per-lane variants "cleanup-repair", "cleanup-diskcleanup",
-    /// "cleanup-defrag", "cleanup-registry"), "cleanup-custom-task" (one custom cleanup task, sent whole), "cleanup-hibernation" (a bool: switch hibernation on or off), or "control" to stop or hold one of those.</summary>
+    /// "cleanup-defrag", "cleanup-registry"), "cleanup-custom-task" (one custom cleanup task, sent whole), "cleanup-hibernation" (a bool: switch hibernation on or off), "cleanup-restore-registry" (parsed registry records to put back), "cleanup-restore-drivers" (a backup folder name to install driver packages from again), or "control" to stop or hold one of those.</summary>
     public string Kind { get; set; } = string.Empty;
 
     /// <summary>
@@ -75,6 +75,8 @@ public static partial class ElevatedWorker
             !IsReadOnlyCleanupCommand(job.Payload),
         // One powercfg call with fixed arguments; it touches neither an install nor a file cleanup, so it needs no exclusion.
         HibernationWorker.JobKind => false,
+        // Puts back registry keys or driver packages from a backup: changes the machine, one at a time on the registry cleanup lane.
+        CleanupRestoreWorker.RegistryJobKind or CleanupRestoreWorker.DriversJobKind => true,
         // Registry switches, service and task changes: one at a time on their own lane, beside installs and cleanups.
         StartupWorker.ChangeKind => true,
         // One edit, rename or recycle in the common startup folder: on the same lane, one at a time.
@@ -102,7 +104,8 @@ public static partial class ElevatedWorker
     /// </summary>
     internal static bool IsRecognizedKind(string kind) =>
         kind is "install" or "uninstall-program" or "uninstall-restore" or "cleanup" or "cleanup-repair" or "cleanup-diskcleanup"
-            or "cleanup-defrag" or "cleanup-registry" or CustomTaskWorker.JobKind or HibernationWorker.JobKind or "control"
+            or "cleanup-defrag" or "cleanup-registry" or CustomTaskWorker.JobKind or HibernationWorker.JobKind
+            or CleanupRestoreWorker.RegistryJobKind or CleanupRestoreWorker.DriversJobKind or "control"
         || BackgroundService.ServiceWorker.IsServiceKind(kind)
         || StartupWorker.IsStartupKind(kind)
         || kind == StartupImpactWorker.JobKind;
@@ -435,6 +438,8 @@ public static partial class ElevatedWorker
                 await CustomTaskWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else if (job.Kind == HibernationWorker.JobKind)
                 await HibernationWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
+            else if (job.Kind is CleanupRestoreWorker.RegistryJobKind or CleanupRestoreWorker.DriversJobKind)
+                await CleanupRestoreWorker.RunJobAsync(job.Kind, job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else if (BackgroundService.ServiceWorker.IsServiceKind(job.Kind))
                 await BackgroundService.ServiceWorker.RunJobAsync(job.Kind, job.Payload, writer, job.Id, logging);
             else if (job.Kind == StartupWorker.ChangeKind)

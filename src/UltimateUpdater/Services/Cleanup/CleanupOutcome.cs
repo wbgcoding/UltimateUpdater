@@ -7,6 +7,8 @@ namespace UltimateUpdater.Services.Cleanup;
 /// <paramref name="WasStopped"/> is true only for a target that swallows its own cancellation instead of
 /// letting it propagate (Disk Cleanup, it has to kill cleanmgr cleanly before returning); the caller uses
 /// it to keep the row from reading "done" for a target that never actually finished.
+/// <paramref name="RegistryBackupFileName"/> is set only by registry cleanup: the NAME (never a path) of the backup
+/// file written before it deleted, which the history keeps so the removal can be put back.
 /// <paramref name="DriverBackupFolderName"/> is set only by driver cleanup: the timestamped folder name the
 /// elevated worker exported packages into under its own ProgramData staging root, so the unelevated caller
 /// can best-effort copy that folder into the data folder afterwards. <paramref name="TimedOut"/> is true
@@ -36,7 +38,8 @@ public readonly record struct CleanupOutcome(
     long FreedBytes, int DeletedFiles, int SkippedFiles, long SkippedBytes = 0, bool WasStopped = false,
     string? DriverBackupFolderName = null, bool TimedOut = false, int ProtectedFiles = 0, long ProtectedBytes = 0,
     bool NeedsAdmin = false, RepairResult? RepairResult = null, bool Failed = false, int? ExitCode = null,
-    bool BrowserRunning = false, string? SkipKey = null, IReadOnlyList<string>? InUsePaths = null)
+    bool BrowserRunning = false, string? SkipKey = null, IReadOnlyList<string>? InUsePaths = null,
+    string? RegistryBackupFileName = null)
 {
     /// <summary>A run that could not do its job: the tool or its setup failed, nothing was freed.</summary>
     public static CleanupOutcome Failure(int? exitCode = null) => new(0, 0, 0, Failed: true, ExitCode: exitCode);

@@ -1,4 +1,5 @@
 using System.IO;
+using UltimateUpdater.Services.Elevation;
 
 namespace UltimateUpdater.Services.Cleanup;
 
@@ -93,8 +94,10 @@ public partial class CleanupService
             .SelectMany(RegistryCleanupScanner.RootKeys)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
+        var elevated = ElevationService.IsElevated;
         var backup = await RegistryBackupService.BackupRootsBeforeWriteAsync(
-            rootKeys, registrySettings.BackupFolder, registrySettings.RetentionCount, logging, cancellationToken);
+            rootKeys, registrySettings.BackupFolder, registrySettings.RetentionCount, logging, cancellationToken,
+            keepMachineUninstallText: elevated);
 
         if (backup is null)
         {
@@ -104,6 +107,15 @@ public partial class CleanupService
 
         logging.Info($"Registry cleanup: backed up {backup.ExportedRoots.Count} key(s) to '{backup.Path}' before cleaning '{target.Id}'.");
 
+        // The machine keys this run may remove also go into an administrator-only copy: a later restore takes their
+        // values only from there, never from the backup file above, which the signed-in user can rewrite. No copy is
+        // not a reason to keep the keys (the user backup exists); the restore of those keys is refused instead.
+        if (elevated && backup.MachineUninstallText is { Length: > 0 } machineText
+            && !RegistryMachineBackup.Keep(Path.GetFileName(backup.Path), machineText, registrySettings.RetentionCount, logging))
+        {
+            logging.Warn("Registry cleanup: no protected copy of the machine keys was kept; restoring them later will be refused.");
+        }
+
         // Only what the backup actually holds may be deleted: a root that was a link or absent when the
         // backup ran is not in it, whatever it looks like by the time the delete starts.
         var (covered, notCovered) = SplitByExportedRoots(cleanable, backup.ExportedRoots);
@@ -111,7 +123,7 @@ public partial class CleanupService
             logging.Warn($"Registry cleanup: {notCovered} finding(s) lie under a key that was not backed up; leaving them alone.");
 
         var deleted = RegistryCleanupScanner.Delete(covered, logging, cancellationToken);
-        return new CleanupOutcome(0, deleted, cleanable.Count - deleted);
+        return new CleanupOutcome(0, deleted, cleanable.Count - deleted, RegistryBackupFileName: deleted > 0 ? Path.GetFileName(backup.Path) : null);
     }
 
     /// <summary>The findings that lie on or under one of the exported roots (matched on a whole path

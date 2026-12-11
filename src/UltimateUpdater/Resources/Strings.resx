@@ -582,9 +582,6 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Close to tray instead of exiting</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Remind me when cleanup is overdue</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Open</value>
   </data>
@@ -644,15 +641,6 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>What is new</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>The last cleanup was on {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Only this time</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Never show again</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>Update could not be verified and was discarded.</value>
@@ -2963,9 +2951,6 @@ Continue with admin rights?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>How many sources are checked at once. More is faster but uses more processor and network.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Shows a reminder in the main window when the last cleanup was a long time ago.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>There is no automatic way to remove this entry</value>
   </data>
@@ -4846,5 +4831,89 @@ Continue with admin rights?</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>These still start files that were removed. Turn them off in the Autostart window.</value>
+  </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Younger files stay, because a program may still be using them.</value>
+  </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Not measured yet</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Measure with admin rights</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Areas that need admin rights are not counted yet.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Cleanup: about {0} can be freed safely.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Cleanup: drive {0} is nearly full ({1} free).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Hint on the cleanup button</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Shows a dot when a lot of space can be freed or the drive is nearly full.</value>
+  </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows optimised this drive {0}.</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>Not needed right now</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>No record of an optimisation found.</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>today</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>yesterday</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Largest removed folders</value>
+  </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Puts back what this cleanup removed, from its backup.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Restore {0} entries?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Entries that exist again today are left as they are.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} restored, {1} already present.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>The backup of this cleanup is no longer there.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} could not be restored.</value>
+  </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} machine entries cannot be restored because no protected copy of them exists.</value>
+  </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>all users</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>this user</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), uninstall command: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} of these are machine entries. Their uninstall command may later run with admin rights.</value>
   </data>
 </root>

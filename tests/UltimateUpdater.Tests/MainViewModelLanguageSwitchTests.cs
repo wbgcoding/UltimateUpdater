@@ -3,23 +3,25 @@ using Xunit;
 
 namespace UltimateUpdater.Tests;
 
-/// <summary>Settings is non-modal and switches the language live: the main window's banners that build
+/// <summary>Settings is non-modal and switches the language live: the main window's banners and hints that build
 /// their text in code must follow, not keep the language they were shown in.</summary>
 [Collection("wpf")]
 [Trait("Layer", "UI")]
 public class MainViewModelLanguageSwitchTests
 {
     [Fact]
-    public void The_reboot_and_cleanup_banners_follow_a_language_switch()
+    public void The_reboot_banner_and_cleanup_hint_follow_a_language_switch()
     {
         WpfHarness.OnUiThread(() =>
         {
             var (viewModel, _, _) = WindowLayoutTests.CreateMainViewModel("de");
             LocalizationService.Instance.Apply("de");
             viewModel.ShowRebootNotice(2);
-            viewModel.ShowCleanupReminder(new DateTimeOffset(2026, 3, 1, 12, 0, 0, TimeSpan.Zero));
+            viewModel.SystemDriveReader = () => new MainViewModel.SystemDriveSpace("C:", 3L * 1024 * 1024 * 1024, 500L * 1024 * 1024 * 1024);
+            viewModel.RefreshCleanupHint();
             var germanReboot = viewModel.RebootInfoText;
-            var germanReminder = viewModel.CleanupReminderText;
+            var germanHint = viewModel.CleanupHintTooltipText;
+            Assert.NotEmpty(germanHint);
 
             var raised = new List<string?>();
             ((INotifyPropertyChanged)viewModel).PropertyChanged += (_, e) => raised.Add(e.PropertyName);
@@ -28,10 +30,10 @@ public class MainViewModelLanguageSwitchTests
             viewModel.RefreshLocalizedText();
 
             Assert.Contains(nameof(viewModel.RebootInfoText), raised);
-            Assert.Contains(nameof(viewModel.CleanupReminderText), raised);
+            Assert.Contains(nameof(viewModel.CleanupHintTooltipText), raised);
             Assert.Equal(string.Format(LocalizationService.Instance["RebootRequiredInfo"], 2), viewModel.RebootInfoText);
             Assert.NotEqual(germanReboot, viewModel.RebootInfoText);
-            Assert.NotEqual(germanReminder, viewModel.CleanupReminderText);
+            Assert.NotEqual(germanHint, viewModel.CleanupHintTooltipText);
 
             LocalizationService.Instance.Apply("de");
         });

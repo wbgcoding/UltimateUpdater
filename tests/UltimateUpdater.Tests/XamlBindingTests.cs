@@ -95,6 +95,7 @@ public class XamlBindingTests
             typeof(CleanupViewModel),
             typeof(CleanupHistoryRowViewModel),
             typeof(CleanupHistoryAreaViewModel),
+            typeof(CleanupHistoryFolderViewModel),
             typeof(CleanupHistorySliceViewModel),
             typeof(CleanupHistoryStatViewModel));
 

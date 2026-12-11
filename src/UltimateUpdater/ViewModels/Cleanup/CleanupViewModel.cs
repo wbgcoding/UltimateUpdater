@@ -97,7 +97,7 @@ public partial class CleanupViewModel : ObservableObject
         _settings = settings;
         _elevated = elevated;
         _cleanupHistory = history ?? new CleanupHistoryService(logging);
-        _catalogBuilder = catalogBuilder ?? CleanupCatalog.Build;
+        _catalogBuilder = catalogBuilder ?? (warn => CleanupCatalog.Build(warn));
 
         // The system drive's free space at open; the affected set widens once rows are ticked.
         RefreshDriveFree();
@@ -105,7 +105,7 @@ public partial class CleanupViewModel : ObservableObject
         CatalogReadyTask = LoadCatalogAsync();
 
         foreach (var entry in _cleanupHistory.Load())
-            History.Add(new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry));
+            History.Add(new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry, RestoreFromHistoryAsync, RestoreBackupExists));
 
         // A row measured while the catalogue loaded may already have built the estimator from an empty history.
         _durationEstimator = null;
@@ -137,11 +137,18 @@ public partial class CleanupViewModel : ObservableObject
     {
         try
         {
-            var targets = await Task.Run(() => _catalogBuilder(_logging.Warn));
+            // A builder that ignores the user's ages (a test's own list) still gets them applied; the real catalogue already has them.
+            var ages = new Dictionary<string, int>(_settings.Current.CleanupMinFileAgeHours, StringComparer.Ordinal);
+            var (targets, optimized) = await Task.Run(() =>
+            {
+                var built = CleanupMinFileAge.ApplyAll(_catalogBuilder(_logging.Warn), ages);
+                return (built, ReadLastOptimized(built));
+            });
 
             await _catalogDispatcher.InvokeAsync(() =>
             {
                 var (builtItems, builtGroups) = BuildItemsAndGroups(targets);
+                ApplyLastOptimized(builtItems, optimized);
                 Items = builtItems;
                 Groups = builtGroups;
                 IsCatalogLoading = false;
@@ -165,6 +172,35 @@ public partial class CleanupViewModel : ObservableObject
                 IsCatalogLoading = false;
                 CatalogLoadFailed = true;
             }).Task;
+        }
+    }
+
+    /// <summary>When Windows last optimised each drive of the optimise rows, read on the background thread; a drive without a record maps to null, a failed read leaves the drive out so its row says nothing.</summary>
+    private Dictionary<string, DateTime?> ReadLastOptimized(IReadOnlyList<CleanupTarget> targets)
+    {
+        var result = new Dictionary<string, DateTime?>(StringComparer.Ordinal);
+        foreach (var target in targets.Where(t => t.Kind == CleanupKind.Defragmentation && t.DriveLetter is { Length: > 0 }))
+        {
+            try
+            {
+                result[target.Id] = DriveOptimizationHistory.Reader(target.DriveLetter![0]);
+            }
+            catch (Exception ex)
+            {
+                _logging.Warn($"Cleanup: the last drive optimisation could not be read: {ex.Message}");
+            }
+        }
+
+        return result;
+    }
+
+    private void ApplyLastOptimized(IEnumerable<CleanupItemViewModel> items, Dictionary<string, DateTime?> optimized)
+    {
+        var now = Clock();
+        foreach (var item in items)
+        {
+            if (optimized.TryGetValue(item.Target.Id, out var at))
+                item.ApplyLastOptimized(at, now);
         }
     }
 
@@ -195,7 +231,11 @@ public partial class CleanupViewModel : ObservableObject
             item.ComponentStoreHost = this;
 
         foreach (var item in built)
+        {
             item.RescanCommand = RescanItemCommand;
+            item.MeasureWithAdminCommand = MeasureWithAdminCommand;
+            item.MinFileAgeChanged = OnMinFileAgeChanged;
+        }
 
         // Fixed once and never rebuilt, in a stable order, so an Expander the user opened never resets while a scan fills in figures.
         var builtGroups = CleanupGroups.Order

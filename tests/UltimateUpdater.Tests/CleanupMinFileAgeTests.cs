@@ -158,4 +158,82 @@ public class CleanupMinFileAgeTests : IDisposable
             Assert.Equal(TimeSpan.FromHours(1), targets[id].MinFileAge);
         }
     }
+
+    private CleanupTarget AdjustableTarget(TimeSpan catalogueAge) => Target(catalogueAge);
+
+    [Fact]
+    public async Task Override_applies_in_scan_and_clean()
+    {
+        var threeHours = Write("three.tmp", TimeSpan.FromHours(3), TimeSpan.FromHours(3));
+        var thirtyMinutes = Write("half.tmp", TimeSpan.FromMinutes(30), TimeSpan.FromMinutes(30));
+        var service = new CleanupService(_logging);
+        var target = CleanupMinFileAge.Apply(
+            AdjustableTarget(CleanupCatalog.TempMinFileAge), new Dictionary<string, int> { ["test-target"] = 2 });
+
+        Assert.Equal(TimeSpan.FromHours(2), target.MinFileAge);
+        Assert.Equal(CleanupCatalog.TempMinFileAge, target.MinFileAgeDefault);
+
+        var scan = await service.ScanAsync(target, CancellationToken.None);
+        Assert.Equal(1, scan.Files);
+
+        var outcome = await service.CleanAsync(target, progress: null, CancellationToken.None);
+
+        Assert.Equal(1, outcome.DeletedFiles);
+        Assert.False(File.Exists(threeHours));
+        Assert.True(File.Exists(thirtyMinutes));
+    }
+
+    [Fact]
+    public void Temp_rows_never_go_below_one_hour()
+    {
+        var overrides = new Dictionary<string, int> { ["test-target"] = 0 };
+
+        var temp = CleanupMinFileAge.Apply(AdjustableTarget(CleanupCatalog.TempMinFileAge), overrides);
+        var cache = CleanupMinFileAge.Apply(AdjustableTarget(CleanupCatalog.CacheMinFileAge), overrides);
+
+        Assert.Equal(TimeSpan.FromHours(1), temp.MinFileAge);
+        Assert.Equal(TimeSpan.Zero, cache.MinFileAge);
+
+        var catalogue = CleanupCatalog.BuildFor(
+            null, null, minFileAgeHours: new Dictionary<string, int> { ["user-temp"] = -3, ["thumbnail-cache"] = -3 })
+            .ToDictionary(t => t.Id);
+        Assert.Equal(TimeSpan.FromHours(1), catalogue["user-temp"].MinFileAge);
+        Assert.Equal(TimeSpan.Zero, catalogue["thumbnail-cache"].MinFileAge);
+    }
+
+    [Fact]
+    public void Worker_clamps_a_pipe_value_out_of_range()
+    {
+        var command = new CleanupCommand
+        {
+            Command = "scan",
+            TargetIds = ["windows-temp", "windows-update-cache", "driver-installer-leftovers"],
+            MinFileAgeHours = new Dictionary<string, int>
+            {
+                ["windows-temp"] = -5,
+                ["windows-update-cache"] = int.MaxValue,
+                ["driver-installer-leftovers"] = 0,
+                ["not-a-row"] = 3,
+            },
+        };
+
+        var resolved = CleanupWorker.ResolveElevatedTargets(command).ToDictionary(t => t.Id);
+
+        Assert.Equal(TimeSpan.FromHours(1), resolved["windows-temp"].MinFileAge);
+        Assert.Equal(TimeSpan.FromHours(CleanupMinFileAge.MaxHours), resolved["windows-update-cache"].MinFileAge);
+        // The installer folders are not an adjustable row: a pipe value never touches them.
+        Assert.Equal(CleanupCatalog.TempMinFileAge, resolved["driver-installer-leftovers"].MinFileAge);
+        Assert.DoesNotContain("not-a-row", resolved.Keys);
+    }
+
+    [Fact]
+    public void Only_temp_and_cache_rows_can_be_adjusted()
+    {
+        var adjustable = CleanupCatalog.BuildFor(null, null).Where(CleanupMinFileAge.IsAdjustable).Select(t => t.Id).ToList();
+
+        Assert.Contains("user-temp", adjustable);
+        Assert.Contains("thumbnail-cache", adjustable);
+        Assert.DoesNotContain("driver-installer-leftovers", adjustable);
+        Assert.DoesNotContain("recycle-bin", adjustable);
+    }
 }

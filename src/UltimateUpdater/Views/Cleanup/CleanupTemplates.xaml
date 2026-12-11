@@ -177,6 +177,13 @@
                         <TextBlock Text="{Binding ElevationHint}" FontSize="10"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                     </Border>
+                    <!-- A drive optimised within the last week: nothing to do right now, the row stays tickable. -->
+                    <Border x:Name="DefragNotNeededCapsule" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                            Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                            Visibility="{Binding ShowsDefragNotNeeded, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding DefragNotNeededText}" FontSize="10"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                    </Border>
                     <!-- Where this target stands in the run, in one word, in the same quiet capsule shape as
                          the admin hint above. Colour is spent on exactly two of the five words, done
                          (success) and stopped (caution), and never on red, which stays reserved for genuine
@@ -204,6 +211,17 @@
                                    VerticalAlignment="Center"
                                    Foreground="{DynamicResource SystemFillColorSuccessBrush}"
                                    Visibility="{Binding IsDone, Converter={StaticResource BoolToVisibility}}"/>
+
+                    <!-- A row that needs admin rights and was not measured (no helper runs): one click asks for the
+                         rights and measures this row only. -->
+                    <ui:Button x:Name="MeasureWithAdminButton" Appearance="Transparent" Padding="6,1" MinWidth="0" MinHeight="0"
+                               Margin="8,0,0,0" VerticalAlignment="Center" FontSize="11"
+                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                               Content="{Binding MeasureWithAdminText}"
+                               Command="{Binding MeasureWithAdminCommand}"
+                               CommandParameter="{Binding}"
+                               Visibility="{Binding ShowsAdminUnmeasured, Converter={StaticResource BoolToVisibility}}"
+                               AutomationProperties.Name="{Binding MeasureWithAdminText}"/>
 
                     <!-- Measures just this area again. Shown while the pointer is on the row or the button has the
                          keyboard focus, so a resting list stays calm. -->
@@ -251,6 +269,11 @@
                            HorizontalAlignment="Right" Opacity="0.75"
                            Visibility="{Binding ShowsNothingFound, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                <!-- Not measured for lack of admin rights: said in words, so the empty cell is not read as "nothing found". -->
+                <TextBlock Text="{Binding NotMeasuredAdminText}" FontSize="11"
+                           HorizontalAlignment="Right" Opacity="0.75"
+                           Visibility="{Binding ShowsAdminUnmeasured, Converter={StaticResource BoolToVisibility}}"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 <!-- Being measured: three dots breathing in turn, rather than a static
                      "…". Opacity only, so a list of a dozen rows costs no layout pass, and
                      capped at 60 fps like every other animation here. -->
@@ -274,6 +297,12 @@
                 <TextBlock Text="{Binding Description}" FontSize="11" TextWrapping="Wrap"
                            Margin="0,2,12,0"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+                <!-- A drive optimisation row: when Windows last optimised the drive. -->
+                <TextBlock x:Name="DefragLastRunLine" Text="{Binding DefragLastRunText, Mode=OneWay}" FontSize="11" TextWrapping="Wrap"
+                           Margin="0,2,12,0"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                           Visibility="{Binding ShowsDefragLine, Converter={StaticResource BoolToVisibility}}"/>
 
                 <!-- The hibernation info row only: the size of the file (or "off") and the one switch. The figure is
                      not part of any total; the switch runs in the elevated helper after a confirmation. -->
@@ -364,6 +393,22 @@
                                   IsEnabled="{Binding RecycleBinAgeFilterEnabled}"
                                   AutomationProperties.Name="{Binding RecycleAgeLabelText}"/>
                     <TextBlock Text="{Binding RecycleAgeDaysText}" Margin="6,0,0,0" FontSize="11"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+
+                <!-- The same sub-row for the temp and cache rows: how old a file must be before a clean takes it.
+                     The number is in hours, or in days from two days on (MinAgeInDays); a change rescans this row only. -->
+                <StackPanel x:Name="MinAgeRow" Orientation="Horizontal" Margin="20,6,12,0"
+                            ToolTip="{Binding MinAgeTooltip}"
+                            Visibility="{Binding HasMinAgeEditor, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding MinAgeLabelText}" FontSize="12" VerticalAlignment="Center"/>
+                    <ui:NumberBox x:Name="MinAgeNumberBox" MinWidth="72" Margin="8,0,0,0" Minimum="0" Maximum="720"
+                                  ClearButtonEnabled="False" SpinButtonPlacementMode="Hidden"
+                                  VerticalAlignment="Center"
+                                  Value="{Binding MinAgeNumber, Mode=TwoWay}"
+                                  AutomationProperties.Name="{Binding MinAgeLabelText}"/>
+                    <TextBlock Text="{Binding MinAgeUnitText}" Margin="6,0,0,0" FontSize="11"
                                VerticalAlignment="Center"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>

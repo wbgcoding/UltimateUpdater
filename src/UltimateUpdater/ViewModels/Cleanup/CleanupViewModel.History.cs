@@ -44,13 +44,17 @@ public partial class CleanupViewModel
                     DurationMs = i.RunState == CleanupTargetState.Done && i.RunDuration is { } took ? (long)took.TotalMilliseconds : null,
                     RepairResult = i.RepairResult,
                     NotDone = i.RunState != CleanupTargetState.Done,
+                    BackupReference = i.RunState == CleanupTargetState.Done ? BackupReferenceFor(i.Target.Id, i.BackupReference) : null,
                     NoteKey = i.SkipReason?.Key,
                     NoteArguments = i.SkipReason?.Argument is { } argument ? [argument] : [],
+                    TopRemovedFolders = i.RunState == CleanupTargetState.Idle ? [] : CleanupHistoryFolder.Top(
+                        i.Entries.Where(e => e.State == EntryState.Cleaned)
+                            .Select(e => new CleanupHistoryFolder(e.Model.Path, e.FreedBytes))),
                 }).ToList(),
             };
 
             _cleanupHistory.Append(entry);
-            History.Insert(0, new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry));
+            History.Insert(0, new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry, RestoreFromHistoryAsync, RestoreBackupExists));
             OnPropertyChanged(nameof(HasHistory));
             OnPropertyChanged(nameof(HasNoHistory));
             OnPropertyChanged(nameof(LastCleanupText));

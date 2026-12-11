@@ -495,9 +495,9 @@ public partial class App : Application
                 : mainViewModel.ScanCommand.ExecuteAsync(null);
         }
 
-        // A local file read only, so this runs synchronously and unconditionally, including
+        // A local disk read only, so this runs synchronously and unconditionally, including
         // unattended launches, unlike the network check right below.
-        mainViewModel.EvaluateCleanupReminder();
+        mainViewModel.RefreshCleanupHint();
 
         // On a background thread so the release lookup and its first synchronous steps never hold up the
         // dispatcher during startup. WPF marshals the resulting property changes itself.

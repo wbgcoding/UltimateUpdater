@@ -197,6 +197,10 @@
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 <TextBlock Text="{Binding FileCountText}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                <!-- A ticked admin area has no figure yet: the totals above leave it out, and say so. -->
+                <TextBlock Text="{Binding Loc[CleanupTotalsIncomplete]}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"
+                           Visibility="{Binding ShowsTotalsIncomplete, Converter={StaticResource BoolToVisibility}}"
+                           Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
                 <!-- What the ticked areas would take, from this PC's earlier runs; only while choosing. -->
                 <TextBlock x:Name="EstimatedDurationLine" Text="{Binding EstimatedDurationText, Mode=OneWay}"
                            FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap"

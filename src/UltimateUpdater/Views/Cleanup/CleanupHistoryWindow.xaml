@@ -218,6 +218,7 @@
                             <ItemsControl ItemsSource="{Binding Areas}" Margin="26,4,0,6">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
+                                        <StackPanel>
                                         <Grid Margin="0,2">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
@@ -244,6 +245,55 @@
                                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                             </StackPanel>
                                         </Grid>
+
+                                        <!-- The largest folders the run removed here: path and size, sizes right aligned in one
+                                             column so the figures line up. -->
+                                        <Expander x:Name="HistoryFoldersExpander" Margin="14,0,0,2" Padding="0" FontSize="11"
+                                                  Header="{Binding FoldersHeader}"
+                                                  Visibility="{Binding HasFolders, Converter={StaticResource BoolToVisibility}}">
+                                            <ItemsControl ItemsSource="{Binding Folders}" Grid.IsSharedSizeScope="True" Margin="0,2,0,0">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid Margin="0,1">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryFolderSize"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Grid.Column="0" Text="{Binding Path}" FontSize="11"
+                                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"
+                                                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                                            <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="11"
+                                                                       Margin="12,0,8,0" TextAlignment="Right"
+                                                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Expander>
+
+                                        <!-- Restore: only for an area whose cleanup made a backup (registry entries, driver packages).
+                                             The line beside the button is the result of the last restore, or says the backup is gone. -->
+                                        <Grid x:Name="HistoryRestoreRow" Margin="14,2,8,4"
+                                              Visibility="{Binding HasBackupReference, Converter={StaticResource BoolToVisibility}}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ui:Button Grid.Column="0" Content="{Binding RestoreText}" Padding="10,3" FontSize="12"
+                                                       Command="{Binding RestoreCommand}"
+                                                       ToolTip="{Binding RestoreTooltip}"
+                                                       AutomationProperties.Name="{Binding RestoreText}"
+                                                       Visibility="{Binding ShowsRestore, Converter={StaticResource BoolToVisibility}}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding BackupMissingText}" FontSize="11"
+                                                       VerticalAlignment="Center" TextWrapping="Wrap"
+                                                       Visibility="{Binding BackupMissing, Converter={StaticResource BoolToVisibility}}"
+                                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding RestoreResult}" FontSize="11" Margin="10,0,0,0"
+                                                       VerticalAlignment="Center" TextWrapping="Wrap"
+                                                       Visibility="{Binding HasRestoreResult, Converter={StaticResource BoolToVisibility}}"
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </Grid>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

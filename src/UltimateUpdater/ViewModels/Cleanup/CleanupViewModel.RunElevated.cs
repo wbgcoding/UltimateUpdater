@@ -58,7 +58,7 @@ public partial class CleanupViewModel
         {
             var outcome = new CleanupOutcome(
                 message.Freed, message.Files, message.Skipped, message.SkippedBytes,
-                WasStopped: message.Stopped, DriverBackupFolderName: message.DriverBackupFolderName,
+                WasStopped: message.Stopped, DriverBackupFolderName: message.DriverBackupFolderName, RegistryBackupFileName: message.RegistryBackupFileName,
                 TimedOut: message.TimedOut, ProtectedFiles: message.ProtectedFiles, ProtectedBytes: message.ProtectedBytes,
                 RepairResult: message.RepairResult, Failed: message.Failed, ExitCode: message.ExitCode);
             return (state with { Finished = true, Outcome = outcome }, null);
@@ -130,6 +130,9 @@ public partial class CleanupViewModel
                 ? SelectionFor(onlyPython).PythonVersionPaths.ToList()
                 : [],
             CallerTempPaths = CleanupCatalog.OwnTempPaths().ToList(),
+            MinFileAgeHours = _settings.Current.CleanupMinFileAgeHours.Count == 0
+                ? null
+                : new Dictionary<string, int>(_settings.Current.CleanupMinFileAgeHours, StringComparer.Ordinal),
             CallerProfilePath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
             CallerProtectedFolders = CleanupSafety.ResolveOwnFolders().Protected.ToList(),
             CallerUserDataFolders = CleanupSafety.ResolveOwnFolders().UserData.ToList(),

@@ -582,9 +582,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Fechar na bandeja em vez de sair</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Avisar quando a limpeza estiver atrasada</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Abrir</value>
   </data>
@@ -644,15 +641,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Novidades</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>A última limpeza foi em {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Só desta vez</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Não mostrar novamente</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>Não foi possível verificar a atualização, e ela foi descartada.</value>
@@ -2963,9 +2951,6 @@ Continuar com direitos de administrador?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Quantas fontes são verificadas ao mesmo tempo. Mais é mais rápido, mas usa mais processador e rede.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Mostra um lembrete na janela principal quando a última limpeza foi há muito tempo.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Não existe uma forma automática de remover esta entrada</value>
   </data>
@@ -4846,5 +4831,89 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Estes itens ainda iniciam arquivos que foram removidos. Desative-os na janela de Inicialização.</value>
+  </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>horas</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Arquivos mais recentes ficam, porque um programa ainda pode estar usando-os.</value>
+  </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Ainda não medido</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Medir com direitos de administrador</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>As áreas que precisam de direitos de administrador ainda não foram contadas.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Limpeza: cerca de {0} podem ser libertados com segurança.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Limpeza: a unidade {0} está quase cheia ({1} livres).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Aviso no botão de limpeza</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Mostra um ponto quando é possível libertar muito espaço ou a unidade está quase cheia.</value>
+  </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>O Windows otimizou esta unidade {0}.</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>Não é necessário agora</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>Nenhuma otimização encontrada.</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>hoje</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>ontem</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>há {0} dias</value>
+  </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Maiores pastas removidas</value>
+  </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Repõe, a partir da cópia de segurança, o que esta limpeza removeu.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Restaurar {0} entradas?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>As entradas que hoje voltaram a existir ficam como estão.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} restauradas, {1} já presentes.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>A cópia de segurança desta limpeza já não existe.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>Não foi possível restaurar {0}.</value>
+  </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>Não é possível restaurar {0} entradas do computador porque não existe uma cópia protegida delas.</value>
+  </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>todos os utilizadores</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>este utilizador</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), comando de desinstalação: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} destas são entradas do computador. O comando de desinstalação delas pode ser executado mais tarde com direitos de administrador.</value>
   </data>
 </root>

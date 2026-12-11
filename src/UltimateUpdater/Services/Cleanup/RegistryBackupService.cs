@@ -47,8 +47,12 @@ public static partial class RegistryBackupService
 
     /// <summary>The backup file plus the roots that actually went into it. Only a finding under one of
     /// those roots is covered by the backup: a root that was a link or did not exist at backup time is not,
-    /// even if it is an ordinary key again by the time the delete runs.</summary>
-    internal sealed record RegistryBackupResult(string Path, IReadOnlyList<string> ExportedRoots);
+    /// even if it is an ordinary key again by the time the delete runs. <c>MachineUninstallText</c> is, when asked
+    /// for, the same export limited to the machine Uninstall roots: what the elevated cleanup keeps its own
+    /// protected copy of (<see cref="RegistryMachineBackup"/>), because a restore of machine keys never trusts the
+    /// user-writable backup file.</summary>
+    internal sealed record RegistryBackupResult(
+        string Path, IReadOnlyList<string> ExportedRoots, string? MachineUninstallText = null);
 
     /// <summary>The path-only form of <see cref="BackupRootsBeforeWriteAsync"/>.</summary>
     public static async Task<string?> BackupBeforeWriteAsync(
@@ -67,7 +71,7 @@ public static partial class RegistryBackupService
     internal static async Task<RegistryBackupResult?> BackupRootsBeforeWriteAsync(
         IReadOnlyList<string> rootKeys, string backupFolder, int retentionCount, LoggingService logging,
         CancellationToken cancellationToken, string? allowedRoot = null, int maxValueBytes = MaxValueBytes,
-        bool valuesOnly = false)
+        bool valuesOnly = false, bool keepMachineUninstallText = false)
     {
         if (rootKeys.Count == 0)
             return null;
@@ -117,6 +121,7 @@ public static partial class RegistryBackupService
         // never held as the list of sections AND the merged copy at once.
         var merged = NewMergedText();
         var exportedRoots = new List<string>();
+        StringBuilder? machineText = null;
         long exportedChars = 0;
 
         foreach (var rootKey in rootKeys.Distinct(StringComparer.OrdinalIgnoreCase))
@@ -152,6 +157,9 @@ public static partial class RegistryBackupService
                 EnsureExportFits(BytesOnDisk(exportedChars), rootKey, MaxExportBytes);
 
                 AppendSection(merged, section);
+                if (keepMachineUninstallText && IsMachineUninstallRoot(rootKey))
+                    AppendSection(machineText ??= NewMergedText(), section);
+
                 exportedRoots.Add(rootKey);
             }
             // Any exception fails this run closed like every other export error (an OutOfMemoryException or
@@ -228,7 +236,7 @@ public static partial class RegistryBackupService
                     throw new IOException($"Keeping the finished backup file failed with Win32 error {Marshal.GetLastWin32Error()}.");
 
                 PruneOldBackups(backupFolder, retentionCount, logging);
-                return new RegistryBackupResult(backupPath, exportedRoots);
+                return new RegistryBackupResult(backupPath, exportedRoots, machineText?.ToString());
             }
             // A real name collision never reaches here, it is answered by CreateNew's own error above. Any
             // IOException at this point is a failed write whose partial file is already gone with the handle,
@@ -258,6 +266,11 @@ public static partial class RegistryBackupService
     }
 
     private static StringBuilder NewMergedText() => new StringBuilder(RegHeader).AppendLine().AppendLine();
+
+    /// <summary>True for a machine (HKLM) Uninstall list root: the keys a restore of a removed program entry puts back.</summary>
+    internal static bool IsMachineUninstallRoot(string rootKey) =>
+        rootKey.StartsWith(@"HKLM\", StringComparison.Ordinal)
+        && Platform.WindowsRegistryRoots.Uninstall.Contains(rootKey, StringComparer.OrdinalIgnoreCase);
 
     private static void AppendSection(StringBuilder merged, string section)
     {

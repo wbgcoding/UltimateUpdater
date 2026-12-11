@@ -121,11 +121,14 @@ public class CleanupSubsetRescanTests
 
             await rig.ViewModel.RescanGroupCommand.ExecuteAsync(group);
 
-            Assert.Equal(
-                group.Items.Select(i => i.Target.Id).Order().ToArray(),
-                rig.Service.Scanned.Order().ToArray());
-            Assert.All(group.Items, i => Assert.Equal(StepService.BytesFor(1), i.Bytes));
-            Assert.Equal(outsideBytes, outside.Bytes);
+        // The question for rights is answered "no" here, so the section's admin rows stay unmeasured.
+        var measurable = group.Items.Where(i => !i.Target.NeedsElevation).ToList();
+        Assert.Equal(
+            measurable.Select(i => i.Target.Id).Order().ToArray(),
+            rig.Service.Scanned.Order().ToArray());
+        Assert.All(measurable, i => Assert.Equal(StepService.BytesFor(1), i.Bytes));
+        Assert.All(group.Items.Where(i => i.Target.NeedsElevation), i => Assert.True(i.IsAdminUnmeasured));
+        Assert.Equal(outsideBytes, outside.Bytes);
     });
 
     /// <summary>After a finished run every row goes back to choosing; measuring only one of them again left
@@ -179,30 +182,25 @@ public class CleanupSubsetRescanTests
     });
 
     [Fact]
-    public void A_subset_rescan_asks_for_rights_only_when_a_chosen_admin_row_is_ticked() => OnUi(async () =>
+    public void A_subset_rescan_asks_for_rights_only_when_it_includes_an_admin_row() => OnUi(async () =>
     {
             var rig = CreateRig();
             await rig.ViewModel.StartScanAsync();
             var vm = rig.ViewModel;
             var admin = vm.Items.First(i => i.Target.NeedsElevation);
 
-            // Dialogs are suppressed in tests, so the question is answered "no": that answer marks the admin
-            // rows with their hint, which is how a test tells that the question was asked at all.
-            foreach (var row in vm.Items.Where(i => i.Target.NeedsElevation))
-            {
-                row.IsSelected = false;
-                row.ShowsElevationHint = false;
-            }
+        // Dialogs are suppressed in tests, so the question is answered "no": that answer marks the admin
+        // rows with their hint, which is how a test tells that the question was asked at all.
+        foreach (var row in vm.Items.Where(i => i.Target.NeedsElevation))
+            row.ShowsElevationHint = false;
 
             await vm.RescanItemCommand.ExecuteAsync(UserItem(vm));
             Assert.False(admin.ShowsElevationHint);
 
-            await vm.RescanItemCommand.ExecuteAsync(admin);
-            Assert.False(admin.ShowsElevationHint);
-
-            admin.IsSelected = true;
-            await vm.RescanItemCommand.ExecuteAsync(admin);
-            Assert.True(admin.ShowsElevationHint);
+        // A click on an admin row asks, ticked or not: the link and the rescan are the way to measure it.
+        await vm.RescanItemCommand.ExecuteAsync(admin);
+        Assert.True(admin.ShowsElevationHint);
+        Assert.True(admin.IsAdminUnmeasured);
     });
 
     [Fact]

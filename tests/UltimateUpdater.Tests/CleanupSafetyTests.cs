@@ -808,6 +808,37 @@ public class CleanupAdversarialAuditTests : IDisposable
         Assert.False(ElevatedWorker.IsExclusiveJob(new ElevatedJob { Id = "1", Kind = HibernationWorker.JobKind, Exclusive = true }));
     }
 
+    /// <summary>
+    /// The two restore kinds carry parsed records and a folder NAME: neither payload type has a field that could hold a
+    /// file, a path or a command line, the elevated list knows them as exclusive jobs, and the worker's own rules
+    /// (not the app's filter) refuse a record outside the Uninstall roots and a folder name that is not a staging name.
+    /// </summary>
+    [Fact]
+    public void The_restore_kinds_take_records_and_a_name_never_a_path_or_a_command()
+    {
+        Assert.Equal(["BackupName", "KeyPaths"], typeof(CleanupRestoreRegistryJob).GetProperties().Select(p => p.Name).Order().ToArray());
+        Assert.Equal(["FolderName"], typeof(CleanupRestoreDriversJob).GetProperties().Select(p => p.Name).ToArray());
+        Assert.Equal(["Data", "Name", "Type"], typeof(RestoreValueDto).GetProperties().Select(p => p.Name).Order().ToArray());
+
+        foreach (var kind in new[] { CleanupRestoreWorker.RegistryJobKind, CleanupRestoreWorker.DriversJobKind })
+        {
+            Assert.True(ElevatedWorker.IsRecognizedKind(kind));
+            Assert.True(ElevatedWorker.IsExclusiveJob(new ElevatedJob { Id = "1", Kind = kind }));
+        }
+
+        foreach (var hostile in new[]
+                 {
+                     @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\Evil",
+                     @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\..\..\Run\Evil",
+                     @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
+                     @"HKLM\SYSTEM\CurrentControlSet\Services\Evil",
+                 })
+            Assert.NotNull(CleanupRestoreRules.KeyPathRefusal(hostile));
+
+        foreach (var hostile in new[] { "..", @"..\2026-02-01_131500", @"C:\Windows\System32", "2026-02-01_131500\n" })
+            Assert.False(DriverBackupStaging.IsStagingName(hostile));
+    }
+
     // ---- 49.3: the empty-directory pass is a snapshot, not a live view ----
 
     /// <summary>

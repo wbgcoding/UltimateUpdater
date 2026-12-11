@@ -582,9 +582,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>終了せずにトレイへ最小化する</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>クリーンアップの期限を過ぎたときに通知する</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>開く</value>
   </data>
@@ -644,15 +641,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>新機能</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>前回のクリーンアップは {0} でした。</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>今回だけ</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>今後表示しない</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>更新を検証できなかったため破棄しました。</value>
@@ -2963,9 +2951,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>同時にチェックするソースの数です。多いほど速くなりますが、プロセッサとネットワークの負荷が増えます。</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>前回のクリーンアップから長い時間がたつと、メインウィンドウにお知らせを表示します。</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>このエントリを自動で削除する方法はありません</value>
   </data>
@@ -4846,5 +4831,89 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>これらは削除されたファイルをまだ起動します。スタートアップ画面でオフにしてください。</value>
+  </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>新しいファイルは、プログラムがまだ使用中の可能性があるため残されます。</value>
+  </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>未測定</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>管理者権限で測定</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>管理者権限が必要な項目は、まだ合計に含まれていません。</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>クリーンアップ: 約 {0} を安全に解放できます。</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>クリーンアップ: ドライブ {0} の空きがわずかです (空き {1})。</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>クリーンアップボタンの通知</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>多くの容量を解放できるとき、またはドライブの空きがわずかなときに点を表示します。</value>
+  </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows がこのドライブを最適化した日: {0}。</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>今は不要です</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>最適化の記録が見つかりません。</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>昨日</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>{0} 日前</value>
+  </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>削除された大きいフォルダー</value>
+  </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>復元</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>このクリーンアップで削除されたものを、バックアップから元に戻します。</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>{0} 件のエントリを復元しますか?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>現在すでに存在するエントリはそのまま残ります。</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} 件を復元、{1} 件は既に存在します。</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>このクリーンアップのバックアップはもうありません。</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} 件は復元できませんでした。</value>
+  </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} 件のコンピューター全体の項目は、保護されたコピーがないため復元できません。</value>
+  </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>すべてのユーザー</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>このユーザー</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1})、アンインストールコマンド: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>このうち {0} 件はコンピューター全体の項目です。そのアンインストールコマンドは、後で管理者権限で実行される場合があります。</value>
   </data>
 </root>

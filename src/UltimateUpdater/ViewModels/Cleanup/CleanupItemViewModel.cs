@@ -69,7 +69,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     /// <summary>Pass-through so <see cref="CleanupEntryViewModel"/> never needs to know about settings.</summary>
     private void OnEntryPermanentlyExcluded(CleanupEntryViewModel entry) => _onPermanentlyExcludePath?.Invoke(entry.Model.Path);
 
-    public CleanupTarget Target { get; }
+    public CleanupTarget Target { get; private set; }
 
     /// <summary>A key lookup for ordinary targets; formatted with the target's own arguments for the per-drive defragmentation rows (drive letter, volume label), so several rows of the same kind stay readable.</summary>
     public string Title => Target.TitleArguments.Count == 0
@@ -310,11 +310,11 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     public bool ShowsSize => !HasUnknownSize && !IsScanning && !IsWaiting && !IsAnalyzingComponentStore && (IsRegistryCleanup ? Files > 0 : Bytes > 0);
 
     /// <summary>Not on the driver and old Python rows: they list candidates without a byte total and say "nothing found" in their own list.</summary>
-    public bool ShowsNothingFound => !HasUnknownSize && !IsScanning && !IsWaiting && !IsAnalyzingComponentStore && !IsDriverCleanup && !IsOldPythonVersions
+    public bool ShowsNothingFound => !HasUnknownSize && !IsScanning && !IsWaiting && !IsAnalyzingComponentStore && !IsDriverCleanup && !IsOldPythonVersions && !IsAdminUnmeasured
         && (IsRegistryCleanup ? Files <= 0 : Bytes <= 0);
 
     /// <summary>Whether the size column has anything to show: a figure, "nothing found", the measuring dots or the wait spinner. Otherwise the column collapses so its MinWidth is not reserved as an empty box.</summary>
-    public bool HasSizeCell => ShowsSize || ShowsNothingFound || IsScanning || IsWaiting || IsAnalyzingComponentStore;
+    public bool HasSizeCell => ShowsSize || ShowsNothingFound || ShowsAdminUnmeasured || IsScanning || IsWaiting || IsAnalyzingComponentStore;
 
     /// <summary>Targets that cannot report a size in advance: a repair pass deletes nothing, and Disk Cleanup decides for itself what it removes, so it only has a size once at least one of its parts (a handler with a known folder) was measured. The previous-Windows row measures its own folders, so it always has a figure (or says nothing found). Their cell stays empty.</summary>
     public bool HasUnknownSize => Target.Kind is CleanupKind.SystemRepair or CleanupKind.Defragmentation or CleanupKind.HibernationInfo
@@ -346,6 +346,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsConsequenceLine));
         OnPropertyChanged(nameof(BatteryHintText));
         OnPropertyChanged(nameof(LastDurationText));
+        OnPropertyChanged(nameof(DefragLastRunText));
+        OnPropertyChanged(nameof(DefragNotNeededText));
         OnPropertyChanged(nameof(RiskLevelText));
         OnPropertyChanged(nameof(RiskTooltip));
         OnPropertyChanged(nameof(SelectedEntryRiskHint));
@@ -368,6 +370,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectAllEntriesText));
         OnPropertyChanged(nameof(RecycleAgeLabelText));
         OnPropertyChanged(nameof(RecycleAgeDaysText));
+        RefreshMinAgeText();
+        RefreshAdminMeasureText();
 
         // The note of a skipped target was resolved when the run ended: say it again in the new language.
         if (RunState == CleanupTargetState.Skipped && SkipReason is { } reason && !IsCleaning)
@@ -429,12 +433,14 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     partial void OnIsScanningChanged(bool value)
     {
         OnPropertyChanged(nameof(ShowsHibernationPanel));
+        OnPropertyChanged(nameof(ShowsAdminUnmeasured));
         RaiseSizeCell();
         RaiseEmptyListHints();
     }
 
     partial void OnIsWaitingChanged(bool value)
     {
+        OnPropertyChanged(nameof(ShowsAdminUnmeasured));
         RaiseSizeCell();
         RaiseEmptyListHints();
     }

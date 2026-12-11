@@ -88,9 +88,9 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private bool autoUpdateCheck;
 
-    /// <summary>Inverted from the settings root's CleanupReminderOff so the switch reads naturally; the banner's "never again" sets that flag directly.</summary>
+    /// <summary>Inverted from the settings root's CleanupHintOff so the switch reads naturally.</summary>
     [ObservableProperty]
-    private bool cleanupReminderEnabled;
+    private bool cleanupHintEnabled;
 
     /// <summary>Measure the cleanup areas in the background at startup (see <c>AppSettings.CleanupPrescanAtStartup</c>).</summary>
     [ObservableProperty]
@@ -250,7 +250,7 @@ public partial class SettingsViewModel : ObservableObject
         autostartEnabled = current.Autostart;
         closeToTray = current.Ui.CloseToTray;
         autoUpdateCheck = current.SelfUpdate.Enabled;
-        cleanupReminderEnabled = !current.CleanupReminderOff;
+        cleanupHintEnabled = !current.CleanupHintOff;
         cleanupRecycleInsteadOfDelete = current.CleanupRecycleInsteadOfDelete;
         cleanupPrescanAtStartup = current.CleanupPrescanAtStartup;
         selectedTheme = current.Ui.Theme;
@@ -342,7 +342,14 @@ public partial class SettingsViewModel : ObservableObject
 
     partial void OnAutoUpdateCheckChanged(bool value) => Apply(s => s.SelfUpdate.Enabled = value);
 
-    partial void OnCleanupReminderEnabledChanged(bool value) => Apply(s => s.CleanupReminderOff = !value);
+    partial void OnCleanupHintEnabledChanged(bool value)
+    {
+        Apply(s => s.CleanupHintOff = !value);
+        CleanupHintChanged?.Invoke();
+    }
+
+    /// <summary>Raised after the cleanup button's hint was switched on or off, so the main window shows or drops the dot at once.</summary>
+    public event Action? CleanupHintChanged;
 
     partial void OnCleanupRecycleInsteadOfDeleteChanged(bool value) => Apply(s => s.CleanupRecycleInsteadOfDelete = value);
 
@@ -494,7 +501,7 @@ public partial class SettingsViewModel : ObservableObject
         AutostartEnabled = current.Autostart;
         CloseToTray = current.Ui.CloseToTray;
         AutoUpdateCheck = current.SelfUpdate.Enabled;
-        CleanupReminderEnabled = !current.CleanupReminderOff;
+        CleanupHintEnabled = !current.CleanupHintOff;
         CleanupRecycleInsteadOfDelete = current.CleanupRecycleInsteadOfDelete;
         CleanupPrescanAtStartup = current.CleanupPrescanAtStartup;
         SelectedTheme = current.Ui.Theme;

@@ -582,9 +582,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Naar systeemvak sluiten in plaats van afsluiten</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Herinneren wanneer opschonen achterstallig is</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Openen</value>
   </data>
@@ -644,15 +641,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Wat is nieuw</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>De laatste opschoning was op {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Alleen deze keer</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Nooit meer tonen</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>De update kon niet worden geverifieerd en is verwijderd.</value>
@@ -2963,9 +2951,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Hoeveel bronnen tegelijk worden gecontroleerd. Meer is sneller, maar kost meer processor en netwerk.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Toont een herinnering in het hoofdvenster als de laatste opruiming lang geleden is.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Er is geen automatische manier om dit item te verwijderen</value>
   </data>
@@ -4846,5 +4831,89 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Deze starten nog bestanden die zijn verwijderd. Zet ze uit in het opstartvenster.</value>
+  </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>uur</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Jongere bestanden blijven staan, omdat een programma ze misschien nog gebruikt.</value>
+  </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Nog niet gemeten</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Meten met beheerdersrechten</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Onderdelen die beheerdersrechten nodig hebben, zijn nog niet meegeteld.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Opruimen: ongeveer {0} kan veilig worden vrijgemaakt.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Opruimen: station {0} is bijna vol ({1} vrij).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Aanwijzing op de opruimknop</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Toont een stip wanneer veel ruimte kan worden vrijgemaakt of het station bijna vol is.</value>
+  </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows heeft deze schijf {0} geoptimaliseerd.</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>Nu niet nodig</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>Geen optimalisatie gevonden.</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>vandaag</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>gisteren</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>{0} dagen geleden</value>
+  </data>
+  <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
+    <value>Grootste verwijderde mappen</value>
+  </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Herstellen</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Zet terug wat deze opruiming heeft verwijderd, vanuit de back-up.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>{0} items herstellen?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Items die vandaag weer bestaan, blijven ongewijzigd.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} hersteld, {1} al aanwezig.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>De back-up van deze opruiming is er niet meer.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} konden niet worden hersteld.</value>
+  </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} computervermeldingen kunnen niet worden hersteld omdat er geen beveiligde kopie van bestaat.</value>
+  </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>alle gebruikers</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>deze gebruiker</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), verwijderopdracht: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} hiervan zijn computervermeldingen. Hun verwijderopdracht kan later met beheerdersrechten worden uitgevoerd.</value>
   </data>
 </root>

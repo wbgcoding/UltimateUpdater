@@ -125,6 +125,11 @@ public sealed class AppSettings
     /// want back.</summary>
     public int CleanupRecycleBinMinAgeDays { get; set; } = 30;
 
+    /// <summary>Temp and cache rows keep files younger than this many hours; target id to hours. An id without an entry
+    /// keeps the catalogue's own age (a day for temp rows, an hour for cache rows). Clamped to 0..720 on load and again
+    /// per row where the catalogue is built (a temp row never goes below one hour).</summary>
+    public Dictionary<string, int> CleanupMinFileAgeHours { get; set; } = [];
+
     /// <summary>Right-click "permanently exclude": detail-list entries the user never wants shown again. Full path,
     /// case-insensitive (a registry finding's key path counts too). Applied by unchecking a matching entry whenever
     /// <c>SetEntries</c> runs (<c>CleanupViewModel.ApplyPermanentExclusions</c>); it changes what starts checked, never
@@ -159,13 +164,15 @@ public sealed class AppSettings
     /// <see cref="UltimateUpdater.Services.Uninstall.UninstallSuggestionSensitivity"/> ("Careful", "Normal" or "Eager").</summary>
     public string UninstallerSuggestionSensitivity { get; set; } = nameof(UltimateUpdater.Services.Uninstall.UninstallSuggestionSensitivity.Normal);
 
-    /// <summary>How many days may pass since the last cleanup (or since the app was set up, if
-    /// none ever ran) before the main window's quiet reminder banner offers one.</summary>
-    public int CleanupReminderDays { get; set; } = 90;
+    /// <summary>True switches off the quiet dot on the main window's cleanup button (shown when a lot
+    /// of space can be freed or the system drive is nearly full).</summary>
+    public bool CleanupHintOff { get; set; }
 
-    /// <summary>Set by the banner's "never again" choice; the settings window carries the same
-    /// switch (inverted) so it can be turned back on.</summary>
-    public bool CleanupReminderOff { get; set; }
+    /// <summary>The old banner's "never again" flag. Read once so Normalize can carry it over to
+    /// <see cref="CleanupHintOff"/>, never written again (null is skipped).</summary>
+    [JsonPropertyName("cleanupReminderOff")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? LegacyCleanupReminderOff { get; set; }
 
     /// <summary>
     /// False until a parallelism slider (<see cref="ScanSettings.MaxParallelSources"/>,

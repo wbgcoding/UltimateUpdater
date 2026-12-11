@@ -106,7 +106,7 @@ public class CleanupPrescanTests
     }
 
     [Fact]
-    public async Task Opening_on_a_prescan_measures_only_what_it_left_out()
+    public async Task Opening_on_a_prescan_leaves_the_admin_rows_it_left_out_for_their_link()
     {
         var rig = CreateRig(helperRunning: false);
         var admin = AdminIds(rig.ViewModel);
@@ -115,13 +115,15 @@ public class CleanupPrescanTests
 
         await rig.ViewModel.StartOpenScanAsync();
 
-        var onOpen = rig.Service.Scanned.Skip(afterPrescan.Count).ToList();
-        Assert.Equal(admin.OrderBy(x => x), onOpen.OrderBy(x => x));
+        // Without a helper the open pass neither measures them in-process nor asks for rights.
+        Assert.Equal(afterPrescan.Count, rig.Service.Scanned.Count);
+        Assert.Equal(0, rig.StartRequests());
+        Assert.All(rig.ViewModel.Items.Where(i => admin.Contains(i.Target.Id)), i => Assert.True(i.IsAdminUnmeasured));
         Assert.NotNull(rig.ViewModel.PrescanFinishedAt);
     }
 
     [Fact]
-    public async Task A_prescan_whose_helper_could_not_be_reached_leaves_the_admin_targets_for_the_open_pass()
+    public async Task A_prescan_whose_helper_could_not_be_reached_leaves_the_admin_targets_unmeasured_on_open()
     {
         // Reported as running, but the job never reaches it (the stand-in refuses every start).
         var rig = CreateRig(helperRunning: true);
@@ -138,22 +140,23 @@ public class CleanupPrescanTests
         rig.Host.SetRunningForTest(false);
         await rig.ViewModel.StartOpenScanAsync();
 
-        var onOpen = rig.Service.Scanned.Skip(afterPrescan.Count).ToList();
-        Assert.Equal(admin.OrderBy(x => x), onOpen.OrderBy(x => x));
+        Assert.Equal(afterPrescan.Count, rig.Service.Scanned.Count);
+        Assert.All(rig.ViewModel.Items.Where(i => admin.Contains(i.Target.Id)), i => Assert.True(i.IsAdminUnmeasured));
     }
 
     [Fact]
-    public async Task Opening_without_a_prescan_measures_everything()
+    public async Task Opening_without_a_prescan_measures_every_row_that_needs_no_rights()
     {
         var rig = CreateRig(helperRunning: false);
+        var admin = AdminIds(rig.ViewModel);
 
         await rig.ViewModel.StartOpenScanAsync();
 
-        // The hibernation info row is read by the view model itself, never handed to the scan service.
-        var measuredByService = rig.ViewModel.Items
-            .Where(i => i.Target.Kind != CleanupKind.HibernationInfo)
-            .Select(i => i.Target.Id);
-        Assert.Equal(measuredByService.Order(), rig.Service.Scanned.Distinct().Order());
+        // The hibernation row reads its own state and never goes through the measuring service.
+        Assert.Equal(
+            rig.ViewModel.Items.Where(i => !i.IsHibernationInfo).Select(i => i.Target.Id).Except(admin).Order().ToArray(),
+            rig.Service.Scanned.Distinct().Order().ToArray());
+        Assert.Empty(rig.Service.Scanned.Intersect(admin));
         Assert.Null(rig.ViewModel.PrescanFinishedAt);
     }
 

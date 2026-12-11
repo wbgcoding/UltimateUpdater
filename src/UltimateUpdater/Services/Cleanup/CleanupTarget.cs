@@ -153,6 +153,10 @@ public sealed record CleanupTarget(
     /// </summary>
     public TimeSpan? MinFileAge { get; init; }
 
+    /// <summary>The catalogue's own <see cref="MinFileAge"/> of an adjustable temp or cache row, kept when the user's
+    /// choice replaced it (<see cref="CleanupMinFileAge.Apply"/>); null on every other row.</summary>
+    public TimeSpan? MinFileAgeDefault { get; init; }
+
     /// <summary>
     /// A folder of <see cref="Directories"/> that needs a longer age than <see cref="MinFileAge"/> (keyed by the
     /// folder path, case-insensitive): Gradle's downloaded distributions are only offered once a month old.

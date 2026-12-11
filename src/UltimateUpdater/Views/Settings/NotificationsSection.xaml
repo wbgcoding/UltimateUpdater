@@ -58,11 +58,11 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon Grid.Column="0" Symbol="Broom24" Style="{StaticResource CardIcon}"/>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsCleanupReminderDesc]}">
-                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsCleanupReminder]}"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsCleanupHintTooltip]}">
+                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsCleanupHint]}"/>
                 </StackPanel>
-                <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding CleanupReminderEnabled}"
-                                 AutomationProperties.Name="{Binding Loc[SettingsCleanupReminder]}"/>
+                <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding CleanupHintEnabled}"
+                                 AutomationProperties.Name="{Binding Loc[SettingsCleanupHint]}"/>
             </Grid>
         </Border>
     </StackPanel>

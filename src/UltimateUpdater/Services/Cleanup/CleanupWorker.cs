@@ -308,12 +308,12 @@ public static class CleanupWorker
     /// test seam for the profiles folder.</summary>
     internal static IReadOnlyList<CleanupTarget> ResolveElevatedTargets(
         CleanupCommand command, Action<string>? logWarning = null, string? usersRoot = null) =>
-        ResolveElevatedTargets(command.TargetIds, command.CallerTempPaths, logWarning, usersRoot);
+        ResolveElevatedTargets(command.TargetIds, command.CallerTempPaths, logWarning, usersRoot, command.MinFileAgeHours);
 
     private static IReadOnlyList<CleanupTarget> ResolveElevatedTargets(
         IReadOnlyList<string> targetIds, IReadOnlyList<string>? callerTempPaths, Action<string>? logWarning,
-        string? usersRoot) =>
-        CleanupCatalog.BuildFor(logWarning, callerTempPaths, usersRoot)
+        string? usersRoot, IReadOnlyDictionary<string, int>? minFileAgeHours = null) =>
+        CleanupCatalog.BuildFor(logWarning, callerTempPaths, usersRoot, minFileAgeHours: minFileAgeHours)
             .Where(target => target.NeedsElevation && targetIds.Contains(target.Id, StringComparer.Ordinal))
             .ToList();
 
@@ -343,8 +343,13 @@ public static class CleanupWorker
             && string.Equals(callerSid, workerSid, StringComparison.OrdinalIgnoreCase))
             return null;
 
-        return $"Cleanup: '{target.Id}' skipped; the elevated account is not the signed-in user, so its per-user registry is not theirs.";
+        return ForeignUserReason(target.Id);
     }
+
+    /// <summary>The sentence for a per-user registry subject (a cleanup row id, a restored key) the elevated
+    /// account may not touch because it is not the signed-in user.</summary>
+    internal static string ForeignUserReason(string subject) =>
+        $"Cleanup: '{subject}' skipped; the elevated account is not the signed-in user, so its per-user registry is not theirs.";
 
     private static async Task ScanOneAsync(
         CleanupService service, CleanupTarget target, StreamWriter writer, string jobId, bool background,
@@ -501,6 +506,7 @@ public static class CleanupWorker
             ExitCode = outcome.ExitCode,
             RepairResult = outcome.RepairResult,
             DriverBackupFolderName = outcome.DriverBackupFolderName,
+            RegistryBackupFileName = outcome.RegistryBackupFileName,
         });
     }
 

@@ -202,10 +202,22 @@ public static class DriverCleanupExecutor
             return false;
         }
 
-        return await RunPnputilAsync(
+        var exported = await RunPnputilAsync(
             pnputil, ["/export-driver", packageName, staging.BackupRoot], logging, cancellationToken,
             failureMessage: $"Driver cleanup: could not back up '{packageName}'; it was not removed.",
             timeout: ExportTimeout(sizeBytes));
+        if (!exported)
+            return false;
+
+        // The hashes of the INF and CAT files are kept next to the export: a later restore installs only what still
+        // matches them. Without the list the backup could not be trusted, so the package is not removed.
+        if (!DriverBackupHashes.Record(staging.BackupRoot, logging))
+        {
+            logging.Error($"Driver cleanup: could not record the backup of '{packageName}'; it was not removed.");
+            return false;
+        }
+
+        return true;
     }
 
     private static readonly TimeSpan PnputilBaseTimeout = TimeSpan.FromMinutes(2);
