@@ -16,6 +16,9 @@ public sealed class CleanupRestoreServiceTests : IDisposable
 
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "wu-restore-svc-" + Guid.NewGuid().ToString("N"));
 
+    /// <summary>The "user profile" the backup-file tests use: the temp folder the test folders live in.</summary>
+    private static readonly string TempProfile = Path.GetTempPath().TrimEnd(Path.DirectorySeparatorChar);
+
     public CleanupRestoreServiceTests() => Directory.CreateDirectory(_folder);
 
     public void Dispose()
@@ -231,12 +234,44 @@ public sealed class CleanupRestoreServiceTests : IDisposable
     public void A_backup_is_found_by_name_inside_the_folder_only()
     {
         var name = "ultimate updater registry backup 01.02.2026.reg";
-        Assert.Null(CleanupRestoreService.RegistryBackupFile(_folder, name));
+        Assert.Null(CleanupRestoreService.RegistryBackupFile(_folder, name, TempProfile));
 
         File.WriteAllText(Path.Combine(_folder, name), "x");
-        Assert.Equal(Path.Combine(_folder, name), CleanupRestoreService.RegistryBackupFile(_folder, name));
-        Assert.Null(CleanupRestoreService.RegistryBackupFile(_folder, @"..\" + name));
-        Assert.Null(CleanupRestoreService.RegistryBackupFile(null, name));
+        Assert.Equal(Path.Combine(_folder, name), CleanupRestoreService.RegistryBackupFile(_folder, name, TempProfile));
+        Assert.Null(CleanupRestoreService.RegistryBackupFile(_folder, @"..\" + name, TempProfile));
+        Assert.Null(CleanupRestoreService.RegistryBackupFile(null, name, TempProfile));
+    }
+
+    [Fact]
+    public void A_backup_folder_outside_the_user_profile_is_never_read()
+    {
+        var name = "ultimate updater registry backup 01.02.2026.reg";
+        File.WriteAllText(Path.Combine(_folder, name), "x");
+        var otherProfile = Path.Combine(Path.GetTempPath(), "wu-restore-profile-" + Guid.NewGuid().ToString("N"));
+
+        Assert.Null(CleanupRestoreService.RegistryBackupFile(_folder, name, otherProfile));
+        Assert.NotNull(CleanupRestoreService.RegistryBackupFile(_folder, name, TempProfile));
+    }
+
+    [Fact]
+    public void A_backup_reached_through_a_junction_is_never_read()
+    {
+        var name = "ultimate updater registry backup 01.02.2026.reg";
+        var real = Path.Combine(_folder, "real");
+        Directory.CreateDirectory(real);
+        File.WriteAllText(Path.Combine(real, name), "x");
+        var link = Path.Combine(_folder, "link");
+        TestLinks.CreateJunction(link, real);
+
+        try
+        {
+            Assert.NotNull(CleanupRestoreService.RegistryBackupFile(real, name, TempProfile));
+            Assert.Null(CleanupRestoreService.RegistryBackupFile(link, name, TempProfile));
+        }
+        finally
+        {
+            Directory.Delete(link);
+        }
     }
 
     [Theory]

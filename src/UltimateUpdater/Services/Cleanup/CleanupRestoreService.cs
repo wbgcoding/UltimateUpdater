@@ -30,14 +30,17 @@ internal static class CleanupRestoreService
         && name.IndexOfAny(Path.GetInvalidFileNameChars()) < 0
         && RegistryBackupService.BackupMoment(name) is not null;
 
-    /// <summary>The backup file, or null when the name is not a backup name or the file is gone.</summary>
-    public static string? RegistryBackupFile(string? backupFolder, string? name)
+    /// <summary>The backup file, or null when the name is not a backup name, the file is gone, the folder lies outside
+    /// the user profile or the way to the file leads through a link: the same two checks the writer applies before it
+    /// writes there (<c>userProfile</c> only for tests).</summary>
+    public static string? RegistryBackupFile(string? backupFolder, string? name, string? userProfile = null)
     {
-        if (string.IsNullOrWhiteSpace(backupFolder) || !IsRegistryBackupName(name))
+        if (string.IsNullOrWhiteSpace(backupFolder) || !IsRegistryBackupName(name)
+            || !RegistryBackupService.IsWithinUserProfile(backupFolder, userProfile))
             return null;
 
         var file = Path.Combine(backupFolder, name!);
-        return File.Exists(file) ? file : null;
+        return File.Exists(file) && !CleanupSafety.AncestryLeadsThroughLink(file) ? file : null;
     }
 
     /// <summary>True when the driver backup folder of that name still exists in the machine staging root.</summary>
