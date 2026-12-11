@@ -5171,4 +5171,19 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Otomatik temizliklere dahil değil</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{1} öğeden {0} tanesi tamamlandı</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Bitti: {0} güncellendi, {1} başarısız</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Arama bitti: {0} güncelleme</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Kaldırma bitti: {0} kaldırıldı, {1} başarısız</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Temizlik bitti: {0} boşaltıldı</value>
+  </data>
 </root>

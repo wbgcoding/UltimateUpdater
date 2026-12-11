@@ -5171,4 +5171,19 @@ Continue with admin rights?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Not part of automatic cleanups</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} of {1} done</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Finished: {0} updated, {1} failed</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Search finished: {0} updates</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Uninstall finished: {0} removed, {1} failed</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Clean up finished: {0} freed</value>
+  </data>
 </root>

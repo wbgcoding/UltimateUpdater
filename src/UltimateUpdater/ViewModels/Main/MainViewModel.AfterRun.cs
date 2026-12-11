@@ -56,6 +56,7 @@ public partial class MainViewModel
         // Counts are final here; the notice comes before any power action the run chose.
         ReportRunFinished(batch);
         NoteTaskbarRunEnd(batch);
+        AnnounceInstallFinished(batch);
 
         var choice = AfterRunAction;
         AfterRunAction = AfterRunChoice.Nothing;

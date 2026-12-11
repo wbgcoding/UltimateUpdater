@@ -5171,4 +5171,19 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Geen onderdeel van automatische opruimacties</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} van {1} klaar</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Klaar: {0} bijgewerkt, {1} mislukt</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Zoeken klaar: {0} updates</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Verwijderen klaar: {0} verwijderd, {1} mislukt</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Opschonen klaar: {0} vrijgemaakt</value>
+  </data>
 </root>

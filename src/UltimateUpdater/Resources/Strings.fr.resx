@@ -5171,4 +5171,19 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Exclu des nettoyages automatiques</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} sur {1} terminé(s)</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Terminé : {0} mis à jour, {1} en échec</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Recherche terminée : {0} mises à jour</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Désinstallation terminée : {0} supprimé(s), {1} en échec</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Nettoyage terminé : {0} libérés</value>
+  </data>
 </root>

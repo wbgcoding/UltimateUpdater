@@ -5171,4 +5171,19 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>自動クリーンアップの対象外</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{1} 件中 {0} 件完了</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>完了: {0} 件更新、{1} 件失敗</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>検索が完了しました: {0} 件の更新</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>アンインストールが完了しました: {0} 件削除、{1} 件失敗</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>クリーンアップが完了しました: {0} 解放</value>
+  </data>
 </root>

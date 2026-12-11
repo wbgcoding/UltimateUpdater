@@ -5171,4 +5171,19 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>不属于自动清理</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>已完成 {0} 项,共 {1} 项</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>已完成:{0} 项已更新,{1} 项失败</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>搜索完成:{0} 个更新</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>卸载完成:已移除 {0} 项,{1} 项失败</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>清理完成:已释放 {0}</value>
+  </data>
 </root>

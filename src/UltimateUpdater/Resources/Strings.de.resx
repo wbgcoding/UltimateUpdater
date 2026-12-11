@@ -5171,4 +5171,19 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Nicht Teil automatischer Bereinigungen</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} von {1} fertig</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Fertig: {0} aktualisiert, {1} fehlgeschlagen</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Suche fertig: {0} Updates</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Deinstallation fertig: {0} entfernt, {1} fehlgeschlagen</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Bereinigung fertig: {0} frei</value>
+  </data>
 </root>

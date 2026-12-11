@@ -5171,4 +5171,19 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Não faz parte das limpezas automáticas</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} de {1} concluídos</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Concluído: {0} atualizados, {1} com falha</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Pesquisa concluída: {0} atualizações</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Desinstalação concluída: {0} removidos, {1} com falha</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Limpeza concluída: {0} libertados</value>
+  </data>
 </root>

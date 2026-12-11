@@ -35,6 +35,7 @@ public partial class MainWindow : FluentWindow
         DataContext = viewModel;
         viewModel.PropertyChanged += OnViewModelPropertyChanged;
         viewModel.TaskbarFlashRequested += () => Behaviors.TaskbarProgress.Flash(this);
+        viewModel.Announcement += (text, important) => Announcer.Announce(this, text, important);
 
         // Sets the starting fill directly, without a glide: a window that opens mid-batch should show the real percentage at once.
         UpdateInstallBarFill(animate: false);

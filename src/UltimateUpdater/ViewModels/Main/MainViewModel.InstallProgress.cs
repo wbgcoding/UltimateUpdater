@@ -117,6 +117,7 @@ public partial class MainViewModel
     private void BeginInstallProgress()
     {
         _installStartedAt = DateTimeOffset.UtcNow;
+        _progressThrottle.Reset();
 
         _installTimer ??= new DispatcherTimer(DispatcherPriority.Background, _dispatcher)
         {
@@ -165,6 +166,7 @@ public partial class MainViewModel
         SyncQueueRows();
         SyncRunningRows();
         RefreshTrayStatus();
+        AnnounceInstallProgress();
         RefreshTaskbar();
     }
 

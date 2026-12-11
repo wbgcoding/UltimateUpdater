@@ -5171,4 +5171,19 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Non incluso nelle pulizie automatiche</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} di {1} completati</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Completato: {0} aggiornati, {1} non riusciti</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Ricerca completata: {0} aggiornamenti</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Disinstallazione completata: {0} rimossi, {1} non riusciti</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Pulizia completata: {0} liberati</value>
+  </data>
 </root>

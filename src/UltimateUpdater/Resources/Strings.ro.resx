@@ -5171,4 +5171,19 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Nu face parte din curățările automate</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} din {1} terminate</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Terminat: {0} actualizate, {1} eșuate</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Căutare terminată: {0} actualizări</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Dezinstalare terminată: {0} eliminate, {1} eșuate</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Curățare terminată: {0} eliberați</value>
+  </data>
 </root>

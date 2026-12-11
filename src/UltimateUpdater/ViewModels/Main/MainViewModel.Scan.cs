@@ -410,6 +410,7 @@ public partial class MainViewModel
             // The installed programs the rows were mapped to may have changed: the next context menu reads them again.
             _rowUninstallInventory?.Invalidate();
             ScanCompleted?.Invoke();
+            AnnounceScanFinished();
             StartCleanupPrescanIfWanted();
             StartUninstallPrefetchIfWanted();
         }
