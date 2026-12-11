@@ -168,12 +168,25 @@ internal static partial class ReviewCatalog
                     ],
                 });
 
+                history.Append(new CleanupHistoryEntry { Timestamp = now.AddDays(-9), FreedBytes = 0, Stopped = true });
+            });
+            return Task.FromResult(new ReviewScene { Window = new CleanupHistoryWindow(viewModel, expandNewest: true) });
+        });
+
         // The last section with two saved tasks, expanded.
         Add(list, "cleanup.custom-tasks", CleanupArea, "Cleanup window with the custom tasks section and two tasks", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
             {
                 await viewModel.PrescanAsync();
-                viewModel.Groups.Single(g => g.Key == CleanupGroupKey.CustomTasks).IsExpanded = true;
+                var group = viewModel.Groups.Single(g => g.Key == CleanupGroupKey.CustomTasks);
+                group.IsExpanded = true;
+
+                // Scrolls the section into the visible part of the list, like a click on a largest-areas row.
+                if (group.Items.FirstOrDefault() is { } first)
+                {
+                    viewModel.ShowAreaCommand.Execute(first.Target.Id);
+                    await Task.Delay(400);
+                }
             }, customTasks: s.NewCustomTaskStore())));
 
         // The editor with a refused folder, a move into one archive and admin rights ticked: every conditional line is showing.
@@ -209,10 +222,6 @@ internal static partial class ReviewCatalog
             viewModel.Folders.Add(Row(@"D:\Projects\Archive", 21L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false, isFolder: true));
             viewModel.UnreadableText = string.Format(LocalizationService.Instance["LargeItemsUnreadable"], 2);
             return Task.FromResult(new ReviewScene { Window = new LargeItemsWindow(viewModel) });
-        });
-                history.Append(new CleanupHistoryEntry { Timestamp = now.AddDays(-9), FreedBytes = 0, Stopped = true });
-            });
-            return Task.FromResult(new ReviewScene { Window = new CleanupHistoryWindow(viewModel, expandNewest: true) });
         });
     }
 

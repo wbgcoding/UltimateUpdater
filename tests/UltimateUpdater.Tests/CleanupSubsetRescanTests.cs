@@ -297,7 +297,8 @@ public class CleanupSubsetRescanTests
         menu.Opened += (_, _) => popupOpened = true;
         menu.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
 
-        var item = Assert.Single(menu.Items.OfType<MenuItem>());
+        // The card's menu also carries the custom task entries (edit, delete); they show for a custom task only.
+        var item = Assert.Single(menu.Items.OfType<MenuItem>(), m => m.Visibility == Visibility.Visible);
         Assert.Same(command, item.Command);
         Assert.Same(parameterOwner, item.CommandParameter);
         Assert.Equal(LocalizationService.Instance["CleanupRescanMenu"], item.Header);

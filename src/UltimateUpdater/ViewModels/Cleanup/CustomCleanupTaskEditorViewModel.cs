@@ -129,8 +129,13 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
     [ObservableProperty]
     private CustomTaskFilterKind filter;
 
+    /// <summary>What a new task starts with: files older than 30 days, or bigger than 100 MB once those filters are picked.</summary>
+    private const int DefaultAge = 30;
+
+    private const int DefaultSize = 100;
+
     [ObservableProperty]
-    private string ageText = "30";
+    private string ageText = DefaultAge.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
     [ObservableProperty]
     private CustomTaskAgeUnit ageUnit = CustomTaskAgeUnit.Days;
@@ -139,7 +144,7 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
     private string namePatterns = string.Empty;
 
     [ObservableProperty]
-    private string sizeText = "100";
+    private string sizeText = DefaultSize.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
     [ObservableProperty]
     private CustomTaskSizeUnit sizeUnit = CustomTaskSizeUnit.MB;
