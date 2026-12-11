@@ -1839,10 +1839,16 @@ Continue with admin rights?</value>
     <value>Trying again usually helps; if it keeps aborting, the Windows Update troubleshooter can help further.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Another installation is already running, or a restart is still pending.</value>
+    <value>Windows is busy installing something else, or a restart is still pending.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Wait a moment, then try again.</value>
+    <value>Try again later.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>There is no internet connection.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Connect to the internet, then try again.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>This installation needs admin rights.</value>

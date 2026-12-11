@@ -1839,10 +1839,16 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Meist hilft ein erneuter Versuch; bleibt der Abbruch bestehen, hilft die Windows-Update-Problembehandlung weiter.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Es läuft bereits eine Installation, oder ein Neustart steht noch aus.</value>
+    <value>Windows installiert gerade etwas anderes, oder ein Neustart steht noch aus.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Kurz warten und es danach erneut versuchen.</value>
+    <value>Später erneut versuchen.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>Keine Internetverbindung.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Mit dem Internet verbinden und danach erneut versuchen.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Für diese Installation werden Admin-Rechte benötigt.</value>

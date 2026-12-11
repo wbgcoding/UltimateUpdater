@@ -175,6 +175,12 @@ public static class InstallErrorExplainer
         if (RustupSource.IsInitMetadataFailure(outputText))
             return RustupMetadataExplanation;
 
+        // No internet at all reads differently in every tool (winget and Windows Update by HRESULT, pip and
+        // rustup by their resolver text). It comes before any code lookup: pip's own "(exit code 1)" would
+        // otherwise turn it into a vendor-installer failure.
+        if (IsOfflineFailure(outputText))
+            return OfflineExplanation;
+
         var vendorCode = ExtractVendorDecimalCode(outputText);
         var hexCode = TryExtractHexCode(outputText);
 
@@ -298,6 +304,22 @@ public static class InstallErrorExplainer
             return TimeoutExplanation;
 
         return null;
+    }
+
+    // ERROR_INTERNET_NAME_NOT_RESOLVED (winget), WU_E_PT_ENDPOINT_UNREACHABLE and WU_E_PT_WINHTTP_NAME_NOT_RESOLVED
+    // (Windows Update): the name of the server could not be looked up, which is what a missing connection looks like.
+    private static readonly HashSet<uint> OfflineHresults = [0x80072EE7u, 0x80240438u, 0x8024402Cu];
+
+    // WSAHOST_NOT_FOUND (11001) as Python and Rust print it, plus Python's own resolver message.
+    private static readonly string[] OfflineMarkers = ["getaddrinfo failed", "Errno 11001", "os error 11001"];
+
+    /// <summary>True when the failure text says the tool could not reach the internet at all (name lookup failed).</summary>
+    internal static bool IsOfflineFailure(string text)
+    {
+        if (TryExtractHexCode(text) is { } hex && OfflineHresults.Contains(unchecked((uint)hex)))
+            return true;
+
+        return OfflineMarkers.Any(marker => text.Contains(marker, StringComparison.OrdinalIgnoreCase));
     }
 
     private static readonly Regex[] DecimalExitCodePatterns =
@@ -534,6 +556,12 @@ public static class InstallErrorExplainer
 
     private static readonly InstallErrorExplanation RustupMetadataExplanation = new(
         "InstallRustupMetadata", [], "", [], InstallErrorClassification.ManualWork, UseAsRowText: true);
+
+    // Says nothing about the package or this PC, so it never counts toward the repeated-failure flag, and a
+    // blind automatic retry within the same run would only fail the same way.
+    private static readonly InstallErrorExplanation OfflineExplanation = new(
+        "InstallErrorOfflineWhat", [], "InstallErrorOfflineNow", [], InstallErrorClassification.ManualWork,
+        UseAsRowText: true, CountsAsFailure: false);
 
     private static readonly InstallErrorExplanation TimeoutExplanation = new(
         "InstallErrorTimeoutWhat", [], "InstallErrorTimeoutNow", [], InstallErrorClassification.Recoverable,

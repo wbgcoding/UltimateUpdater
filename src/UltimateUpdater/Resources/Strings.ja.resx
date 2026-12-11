@@ -1839,10 +1839,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>再試行すると通常うまくいきます。それでも中止が続く場合は、Windows Update のトラブルシューティングツールがさらに役立ちます。</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>別のインストールがすでに実行中か、保留中の再起動があります。</value>
+    <value>Windowsが別のものをインストール中か、再起動が保留中です。</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>しばらく待ってから再試行してください。</value>
+    <value>しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>インターネットに接続されていません。</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>インターネットに接続してから、もう一度お試しください。</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>このインストールには管理者権限が必要です。</value>

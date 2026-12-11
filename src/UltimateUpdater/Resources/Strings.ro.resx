@@ -1839,10 +1839,16 @@ Continuați cu drepturi de administrator?</value>
     <value>A încerca din nou ajută de obicei; dacă tot se întrerupe, depanatorul Windows Update poate ajuta în continuare.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>O altă instalare rulează deja, sau o repornire este încă în așteptare.</value>
+    <value>Windows instalează altceva sau o repornire este încă în așteptare.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Așteptați un moment, apoi încercați din nou.</value>
+    <value>Încercați din nou mai târziu.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>Nu există conexiune la internet.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Conectați-vă la internet, apoi încercați din nou.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Această instalare necesită drepturi de administrator.</value>

@@ -1839,10 +1839,16 @@ Continuar com direitos de administrador?</value>
     <value>Tentar novamente costuma ajudar; se continuar a ser interrompida, a resolução de problemas do Windows Update pode ajudar mais.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Já está em execução outra instalação, ou ainda é necessária uma reinicialização.</value>
+    <value>O Windows está a instalar outra coisa, ou ainda há um reinício pendente.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Aguarde um momento e tente novamente.</value>
+    <value>Tente novamente mais tarde.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>Não há ligação à internet.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Ligue-se à internet e tente novamente.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Esta instalação precisa de direitos de administrador.</value>

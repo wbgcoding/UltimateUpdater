@@ -1839,10 +1839,16 @@ Esto no se puede deshacer.</value>
     <value>Volver a intentarlo suele ayudar; si sigue cancelándose, el solucionador de problemas de Windows Update puede ayudar más.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Ya hay otra instalación en ejecución o aún hay un reinicio pendiente.</value>
+    <value>Windows está instalando otra cosa, o aún hay un reinicio pendiente.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Espera un momento y vuelve a intentarlo.</value>
+    <value>Inténtalo de nuevo más tarde.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>No hay conexión a internet.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Conéctate a internet y vuelve a intentarlo.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Esta instalación necesita derechos de administrador.</value>
