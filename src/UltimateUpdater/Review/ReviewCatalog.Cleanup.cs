@@ -165,6 +165,10 @@ internal static partial class ReviewCatalog
                         new CleanupHistoryArea { Id = "recycle-bin", TitleKey = "CleanupRecycleBin", FreedBytes = 3_600_000_000 },
                     ],
                 });
+                history.Append(new CleanupHistoryEntry { Timestamp = now.AddDays(-9), FreedBytes = 0, Stopped = true });
+            });
+            return Task.FromResult(new ReviewScene { Window = new CleanupHistoryWindow(viewModel, expandNewest: true) });
+        });
 
         Add(list, "cleanup.large-items", CleanupArea, "What else is big window with a scanned drive: files, a protected row with its lock, long paths", s =>
         {
@@ -180,10 +184,6 @@ internal static partial class ReviewCatalog
             viewModel.Folders.Add(Row(@"D:\Projects\Archive", 21L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false, isFolder: true));
             viewModel.UnreadableText = string.Format(LocalizationService.Instance["LargeItemsUnreadable"], 2);
             return Task.FromResult(new ReviewScene { Window = new LargeItemsWindow(viewModel) });
-        });
-                history.Append(new CleanupHistoryEntry { Timestamp = now.AddDays(-9), FreedBytes = 0, Stopped = true });
-            });
-            return Task.FromResult(new ReviewScene { Window = new CleanupHistoryWindow(viewModel, expandNewest: true) });
         });
     }
 
