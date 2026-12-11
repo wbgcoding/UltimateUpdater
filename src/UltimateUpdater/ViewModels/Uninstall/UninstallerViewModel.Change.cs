@@ -50,6 +50,10 @@ public sealed partial class UninstallerViewModel
         if (!ConfirmChange(row, method, plan.Executable))
             return;
 
+        // The dialog pumps messages: a run or leftover step may have started meanwhile (a main-window row routed through this window); the vendor setup never runs beside it.
+        if (IsBusy || !row.IsVerified)
+            return;
+
         SelectionNote = string.Empty;
         IsChanging = true;
         try

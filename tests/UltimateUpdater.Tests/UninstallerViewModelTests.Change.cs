@@ -112,6 +112,32 @@ public partial class UninstallerViewModelTests
     }
 
     [Fact]
+    public async Task Work_that_starts_while_the_confirmation_is_open_stops_the_change()
+    {
+        var listing = Listing("Alpha");
+        listing = listing with { Entry = listing.Entry with { ModifyPath = $"\"{ChangeSetup}\" /modify" } };
+        var (vm, _) = await LoadedAsync(listing);
+        var started = 0;
+        vm.RowActions.PlanChange = _ => ChangePlanFor(UninstallMethod.Change);
+        vm.RowActions.RunChange = (_, _) =>
+        {
+            started++;
+            return Task.FromResult(true);
+        };
+        vm.ConfirmChange = (_, _, _) =>
+        {
+            // Another job takes the window while the dialog is up.
+            vm.IsScanningLeftovers = true;
+            return true;
+        };
+
+        await vm.ChangeOrRepairAsync(Row(vm, "Alpha"), UninstallMethod.Change);
+
+        Assert.Equal(0, started);
+        Assert.False(vm.IsChanging);
+    }
+
+    [Fact]
     public async Task Several_ticked_rows_offer_neither_repair_nor_change()
     {
         var one = Listing("Alpha");
