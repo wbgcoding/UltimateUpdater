@@ -2085,7 +2085,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Ordner von Programmen, die nicht mehr installiert sind, in AppData, ProgramData und Programme. Aufgelistet werden nur Ordner, auf die nichts auf diesem PC verweist und die seit sechs Monaten unberührt sind, jeweils mit Größe und letzter Nutzung. Nichts ist vorausgewählt.</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>Die angehakten Ordner landen im Papierkorb und lassen sich wiederherstellen. Einstellungen und gespeicherte Daten dieses Programms liegen dann nicht mehr dort, wo es sie erwartet.</value>
+    <value>Die angehakten Ordner kommen für 14 Tage in eine Quarantäne und lassen sich wiederherstellen. Einstellungen und gespeicherte Daten dieses Programms liegen dann nicht mehr dort, wo es sie erwartet.</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Ältere Python-Versionen</value>
@@ -4966,5 +4966,8 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Das ließ sich nicht entfernen. Es ist vielleicht in Benutzung oder braucht Admin-Rechte.</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>Für 14 Tage in Quarantäne verschoben</value>
   </data>
 </root>

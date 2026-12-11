@@ -39,7 +39,7 @@ public static class CleanupWorker
         CancellationToken cancellationToken, PauseGate pause, CleanupService? serviceOverride = null,
         Func<string, bool>? isTrustedDirectory = null, string? workerSidOverride = null)
     {
-        if (command is null || command.Command is not ("scan" or "clean" or "analyze" or "leftovers"))
+        if (command is null || command.Command is not ("scan" or "clean" or "analyze" or "leftovers" or LeftoverQuarantineCommand))
         {
             Send(writer, jobId, new CleanupWorkerMessage { Type = "done" });
             return;
@@ -50,6 +50,14 @@ public static class CleanupWorker
         // Set for this command's async flow only (it unwinds when this method returns).
         CleanupSafety.CallerFoldersForRun.Value =
             CleanupSafety.CallerFolders.From(command.CallerProtectedFolders, command.CallerUserDataFolders);
+
+        // The cleanup row for leftover program folders in Program Files or ProgramData: the ticked folders go into
+        // the machine quarantine, judged again here, never trusted as sent.
+        if (command.Command == LeftoverQuarantineCommand)
+        {
+            await RunLeftoverQuarantineCommandAsync(command, writer, jobId, logging, cancellationToken);
+            return;
+        }
 
         // Traces of a removed program in the machine-wide places: no catalogue target, its own safety gate.
         if (command.Command == "leftovers")
@@ -198,6 +206,56 @@ public static class CleanupWorker
 
     /// <summary>Most ticked leftovers one command may carry; anything beyond is ignored.</summary>
     internal const int MaxSelectedLeftovers = 500;
+
+    /// <summary>The elevated job kind that carries a <see cref="LeftoverQuarantineCommand"/>.</summary>
+    internal const string LeftoverQuarantineKind = "cleanup-leftovers-quarantine";
+
+    /// <summary>The command of the job kind "cleanup-leftovers-quarantine": the machine-lane picks of the leftover programs row.</summary>
+    internal const string LeftoverQuarantineCommand = "leftovers-quarantine";
+
+    /// <summary>The target id the "result" of a <see cref="LeftoverQuarantineCommand"/> carries (the catalogue row's id).</summary>
+    internal const string LeftoverProgramsId = "leftover-programs";
+
+    private static async Task RunLeftoverQuarantineCommandAsync(
+        CleanupCommand command, StreamWriter writer, string jobId, LoggingService logging, CancellationToken cancellationToken)
+    {
+        try
+        {
+            Send(writer, jobId, LeftoverQuarantineResult(
+                command, paths => CleanupLeftoverQuarantine.Move(paths, LeftoverLane.Machine, logging, cancellationToken)));
+        }
+        catch (OperationCanceledException)
+        {
+            logging.Info("Cleanup worker stopped during the leftover quarantine.");
+        }
+        catch (Exception ex)
+        {
+            logging.Error("Cleanup worker failed to quarantine leftovers", ex);
+            Send(writer, jobId, new CleanupWorkerMessage { Type = "result", Id = LeftoverProgramsId, Failed = true });
+        }
+
+        DrainLog(writer, jobId);
+        Send(writer, jobId, new CleanupWorkerMessage { Type = "done" });
+    }
+
+    /// <summary>
+    /// The result of one <see cref="LeftoverQuarantineCommand"/>: at most <see cref="MaxSelectedLeftovers"/> paths go to
+    /// <paramref name="move"/>, which judges every one again from this process's own view of the machine
+    /// (<see cref="CleanupLeftoverQuarantine.Move"/>); nothing the pipe carries can name a folder the worker did not find itself.
+    /// </summary>
+    internal static CleanupWorkerMessage LeftoverQuarantineResult(
+        CleanupCommand command, Func<IReadOnlyCollection<string>, CleanupOutcome> move)
+    {
+        var outcome = move([.. command.SelectedLeftoverPaths.Take(MaxSelectedLeftovers)]);
+        return new CleanupWorkerMessage
+        {
+            Type = "result",
+            Id = LeftoverProgramsId,
+            Freed = outcome.FreedBytes,
+            Files = outcome.DeletedFiles,
+            Skipped = outcome.SkippedFiles,
+        };
+    }
 
     private static async Task RunLeftoversCommandAsync(
         CleanupCommand command, StreamWriter writer, string jobId, LoggingService logging,

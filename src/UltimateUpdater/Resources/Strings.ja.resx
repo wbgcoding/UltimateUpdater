@@ -2085,7 +2085,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>AppData、ProgramData、Program Files にある、すでにインストールされていないプログラムのフォルダーです。この PC のどこからも参照されておらず、6 か月間使われていないフォルダーだけを、サイズと最終使用日とともに表示します。自動でチェックされる項目はありません。</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>チェックしたフォルダーはごみ箱に移動するため、元に戻せます。そのプログラムの設定や保存データは、本来の場所からなくなります。</value>
+    <value>チェックしたフォルダーは14日間、隔離に移動するため、元に戻せます。そのプログラムの設定や保存データは、本来の場所からなくなります。</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>古いPythonバージョン</value>
@@ -4966,5 +4966,8 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>削除できませんでした。使用中か、管理者権限が必要な可能性があります。</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>14日間、隔離に移動しました</value>
   </data>
 </root>

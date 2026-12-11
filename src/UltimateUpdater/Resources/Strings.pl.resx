@@ -2085,7 +2085,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Foldery programów, które nie są już zainstalowane, w AppData, ProgramData i Program Files. Wyświetlane są tylko foldery, do których nic na tym komputerze się nie odwołuje i których nie ruszano od sześciu miesięcy, każdy z rozmiarem i datą ostatniego użycia. Nic nie jest zaznaczone za Ciebie.</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>Zaznaczone foldery trafiają do Kosza, więc można je przywrócić. Ustawienia i zapisane dane tego programu nie leżą już tam, gdzie program ich szuka.</value>
+    <value>Zaznaczone foldery trafiają na 14 dni do kwarantanny, więc można je przywrócić. Ustawienia i zapisane dane tego programu nie leżą już tam, gdzie program ich szuka.</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Starsze wersje Pythona</value>
@@ -4966,5 +4966,8 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Nie udało się usunąć. Element może być używany lub wymagać uprawnień administratora.</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>Przeniesiono do kwarantanny na 14 dni</value>
   </data>
 </root>

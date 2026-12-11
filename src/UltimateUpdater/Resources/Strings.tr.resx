@@ -2085,7 +2085,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>AppData, ProgramData ve Program Files içindeki, artık kurulu olmayan programların klasörleri. Bu bilgisayarda hiçbir şeyin başvurmadığı ve altı aydır dokunulmamış klasörler, boyutları ve son kullanım tarihleriyle listelenir. Sizin yerinize hiçbir şey işaretlenmez.</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>İşaretlediğiniz klasörler Geri Dönüşüm Kutusu'na taşınır, böylece geri yükleyebilirsiniz. O programın ayarları ve kayıtlı verileri artık programın beklediği yerde olmaz.</value>
+    <value>İşaretlediğiniz klasörler 14 gün karantinaya alınır, böylece geri yükleyebilirsiniz. O programın ayarları ve kayıtlı verileri artık programın beklediği yerde olmaz.</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Eski Python sürümleri</value>
@@ -4966,5 +4966,8 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Kaldırılamadı. Kullanımda olabilir veya yönetici hakları gerektirebilir.</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>14 günlüğüne karantinaya taşındı</value>
   </data>
 </root>

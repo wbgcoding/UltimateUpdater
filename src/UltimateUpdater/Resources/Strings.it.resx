@@ -2085,7 +2085,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Cartelle di programmi non più installati, in AppData, ProgramData e Programmi. Vengono elencate solo le cartelle a cui nulla su questo PC fa riferimento e che non vengono toccate da sei mesi, ciascuna con dimensione e ultimo utilizzo. Nulla è selezionato per te.</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>Le cartelle selezionate vanno nel Cestino, quindi puoi ripristinarle. Le impostazioni e i dati salvati di quel programma non si trovano più dove li cerca.</value>
+    <value>Le cartelle selezionate vanno in quarantena per 14 giorni, quindi puoi ripristinarle. Le impostazioni e i dati salvati di quel programma non si trovano più dove li cerca.</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Versioni precedenti di Python</value>
@@ -4966,5 +4966,8 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Impossibile rimuoverlo. Potrebbe essere in uso o richiedere i diritti di amministratore.</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>Spostato in quarantena per 14 giorni</value>
   </data>
 </root>

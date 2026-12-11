@@ -465,7 +465,11 @@ public partial class CleanupViewModel
         var frozen = SelectionFor(item);
         Task<CleanupOutcome> CleanLocallyAsync() => CleanupService.SkipsWithoutAdmin(item.Target, ElevationService.IsElevated)
             ? SkipForMissingAdmin()
-            : _service.CleanAsync(
+            : item.Target.Kind == CleanupKind.LeftoverInstalls
+                ? WithMachineLeftoversAsync(item, frozen.LeftoverPaths, CleanLocalCoreAsync(), cancellationToken)
+                : CleanLocalCoreAsync();
+
+        Task<CleanupOutcome> CleanLocalCoreAsync() => _service.CleanAsync(
             item.Target, progress, cancellationToken, _pause, _settings.Current.RegistryCleanup,
             frozen.LeftoverPaths, frozen.RegistryFindings, frozen.ExcludedPaths, _recycleInsteadOfDeleteForRun,
             item.RecycleBinMinAgeDays, frozen.DriverDeviceInstanceIds, frozen.DriverPackageNames,

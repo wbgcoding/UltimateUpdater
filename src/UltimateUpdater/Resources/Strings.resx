@@ -2085,7 +2085,7 @@ Continue with admin rights?</value>
     <value>Folders of programs that are no longer installed, found in AppData, ProgramData and Program Files. Only folders that nothing on this PC refers to and that have not been touched for six months are listed, each with its size and last use. Nothing is ticked for you.</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>The folders you tick move to the Recycle Bin, so you can restore them. The settings and saved data of that program are no longer where it expects them.</value>
+    <value>The folders you tick go into a quarantine for 14 days, so you can restore them. The settings and saved data of that program are no longer where it expects them.</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Older Python versions</value>
@@ -4966,5 +4966,8 @@ Continue with admin rights?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Could not remove it. It may be in use or need admin rights.</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>Moved to quarantine for 14 days</value>
   </data>
 </root>

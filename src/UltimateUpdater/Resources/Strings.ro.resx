@@ -2085,7 +2085,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Foldere ale programelor care nu mai sunt instalate, din AppData, ProgramData și Program Files. Sunt listate doar folderele la care nu face referire nimic de pe acest PC și care nu au fost atinse de șase luni, fiecare cu dimensiunea și ultima utilizare. Nimic nu este bifat în locul tău.</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>Folderele bifate merg în Coșul de reciclare, deci le poți restaura. Setările și datele salvate ale acelui program nu mai sunt unde le caută.</value>
+    <value>Folderele bifate merg în carantină pentru 14 zile, deci le poți restaura. Setările și datele salvate ale acelui program nu mai sunt unde le caută.</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Versiuni Python mai vechi</value>
@@ -4966,5 +4966,8 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Nu s-a putut elimina. Poate fi în uz sau poate necesita drepturi de administrator.</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>Mutat în carantină pentru 14 zile</value>
   </data>
 </root>
