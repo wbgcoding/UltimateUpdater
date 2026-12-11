@@ -235,8 +235,9 @@ public static partial class RegistryBackupService
     /// REG_SZ can fail to be clean UTF-16 (odd byte length, lone surrogate half: <see cref="Encoding.Unicode"/>
     /// silently replaces those). An embedded NUL (it would cut the string dead on import) and a raw CR/LF
     /// (it would corrupt REGEDIT5's single-line quoted format) are checked separately, since both
-    /// round-trip fine as .NET text. Any of the three sends the value to <c>hex(1):</c> (REG_SZ's own
-    /// type tag) with the exact raw bytes.
+    /// round-trip fine as .NET text. Any other control character (a tab, an escape) is not something the
+    /// quoted form promises to carry through a restore either. Any of these sends the value to
+    /// <c>hex(1):</c> (REG_SZ's own type tag) with the exact raw bytes.
     /// </summary>
     private static void AppendStringValue(StringBuilder sb, byte[] raw)
     {
@@ -248,7 +249,7 @@ public static partial class RegistryBackupService
             trailingNulStripped = true;
         }
 
-        if (!RoundTripsCleanly(text, raw, trailingNulStripped) || text.Contains('\0') || text.Contains('\r') || text.Contains('\n'))
+        if (!RoundTripsCleanly(text, raw, trailingNulStripped) || text.Any(char.IsControl))
         {
             sb.Append("hex(1):").Append(ToHexBytes(raw));
             return;

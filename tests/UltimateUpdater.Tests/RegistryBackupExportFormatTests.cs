@@ -464,6 +464,36 @@ public class RegistryBackupExportFormatTests
         }
     }
 
+    /// <summary>A control character other than CR/LF (a tab, an escape) is not carried through a restore by the quoted form either: hex(1) with the exact bytes.</summary>
+    [Fact]
+    public void ExportKeyTreeText_writes_a_string_with_a_tab_or_escape_character_as_hex1()
+    {
+        var keyName = "WuRegBackupCtrl" + Guid.NewGuid().ToString("N");
+        var relativePath = $@"Software\{keyName}";
+
+        try
+        {
+            using (var key = Registry.CurrentUser.CreateSubKey(relativePath))
+            {
+                Assert.NotNull(key);
+                SetRawValue(key, "WithTab", RegSzType, Encoding.Unicode.GetBytes("a\tb\0"));
+                SetRawValue(key, "WithEscape", RegSzType, Encoding.Unicode.GetBytes("a\u001bb\0"));
+                SetRawValue(key, "Plain", RegSzType, Encoding.Unicode.GetBytes("ab\0"));
+            }
+
+            var actual = RegistryBackupService.ExportKeyTreeText($@"HKCU\{relativePath}");
+
+            string Hex(string text) => string.Join(",", Encoding.Unicode.GetBytes(text).Select(b => b.ToString("x2")));
+            Assert.Contains($"\"WithTab\"=hex(1):{Hex("a\tb\0")}\r\n", actual);
+            Assert.Contains($"\"WithEscape\"=hex(1):{Hex("a\u001bb\0")}\r\n", actual);
+            Assert.Contains("\"Plain\"=\"ab\"\r\n", actual);
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(relativePath, throwOnMissingSubKey: false);
+        }
+    }
+
     /// <summary>
     /// <c>RegQueryValueExW</c>'s value-name parameter is marshaled as a null-terminated
     /// string, so a value NAME with an embedded NUL (written here through a raw, manually null-terminated
