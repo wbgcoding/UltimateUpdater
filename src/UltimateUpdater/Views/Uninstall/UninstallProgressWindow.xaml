@@ -96,8 +96,19 @@
         </ui:TitleBar>
 
         <StackPanel Grid.Row="1" Margin="24,10,24,0">
-            <TextBlock x:Name="HeaderLine" Text="{Binding HeaderText}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"
-                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+            <!-- The can's lid opens and closes from the first step to the result, as long as the run bar shows (decorative: no name, not focusable). -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <controls:AnimatedTrashIcon x:Name="HeaderTrash" IconSize="24" Margin="0,0,10,0" VerticalAlignment="Center"
+                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
+                                            IsAnimating="{Binding IsRunning, Mode=OneWay}"/>
+                <TextBlock x:Name="HeaderLine" Grid.Column="1" Text="{Binding HeaderText}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"
+                           VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+            </Grid>
             <Grid Margin="0,10,0,0" Height="6" Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}">
                 <controls:PillProgressBar x:Name="RunBar" Maximum="100" Value="{Binding Percent}"
                                           Visibility="{Binding IsIndeterminate, Converter={StaticResource InverseBoolToVisibility}}"/>
