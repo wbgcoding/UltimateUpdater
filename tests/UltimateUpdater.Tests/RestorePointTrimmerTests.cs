@@ -15,6 +15,10 @@ public class RestorePointTrimmerTests
         public bool ListThrows { get; set; }
         public bool RemoveThrows { get; set; }
         public bool UsedThrows { get; set; }
+        public bool UsedUnreadable { get; set; }
+
+        /// <summary>Shadow copies of the volume that are not restore points (a backup tool's, Previous Versions).</summary>
+        public int ForeignShadowCopies { get; set; }
 
         public IReadOnlyList<RestorePointInfo> List() =>
             ListThrows ? throw new InvalidOperationException("no access") : [.. Points];
@@ -33,7 +37,9 @@ public class RestorePointTrimmerTests
             return true;
         }
 
-        public long? UsedBytes() => UsedThrows ? throw new FormatException("bad size") : Used;
+        public long? UsedBytes() => UsedThrows ? throw new FormatException("bad size") : UsedUnreadable ? null : Used;
+
+        public int? ShadowCopyCount() => Points.Count + ForeignShadowCopies;
     }
 
     private static RestorePointInfo Point(int sequence, int daysAgo) =>
@@ -68,10 +74,10 @@ public class RestorePointTrimmerTests
     {
         var store = StoreWith(Point(1, 0));
 
-        var (count, bytes) = Trimmer(store).Measure();
+        var (count, bytes, unknown) = Trimmer(store).Measure();
         var outcome = Trimmer(store).Trim(null, CancellationToken.None);
 
-        Assert.Equal((0, 0L), (count, bytes));
+        Assert.Equal((0, 0L, false), (count, bytes, unknown));
         Assert.Empty(store.Removed);
         Assert.Equal(0, outcome.DeletedFiles);
         Assert.False(outcome.Failed);
@@ -99,7 +105,7 @@ public class RestorePointTrimmerTests
         Assert.True(outcome.Failed);
         Assert.Empty(store.Removed);
         Assert.Equal(3, store.Points.Count);
-        Assert.Equal((0, 0L), Trimmer(store).Measure());
+        Assert.Equal((0, 0L, false), Trimmer(store).Measure());
     }
 
     [Theory]
@@ -132,7 +138,7 @@ public class RestorePointTrimmerTests
 
         var measuring = StoreWith(Point(1, 1), Point(2, 0));
         measuring.UsedThrows = true;
-        Assert.Equal((0, 0L), Trimmer(measuring).Measure());
+        Assert.Equal((0, 0L, false), Trimmer(measuring).Measure());
         Assert.True(Trimmer(measuring).Trim(null, CancellationToken.None).Failed);
     }
 
@@ -152,10 +158,34 @@ public class RestorePointTrimmerTests
         var store = StoreWith(Point(1, 3), Point(2, 2), Point(3, 1), Point(4, 0));
         store.Used = 4000;
 
-        var (count, bytes) = Trimmer(store).Measure();
+        var (count, bytes, unknown) = Trimmer(store).Measure();
 
         Assert.Equal(3, count);
         Assert.Equal(3000, bytes);
+        Assert.False(unknown);
+    }
+
+    [Fact]
+    public void Shadow_copies_of_other_makers_make_the_size_unknown()
+    {
+        var store = StoreWith(Point(1, 3), Point(2, 2), Point(3, 1), Point(4, 0));
+        store.Used = 40_000_000_000;
+        store.ForeignShadowCopies = 2;
+
+        var (count, bytes, unknown) = Trimmer(store).Measure();
+
+        Assert.Equal(3, count);
+        Assert.Equal(0, bytes);
+        Assert.True(unknown);
+    }
+
+    [Fact]
+    public void An_unreadable_used_space_makes_the_size_unknown_but_still_counts_the_points()
+    {
+        var store = StoreWith(Point(1, 1), Point(2, 0));
+        store.UsedUnreadable = true;
+
+        Assert.Equal((1, 0L, true), Trimmer(store).Measure());
     }
 
     [Fact]
@@ -183,7 +213,7 @@ public class RestorePointTrimmerTests
 
         Assert.True(outcome.Failed);
         Assert.Empty(store.Removed);
-        Assert.Equal((0, 0L), Trimmer(store).Measure());
+        Assert.Equal((0, 0L, false), Trimmer(store).Measure());
     }
 
     [Fact]
@@ -252,7 +282,10 @@ public class RestorePointTrimmerTests
     public void Never_calls_vssadmin_or_shadow_copy_delete()
     {
         var folder = Path.Combine(RepoRoot(), "src", "UltimateUpdater", "Services", "Cleanup");
+
+        // Only the trimmer's read-only count (to tell whether the used-space figure can be trusted) may name the class.
         var offenders = Directory.GetFiles(folder, "*.cs", SearchOption.AllDirectories)
+            .Where(path => !Path.GetFileName(path).Equals("RestorePointTrimmer.cs", StringComparison.Ordinal))
             .Select(path => (path, text: File.ReadAllText(path)))
             .Where(f => f.text.Contains("vssadmin", StringComparison.OrdinalIgnoreCase)
                         || f.text.Contains("Win32_ShadowCopy", StringComparison.OrdinalIgnoreCase)
@@ -261,6 +294,13 @@ public class RestorePointTrimmerTests
             .ToList();
 
         Assert.True(offenders.Count == 0, "the cleanup must not name the shadow copy tool or classes: " + string.Join(", ", offenders));
+
+        // The trimmer itself only ever reads them: one SELECT, no delete of any kind, never the tool.
+        var trimmer = File.ReadAllText(Path.Combine(folder, "RestorePointTrimmer.cs"));
+        Assert.DoesNotContain("vssadmin", trimmer, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("Delete", trimmer, StringComparison.Ordinal);
+        Assert.Equal(1, System.Text.RegularExpressions.Regex.Matches(trimmer, "Win32_ShadowCopy").Count);
+        Assert.Contains("SELECT VolumeName FROM Win32_ShadowCopy", trimmer, StringComparison.Ordinal);
 
         // The deny list that keeps the tool out of every child launch stays as it was.
         var denyList = File.ReadAllText(Path.Combine(RepoRoot(), "src", "UltimateUpdater", "Services", "Security", "CommandDenyList.cs"));

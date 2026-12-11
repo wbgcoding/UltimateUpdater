@@ -12,8 +12,8 @@ public partial class CleanupService
         if (!ElevationService.IsElevated)
             return new CleanupScanResult(0, 0, 0);
 
-        var (count, bytes) = new RestorePointTrimmer(RestorePointStore, logging).Measure();
-        return new CleanupScanResult(bytes, count, 0);
+        var (count, bytes, sizeUnknown) = new RestorePointTrimmer(RestorePointStore, logging).Measure();
+        return new CleanupScanResult(bytes, count, 0) { SizeUnknown = sizeUnknown };
     }
 
     /// <summary>Removes every restore point but the newest. Only in an elevated process: the restore API refuses anything else.</summary>
