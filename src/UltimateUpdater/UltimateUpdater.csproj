@@ -15,6 +15,11 @@
          required by the project's own EXE rules, so the WinForms advice does not apply. -->
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
     <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <!-- The runtime the self-contained build carries, named so every restore (the dependency graph's included) resolves
+         the same patched packs instead of whatever its own SDK bundles. Raise it with each .NET servicing release. -->
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <!-- The app references no ASP.NET Core; without this the SDK still downloads its runtime packs for every RID. -->
+    <DisableTransitiveFrameworkReferenceDownloads>true</DisableTransitiveFrameworkReferenceDownloads>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets/app.ico</ApplicationIcon>
     <AssemblyName>UltimateUpdater</AssemblyName>
