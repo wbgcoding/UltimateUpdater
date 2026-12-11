@@ -75,7 +75,7 @@ public enum CleanupKind
     BrowserData,
 
     /// <summary>
-    /// Docker's build cache: measured by <c>docker system df</c> and emptied by <c>docker builder prune --force</c>
+    /// Docker's build cache: measured by <c>docker system df</c> and emptied by <c>docker builder prune --force --all</c>
     /// only, never <c>system prune</c> and never an image, container or volume. Unelevated, one row, and a
     /// stopped Docker is "not available", never started by the cleanup. See <c>CleanupService.Docker</c>.
     /// </summary>
@@ -91,7 +91,8 @@ public enum CleanupKind
 
     /// <summary>
     /// The system restore points but the newest, removed one by one through the restore API (never the volume shadow copy
-    /// tool and never the shadow-copy classes, which would also hit backups). Runs in the elevated worker only; see
+    /// tool and never the shadow-copy classes to remove anything, which would also hit backups; they are only counted, read-only, to tell
+    /// whether the used-space figure is the restore points' own). Runs in the elevated worker only; see
     /// <see cref="RestorePointTrimmer"/>.
     /// </summary>
     RestorePoints,

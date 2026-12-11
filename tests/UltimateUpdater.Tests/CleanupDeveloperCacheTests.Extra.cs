@@ -317,11 +317,13 @@ public partial class CleanupDeveloperCacheTests
         Assert.Equal(2_000_000_000, outcome.FreedBytes);
         var prunes = tool.Calls.Where(c => c.Args[2] != "system").ToList();
         var prune = Assert.Single(prunes);
-        Assert.Equal(["--context", "default", "builder", "prune", "--force"], prune.Args);
+        Assert.Equal(["--context", "default", "builder", "prune", "--force", "--all"], prune.Args);
         Assert.Equal(@"C:\tools\docker.exe", prune.Exe);
         Assert.All(tool.Calls, call =>
         {
-            Assert.DoesNotContain(call.Args, a => a is "image" or "container" or "volume" or "--all" or "-a" or "--volumes");
+            Assert.DoesNotContain(call.Args, a => a is "image" or "container" or "volume" or "-a" or "--volumes");
+            // --all belongs to the build cache prune alone (the measure never carries it).
+            Assert.Equal(call.Args[2] == "builder", call.Args.Contains("--all"));
             Assert.False(call.Args is [_, _, "system", "prune", ..]);
             Assert.False(call.Args is [_, _, "system", not "df", ..]);
         });
@@ -441,6 +443,16 @@ public partial class CleanupDeveloperCacheTests
             .CleanAsync(DockerRow(_profile), progress: null, CancellationToken.None);
 
         Assert.Equal(0, outcome.FreedBytes);
+    }
+
+    [Fact]
+    public void The_prune_asks_for_every_unused_build_record_to_match_the_measured_figure()
+    {
+        // docker system df counts non-dangling unused records as reclaimable; only --all removes them.
+        Assert.Contains("--all", CleanupService.DockerPruneArguments);
+        Assert.Equal("builder", CleanupService.DockerPruneArguments[2]);
+        Assert.Equal("prune", CleanupService.DockerPruneArguments[3]);
+        Assert.DoesNotContain(CleanupService.DockerPruneArguments, a => a is "system" or "--volumes" or "image");
     }
 
     [Theory]
