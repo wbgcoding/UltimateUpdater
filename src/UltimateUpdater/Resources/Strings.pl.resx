@@ -4904,4 +4904,16 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
     <value>Nie można przywrócić {0} wpisów komputera, ponieważ nie istnieje ich chroniona kopia.</value>
   </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>wszyscy użytkownicy</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>ten użytkownik</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), polecenie odinstalowania: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} z nich to wpisy komputera. Ich polecenie odinstalowania może zostać później uruchomione z uprawnieniami administratora.</value>
+  </data>
 </root>

@@ -4904,4 +4904,16 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
     <value>{0} computervermeldingen kunnen niet worden hersteld omdat er geen beveiligde kopie van bestaat.</value>
   </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>alle gebruikers</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>deze gebruiker</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), verwijderopdracht: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} hiervan zijn computervermeldingen. Hun verwijderopdracht kan later met beheerdersrechten worden uitgevoerd.</value>
+  </data>
 </root>

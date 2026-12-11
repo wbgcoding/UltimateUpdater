@@ -4904,4 +4904,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
     <value>{0} 件のコンピューター全体の項目は、保護されたコピーがないため復元できません。</value>
   </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>すべてのユーザー</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>このユーザー</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1})、アンインストールコマンド: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>このうち {0} 件はコンピューター全体の項目です。そのアンインストールコマンドは、後で管理者権限で実行される場合があります。</value>
+  </data>
 </root>

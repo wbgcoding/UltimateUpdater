@@ -9,9 +9,19 @@ namespace UltimateUpdater.Services.Cleanup;
 internal sealed record CleanupRestorePlan(
     IReadOnlyList<RestoreKeyDto> Keys, int AlreadyPresent, IReadOnlyList<string> Entries, int Deferred, int MachineUnavailable = 0)
 {
+    /// <summary>The same program entries with what the confirmation shows: machine or user hive and the uninstall
+    /// command the entry carries (so a restored machine entry is never a surprise about what it can run later).</summary>
+    public IReadOnlyList<CleanupRestoreEntry> Details { get; init; } = [];
+
+    /// <summary>How many of the restored program entries live in the machine hive.</summary>
+    public int MachineEntryCount => Details.Count(d => d.Machine);
+
     /// <summary>What the confirmation counts: the program entries, or every key when none is a program entry.</summary>
     public int EntryCount => Entries.Count > 0 ? Entries.Count : Keys.Count;
 }
+
+/// <summary>One program entry of a restore plan as the confirmation shows it.</summary>
+internal sealed record CleanupRestoreEntry(string Name, bool Machine, string? UninstallCommand);
 
 /// <summary>
 /// The app side of "restore from history" for a registry cleanup: finds the backup by NAME inside the configured
@@ -123,11 +133,33 @@ internal static class CleanupRestoreService
             bytes += size;
         }
 
-        var entries = keys
+        var programs = keys
             .Where(k => WindowsRegistryRoots.Uninstall.Contains(CleanupRestoreRules.ParentOf(k.KeyPath), StringComparer.OrdinalIgnoreCase))
-            .Select(DisplayNameOf)
             .ToList();
-        return new CleanupRestorePlan(keys, present, entries, deferred);
+        var details = programs
+            .Select(k => new CleanupRestoreEntry(
+                DisplayNameOf(k), k.KeyPath.StartsWith(@"HKLM\", StringComparison.Ordinal), UninstallCommandOf(k)))
+            .ToList();
+        return new CleanupRestorePlan(keys, present, details.Select(d => d.Name).ToList(), deferred) { Details = details };
+    }
+
+    /// <summary>The command the entry would run to uninstall (quiet form first), single line and capped, or null.</summary>
+    internal static string? UninstallCommandOf(RestoreKeyDto key)
+    {
+        foreach (var name in new[] { "QuietUninstallString", "UninstallString" })
+        {
+            var value = key.Values.FirstOrDefault(v =>
+                (v.Type == 1 || v.Type == 2) && v.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+            if (value is null || value.Data.Length < 2)
+                continue;
+
+            var text = new string(Encoding.Unicode.GetString(value.Data).TrimEnd('\0')
+                .Select(c => c < ' ' ? ' ' : c).ToArray()).Trim();
+            if (text.Length > 0)
+                return text.Length > 160 ? text[..160] + "..." : text;
+        }
+
+        return null;
     }
 
     /// <summary>The program's display name when the record has one, else the key's last segment.</summary>

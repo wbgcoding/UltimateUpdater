@@ -4904,4 +4904,16 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
     <value>Não é possível restaurar {0} entradas do computador porque não existe uma cópia protegida delas.</value>
   </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>todos os utilizadores</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>este utilizador</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), comando de desinstalação: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} destas são entradas do computador. O comando de desinstalação delas pode ser executado mais tarde com direitos de administrador.</value>
+  </data>
 </root>

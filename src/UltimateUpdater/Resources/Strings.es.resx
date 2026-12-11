@@ -4904,4 +4904,16 @@ Esto no se puede deshacer.</value>
   <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
     <value>No se pueden restaurar {0} entradas del equipo porque no existe una copia protegida de ellas.</value>
   </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>todos los usuarios</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>este usuario</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), comando de desinstalación: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} de ellas son entradas del equipo. Su comando de desinstalación podría ejecutarse más tarde con derechos de administrador.</value>
+  </data>
 </root>

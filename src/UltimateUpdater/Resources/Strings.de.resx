@@ -4904,4 +4904,16 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
     <value>{0} Computereinträge können nicht wiederhergestellt werden, weil es keine geschützte Kopie davon gibt.</value>
   </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>alle Benutzer</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>dieser Benutzer</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), Deinstallationsbefehl: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} davon sind Computereinträge. Ihr Deinstallationsbefehl kann später mit Administratorrechten laufen.</value>
+  </data>
 </root>

@@ -4904,4 +4904,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
     <value>{0} bilgisayar girdisi geri yüklenemez, çünkü bunların korumalı bir kopyası yok.</value>
   </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>tüm kullanıcılar</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>bu kullanıcı</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), kaldırma komutu: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>Bunların {0} tanesi bilgisayar girdisidir. Kaldırma komutları daha sonra yönetici haklarıyla çalışabilir.</value>
+  </data>
 </root>

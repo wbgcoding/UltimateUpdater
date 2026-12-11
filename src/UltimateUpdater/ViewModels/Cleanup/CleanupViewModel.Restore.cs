@@ -174,19 +174,28 @@ public partial class CleanupViewModel
         }
     }
 
-    /// <summary>The entry names the question lists (the first ten), then the one sentence about what stays.</summary>
+    /// <summary>Each entry the question lists (the first ten) with its hive and uninstall command, the count of
+    /// machine entries, then the one sentence about what stays.</summary>
     private string ConfirmationBody(CleanupRestorePlan plan)
     {
         const int Shown = 10;
         var sb = new StringBuilder();
-        foreach (var name in plan.Entries.Take(Shown))
-            sb.Append(name).Append('\n');
+        foreach (var entry in plan.Details.Take(Shown))
+        {
+            var hive = Loc[entry.Machine ? "CleanupRestoreHiveMachine" : "CleanupRestoreHiveUser"];
+            sb.Append(entry.UninstallCommand is { } command
+                ? string.Format(Loc["CleanupRestoreEntryCommand"], entry.Name, hive, command)
+                : $"{entry.Name} ({hive})").Append('\n');
+        }
 
-        if (plan.Entries.Count > Shown)
+        if (plan.Details.Count > Shown)
             sb.Append("...").Append('\n');
 
         if (sb.Length > 0)
             sb.Append('\n');
+
+        if (plan.MachineEntryCount > 0)
+            sb.Append(string.Format(Loc["CleanupRestoreMachineCount"], plan.MachineEntryCount)).Append("\n\n");
 
         return sb.Append(Loc["CleanupRestoreConfirmBody"]).ToString();
     }

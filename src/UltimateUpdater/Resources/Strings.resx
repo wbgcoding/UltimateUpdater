@@ -4904,4 +4904,16 @@ Continue with admin rights?</value>
   <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
     <value>{0} machine entries cannot be restored because no protected copy of them exists.</value>
   </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>all users</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>this user</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), uninstall command: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} of these are machine entries. Their uninstall command may later run with administrator rights.</value>
+  </data>
 </root>

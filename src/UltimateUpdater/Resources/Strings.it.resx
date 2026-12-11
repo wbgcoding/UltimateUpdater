@@ -4904,4 +4904,16 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
     <value>Non è possibile ripristinare {0} voci del computer perché non esiste una copia protetta.</value>
   </data>
+  <data name="CleanupRestoreHiveMachine" xml:space="preserve">
+    <value>tutti gli utenti</value>
+  </data>
+  <data name="CleanupRestoreHiveUser" xml:space="preserve">
+    <value>questo utente</value>
+  </data>
+  <data name="CleanupRestoreEntryCommand" xml:space="preserve">
+    <value>{0} ({1}), comando di disinstallazione: {2}</value>
+  </data>
+  <data name="CleanupRestoreMachineCount" xml:space="preserve">
+    <value>{0} di queste sono voci del computer. Il loro comando di disinstallazione potrebbe essere eseguito in seguito con diritti di amministratore.</value>
+  </data>
 </root>

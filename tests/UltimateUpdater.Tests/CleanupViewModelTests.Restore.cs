@@ -77,6 +77,36 @@ public partial class CleanupViewModelTests
     }
 
     [Fact]
+    public async Task The_confirmation_shows_the_hive_and_uninstall_command_of_each_entry_and_the_machine_count()
+    {
+        var folder = TestTempRun.Create("wu-restore-vm-");
+        var lines = new[]
+        {
+            "Windows Registry Editor Version 5.00", "",
+            $@"[{LongUninstall}\Gone]", "\"DisplayName\"=\"Gone Program\"",
+            "\"UninstallString\"=\"C:\\\\Old\\\\unins.exe\"", "\"QuietUninstallString\"=\"C:\\\\Old\\\\unins.exe /S\"", "",
+            @"[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\Mine]", "\"DisplayName\"=\"My Tool\"", "",
+        };
+        File.WriteAllText(Path.Combine(folder, BackupName), string.Join("\r\n", lines), Encoding.Unicode);
+        var viewModel = Create(CreateSettings());
+        viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
+        viewModel.RestoreKeyExistsOverride = _ => false;
+        string? asked = null;
+        viewModel.ConfirmRestoreOverride = (_, body) =>
+        {
+            asked = body;
+            return false;
+        };
+
+        await viewModel.RestoreFromHistoryAsync(RegistryArea());
+
+        Assert.Contains(LocText("CleanupRestoreEntryCommand", "Gone Program", LocText("CleanupRestoreHiveMachine"), @"C:\Old\unins.exe /S"), asked);
+        Assert.Contains($"My Tool ({LocText("CleanupRestoreHiveUser")})", asked);
+        Assert.Contains(LocText("CleanupRestoreMachineCount", 1), asked);
+    }
+
+    [Fact]
     public async Task Restore_never_sends_a_machine_key_only_the_users_own_backup_file_holds()
     {
         var folder = PlantBackup();

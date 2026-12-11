@@ -237,6 +237,49 @@ public sealed class CleanupRestoreServiceTests : IDisposable
         Assert.Equal("{GUID}", CleanupRestoreService.DisplayNameOf(new RestoreKeyDto { KeyPath = key.KeyPath }));
     }
 
+    [Fact]
+    public void The_plan_carries_hive_and_the_quiet_uninstall_command_of_each_entry()
+    {
+        static RestoreValueDto Text(string name, string text, int type = 1) =>
+            new() { Name = name, Type = (uint)type, Data = Encoding.Unicode.GetBytes(text + "\0") };
+
+        var keys = new List<RestoreKeyDto>
+        {
+            new()
+            {
+                KeyPath = $@"{Uninstall}\Both",
+                Values = [Text("DisplayName", "Both"), Text("UninstallString", "slow.exe"), Text("QuietUninstallString", "quiet.exe /S", 2)],
+            },
+            new() { KeyPath = $@"{Uninstall}\Plain", Values = [Text("DisplayName", "Plain"), Text("UninstallString", "a\r\nb\tc.exe")] },
+            new() { KeyPath = $@"{Uninstall}\None", Values = [Text("DisplayName", "None")] },
+            new() { KeyPath = @"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Mine", Values = [Text("DisplayName", "Mine")] },
+        };
+
+        var plan = CleanupRestoreService.Plan(keys, _ => false);
+
+        Assert.Equal(1, plan.Details.Count(d => !d.Machine));
+        Assert.Equal(3, plan.MachineEntryCount);
+        Assert.Equal("quiet.exe /S", plan.Details.Single(d => d.Name == "Both").UninstallCommand);
+        Assert.Equal("a  b c.exe", plan.Details.Single(d => d.Name == "Plain").UninstallCommand);
+        Assert.Null(plan.Details.Single(d => d.Name == "None").UninstallCommand);
+        Assert.False(plan.Details.Single(d => d.Name == "Mine").Machine);
+    }
+
+    [Fact]
+    public void A_very_long_uninstall_command_is_cut_for_the_confirmation()
+    {
+        var key = new RestoreKeyDto
+        {
+            KeyPath = $@"{Uninstall}\Long",
+            Values = [new RestoreValueDto { Name = "UninstallString", Type = 1, Data = Encoding.Unicode.GetBytes(new string('x', 500) + "\0") }],
+        };
+
+        var command = CleanupRestoreService.UninstallCommandOf(key)!;
+
+        Assert.Equal(163, command.Length);
+        Assert.EndsWith("...", command);
+    }
+
     [Theory]
     [InlineData("ultimate updater registry backup 01.02.2026.reg", true)]
     [InlineData("ultimate updater registry backup 01.02.2026 13-45 (2).reg", true)]
