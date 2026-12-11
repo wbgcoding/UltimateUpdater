@@ -117,10 +117,11 @@ public sealed class CleanupLeftoverQuarantineTests
         var command = new CleanupCommand
         {
             Command = CleanupWorker.LeftoverQuarantineCommand,
+            CallerSid = "S-1-5-21-1-2-3-1001",
             SelectedLeftoverPaths = [.. Enumerable.Range(0, CleanupWorker.MaxSelectedLeftovers + 20).Select(i => $@"C:\x\{i}")],
         };
 
-        var message = CleanupWorker.LeftoverQuarantineResult(command, paths =>
+        var message = CleanupWorker.LeftoverQuarantineResult(command, "s-1-5-21-1-2-3-1001", paths =>
         {
             seen.AddRange(paths);
             return new CleanupOutcome(900, 3, 2);
@@ -132,5 +133,52 @@ public sealed class CleanupLeftoverQuarantineTests
         Assert.Equal(3, message.Files);
         Assert.Equal(2, message.Skipped);
         Assert.Equal(CleanupWorker.MaxSelectedLeftovers, seen.Count);
+    }
+
+    [Theory]
+    [InlineData("S-1-5-21-1-2-3-1001", "S-1-5-21-1-2-3-1002")]
+    [InlineData("S-1-5-21-1-2-3-1001", null)]
+    [InlineData(null, "S-1-5-21-1-2-3-1001")]
+    [InlineData("", "")]
+    public void A_helper_running_as_another_account_than_the_caller_moves_nothing(string? callerSid, string? workerSid)
+    {
+        var moveCalled = false;
+        var warned = new List<string>();
+        var command = new CleanupCommand
+        {
+            Command = CleanupWorker.LeftoverQuarantineCommand,
+            CallerSid = callerSid,
+            SelectedLeftoverPaths = [@"C:\ProgramData\Old", @"C:\ProgramData\Other", @"c:\programdata\old"],
+        };
+
+        var message = CleanupWorker.LeftoverQuarantineResult(command, workerSid, _ =>
+        {
+            moveCalled = true;
+            return new CleanupOutcome(1, 1, 0);
+        }, warned.Add);
+
+        Assert.False(moveCalled);
+        Assert.Equal("result", message.Type);
+        Assert.Equal(2, message.Skipped);
+        Assert.Equal(0, message.Freed);
+        Assert.Equal(0, message.Files);
+        Assert.False(message.Failed);
+        Assert.Single(warned);
+    }
+
+    [Fact]
+    public void A_helper_running_as_the_caller_still_moves_the_picks()
+    {
+        var command = new CleanupCommand
+        {
+            Command = CleanupWorker.LeftoverQuarantineCommand,
+            CallerSid = "S-1-5-21-1-2-3-1001",
+            SelectedLeftoverPaths = [@"C:\ProgramData\Old"],
+        };
+
+        var message = CleanupWorker.LeftoverQuarantineResult(command, "S-1-5-21-1-2-3-1001", _ => new CleanupOutcome(10, 1, 0));
+
+        Assert.Equal(10, message.Freed);
+        Assert.Equal(1, message.Files);
     }
 }

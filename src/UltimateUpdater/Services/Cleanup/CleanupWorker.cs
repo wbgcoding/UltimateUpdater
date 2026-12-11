@@ -55,7 +55,8 @@ public static class CleanupWorker
         // the machine quarantine, judged again here, never trusted as sent.
         if (command.Command == LeftoverQuarantineCommand)
         {
-            await RunLeftoverQuarantineCommandAsync(command, writer, jobId, logging, cancellationToken);
+            await RunLeftoverQuarantineCommandAsync(
+                command, writer, jobId, logging, cancellationToken, workerSidOverride ?? RecycleBinScanner.TryGetOwnSid());
             return;
         }
 
@@ -231,12 +232,14 @@ public static class CleanupWorker
     internal const string LeftoverProgramsId = "leftover-programs";
 
     private static async Task RunLeftoverQuarantineCommandAsync(
-        CleanupCommand command, StreamWriter writer, string jobId, LoggingService logging, CancellationToken cancellationToken)
+        CleanupCommand command, StreamWriter writer, string jobId, LoggingService logging, CancellationToken cancellationToken,
+        string? workerSid)
     {
         try
         {
             Send(writer, jobId, LeftoverQuarantineResult(
-                command, paths => CleanupLeftoverQuarantine.Move(paths, LeftoverLane.Machine, logging, cancellationToken)));
+                command, workerSid, paths => CleanupLeftoverQuarantine.Move(paths, LeftoverLane.Machine, logging, cancellationToken),
+                logging.Warn));
         }
         catch (OperationCanceledException)
         {
@@ -256,11 +259,28 @@ public static class CleanupWorker
     /// The result of one <see cref="LeftoverQuarantineCommand"/>: at most <see cref="MaxSelectedLeftovers"/> paths go to
     /// <paramref name="move"/>, which judges every one again from this process's own view of the machine
     /// (<see cref="CleanupLeftoverQuarantine.Move"/>); nothing the pipe carries can name a folder the worker did not find itself.
+    /// That judgment reads the evidence of the account this worker runs as (its HKCU uninstall keys, AppData,
+    /// shortcuts), so when that is not the account that asked (over-the-shoulder elevation by another admin, or a
+    /// SID missing on either side) the evidence is not the caller's: every pick then stays and counts as skipped.
     /// </summary>
     internal static CleanupWorkerMessage LeftoverQuarantineResult(
-        CleanupCommand command, Func<IReadOnlyCollection<string>, CleanupOutcome> move)
+        CleanupCommand command, string? workerSid, Func<IReadOnlyCollection<string>, CleanupOutcome> move,
+        Action<string>? logWarning = null)
     {
-        var outcome = move([.. command.SelectedLeftoverPaths.Take(MaxSelectedLeftovers)]);
+        var picks = command.SelectedLeftoverPaths.Take(MaxSelectedLeftovers).ToList();
+        if (picks.Count > 0 && IsForeignUser(command.CallerSid, workerSid))
+        {
+            logWarning?.Invoke(
+                "Cleanup leftovers: this helper runs as another account than the one that asked, so the programs it would judge by are not the caller's; nothing was moved.");
+            return new CleanupWorkerMessage
+            {
+                Type = "result",
+                Id = LeftoverProgramsId,
+                Skipped = picks.Distinct(StringComparer.OrdinalIgnoreCase).Count(),
+            };
+        }
+
+        var outcome = move(picks);
         return new CleanupWorkerMessage
         {
             Type = "result",
