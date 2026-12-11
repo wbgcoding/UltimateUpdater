@@ -1,196 +1,46 @@
 using System.Reflection;
 using System.Windows;
-using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Media.Imaging;
-using System.Windows.Threading;
 using UltimateUpdater.Services.Cleanup;
-using Wpf.Ui.Appearance;
 
 namespace UltimateUpdater.Tests;
 
 /// <summary>
-/// The cleanup ring's motion. A rendered snapshot cannot prove that something MOVES, so what is checked
-/// here is everything about it that IS provable: that every part really is animated (a storyboard target
-/// WPF quietly ignores is the classic way half an animation ends up standing still), that stopping puts
-/// every one of those properties back on its own value instead of freezing it mid-stroke, that holding the
-/// run holds the clock, and that the pace of the work reaches the clock as a speed ratio. How it looks is
-/// a design decision, not something a test can arbitrate.
-///
-/// Nothing composites an unshown window on a test machine, so WPF's clock never ticks here by itself:
-/// these tests seek the storyboard (which applies immediately) and drive the time manager by hand.
+/// What is left of the cleanup ring's own motion: the closing flourish (the freed figure counting up), the
+/// progress arc and the guard for a window closed before its catalogue arrived. The broom in the middle has
+/// its own tests (<see cref="BroomMotionTests"/>). A rendered snapshot cannot prove that something MOVES, so
+/// what is checked here is what IS provable: that stopping puts every animated property back on its own
+/// value instead of freezing it mid-stroke, and that holding the run holds the clock.
 /// </summary>
 [Collection("wpf")]
 [Trait("Layer", "UI")]
 public class CleanupRingAnimationTests : IDisposable
 {
-    /// <summary>The sweep only runs with Windows animations on, which a build server often has off.</summary>
+    /// <summary>The motion only runs with Windows animations on, which a build server often has off.</summary>
     public CleanupRingAnimationTests() => MotionPreference.AnimationsEnabledForTest = true;
 
     public void Dispose() => MotionPreference.AnimationsEnabledForTest = null;
 
-    /// <summary>Everything the sweep animates. A part added to it and forgotten here would be free to keep
-    /// its animated value after a stop, and nothing would notice.</summary>
-    private static (DependencyObject Target, DependencyProperty Property, string Name)[] SweptProperties(CleanupWindow window) =>
-    [
-        (window.LightSlide, TranslateTransform.XProperty, "LightSlide.X"),
-        (window.SurfaceBreathe, ScaleTransform.ScaleXProperty, "SurfaceBreathe.ScaleX"),
-        (window.SurfaceBreathe, ScaleTransform.ScaleYProperty, "SurfaceBreathe.ScaleY"),
-    ];
-
-    /// <summary>What the closing flourish animates on top of that. No opacity pulse on the ring any more
-    /// (22.08.2026), only the freed figure counts up.</summary>
+    /// <summary>What the closing flourish animates: only the freed figure counts up.</summary>
     private static (DependencyObject Target, DependencyProperty Property, string Name)[] FinishProperties(CleanupWindow window) =>
     [
         (window, CleanupWindow.DisplayFreedProperty, "DisplayFreed"),
     ];
 
     /// <summary>
-    /// Every part of the sweep actually moves. WPF accepts a storyboard aimed straight at a transform and
-    /// then never applies it, without any error at all, the only way to catch that is to look at the
-    /// values, which is what this does across a whole stroke.
+    /// The run ending is what plays the one closing flourish, not the dialog being closed on it, which a
+    /// window re-opened onto a running cleanup would never see.
     /// </summary>
     [Fact]
-    public void Every_part_of_the_sweep_really_moves()
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            var (window, _) = CreateCleaningWindow();
-
-            Call(window, "StartSweep");
-            var sweep = Field<Storyboard>(window, "_sweep")!;
-
-            var moved = new HashSet<string>();
-            foreach (var fraction in new[] { 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0, 1.2 })
-            {
-                sweep.SeekAlignedToLastTick(
-                    window, TimeSpan.FromMilliseconds(2600 * fraction), TimeSeekOrigin.BeginTime);
-
-                foreach (var (target, property, name) in SweptProperties(window))
-                {
-                    if (!Equals(target.GetValue(property), BaseValue(target, property)))
-                        moved.Add(name);
-                }
-            }
-
-            var stuck = SweptProperties(window).Select(p => p.Name).Where(name => !moved.Contains(name)).ToList();
-            Assert.True(stuck.Count == 0, $"never moved during a whole stroke: {string.Join(", ", stuck)}");
-
-            Call(window, "StopSweep");
-            Tick();
-        });
-    }
-
-    [Fact]
-    public void Stopping_the_sweep_leaves_no_animated_value_behind()
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            var (window, _) = CreateCleaningWindow();
-
-            Call(window, "StartSweep");
-            var sweep = Field<Storyboard>(window, "_sweep")!;
-
-            // Mid-pass, so there is genuinely something to leave behind: the light is at the far end of
-            // its travel here, nowhere near the value it rests on.
-            sweep.SeekAlignedToLastTick(window, TimeSpan.FromMilliseconds(650), TimeSeekOrigin.BeginTime);
-            Assert.NotEqual(
-                window.LightSlide.GetAnimationBaseValue(TranslateTransform.XProperty), window.LightSlide.X);
-
-            Call(window, "StopSweep");
-            Tick();
-
-            AssertNothingAnimated(window, SweptProperties(window));
-            AssertNothingAnimated(window, FinishProperties(window));
-        });
-    }
-
-    [Fact]
-    public void A_held_run_stops_the_clock_and_carrying_on_starts_it_again()
+    public void The_end_of_the_run_plays_the_closing_flourish()
     {
         WpfHarness.OnUiThread(() =>
         {
             var (window, viewModel) = CreateCleaningWindow();
 
-            Call(window, "StartSweep");
-            var sweep = Field<Storyboard>(window, "_sweep")!;
-            Tick();
-            Thread.Sleep(60);
-            Tick();
-
-            viewModel.IsPaused = true;
-
-            // The clock's own reading is not the proof, it settles by a millisecond or two as the pause
-            // takes hold. What matters is that it stops carrying the animation forward.
-            Assert.True(TickUntil(() => sweep.GetCurrentGlobalSpeed(window) == 0), "the sweep kept running");
-            var held = Values(window);
-
-            Thread.Sleep(60);
-            Tick();
-            Assert.Equal(held, Values(window));
-
-            viewModel.IsPaused = false;
-            Assert.True(
-                TickUntil(() => (sweep.GetCurrentGlobalSpeed(window) ?? 0) > 0),
-                "the sweep's clock did not start again");
-
-            Thread.Sleep(60);
-            Tick();
-            Assert.NotEqual(held, Values(window));
-
-            Call(window, "StopSweep");
-            Tick();
-        });
-    }
-
-    /// <summary>
-    /// The pace of the work reaches the animation as a speed ratio on the clock that is already running.
-    /// Rebuilding the storyboard for a new tempo would jerk the broom back to the start of its stroke.
-    /// </summary>
-    [Fact]
-    public void The_sweep_takes_its_speed_from_the_runs_own_pace()
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            var (window, viewModel) = CreateCleaningWindow();
-
-            Call(window, "StartSweep");
-            var sweep = Field<Storyboard>(window, "_sweep")!;
-            Tick();
-
-            viewModel.Activity = 1;
-            Assert.True(
-                TickUntil(() => Math.Abs((sweep.GetCurrentGlobalSpeed(window) ?? 0) - 1.5) < 0.001),
-                $"a busy run left the sweep at {sweep.GetCurrentGlobalSpeed(window)}");
-            Assert.Same(sweep, Field<Storyboard>(window, "_sweep"));
-
-            viewModel.Activity = 0;
-            Assert.True(
-                TickUntil(() => Math.Abs((sweep.GetCurrentGlobalSpeed(window) ?? 0) - 0.75) < 0.001),
-                $"a stalled run left the sweep at {sweep.GetCurrentGlobalSpeed(window)}");
-            Assert.Same(sweep, Field<Storyboard>(window, "_sweep"));
-
-            Call(window, "StopSweep");
-            Tick();
-        });
-    }
-
-    /// <summary>
-    /// The run ending is what ends the sweep and plays the one closing flourish, not the dialog being
-    /// closed on it, which a window re-opened onto a running cleanup would never see.
-    /// </summary>
-    [Fact]
-    public void The_end_of_the_run_ends_the_sweep_and_plays_the_closing_flourish()
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            var (window, viewModel) = CreateCleaningWindow();
-
-            Call(window, "StartSweep");
             viewModel.FreedBytes = 1_234_567;
             viewModel.Phase = CleanupPhase.Finished;
 
-            Assert.Null(Field<Storyboard>(window, "_sweep"));
             var finish = Field<Storyboard>(window, "_finish");
             Assert.NotNull(finish);
 
@@ -198,21 +48,17 @@ public class CleanupRingAnimationTests : IDisposable
             finish.SeekAlignedToLastTick(window, TimeSpan.FromMilliseconds(200), TimeSeekOrigin.BeginTime);
             Assert.InRange(window.DisplayFreed, 1, 1_234_566);
 
-            // It also has to survive the handler that awaited the run stopping the sweep a second time,
-            // which happens a breath after the phase change that started it.
-            Call(window, "StopSweep");
-            Assert.NotNull(Field<Storyboard>(window, "_finish"));
-
             // Closing the dialog takes it off, and everything it touched is back on its own value, the
             // freed figure ending on the run's result.
             Call(window, "StopFinish");
-            Tick();
+            WpfClock.Tick();
 
             Assert.Null(Field<Storyboard>(window, "_finish"));
-            AssertNothingAnimated(window, SweptProperties(window));
-            AssertNothingAnimated(window, FinishProperties(window));
+            WpfClock.AssertNothingAnimated(FinishProperties(window));
             Assert.Equal(1_234_567d, window.DisplayFreed);
             Assert.Equal(CleanupViewModel.FormatFreed(1_234_567), window.FreedNumber.Text);
+
+            window.CleaningBroom.Halt();
         });
     }
 
@@ -232,19 +78,20 @@ public class CleanupRingAnimationTests : IDisposable
             // Opened onto a finished run that freed nothing: the starting value alone must already show.
             Assert.Equal(CleanupViewModel.FormatFreed(0), window.FreedNumber.Text);
 
-            Call(window, "StartSweep");
             viewModel.FreedBytes = 0;
             viewModel.Phase = CleanupPhase.Finished;
 
             Call(window, "StopFinish");
-            Tick();
+            WpfClock.Tick();
 
             Assert.Equal(CleanupViewModel.FormatFreed(0), window.FreedNumber.Text);
             Assert.False(string.IsNullOrEmpty(window.FreedNumber.Text));
+
+            window.CleaningBroom.Halt();
         });
     }
 
-    /// <summary>A held run holds the closing flourish too, the same way it holds the sweep.</summary>
+    /// <summary>A held run holds the closing flourish too.</summary>
     [Fact]
     public void The_closing_flourish_is_held_with_the_run()
     {
@@ -252,175 +99,32 @@ public class CleanupRingAnimationTests : IDisposable
         {
             var (window, viewModel) = CreateCleaningWindow();
 
-            Call(window, "StartSweep");
             viewModel.FreedBytes = 900_000;
             viewModel.Phase = CleanupPhase.Finished;
             var finish = Field<Storyboard>(window, "_finish")!;
-            Tick();
+            WpfClock.Tick();
             Thread.Sleep(60);
-            Tick();
+            WpfClock.Tick();
 
             viewModel.IsPaused = true;
 
-            Assert.True(TickUntil(() => finish.GetIsPaused(window)), "the closing flourish kept running");
+            Assert.True(WpfClock.TickUntil(() => finish.GetIsPaused(window)), "the closing flourish kept running");
             var held = window.DisplayFreed;
 
             Thread.Sleep(60);
-            Tick();
+            WpfClock.Tick();
             Assert.Equal(held, window.DisplayFreed);
 
             viewModel.IsPaused = false;
-            Tick();
+            WpfClock.Tick();
 
-            Call(window, "StopSweep");
             Call(window, "StopFinish");
-            Tick();
+            WpfClock.Tick();
+            window.CleaningBroom.Halt();
         });
     }
 
-    /// <summary>Hard limit ("ruhig + hochwertig", calm and high-quality): nothing here ever rotates, the
-    /// ring shimmer and the head-dot pulse that used to are both gone, and the replacement must never grow
-    /// one back by accident.</summary>
-    [Fact]
-    public void No_animation_ever_rotates_anything()
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            var (window, _) = CreateCleaningWindow();
-
-            Call(window, "StartSweep");
-            var sweep = Field<Storyboard>(window, "_sweep")!;
-
-            foreach (var child in sweep.Children)
-            {
-                var path = Storyboard.GetTargetProperty(child)?.Path ?? string.Empty;
-                Assert.DoesNotContain("Angle", path, StringComparison.Ordinal);
-                Assert.IsNotType<RotateTransform>(Storyboard.GetTarget(child));
-            }
-
-            Call(window, "StopSweep");
-            Tick();
-        });
-    }
-
-    /// <summary>Hard limits: at least a 2.4 s period, at most 0.6 peak opacity, at most
-    /// 1.06 peak scale, ambient motion, not something meant to be watched frame by frame.</summary>
-    [Fact]
-    public void The_ambient_motion_never_exceeds_its_own_hard_limits()
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            var (window, _) = CreateCleaningWindow();
-
-            var periodMs = (int)typeof(CleanupWindow)
-                .GetField("AmbientPeriodMs", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
-            Assert.True(periodMs >= 2400, $"the ambient period is {periodMs} ms, below the agreed 2.4 s floor");
-
-            Call(window, "StartSweep");
-            var sweep = Field<Storyboard>(window, "_sweep")!;
-
-            foreach (var child in sweep.Children)
-            {
-                var path = Storyboard.GetTargetProperty(child)?.Path ?? string.Empty;
-                var isOpacity = path.EndsWith("Opacity", StringComparison.Ordinal);
-                var isScale = path.Contains("Scale", StringComparison.Ordinal);
-
-                double peak = child switch
-                {
-                    DoubleAnimation da => Math.Max(Math.Abs(da.From ?? 0), Math.Abs(da.To ?? 0)),
-                    DoubleAnimationUsingKeyFrames kf => kf.KeyFrames.Cast<DoubleKeyFrame>().Max(k => Math.Abs(k.Value)),
-                    _ => 0,
-                };
-
-                if (isOpacity)
-                    Assert.True(peak <= 0.6, $"{path} peaks at opacity {peak}");
-                if (isScale)
-                    Assert.True(peak <= 1.06, $"{path} scales to {peak}");
-            }
-
-            Call(window, "StopSweep");
-            Tick();
-        });
-    }
-
-    /// <summary>
-    /// The platter ring and the actuator arm are drawn once, in their own colours
-    /// (AccentFillColorDefaultBrush / TextFillColorSecondaryBrush against the body's
-    /// CardBackgroundFillColorDefaultBrush), never masked or never animated, unlike the body and the travelling
-    /// light, that alone proves nothing about how the two read against the body once actually painted. A
-    /// resource-key comparison would have missed the exact bug <see cref="PressedPixelTests"/> exists to
-    /// catch elsewhere: two different keys can still resolve to visually near-identical colours. This
-    /// renders the real pixels and samples the three parts by their known design coordinates (mapped
-    /// through the 24-unit design box, its x4.5 Viewbox scale, and the 16px centring offset inside the 140px
-    /// scene) rather than trusting anything about where WPF laid the window out.
-    /// </summary>
-    [Theory]
-    [InlineData(ApplicationTheme.Dark)]
-    [InlineData(ApplicationTheme.Light)]
-    public void The_platter_ring_and_the_arm_read_distinct_from_the_body_in_both_themes(ApplicationTheme theme)
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            WpfHarness.ApplyTheme(theme);
-
-            var (window, _) = CreateCleaningWindow();
-            window.DisplayPercent = 40;
-
-            // The travelling light is a separate, deliberately unproven concern here (its rest position sits
-            // at the parked end of its own translate range), turning it off keeps this probe about the
-            // three static parts only.
-            window.SurfaceLight.Opacity = 0;
-
-            // Laid out and rendered the same way WindowLayoutTests proves the cleaning state itself (the
-            // window is never shown, so this stands in for Loaded); kept attached to the window rather than
-            // detached into a throwaway host, so TranslatePoint below still reads real, laid-out coordinates.
-            var root = (FrameworkElement)window.Content;
-            var width = (int)window.Width;
-            var height = (int)window.Height;
-            root.Measure(new Size(width, height));
-            root.Arrange(new Rect(0, 0, width, height));
-            root.UpdateLayout();
-
-            var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
-            bitmap.Render(root);
-
-            // Design-space points (0-24 box) mapped to CenterScene-local pixels via x4.5 (Viewbox 108/24) plus
-            // the 16px offset that centres the 108px Viewbox inside the 140px CenterScene, then to window
-            // pixels via CenterScene's own laid-out position - never assumed, always read back.
-            var origin = window.CenterScene.TranslatePoint(new Point(0, 0), root);
-            var bodyOnly = PixelAt(bitmap, InWindow(origin, 9, 20.5));     // lower edge of the body, clear of the ring, the arm and the screws
-            var ring = PixelAt(bitmap, InWindow(origin, 18.8, 10.2));     // on the ring stroke, right on the platter edge
-            var arm = PixelAt(bitmap, InWindow(origin, 15.7, 16.75));    // midway along the tapered arm
-
-            Assert.True(
-                ColourDistance(bodyOnly, ring) > 24,
-                $"{theme}: the platter ring {ring} is not distinguishable from the body {bodyOnly}.");
-            Assert.True(
-                ColourDistance(bodyOnly, arm) > 24,
-                $"{theme}: the actuator arm {arm} is not distinguishable from the body {bodyOnly}.");
-        });
-    }
-
-    private static (int X, int Y) InWindow(Point sceneOrigin, double designX, double designY) => (
-        (int)Math.Round(sceneOrigin.X + (designX * 4.5) + 16),
-        (int)Math.Round(sceneOrigin.Y + (designY * 4.5) + 16));
-
-    private static (byte R, byte G, byte B, byte A) PixelAt(RenderTargetBitmap bitmap, (int X, int Y) point)
-    {
-        var stride = bitmap.PixelWidth * 4;
-        var pixels = new byte[stride * bitmap.PixelHeight];
-        bitmap.CopyPixels(pixels, stride, 0);
-
-        var offset = (point.Y * stride) + (point.X * 4);
-        // Pbgra32.
-        return (pixels[offset + 2], pixels[offset + 1], pixels[offset], pixels[offset + 3]);
-    }
-
-    private static double ColourDistance((byte R, byte G, byte B, byte A) a, (byte R, byte G, byte B, byte A) b) =>
-        Math.Sqrt(Math.Pow(a.R - b.R, 2) + Math.Pow(a.G - b.G, 2) + Math.Pow(a.B - b.B, 2));
-
-    /// <summary>The ring itself never became part of the calm redesign, its fill still has to track
-    /// <see cref="CleanupWindow.DisplayPercent"/> exactly the way it always did.</summary>
+    /// <summary>The ring's fill has to track <see cref="CleanupWindow.DisplayPercent"/> exactly.</summary>
     [Fact]
     public void The_progress_geometry_still_follows_DisplayPercent()
     {
@@ -436,17 +140,17 @@ public class CleanupRingAnimationTests : IDisposable
 
             Assert.NotEqual(at40, at75);
             Assert.Equal(PercentToArcConverter.Arc(75, 105).ToString(), at75);
+
+            window.CleaningBroom.Halt();
         });
     }
 
     /// <summary>
-    /// Before this fix, the window's <c>Loaded</c> handler awaited the catalogue and then unconditionally
-    /// started a scan (or the sweep), with no check on whether the window itself had closed while that
-    /// await was still pending. A user who closes the dialog while the catalogue is still loading must
-    /// get neither: no scan started for a window nobody can see any more (which could also mean a delayed
-    /// UAC prompt), and no sweep animation kicked off on a closed window. <c>OnCatalogReady</c> is the
-    /// method the real <c>Loaded</c> handler calls once its one await completes; driven directly here so
-    /// the guard is proven without racing a real background catalogue build.
+    /// The window's <c>Loaded</c> handler awaits the catalogue and then starts a scan, and the window can
+    /// close while that await is still pending. A user who closes the dialog then must get no scan started
+    /// for a window nobody can see any more (which could also mean a delayed UAC prompt) and nothing moving.
+    /// <c>OnCatalogReady</c> is the method the real <c>Loaded</c> handler calls once its one await completes;
+    /// driven directly here so the guard is proven without racing a real background catalogue build.
     /// </summary>
     [Fact]
     public void A_window_closed_before_the_catalogue_is_ready_never_starts_a_scan_afterwards()
@@ -454,6 +158,7 @@ public class CleanupRingAnimationTests : IDisposable
         WpfHarness.OnUiThread(() =>
         {
             var (window, viewModel) = CreateCleaningWindow();
+            window.CleaningBroom.Halt();
             viewModel.Phase = CleanupPhase.Choosing;
             Assert.False(viewModel.IsScanning);
 
@@ -461,202 +166,14 @@ public class CleanupRingAnimationTests : IDisposable
             Call(window, "OnCatalogReady");
 
             Assert.False(viewModel.IsScanning);
-            Assert.Null(Field<Storyboard>(window, "_sweep"));
+            Assert.Null(window.CleaningBroom.Clock);
         });
     }
-
-    /// <summary>
-    /// The sweep (and the closing flourish, if one is running) is ambient motion nobody can see while the
-    /// dialog is minimised or hidden behind another window; before this fix it kept running at 30 fps
-    /// forever regardless. <c>ApplySweepVisibility</c> is called directly rather than through a real
-    /// <c>WindowState</c>/<c>IsVisible</c> change, which a window never <c>Show()</c>-n in a test cannot
-    /// exercise faithfully.
-    /// </summary>
-    [Fact]
-    public void Hiding_the_window_pauses_the_sweep_and_restoring_it_resumes()
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            var (window, _) = CreateCleaningWindow();
-
-            Call(window, "StartSweep");
-            var sweep = Field<Storyboard>(window, "_sweep")!;
-            Tick();
-            Thread.Sleep(60);
-            Tick();
-
-            CallWithArg(window, "ApplySweepVisibility", false);
-            Assert.True(TickUntil(() => sweep.GetCurrentGlobalSpeed(window) == 0), "the sweep kept running while hidden");
-            var held = Values(window);
-
-            Thread.Sleep(60);
-            Tick();
-            Assert.Equal(held, Values(window));
-
-            CallWithArg(window, "ApplySweepVisibility", true);
-            Assert.True(
-                TickUntil(() => (sweep.GetCurrentGlobalSpeed(window) ?? 0) > 0),
-                "restoring the window never resumed the sweep");
-
-            Thread.Sleep(60);
-            Tick();
-            Assert.NotEqual(held, Values(window));
-
-            Call(window, "StopSweep");
-            Tick();
-        });
-    }
-
-    /// <summary>
-    /// Hiding and restoring a window whose run the user paused on purpose must never itself resume the
-    /// sweep, that is the run's own pause to lift, not the window's visibility.
-    /// </summary>
-    [Fact]
-    public void Restoring_a_window_never_resumes_a_sweep_the_run_itself_paused()
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            var (window, viewModel) = CreateCleaningWindow();
-
-            Call(window, "StartSweep");
-            var sweep = Field<Storyboard>(window, "_sweep")!;
-            Tick();
-            Thread.Sleep(60);
-            Tick();
-
-            viewModel.IsPaused = true;
-            Assert.True(TickUntil(() => sweep.GetCurrentGlobalSpeed(window) == 0), "the run's own pause never took hold");
-
-            CallWithArg(window, "ApplySweepVisibility", false);
-            CallWithArg(window, "ApplySweepVisibility", true);
-
-            Thread.Sleep(60);
-            Tick();
-            Assert.Equal(0, sweep.GetCurrentGlobalSpeed(window));
-
-            // Only now, the run's own resume, actually starts it again.
-            viewModel.IsPaused = false;
-            Assert.True(
-                TickUntil(() => (sweep.GetCurrentGlobalSpeed(window) ?? 0) > 0), "the run's own resume never started the sweep");
-
-            Call(window, "StopSweep");
-            Tick();
-        });
-    }
-
-    /// <summary>
-    /// The reverse interaction: the run's own pause is lifted WHILE the window is still hidden. The
-    /// hidden-pause must survive that (the window is still the reason nothing is animating), and only
-    /// actually restoring the window resumes it, proving the two pause reasons do not fight each other.
-    /// </summary>
-    [Fact]
-    public void The_runs_own_resume_never_restarts_a_sweep_still_hidden()
-    {
-        WpfHarness.OnUiThread(() =>
-        {
-            var (window, viewModel) = CreateCleaningWindow();
-
-            Call(window, "StartSweep");
-            var sweep = Field<Storyboard>(window, "_sweep")!;
-            Tick();
-            Thread.Sleep(60);
-            Tick();
-
-            CallWithArg(window, "ApplySweepVisibility", false);
-            Assert.True(TickUntil(() => sweep.GetCurrentGlobalSpeed(window) == 0), "hiding never paused the sweep");
-
-            viewModel.IsPaused = true;
-            viewModel.IsPaused = false;
-
-            Thread.Sleep(60);
-            Tick();
-            Assert.Equal(0, sweep.GetCurrentGlobalSpeed(window));
-
-            CallWithArg(window, "ApplySweepVisibility", true);
-            Assert.True(
-                TickUntil(() => (sweep.GetCurrentGlobalSpeed(window) ?? 0) > 0), "restoring the window never resumed the sweep");
-
-            Call(window, "StopSweep");
-            Tick();
-        });
-    }
-
-    private static void CallWithArg<T>(CleanupWindow window, string method, T arg) =>
-        typeof(CleanupWindow)
-            .GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic)!
-            .Invoke(window, [arg]);
 
     private static void SetField<T>(CleanupWindow window, string field, T value) =>
         typeof(CleanupWindow)
             .GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)!
             .SetValue(window, value);
-
-    /// <summary>Everything the sweep animates, as it stands right now.</summary>
-    private static List<object?> Values(CleanupWindow window) =>
-        SweptProperties(window).Select(p => (object?)p.Target.GetValue(p.Property)).ToList();
-
-    private static void AssertNothingAnimated(
-        CleanupWindow window, (DependencyObject Target, DependencyProperty Property, string Name)[] properties)
-    {
-        foreach (var (target, property, name) in properties)
-        {
-            Assert.True(
-                Equals(target.GetValue(property), BaseValue(target, property)),
-                $"{name} still carries an animated value: {target.GetValue(property)} instead of {BaseValue(target, property)}");
-        }
-    }
-
-    /// <summary>The property's own value, ignoring any animation on top of it. Two different types declare
-    /// it, the transforms are Freezables, the shapes and the window are elements.</summary>
-    private static object? BaseValue(DependencyObject target, DependencyProperty property) => target switch
-    {
-        Animatable animatable => animatable.GetAnimationBaseValue(property),
-        UIElement element => element.GetAnimationBaseValue(property),
-        _ => target.GetValue(property),
-    };
-
-    /// <summary>
-    /// Ticks until <paramref name="condition"/> holds, or gives up. Pausing, resuming and a new speed
-    /// ratio are all pending operations WPF applies on a tick, and the animations here are capped at 60 fps
-    ///, so a single tick can land inside the frame that has already been dealt with.
-    /// </summary>
-    private static bool TickUntil(Func<bool> condition)
-    {
-        for (var attempt = 0; attempt < 40; attempt++)
-        {
-            Tick();
-
-            if (condition())
-                return true;
-
-            Thread.Sleep(20);
-        }
-
-        return false;
-    }
-
-    /// <summary>
-    /// Drives WPF's own time manager one step. Nothing composites an unshown window on a test machine, so
-    /// the render loop that would normally do this never runs, and without it a Pause or a Stop stays
-    /// pending for ever and no test could tell a working one from a broken one.
-    /// </summary>
-    private static void Tick()
-    {
-        var mediaContextType = typeof(Visual).Assembly.GetType("System.Windows.Media.MediaContext")
-            ?? throw new InvalidOperationException("WPF's MediaContext is no longer where it was.");
-        var context = mediaContextType
-            .GetMethod("From", BindingFlags.NonPublic | BindingFlags.Static)
-            ?.Invoke(null, [Dispatcher.CurrentDispatcher])
-            ?? throw new InvalidOperationException("WPF's MediaContext could not be reached.");
-        var timeManager = context.GetType()
-            .GetField("_timeManager", BindingFlags.NonPublic | BindingFlags.Instance)
-            ?.GetValue(context)
-            ?? throw new InvalidOperationException("WPF's TimeManager could not be reached.");
-
-        timeManager.GetType()
-            .GetMethod("Tick", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance)!
-            .Invoke(timeManager, null);
-    }
 
     private static (CleanupWindow Window, CleanupViewModel ViewModel) CreateCleaningWindow()
     {

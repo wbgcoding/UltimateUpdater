@@ -75,7 +75,7 @@ public partial class WindowLayoutTests
     /// check. Visual only: walking both trees revisits most of this window twice per level, and on a tree
     /// this deep that does not finish.
     /// </summary>
-    private static T? FindByName<T>(DependencyObject root, string name)
+    internal static T? FindByName<T>(DependencyObject root, string name)
         where T : FrameworkElement
     {
         if (root is T match && match.Name == name)

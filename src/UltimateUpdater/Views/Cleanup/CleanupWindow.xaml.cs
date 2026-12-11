@@ -6,10 +6,12 @@ namespace UltimateUpdater.Views.Cleanup;
 public partial class CleanupWindow
 {
     private readonly CleanupViewModel _viewModel;
-    private Storyboard? _sweep;
 
-    /// <summary>The closing pulse and count-up. Its own storyboard because it is a one-shot that begins where the sweep ends. Held and let go with the run like the sweep, and taken off when the dialog closes.</summary>
+    /// <summary>The closing count-up of the freed figure. A one-shot that begins where the run ends. Held and let go with the run, and taken off when the dialog closes.</summary>
     private Storyboard? _finish;
+
+    /// <summary>Whether the run was going the last time the phase changed, so the end of one can be told from any other phase change.</summary>
+    private bool _wasCleaning;
 
     /// <summary>Set the moment this window closes; checked after the one <c>await</c> in the <c>Loaded</c> handler, so a window closed while its catalogue loaded never starts (or re-triggers elevation for) a scan nobody can see, nor races a fresh window opened onto the same, reused view model.</summary>
     private bool _closed;
@@ -76,6 +78,7 @@ public partial class CleanupWindow
         WindowBackdropType = ThemeService.ActiveBackdrop;
         DataContext = viewModel;
         _viewModel = viewModel;
+        _wasCleaning = viewModel.IsCleaning;
         WireCustomTasks();
         DialogSizing.FitToWorkArea(this);
 
@@ -134,7 +137,7 @@ public partial class CleanupWindow
         Closed += (_, _) =>
         {
             _closed = true;
-            StopSweep();
+            CleaningBroom.Halt();
             StopFinish();
             viewModel.WindowClosed();
         };
@@ -172,11 +175,13 @@ public partial class CleanupWindow
 
         // The ring starts where the work already is: DisplayPercent begins at 0 and only glides on a change, so a window opened onto a run in progress would show a bare track.
         DisplayPercent = _viewModel.RingPercent;
+        _wasCleaning = _viewModel.IsCleaning;
 
         // The scan starts once the catalogue is ready, so figures fill in while the user reads, but not when the window was re-opened onto work already going: re-measuring would fight the deletion for the same files.
         if (_viewModel.IsCleaning)
-            StartSweep();
-        else if (_viewModel.IsPrescanRunning)
+            return;
+
+        if (_viewModel.IsPrescanRunning)
             _ = FinishAfterPrescanAsync();
         else if (!_viewModel.IsScanning)
             _ = _viewModel.StartOpenScanAsync();
@@ -211,14 +216,14 @@ public partial class CleanupWindow
     {
         var visible = IsVisible && WindowState != WindowState.Minimized;
         _viewModel.IsWindowVisible = visible;
-        ApplySweepVisibility(visible);
+        ApplyFinishVisibility(visible);
     }
 
-    /// <summary>True while the sweep and finish storyboards are paused because the window is minimised or hidden, apart from the run's own pause (<see cref="CleanupViewModel.IsPaused"/>), so restoring never resumes an animation the user paused on purpose.</summary>
+    /// <summary>True while the count-up is paused because the window is minimised or hidden, apart from the run's own pause (<see cref="CleanupViewModel.IsPaused"/>), so restoring never resumes an animation the user paused on purpose. The broom pauses itself (<see cref="MotionIcon"/>).</summary>
     private bool _pausedForVisibility;
 
-    /// <summary>The sweep is ambient motion nobody sees while the dialog is minimised or hidden; running it at 30 fps then costs battery and CPU for nothing. Pausing never fights the run's own pause, and restoring never resumes a run the user paused (see the IsPaused branch of <see cref="OnViewModelPropertyChanged"/>). Reduce-motion is untouched.</summary>
-    private void ApplySweepVisibility(bool visible)
+    /// <summary>The count-up is ambient motion nobody sees while the dialog is minimised or hidden. Pausing never fights the run's own pause, and restoring never resumes a run the user paused (see the IsPaused branch of <see cref="OnViewModelPropertyChanged"/>).</summary>
+    private void ApplyFinishVisibility(bool visible)
     {
         if (visible)
         {
@@ -230,52 +235,44 @@ public partial class CleanupWindow
             if (_viewModel.IsPaused)
                 return;
 
-            _sweep?.Resume(this);
             _finish?.Resume(this);
         }
         else
         {
-            if ((_sweep is null && _finish is null) || _viewModel.IsPaused || _pausedForVisibility)
+            if (_finish is null || _viewModel.IsPaused || _pausedForVisibility)
                 return;
 
-            _sweep?.Pause(this);
-            _finish?.Pause(this);
+            _finish.Pause(this);
             _pausedForVisibility = true;
         }
     }
 
     private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        // A held run holds its animation too: a light that keeps travelling while nothing is deleted says the opposite of the dialog.
+        // A held run holds its animation too: a count-up that keeps going while nothing is deleted says the opposite of the dialog. The broom holds itself through its IsHeld binding.
         if (e.PropertyName == nameof(CleanupViewModel.IsPaused))
         {
             if (_viewModel.IsPaused)
             {
-                _sweep?.Pause(this);
                 _finish?.Pause(this);
             }
             else if (!_pausedForVisibility)
             {
-                // Still minimised or hidden: ApplySweepVisibility resumes this pair once the window is visible, and must find the run's pause already lifted.
-                _sweep?.Resume(this);
+                // Still minimised or hidden: ApplyFinishVisibility resumes it once the window is visible, and must find the run's pause already lifted.
                 _finish?.Resume(this);
             }
 
             return;
         }
 
-        // The pace of the work, on the running clock, never a rebuilt storyboard, which would restart the stroke on every rate change.
-        if (e.PropertyName == nameof(CleanupViewModel.Activity))
-        {
-            ApplySweepSpeed();
-            return;
-        }
-
-        // The run's own end, which is not the dialog closing: a window re-opened onto a run in progress never went through the handler that started the sweep, so this stops it and plays the closing flourish.
+        // The run's own end, which is not the dialog closing: the broom settles through its IsAnimating binding, and the freed figure counts up to its result.
         if (e.PropertyName == nameof(CleanupViewModel.Phase))
         {
-            if (!_viewModel.IsCleaning)
-                StopSweep();
+            var ended = _wasCleaning && !_viewModel.IsCleaning;
+            _wasCleaning = _viewModel.IsCleaning;
+
+            if (ended && _viewModel.IsFinished && MotionPreference.AnimationsEnabled)
+                PlayFinish();
 
             return;
         }
@@ -346,7 +343,6 @@ public partial class CleanupWindow
         if (_viewModel.HasSelectedHddDefragTarget)
             Dialogs.Warn(loc["DefragWarningTitle"], loc["DefragWarningBody"]);
 
-        StartSweep();
         try
         {
             // Not awaited through the window's lifetime: the run belongs to the view model, which outlives this window so cleaning can carry on.
@@ -358,74 +354,6 @@ public partial class CleanupWindow
             _viewModel.Logging.Error("Cleanup run failed", ex);
             Dialogs.Error(loc["CleanupFailedHeadline"], details: ex.Message);
         }
-        finally
-        {
-            StopSweep();
-        }
-    }
-
-    /// <summary>One full pass of the light, out and back. Everything in the animation repeats on this period, since a part with its own period drifts out of phase over a long cleanup. Never below 2.4 s: calm ambient motion.</summary>
-    private const int AmbientPeriodMs = 2600;
-
-    /// <summary>The calm cleaning animation: a light glides across the surface and back while the surface breathes slightly. Opacity, a Brush's RelativeTransform and RenderTransforms only (no layout pass, no ring rotation), capped at 30 fps. One storyboard, so pausing, stopping and removing cover every part.</summary>
-    private void StartSweep()
-    {
-        // ClientAreaAnimation is the system "animations on" setting, the gate the main window's toolbar sweep uses; it also covers the closing flourish, which plays only for a sweep that ran.
-        if (_sweep is not null || !MotionPreference.AnimationsEnabled)
-            return;
-
-        var sweep = new Storyboard();
-        Timeline.SetDesiredFrameRate(sweep, 30);
-
-        // Half the period each way, auto-reversed. Addressed through SurfaceLight (the element that owns the mask), never at LightSlide itself: a Storyboard target set to a Freezable is accepted and then never applied.
-        sweep.Children.Add(Motion(SurfaceLight, "OpacityMask.RelativeTransform.X", -0.75, 0.75, AmbientPeriodMs / 2));
-
-        // A slight breathe, well under the 1.06 ceiling, so the surface reads as alive without reading as motion. Addressed through CenterScene, which owns the transform.
-        sweep.Children.Add(Motion(CenterScene, "RenderTransform.ScaleX", 1.0, 1.05, AmbientPeriodMs / 2));
-        sweep.Children.Add(Motion(CenterScene, "RenderTransform.ScaleY", 1.0, 1.05, AmbientPeriodMs / 2));
-
-        _sweep = sweep;
-        _sweep.Begin(this, isControllable: true);
-        ApplySweepSpeed();
-
-        // Started while minimised, hidden or held: the storyboard begins running like any other, so the pause is applied at once.
-        if (_pausedForVisibility || _viewModel.IsPaused)
-            _sweep.Pause(this);
-    }
-
-    /// <summary>The motion runs at the pace of the work: a run deleting file after file looks busy, a quiet repair step slows down. A speed ratio on the running clock, since rebuilding the storyboard would jerk the light back to the start.</summary>
-    private void ApplySweepSpeed() =>
-        _sweep?.SetSpeedRatio(this, 0.75 + 0.75 * Math.Clamp(_viewModel.Activity, 0, 1));
-
-    /// <summary>Every animation addresses its transform through the element that owns it: a Storyboard target set to a Freezable is accepted and then never applied, leaving a part silently standing still.</summary>
-    private static DoubleAnimation Motion(
-        System.Windows.DependencyObject target, string path, double from, double to, int durationMs)
-    {
-        var animation = new DoubleAnimation
-        {
-            From = from,
-            To = to,
-            Duration = TimeSpan.FromMilliseconds(durationMs),
-            AutoReverse = true,
-            RepeatBehavior = RepeatBehavior.Forever,
-            EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut },
-        };
-        Storyboard.SetTarget(animation, target);
-        Storyboard.SetTargetProperty(animation, new PropertyPath(path));
-        return animation;
-    }
-
-    private void StopSweep()
-    {
-        // Stop and remove: a stopped storyboard leaves its animated values in place, so the light would freeze mid-pass. Every moving part is a child of this storyboard, including the surface breathe.
-        var wasSweeping = _sweep is not null;
-        _sweep?.Stop(this);
-        _sweep?.Remove(this);
-        _sweep = null;
-
-        // The closing flourish belongs to a run that ended here and must outlive this call: the awaiting handler calls this again right after the phase change did. It is taken off when the dialog closes, and by itself when over.
-        if (wasSweeping && _viewModel.IsFinished)
-            PlayFinish();
     }
 
     private void StopFinish()
@@ -462,7 +390,7 @@ public partial class CleanupWindow
         _finish = finish;
         _finish.Begin(this, isControllable: true);
 
-        // As at the end of StartSweep: a run finishing while the window is minimised or hidden must not start its flourish unseen.
+        // A run finishing while the window is minimised or hidden must not start its flourish unseen.
         if (_pausedForVisibility)
             _finish.Pause(this);
     }
