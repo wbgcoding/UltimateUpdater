@@ -1,0 +1,36 @@
+<controls:MotionIcon x:Class="UltimateUpdater.Views.Controls.AnimatedTrashIcon"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls"
+                     AutomationProperties.AutomationId="AnimatedTrashIcon">
+    <!-- The trash can of the Fluent System Icons set (the glyph WPF-UI's Delete24 draws), split in two parts
+         by tools/make-motion-icons.py: the body, which never moves, and the lid (the top bar with its
+         knob), which lifts and tilts about its left end. Both are filled with the control's inherited
+         Foreground, so the icon takes the colour of the text around it in every state (hover, pressed,
+         disabled, high contrast). Everything lives in the 24 unit box of the generated geometry, scaled to
+         IconSize. -->
+    <controls:MotionIcon.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/UltimateUpdater;component/Views/Controls/MotionIconGeometries.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </controls:MotionIcon.Resources>
+
+    <Viewbox Stretch="Uniform">
+        <Canvas Width="24" Height="24">
+            <Path x:Name="TrashBody" Data="{StaticResource TrashBodyGeometry}"
+                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type controls:MotionIcon}}}"/>
+            <!-- The lid's transform: [0] tilts about its left end, [1] lifts it. Both are driven by the storyboard in code. -->
+            <Path x:Name="TrashLid" Data="{StaticResource TrashLidGeometry}"
+                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type controls:MotionIcon}}}">
+                <Path.RenderTransform>
+                    <TransformGroup>
+                        <RotateTransform x:Name="LidTilt"/>
+                        <TranslateTransform x:Name="LidLift"/>
+                    </TransformGroup>
+                </Path.RenderTransform>
+            </Path>
+        </Canvas>
+    </Viewbox>
+</controls:MotionIcon>

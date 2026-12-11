@@ -41,7 +41,8 @@ public partial class WindowLayoutTests
 
             // The harness renders the content detached from the window, so the window never has a width of its own: the labels are set the way the window would for this width.
             var (showUninstaller, showStartup) = MainWindow.ToolbarLabelsShownAt(windowWidth);
-            uninstaller.Content = showUninstaller ? viewModel.ToolbarUninstallerText : null;
+            window.Toolbar.ToolbarUninstallerLabel.Text = showUninstaller ? viewModel.ToolbarUninstallerText : string.Empty;
+            window.Toolbar.ToolbarUninstallerLabel.Visibility = showUninstaller ? Visibility.Visible : Visibility.Collapsed;
             startup.Content = showStartup ? viewModel.Loc["StartupTitle"] : null;
             result = WpfHarness.RenderWindow(window, $"main-startup-button-{language}-{windowWidth}", windowWidth, 700);
 
@@ -51,7 +52,7 @@ public partial class WindowLayoutTests
                 (startup.TranslatePoint(default, content).Y + startup.ActualHeight / 2)
                 - (uninstaller.TranslatePoint(default, content).Y + uninstaller.ActualHeight / 2));
             startupLabel = startup.Content;
-            uninstallerLabel = uninstaller.Content;
+            uninstallerLabel = window.Toolbar.ToolbarUninstallerLabel.Text;
             tooltip = startup.ToolTip?.ToString();
             Assert.True(startup.ActualWidth > 0, "the Startup button is not shown");
 

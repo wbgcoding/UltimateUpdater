@@ -146,7 +146,16 @@
                 <ui:Button x:Name="ToolbarUninstallerButton" Command="{Binding ShowUninstallerCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"
                            ToolTip="{Binding Loc[UninstallerTitle], Converter={StaticResource ShortcutTooltip}, ConverterParameter=UninstallerTitle}"
                            AutomationProperties.Name="{Binding Loc[UninstallerTitle]}">
-                    <ui:Button.Icon><ui:SymbolIcon x:Name="ToolbarUninstallerIcon" Symbol="Delete24" FontSize="20"/></ui:Button.Icon>
+                    <!-- While an uninstall runs the can's lid opens and closes (AnimatedTrashIcon, 20 px; DESIGN.md "Bewegte Symbole"),
+                         so a closed dialog still signals the run. Plain Content like the cleanup button, because the Icon
+                         slot only takes an IconElement; the label is set from MainWindow.UpdateToolbarLabels. -->
+                    <ui:Button.Content>
+                      <StackPanel Orientation="Horizontal">
+                        <controls:AnimatedTrashIcon x:Name="ToolbarUninstallerIcon" IconSize="20" VerticalAlignment="Center"
+                                                    IsAnimating="{Binding IsUninstallRunning, Mode=OneWay}"/>
+                        <TextBlock x:Name="ToolbarUninstallerLabel" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                      </StackPanel>
+                    </ui:Button.Content>
                 </ui:Button>
                 <!-- The label is set from MainWindow.UpdateToolbarLabels: shown only in a window wide enough for the filter chips to stay on the search row. -->
                 <ui:Button x:Name="ToolbarStartupButton" Command="{Binding ShowStartupManagerCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"

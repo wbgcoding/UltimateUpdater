@@ -269,7 +269,6 @@ public partial class MainWindow : FluentWindow
         if (e.PropertyName is nameof(MainViewModel.IsUninstallRunning) or nameof(MainViewModel.ToolbarUninstallerText) or "")
         {
             UpdateToolbarLabels();
-            UpdateUninstallerIconPulse();
         }
     }
 
@@ -290,8 +289,9 @@ public partial class MainWindow : FluentWindow
 
         var (showUninstaller, showStartup) = ToolbarLabelsShownAt(ActualWidth);
         var uninstaller = showUninstaller ? _viewModel.ToolbarUninstallerText : null;
-        if (!Equals(Toolbar.ToolbarUninstallerButton.Content, uninstaller))
-            Toolbar.ToolbarUninstallerButton.Content = uninstaller;
+        if (!Equals(Toolbar.ToolbarUninstallerLabel.Text, uninstaller ?? string.Empty))
+            Toolbar.ToolbarUninstallerLabel.Text = uninstaller ?? string.Empty;
+        Toolbar.ToolbarUninstallerLabel.Visibility = uninstaller is null ? Visibility.Collapsed : Visibility.Visible;
 
         var startup = showStartup ? _viewModel.Loc["StartupTitle"] : null;
         if (!Equals(Toolbar.ToolbarStartupButton.Content, startup))
@@ -301,33 +301,6 @@ public partial class MainWindow : FluentWindow
     /// <summary>Which toolbar buttons show their text in a window of this width; the others keep icon and tooltip.</summary>
     internal static (bool Uninstaller, bool Startup) ToolbarLabelsShownAt(double windowWidth) =>
         (windowWidth >= UninstallerLabelMinWidth, windowWidth >= StartupLabelMinWidth);
-
-    /// <summary>The uninstaller button's icon breathes while a run goes on, so it is visible with every window closed. Off with the system's animations setting; a plain animation on the icon's own opacity.</summary>
-    private void UpdateUninstallerIconPulse()
-    {
-        var icon = Toolbar.ToolbarUninstallerIcon;
-        if (_viewModel.IsUninstallRunning && MotionPreference.AnimationsEnabled)
-        {
-            if (_uninstallerPulseOn)
-                return;
-
-            _uninstallerPulseOn = true;
-            var pulse = new DoubleAnimation(1, 0.45, TimeSpan.FromSeconds(1.2))
-            {
-                AutoReverse = true,
-                RepeatBehavior = RepeatBehavior.Forever,
-            };
-            Timeline.SetDesiredFrameRate(pulse, 30);
-            icon.BeginAnimation(OpacityProperty, pulse);
-        }
-        else if (_uninstallerPulseOn)
-        {
-            _uninstallerPulseOn = false;
-            icon.BeginAnimation(OpacityProperty, null);
-        }
-    }
-
-    private bool _uninstallerPulseOn;
 
     private bool _chipLabelUpdateQueued;
 
