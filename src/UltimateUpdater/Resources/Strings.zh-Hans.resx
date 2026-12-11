@@ -5162,4 +5162,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>运行后，会删除任务文件夹内变空的文件夹。任务文件夹本身保留。</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>仅手动</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>自动清理始终会跳过此区域。只有在你自己启动清理时才会运行。</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>不属于自动清理</value>
+  </data>
 </root>

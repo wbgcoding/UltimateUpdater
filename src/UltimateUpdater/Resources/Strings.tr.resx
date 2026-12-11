@@ -5162,4 +5162,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>Çalıştırmadan sonra görev klasöründe boş kalan klasörler silinir. Görev klasörünün kendisi kalır.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Yalnızca elle</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Otomatik temizlikler bu alanı her zaman atlar. Yalnızca temizliği kendin başlattığında çalışır.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Otomatik temizliklere dahil değil</value>
+  </data>
 </root>

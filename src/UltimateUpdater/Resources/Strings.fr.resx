@@ -5162,4 +5162,13 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>Après l'exécution, les dossiers restés vides dans le dossier de la tâche sont supprimés. Le dossier de la tâche reste.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Manuel uniquement</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Les nettoyages automatiques ignorent toujours cette zone. Elle ne s'exécute que lorsque tu lances toi-même le nettoyage.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Exclu des nettoyages automatiques</value>
+  </data>
 </root>

@@ -5162,4 +5162,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>Na afloop worden lege mappen in de taakmap verwijderd. De taakmap zelf blijft staan.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Alleen handmatig</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Automatische opruimacties slaan dit onderdeel altijd over. Het wordt alleen uitgevoerd als je de opruiming zelf start.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Geen onderdeel van automatische opruimacties</value>
+  </data>
 </root>

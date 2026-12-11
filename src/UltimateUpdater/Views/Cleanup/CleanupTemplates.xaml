@@ -177,6 +177,14 @@
                         </Border.Style>
                     </Border>
 
+                    <!-- Manual only: automatic cleanups never touch this area (the same rule the unattended runner applies). -->
+                    <ui:SymbolIcon x:Name="NotAutomaticMarker" Symbol="CalendarCancel16" FontSize="14" Margin="8,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   ToolTip="{Binding NotAutomaticTooltip, Mode=OneWay}"
+                                   AutomationProperties.Name="{Binding NotAutomaticTooltip, Mode=OneWay}"
+                                   Visibility="{Binding NotAutomatic, Converter={StaticResource BoolToVisibility}}"/>
+
                     <!-- needs admin: some of it may be skipped without elevation -->
                     <Border Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
                             Background="{DynamicResource ControlFillColorSecondaryBrush}"
@@ -359,6 +367,12 @@
                                FontSize="11" TextWrapping="Wrap"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </Grid>
+
+                <!-- A manual-only row that is ticked: the tick counts for a cleanup you start yourself. -->
+                <TextBlock x:Name="NotAutomaticDetailLine" Margin="0,4,12,0" Text="{Binding NotAutomaticDetail, Mode=OneWay}"
+                           FontSize="11" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                           Visibility="{Binding ShowsNotAutomaticDetail, Converter={StaticResource BoolToVisibility}}"/>
 
                 <!-- A long step is ticked while the PC runs on its battery alone. -->
                 <TextBlock x:Name="BatteryHintLine" Margin="0,4,12,0" Text="{Binding BatteryHintText, Mode=OneWay}"

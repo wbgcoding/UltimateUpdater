@@ -667,6 +667,15 @@
                         <TextBlock x:Name="CleanupLegendRiskyWord" Text="{Binding Loc[CleanupRiskRisky]}" FontSize="12" Margin="6,0,0,0"
                                    VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     </StackPanel>
+                    <StackPanel x:Name="CleanupLegendManual" Orientation="Horizontal" VerticalAlignment="Center"
+                                Background="Transparent" Margin="14,0,0,0"
+                                ToolTip="{Binding Loc[CleanupNotAutomaticTooltip]}"
+                                AutomationProperties.Name="{Binding Loc[CleanupNotAutomaticTooltip]}">
+                        <ui:SymbolIcon x:Name="CleanupLegendManualIcon" Symbol="CalendarCancel16" FontSize="14" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="CleanupLegendManualWord" Text="{Binding Loc[CleanupNotAutomaticLegend]}" FontSize="12" Margin="6,0,0,0"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
                 </StackPanel>
 
                 <ui:ToggleSwitch x:Name="CleanupShowAllToggle" Margin="20,0,0,8" VerticalAlignment="Center"

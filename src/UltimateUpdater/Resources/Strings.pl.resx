@@ -5162,4 +5162,13 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>Po uruchomieniu puste foldery w folderze zadania są usuwane. Sam folder zadania pozostaje.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Tylko ręcznie</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Automatyczne czyszczenia zawsze pomijają ten obszar. Jest on uruchamiany tylko wtedy, gdy sam rozpoczniesz czyszczenie.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Nie wchodzi w skład automatycznych czyszczeń</value>
+  </data>
 </root>

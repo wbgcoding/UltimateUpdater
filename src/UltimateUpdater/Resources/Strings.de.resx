@@ -5162,4 +5162,13 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>Nach dem Lauf werden leer gebliebene Ordner im Aufgabenordner entfernt. Der Aufgabenordner selbst bleibt.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Nur von Hand</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Automatische Bereinigungen lassen diesen Bereich immer aus. Er läuft nur, wenn du die Bereinigung selbst startest.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Nicht Teil automatischer Bereinigungen</value>
+  </data>
 </root>

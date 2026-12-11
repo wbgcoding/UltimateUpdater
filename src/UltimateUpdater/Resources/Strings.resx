@@ -5162,4 +5162,13 @@ Continue with admin rights?</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>After the run, folders left empty inside the task folder are removed. The task folder itself stays.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Manual only</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Automatic cleanups always skip this area. It runs only when you start the cleanup yourself.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Not part of automatic cleanups</value>
+  </data>
 </root>

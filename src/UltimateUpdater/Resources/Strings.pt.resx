@@ -5162,4 +5162,13 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>Após a execução, as pastas que ficaram vazias dentro da pasta da tarefa são removidas. A pasta da tarefa mantém-se.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Só manual</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>As limpezas automáticas ignoram sempre esta área. Só é executada quando tu inicias a limpeza.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Não faz parte das limpezas automáticas</value>
+  </data>
 </root>

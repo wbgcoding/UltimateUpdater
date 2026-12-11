@@ -5162,4 +5162,13 @@ Continuare con privilegi di amministratore?</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>Dopo l'esecuzione le cartelle rimaste vuote nella cartella dell'attività vengono rimosse. La cartella dell'attività resta.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Solo manuale</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Le pulizie automatiche saltano sempre quest'area. Viene eseguita solo quando avvii tu la pulizia.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Non incluso nelle pulizie automatiche</value>
+  </data>
 </root>

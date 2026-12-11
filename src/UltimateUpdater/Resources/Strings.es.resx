@@ -5162,4 +5162,13 @@ Esto no se puede deshacer.</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>Tras la ejecución se quitan las carpetas que quedaron vacías dentro de la carpeta de la tarea. La carpeta de la tarea se conserva.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Solo manual</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Las limpiezas automáticas siempre omiten esta área. Solo se ejecuta cuando inicias la limpieza tú mismo.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>No forma parte de las limpiezas automáticas</value>
+  </data>
 </root>

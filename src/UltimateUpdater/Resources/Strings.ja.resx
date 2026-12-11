@@ -5162,4 +5162,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>実行後、タスクのフォルダー内で空になったフォルダーを削除します。タスクのフォルダー自体は残ります。</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>手動のみ</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>自動クリーンアップはこの項目を常にスキップします。自分でクリーンアップを開始したときだけ実行されます。</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>自動クリーンアップの対象外</value>
+  </data>
 </root>

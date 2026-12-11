@@ -5162,4 +5162,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
     <value>După rulare, folderele rămase goale din folderul sarcinii sunt șterse. Folderul sarcinii rămâne.</value>
   </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Doar manual</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Curățările automate omit întotdeauna această zonă. Rulează doar când pornești tu curățarea.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Nu face parte din curățările automate</value>
+  </data>
 </root>

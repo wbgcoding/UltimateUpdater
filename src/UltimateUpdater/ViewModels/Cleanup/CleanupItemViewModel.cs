@@ -57,6 +57,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         int initialRecycleBinMinAgeDays = 0, Action<int>? onRecycleBinMinAgeDaysChanged = null)
     {
         Target = target;
+        NotAutomatic = IsManualOnly(target);
         isSelected = target.DefaultEnabled;
         showsElevationHint = target.NeedsElevation && target.Kind != CleanupKind.CustomTask;
         _onSelectionChanged = onSelectionChanged;
@@ -71,6 +72,19 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     private void OnEntryPermanentlyExcluded(CleanupEntryViewModel entry) => _onPermanentlyExcludePath?.Invoke(entry.Model.Path);
 
     public CleanupTarget Target { get; private set; }
+
+    /// <summary>True for an area automatic cleanups never touch (the headless rule), computed once: the rule reads only facts that do not change for a row. A custom task is not marked: it runs on its own schedule, so "manual only" would be wrong for it.</summary>
+    public bool NotAutomatic { get; }
+
+    internal static bool IsManualOnly(CleanupTarget target) =>
+        target.Kind != CleanupKind.CustomTask && !CleanupHeadlessRules.AllowsUnattended(target);
+
+    /// <summary>The detail line under a ticked manual-only row: this tick counts for a run you start yourself only.</summary>
+    public bool ShowsNotAutomaticDetail => NotAutomatic && IsSelected;
+
+    public string NotAutomaticTooltip => LocalizationService.Instance["CleanupNotAutomaticTooltip"];
+
+    public string NotAutomaticDetail => LocalizationService.Instance["CleanupNotAutomaticDetail"];
 
     /// <summary>A key lookup for ordinary targets; formatted with the target's own arguments for the per-drive defragmentation rows (drive letter, volume label), so several rows of the same kind stay readable.</summary>
     public string Title => Target.TitleArguments.Count == 0
@@ -348,6 +362,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(Description));
         OnPropertyChanged(nameof(ConsequenceText));
         OnPropertyChanged(nameof(ShowsConsequenceLine));
+        OnPropertyChanged(nameof(NotAutomaticTooltip));
+        OnPropertyChanged(nameof(NotAutomaticDetail));
         OnPropertyChanged(nameof(BatteryHintText));
         OnPropertyChanged(nameof(LastDurationText));
         OnPropertyChanged(nameof(DefragLastRunText));
@@ -415,6 +431,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
         OnPropertyChanged(nameof(ChosenSizeText));
         OnPropertyChanged(nameof(ShowsConsequenceLine));
+        OnPropertyChanged(nameof(ShowsNotAutomaticDetail));
         OnPropertyChanged(nameof(ShowsBatteryHint));
         RaiseSelectedRisk();
         _onSelectionChanged();
