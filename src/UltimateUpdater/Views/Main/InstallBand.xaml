@@ -26,7 +26,7 @@
           <StackPanel>
             <!-- The batch's own automatic second attempt, its own visibly separate section
                  once it actually starts; stays up for the rest of this batch, not just the retry. -->
-            <TextBlock x:Name="SecondAttemptHeader" Text="{Binding Loc[InstallRetryRound]}" FontSize="11" FontWeight="SemiBold"
+            <TextBlock x:Name="SecondAttemptHeader" Text="{Binding Loc[InstallRetryRound]}" FontSize="12" FontWeight="SemiBold"
                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                        Margin="0,0,0,4"
                        Visibility="{Binding IsSecondAttemptActive, Converter={StaticResource BoolToVisibility}}"/>
@@ -40,7 +40,7 @@
                        Visibility="{Binding IsQueuePaused, Converter={StaticResource BoolToVisibility}}"/>
             <!-- "When done": what the PC does once the run ended without a failure. Resets after every run. -->
             <StackPanel x:Name="AfterRunRow" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,4">
-                <TextBlock Text="{Binding Loc[AfterRunLabel]}" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"
+                <TextBlock Text="{Binding Loc[AfterRunLabel]}" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 <ComboBox x:Name="AfterRunCombo" MinWidth="170" FontSize="12" VerticalAlignment="Center"
                           AutomationProperties.Name="{Binding Loc[AfterRunLabel]}"
@@ -102,12 +102,12 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="{Binding CurrentInstallRow.SourceDisplay}" FontSize="11"
+                            <TextBlock Grid.Column="0" Text="{Binding CurrentInstallRow.SourceDisplay}" FontSize="12"
                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
-                            <TextBlock x:Name="InstallStripProgressText" Grid.Column="1" Text="{Binding CurrentInstallRow.RunningProgressText}" FontSize="11"
+                            <TextBlock x:Name="InstallStripProgressText" Grid.Column="1" Text="{Binding CurrentInstallRow.RunningProgressText}" FontSize="12"
                                        Margin="8,0,0,0" Style="{StaticResource TabularNumberText}"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                            <TextBlock Grid.Column="2" Text="{Binding CurrentInstallRow.TransferText}" FontSize="11" Margin="8,0,0,0"
+                            <TextBlock Grid.Column="2" Text="{Binding CurrentInstallRow.TransferText}" FontSize="12" Margin="8,0,0,0"
                                        TextTrimming="CharacterEllipsis"
                                        Visibility="{Binding CurrentInstallRow.HasTransfer, Converter={StaticResource BoolToVisibility}}"
                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
@@ -197,7 +197,7 @@
                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}">
                             <Run Text="→ "/><Run Text="{Binding CurrentInstallRow.AvailableVersion, Mode=OneWay}"/>
                         </TextBlock>
-                        <TextBlock Text="{Binding CurrentInstallRow.PublishDateText}" FontSize="11"
+                        <TextBlock Text="{Binding CurrentInstallRow.PublishDateText}" FontSize="12"
                                    Style="{StaticResource TabularNumberText}"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                    Visibility="{Binding CurrentInstallRow.HasPublishDate, Converter={StaticResource BoolToVisibility}}"/>
@@ -220,15 +220,15 @@
                                 <RowDefinition/>
                             </Grid.RowDefinitions>
                             <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Right"
-                                       Text="{Binding InstallTotalSizeText}" FontSize="11"
+                                       Text="{Binding InstallTotalSizeText}" FontSize="12"
                                        Visibility="{Binding HasInstallTotalSize, Converter={StaticResource BoolToVisibility}}"
                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                             <TextBlock Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right"
-                                       Text="{Binding InstallDownloadedText}" FontSize="11"
+                                       Text="{Binding InstallDownloadedText}" FontSize="12"
                                        Visibility="{Binding HasInstallDownloaded, Converter={StaticResource BoolToVisibility}}"
                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                             <TextBlock Grid.Row="1" Grid.Column="1" Margin="6,0,0,0"
-                                       Text="{Binding InstallSpeedText}" FontSize="11"
+                                       Text="{Binding InstallSpeedText}" FontSize="12"
                                        Visibility="{Binding HasInstallSpeed, Converter={StaticResource BoolToVisibility}}"
                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                         </Grid>
@@ -267,7 +267,7 @@
                                                Margin="0,0,12,0"
                                                ToolTip="{Binding Name}"
                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                                    <TextBlock x:Name="RunningRowProgressText" Grid.Column="1" Text="{Binding RunningProgressText}" FontSize="11"
+                                    <TextBlock x:Name="RunningRowProgressText" Grid.Column="1" Text="{Binding RunningProgressText}" FontSize="12"
                                                VerticalAlignment="Center" TextAlignment="Right" Margin="0,0,10,0"
                                                Style="{StaticResource TabularNumberText}"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
@@ -282,7 +282,7 @@
                                                Command="{Binding StopSingleCommand}"
                                                ToolTip="{Binding StopSingleTooltip}"
                                                AutomationProperties.Name="{Binding StopSingleTooltip}">
-                                        <ui:SymbolIcon Symbol="Stop24" FontSize="11" Filled="True"
+                                        <ui:SymbolIcon Symbol="Stop24" FontSize="12" Filled="True"
                                                                      Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
                                     </ui:Button>
                                 </Grid>
@@ -472,7 +472,7 @@
                                         <Border CornerRadius="4" Background="{Binding TileBackground}"
                                                 Visibility="{Binding UsesTile, Converter={StaticResource BoolToVisibility}}">
                                             <Grid>
-                                                <TextBlock Text="{Binding InitialLetter}" FontSize="11" FontWeight="SemiBold"
+                                                <TextBlock Text="{Binding InitialLetter}" FontSize="12" FontWeight="SemiBold"
                                                            HorizontalAlignment="Center" VerticalAlignment="Center"
                                                            Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                                                            Visibility="{Binding UsesLetterTile, Converter={StaticResource BoolToVisibility}}"/>
@@ -504,19 +504,19 @@
                                                 <ColumnDefinition Width="Auto"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="{Binding SourceDisplay}" FontSize="10"
+                                            <TextBlock Grid.Column="0" Text="{Binding SourceDisplay}" FontSize="12"
                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
-                                            <ui:SymbolIcon Grid.Column="1" Symbol="Shield24" FontSize="10" Margin="5,0,0,0"
+                                            <ui:SymbolIcon Grid.Column="1" Symbol="Shield24" FontSize="12" Margin="5,0,0,0"
                                                            VerticalAlignment="Center"
                                                            ToolTip="{Binding DataContext.Loc[InstallQueueNeedsAdminTooltip],
                                                                      RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                                            Visibility="{Binding NeedsElevation, Converter={StaticResource BoolToVisibility}}"/>
-                                            <TextBlock Grid.Column="2" Text="{Binding PublishDateText}" FontSize="10" Margin="6,0,0,0"
+                                            <TextBlock Grid.Column="2" Text="{Binding PublishDateText}" FontSize="12" Margin="6,0,0,0"
                                                        Style="{StaticResource TabularNumberText}"
                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                                        Visibility="{Binding HasPublishDate, Converter={StaticResource BoolToVisibility}}"/>
-                                            <TextBlock Grid.Column="3" Text="{Binding DownloadSizeText}" FontSize="10" Margin="6,0,0,0"
+                                            <TextBlock Grid.Column="3" Text="{Binding DownloadSizeText}" FontSize="12" Margin="6,0,0,0"
                                                        TextTrimming="CharacterEllipsis"
                                                        Style="{StaticResource TabularNumberText}"
                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
@@ -549,19 +549,19 @@
                                             <ColumnDefinition Width="16"/>
                                             <ColumnDefinition Width="Auto" MinWidth="68" SharedSizeGroup="QueueVersion"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" x:Name="QueueInstalledVersionText" Text="{Binding InstalledVersion}" FontSize="11" MaxWidth="180"
+                                        <TextBlock Grid.Column="0" x:Name="QueueInstalledVersionText" Text="{Binding InstalledVersion}" FontSize="12" MaxWidth="180"
                                                    VerticalAlignment="Center" TextAlignment="Right"
                                                    TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
                                                    Style="{StaticResource TabularNumberText}"
                                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                                    Visibility="{Binding HasInstalledVersion, Converter={StaticResource BoolToVisibility}}"/>
-                                        <TextBlock Grid.Column="1" x:Name="QueueVersionArrow" Text="→" FontSize="11"
+                                        <TextBlock Grid.Column="1" x:Name="QueueVersionArrow" Text="→" FontSize="12"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                                    Visibility="{Binding HasInstalledVersion, Converter={StaticResource BoolToVisibility}}"/>
                                         <!-- Column and alignment come from the Style, not local values: a local
                                              value outranks a Style trigger. -->
-                                        <TextBlock x:Name="QueueAvailableVersionText" Text="{Binding AvailableVersion}" FontSize="11" MaxWidth="180"
+                                        <TextBlock x:Name="QueueAvailableVersionText" Text="{Binding AvailableVersion}" FontSize="12" MaxWidth="180"
                                                    VerticalAlignment="Center"
                                                    TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}">

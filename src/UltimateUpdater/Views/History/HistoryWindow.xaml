@@ -191,7 +191,7 @@
                                 <MouseBinding MouseAction="LeftClick" Command="{Binding SortByCommand}" CommandParameter="when"/>
                             </StackPanel.InputBindings>
                             <TextBlock Style="{StaticResource HistoryColumnHeader}" Text="{Binding Loc[HistoryColumnWhen]}"/>
-                            <TextBlock Text="{Binding WhenSortGlyph}" Width="14" FontSize="11" VerticalAlignment="Center"
+                            <TextBlock Text="{Binding WhenSortGlyph}" Width="14" FontSize="12" VerticalAlignment="Center"
                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
                         </StackPanel>
 
@@ -202,7 +202,7 @@
                                 <MouseBinding MouseAction="LeftClick" Command="{Binding SortByCommand}" CommandParameter="name"/>
                             </StackPanel.InputBindings>
                             <TextBlock Style="{StaticResource HistoryColumnHeader}" Text="{Binding Loc[ColumnName]}"/>
-                            <TextBlock Text="{Binding NameSortGlyph}" Width="14" FontSize="11" VerticalAlignment="Center"
+                            <TextBlock Text="{Binding NameSortGlyph}" Width="14" FontSize="12" VerticalAlignment="Center"
                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
                         </StackPanel>
 
@@ -213,7 +213,7 @@
                                 <MouseBinding MouseAction="LeftClick" Command="{Binding SortByCommand}" CommandParameter="source"/>
                             </StackPanel.InputBindings>
                             <TextBlock Style="{StaticResource HistoryColumnHeader}" Text="{Binding Loc[ColumnSource]}"/>
-                            <TextBlock Text="{Binding SourceSortGlyph}" Width="14" FontSize="11" VerticalAlignment="Center"
+                            <TextBlock Text="{Binding SourceSortGlyph}" Width="14" FontSize="12" VerticalAlignment="Center"
                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
                         </StackPanel>
 
@@ -224,7 +224,7 @@
                                 <MouseBinding MouseAction="LeftClick" Command="{Binding SortByCommand}" CommandParameter="version"/>
                             </StackPanel.InputBindings>
                             <TextBlock Style="{StaticResource HistoryColumnHeader}" Text="{Binding Loc[ColumnVersion]}"/>
-                            <TextBlock Text="{Binding VersionSortGlyph}" Width="14" FontSize="11" VerticalAlignment="Center"
+                            <TextBlock Text="{Binding VersionSortGlyph}" Width="14" FontSize="12" VerticalAlignment="Center"
                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
                         </StackPanel>
 
@@ -235,7 +235,7 @@
                                 <MouseBinding MouseAction="LeftClick" Command="{Binding SortByCommand}" CommandParameter="size"/>
                             </StackPanel.InputBindings>
                             <TextBlock Style="{StaticResource HistoryColumnHeader}" Text="{Binding Loc[HistoryColumnSize]}"/>
-                            <TextBlock Text="{Binding SizeSortGlyph}" Width="14" FontSize="11" VerticalAlignment="Center"
+                            <TextBlock Text="{Binding SizeSortGlyph}" Width="14" FontSize="12" VerticalAlignment="Center"
                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
                         </StackPanel>
 
@@ -246,7 +246,7 @@
                                 <MouseBinding MouseAction="LeftClick" Command="{Binding SortByCommand}" CommandParameter="result"/>
                             </StackPanel.InputBindings>
                             <TextBlock Style="{StaticResource HistoryColumnHeader}" Text="{Binding Loc[HistoryColumnResult]}"/>
-                            <TextBlock Text="{Binding ResultSortGlyph}" Width="14" FontSize="11" VerticalAlignment="Center"
+                            <TextBlock Text="{Binding ResultSortGlyph}" Width="14" FontSize="12" VerticalAlignment="Center"
                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
                         </StackPanel>
                     </Grid>

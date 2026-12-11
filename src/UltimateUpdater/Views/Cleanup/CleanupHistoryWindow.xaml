@@ -164,10 +164,10 @@
                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
 
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding SummaryText}" FontSize="11"
+                                        <TextBlock Text="{Binding SummaryText}" FontSize="12"
                                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                         <!-- A stopped run freed what it freed and no more. -->
-                                        <TextBlock Text="{Binding StoppedText}" FontSize="11"
+                                        <TextBlock Text="{Binding StoppedText}" FontSize="12"
                                                    Visibility="{Binding WasStopped, Converter={StaticResource BoolToVisibility}}"
                                                    Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
                                     </StackPanel>
@@ -230,12 +230,12 @@
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
                                             <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,8,0">
-                                                <TextBlock Text="{Binding SkippedText}" FontSize="11"
+                                                <TextBlock Text="{Binding SkippedText}" FontSize="12"
                                                            Margin="0,0,10,0" VerticalAlignment="Center"
                                                            Visibility="{Binding HasSkipped, Converter={StaticResource BoolToVisibility}}"
                                                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                 <!-- An area that was not done says why, muted, instead of a "0,0 B" freed figure. -->
-                                                <TextBlock Text="{Binding NoteText}" FontSize="11"
+                                                <TextBlock Text="{Binding NoteText}" FontSize="12"
                                                            Margin="0,0,10,0" VerticalAlignment="Center"
                                                            Visibility="{Binding IsNotDone, Converter={StaticResource BoolToVisibility}}"
                                                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
@@ -248,7 +248,7 @@
 
                                         <!-- The largest folders the run removed here: path and size, sizes right aligned in one
                                              column so the figures line up. -->
-                                        <Expander x:Name="HistoryFoldersExpander" Margin="14,0,0,2" Padding="0" FontSize="11"
+                                        <Expander x:Name="HistoryFoldersExpander" Margin="14,0,0,2" Padding="0" FontSize="12"
                                                   Header="{Binding FoldersHeader}"
                                                   Visibility="{Binding HasFolders, Converter={StaticResource BoolToVisibility}}">
                                             <ItemsControl ItemsSource="{Binding Folders}" Grid.IsSharedSizeScope="True" Margin="0,2,0,0">
@@ -259,10 +259,10 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto" SharedSizeGroup="HistoryFolderSize"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Grid.Column="0" Text="{Binding Path}" FontSize="11"
+                                                            <TextBlock Grid.Column="0" Text="{Binding Path}" FontSize="12"
                                                                        TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"
                                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
-                                                            <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="11"
+                                                            <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="12"
                                                                        Margin="12,0,8,0" TextAlignment="Right"
                                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                                         </Grid>
@@ -284,11 +284,11 @@
                                                        ToolTip="{Binding RestoreTooltip}"
                                                        AutomationProperties.Name="{Binding RestoreText}"
                                                        Visibility="{Binding ShowsRestore, Converter={StaticResource BoolToVisibility}}"/>
-                                            <TextBlock Grid.Column="1" Text="{Binding BackupMissingText}" FontSize="11"
+                                            <TextBlock Grid.Column="1" Text="{Binding BackupMissingText}" FontSize="12"
                                                        VerticalAlignment="Center" TextWrapping="Wrap"
                                                        Visibility="{Binding BackupMissing, Converter={StaticResource BoolToVisibility}}"
                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
-                                            <TextBlock Grid.Column="1" Text="{Binding RestoreResult}" FontSize="11" Margin="10,0,0,0"
+                                            <TextBlock Grid.Column="1" Text="{Binding RestoreResult}" FontSize="12" Margin="10,0,0,0"
                                                        VerticalAlignment="Center" TextWrapping="Wrap"
                                                        Visibility="{Binding HasRestoreResult, Converter={StaticResource BoolToVisibility}}"
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>

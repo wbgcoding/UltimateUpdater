@@ -160,7 +160,7 @@
                                 <Border Grid.Column="2" Margin="8,0,0,0" Padding="6,0,6,1" CornerRadius="4" VerticalAlignment="Center" HorizontalAlignment="Left"
                                         Background="{DynamicResource ControlAltFillColorQuarternaryBrush}"
                                         Visibility="{Binding IsKeptOff, Converter={StaticResource BoolToVisibility}}">
-                                    <TextBlock Text="{Binding KeptOffText}" FontSize="11" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                    <TextBlock Text="{Binding KeptOffText}" FontSize="12" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                 </Border>
                             </Grid>
                             <TextBlock Text="{Binding CommandText}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"

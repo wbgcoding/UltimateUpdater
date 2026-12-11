@@ -43,7 +43,7 @@
                                                Foreground="{TemplateBinding Foreground}"/>
                                     <Border x:Name="Badge" Margin="8,0,0,0" Padding="7,1,7,2" CornerRadius="9" MinWidth="22" VerticalAlignment="Center"
                                             Background="{DynamicResource ControlAltFillColorQuarternaryBrush}">
-                                        <TextBlock Text="{Binding CountText}" FontSize="11" HorizontalAlignment="Center"
+                                        <TextBlock Text="{Binding CountText}" FontSize="12" HorizontalAlignment="Center"
                                                    Style="{StaticResource TabularNumberText}" Foreground="{TemplateBinding Foreground}"/>
                                     </Border>
                                 </StackPanel>
@@ -226,7 +226,7 @@
                                             Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
                                             ToolTip="{Binding MethodText}" AutomationProperties.Name="{Binding MethodText}"
                                             Visibility="{Binding ShowsMethodTag, Converter={StaticResource BoolToVisibility}}">
-                                        <TextBlock Text="{Binding MethodText}" FontSize="11" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                        <TextBlock Text="{Binding MethodText}" FontSize="12" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                     </Border>
                                 </Grid>
                                 <TextBlock Text="{Binding DetailText}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,1,0,0"
@@ -350,7 +350,7 @@
                     <Border Margin="6,0,0,0" Padding="5,0" CornerRadius="7" MinWidth="18" VerticalAlignment="Center"
                             Background="{DynamicResource AccentFillColorDefaultBrush}"
                             Visibility="{Binding HasActiveFilters, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{Binding FilterActiveCount}" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock Text="{Binding FilterActiveCount}" FontSize="12" FontWeight="SemiBold"
                                    HorizontalAlignment="Center"
                                    Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
                     </Border>
