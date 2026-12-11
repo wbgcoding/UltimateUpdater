@@ -202,7 +202,7 @@ internal static partial class ReviewCatalog
                 Residue(viewModel, 0, UninstallResidueKind.Service, "Example Update Service", @"C:\Program Files\Example\updater\example-update-service-with-a-long-name.exe", true);
                 Residue(viewModel, 0, UninstallResidueKind.Task, "Example Update Task", @"C:\Program Files\Example\updater.exe", false);
                 Residue(viewModel, 0, UninstallResidueKind.Autostart, "Example", @"C:\Program Files\Example\example.exe", true);
-                Residue(viewModel, 1, UninstallResidueKind.Autostart, "Discord", @"C:\Users\Example\AppData\Local\Discord\Update.exe", true);
+                Residue(viewModel, 1, UninstallResidueKind.Autostart, "Discord", @"C:\Users\someone\AppData\Local\Discord\Update.exe", true);
                 viewModel.UpdateLeftoverState();
             });
             return Task.FromResult(new ReviewScene { Window = window });
