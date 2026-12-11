@@ -11,10 +11,6 @@
         <cleanup:CleanupCandidateTemplates/>
     </ResourceDictionary.MergedDictionaries>
 
-    <!-- The centre drive's parts (body, screws, platter, hub, arm, pivot) live in
-         CleaningDiskGeometries.xaml, each its own geometry in its own colour rather than a cutout
-         to whatever sits behind the body; the main toolbar's cleanup button draws the same shapes. -->
-
     <!-- Read-only, DISM's own component store analysis, shown inside the component cleanup card (the
          analysis state lives on the window's view model, hence this template is bound to it). It runs
          on its own whenever administrator rights exist; the row's size cell shows the measuring dots

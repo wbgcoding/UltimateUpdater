@@ -13,10 +13,6 @@
     <ui:FluentWindow.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- The cleaning-disk body/platter/hub/arm geometry, shared with the main toolbar's
-                     cleanup button; this window's own sparkle geometry stays below, since the
-                     toolbar button never shows it. -->
-                <ResourceDictionary Source="CleaningDiskGeometries.xaml"/>
                 <!-- The card, expander and toggle styles, converters and item templates: Cleanup/CleanupTemplates.xaml. -->
                 <cleanup:CleanupTemplates/>
             </ResourceDictionary.MergedDictionaries>

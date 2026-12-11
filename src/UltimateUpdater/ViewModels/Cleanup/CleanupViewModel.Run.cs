@@ -277,9 +277,6 @@ public partial class CleanupViewModel
         _liveFreedShown = 0;
         FreedBytes = 0;
 
-        Activity = NeutralActivity;
-        _lastProgressTick = 0;
-
         SkippedFiles = 0;
         SkippedBytes = 0;
         ProtectedFiles = 0;

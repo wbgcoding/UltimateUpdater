@@ -128,7 +128,6 @@ public partial class CleanupViewModel : ObservableObject
         {
             FlushEntryProgress();
             RefreshElapsed();
-            DecayStalledActivity(System.Diagnostics.Stopwatch.GetTimestamp());
         };
 
         // Subscribed before the catalogue exists: a helper starting or stopping while LoadCatalogAsync runs must still be reflected once Items is populated.

@@ -158,8 +158,6 @@ public partial class CleanupViewModel
         if (_runItems is not { Count: > 0 } items)
             return;
 
-        TrackActivity();
-
         CleanPercent = Math.Min(100, items.Sum(i => i.IsDone ? 100 : i.Percent) / items.Count);
 
         var running = items.Where(i => i.IsCleaning).ToList();
@@ -174,65 +172,6 @@ public partial class CleanupViewModel
         CurrentDetailText = primary?.DetailText ?? string.Empty;
 
         RefreshAreaProgress();
-    }
-
-    /// <summary>How lively the run is right now, 0 to 1, from how closely progress ticks follow each other. The dialog turns it into the speed of its sweep animation.</summary>
-    [ObservableProperty]
-    private double activity = NeutralActivity;
-
-    /// <summary>Where a run starts: no ticks have been compared yet, so neither fast nor stalled.</summary>
-    private const double NeutralActivity = 0.5;
-
-    private long _lastProgressTick;
-
-    /// <summary>Folds the gap since the previous progress tick into <see cref="Activity"/>; only published once it moved far enough to be worth a frame.</summary>
-    private void TrackActivity()
-    {
-        var now = System.Diagnostics.Stopwatch.GetTimestamp();
-        var previous = _lastProgressTick;
-        _lastProgressTick = now;
-
-        if (previous == 0)
-            return;
-
-        var next = SmoothActivity(Activity, (now - previous) / (double)System.Diagnostics.Stopwatch.Frequency);
-        if (Math.Abs(next - Activity) > 0.02)
-            Activity = next;
-    }
-
-    /// <summary>The silence after which the run's timer starts pulling <see cref="Activity"/> down.</summary>
-    private const double StalledGapSeconds = 1.0;
-
-    /// <summary>Called by the run's timer: <see cref="TrackActivity"/> only runs when a report arrives, so a quiet step (a long DISM or sfc pass) would otherwise keep the last fast reading. The gap is measured from the last report.</summary>
-    internal void DecayStalledActivity(long nowTimestamp)
-    {
-        if (Phase != CleanupPhase.Cleaning || _lastProgressTick == 0)
-            return;
-
-        var gap = (nowTimestamp - _lastProgressTick) / (double)System.Diagnostics.Stopwatch.Frequency;
-        if (gap < StalledGapSeconds)
-            return;
-
-        var next = SmoothActivity(Activity, gap);
-        if (Math.Abs(next - Activity) > 0.02)
-            Activity = next;
-    }
-
-    /// <summary>Exponential smoothing with the gap as the weight: a long silence weighs almost nothing against the low reading it produces, so a stalled step decays on its own. Pure and unit-tested.</summary>
-    public static double SmoothActivity(double previous, double gapSeconds)
-    {
-        // Ticks this close together are as fast as the picture needs to get.
-        const double FullSpeedGap = 0.25;
-
-        // Roughly how long a silence takes to pull the value most of the way down.
-        const double TimeConstant = 1.0;
-
-        gapSeconds = double.IsFinite(gapSeconds) ? Math.Max(gapSeconds, 0) : 0;
-
-        var instant = FullSpeedGap / Math.Max(gapSeconds, FullSpeedGap);
-        var weight = Math.Exp(-gapSeconds / TimeConstant);
-
-        return Math.Clamp(previous * weight + instant * (1 - weight), 0, 1);
     }
 
     /// <summary>The line under the current target's name: the command or file, verbatim.</summary>
