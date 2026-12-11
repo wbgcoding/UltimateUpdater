@@ -4901,4 +4901,70 @@ Esto no se puede deshacer.</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>No se pudieron restaurar {0}.</value>
   </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>¿Qué más ocupa espacio?</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>Muestra los archivos y carpetas más grandes de una unidad para que pueda revisarlos usted mismo.</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>¿Qué más ocupa espacio?</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>Unidad</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>Analizar</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>Archivos</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>Carpetas</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>Ubicación</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>Última modificación</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>Copiar ruta</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>Mover a la papelera de reciclaje</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>Eliminar permanentemente</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>¿Mover “{0}” ({1}) a la papelera de reciclaje?</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>¿Eliminar “{0}” ({1}) permanentemente? No se puede restaurar.</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>Forma parte de Windows, de un programa o de la configuración de su cuenta. Puede verlo, pero no eliminarlo aquí.</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>Windows no lo permite sin derechos de administrador.</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>No se pudieron leer {0} carpetas y no se cuentan.</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>Analizando {0}…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>No se pudo quitar. Puede estar en uso o requerir derechos de administrador.</value>
+  </data>
 </root>

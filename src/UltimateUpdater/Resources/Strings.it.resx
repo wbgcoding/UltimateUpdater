@@ -4901,4 +4901,70 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>Non è stato possibile ripristinarne {0}.</value>
   </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>Cos'altro occupa spazio?</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>Mostra i file e le cartelle più grandi di un'unità, così può controllarli di persona.</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>Cos'altro occupa spazio?</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>Analizza</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>Interrompi</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>Cartelle</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>Posizione</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>Dimensione</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>Ultima modifica</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>Apri cartella</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>Copia percorso</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>Sposta nel Cestino</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>Elimina definitivamente</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>Spostare “{0}” ({1}) nel Cestino?</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>Eliminare “{0}” ({1}) definitivamente? Non può essere ripristinato.</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>Fa parte di Windows, di un programma o delle impostazioni del suo account. Può guardarlo, ma qui non eliminarlo.</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>Windows non lo consente senza i diritti di amministratore.</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>{0} cartelle non sono state lette e non sono conteggiate.</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>Analisi di {0}…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>Impossibile rimuoverlo. Potrebbe essere in uso o richiedere i diritti di amministratore.</value>
+  </data>
 </root>

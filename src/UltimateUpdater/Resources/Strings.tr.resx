@@ -4901,4 +4901,70 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>{0} geri yüklenemedi.</value>
   </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>Başka nelerin boyutu büyük?</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>Bir sürücünün en büyük dosya ve klasörlerini listeler, böylece kendiniz kontrol edebilirsiniz.</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>Başka nelerin boyutu büyük?</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>Sürücü</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>Tara</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>Durdur</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>Dosyalar</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>Klasörler</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>Son değişiklik</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>Klasörü aç</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>Yolu kopyala</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>Geri dönüşüm kutusuna taşı</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>Kalıcı olarak sil</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>“{0}” ({1}) geri dönüşüm kutusuna taşınsın mı?</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>“{0}” ({1}) kalıcı olarak silinsin mi? Geri alınamaz.</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>Windows'un, bir programın veya hesap ayarlarınızın parçası. Bakabilirsiniz, ancak burada silemezsiniz.</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>Windows bunu yönetici hakları olmadan izin vermez.</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>{0} klasör okunamadı ve sayıma dahil edilmedi.</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>{0} taranıyor…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>Kaldırılamadı. Kullanımda olabilir veya yönetici hakları gerektirebilir.</value>
+  </data>
 </root>

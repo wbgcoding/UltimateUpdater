@@ -4901,4 +4901,70 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>Não foi possível restaurar {0}.</value>
   </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>O que mais é grande?</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>Mostra os maiores arquivos e pastas de uma unidade para que você mesmo possa verificá-los.</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>O que mais é grande?</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>Unidade</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>Parar</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>Arquivos</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>Pastas</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>Última modificação</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>Abrir pasta</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>Copiar caminho</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>Mover para a Lixeira</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>Excluir permanentemente</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>Mover “{0}” ({1}) para a Lixeira?</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>Excluir “{0}” ({1}) permanentemente? Não é possível restaurar.</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>Faz parte do Windows, de um programa ou das configurações da sua conta. Você pode ver, mas não excluir aqui.</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>O Windows não permite isso sem direitos de administrador.</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>{0} pastas não puderam ser lidas e não foram contadas.</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>Verificando {0}…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>Não foi possível remover. Pode estar em uso ou exigir direitos de administrador.</value>
+  </data>
 </root>

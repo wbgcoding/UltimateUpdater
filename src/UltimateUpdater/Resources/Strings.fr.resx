@@ -4901,4 +4901,70 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>{0} n'ont pas pu être restaurées.</value>
   </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>Qu'est-ce qui est encore volumineux ?</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>Affiche les fichiers et dossiers les plus volumineux d'un lecteur pour que vous puissiez les vérifier vous-même.</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>Qu'est-ce qui est encore volumineux ?</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>Lecteur</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>Analyser</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>Fichiers</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>Dossiers</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>Emplacement</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>Taille</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>Dernière modification</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>Ouvrir le dossier</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>Copier le chemin</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>Déplacer vers la corbeille</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>Supprimer définitivement</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>Déplacer « {0} » ({1}) vers la corbeille ?</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>Supprimer « {0} » ({1}) définitivement ? Cette action est irréversible.</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>Fait partie de Windows, d'un programme ou des paramètres de votre compte. Vous pouvez le consulter, mais pas le supprimer ici.</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>Windows ne l'autorise pas sans droits d'administrateur.</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>{0} dossiers n'ont pas pu être lus et ne sont pas comptés.</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>Analyse de {0}…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>Suppression impossible. L'élément est peut-être utilisé ou nécessite des droits d'administrateur.</value>
+  </data>
 </root>

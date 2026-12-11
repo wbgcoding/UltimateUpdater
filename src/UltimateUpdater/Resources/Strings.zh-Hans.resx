@@ -4901,4 +4901,70 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>有 {0} 项无法还原。</value>
   </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>还有什么占用空间大？</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>列出驱动器中最大的文件和文件夹，方便你自行检查。</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>还有什么占用空间大？</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>驱动器</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>扫描</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>上次修改</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>复制路径</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>移到回收站</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>永久删除</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>将“{0}”({1})移到回收站？</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>永久删除“{0}”({1})？此操作无法恢复。</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>属于 Windows、某个程序或你的账户设置。可以查看，但不能在此删除。</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>没有管理员权限，Windows 不允许此操作。</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>有 {0} 个文件夹无法读取，未计入。</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>正在扫描 {0}…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>无法删除。它可能正在使用，或需要管理员权限。</value>
+  </data>
 </root>

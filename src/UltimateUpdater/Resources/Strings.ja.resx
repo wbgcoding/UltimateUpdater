@@ -4901,4 +4901,70 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>{0} 件は復元できませんでした。</value>
   </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>ほかに大きいものは？</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>ドライブ内で最も大きいファイルとフォルダーを一覧表示します。ご自身で確認できます。</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>ほかに大きいものは？</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>ドライブ</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>スキャン</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>場所</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>最終更新</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>フォルダーを開く</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>パスをコピー</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>ごみ箱に移動</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>完全に削除</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>「{0}」({1}) をごみ箱に移動しますか？</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>「{0}」({1}) を完全に削除しますか？元に戻すことはできません。</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>Windows、プログラム、またはアカウント設定の一部です。表示はできますが、ここで削除することはできません。</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>管理者権限がないと、Windows ではこの操作を実行できません。</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>{0} 個のフォルダーを読み取れなかったため、集計に含まれていません。</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>{0} をスキャン中…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>削除できませんでした。使用中か、管理者権限が必要な可能性があります。</value>
+  </data>
 </root>
