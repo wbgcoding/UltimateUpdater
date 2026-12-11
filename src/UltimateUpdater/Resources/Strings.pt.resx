@@ -5186,4 +5186,10 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Não faz parte das limpezas automáticas</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Remover este temporizador</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>O limite de temporizadores foi atingido, por isso este não foi guardado. Remova primeiro um temporizador de que já não precisa.</value>
+  </data>
 </root>

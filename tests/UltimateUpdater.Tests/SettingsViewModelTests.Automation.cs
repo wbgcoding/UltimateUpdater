@@ -135,6 +135,41 @@ public partial class SettingsViewModelTests
     }
 
     [Fact]
+    public void A_timer_of_a_deleted_task_can_be_removed()
+    {
+        var (viewModel, settings) = CreateWithSettings();
+        settings.Current.Automation.CustomTaskTimers.Add(new CustomTaskTimer { TaskId = Guid.NewGuid().ToString() });
+
+        viewModel.ReloadFromSettings();
+
+        var timer = Assert.Single(viewModel.CustomTaskTimers);
+        Assert.True(timer.IsMissing);
+        Assert.True(timer.RemoveCommand.CanExecute(null));
+        timer.RemoveCommand.Execute(null);
+        Assert.Empty(settings.Current.Automation.CustomTaskTimers);
+        Assert.True(viewModel.HasNoCustomTasks);
+    }
+
+    [Fact]
+    public void A_timer_past_the_limit_is_not_kept_and_the_page_says_so()
+    {
+        var (viewModel, settings) = CreateWithSettings();
+        for (var i = 0; i <= AutomationSettingsNormalizer.MaxCustomTaskTimers; i++)
+            settings.Current.CustomCleanupTasks.Add(new Services.Cleanup.CustomTasks.CustomCleanupTask { Id = Guid.NewGuid(), Name = "Task " + i });
+        viewModel.ReloadFromSettings();
+        Assert.Equal(AutomationSettingsNormalizer.MaxCustomTaskTimers + 1, viewModel.CustomTaskTimers.Count);
+
+        foreach (var timer in viewModel.CustomTaskTimers.Take(AutomationSettingsNormalizer.MaxCustomTaskTimers))
+            timer.Mode = AutomationMode.Automatic;
+        Assert.False(viewModel.CustomTaskTimerCapReached);
+
+        viewModel.CustomTaskTimers[AutomationSettingsNormalizer.MaxCustomTaskTimers].Mode = AutomationMode.Automatic;
+
+        Assert.True(viewModel.CustomTaskTimerCapReached);
+        Assert.Equal(AutomationSettingsNormalizer.MaxCustomTaskTimers, settings.Current.Automation.CustomTaskTimers.Count);
+    }
+
+    [Fact]
     public void Switching_the_background_switch_on_is_stored()
     {
         var (viewModel, settings) = CreateWithSettings();

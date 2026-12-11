@@ -5186,4 +5186,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Exclu des nettoyages automatiques</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Supprimer ce minuteur</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>La limite de minuteurs est atteinte, celui-ci n'a donc pas été enregistré. Supprimez d'abord un minuteur dont vous n'avez plus besoin.</value>
+  </data>
 </root>

@@ -5186,4 +5186,10 @@ Esto no se puede deshacer.</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>No forma parte de las limpiezas automáticas</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Quitar este temporizador</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Se alcanzó el límite de temporizadores, por lo que este no se guardó. Quita antes un temporizador que ya no necesites.</value>
+  </data>
 </root>

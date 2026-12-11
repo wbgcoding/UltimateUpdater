@@ -5186,4 +5186,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Geen onderdeel van automatische opruimacties</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Deze timer verwijderen</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>De limiet van timers is bereikt, dus deze is niet opgeslagen. Verwijder eerst een timer die je niet meer nodig hebt.</value>
+  </data>
 </root>

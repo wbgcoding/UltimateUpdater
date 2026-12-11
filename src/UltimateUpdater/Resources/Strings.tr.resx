@@ -5186,4 +5186,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Otomatik temizliklere dahil değil</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Bu zamanlayıcıyı kaldır</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Zamanlayıcı sınırına ulaşıldı, bu yüzden bu kaydedilmedi. Önce artık ihtiyacın olmayan bir zamanlayıcıyı kaldır.</value>
+  </data>
 </root>

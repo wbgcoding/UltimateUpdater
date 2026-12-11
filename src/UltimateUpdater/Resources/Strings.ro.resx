@@ -5186,4 +5186,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Nu face parte din curățările automate</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Elimină acest temporizator</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Limita de temporizatoare a fost atinsă, așa că acesta nu a fost salvat. Elimină mai întâi un temporizator de care nu mai ai nevoie.</value>
+  </data>
 </root>

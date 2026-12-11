@@ -5186,4 +5186,10 @@ Continue with admin rights?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Not part of automatic cleanups</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Remove this timer</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>The limit of timers is reached, so this one was not saved. Remove a timer you no longer need first.</value>
+  </data>
 </root>

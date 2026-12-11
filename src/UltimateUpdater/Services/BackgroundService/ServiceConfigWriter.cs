@@ -161,6 +161,7 @@ internal sealed class ServiceConfigWriter(
         return ServiceConfigBuilder.Build(
             automation, settings.Current.StartupManager.Pins.Count > 0,
             profileId => profiles.ResolveSelection(profileId, catalog), adminRows,
-            IgnoredKeys(settings.Current, DateTimeOffset.UtcNow));
+            IgnoredKeys(settings.Current, DateTimeOffset.UtcNow),
+            new Cleanup.CustomTasks.CustomCleanupTaskStore(settings, logging).Exists);
     }
 }

@@ -293,6 +293,22 @@ public class ServiceConfigStoreTests
     }
 
     [Fact]
+    public void A_timer_whose_own_task_is_gone_is_not_in_the_service_config()
+    {
+        var daily = new AutomationSchedule { Kind = ScheduleKind.Daily };
+        var automation = Settings(a =>
+        {
+            a.CustomTaskTimers.Add(new CustomTaskTimer { TaskId = "t1", Schedule = daily });
+            a.CustomTaskTimers.Add(new CustomTaskTimer { TaskId = "t2", Schedule = daily });
+        });
+
+        var config = ServiceConfigBuilder.Build(automation, false, Ticked, AdminRows, customTaskExists: id => id == "t1");
+
+        Assert.Contains("task-t1", config.Jobs.Select(job => job.JobId));
+        Assert.DoesNotContain("task-t2", config.Jobs.Select(job => job.JobId));
+    }
+
+    [Fact]
     public void An_ask_only_setup_grants_the_service_nothing_elevated()
     {
         var automation = Settings(a =>

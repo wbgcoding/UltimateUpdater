@@ -541,7 +541,8 @@ public partial class App : Application
 
         var sync = _taskSync = new AutomationTaskSync(
             new TaskSchedulerClient(logging), () => settings.Current.Automation, () => settings.Current.StartupManager,
-            () => ServiceAvailability.Current(settings.Current.Automation).Route == BackgroundRoute.Service, logging);
+            () => ServiceAvailability.Current(settings.Current.Automation).Route == BackgroundRoute.Service, logging,
+            customTaskExists: new Services.Cleanup.CustomTasks.CustomCleanupTaskStore(settings, logging).Exists);
         settings.SaveRequested += sync.RequestSync;
 
         // The service is set up (after a question) once a plan needs it, and the task sync follows its outcome.

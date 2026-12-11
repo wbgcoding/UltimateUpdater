@@ -5186,4 +5186,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Non incluso nelle pulizie automatiche</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Rimuovi questo timer</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Il limite dei timer è stato raggiunto, quindi questo non è stato salvato. Rimuovi prima un timer che non ti serve più.</value>
+  </data>
 </root>

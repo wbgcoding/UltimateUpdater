@@ -5186,4 +5186,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>Nicht Teil automatischer Bereinigungen</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>Diesen Timer entfernen</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>Das Limit an Timern ist erreicht, deshalb wurde dieser nicht gespeichert. Entferne zuerst einen Timer, den du nicht mehr brauchst.</value>
+  </data>
 </root>

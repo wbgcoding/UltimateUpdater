@@ -5186,4 +5186,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupNotAutomaticDetail" xml:space="preserve">
     <value>不属于自动清理</value>
   </data>
+  <data name="CustomTaskTimerRemove" xml:space="preserve">
+    <value>删除此计时器</value>
+  </data>
+  <data name="CustomTaskTimersCap" xml:space="preserve">
+    <value>计时器数量已达上限，因此此计时器未保存。请先删除不再需要的计时器。</value>
+  </data>
 </root>

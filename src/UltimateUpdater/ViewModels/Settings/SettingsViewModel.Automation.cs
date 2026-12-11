@@ -125,6 +125,10 @@ public partial class SettingsViewModel : ObservableObject
 
     public bool HasNoCustomTasks => CustomTaskTimers.Count == 0;
 
+    /// <summary>A timer could not be kept because the settings already hold the most they allow.</summary>
+    [ObservableProperty]
+    private bool customTaskTimerCapReached;
+
     public bool HasNoStartupPins => StartupPins.Count == 0;
 
     public bool HasNoListedPrograms => ListedPrograms.Count == 0;
@@ -549,6 +553,7 @@ public partial class SettingsViewModel : ObservableObject
     private void RebuildTimers()
     {
         CustomTaskTimers.Clear();
+        CustomTaskTimerCapReached = false;
         var stored = _settings.Current.Automation.CustomTaskTimers;
         IReadOnlyList<CustomCleanupTask> tasks;
         try
@@ -591,14 +596,24 @@ public partial class SettingsViewModel : ObservableObject
             return;
 
         var stored = _settings.Current.Automation.CustomTaskTimers;
-        if (!stored.Contains(timer) && stored.Count < AutomationSettingsNormalizer.MaxCustomTaskTimers)
-            stored.Add(timer);
+        if (stored.Contains(timer))
+            return;
+
+        // The limit holds in the settings too; a timer past it is not kept, so the page says so instead of looking saved.
+        if (stored.Count >= AutomationSettingsNormalizer.MaxCustomTaskTimers)
+        {
+            CustomTaskTimerCapReached = true;
+            return;
+        }
+
+        Apply(s => s.Automation.CustomTaskTimers.Add(timer));
     }
 
     private void RemoveTimer(CustomTaskTimerViewModel viewModel)
     {
         Apply(s => s.Automation.CustomTaskTimers.Remove(viewModel.Timer));
         CustomTaskTimers.Remove(viewModel);
+        CustomTaskTimerCapReached = false;
         OnPropertyChanged(nameof(HasNoCustomTasks));
     }
 

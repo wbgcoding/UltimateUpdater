@@ -507,6 +507,9 @@
                 </Grid>
                 <TextBlock Style="{StaticResource AutomationNote}" Margin="34,10,0,0" Text="{Binding Loc[CustomTaskTimersEmpty]}"
                            Visibility="{Binding HasNoCustomTasks, Converter={StaticResource BoolToVisibility}}"/>
+                <TextBlock x:Name="CustomTaskTimersCapNote" Style="{StaticResource AutomationNote}" Margin="34,10,0,0"
+                           Text="{Binding Loc[CustomTaskTimersCap]}"
+                           Visibility="{Binding CustomTaskTimerCapReached, Converter={StaticResource BoolToVisibility}}"/>
                 <ItemsControl x:Name="CustomTaskTimersList" ItemsSource="{Binding CustomTaskTimers}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
@@ -524,8 +527,15 @@
                                         <TextBlock Style="{StaticResource AutomationNote}" Text="{Binding Loc[CustomTaskMissing]}"
                                                    Visibility="{Binding IsMissing, Converter={StaticResource BoolToVisibility}}"/>
                                     </StackPanel>
-                                    <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding Enabled}"
-                                                     AutomationProperties.Name="{Binding Name}"/>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <ui:Button Appearance="Transparent" Icon="{ui:SymbolIcon Delete24}" Margin="0,0,8,0"
+                                                   Command="{Binding RemoveCommand}"
+                                                   Visibility="{Binding IsMissing, Converter={StaticResource BoolToVisibility}}"
+                                                   AutomationProperties.Name="{Binding Loc[CustomTaskTimerRemove]}"
+                                                   ToolTip="{Binding Loc[CustomTaskTimerRemove]}"/>
+                                        <ui:ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding Enabled}"
+                                                         AutomationProperties.Name="{Binding Name}"/>
+                                    </StackPanel>
                                 </Grid>
                                 <Grid Margin="0,8,0,0">
                                     <Grid.ColumnDefinitions>
