@@ -1217,6 +1217,44 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
+    /// <summary>
+    /// At its minimum width the longest title still fits beside the icon and the window buttons: the German
+    /// title needed more room than the window had and pushed the close button off screen.
+    /// </summary>
+    [Theory]
+    [InlineData("de", true)]
+    [InlineData("de", false)]
+    [InlineData("en", true)]
+    public void IgnoreList_window_keeps_its_close_button_in_view_at_the_minimum_width(string language, bool withEntries)
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme("light");
+
+            var settings = new SettingsService(new LoggingService(), Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
+            if (withEntries)
+                settings.Current.Excludes.Add("winget:Mozilla.Firefox");
+
+            var window = new IgnoreListWindow(new IgnoreListViewModel(settings));
+            var content = (FrameworkElement)window.Content;
+            var width = (int)window.MinWidth;
+            WpfHarness.RenderWindow(window, $"ignore-list-min-{language}-{withEntries}", width, withEntries ? 373 : 240);
+
+            var close = FindByName<FrameworkElement>(content, "PART_CloseButton");
+            Assert.NotNull(close);
+            var right = close!.TransformToAncestor(content).Transform(new Point(0, 0)).X + close.ActualWidth;
+            Assert.True(close.ActualWidth > 0 && right <= width + 0.5, $"the close button ends at {right:0} in a {width} px window");
+
+            var title = FindAllDescendants<TextBlock>(content).FirstOrDefault(text => text.Text == LocalizationService.Instance["IgnoreListTitle"]);
+            Assert.NotNull(title);
+            var titleRight = title!.TransformToAncestor(content).Transform(new Point(0, 0)).X + title.ActualWidth;
+            var closeLeft = close.TransformToAncestor(content).Transform(new Point(0, 0)).X;
+            Assert.True(titleRight <= closeLeft + 0.5, $"the title ends at {titleRight:0}, the window buttons start at {closeLeft:0}");
+            window.Close();
+        });
+    }
+
     [Fact]
     public void IgnoreList_window_shrinks_to_fit_the_empty_state()
     {
