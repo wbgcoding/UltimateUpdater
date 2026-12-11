@@ -1123,6 +1123,9 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="CleanupCopied" xml:space="preserve">
     <value>Copiato</value>
   </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Occupa {0} sul disco ({1} di contenuto dei file).</value>
+  </data>
   <data name="CleanupCopyReportTooltip" xml:space="preserve">
     <value>Copia questa pulizia come testo</value>
   </data>

@@ -1123,6 +1123,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupCopied" xml:space="preserve">
     <value>已复制</value>
   </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>在驱动器上占用 {0}(文件内容 {1})。</value>
+  </data>
   <data name="CleanupCopyReportTooltip" xml:space="preserve">
     <value>将此次清理复制为文本</value>
   </data>

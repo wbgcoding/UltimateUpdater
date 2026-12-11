@@ -27,6 +27,10 @@ public class DirectorySizeWalkerTests : IDisposable
         File.WriteAllBytes(path, new byte[bytes]);
     }
 
+    /// <summary>What the file system reports for the named planted files (relative to the test folder).</summary>
+    private long Allocated(params string[] files) =>
+        files.Sum(f => TestSizes.Allocated(Path.Combine(_root, f.Replace('/', '\\'))));
+
     [Fact]
     public void A_junction_back_to_the_parent_returns_the_plain_total_and_terminates()
     {
@@ -37,7 +41,7 @@ public class DirectorySizeWalkerTests : IDisposable
 
         var total = DirectorySizeWalker.Measure(_root, DirectorySizeWalker.DefaultMaxDepth, 20000);
 
-        Assert.Equal(15, total);
+        Assert.Equal(Allocated("a.bin", "sub/b.bin"), total);
     }
 
     [Fact]
@@ -46,25 +50,28 @@ public class DirectorySizeWalkerTests : IDisposable
         var path = _root;
         for (var i = 0; i < 6; i++)
             path = Path.Combine(path, "d" + i);
-        WriteFile(Path.Combine(path, "deep.bin"), 7);
-        WriteFile(Path.Combine(_root, "d0", "shallow.bin"), 3);
+        WriteFile(Path.Combine(path, "deep.bin"), 7000);
+        WriteFile(Path.Combine(_root, "d0", "shallow.bin"), 3000);
 
-        Assert.Equal(3, DirectorySizeWalker.Measure(_root, maxDepth: 2, maxFiles: 100));
-        Assert.Equal(10, DirectorySizeWalker.Measure(_root, maxDepth: 6, maxFiles: 100));
+        Assert.Equal(Allocated("d0/shallow.bin"), DirectorySizeWalker.Measure(_root, maxDepth: 2, maxFiles: 100));
+        Assert.Equal(
+            TestSizes.AllocatedUnder(_root), DirectorySizeWalker.Measure(_root, maxDepth: 6, maxFiles: 100));
     }
 
     [Fact]
     public void Hidden_and_system_files_count_like_any_other_in_the_listing_based_total()
     {
-        WriteFile(Path.Combine(_root, "plain.bin"), 10);
+        WriteFile(Path.Combine(_root, "plain.bin"), 10000);
         var hidden = Path.Combine(_root, "sub", "hidden.bin");
-        WriteFile(hidden, 20);
+        WriteFile(hidden, 20000);
         File.SetAttributes(hidden, FileAttributes.Hidden);
         var system = Path.Combine(_root, "sub", "system.bin");
-        WriteFile(system, 40);
+        WriteFile(system, 40000);
         File.SetAttributes(system, FileAttributes.Hidden | FileAttributes.System | FileAttributes.ReadOnly);
 
-        Assert.Equal(70, DirectorySizeWalker.Measure(_root, DirectorySizeWalker.DefaultMaxDepth, 20000));
+        var expected = Allocated("plain.bin", "sub/hidden.bin", "sub/system.bin");
+        Assert.True(expected > 0);
+        Assert.Equal(expected, DirectorySizeWalker.Measure(_root, DirectorySizeWalker.DefaultMaxDepth, 20000));
 
         File.SetAttributes(system, FileAttributes.Normal);
     }
@@ -73,9 +80,10 @@ public class DirectorySizeWalkerTests : IDisposable
     public void The_file_cap_ends_the_walk()
     {
         for (var i = 0; i < 10; i++)
-            WriteFile(Path.Combine(_root, $"f{i}.bin"), 1);
+            WriteFile(Path.Combine(_root, $"f{i}.bin"), 5000);
 
-        Assert.Equal(4, DirectorySizeWalker.Measure(_root, maxDepth: 3, maxFiles: 4));
+        // Every file is the same size, so a walk cut off after four counts four of them.
+        Assert.Equal(4 * Allocated("f0.bin"), DirectorySizeWalker.Measure(_root, maxDepth: 3, maxFiles: 4));
     }
 
     [Fact]
@@ -103,7 +111,7 @@ public class DirectorySizeWalkerTests : IDisposable
 
         var (bytes, lowerBound) = DirectorySizeWalker.MeasureWithLimit(_root, 8, 100);
 
-        Assert.Equal(15, bytes);
+        Assert.Equal(Allocated("a.bin", "sub/b.bin"), bytes);
         Assert.False(lowerBound);
     }
 
@@ -111,11 +119,11 @@ public class DirectorySizeWalkerTests : IDisposable
     public void A_walk_that_hits_the_file_limit_is_a_lower_bound()
     {
         for (var i = 0; i < 5; i++)
-            WriteFile(Path.Combine(_root, $"f{i}.bin"), 10);
+            WriteFile(Path.Combine(_root, $"f{i}.bin"), 5000);
 
         var (bytes, lowerBound) = DirectorySizeWalker.MeasureWithLimit(_root, 8, 3);
 
-        Assert.Equal(30, bytes);
+        Assert.Equal(3 * Allocated("f0.bin"), bytes);
         Assert.True(lowerBound);
     }
 
@@ -128,7 +136,7 @@ public class DirectorySizeWalkerTests : IDisposable
 
         var (bytes, lowerBound) = DirectorySizeWalker.MeasureWithLimit(_root, 1, 100);
 
-        Assert.Equal(15, bytes);
+        Assert.Equal(Allocated("a.bin", "one/b.bin"), bytes);
         Assert.True(lowerBound);
     }
 }

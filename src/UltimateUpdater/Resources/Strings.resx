@@ -1123,6 +1123,9 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="CleanupCopied" xml:space="preserve">
     <value>Copied</value>
   </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Takes up {0} on the drive ({1} of file content).</value>
+  </data>
   <data name="CleanupCopyReportTooltip" xml:space="preserve">
     <value>Copy this cleanup as text</value>
   </data>

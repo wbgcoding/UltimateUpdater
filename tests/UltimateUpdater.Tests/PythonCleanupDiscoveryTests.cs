@@ -108,7 +108,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
         var sitePackages = Path.Combine(interpreterRoot, "Lib", "site-packages");
         var broken = Path.Combine(sitePackages, "~orchvision");
         Directory.CreateDirectory(broken);
-        File.WriteAllText(Path.Combine(broken, "large.bin"), new string('x', 500));
+        File.WriteAllText(Path.Combine(broken, "large.bin"), new string('x', 500_000));
         Directory.CreateDirectory(Path.Combine(sitePackages, "requests"));
         MakeStale(broken);
 
@@ -118,7 +118,7 @@ public class PythonCleanupDiscoveryTests : IDisposable
 
         Assert.Single(found);
         Assert.Equal(broken, found[0].Path);
-        Assert.Equal(500, found[0].SizeBytes);
+        Assert.Equal(TestSizes.Allocated(Path.Combine(broken, "large.bin")), found[0].SizeBytes);
     }
 
     [Fact]

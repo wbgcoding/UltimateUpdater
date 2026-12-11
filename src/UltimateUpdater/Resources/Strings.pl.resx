@@ -1123,6 +1123,9 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="CleanupCopied" xml:space="preserve">
     <value>Skopiowano</value>
   </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Zajmuje {0} na dysku ({1} zawartości plików).</value>
+  </data>
   <data name="CleanupCopyReportTooltip" xml:space="preserve">
     <value>Kopiuj to czyszczenie jako tekst</value>
   </data>

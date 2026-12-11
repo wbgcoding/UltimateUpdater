@@ -8,7 +8,11 @@ public sealed class LeftoverCandidateDto
 
     public string DisplayName { get; set; } = string.Empty;
 
+    /// <summary>The space the folder takes up on the drive.</summary>
     public long SizeBytes { get; set; }
+
+    /// <summary>The length of the content; 0 when the worker did not measure it.</summary>
+    public long LogicalBytes { get; set; }
 
     public DateTimeOffset NewestWriteTime { get; set; }
 }

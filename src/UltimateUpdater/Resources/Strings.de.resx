@@ -1123,6 +1123,9 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="CleanupCopied" xml:space="preserve">
     <value>Kopiert</value>
   </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Belegt {0} auf dem Laufwerk ({1} Dateiinhalt).</value>
+  </data>
   <data name="CleanupCopyReportTooltip" xml:space="preserve">
     <value>Diese Bereinigung als Text kopieren</value>
   </data>

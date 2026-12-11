@@ -372,6 +372,7 @@ public static class CleanupWorker
                     Path = c.Path,
                     DisplayName = c.DisplayName,
                     SizeBytes = c.SizeBytes,
+                    LogicalBytes = c.LogicalBytes,
                     NewestWriteTime = c.NewestWriteTime,
                 })
                 .ToList(),

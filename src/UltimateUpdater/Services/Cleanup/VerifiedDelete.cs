@@ -158,6 +158,28 @@ internal static class VerifiedDelete
             && standard.NumberOfLinks == 1;
     }
 
+    /// <summary>True when another name keeps the file's data (a link count above one), so removing this name
+    /// frees nothing: the measuring side of <see cref="FreedBytes"/>. False when the file cannot be read, so
+    /// a measurement keeps the size it has instead of losing it.</summary>
+    internal static bool IsHardLinked(string file)
+    {
+        string extended;
+        try
+        {
+            extended = ToExtendedPath(file);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return false;
+        }
+
+        using var handle = CreateFileW(extended, FileReadAttributes, ShareAll, IntPtr.Zero, OpenExisting,
+            FlagOpenReparsePoint | FlagBackupSemantics, IntPtr.Zero);
+        return !handle.IsInvalid
+            && GetFileInformationByHandleEx(handle, FileStandardInfoClass, out FileStandardInfo standard, (uint)Marshal.SizeOf<FileStandardInfo>())
+            && standard.NumberOfLinks > 1;
+    }
+
     /// <summary>Deletes one file. Throws IOException or UnauthorizedAccessException when the file is in use
     /// or not ours to delete, exactly where the path-based delete did.</summary>
     internal static Outcome TryDeleteFile(
@@ -347,7 +369,7 @@ internal static class VerifiedDelete
         }
     }
 
-    private static string ToExtendedPath(string path)
+    internal static string ToExtendedPath(string path)
     {
         // GetFullPath strips trailing dots and spaces from every segment, so "x." would open "x" (or a
         // sibling's content). A path that is already clean is used exactly as listed.

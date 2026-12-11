@@ -1123,6 +1123,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupCopied" xml:space="preserve">
     <value>コピーしました</value>
   </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>ドライブ上の使用量は {0} です (ファイルの内容は {1})。</value>
+  </data>
   <data name="CleanupCopyReportTooltip" xml:space="preserve">
     <value>このクリーンアップをテキストとしてコピー</value>
   </data>

@@ -1123,6 +1123,9 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="CleanupCopied" xml:space="preserve">
     <value>Copiado</value>
   </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Ocupa {0} na unidade ({1} de conteúdo de ficheiros).</value>
+  </data>
   <data name="CleanupCopyReportTooltip" xml:space="preserve">
     <value>Copiar esta limpeza como texto</value>
   </data>

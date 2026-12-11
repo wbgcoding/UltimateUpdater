@@ -435,12 +435,13 @@ public sealed class LeftoverScannerTests
         var deep = Path.Combine(tree.AppData, "Contoso Notes", "1", "2", "3", "4", "5", "6", "7", "8", "9");
         Directory.CreateDirectory(deep);
         File.WriteAllBytes(Path.Combine(deep, "big.bin"), new byte[100]);
-        File.WriteAllBytes(Path.Combine(tree.AppData, "Contoso Notes", "top.bin"), new byte[10]);
+        var top = Path.Combine(tree.AppData, "Contoso Notes", "top.bin");
+        File.WriteAllBytes(top, new byte[100_000]);
 
         var item = Assert.Single(Scan(tree, Notes));
 
         Assert.True(item.IsLowerBound);
-        Assert.Equal(10, item.SizeBytes);
+        Assert.Equal(TestSizes.Allocated(top), item.SizeBytes);
     }
 
     [Fact]

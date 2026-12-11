@@ -1123,6 +1123,9 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="CleanupCopied" xml:space="preserve">
     <value>Gekopieerd</value>
   </data>
+  <data name="CleanupSizeTooltip" xml:space="preserve">
+    <value>Neemt {0} in beslag op de schijf ({1} aan bestandsinhoud).</value>
+  </data>
   <data name="CleanupCopyReportTooltip" xml:space="preserve">
     <value>Deze opruiming als tekst kopiëren</value>
   </data>

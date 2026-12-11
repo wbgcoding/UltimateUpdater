@@ -5,7 +5,10 @@ namespace UltimateUpdater.Services.Cleanup;
 
 /// <summary>One folder the leftover scan offers: not proven orphaned, only unexplained and long untouched.
 /// The UI must show these individually and never pre-select one.</summary>
-public sealed record LeftoverCandidate(string Path, string DisplayName, long SizeBytes, DateTimeOffset NewestWriteTime);
+/// <param name="SizeBytes">The space the folder takes up on the drive, what cleaning it frees.</param>
+/// <param name="LogicalBytes">The length of the content, shown beside the size when the two differ; 0 when not measured.</param>
+public sealed record LeftoverCandidate(
+    string Path, string DisplayName, long SizeBytes, DateTimeOffset NewestWriteTime, long LogicalBytes = 0);
 
 /// <summary>
 /// Finds folders of long-removed programs: direct children of %APPDATA%, %LOCALAPPDATA% (and its Programs
@@ -74,10 +77,12 @@ public static class AppDataLeftoverDiscovery
 
     /// <summary>The offers of a judged list, each with its size.</summary>
     internal static IReadOnlyList<LeftoverCandidate> Offers(IEnumerable<Verdict> verdicts, CancellationToken cancellationToken) =>
-        [.. verdicts.Where(v => v.Reason is null).Select(v => new LeftoverCandidate(
-            v.Path, Path.GetFileName(v.Path),
-            DirectorySizeWalker.Measure(v.Path, MaxScanDepth, MaxFilesScannedPerCandidate, cancellationToken),
-            v.NewestWriteTime))];
+        [.. verdicts.Where(v => v.Reason is null).Select(v =>
+        {
+            var size = DirectorySizeWalker.MeasureDetailed(v.Path, MaxScanDepth, MaxFilesScannedPerCandidate, cancellationToken);
+            return new LeftoverCandidate(
+                v.Path, Path.GetFileName(v.Path), size.Allocated, v.NewestWriteTime, size.Logical);
+        })];
 
     /// <summary>Every direct child of the scanned roots with its verdict. The seam a test or a read-only
     /// comparison run drives with a hand-built machine.</summary>
