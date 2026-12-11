@@ -39,10 +39,11 @@ public sealed partial class UninstallerViewModel
     /// <summary>Starts the change or repair of <paramref name="row"/> after the person agreed. Refused while another run is going; a window that cannot ask (headless run) answers no to the confirmation.</summary>
     internal async Task ChangeOrRepairAsync(UninstallRowViewModel row, UninstallMethod method)
     {
-        if (IsBusy)
+        // A row of the saved listing is read from a user-writable cache file: nothing starts before the fresh read confirmed it, and the plan below is made from the confirmed entry.
+        if (IsBusy || !row.IsVerified)
             return;
 
-        var plan = method == UninstallMethod.Repair ? RowActions.PlanRepair(row.Entry) : RowActions.PlanChange(row.Entry);
+        var plan =method == UninstallMethod.Repair ? RowActions.PlanRepair(row.Entry) : RowActions.PlanChange(row.Entry);
         if (!plan.IsRunnable || plan.Method != method)
             return;
 

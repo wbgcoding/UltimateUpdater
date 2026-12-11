@@ -18,11 +18,11 @@ public sealed partial class UninstallRowViewModel
     /// <summary>Asked to start a change or repair of this row; set by the window's view model, which confirms and runs it.</summary>
     internal Func<UninstallRowViewModel, UninstallMethod, Task>? ProgramActionRequested { get; set; }
 
-    /// <summary>The entry's change command passed the planner's checks (one real .exe, a trusted place, no script host), so it can be offered.</summary>
-    public bool HasChangePlan => HasModifyCommand && Actions?.PlanChange(Entry).IsRunnable == true;
+    /// <summary>The entry's change command passed the planner's checks (one real .exe, a trusted place, no script host), so it can be offered. Never on a row of the saved listing that no full read confirmed yet: like a removal, a change waits for the confirmation.</summary>
+    public bool HasChangePlan => IsVerified && HasModifyCommand && Actions?.PlanChange(Entry).IsRunnable == true;
 
-    /// <summary>The entry is an MSI package that can be repaired.</summary>
-    public bool HasRepairPlan => HasRepairCommand && Actions?.PlanRepair(Entry).IsRunnable == true;
+    /// <summary>The entry is an MSI package that can be repaired (on a confirmed row only, like <see cref="HasChangePlan"/>).</summary>
+    public bool HasRepairPlan => IsVerified && HasRepairCommand && Actions?.PlanRepair(Entry).IsRunnable == true;
 
     public string RepairHeader => LocalizationService.Instance["UninstallerMenuRepair"];
 

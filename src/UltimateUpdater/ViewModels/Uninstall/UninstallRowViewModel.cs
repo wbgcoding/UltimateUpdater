@@ -42,7 +42,15 @@ public sealed partial class UninstallRowViewModel : ObservableObject
     public bool IsVerified
     {
         get => _isVerified;
-        private set => SetProperty(ref _isVerified, value);
+        private set
+        {
+            if (!SetProperty(ref _isVerified, value))
+                return;
+
+            // Change and Repair are offered only on a confirmed row (see HasChangePlan).
+            OnPropertyChanged(nameof(HasChangePlan));
+            OnPropertyChanged(nameof(HasRepairPlan));
+        }
     }
 
     public InstalledProgramEntry Entry => Listing.Entry;

@@ -80,6 +80,38 @@ public partial class UninstallerViewModelTests
     }
 
     [Fact]
+    public async Task An_unverified_row_of_the_saved_listing_starts_no_change_and_offers_none()
+    {
+        var listing = Listing("Alpha");
+        listing = listing with { Entry = listing.Entry with { ModifyPath = $"\"{ChangeSetup}\" /modify" } };
+        var (vm, _) = await LoadedAsync(listing);
+        var started = 0;
+        vm.RowActions.PlanChange = _ => ChangePlanFor(UninstallMethod.Change);
+        vm.ConfirmChange = (_, _, _) => true;
+        vm.RowActions.RunChange = (_, _) =>
+        {
+            started++;
+            return Task.FromResult(true);
+        };
+        var row = Row(vm, "Alpha");
+        row.IsSelected = true;
+        Assert.True(vm.ShowsChangeButton);
+        Assert.True(row.HasChangePlan);
+
+        row.AsUnverified();
+
+        Assert.False(row.HasChangePlan);
+        Assert.False(vm.ShowsChangeButton);
+        await vm.ChangeOrRepairAsync(row, UninstallMethod.Change);
+        Assert.Equal(0, started);
+
+        row.MarkVerified();
+        Assert.True(row.HasChangePlan);
+        await vm.ChangeOrRepairAsync(row, UninstallMethod.Change);
+        Assert.Equal(1, started);
+    }
+
+    [Fact]
     public async Task Several_ticked_rows_offer_neither_repair_nor_change()
     {
         var one = Listing("Alpha");
