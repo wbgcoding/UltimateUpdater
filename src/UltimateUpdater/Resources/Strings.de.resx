@@ -5192,4 +5192,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CustomTaskTimersCap" xml:space="preserve">
     <value>Das Limit an Timern ist erreicht, deshalb wurde dieser nicht gespeichert. Entferne zuerst einen Timer, den du nicht mehr brauchst.</value>
   </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Eine neue Version ist verfügbar, aber diese portable Kopie für ARM64 kann sich nicht selbst aktualisieren. Hol dir das Setup von der Release-Seite.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Neue Version verfügbar, hol dir das Setup</value>
+  </data>
 </root>

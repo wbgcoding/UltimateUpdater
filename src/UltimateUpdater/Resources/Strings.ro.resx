@@ -5192,4 +5192,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="CustomTaskTimersCap" xml:space="preserve">
     <value>Limita de temporizatoare a fost atinsă, așa că acesta nu a fost salvat. Elimină mai întâi un temporizator de care nu mai ai nevoie.</value>
   </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Este disponibilă o versiune nouă, dar această copie portabilă pentru ARM64 nu se poate actualiza singură. Descarcă programul de instalare de pe pagina de versiuni.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Versiune nouă disponibilă, descarcă programul de instalare</value>
+  </data>
 </root>

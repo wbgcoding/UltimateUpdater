@@ -5192,4 +5192,10 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskTimersCap" xml:space="preserve">
     <value>O limite de temporizadores foi atingido, por isso este não foi guardado. Remova primeiro um temporizador de que já não precisa.</value>
   </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Há uma nova versão, mas esta cópia portátil para ARM64 não consegue atualizar-se sozinha. Obtenha o instalador na página de versões.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Nova versão disponível, obtenha o instalador</value>
+  </data>
 </root>

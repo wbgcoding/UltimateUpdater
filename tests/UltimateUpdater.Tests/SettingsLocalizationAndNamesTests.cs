@@ -102,4 +102,19 @@ public class SettingsLocalizationAndNamesTests
         Assert.Equal(LocalizationService.Instance[expectedKey], viewModel.UpdateStatusText);
         LocalizationService.Instance.Apply("de");
     }
+
+    [Fact]
+    public async Task A_copy_that_cannot_update_itself_gets_its_own_status_and_the_setup_offer()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(() => Task.FromResult(SelfUpdateCheckOutcome.FoundManual));
+        var offered = 0;
+        viewModel.SetupDownloadPromptForTest = () => { offered++; return false; };
+
+        await viewModel.CheckForUpdatesCommand.ExecuteAsync(null);
+
+        Assert.Equal(LocalizationService.Instance["SettingsUpdateManual"], viewModel.UpdateStatusText);
+        Assert.Equal(1, offered);
+        LocalizationService.Instance.Apply("de");
+    }
 }

@@ -23,7 +23,8 @@ public class SelfUpdateOutcomeTests
         """;
 
     private static SelfUpdateService Service(ScriptedChannel channel) =>
-        new(new HttpClient(), new LoggingService(), channel, publicKeyPem: TestKey.ExportSubjectPublicKeyInfoPem());
+        new(new HttpClient(), new LoggingService(), channel, publicKeyPem: TestKey.ExportSubjectPublicKeyInfoPem(),
+            architecture: System.Runtime.InteropServices.Architecture.X64);
 
     private static readonly ECDsa TestKey = ECDsa.Create(ECCurve.NamedCurves.nistP256);
 
@@ -78,6 +79,21 @@ public class SelfUpdateOutcomeTests
 
         Assert.Equal(SelfUpdateCheckOutcome.Found, result.Outcome);
         Assert.Equal("999.0.0", result.Update!.Version);
+    }
+
+    [Fact]
+    public async Task A_portable_arm64_copy_is_told_about_the_newer_release_but_gets_no_update()
+    {
+        var service = new SelfUpdateService(new HttpClient(), new LoggingService(),
+            new ScriptedChannel { Get = (_, _) => Task.FromResult<string?>(NewerRelease) },
+            publicKeyPem: TestKey.ExportSubjectPublicKeyInfoPem(), isInstalled: () => false,
+            architecture: System.Runtime.InteropServices.Architecture.Arm64);
+
+        var result = await service.CheckAsync(CancellationToken.None);
+
+        Assert.Equal(SelfUpdateCheckOutcome.FoundManual, result.Outcome);
+        Assert.Equal("999.0.0", result.ManualVersion);
+        Assert.Null(result.Update);
     }
 
     private static AvailableUpdate Update(long size = 10) => new(

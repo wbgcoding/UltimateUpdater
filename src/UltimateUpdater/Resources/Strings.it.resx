@@ -5192,4 +5192,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="CustomTaskTimersCap" xml:space="preserve">
     <value>Il limite dei timer è stato raggiunto, quindi questo non è stato salvato. Rimuovi prima un timer che non ti serve più.</value>
   </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>È disponibile una nuova versione, ma questa copia portatile per ARM64 non può aggiornarsi da sola. Scarica il programma di installazione dalla pagina delle release.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Nuova versione disponibile, scarica il programma di installazione</value>
+  </data>
 </root>

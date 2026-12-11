@@ -5192,4 +5192,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskTimersCap" xml:space="preserve">
     <value>De limiet van timers is bereikt, dus deze is niet opgeslagen. Verwijder eerst een timer die je niet meer nodig hebt.</value>
   </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Er is een nieuwe versie, maar deze draagbare kopie voor ARM64 kan zichzelf niet bijwerken. Haal de setup op van de releasepagina.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Nieuwe versie beschikbaar, haal de setup op</value>
+  </data>
 </root>

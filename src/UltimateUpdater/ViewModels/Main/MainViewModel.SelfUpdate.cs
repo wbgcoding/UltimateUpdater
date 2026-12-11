@@ -172,6 +172,9 @@ public partial class MainViewModel
         return SelfUpdateAvailable ? Services.SelfUpdate.SelfUpdateCheckOutcome.Found : outcome;
     }
 
+    /// <summary>The newer version a copy that cannot update itself was last told about.</summary>
+    private string? _manualUpdateNotifiedVersion;
+
     private CancellationTokenSource? _selfUpdateCts;
     private CancellationTokenSource? _selfUpdateCheckCts;
 
@@ -191,6 +194,14 @@ public partial class MainViewModel
                 SelfUpdateVersion = update.Version;
                 SelfUpdateAvailable = true;
                 _notifications.NotifySelfUpdateAvailable(update.Version, IsMainWindowVisible());
+            }
+            else if (result is { Outcome: Services.SelfUpdate.SelfUpdateCheckOutcome.FoundManual, ManualVersion: { } manual }
+                && !string.Equals(_manualUpdateNotifiedVersion, manual, StringComparison.OrdinalIgnoreCase))
+            {
+                // A copy that cannot update itself is only told once per version and session; the settings page repeats it on "Check now".
+                _manualUpdateNotifiedVersion = manual;
+                if (!IsMainWindowVisible() && _settings.Current.Notify.OnFound)
+                    _notifications.NotifyMessage(Loc["NotifySelfUpdateTitle"], Loc["SelfUpdateManualAvailable"]);
             }
 
             return result.Outcome;

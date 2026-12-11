@@ -5192,4 +5192,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskTimersCap" xml:space="preserve">
     <value>タイマーの上限に達したため、このタイマーは保存されませんでした。先に不要なタイマーを削除してください。</value>
   </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>新しいバージョンがありますが、ARM64 用のこのポータブル版は自分で更新できません。リリースページからセットアップを入手してください。</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>新しいバージョンがあります。セットアップを入手してください</value>
+  </data>
 </root>

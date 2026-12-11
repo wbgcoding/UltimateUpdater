@@ -5192,4 +5192,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskTimersCap" xml:space="preserve">
     <value>La limite de minuteurs est atteinte, celui-ci n'a donc pas été enregistré. Supprimez d'abord un minuteur dont vous n'avez plus besoin.</value>
   </data>
+  <data name="SelfUpdateManualAvailable" xml:space="preserve">
+    <value>Une nouvelle version est disponible, mais cette copie portable pour ARM64 ne peut pas se mettre à jour toute seule. Récupérez le programme d'installation sur la page des versions.</value>
+  </data>
+  <data name="SettingsUpdateManual" xml:space="preserve">
+    <value>Nouvelle version disponible, récupérez le programme d'installation</value>
+  </data>
 </root>

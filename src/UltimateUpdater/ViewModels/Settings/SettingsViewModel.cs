@@ -168,6 +168,7 @@ public partial class SettingsViewModel : ObservableObject
     {
         UpdateStatus.Checking => Loc["SettingsCheckingUpdates"],
         UpdateStatus.Available => Loc["SelfUpdateTitle"],
+        UpdateStatus.AvailableManual => Loc["SettingsUpdateManual"],
         UpdateStatus.UpToDate => Loc["SettingsUpToDate"],
         UpdateStatus.CheckFailed => Loc["SettingsCheckFailed"],
         _ => string.Empty,
@@ -540,14 +541,30 @@ public partial class SettingsViewModel : ObservableObject
             SetUpdateStatus(outcome switch
             {
                 Services.SelfUpdate.SelfUpdateCheckOutcome.Found => UpdateStatus.Available,
+                Services.SelfUpdate.SelfUpdateCheckOutcome.FoundManual => UpdateStatus.AvailableManual,
                 Services.SelfUpdate.SelfUpdateCheckOutcome.Failed => UpdateStatus.CheckFailed,
                 _ => UpdateStatus.UpToDate,
             });
+
+            if (outcome == Services.SelfUpdate.SelfUpdateCheckOutcome.FoundManual)
+                OfferSetupDownload();
         }
         finally
         {
             IsCheckingUpdates = false;
         }
+    }
+
+    /// <summary>Test-only: replaces the dialog that points a copy that cannot update itself at the setup.</summary>
+    internal Func<bool>? SetupDownloadPromptForTest { get; set; }
+
+    /// <summary>A portable copy on ARM64 has no download of its own: the dialog says a newer version exists and offers the release page, where the setup is. Nothing is fetched here.</summary>
+    private void OfferSetupDownload()
+    {
+        var open = SetupDownloadPromptForTest?.Invoke()
+            ?? Dialogs.Confirm(Loc["SelfUpdateManualAvailable"], string.Empty, Loc["SelfUpdateOpenReleasePage"], Loc["DialogOk"]);
+        if (open)
+            UriLauncher.LaunchDetached(ViewModels.Main.MainViewModel.ReleasePageUrl, _logging);
     }
 
     private void SetSourceEnabled(string sourceId, bool enabled)

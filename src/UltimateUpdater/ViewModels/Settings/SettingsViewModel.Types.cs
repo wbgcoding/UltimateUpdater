@@ -30,7 +30,7 @@ public partial class SettingsViewModel : ObservableObject
         public override string ToString() => $"{Hosts}: {Purpose}";
     }
 
-    private enum UpdateStatus { None, Checking, Available, UpToDate, CheckFailed }
+    private enum UpdateStatus { None, Checking, Available, AvailableManual, UpToDate, CheckFailed }
 
     /// <summary>Labelled the way the rows and provider pills label it. The id stays the storage key and never reaches the screen.</summary>
     public sealed partial class SourceToggle : ObservableObject

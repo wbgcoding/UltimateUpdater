@@ -17,10 +17,14 @@ public sealed record AvailableUpdate(
     ReleaseAsset? ChecksumSignatureAsset = null);
 
 /// <summary>What a check concluded. <see cref="Failed"/> is "could not tell" (network, timeout, unreadable
-/// feed), never to be shown as "up to date".</summary>
-public enum SelfUpdateCheckOutcome { None, Found, Failed }
+/// feed), never to be shown as "up to date". <see cref="FoundManual"/> is a newer release this copy cannot
+/// take by itself (a portable copy on ARM64: the only portable file is x64); it is only pointed at, never
+/// downloaded.</summary>
+public enum SelfUpdateCheckOutcome { None, Found, Failed, FoundManual }
 
-public sealed record SelfUpdateCheckResult(SelfUpdateCheckOutcome Outcome, AvailableUpdate? Update = null);
+/// <param name="ManualVersion">The newer version of a <see cref="SelfUpdateCheckOutcome.FoundManual"/> result.</param>
+public sealed record SelfUpdateCheckResult(
+    SelfUpdateCheckOutcome Outcome, AvailableUpdate? Update = null, string? ManualVersion = null);
 
 /// <summary>Why a download did not produce a verified file: the network never delivered it, or what arrived
 /// was refused by a verification step. <see cref="SignatureInvalid"/> is the signature check in particular:
@@ -116,11 +120,15 @@ public sealed partial class SelfUpdateService
     /// folder.</summary>
     private readonly Func<string?> _setupLogsDirectory;
 
+    /// <summary>The architecture this copy runs as; null is the process architecture. A test passes its own.</summary>
+    private readonly Architecture? _architecture;
+
     public SelfUpdateService(
         HttpClient httpClient, LoggingService logging, IUpdateChannel channel, Func<string?>? currentImagePath = null,
         string? publicKeyPem = null, Func<bool>? isInstalled = null, Func<ProcessStartInfo, Process?>? startSetup = null,
-        string? setupLogsDirectory = null)
+        string? setupLogsDirectory = null, Architecture? architecture = null)
     {
+        _architecture = architecture;
         _isInstalled = isInstalled ?? (() => AppPaths.IsInstalled);
         _startSetup = startSetup ?? Process.Start;
         _setupLogsDirectory = () => setupLogsDirectory ?? (startSetup is null ? AppPaths.LogsDirectory : null);
@@ -176,6 +184,14 @@ public sealed partial class SelfUpdateService
 
             if (release is null || !UpdateManifest.IsNewer(CurrentVersion, release.Version))
                 return new SelfUpdateCheckResult(SelfUpdateCheckOutcome.None);
+
+            // No download exists for this copy: say so instead of reporting "up to date" forever. Nothing is
+            // fetched or verified here, the user takes the setup from the release page.
+            if (!_isInstalled() && (_architecture ?? RuntimeInformation.ProcessArchitecture) == Architecture.Arm64)
+            {
+                _logging.Event(ActivityLog.SelfUpdate, ActivityLog.SelfUpdateFound(release.Version) + " (manual: portable copy on ARM64)");
+                return new SelfUpdateCheckResult(SelfUpdateCheckOutcome.FoundManual, ManualVersion: release.Version);
+            }
 
             var asset = SelectAssetForThisMachine(release);
             var checksums = release.Assets.FirstOrDefault(a =>
@@ -485,7 +501,7 @@ public sealed partial class SelfUpdateService
     // the only portable release file is x64 and would replace the ARM64 executable.
     internal ReleaseAsset? SelectAssetForThisMachine(ReleaseInfo release, Architecture? architecture = null)
     {
-        var names = AcceptedAssetNames(_isInstalled(), release.Version, architecture);
+        var names = AcceptedAssetNames(_isInstalled(), release.Version, architecture ?? _architecture);
         if (names.Count == 0)
         {
             _logging.EventFailed(ActivityLog.SelfUpdate, "check: portable copy on ARM64, no matching download; use the setup");
