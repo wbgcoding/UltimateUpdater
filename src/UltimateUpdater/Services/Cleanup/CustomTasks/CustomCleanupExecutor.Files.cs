@@ -14,6 +14,7 @@ public sealed partial class CustomCleanupExecutor
 {
     private const uint DeleteAccess = 0x00010000;
     private const uint ReadAttributes = 0x80;
+    private const uint WriteAttributes = 0x100;
     private const uint ReadData = 0x01;
     private const uint GenericWrite = 0x40000000;
     private const uint ShareRead = 0x01;
@@ -21,7 +22,9 @@ public sealed partial class CustomCleanupExecutor
     private const uint OpenExisting = 3;
     private const uint OpenReparsePoint = 0x00200000;
 
-    private static void WriteAndPublishFile(CustomCleanupTask task, ListedFile file, PinnedFile source,
+    /// <summary>Writes and publishes the copy. The caller keeps the returned output open until the source delete is
+    /// settled and takes the published copy back through it when the source stays.</summary>
+    private static PendingOutput WriteAndPublishFile(CustomCleanupTask task, ListedFile file, PinnedFile source,
         MoveTarget destination, DateTime now, CancellationToken ct)
     {
         var zip = task.Zip == CustomTaskZipMode.PerFile;
@@ -29,34 +32,46 @@ public sealed partial class CustomCleanupExecutor
             ? CustomCleanupNamePattern.Render(task.NamePattern, file.Name, now, task.Name, zip: true, wholeTask: false)
             : file.Name;
 
-        using var output = PendingOutput.Create(destination, name, zip, ct);
-        if (zip)
+        var output = PendingOutput.Create(destination, name, zip, ct);
+        try
         {
-            using var archive = new ZipArchive(output.Stream, ZipArchiveMode.Create, leaveOpen: true);
-            WriteEntry(archive, file.Name, task.CompressionLevel, source, ct);
-        }
-        else
-        {
-            source.CopyTo(output.Stream, ct);
-            if (output.Stream.Length != source.Length)
-                throw new IOException("The copy length does not match the source.");
-        }
+            if (zip)
+            {
+                using var archive = new ZipArchive(output.Stream, ZipArchiveMode.Create, leaveOpen: true);
+                WriteEntry(archive, file.Name, task.CompressionLevel, source, ct);
+            }
+            else
+            {
+                source.CopyTo(output.Stream, ct);
+                if (output.Stream.Length != source.Length)
+                    throw new IOException("The copy length does not match the source.");
+            }
 
-        output.Publish(ct);
+            output.Publish(ct);
+            return output;
+        }
+        catch
+        {
+            output.Dispose();
+            throw;
+        }
     }
 
     private static void MoveIntoOneArchive(CustomCleanupTask task, string root, string rootFinal, IReadOnlyList<ListedFile> files,
         TaskFilter filter, MoveTarget destination, DateTime now, RunTally tally, PauseGate? pause, CancellationToken ct)
     {
         var included = new List<PinnedFile>();
+        PendingOutput? output = null;
+        var deleted = 0;
         try
         {
             var next = 0;
             try
             {
                 var name = CustomCleanupNamePattern.Render(task.NamePattern, task.Name, now, task.Name, zip: true, wholeTask: true);
-                using var output = PendingOutput.Create(destination, name, zip: true, ct);
-                using (var archive = new ZipArchive(output.Stream, ZipArchiveMode.Create, leaveOpen: true))
+                output = PendingOutput.Create(destination, name, zip: true, ct);
+                var archive = new ZipArchive(output.Stream, ZipArchiveMode.Create, leaveOpen: true);
+                try
                 {
                     while (next < files.Count)
                     {
@@ -80,6 +95,10 @@ public sealed partial class CustomCleanupExecutor
                         tally.ReportArchiveEntry(file.Name, next);
                     }
                 }
+                finally
+                {
+                    archive.Dispose();
+                }
 
                 if (included.Count > 0)
                     output.Publish(ct);
@@ -99,7 +118,8 @@ public sealed partial class CustomCleanupExecutor
                 ct.ThrowIfCancellationRequested();
                 try
                 {
-                    DeletePinned(rootFinal, source, countLogicalSize: true, tally);
+                    if (DeletePinned(rootFinal, source, countLogicalSize: true, tally))
+                        deleted++;
                 }
                 catch (Exception ex) when (IsFileFailure(ex))
                 {
@@ -110,6 +130,11 @@ public sealed partial class CustomCleanupExecutor
         }
         finally
         {
+            // An archive whose every source stayed would be zipped again by the next run: take it back. Once one
+            // source is gone the archive is its only copy and stays.
+            if (output is not null && deleted == 0 && included.Count > 0)
+                output.RemovePublished();
+            output?.Dispose();
             foreach (var source in included)
                 source.Dispose();
         }
@@ -236,7 +261,14 @@ public sealed partial class CustomCleanupExecutor
         public static PinnedFile? Open(string rootFinal, string path, bool readData)
         {
             var access = DeleteAccess | ReadAttributes | (readData ? ReadData : 0);
-            var handle = CreateFileW(Extended(path), access, ShareRead, IntPtr.Zero, OpenExisting, OpenReparsePoint, IntPtr.Zero);
+            // The legacy delete route has to clear a read-only bit first, which takes this right. A file that
+            // refuses it is still opened for the rest, as before.
+            var handle = CreateFileW(Extended(path), access | WriteAttributes, ShareRead, IntPtr.Zero, OpenExisting, OpenReparsePoint, IntPtr.Zero);
+            if (handle.IsInvalid)
+            {
+                handle.Dispose();
+                handle = CreateFileW(Extended(path), access, ShareRead, IntPtr.Zero, OpenExisting, OpenReparsePoint, IntPtr.Zero);
+            }
             var keep = false;
             try
             {
@@ -299,6 +331,7 @@ public sealed partial class CustomCleanupExecutor
     private sealed class PendingOutput(MoveTarget destination, string name, bool zip, string partialPath, FileStream stream) : IDisposable
     {
         private bool _published;
+        private bool _taken;
         public FileStream Stream => stream;
 
         public static PendingOutput Create(MoveTarget destination, string name, bool zip, CancellationToken ct)
@@ -345,6 +378,25 @@ public sealed partial class CustomCleanupExecutor
             ct.ThrowIfCancellationRequested();
             RenameToFreeName(stream.SafeFileHandle, destination.Path, name, zip, ct);
             _published = true;
+        }
+
+        /// <summary>
+        /// Takes the published copy back, through the handle that wrote it, when its source could not be removed:
+        /// the next run would copy the same file again. Never throws; a copy that cannot be removed stays.
+        /// </summary>
+        public void RemovePublished()
+        {
+            if (!_published || _taken)
+                return;
+            _taken = true;
+            try
+            {
+                VerifiedDelete.TryDeletePinnedFile(destination.FinalPath, partialPath, stream.SafeFileHandle, out _);
+            }
+            catch (Exception ex) when (IsFileFailure(ex))
+            {
+                // Nothing more can be done for a copy that refuses to go.
+            }
         }
 
         public void Dispose()

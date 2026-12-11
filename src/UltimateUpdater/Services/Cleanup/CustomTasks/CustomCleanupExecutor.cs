@@ -197,8 +197,19 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
                 return;
             }
 
-            WriteAndPublishFile(task, file, pinned, destination, now, ct);
-            DeletePinned(rootFinal, pinned, countLogicalSize: true, tally);
+            using var output = WriteAndPublishFile(task, file, pinned, destination, now, ct);
+            var removed = false;
+            try
+            {
+                removed = DeletePinned(rootFinal, pinned, countLogicalSize: true, tally);
+            }
+            finally
+            {
+                // The source stayed (in use, refused, a stop): the published copy goes, or the retry and every
+                // later run would copy the same file again.
+                if (!removed)
+                    output.RemovePublished();
+            }
             return;
         }
 
@@ -222,12 +233,16 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
 
     private static readonly LoggingService QuietRecycleLog = new(static _ => { });
 
-    private static void DeletePinned(string rootFinal, PinnedFile pinned, bool countLogicalSize, RunTally tally)
+    private static bool DeletePinned(string rootFinal, PinnedFile pinned, bool countLogicalSize, RunTally tally)
     {
         if (VerifiedDelete.TryDeletePinnedFile(rootFinal, pinned.Path, pinned.Handle, out var bytes) == VerifiedDelete.Outcome.Deleted)
+        {
             tally.Done(countLogicalSize ? pinned.Length : bytes);
-        else
-            tally.Skip(pinned.Length);
+            return true;
+        }
+
+        tally.Skip(pinned.Length);
+        return false;
     }
 
     private static bool ListMatches(string root, string rootFinal, bool recurse, TaskFilter filter,
