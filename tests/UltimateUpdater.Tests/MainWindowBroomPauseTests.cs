@@ -57,6 +57,39 @@ public class MainWindowBroomPauseTests : IDisposable
         });
     }
 
+    /// <summary>Pause in the cleanup window holds the toolbar broom too, and Resume lets it go on.</summary>
+    [Fact]
+    public void Pausing_the_cleanup_holds_the_toolbar_broom_and_resuming_releases_it()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (_, viewModel, broom) = CreateWindow();
+            var cleanup = viewModel.EnsureCleanupViewModel();
+
+            viewModel.IsCleanupRunning = true;
+            broom.ApplyWindowVisibility(true);
+            var clock = broom.Clock;
+            Assert.NotNull(clock);
+            Assert.False(broom.IsHeld);
+            Assert.True(WpfClock.TickUntil(() => (clock!.GetCurrentGlobalSpeed(broom) ?? 1) > 0), "the broom never started");
+
+            cleanup.IsPaused = true;
+            Assert.True(viewModel.IsCleanupPaused);
+            Assert.True(broom.IsHeld);
+            Assert.True(WpfClock.TickUntil(() => clock!.GetCurrentGlobalSpeed(broom) == 0), "the broom kept running while the cleanup was paused");
+
+            cleanup.IsPaused = false;
+            Assert.False(viewModel.IsCleanupPaused);
+            Assert.False(broom.IsHeld);
+            Assert.True(
+                WpfClock.TickUntil(() => (clock!.GetCurrentGlobalSpeed(broom) ?? 0) > 0),
+                "resuming the cleanup never released the broom");
+
+            viewModel.IsCleanupRunning = false;
+            broom.Halt();
+        });
+    }
+
     /// <summary>The cleanup window is independent of the main window, so a clean can start while the main
     /// window is already hidden or minimised: the fresh clock must start paused, not run unseen.</summary>
     [Fact]

@@ -131,7 +131,8 @@
                     <ui:Button.Content>
                       <StackPanel Orientation="Horizontal">
                         <controls:AnimatedBroomIcon x:Name="ToolbarCleaningBroom" IconSize="20" VerticalAlignment="Center"
-                                                    IsAnimating="{Binding IsCleanupRunning, Mode=OneWay}"/>
+                                                    IsAnimating="{Binding IsCleanupRunning, Mode=OneWay}"
+                                                    IsHeld="{Binding IsCleanupPaused, Mode=OneWay}"/>
                         <TextBlock Text="{Binding ToolbarCleanupText}" Margin="8,0,0,0" VerticalAlignment="Center"
                                    Style="{StaticResource TabularNumberText}"/>
                       </StackPanel>

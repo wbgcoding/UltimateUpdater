@@ -192,6 +192,10 @@ public partial class MainViewModel
         OnPropertyChanged(nameof(ToolbarCleanupText));
     }
 
+    /// <summary>True while the running cleanup is held with Pause: the toolbar broom holds its stroke like the one in the window.</summary>
+    [ObservableProperty]
+    private bool isCleanupPaused;
+
     private int _cleanupRunPercent;
 
     /// <summary>The cleanup run's progress in whole percent, the same figure as the ring in its window.</summary>
@@ -233,6 +237,8 @@ public partial class MainViewModel
                 CleanupRunPercent = (int)Math.Round(viewModel.CleanPercent);
                 IsCleanupRunning = viewModel.IsCleaning;
             }
+            else if (args.PropertyName == nameof(CleanupViewModel.IsPaused))
+                IsCleanupPaused = viewModel.IsPaused;
             else if (args.PropertyName == nameof(CleanupViewModel.CleanPercent))
                 CleanupRunPercent = (int)Math.Round(viewModel.CleanPercent);
             else if (args.PropertyName is nameof(CleanupViewModel.PrescanFinishedAt) or nameof(CleanupViewModel.IsScanning) or nameof(CleanupViewModel.Phase))
