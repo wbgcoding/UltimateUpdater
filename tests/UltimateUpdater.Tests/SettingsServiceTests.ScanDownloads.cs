@@ -35,6 +35,20 @@ public partial class SettingsServiceTests
     }
 
     [Fact]
+    public void A_file_of_a_newer_schema_keeps_its_version_through_a_save_and_runs_no_migration()
+    {
+        File.WriteAllText(SettingsPath, """{ "schemaVersion": 99, "security": { "scanDownloads": false } }""");
+
+        var service = new SettingsService(_logging, SettingsPath);
+        service.Save();
+        var reloaded = new SettingsService(_logging, SettingsPath);
+
+        Assert.Equal(99, service.Current.SchemaVersion);
+        Assert.Equal(99, reloaded.Current.SchemaVersion);
+        Assert.False(reloaded.Current.Security.ScanDownloads);
+    }
+
+    [Fact]
     public void Reset_turns_scan_downloads_back_on()
     {
         var service = new SettingsService(_logging, SettingsPath);
