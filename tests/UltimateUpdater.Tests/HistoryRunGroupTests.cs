@@ -117,6 +117,31 @@ public class HistoryRunGroupTests : IDisposable
         Assert.Equal(3, viewModel.EntriesView.Cast<object>().Count());
     }
 
+    [Theory]
+    [InlineData("de-DE", "Fr 21:02")]
+    [InlineData("en-US", "Fri 9:02 PM")]
+    public void A_recent_run_shows_the_weekday_and_the_time_in_the_culture(string culture, string expected)
+    {
+        var at = new DateTime(2026, 12, 11, 21, 2, 0);
+
+        var text = HistoryRunGroup.FormatWhen(at, at.AddHours(1), new System.Globalization.CultureInfo(culture));
+
+        // Some ICU versions write "Fr." or a narrow no-break space before PM: compare on the digits and the weekday stem.
+        Assert.StartsWith(expected[..2], text);
+        Assert.Contains(culture == "de-DE" ? "21:02" : "9:02", text);
+    }
+
+    [Fact]
+    public void An_older_run_shows_the_full_date_and_time()
+    {
+        var at = new DateTime(2026, 12, 1, 21, 2, 0);
+
+        var text = HistoryRunGroup.FormatWhen(at, at.AddDays(10), new System.Globalization.CultureInfo("de-DE"));
+
+        Assert.Contains("21:02", text);
+        Assert.Contains("01.12.2026", text);
+    }
+
     [Fact]
     public void The_toggle_is_remembered_in_the_settings()
     {

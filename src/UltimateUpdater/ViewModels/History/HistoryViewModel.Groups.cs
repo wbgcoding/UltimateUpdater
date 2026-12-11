@@ -33,15 +33,16 @@ public sealed partial class HistoryRunGroup : ObservableObject
     private bool isExpanded;
 
     /// <summary>The weekday and time for a run from the last week ("Tue 2:02 PM"), the full date and time for an older one.</summary>
-    internal string WhenText
-    {
-        get
-        {
-            var local = Start.LocalDateTime;
-            var recent = DateTime.Now - local < TimeSpan.FromDays(6);
-            return local.ToString(recent ? "ddd t" : "g", CultureInfo.CurrentUICulture);
-        }
-    }
+    internal string WhenText => FormatWhen(Start.LocalDateTime, DateTime.Now, CultureInfo.CurrentUICulture);
+
+    /// <summary>
+    /// Weekday and short time are formatted apart: inside one custom pattern a lone "t" is the AM/PM
+    /// designator, which is empty in cultures such as German.
+    /// </summary>
+    internal static string FormatWhen(DateTime local, DateTime now, CultureInfo culture) =>
+        now - local < TimeSpan.FromDays(6)
+            ? local.ToString("ddd", culture) + " " + local.ToString("t", culture)
+            : local.ToString("g", culture);
 
     public string Header
     {
