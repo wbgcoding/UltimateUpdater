@@ -4880,4 +4880,25 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Plus gros dossiers supprimés</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Restaurer</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Remet ce que ce nettoyage a supprimé, depuis sa sauvegarde.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Restaurer {0} entrées ?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Les entrées qui existent de nouveau aujourd'hui restent telles quelles.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} restaurées, {1} déjà présentes.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>La sauvegarde de ce nettoyage n'existe plus.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} n'ont pas pu être restaurées.</value>
+  </data>
 </root>

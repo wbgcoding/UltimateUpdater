@@ -125,6 +125,8 @@ public class CleanupLaneTests
     [InlineData("cleanup-hibernation")]
     [InlineData("control")]
     [InlineData("uninstall-program")]
+    [InlineData("cleanup-restore-registry")]
+    [InlineData("cleanup-restore-drivers")]
     public void ElevatedWorker_recognizes_every_real_job_kind(string kind)
     {
         Assert.True(ElevatedWorker.IsRecognizedKind(kind));
@@ -135,6 +137,8 @@ public class CleanupLaneTests
     [InlineData("cleanup-repair-x")]
     [InlineData("Cleanup")]
     [InlineData("uninstall")]
+    [InlineData("cleanup-restore")]
+    [InlineData("cleanup-restore-registry ")]
     public void ElevatedWorker_refuses_an_unknown_job_kind(string kind)
     {
         Assert.False(ElevatedWorker.IsRecognizedKind(kind));

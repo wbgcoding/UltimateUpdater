@@ -4880,4 +4880,25 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Cele mai mari foldere eliminate</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Restaurează</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Repune, din copia de rezervă, ce a eliminat această curățare.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Restaurezi {0} intrări?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Intrările care există din nou astăzi rămân neschimbate.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} restaurate, {1} deja prezente.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>Copia de rezervă a acestei curățări nu mai există.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} nu au putut fi restaurate.</value>
+  </data>
 </root>

@@ -51,13 +51,16 @@ public partial class WindowLayoutTests
             viewModel.History.Add(row);
 
             var window = new CleanupHistoryWindow(viewModel);
+            var root = (FrameworkElement)window.Content;
             WpfHarness.RenderWindow(window, $"cleanup-history-folders-{language}", (int)window.Width, 560);
 
-            var expander = FindByName<Expander>(window, "HistoryFoldersExpander");
+            var expander = FindByName<Expander>(root, "HistoryFoldersExpander");
             Assert.NotNull(expander);
             header = expander!.Header as string;
             expander.IsExpanded = true;
-            window.UpdateLayout();
+            root.UpdateLayout();
+            WpfHarness.DrainViewModelDispatcher();
+            root.UpdateLayout();
 
             var lines = FindAllDescendants<TextBlock>(expander)
                 .Where(t => t.Text.Contains("AppData", StringComparison.Ordinal))
@@ -65,7 +68,7 @@ public partial class WindowLayoutTests
             paths = lines.Select(t => t.Text).ToList();
 
             var sizes = FindAllDescendants<TextBlock>(expander)
-                .Where(t => t.Text.Length > 0 && !t.Text.Contains("AppData", StringComparison.Ordinal) && t.Text != header)
+                .Where(t => t.DataContext is CleanupHistoryFolderViewModel folder && t.Text == folder.SizeText)
                 .ToList();
             rightEdges = sizes.Select(t => Math.Round(t.TranslatePoint(new Point(t.ActualWidth, 0), expander).X, 1)).ToList();
         });

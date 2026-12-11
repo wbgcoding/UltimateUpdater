@@ -13,10 +13,23 @@ public sealed record CleanupHistoryFolderViewModel(string Path, string SizeText)
 public sealed class CleanupHistoryAreaViewModel : ObservableObject
 {
     private readonly CleanupHistoryArea _area;
+    private readonly Func<CleanupHistoryArea, Task<string>>? _restore;
+    private readonly Func<CleanupHistoryArea, bool>? _backupExists;
+    private bool _backupPresent;
+    private bool _isRestoring;
+    private string _restoreResult = string.Empty;
 
-    public CleanupHistoryAreaViewModel(CleanupHistoryArea area)
+    /// <param name="restore">Puts back what the area removed and answers the line to show; null where no restore exists (a test or render setup).</param>
+    /// <param name="backupExists">Whether the area's backup is still there; read once here and again after each restore.</param>
+    public CleanupHistoryAreaViewModel(
+        CleanupHistoryArea area, Func<CleanupHistoryArea, Task<string>>? restore = null,
+        Func<CleanupHistoryArea, bool>? backupExists = null)
     {
         _area = area;
+        _restore = restore;
+        _backupExists = backupExists;
+        _backupPresent = HasBackupReference && backupExists?.Invoke(area) == true;
+        RestoreCommand = new AsyncRelayCommand(RestoreAsync, () => CanRestore);
         Folders = area.TopRemovedFolders
             .Select(f => new CleanupHistoryFolderViewModel(f.Path, ByteSize.Format(f.Bytes)))
             .ToList();
@@ -26,6 +39,64 @@ public sealed class CleanupHistoryAreaViewModel : ObservableObject
     public IReadOnlyList<CleanupHistoryFolderViewModel> Folders { get; }
 
     public bool HasFolders => Folders.Count > 0;
+
+    /// <summary>The area removed something that a backup can put back, and this setup can restore it.</summary>
+    public bool HasBackupReference => _restore is not null && !string.IsNullOrEmpty(_area.BackupReference);
+
+    /// <summary>The restore button is shown: a restore exists and its backup is still there.</summary>
+    public bool ShowsRestore => HasBackupReference && _backupPresent;
+
+    /// <summary>The restore button shows and works: the backup is still there and no restore is running.</summary>
+    public bool CanRestore => HasBackupReference && _backupPresent && !_isRestoring;
+
+    /// <summary>The backup this area could be restored from has been deleted since.</summary>
+    public bool BackupMissing => HasBackupReference && !_backupPresent;
+
+    public string RestoreText => LocalizationService.Instance["CleanupRestoreFromHistory"];
+
+    public string RestoreTooltip => LocalizationService.Instance["CleanupRestoreTooltip"];
+
+    public string BackupMissingText => LocalizationService.Instance["CleanupRestoreBackupMissing"];
+
+    /// <summary>What the last restore of this area did, in the language it ran in; empty before one ran.</summary>
+    public string RestoreResult
+    {
+        get => _restoreResult;
+        private set
+        {
+            if (SetProperty(ref _restoreResult, value))
+                OnPropertyChanged(nameof(HasRestoreResult));
+        }
+    }
+
+    public bool HasRestoreResult => _restoreResult.Length > 0;
+
+    public IAsyncRelayCommand RestoreCommand { get; }
+
+    private async Task RestoreAsync()
+    {
+        if (_restore is null || !CanRestore)
+            return;
+
+        _isRestoring = true;
+        RestoreCommand.NotifyCanExecuteChanged();
+        OnPropertyChanged(nameof(CanRestore));
+        try
+        {
+            var line = await _restore(_area);
+            if (line.Length > 0)
+                RestoreResult = line;
+        }
+        finally
+        {
+            _isRestoring = false;
+            _backupPresent = _backupExists?.Invoke(_area) == true;
+            RestoreCommand.NotifyCanExecuteChanged();
+            OnPropertyChanged(nameof(CanRestore));
+            OnPropertyChanged(nameof(BackupMissing));
+            OnPropertyChanged(nameof(ShowsRestore));
+        }
+    }
 
     public string FoldersHeader => LocalizationService.Instance["CleanupHistoryFoldersHeader"];
 
@@ -79,6 +150,9 @@ public sealed class CleanupHistoryAreaViewModel : ObservableObject
         OnPropertyChanged(nameof(SkippedText));
         OnPropertyChanged(nameof(NoteText));
         OnPropertyChanged(nameof(FoldersHeader));
+        OnPropertyChanged(nameof(RestoreText));
+        OnPropertyChanged(nameof(RestoreTooltip));
+        OnPropertyChanged(nameof(BackupMissingText));
     }
 }
 
@@ -89,14 +163,18 @@ public sealed partial class CleanupHistoryRowViewModel : ObservableObject
     private readonly Action<CleanupHistoryRowViewModel>? _onDelete;
 
     /// <param name="onDelete">Null in render and test setups that never use <see cref="DeleteCommand"/>; real callers always pass one.</param>
-    public CleanupHistoryRowViewModel(CleanupHistoryEntry entry, Action<CleanupHistoryRowViewModel>? onDelete = null)
+    /// <param name="restore">Restores one area from its backup; null where there is no restore (the copied report, tests).</param>
+    /// <param name="backupExists">Whether an area's backup is still there; goes with <paramref name="restore"/>.</param>
+    public CleanupHistoryRowViewModel(
+        CleanupHistoryEntry entry, Action<CleanupHistoryRowViewModel>? onDelete = null,
+        Func<CleanupHistoryArea, Task<string>>? restore = null, Func<CleanupHistoryArea, bool>? backupExists = null)
     {
         _entry = entry;
         _onDelete = onDelete;
         // The cleaned areas by size, the ones that were not done after them in the order the run listed them.
         Areas = entry.Areas.Where(a => !a.NotDone).OrderByDescending(a => a.FreedBytes)
             .Concat(entry.Areas.Where(a => a.NotDone))
-            .Select(a => new CleanupHistoryAreaViewModel(a))
+            .Select(a => new CleanupHistoryAreaViewModel(a, restore, backupExists))
             .ToList();
     }
 

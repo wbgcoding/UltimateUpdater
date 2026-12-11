@@ -4880,4 +4880,25 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>削除された大きいフォルダー</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>復元</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>このクリーンアップで削除されたものを、バックアップから元に戻します。</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>{0} 件のエントリを復元しますか?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>現在すでに存在するエントリはそのまま残ります。</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} 件を復元、{1} 件は既に存在します。</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>このクリーンアップのバックアップはもうありません。</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} 件は復元できませんでした。</value>
+  </data>
 </root>

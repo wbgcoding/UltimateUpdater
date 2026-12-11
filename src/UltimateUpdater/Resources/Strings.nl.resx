@@ -4880,4 +4880,25 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Grootste verwijderde mappen</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Herstellen</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Zet terug wat deze opruiming heeft verwijderd, vanuit de back-up.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>{0} items herstellen?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Items die vandaag weer bestaan, blijven ongewijzigd.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} hersteld, {1} al aanwezig.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>De back-up van deze opruiming is er niet meer.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} konden niet worden hersteld.</value>
+  </data>
 </root>

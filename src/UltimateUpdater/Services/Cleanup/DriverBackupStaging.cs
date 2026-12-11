@@ -226,6 +226,10 @@ internal static class DriverBackupStaging
         @"^\d{4}-\d{2}-\d{2}_\d{6}$",
         System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
+    /// <summary>True for exactly the name this code gives a staging folder (a date and time, nothing else: no separator, no dot segment, no trailing line break), the only shape a restore accepts as a folder name.</summary>
+    internal static bool IsStagingName(string? name) =>
+        name is { Length: 17 } && StagingNamePattern.IsMatch(name) && name.All(c => c < 128);
+
     /// <summary>
     /// Deletes the oldest timestamp-named folders directly inside <paramref name="backupsRoot"/> so that no
     /// more than <paramref name="keepNewest"/> remain. <paramref name="keepName"/> (the running job's own

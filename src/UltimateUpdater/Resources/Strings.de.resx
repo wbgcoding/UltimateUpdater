@@ -4880,4 +4880,25 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Größte entfernte Ordner</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Stellt aus der Sicherung wieder her, was diese Bereinigung entfernt hat.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>{0} Einträge wiederherstellen?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Einträge, die es heute wieder gibt, bleiben unverändert.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} wiederhergestellt, {1} schon vorhanden.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>Die Sicherung dieser Bereinigung ist nicht mehr da.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} konnten nicht wiederhergestellt werden.</value>
+  </data>
 </root>

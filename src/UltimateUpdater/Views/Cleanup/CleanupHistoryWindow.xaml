@@ -270,6 +270,29 @@
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
                                         </Expander>
+
+                                        <!-- Restore: only for an area whose cleanup made a backup (registry entries, driver packages).
+                                             The line beside the button is the result of the last restore, or says the backup is gone. -->
+                                        <Grid x:Name="HistoryRestoreRow" Margin="14,2,8,4"
+                                              Visibility="{Binding HasBackupReference, Converter={StaticResource BoolToVisibility}}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ui:Button Grid.Column="0" Content="{Binding RestoreText}" Padding="10,3" FontSize="12"
+                                                       Command="{Binding RestoreCommand}"
+                                                       ToolTip="{Binding RestoreTooltip}"
+                                                       AutomationProperties.Name="{Binding RestoreText}"
+                                                       Visibility="{Binding ShowsRestore, Converter={StaticResource BoolToVisibility}}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding BackupMissingText}" FontSize="11"
+                                                       VerticalAlignment="Center" TextWrapping="Wrap"
+                                                       Visibility="{Binding BackupMissing, Converter={StaticResource BoolToVisibility}}"
+                                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding RestoreResult}" FontSize="11" Margin="10,0,0,0"
+                                                       VerticalAlignment="Center" TextWrapping="Wrap"
+                                                       Visibility="{Binding HasRestoreResult, Converter={StaticResource BoolToVisibility}}"
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        </Grid>
                                         </StackPanel>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>

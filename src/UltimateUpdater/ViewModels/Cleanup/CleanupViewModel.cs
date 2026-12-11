@@ -105,7 +105,7 @@ public partial class CleanupViewModel : ObservableObject
         CatalogReadyTask = LoadCatalogAsync();
 
         foreach (var entry in _cleanupHistory.Load())
-            History.Add(new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry));
+            History.Add(new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry, RestoreFromHistoryAsync, RestoreBackupExists));
 
         // A row measured while the catalogue loaded may already have built the estimator from an empty history.
         _durationEstimator = null;

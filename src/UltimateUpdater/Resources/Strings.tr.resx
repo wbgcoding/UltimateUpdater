@@ -4880,4 +4880,25 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Kaldırılan en büyük klasörler</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Geri yükle</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Bu temizliğin kaldırdıklarını yedekten geri koyar.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>{0} girdi geri yüklensin mi?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Bugün yeniden var olan girdilere dokunulmaz.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} geri yüklendi, {1} zaten var.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>Bu temizliğin yedeği artık yok.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} geri yüklenemedi.</value>
+  </data>
 </root>

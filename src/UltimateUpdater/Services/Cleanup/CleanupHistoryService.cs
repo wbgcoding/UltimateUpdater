@@ -62,6 +62,8 @@ public sealed class CleanupHistoryArea
     /// <summary>The largest folders this run removed in the area (at most <see cref="CleanupHistoryFolder.MaxPerArea"/>, biggest first). Stored as plain paths in the user's own data file, like every other record here. Empty for areas without folders, for entries written before this existed and for entries whose lists the size guard dropped.</summary>
     public List<CleanupHistoryFolder> TopRemovedFolders { get; set; } = [];
 
+    /// <summary>The NAME (never a path) of the backup this run made before it removed things: a registry backup file name, or a driver backup folder name. Set only for the areas that have a restore; null for every other area and for entries written before this existed.</summary>
+    public string? BackupReference { get; set; }
 }
 
 /// <summary>One cleanup run.</summary>

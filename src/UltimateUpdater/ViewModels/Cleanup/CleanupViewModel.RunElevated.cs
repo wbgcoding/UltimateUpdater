@@ -58,7 +58,7 @@ public partial class CleanupViewModel
         {
             var outcome = new CleanupOutcome(
                 message.Freed, message.Files, message.Skipped, message.SkippedBytes,
-                WasStopped: message.Stopped, DriverBackupFolderName: message.DriverBackupFolderName,
+                WasStopped: message.Stopped, DriverBackupFolderName: message.DriverBackupFolderName, RegistryBackupFileName: message.RegistryBackupFileName,
                 TimedOut: message.TimedOut, ProtectedFiles: message.ProtectedFiles, ProtectedBytes: message.ProtectedBytes,
                 RepairResult: message.RepairResult, Failed: message.Failed, ExitCode: message.ExitCode);
             return (state with { Finished = true, Outcome = outcome }, null);

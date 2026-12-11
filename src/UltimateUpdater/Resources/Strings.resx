@@ -4880,4 +4880,25 @@ Continue with admin rights?</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Largest removed folders</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Puts back what this cleanup removed, from its backup.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Restore {0} entries?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Entries that exist again today are left as they are.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} restored, {1} already present.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>The backup of this cleanup is no longer there.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>{0} could not be restored.</value>
+  </data>
 </root>

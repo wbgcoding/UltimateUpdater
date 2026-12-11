@@ -343,8 +343,13 @@ public static class CleanupWorker
             && string.Equals(callerSid, workerSid, StringComparison.OrdinalIgnoreCase))
             return null;
 
-        return $"Cleanup: '{target.Id}' skipped; the elevated account is not the signed-in user, so its per-user registry is not theirs.";
+        return ForeignUserReason(target.Id);
     }
+
+    /// <summary>The sentence for a per-user registry subject (a cleanup row id, a restored key) the elevated
+    /// account may not touch because it is not the signed-in user.</summary>
+    internal static string ForeignUserReason(string subject) =>
+        $"Cleanup: '{subject}' skipped; the elevated account is not the signed-in user, so its per-user registry is not theirs.";
 
     private static async Task ScanOneAsync(
         CleanupService service, CleanupTarget target, StreamWriter writer, string jobId, bool background,
@@ -501,6 +506,7 @@ public static class CleanupWorker
             ExitCode = outcome.ExitCode,
             RepairResult = outcome.RepairResult,
             DriverBackupFolderName = outcome.DriverBackupFolderName,
+            RegistryBackupFileName = outcome.RegistryBackupFileName,
         });
     }
 

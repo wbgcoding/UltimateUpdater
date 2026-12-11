@@ -4880,4 +4880,25 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Maiores pastas removidas</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Repõe, a partir da cópia de segurança, o que esta limpeza removeu.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Restaurar {0} entradas?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>As entradas que hoje voltaram a existir ficam como estão.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} restauradas, {1} já presentes.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>A cópia de segurança desta limpeza já não existe.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>Não foi possível restaurar {0}.</value>
+  </data>
 </root>

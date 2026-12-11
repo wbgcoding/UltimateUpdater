@@ -118,4 +118,8 @@ public sealed class CleanupWorkerMessage
     /// <see cref="DriverBackupStaging"/> exported into under the elevated worker's own ProgramData staging
     /// root, so the unelevated app can copy that folder into the data folder afterwards.</summary>
     public string? DriverBackupFolderName { get; set; }
+
+    /// <summary>Set only on a "result" message for the registry cleanup target: the NAME of the backup file the worker
+    /// wrote before deleting, never a path; the app looks for it in its own backup folder.</summary>
+    public string? RegistryBackupFileName { get; set; }
 }

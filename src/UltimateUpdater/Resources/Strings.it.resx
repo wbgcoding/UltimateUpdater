@@ -4880,4 +4880,25 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Cartelle rimosse più grandi</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Rimette ciò che questa pulizia ha rimosso, dal suo backup.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Ripristinare {0} voci?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Le voci che oggi esistono di nuovo restano come sono.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} ripristinate, {1} già presenti.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>Il backup di questa pulizia non c'è più.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>Non è stato possibile ripristinarne {0}.</value>
+  </data>
 </root>

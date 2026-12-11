@@ -526,6 +526,7 @@ public partial class CleanupViewModel
             item.ProtectedBytes = outcome.ProtectedBytes;
             item.SkippedBytes = outcome.SkippedBytes;
             item.RepairResult = outcome.RepairResult;
+            item.BackupReference = outcome.RegistryBackupFileName ?? outcome.DriverBackupFolderName;
 
             // Driver cleanup exports into the elevated worker's own ProgramData staging folder (it must never resolve AppPaths); the copy into the data folder happens here, unelevated, best effort.
             if (outcome.DriverBackupFolderName is { Length: > 0 } folderName)

@@ -111,7 +111,7 @@ public partial class CleanupService
             logging.Warn($"Registry cleanup: {notCovered} finding(s) lie under a key that was not backed up; leaving them alone.");
 
         var deleted = RegistryCleanupScanner.Delete(covered, logging, cancellationToken);
-        return new CleanupOutcome(0, deleted, cleanable.Count - deleted);
+        return new CleanupOutcome(0, deleted, cleanable.Count - deleted, RegistryBackupFileName: deleted > 0 ? Path.GetFileName(backup.Path) : null);
     }
 
     /// <summary>The findings that lie on or under one of the exported roots (matched on a whole path

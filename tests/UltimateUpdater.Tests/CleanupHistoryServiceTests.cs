@@ -388,4 +388,24 @@ public class CleanupHistoryServiceTests : IDisposable
         Assert.Equal("user-temp", loaded[^1].Areas.Single().Id);
     }
 
+    [Fact]
+    public void A_backup_reference_survives_a_save_and_a_load_and_is_absent_for_old_files()
+    {
+        var path = TempHistoryPath();
+        var service = new CleanupHistoryService(new LoggingService(), path);
+        var entry = Entry(new DateTimeOffset(2026, 3, 1, 12, 0, 0, TimeSpan.Zero));
+        entry.Areas =
+        [
+            new CleanupHistoryArea { Id = "registry-orphaned-uninstall", TitleKey = "x", BackupReference = "ultimate updater registry backup 01.03.2026.reg" },
+            new CleanupHistoryArea { Id = "temp-files", TitleKey = "y" },
+        ];
+        service.Append(entry);
+
+        var loaded = new CleanupHistoryService(new LoggingService(), path).Load().Single().Areas;
+        Assert.Equal("ultimate updater registry backup 01.03.2026.reg", loaded[0].BackupReference);
+        Assert.Null(loaded[1].BackupReference);
+
+        File.WriteAllText(path, """[{"timestamp":"2026-01-01T00:00:00+00:00","areas":[{"id":"a","titleKey":"x","freedBytes":5}]}]""");
+        Assert.Null(new CleanupHistoryService(new LoggingService(), path).Load().Single().Areas.Single().BackupReference);
+    }
 }

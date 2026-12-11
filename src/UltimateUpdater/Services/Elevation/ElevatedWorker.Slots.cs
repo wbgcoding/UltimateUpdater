@@ -23,7 +23,14 @@ public static partial class ElevatedWorker
     private static readonly ConcurrentDictionary<string, SemaphoreSlim> Lanes = new();
 
     private static SemaphoreSlim LaneFor(string kind) =>
-        Lanes.GetOrAdd(StartupWorker.IsStartupKind(kind) ? StartupWorker.LaneName : kind, _ => new SemaphoreSlim(1, 1));
+        Lanes.GetOrAdd(LaneNameFor(kind), _ => new SemaphoreSlim(1, 1));
+
+    /// <summary>The lane a kind runs on: its own name, the startup lane for the startup kinds, and the registry cleanup
+    /// lane for the two restore kinds (they write the same registry and staging areas that cleanup does).</summary>
+    internal static string LaneNameFor(string kind) =>
+        StartupWorker.IsStartupKind(kind) ? StartupWorker.LaneName
+        : kind is CleanupRestoreWorker.RegistryJobKind or CleanupRestoreWorker.DriversJobKind ? "cleanup-registry"
+        : kind;
 
     /// <summary>
     /// The cross-category exclusion on top of the per-kind lane: an elevated install only waits on the two

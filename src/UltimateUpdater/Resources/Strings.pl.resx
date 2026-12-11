@@ -4880,4 +4880,25 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Największe usunięte foldery</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Przywróć</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Przywraca z kopii zapasowej to, co usunęło to czyszczenie.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>Przywrócić {0} wpisów?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Wpisy, które istnieją dziś ponownie, pozostają bez zmian.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>Przywrócono: {0}, już istnieje: {1}.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>Kopii zapasowej tego czyszczenia już nie ma.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>Nie udało się przywrócić: {0}.</value>
+  </data>
 </root>

@@ -4880,4 +4880,25 @@ Esto no se puede deshacer.</value>
   <data name="CleanupHistoryFoldersHeader" xml:space="preserve">
     <value>Carpetas eliminadas más grandes</value>
   </data>
+  <data name="CleanupRestoreFromHistory" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="CleanupRestoreTooltip" xml:space="preserve">
+    <value>Devuelve lo que esta limpieza eliminó, desde su copia de seguridad.</value>
+  </data>
+  <data name="CleanupRestoreConfirmHeadline" xml:space="preserve">
+    <value>¿Restaurar {0} entradas?</value>
+  </data>
+  <data name="CleanupRestoreConfirmBody" xml:space="preserve">
+    <value>Las entradas que hoy vuelven a existir se dejan como están.</value>
+  </data>
+  <data name="CleanupRestoreDone" xml:space="preserve">
+    <value>{0} restauradas, {1} ya existentes.</value>
+  </data>
+  <data name="CleanupRestoreBackupMissing" xml:space="preserve">
+    <value>La copia de seguridad de esta limpieza ya no existe.</value>
+  </data>
+  <data name="CleanupRestoreNotDone" xml:space="preserve">
+    <value>No se pudieron restaurar {0}.</value>
+  </data>
 </root>

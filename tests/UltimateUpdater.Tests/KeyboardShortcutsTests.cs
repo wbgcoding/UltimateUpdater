@@ -85,7 +85,8 @@ public class KeyboardShortcutsTests
             if (entry.LabelKey == "HelpTitle")
                 continue;
 
-            if (!xaml.Contains($"ConverterParameter={entry.LabelKey}"))
+            // Inside a markup extension the parameter is bare; on a <MultiBinding> element it is a quoted attribute.
+            if (!xaml.Contains($"ConverterParameter={entry.LabelKey}") && !xaml.Contains($"ConverterParameter=\"{entry.LabelKey}\""))
                 violations.Add($"{entry.LabelKey}: no ToolTip in MainWindow.xaml reads its shortcut through ConverterParameter={entry.LabelKey}.");
         }
 

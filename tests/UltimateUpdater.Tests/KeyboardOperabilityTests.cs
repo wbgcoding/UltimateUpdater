@@ -221,7 +221,8 @@ public class KeyboardOperabilityTests
                 if (hasVisibleText || !hasIcon)
                     continue;
 
-                var hasToolTip = Regex.IsMatch(block, @"\bToolTip\s*=");
+                // A tooltip is an attribute, or a <ui:Button.ToolTip> element where it needs a MultiBinding.
+                var hasToolTip = Regex.IsMatch(block, @"\bToolTip\s*=|<ui:Button\.ToolTip>");
                 var hasAutomationName = Regex.IsMatch(block, @"AutomationProperties\.Name\s*=");
                 if (hasToolTip && hasAutomationName)
                     continue;
