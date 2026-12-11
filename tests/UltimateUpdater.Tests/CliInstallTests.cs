@@ -137,7 +137,7 @@ public sealed class CliInstallTests : IDisposable
 
         var code = await _kit.RunAsync(runner, "--install", "steam:440", "npm:a");
 
-        Assert.Equal(CliRunner.ExitDone, code);
+        Assert.Equal(CliRunner.ExitSkipped, code);
         Assert.Empty(steam.Installed);
         Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped steam:440: opens in ", StringComparison.Ordinal));
         Assert.Contains("ok npm:a 2.0", _kit.Output.Lines);
@@ -277,6 +277,32 @@ public sealed class CliInstallTests : IDisposable
         var code = await _kit.RunAsync(runner, "--install", "npm:plain", "npm:ignored");
 
         Assert.Equal(CliRunner.ExitFailed, code);
+    }
+
+    [Fact]
+    public async Task A_named_open_in_launcher_row_is_exit_4_while_all_stays_0()
+    {
+        var steam = new FakeSource("steam", [Item("steam", "730", "Game", tier: SourceTier.C, openTarget: "steam://nav/games")]);
+
+        var named = await _kit.RunAsync(_kit.Runner([steam], withQueue: true), "--install", "steam:730");
+        var all = await _kit.RunAsync(_kit.Runner([steam], withQueue: true), "--install", "all");
+
+        Assert.Equal(CliRunner.ExitSkipped, named);
+        Assert.Equal(CliRunner.ExitDone, all);
+        Assert.Empty(steam.Installed);
+    }
+
+    [Fact]
+    public async Task A_named_row_the_queue_finds_not_applicable_is_exit_4_while_all_stays_0()
+    {
+        var npm = Npm(Item("npm", "a", "a", "1.0", "1.1"));
+        npm.NotApplicableInstall.Add("a");
+
+        var named = await _kit.RunAsync(_kit.Runner([npm], withQueue: true), "--install", "npm:a");
+        var all = await _kit.RunAsync(_kit.Runner([npm], withQueue: true), "--install", "all");
+
+        Assert.Equal(CliRunner.ExitSkipped, named);
+        Assert.Equal(CliRunner.ExitDone, all);
     }
 
     [Fact]

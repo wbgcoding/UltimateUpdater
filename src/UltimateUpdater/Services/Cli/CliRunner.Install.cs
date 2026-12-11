@@ -72,12 +72,22 @@ internal sealed partial class CliRunner
         var toInstall = new List<CliRow>();
         foreach (var row in chosen)
         {
+            // A named row that could not be installed here is not done: the exit code says so (4), a script relies on 0 meaning installed.
             if (row.OwnApp)
+            {
                 output.WriteLine($"skipped {CliText.Field(row.Key)}: update Ultimate Updater from its window");
+                namedSkipped |= !command.All;
+            }
             else if (row.OpenYourself)
+            {
                 output.WriteLine($"skipped {CliText.Field(row.Key)}: opens in {CliText.Field(SourceNames.Display(row.Item.SourceId))}");
+                namedSkipped |= !command.All;
+            }
             else if (!row.Installable)
+            {
                 output.WriteLine($"skipped {CliText.Field(row.Key)}: nothing to install here");
+                namedSkipped |= !command.All;
+            }
             else if (IsAlreadyCurrent(row.Item))
                 output.WriteLine($"skipped {CliText.Field(row.Key)}: already up to date");
             else
@@ -91,7 +101,6 @@ internal sealed partial class CliRunner
 
         // Done only when everything asked for was done: a named update left out is not a success a script may rely on.
         var leftOut = namedSkipped ? ExitSkipped : ExitDone;
-
         if (toInstall.Count == 0)
         {
             output.WriteLine("0 updated, 0 failed");
@@ -148,6 +157,10 @@ internal sealed partial class CliRunner
         output.WriteLine($"{updated} updated, {failed} failed");
         if (restart)
             output.WriteLine("A restart is needed to finish.");
+
+        // A named row the queue handed off or found not applicable is neither done nor failed: left out, so exit 4.
+        if (!command.All && outcomes.Values.Any(o => !o.Done && !o.Failed))
+            leftOut = ExitSkipped;
 
         return failed > 0 ? ExitFailed : leftOut;
     }

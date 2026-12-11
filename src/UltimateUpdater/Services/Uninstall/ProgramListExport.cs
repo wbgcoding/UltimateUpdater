@@ -26,11 +26,11 @@ public static class ProgramListExport
         line = string.IsNullOrWhiteSpace(item.Publisher) ? line : $"{line}, {item.Publisher}";
 
         // Pasted into a spreadsheet cell, a line starting like a formula would run as one.
-        return line.Length > 0 && line[0] is '=' or '+' or '-' or '@' or '\t' or '\r' ? "'" + line : line;
+        return CsvWriter.DefuseFormula(line);
     }
 
     /// <summary>The CSV: a header row and one row per program, dates as ISO (yyyy-MM-dd) so a spreadsheet sorts them in any language.</summary>
-    public static string BuildCsv(IEnumerable<ProgramListItem> items) =>
+    public static string BuildCsv(IEnumerable<ProgramListItem> items, string? separator = null) =>
         CsvWriter.Document(CsvHeader, items.Select(item => new[]
         {
             item.Name,
@@ -41,7 +41,7 @@ public static class ProgramListExport
             item.LastUsedOn?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? string.Empty,
             item.Kind.ToString(),
             item.WingetId,
-        }));
+        }), separator);
 }
 
 /// <summary>What one exported program carries. Built from a row, so nothing else of the entry can slip into a file.</summary>

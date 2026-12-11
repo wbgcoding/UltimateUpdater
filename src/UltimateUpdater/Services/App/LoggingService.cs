@@ -384,6 +384,9 @@ public sealed class LoggingService
         // repr of a path), an 8.3 short name ("C:\Users\USER~1"), another account's profile.
         (new Regex(@"(?i)\b[a-z]:(\\{1,2}|/)Users\1(?!Public\b|Default\b|All Users\b)[^\\/\s""'`:*?<>|]+",
             RegexOptions.Compiled), "%USERPROFILE%"),
+        // The host of a UNC path (\\SERVER\share): a machine name of the user's network. Not after a drive colon or another
+        // backslash (a doubled-backslash path), and not the \\?\ and \\.\ device prefixes.
+        (new Regex(@"(?<![\w:.\\])\\\\(?![?.]\\)[^\\\s""'/]+(?=\\)", RegexOptions.Compiled), @"\\***"),
         // A bare GitHub, npm or GitLab token, recognisable by its own prefix wherever it appears.
         (new Regex(@"\b(gh[pousr]_|github_pat_|npm_|glpat-)[A-Za-z0-9_\-]{20,}", RegexOptions.Compiled), "$1***"),
         // "Bearer ..." echoed without the header name in front of it.

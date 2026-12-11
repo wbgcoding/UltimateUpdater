@@ -93,6 +93,8 @@ internal sealed class CliTestKit : IDisposable
 
         public HashSet<string> FailInstall { get; } = [];
 
+        public HashSet<string> NotApplicableInstall { get; } = [];
+
         public string Id => id;
 
         public UpdateCategory Category => UpdateCategory.DeveloperTools;
@@ -115,6 +117,9 @@ internal sealed class CliTestKit : IDisposable
         {
             lock (Installed)
                 Installed.Add(item.Id);
+
+            if (NotApplicableInstall.Contains(item.Id))
+                throw new NotApplicableException("no version fits");
 
             return FailInstall.Contains(item.Id) ? throw new InvalidOperationException("stub failure") : Task.CompletedTask;
         }

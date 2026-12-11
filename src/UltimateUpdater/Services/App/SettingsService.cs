@@ -680,7 +680,8 @@ public sealed partial class SettingsService
 
         AutomationSettingsNormalizer.MigrateLegacyScanFields(settings, apply: settings.SchemaVersion < 3);
 
-        settings.SchemaVersion = AppSettings.CurrentSchemaVersion;
+        // A file written by a newer build keeps its version: lowering it would run that build's migration a second time.
+        settings.SchemaVersion = Math.Max(settings.SchemaVersion, AppSettings.CurrentSchemaVersion);
     }
 
     /// <summary>

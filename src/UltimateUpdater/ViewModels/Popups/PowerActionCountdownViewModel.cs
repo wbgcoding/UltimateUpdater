@@ -8,11 +8,12 @@ namespace UltimateUpdater.ViewModels.Popups;
 public sealed partial class PowerActionCountdownViewModel : ObservableObject, IDisposable
 {
     private readonly TimeProvider _time;
-    private readonly DateTimeOffset _deadline;
-    private readonly ITimer _timer;
     private readonly object _gate = new();
+    private DateTimeOffset _deadline;
+    private ITimer? _timer;
     private bool _finished;
 
+    /// <summary>Does not tick yet: the clock runs from <see cref="Start"/>, which the window calls once it is on screen, so the time the user sees is the full countdown.</summary>
     public PowerActionCountdownViewModel(PowerAction action, string reason, TimeProvider time)
     {
         Kind = action;
@@ -20,7 +21,25 @@ public sealed partial class PowerActionCountdownViewModel : ObservableObject, ID
         _time = time;
         _deadline = time.GetUtcNow() + PowerActionPrompt.Countdown;
         Remaining = PowerActionPrompt.Countdown;
-        _timer = time.CreateTimer(_ => Tick(), null, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+    }
+
+    /// <summary>The answer once it is given (true = go ahead, false = cancelled), null while open. A window that subscribes late reads it instead of waiting for an event it missed.</summary>
+    public bool? Outcome { get; private set; }
+
+    /// <summary>Sets the deadline to the full countdown from now and starts the one-second clock. Does nothing twice or after an answer.</summary>
+    public void Start()
+    {
+        lock (_gate)
+        {
+            if (_finished || _timer is not null)
+                return;
+
+            _deadline = _time.GetUtcNow() + PowerActionPrompt.Countdown;
+            Remaining = PowerActionPrompt.Countdown;
+            _timer = _time.CreateTimer(_ => Tick(), null, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+        }
+
+        OnPropertyChanged(string.Empty);
     }
 
     public LocalizationService Loc => LocalizationService.Instance;
@@ -81,12 +100,13 @@ public sealed partial class PowerActionCountdownViewModel : ObservableObject, ID
                 return;
 
             _finished = true;
+            Outcome = execute;
         }
 
-        _timer.Dispose();
+        _timer?.Dispose();
         Finished?.Invoke(execute);
     }
 
     /// <summary>Stops the clock without answering; a window that closes by any other way calls <see cref="CancelCommand"/> first.</summary>
-    public void Dispose() => _timer.Dispose();
+    public void Dispose() => _timer?.Dispose();
 }

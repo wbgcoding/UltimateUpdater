@@ -76,6 +76,30 @@ public class PowerActionPromptTests : IDisposable
     }
 
     [Fact]
+    public async Task A_guard_that_says_work_is_running_stops_the_request_after_the_countdown()
+    {
+        Dialogs.SuppressInteractiveDialogs = false;
+        PowerActionPrompt.WindowHost = (_, _) => Task.FromResult(true);
+
+        Assert.False(await PowerActionPrompt.RunAsync(PowerAction.Shutdown, "Git", null, () => false));
+        Assert.Empty(_executed);
+
+        Assert.True(await PowerActionPrompt.RunAsync(PowerAction.Shutdown, "Git", null, () => true));
+        Assert.Equal([PowerAction.Shutdown], _executed);
+    }
+
+    [Fact]
+    public async Task Prompts_that_finish_at_once_never_leave_a_stale_answer_behind()
+    {
+        Dialogs.SuppressInteractiveDialogs = false;
+        PowerActionPrompt.WindowHost = (_, _) => Task.FromResult(true);
+        Assert.True(await PowerActionPrompt.RunAsync(PowerAction.Restart, "Git"));
+
+        PowerActionPrompt.WindowHost = (_, _) => Task.FromResult(false);
+        Assert.False(await PowerActionPrompt.RunAsync(PowerAction.Restart, "Git"));
+    }
+
+    [Fact]
     public async Task A_cancelled_prompt_runs_nothing()
     {
         Dialogs.SuppressInteractiveDialogs = false;

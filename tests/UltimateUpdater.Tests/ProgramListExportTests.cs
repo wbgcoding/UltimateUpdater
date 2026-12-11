@@ -29,7 +29,7 @@ public class ProgramListExportTests
     [Fact]
     public void Csv_quotes_commas_and_doubles_quotes()
     {
-        var csv = ProgramListExport.BuildCsv([Item("Tool, \"Pro\"", "A;B", "1.0", 2048)]);
+        var csv = ProgramListExport.BuildCsv([Item("Tool, \"Pro\"", "A;B", "1.0", 2048)], ",");
         var lines = csv.Split("\r\n", StringSplitOptions.RemoveEmptyEntries);
 
         Assert.Equal("Name,Publisher,Version,Size (bytes),Installed,Last used,Kind,Winget id", lines[0]);
@@ -37,9 +37,27 @@ public class ProgramListExportTests
     }
 
     [Fact]
+    public void Csv_separates_with_the_list_separator_of_the_current_culture()
+    {
+        var previous = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("de-DE");
+        try
+        {
+            var lines = ProgramListExport.BuildCsv([Item("Tool", "Acme", "1.0", 2048)]).Split("\r\n", StringSplitOptions.RemoveEmptyEntries);
+
+            Assert.Equal("Name;Publisher;Version;Size (bytes);Installed;Last used;Kind;Winget id", lines[0]);
+            Assert.Equal("Tool;Acme;1.0;2048;;;Program;", lines[1]);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = previous;
+        }
+    }
+
+    [Fact]
     public void Csv_neutralises_a_leading_equals_sign()
     {
-        var csv = ProgramListExport.BuildCsv([Item("=HYPERLINK(\"http://x\")", "+cmd", "-1", null), Item("@SUM(A1)")]);
+        var csv = ProgramListExport.BuildCsv([Item("=HYPERLINK(\"http://x\")", "+cmd", "-1", null), Item("@SUM(A1)")], ",");
 
         Assert.DoesNotContain("\r\n=", csv);
         Assert.Contains("'=HYPERLINK", csv);
@@ -56,7 +74,7 @@ public class ProgramListExportTests
     [InlineData("a;\"-2\"", "\"a;\"\"'-2\"\"\"")]
     public void Csv_neutralises_a_formula_after_a_separator_in_any_column(string value, string expected)
     {
-        Assert.Equal("x," + expected, CsvWriter.Row(["x", value]));
+        Assert.Equal("x," + expected, CsvWriter.Row(["x", value], ","));
     }
 
     [Theory]
@@ -66,7 +84,7 @@ public class ProgramListExportTests
     [InlineData("a=b")]
     public void Csv_leaves_a_normal_name_with_inner_operators_unchanged(string value)
     {
-        Assert.Equal("x," + value, CsvWriter.Row(["x", value]));
+        Assert.Equal("x," + value, CsvWriter.Row(["x", value], ","));
     }
 
     [Theory]
@@ -95,7 +113,7 @@ public class ProgramListExportTests
         };
 
         var item = ProgramListItem.From(entry, null);
-        var csv = ProgramListExport.BuildCsv([item]);
+        var csv = ProgramListExport.BuildCsv([item], ",");
         var text = ProgramListExport.BuildText([item]);
 
         foreach (var output in new[] { csv, text })

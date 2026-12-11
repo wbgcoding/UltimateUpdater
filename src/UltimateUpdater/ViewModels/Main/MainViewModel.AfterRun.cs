@@ -117,6 +117,27 @@ public partial class MainViewModel
             waited += AfterRunBusyPoll;
         }
 
-        await PowerActionPrompt.RunAsync(action, reason, owner);
+        await PowerActionPrompt.RunAsync(action, reason, owner, StillIdleForPowerAction);
+    }
+
+    /// <summary>Asked right before the power request: false (and a note) when an install or cleanup started during the countdown. Read on the UI thread, where the work state lives.</summary>
+    private bool StillIdleForPowerAction()
+    {
+        var idle = true;
+        void Check()
+        {
+            if (!WorkIsRunning)
+                return;
+
+            idle = false;
+            AfterRunNote = Loc["AfterRunSkippedBusy"];
+        }
+
+        if (Application.Current?.Dispatcher is { } dispatcher && !dispatcher.CheckAccess())
+            dispatcher.Invoke(Check);
+        else
+            Check();
+
+        return idle;
     }
 }
