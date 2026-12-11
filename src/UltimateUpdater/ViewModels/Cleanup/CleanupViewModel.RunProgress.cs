@@ -159,6 +159,7 @@ public partial class CleanupViewModel
             return;
 
         CleanPercent = Math.Min(100, items.Sum(i => i.IsDone ? 100 : i.Percent) / items.Count);
+        AnnounceCleanProgress(items);
 
         var running = items.Where(i => i.IsCleaning).ToList();
 

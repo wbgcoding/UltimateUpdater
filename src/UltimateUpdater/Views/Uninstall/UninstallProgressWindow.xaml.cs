@@ -26,6 +26,8 @@ public partial class UninstallProgressWindow
 
         void OnLanguageChanged(object? sender, PropertyChangedEventArgs e) => (DataContext as UninstallProgressViewModel)?.RefreshText();
 
+        void OnAnnouncement(string text, bool important) => Announcer.Announce(this, text, important);
+
         // The search's clock: the elapsed time moves once a second while it runs.
         var clock = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         clock.Tick += (_, _) => (DataContext as UninstallProgressViewModel)?.TickElapsed();
@@ -35,12 +37,14 @@ public partial class UninstallProgressWindow
         {
             clock.Start();
             Source.PropertyChanged += OnSourceChanged;
+            Source.Announcement += OnAnnouncement;
             LocalizationService.Instance.PropertyChanged += OnLanguageChanged;
         };
         Closed += (_, _) =>
         {
             clock.Stop();
             Source.PropertyChanged -= OnSourceChanged;
+            Source.Announcement -= OnAnnouncement;
             LocalizationService.Instance.PropertyChanged -= OnLanguageChanged;
         };
 
