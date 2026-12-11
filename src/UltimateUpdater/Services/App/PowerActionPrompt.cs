@@ -41,7 +41,8 @@ public static class PowerActionPrompt
     private static Window? _openWindow;
 
     /// <summary>Shows the countdown and, if it ends in "go ahead", asks Windows to restart or shut down. True only when Windows accepted the request; false on cancel, close, a headless run or a refusal. A call while a prompt is open raises that window and returns the same task.</summary>
-    public static Task<bool> RunAsync(PowerAction action, string reason, Window? owner = null)
+    /// <param name="stillAllowed">Asked once more right before Windows is told to act, after the countdown ran out or "now" was clicked; false skips the request (work started meanwhile). Null = always allowed.</param>
+    public static Task<bool> RunAsync(PowerAction action, string reason, Window? owner = null, Func<bool>? stillAllowed = null)
     {
         if (PromptOverride is { } over)
             return over(action, reason, owner);
@@ -61,8 +62,27 @@ public static class PowerActionPrompt
                 return _open;
             }
 
-            _open = RunCoreAsync(action, reason, owner);
-            return _open;
+            var task = RunCoreAsync(action, reason, owner, stillAllowed);
+            _open = task;
+
+            // Cleared here, after the assignment, so a prompt that finished synchronously cannot leave itself behind as the open one.
+            _ = task.ContinueWith(
+                finished =>
+                {
+                    lock (Gate)
+                    {
+                        if (ReferenceEquals(_open, finished))
+                        {
+                            _open = null;
+                            _openWindow = null;
+                        }
+                    }
+                },
+                CancellationToken.None,
+                TaskContinuationOptions.ExecuteSynchronously,
+                TaskScheduler.Default);
+
+            return task;
         }
     }
 
@@ -73,30 +93,26 @@ public static class PowerActionPrompt
             _openWindow = window;
     }
 
-    private static async Task<bool> RunCoreAsync(PowerAction action, string reason, Window? owner)
+    private static async Task<bool> RunCoreAsync(PowerAction action, string reason, Window? owner, Func<bool>? stillAllowed)
     {
-        try
-        {
-            var viewModel = new PowerActionCountdownViewModel(action, reason, Time);
-            var go = await WindowHost(viewModel, owner);
-            if (!go)
-                return false;
+        var viewModel = new PowerActionCountdownViewModel(action, reason, Time);
+        var go = await WindowHost(viewModel, owner);
+        if (!go)
+            return false;
 
-            Log?.Invoke($"Power action {Name(action)} requested: {reason}");
-            var accepted = await Executor(action);
-            if (!accepted)
-                Dialogs.Error(LocalizationService.Instance["PowerActionFailed"]);
-
-            return accepted;
-        }
-        finally
+        // The countdown ran for minutes: work the user started meanwhile must not be cut off by the request.
+        if (stillAllowed is not null && !stillAllowed())
         {
-            lock (Gate)
-            {
-                _open = null;
-                _openWindow = null;
-            }
+            Log?.Invoke($"Power action {Name(action)} skipped: work is running again");
+            return false;
         }
+
+        Log?.Invoke($"Power action {Name(action)} requested: {reason}");
+        var accepted = await Executor(action);
+        if (!accepted)
+            Dialogs.Error(LocalizationService.Instance["PowerActionFailed"]);
+
+        return accepted;
     }
 
     /// <summary>The program and arguments of the request: the system directory's own <c>shutdown.exe</c>, never a name looked up on the search path.</summary>
