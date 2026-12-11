@@ -1632,7 +1632,7 @@ SOFTWARE.
 END OF Sergio0694/ComputeSharp NOTICES AND INFORMATION
 
 ==============================================================================
-Raffinert.FuzzySharp 6.0.2
+Raffinert.FuzzySharp 7.0.0
 ==============================================================================
 
 Licence: MIT
