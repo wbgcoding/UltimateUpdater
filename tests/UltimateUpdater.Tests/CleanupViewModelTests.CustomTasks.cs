@@ -149,7 +149,7 @@ public partial class CleanupViewModelTests
         Assert.True(row.Target.NeedsElevation);
         Assert.False(row.NeedsElevation);
         Assert.False(row.ShowsElevationHint);
-        Assert.Equal(CustomTaskWorker.JobKind, CleanupViewModel.ElevatedJobKindFor(CleanupKind.CustomTask));
+        Assert.Throws<InvalidOperationException>(() => CleanupViewModel.ElevatedJobKindFor(CleanupKind.CustomTask));
         Assert.True(row.ShowsCustomNote);
     }
 
