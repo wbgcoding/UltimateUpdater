@@ -4970,4 +4970,76 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Movido para quarentena durante 14 dias</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Tarefas personalizadas</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Adicionar tarefa</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Cria a tua própria limpeza para uma pasta à tua escolha.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Editar tarefa</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Eliminar tarefa</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Eliminar a tarefa «{0}»? Os ficheiros não são alterados.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: tudo, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: mais antigos que {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: ficheiros com o nome {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: ficheiros maiores que {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: ficheiros menores que {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>eliminados</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>para a reciclagem</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>movidos para {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>comprimidos para {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minutos</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>horas</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>dias</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Executa com direitos de administrador</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Ainda não há tarefas. Adiciona uma para uma pasta que queiras manter arrumada.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>Os ficheiros correspondentes são eliminados em definitivo e não podem ser restaurados depois.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>Os ficheiros correspondentes vão para a reciclagem e podem ser restaurados a partir daí.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>Os ficheiros correspondentes são movidos para a pasta escolhida, comprimidos se quiseres, e removidos da origem.</value>
+  </data>
 </root>

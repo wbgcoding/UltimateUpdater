@@ -4970,4 +4970,76 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Voor 14 dagen naar quarantaine verplaatst</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Eigen taken</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Taak toevoegen</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Maak je eigen opruiming voor een map naar keuze.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Taak bewerken</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Taak verwijderen</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>De taak "{0}" verwijderen? Bestanden blijven ongemoeid.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: alles, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: ouder dan {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: bestanden met de naam {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: bestanden groter dan {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: bestanden kleiner dan {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>verwijderd</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>naar de prullenbak</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>verplaatst naar {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>gezipt naar {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minuten</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>uren</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>dagen</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Wordt uitgevoerd met beheerdersrechten</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Nog geen taken. Voeg er een toe voor een map die je netjes wilt houden.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>De passende bestanden worden definitief verwijderd en zijn daarna niet meer te herstellen.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>De passende bestanden gaan naar de prullenbak en zijn daar te herstellen.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>De passende bestanden worden naar de gekozen map verplaatst, desgewenst gezipt, en uit de bron verwijderd.</value>
+  </data>
 </root>

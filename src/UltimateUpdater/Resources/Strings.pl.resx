@@ -4970,4 +4970,76 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Przeniesiono do kwarantanny na 14 dni</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Własne zadania</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Dodaj zadanie</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Utwórz własne czyszczenie dla wybranego folderu.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Edytuj zadanie</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Usuń zadanie</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Usunąć zadanie „{0}”? Pliki pozostaną nietknięte.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: wszystko, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: starsze niż {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: pliki o nazwie {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: pliki większe niż {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: pliki mniejsze niż {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>usuwane</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>do kosza</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>przenoszone do {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>pakowane do {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minut</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>godzin</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>dni</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Działa z uprawnieniami administratora</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Brak zadań. Dodaj zadanie dla folderu, który chcesz utrzymać w porządku.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>Pasujące pliki są usuwane na stałe i nie można ich później przywrócić.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>Pasujące pliki trafiają do kosza i można je stamtąd przywrócić.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>Pasujące pliki są przenoszone do wybranego folderu, opcjonalnie spakowane, i usuwane ze źródła.</value>
+  </data>
 </root>

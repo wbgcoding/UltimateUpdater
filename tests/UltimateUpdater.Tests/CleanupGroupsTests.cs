@@ -269,7 +269,8 @@ public class CleanupGroupsTests
             .Select(key => key!.Value)
             .ToHashSet();
 
-        foreach (var key in CleanupGroups.Order)
+        // The custom tasks section is filled from the user's own tasks, never from the built-in catalog.
+        foreach (var key in CleanupGroups.Order.Where(k => k != CleanupGroupKey.CustomTasks))
             Assert.Contains(key, byKey);
     }
 
@@ -305,11 +306,12 @@ public class CleanupGroupsTests
         Assert.Equal(CleanupGroupKey.SystemRepair, CleanupGroups.For(defrag));
     }
 
-    /// <summary>The section that frees no space is last, and says so instead of showing a size.</summary>
+    /// <summary>The section that frees no space is last of the built-in ones (the user's own tasks follow), and says so instead of showing a size.</summary>
     [Fact]
     public void Maintenance_and_repair_is_last_and_carries_the_no_space_hint()
     {
-        Assert.Equal(CleanupGroupKey.SystemRepair, CleanupGroups.Order[^1]);
+        Assert.Equal(CleanupGroupKey.CustomTasks, CleanupGroups.Order[^1]);
+        Assert.Equal(CleanupGroupKey.SystemRepair, CleanupGroups.Order[^2]);
         Assert.True(
             CleanupGroups.Order.ToList().IndexOf(CleanupGroupKey.ProgramsAndLeftovers)
             < CleanupGroups.Order.ToList().IndexOf(CleanupGroupKey.Drivers));

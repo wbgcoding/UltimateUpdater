@@ -4970,4 +4970,76 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>14日間、隔離に移動しました</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>カスタムタスク</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>タスクを追加</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>選んだフォルダー用の独自のクリーンアップを作成します。</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>タスクを編集</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>タスクを削除</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>タスク「{0}」を削除しますか？ファイルには影響しません。</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: すべて、{1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: {1}より古い、{2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: 名前が{1}のファイル、{2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: {1}より大きいファイル、{2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: {1}より小さいファイル、{2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>ごみ箱へ</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>{0}へ移動</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>{0}へ圧縮</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>分</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>日</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>管理者権限で実行</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>タスクはまだありません。整理しておきたいフォルダー用に追加してください。</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>該当するファイルは完全に削除され、後から復元することはできません。</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>該当するファイルはごみ箱に移動され、そこから元に戻せます。</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>該当するファイルは選んだフォルダーへ移動され（必要なら圧縮）、元の場所からなくなります。</value>
+  </data>
 </root>

@@ -19,7 +19,7 @@ public partial class CleanupViewModel
         if (!HelperUsable || ElevationService.IsElevated)
             return;
 
-        var rows = selected.Where(i => i.IsAdminUnmeasured && i.Target.NeedsElevation).ToList();
+        var rows = selected.Where(i => i.IsAdminUnmeasured && i.NeedsElevation).ToList();
         if (rows.Count == 0)
             return;
 

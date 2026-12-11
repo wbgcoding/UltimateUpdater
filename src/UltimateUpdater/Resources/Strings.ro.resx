@@ -4970,4 +4970,76 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Mutat în carantină pentru 14 zile</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Sarcini personalizate</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Adaugă sarcină</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Creează propria curățare pentru un dosar la alegere.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Editează sarcina</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Șterge sarcina</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Ștergi sarcina „{0}”? Fișierele nu sunt atinse.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: tot, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: mai vechi de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: fișiere numite {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: fișiere mai mari de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: fișiere mai mici de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>șterse</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>în Coșul de reciclare</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>mutate în {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>arhivate în {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minute</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>zile</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Rulează cu drepturi de administrator</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Încă nu există sarcini. Adaugă una pentru un dosar pe care vrei să-l ții în ordine.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>Fișierele potrivite sunt șterse definitiv și nu mai pot fi restaurate.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>Fișierele potrivite merg în Coșul de reciclare și pot fi restaurate de acolo.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>Fișierele potrivite sunt mutate în dosarul ales, arhivate dacă vrei, și scoase din sursă.</value>
+  </data>
 </root>

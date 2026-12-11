@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 
 namespace UltimateUpdater.ViewModels.Cleanup;
 
@@ -87,10 +88,15 @@ public partial class CleanupViewModel : ObservableObject
 
     private readonly CleanupHistoryService _cleanupHistory;
 
+    /// <summary>The user's custom tasks, shown as the last section; null in a view model without them (the unattended runner builds none).</summary>
+    private readonly CustomCleanupTaskStore? _customTasks;
+
     public CleanupViewModel(
         CleanupService service, LoggingService logging, SettingsService settings, ElevatedHost? elevated = null,
-        CleanupHistoryService? history = null, Func<Action<string>?, IReadOnlyList<CleanupTarget>>? catalogBuilder = null)
+        CleanupHistoryService? history = null, Func<Action<string>?, IReadOnlyList<CleanupTarget>>? catalogBuilder = null,
+        CustomCleanupTaskStore? customTasks = null)
     {
+        _customTasks = customTasks;
         _service = service;
         service.UninstallHost ??= elevated;
         _logging = logging;
@@ -103,6 +109,8 @@ public partial class CleanupViewModel : ObservableObject
         RefreshDriveFree();
 
         CatalogReadyTask = LoadCatalogAsync();
+        if (_customTasks is not null)
+            _customTasks.Changed += OnCustomTasksChanged;
 
         foreach (var entry in _cleanupHistory.Load())
             History.Add(new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry, RestoreFromHistoryAsync, RestoreBackupExists));
@@ -139,11 +147,16 @@ public partial class CleanupViewModel : ObservableObject
         {
             // A builder that ignores the user's ages (a test's own list) still gets them applied; the real catalogue already has them.
             var ages = new Dictionary<string, int>(_settings.Current.CleanupMinFileAgeHours, StringComparer.Ordinal);
-            var (targets, optimized) = await Task.Run(() =>
+            var (builtTargets, optimized) = await Task.Run(() =>
             {
                 var built = CleanupMinFileAge.ApplyAll(_catalogBuilder(_logging.Warn), ages);
                 return (built, ReadLastOptimized(built));
             });
+
+            // The user's own tasks follow the built-in rows; they are never part of the catalogue the worker and the unattended runs use.
+            var targets = _customTasks is null
+                ? builtTargets
+                : [.. builtTargets, .. CleanupCatalog.CustomTaskTargets(_customTasks.All())];
 
             await _catalogDispatcher.InvokeAsync(() =>
             {
@@ -156,7 +169,7 @@ public partial class CleanupViewModel : ObservableObject
                 // A row's "needs admin" mark must reflect what is already true when the catalogue appears: the helper may have been started earlier by an install.
                 SetElevationHints(show: !HasElevationAvailable());
 
-                MigrateLegacySelection(targets);
+                MigrateLegacySelection(builtTargets);
                 InitializeExpansion();
                 InitializeSort();
                 InitializeProfiles();
@@ -220,22 +233,7 @@ public partial class CleanupViewModel : ObservableObject
     private (IReadOnlyList<CleanupItemViewModel> Items, IReadOnlyList<CleanupGroupViewModel> Groups) BuildItemsAndGroups(
         IReadOnlyList<CleanupTarget> targets)
     {
-        var built = targets
-            .Select(target => new CleanupItemViewModel(
-                target, RefreshTotals, PermanentlyExcludePath,
-                target.Kind == CleanupKind.RecycleBin ? _settings.Current.CleanupRecycleBinMinAgeDays : 0,
-                target.Kind == CleanupKind.RecycleBin ? OnRecycleBinMinAgeDaysChanged : null))
-            .ToList();
-
-        foreach (var item in built.Where(i => i.IsComponentCleanup))
-            item.ComponentStoreHost = this;
-
-        foreach (var item in built)
-        {
-            item.RescanCommand = RescanItemCommand;
-            item.MeasureWithAdminCommand = MeasureWithAdminCommand;
-            item.MinFileAgeChanged = OnMinFileAgeChanged;
-        }
+        var built = targets.Select(CreateItem).ToList();
 
         // Fixed once and never rebuilt, in a stable order, so an Expander the user opened never resets while a scan fills in figures.
         var builtGroups = CleanupGroups.Order
@@ -244,13 +242,35 @@ public partial class CleanupViewModel : ObservableObject
                 key == CleanupGroupKey.Registry ? () => _settings.Current.RegistryCleanup : null,
                 key == CleanupGroupKey.Registry ? _logging : null,
                 WillSkipForMissingAdmin))
-            .Where(group => group.Items.Count > 0)
+            .Where(group => group.Items.Count > 0 || group.KeepsWhenEmpty && _customTasks is not null)
             .ToList();
 
         foreach (var group in builtGroups)
+        {
             group.RescanCommand = RescanGroupCommand;
+            group.AddTaskCommand = AddCustomTaskCommand;
+        }
 
         return (built, builtGroups);
+    }
+
+    /// <summary>One row with its commands wired; shared by the first build and by the custom tasks section when a task is added or changed.</summary>
+    private CleanupItemViewModel CreateItem(CleanupTarget target)
+    {
+        var item = new CleanupItemViewModel(
+            target, RefreshTotals, PermanentlyExcludePath,
+            target.Kind == CleanupKind.RecycleBin ? _settings.Current.CleanupRecycleBinMinAgeDays : 0,
+            target.Kind == CleanupKind.RecycleBin ? OnRecycleBinMinAgeDaysChanged : null);
+
+        if (item.IsComponentCleanup)
+            item.ComponentStoreHost = this;
+
+        item.RescanCommand = RescanItemCommand;
+        item.MeasureWithAdminCommand = MeasureWithAdminCommand;
+        item.MinFileAgeChanged = OnMinFileAgeChanged;
+        item.EditCommand = EditCustomTaskCommand;
+        item.DeleteCommand = DeleteCustomTaskCommand;
+        return item;
     }
 
     /// <summary>True once admin rights are available: the process is elevated or the app-wide helper is connected. Read live so a helper started or lost after the dialog opened is reflected.</summary>
@@ -372,6 +392,9 @@ public partial class CleanupViewModel : ObservableObject
     internal void Discard()
     {
         _windowAttached = false;
+        if (_customTasks is not null)
+            _customTasks.Changed -= OnCustomTasksChanged;
+
         if (_elevated is not null)
         {
             _elevated.StateChanged -= OnElevatedStateChanged;

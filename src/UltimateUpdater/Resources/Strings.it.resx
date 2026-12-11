@@ -4970,4 +4970,76 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Spostato in quarantena per 14 giorni</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Attività personalizzate</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Aggiungi attività</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Crea una pulizia personalizzata per una cartella a tua scelta.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Modifica attività</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Elimina attività</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Eliminare l'attività «{0}»? I file non vengono toccati.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: tutto, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: più vecchi di {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: file chiamati {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: file più grandi di {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: file più piccoli di {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>eliminati</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>nel cestino</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>spostati in {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>compressi in {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minuti</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>giorni</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Viene eseguita con diritti di amministratore</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Ancora nessuna attività. Aggiungine una per una cartella da tenere in ordine.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>I file corrispondenti vengono eliminati definitivamente e non si possono più ripristinare.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>I file corrispondenti vanno nel cestino e da lì si possono ripristinare.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>I file corrispondenti vengono spostati nella cartella scelta, se vuoi compressi, e rimossi dall'origine.</value>
+  </data>
 </root>

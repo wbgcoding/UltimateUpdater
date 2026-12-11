@@ -76,6 +76,7 @@ public partial class CleanupWindow
         WindowBackdropType = ThemeService.ActiveBackdrop;
         DataContext = viewModel;
         _viewModel = viewModel;
+        WireCustomTasks();
         DialogSizing.FitToWorkArea(this);
 
         // Remembered size and place, else the default clamped to the screen the main window is on. Registered after FitToWorkArea, so it has the last word on the size.

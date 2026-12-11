@@ -19,6 +19,8 @@ public partial class CleanupViewModel
     {
         OnPropertyChanged(nameof(IsBusy));
         NotifyRescanCanExecuteChanged();
+        if (!value)
+            AfterScanOrRunForCustomRows();
     }
 
     /// <summary>Asks for administrator rights before measuring: without them sfc, the DISM sequence and Disk Cleanup do nothing and Windows' temp folders cannot be measured or emptied in full. Declining is a normal answer: the run continues unelevated and the affected rows are marked skipped. Returns true when the user said no (or the helper could not be started).</summary>
@@ -132,7 +134,7 @@ public partial class CleanupViewModel
     /// <summary>Which targets this run hands to the elevated helper, none when there is no helper. Reads the helper's state now, since the scan's answer can be stale.</summary>
     private List<CleanupItemViewModel> ElevatedItems(IEnumerable<CleanupItemViewModel> items) =>
         !ElevationService.IsElevated && HelperUsable
-            ? items.Where(i => i.Target.NeedsElevation).ToList()
+            ? items.Where(i => i.NeedsElevation).ToList()
             : [];
 
     private CleanupItemViewModel? ItemFor(string? id) =>
@@ -386,7 +388,7 @@ public partial class CleanupViewModel
                 // Rows the helper cannot reach are not measured at all (a floor figure would read as the total): they say so and offer the link.
                 if (!quietMode && !ElevationService.IsElevated)
                 {
-                    adminUnreached = scope.Where(i => i.Target.NeedsElevation && !elevated.Contains(i)).ToList();
+                    adminUnreached = scope.Where(i => i.NeedsElevation && !elevated.Contains(i)).ToList();
                     MarkUnmeasured(adminUnreached);
                 }
 
@@ -458,7 +460,7 @@ public partial class CleanupViewModel
 
             // Bounded parallelism, min(4, core count): a serial walk would take the sum of every target's scan, while unbounded would make every folder and registry scan fight over the same disk and hives. A prescan leaves out targets needing rights it lacks; they are measured on open.
             var skipped = quietMode && !ElevationService.IsElevated
-                ? scope.Where(item => item.Target.NeedsElevation && !elevated.Contains(item)).ToList()
+                ? scope.Where(item => item.NeedsElevation && !elevated.Contains(item)).ToList()
                 : [];
             skipped.AddRange(helperMissed.Except(skipped));
             if (quietMode && IsCurrentScan())
@@ -503,6 +505,7 @@ public partial class CleanupViewModel
                         var message = CleanupWorker.ScanMessage(item.Target.Id, result);
                         item.Bytes = result.Bytes;
                         item.Files = result.Files;
+                        item.CustomRefusedKey = result.RefusedKey;
                         item.SetLeftoverCandidates(message.LeftoverCandidates);
                         item.SetDriverCandidates(message.DriverDeviceCandidates, message.DriverPackageCandidates);
                         item.SetOldPythonVersionCandidates(message.PythonVersionCandidates);

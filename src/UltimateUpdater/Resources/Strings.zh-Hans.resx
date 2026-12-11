@@ -4970,4 +4970,76 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>已移入隔离区，保留 14 天</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>自定义任务</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>添加任务</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>为你选择的文件夹创建自己的清理。</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>编辑任务</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>删除任务</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>删除任务“{0}”？文件不会受影响。</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}：全部，{1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}：早于{1}，{2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}：名称为{1}的文件，{2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}：大于{1}的文件，{2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}：小于{1}的文件，{2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>移到回收站</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>移动到{0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>压缩到{0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>分钟</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>小时</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>天</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>以管理员权限运行</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>还没有任务。为想保持整洁的文件夹添加一个。</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>匹配的文件会被永久删除，之后无法恢复。</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>匹配的文件会移到回收站，可以从那里恢复。</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>匹配的文件会移动到你选择的文件夹（可选压缩），并从源位置移除。</value>
+  </data>
 </root>

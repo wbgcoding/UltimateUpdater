@@ -4,6 +4,7 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 
 namespace UltimateUpdater.ViewModels.Cleanup;
 
@@ -284,6 +285,7 @@ public partial class CleanupViewModel
         CleanupKind.SystemRepair or CleanupKind.RestorePoints => "cleanup-repair",
         // The machine-lane picks of the leftover programs row (Program Files, ProgramData) move into the machine quarantine on their own job kind.
         CleanupKind.LeftoverInstalls => CleanupWorker.LeftoverQuarantineKind,
+        CleanupKind.CustomTask => CustomTaskWorker.JobKind,
         CleanupKind.DiskCleanup => "cleanup-diskcleanup",
         CleanupKind.Defragmentation => "cleanup-defrag",
         CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions => "cleanup-registry",

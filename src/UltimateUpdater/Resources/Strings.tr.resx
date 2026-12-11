@@ -4970,4 +4970,76 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>14 günlüğüne karantinaya taşındı</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Özel görevler</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Görev ekle</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Seçtiğin bir klasör için kendi temizliğini oluştur.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Görevi düzenle</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Görevi sil</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>"{0}" görevi silinsin mi? Dosyalara dokunulmaz.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: her şey, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: şundan eski: {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: adı {1} olan dosyalar, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: {1} boyutundan büyük dosyalar, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: {1} boyutundan küçük dosyalar, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>silinir</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>geri dönüşüm kutusuna</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>{0} konumuna taşınır</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>{0} konumuna sıkıştırılır</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>dakika</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>saat</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>gün</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Yönetici haklarıyla çalışır</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Henüz görev yok. Düzenli tutmak istediğin bir klasör için bir görev ekle.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>Eşleşen dosyalar kalıcı olarak silinir ve sonradan geri alınamaz.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>Eşleşen dosyalar geri dönüşüm kutusuna gider ve oradan geri alınabilir.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>Eşleşen dosyalar seçtiğin klasöre taşınır, istersen sıkıştırılır ve kaynaktan kaldırılır.</value>
+  </data>
 </root>

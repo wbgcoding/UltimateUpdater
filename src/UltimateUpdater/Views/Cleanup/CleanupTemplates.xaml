@@ -79,6 +79,14 @@
                 <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                     <MenuItem Header="{Binding RescanHeader}"
                               Command="{Binding RescanCommand}" CommandParameter="{Binding}"/>
+                    <!-- A custom task's own entries: change it or remove it. -->
+                    <Separator Visibility="{Binding IsCustomTask, Converter={StaticResource BoolToVisibility}}"/>
+                    <MenuItem x:Name="EditTaskMenuItem" Header="{Binding EditHeader}"
+                              Command="{Binding EditCommand}" CommandParameter="{Binding}"
+                              Visibility="{Binding IsCustomTask, Converter={StaticResource BoolToVisibility}}"/>
+                    <MenuItem x:Name="DeleteTaskMenuItem" Header="{Binding DeleteHeader}"
+                              Command="{Binding DeleteCommand}" CommandParameter="{Binding}"
+                              Visibility="{Binding IsCustomTask, Converter={StaticResource BoolToVisibility}}"/>
                 </ContextMenu>
             </Border.ContextMenu>
             <Border.Style>
@@ -297,6 +305,12 @@
                 <TextBlock Text="{Binding Description}" FontSize="11" TextWrapping="Wrap"
                            Margin="0,2,12,0"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+                <!-- A custom task row only: why it cannot run (a folder the safety rules refuse), or that it runs with administrator rights. -->
+                <TextBlock x:Name="CustomTaskNote" Text="{Binding CustomNoteText, Mode=OneWay}" FontSize="11" TextWrapping="Wrap"
+                           Margin="0,2,12,0"
+                           Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                           Visibility="{Binding ShowsCustomNote, Converter={StaticResource BoolToVisibility}}"/>
 
                 <!-- A drive optimisation row: when Windows last optimised the drive. -->
                 <TextBlock x:Name="DefragLastRunLine" Text="{Binding DefragLastRunText, Mode=OneWay}" FontSize="11" TextWrapping="Wrap"

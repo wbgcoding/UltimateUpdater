@@ -4970,4 +4970,76 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Für 14 Tage in Quarantäne verschoben</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Eigene Aufgaben</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Aufgabe hinzufügen</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Eigene Bereinigung für einen Ordner deiner Wahl anlegen.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Aufgabe bearbeiten</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Aufgabe löschen</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Aufgabe „{0}“ löschen? Dateien bleiben unberührt.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: alles, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: älter als {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: Dateien namens {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: Dateien größer als {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: Dateien kleiner als {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>gelöscht</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>in den Papierkorb</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>verschoben nach {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>gepackt nach {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>Minuten</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>Stunden</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>Tage</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Läuft mit Admin-Rechten</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Noch keine Aufgaben. Lege eine für einen Ordner an, den du aufgeräumt halten willst.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>Die passenden Dateien werden endgültig gelöscht und lassen sich danach nicht wiederherstellen.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>Die passenden Dateien kommen in den Papierkorb und lassen sich von dort zurückholen.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>Die passenden Dateien werden in den gewählten Ordner verschoben, auf Wunsch gepackt, und aus der Quelle entfernt.</value>
+  </data>
 </root>

@@ -4970,4 +4970,76 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Déplacé en quarantaine pour 14 jours</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Tâches personnalisées</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Ajouter une tâche</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Crée ton propre nettoyage pour un dossier de ton choix.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Modifier la tâche</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Supprimer la tâche</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Supprimer la tâche « {0} » ? Les fichiers ne sont pas touchés.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0} : tout, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0} : plus anciens que {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0} : fichiers nommés {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0} : fichiers de plus de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0} : fichiers de moins de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>supprimés</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>vers la corbeille</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>déplacés vers {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>compressés vers {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>heures</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>jours</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>S'exécute avec les droits d'administrateur</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Aucune tâche pour l'instant. Ajoute-en une pour un dossier à garder en ordre.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>Les fichiers concernés sont supprimés définitivement et ne peuvent plus être restaurés.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>Les fichiers concernés vont dans la corbeille et peuvent y être restaurés.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>Les fichiers concernés sont déplacés vers le dossier choisi, compressés si tu le souhaites, et retirés de la source.</value>
+  </data>
 </root>

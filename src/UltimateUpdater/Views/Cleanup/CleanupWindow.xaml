@@ -792,6 +792,7 @@
                                         <Binding Path="Items"/>
                                         <Binding Path="DataContext.ShowAllCategories" RelativeSource="{RelativeSource AncestorType=Window}"/>
                                         <Binding Path="IsVisibleUnderFilter"/>
+                                        <Binding Path="KeepsWhenEmpty"/>
                                     </MultiBinding>
                                 </Expander.Visibility>
                                 <Expander.Header>
@@ -814,7 +815,19 @@
                                                   Margin="0,0,8,0" IsThreeState="True"
                                                   IsChecked="{Binding IsSelected, Mode=OneWay}"
                                                   Command="{Binding ToggleSelectionCommand}"
-                                                  AutomationProperties.Name="{Binding Title}"/>
+                                                  AutomationProperties.Name="{Binding Title}">
+                                            <!-- Hidden, not collapsed, so the glyph and title keep their column: a custom
+                                                 task is ticked one by one, never by a group click. -->
+                                            <CheckBox.Style>
+                                                <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding KeepsWhenEmpty}" Value="True">
+                                                            <Setter Property="Visibility" Value="Hidden"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </CheckBox.Style>
+                                        </CheckBox>
 
                                         <!-- The section's own glyph, the one the status block shows while
                                              the section is being cleaned. Decorative: the title beside it
@@ -931,6 +944,23 @@
                                                    FontSize="11" TextWrapping="Wrap"
                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                     </StackPanel>
+
+                                    <!-- The custom tasks section: the button that opens the editor for a new task, and one
+                                         quiet line while there is none yet. -->
+                                    <DockPanel x:Name="CustomTasksActions" Margin="28,6,0,0" LastChildFill="True"
+                                               Visibility="{Binding KeepsWhenEmpty, Converter={StaticResource BoolToVisibility}}">
+                                        <ui:Button x:Name="AddCustomTaskButton" DockPanel.Dock="Left" Appearance="Secondary"
+                                                   Padding="10,4" Command="{Binding AddTaskCommand}"
+                                                   ToolTip="{Binding AddTaskTooltip}"
+                                                   AutomationProperties.Name="{Binding AddTaskText}"
+                                                   Content="{Binding AddTaskText}">
+                                            <ui:Button.Icon><ui:SymbolIcon Symbol="Add24" FontSize="14"/></ui:Button.Icon>
+                                        </ui:Button>
+                                        <TextBlock x:Name="CustomTasksEmptyHint" Margin="12,0,0,0" VerticalAlignment="Center"
+                                                   Text="{Binding EmptyHintText}" FontSize="11" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                   Visibility="{Binding ShowsEmptyHint, Converter={StaticResource BoolToVisibility}}"/>
+                                    </DockPanel>
                                     </StackPanel>
                                 </Expander.Header>
 

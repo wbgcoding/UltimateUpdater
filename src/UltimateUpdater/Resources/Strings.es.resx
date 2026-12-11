@@ -4970,4 +4970,76 @@ Esto no se puede deshacer.</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Movido a cuarentena durante 14 días</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Tareas personalizadas</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Añadir tarea</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Crea tu propia limpieza para una carpeta que elijas.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Editar tarea</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Eliminar tarea</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>¿Eliminar la tarea «{0}»? Los archivos no se tocan.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: todo, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: más antiguos de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: archivos llamados {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: archivos de más de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: archivos de menos de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>eliminados</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>a la papelera de reciclaje</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>movidos a {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>comprimidos en {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minutos</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>horas</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>días</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Se ejecuta con derechos de administrador</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Aún no hay tareas. Añade una para una carpeta que quieras mantener ordenada.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>Los archivos que coinciden se eliminan definitivamente y no se pueden recuperar después.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>Los archivos que coinciden van a la papelera de reciclaje y se pueden recuperar desde allí.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>Los archivos que coinciden se mueven a la carpeta elegida, comprimidos si lo indicas, y se quitan del origen.</value>
+  </data>
 </root>

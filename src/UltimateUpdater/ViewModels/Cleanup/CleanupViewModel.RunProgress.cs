@@ -60,6 +60,9 @@ public partial class CleanupViewModel
 
     partial void OnPhaseChanged(CleanupPhase value)
     {
+        if (value != CleanupPhase.Cleaning)
+            AfterScanOrRunForCustomRows();
+
         OnPropertyChanged(nameof(IsChoosing));
         OnPropertyChanged(nameof(IsCleaning));
         OnPropertyChanged(nameof(CanEditDetails));

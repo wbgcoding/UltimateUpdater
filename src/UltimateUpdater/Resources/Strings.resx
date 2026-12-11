@@ -4970,4 +4970,76 @@ Continue with admin rights?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Moved to quarantine for 14 days</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Custom tasks</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Add task</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Create your own cleanup for a folder of your choice.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Edit task</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Delete task</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Delete the task "{0}"? Files are not touched.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: everything, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: older than {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: files named {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: files bigger than {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: files smaller than {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>deleted</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>to the recycle bin</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>moved to {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>zipped to {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Runs with admin rights</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>No tasks yet. Add one for a folder you want to keep tidy.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>The matching files are deleted for good and cannot be restored afterwards.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>The matching files go to the recycle bin and can be restored from there.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>The matching files are moved to the folder you chose, optionally zipped, and removed from the source.</value>
+  </data>
 </root>

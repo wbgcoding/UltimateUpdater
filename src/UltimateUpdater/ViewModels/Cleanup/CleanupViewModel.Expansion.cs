@@ -52,7 +52,7 @@ public partial class CleanupViewModel
 
     /// <summary>True when the section shows in the list: at least one member is on screen (the converter behind the section's visibility asks the same).</summary>
     private bool IsGroupOnScreen(CleanupGroupViewModel group) =>
-        group.IsVisibleUnderFilter && group.Items.Any(i => i.Target.DefaultVisible || ShowAllCategories);
+        group.IsVisibleUnderFilter && (group.KeepsWhenEmpty || group.Items.Any(i => i.Target.DefaultVisible || ShowAllCategories));
 
     [RelayCommand]
     private void ExpandAll() => SetAllGroupsExpanded(true);
