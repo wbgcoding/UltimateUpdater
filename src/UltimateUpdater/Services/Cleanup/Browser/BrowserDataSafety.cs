@@ -67,12 +67,16 @@ public static class BrowserDataSafety
 
     private static readonly Entry[] FirefoxCache = [new("cache2", true)];
 
-    private static readonly Entry[] FirefoxCookies = [new("cookies.sqlite", false), new("cookies.sqlite-wal", false)];
+    // A SQLite file goes together with its write-ahead log and shared-memory siblings: a leftover -wal beside a fresh
+    // database is replayed into it (the deleted rows come back) or makes Firefox call the database corrupt.
+    private static readonly Entry[] FirefoxCookies =
+        [new("cookies.sqlite", false), new("cookies.sqlite-wal", false), new("cookies.sqlite-shm", false)];
 
     private static readonly Entry[] FirefoxSessions =
         [new("sessionstore.jsonlz4", false), new("sessionstore-backups", true)];
 
-    private static readonly Entry[] FirefoxFormData = [new("formhistory.sqlite", false)];
+    private static readonly Entry[] FirefoxFormData =
+        [new("formhistory.sqlite", false), new("formhistory.sqlite-wal", false), new("formhistory.sqlite-shm", false)];
 
     /// <summary>Names that are never browser data to delete, whatever a list says. Compared with the last
     /// segment of the path and with every folder segment below the profile folder.</summary>
