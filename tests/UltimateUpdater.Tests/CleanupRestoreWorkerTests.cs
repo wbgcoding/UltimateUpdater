@@ -245,6 +245,73 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     }
 
     [Fact]
+    public void A_subkey_is_made_only_inside_an_entry_the_same_run_created()
+    {
+        var store = new FakeStore();
+
+        var result = Restore(
+            store,
+            Key($@"{Machine}\Fresh\Child", Text("a", "b")),
+            Key($@"{Machine}\Fresh", Text("DisplayName", "Fresh")));
+
+        Assert.Equal([$@"{Machine}\Fresh", $@"{Machine}\Fresh\Child"], store.Created);
+        Assert.Equal(2, result.Restored);
+    }
+
+    [Fact]
+    public void A_subkey_of_an_entry_that_exists_is_refused_and_never_written()
+    {
+        var store = new FakeStore();
+        store.Existing.Add($@"{Machine}\Other");
+
+        var result = Restore(
+            store,
+            Key($@"{Machine}\Other", Text("DisplayName", "Other")),
+            Key($@"{Machine}\Other\Planted", Text("a", "b")));
+
+        Assert.Empty(store.Created);
+        Assert.Equal(1, result.AlreadyPresent);
+        var refused = Assert.Single(result.Items, i => i.Outcome == "refused");
+        Assert.Equal($@"{Machine}\Other\Planted", refused.Subject);
+        Assert.Contains("program entry", refused.Reason);
+    }
+
+    [Fact]
+    public void A_subkey_alone_in_a_job_is_refused_even_when_nothing_exists()
+    {
+        var store = new FakeStore();
+
+        var result = Restore(store, Key($@"{Machine}\Ghost\Deep\Er", Text("a", "b")));
+
+        Assert.Empty(store.Created);
+        Assert.Equal(1, result.Refused);
+    }
+
+    [Fact]
+    public void A_subkey_is_refused_when_its_entry_failed_to_write()
+    {
+        var store = new FailingEntryStore();
+
+        var result = CleanupRestoreApply.Run(
+            [Key($@"{Machine}\Bad", Text("DisplayName", "Bad")), Key($@"{Machine}\Bad\Child", Text("a", "b"))],
+            @"HKLM\", "per-user", store, _logging, CancellationToken.None);
+
+        Assert.Equal(1, result.Failed);
+        Assert.Equal(1, result.Refused);
+        Assert.Empty(store.Created);
+    }
+
+    private sealed class FailingEntryStore : IRestoreRegistryStore
+    {
+        public List<string> Created { get; } = [];
+
+        public RestoreCreateResult Create(RestoreKeyDto key, LoggingService logging) =>
+            key.KeyPath.EndsWith(@"\Bad", StringComparison.Ordinal)
+                ? new RestoreCreateResult(RestoreCreateKind.Failed, "disk full")
+                : new RestoreCreateResult(RestoreCreateKind.Created);
+    }
+
+    [Fact]
     public void A_key_the_protected_copy_does_not_hold_is_refused_with_its_own_reason()
     {
         var store = new FakeStore();

@@ -137,5 +137,24 @@ internal static class CleanupRestoreRules
     /// <summary>The parent key's path (the key without its last segment).</summary>
     public static string ParentOf(string keyPath) => keyPath[..keyPath.LastIndexOf('\\')];
 
+    /// <summary>
+    /// The Uninstall entry a key belongs to: the key itself when it sits directly below an Uninstall root, else its
+    /// ancestor that does; null when the path is not below one of the roots. A key deeper than the entry may only be
+    /// restored together with an entry that is created in the same run, never inside one that exists.
+    /// </summary>
+    public static string? EntryOf(string keyPath)
+    {
+        foreach (var root in WindowsRegistryRoots.Uninstall)
+        {
+            if (!keyPath.StartsWith(root + @"\", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            var next = keyPath.IndexOf('\\', root.Length + 1);
+            return next < 0 ? keyPath : keyPath[..next];
+        }
+
+        return null;
+    }
+
     public static int DepthOf(string keyPath) => keyPath.Count(c => c == '\\');
 }

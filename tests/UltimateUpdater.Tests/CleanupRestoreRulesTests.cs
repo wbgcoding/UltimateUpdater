@@ -69,4 +69,15 @@ public sealed class CleanupRestoreRulesTests
         Assert.Null(CleanupRestoreRules.ValueRefusal(Value(1, bytes)));
         Assert.Null(CleanupRestoreRules.KeyPathRefusal($@"{Uninstall}\App"));
     }
+
+    [Theory]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\App", @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\App")]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\App\Sub\Deeper", @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\App")]
+    [InlineData(@"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\App\Sub", @"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\App")]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\App", null)]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall", null)]
+    public void The_entry_of_a_key_is_the_key_directly_below_the_uninstall_root(string path, string? entry)
+    {
+        Assert.Equal(entry, CleanupRestoreRules.EntryOf(path));
+    }
 }

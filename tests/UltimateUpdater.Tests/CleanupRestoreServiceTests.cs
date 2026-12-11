@@ -206,6 +206,25 @@ public sealed class CleanupRestoreServiceTests : IDisposable
     }
 
     [Fact]
+    public void A_plan_takes_a_subkey_only_with_an_entry_it_creates_itself()
+    {
+        var keys = new List<RestoreKeyDto>
+        {
+            new() { KeyPath = $@"{Uninstall}\Exists\Planted", Values = [] },
+            new() { KeyPath = $@"{Uninstall}\Exists", Values = [] },
+            new() { KeyPath = $@"{Uninstall}\Gone\Child", Values = [] },
+            new() { KeyPath = $@"{Uninstall}\Gone", Values = [] },
+            new() { KeyPath = $@"{Uninstall}\Orphan\Child", Values = [] },
+        };
+
+        var plan = CleanupRestoreService.Plan(keys, path => path.EndsWith(@"\Exists", StringComparison.Ordinal));
+
+        Assert.Equal([$@"{Uninstall}\Gone", $@"{Uninstall}\Gone\Child"], plan.Keys.Select(k => k.KeyPath));
+        Assert.Equal(1, plan.AlreadyPresent);
+        Assert.Equal(["Gone"], plan.Entries);
+    }
+
+    [Fact]
     public void The_confirmation_names_the_program_not_the_key()
     {
         var key = new RestoreKeyDto

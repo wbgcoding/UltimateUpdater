@@ -34,6 +34,7 @@ internal static class CleanupRestoreApply
         }
 
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var created = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var ordered = keys
             .Where(k => k is not null)
             .OrderBy(k => CleanupRestoreRules.DepthOf(k!.KeyPath ?? string.Empty))
@@ -52,6 +53,12 @@ internal static class CleanupRestoreApply
             if (refusal is null && !seen.Add(path))
                 refusal = "the key is listed twice";
 
+            // A key below a program entry is only made inside an entry this run created itself: an entry that
+            // exists (or was refused or failed) is never touched, not even by adding a subkey.
+            if (refusal is null && CleanupRestoreRules.EntryOf(path) is { } entry
+                && !entry.Equals(path, StringComparison.OrdinalIgnoreCase) && !created.Contains(entry))
+                refusal = "its program entry was not created by this restore";
+
             refusal ??= ValuesRefusal(key);
             if (refusal is not null)
             {
@@ -65,6 +72,7 @@ internal static class CleanupRestoreApply
             {
                 case RestoreCreateKind.Created:
                     logging.Info($"Registry restore: '{path}' restored.");
+                    created.Add(path);
                     Add(result, "restored", path, null);
                     break;
                 case RestoreCreateKind.AlreadyPresent:

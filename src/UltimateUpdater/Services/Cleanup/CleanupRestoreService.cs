@@ -96,13 +96,20 @@ internal static class CleanupRestoreService
         var present = 0;
         var deferred = 0;
         long bytes = 0;
-        foreach (var key in parsed)
+        // The entries (directly below an Uninstall root) go first: a deeper key is only taken along with an entry that
+        // is part of this plan, never created inside a program entry that exists today.
+        var planned = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var key in parsed.OrderBy(k => CleanupRestoreRules.DepthOf(k.KeyPath)))
         {
             if (keyExists(key.KeyPath))
             {
                 present++;
                 continue;
             }
+
+            var entry = CleanupRestoreRules.EntryOf(key.KeyPath);
+            if (entry is not null && !entry.Equals(key.KeyPath, StringComparison.OrdinalIgnoreCase) && !planned.Contains(entry))
+                continue;
 
             var size = key.Values.Sum(v => (long)v.Data.Length + v.Name.Length * 2 + 16) + key.KeyPath.Length * 2;
             if (keys.Count >= CleanupRestoreRules.MaxKeys || bytes + size > CleanupRestoreRules.MaxTotalDataBytes)
@@ -112,6 +119,7 @@ internal static class CleanupRestoreService
             }
 
             keys.Add(key);
+            planned.Add(key.KeyPath);
             bytes += size;
         }
 
