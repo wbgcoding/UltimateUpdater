@@ -201,7 +201,7 @@ public partial class UninstallerViewModelTests
     [InlineData(0, false)]
     [InlineData(1603, false)]
     [InlineData(null, false)]
-    public async Task A_repair_that_ends_with_a_restart_code_goes_to_the_restart_choice(int? exitCode, bool expectRestart)
+    public async Task A_repair_that_ends_with_a_restart_code_only_notes_it(int? exitCode, bool expectRestart)
     {
         var listing = Listing("Alpha");
         listing = listing with { Entry = listing.Entry with { ModifyPath = $"\"{ChangeSetup}\" /modify" } };
@@ -218,7 +218,7 @@ public partial class UninstallerViewModelTests
 
         await vm.ChangeOrRepairAsync(Row(vm, "Alpha"), UninstallMethod.Repair);
 
-        Assert.Equal(expectRestart ? ["Alpha"] : [], reasons);
+        Assert.Empty(reasons);
         Assert.Equal(expectRestart, vm.SelectionNote.Contains("Alpha", StringComparison.Ordinal));
         Assert.False(vm.IsChanging);
     }

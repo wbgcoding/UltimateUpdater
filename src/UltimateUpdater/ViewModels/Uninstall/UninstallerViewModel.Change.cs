@@ -73,24 +73,10 @@ public sealed partial class UninstallerViewModel
         }
 
         if (result.NeedsRestart)
-            await OfferRestartAsync(row);
-    }
-
-    /// <summary>The program asked for a restart (the repair never restarts by itself): the note names it and the countdown window, cancellable, is the choice.</summary>
-    private async Task OfferRestartAsync(UninstallRowViewModel row)
-    {
-        SelectionNote = string.Format(Loc["UninstallProgressNeedsRestart"], row.Name);
-        if (RestartRequest is not { } request)
-            return;
-
-        try
         {
-            Logging.Info("Uninstaller: restart requested after a change or repair");
-            await request(row.Name);
-        }
-        catch (Exception ex)
-        {
-            Logging.Warn($"Uninstaller: restart request failed: {ex.Message}");
+            // Only a note: the user started a repair, not a restart, so no countdown opens unasked.
+            Logging.Info("Uninstaller: the change or repair asks for a restart");
+            SelectionNote = string.Format(Loc["UninstallProgressNeedsRestart"], row.Name);
         }
     }
 
