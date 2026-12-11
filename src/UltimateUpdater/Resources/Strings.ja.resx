@@ -3719,6 +3719,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>{0} を起動できませんでした。</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>待機をやめる</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>削除したプログラムのインストール フォルダー</value>
   </data>

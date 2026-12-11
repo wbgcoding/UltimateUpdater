@@ -43,7 +43,7 @@ public sealed partial class UninstallerViewModel
         if (IsBusy || !row.IsVerified)
             return;
 
-        var plan =method == UninstallMethod.Repair ? RowActions.PlanRepair(row.Entry) : RowActions.PlanChange(row.Entry);
+        var plan = method == UninstallMethod.Repair ? RowActions.PlanRepair(row.Entry) : RowActions.PlanChange(row.Entry);
         if (!plan.IsRunnable || plan.Method != method)
             return;
 
@@ -55,16 +55,37 @@ public sealed partial class UninstallerViewModel
             return;
 
         SelectionNote = string.Empty;
+        using var wait = new CancellationTokenSource();
+        _changeWait = wait;
         IsChanging = true;
         try
         {
-            var started = await Task.Run(() => RowActions.RunChange(plan, CancellationToken.None));
+            // The wait ends with the program's window, or here by "stop waiting" or the window's close; the program itself is never ended.
+            var started = await Task.Run(() => RowActions.RunChange(plan, wait.Token));
             if (!started)
                 SelectionNote = string.Format(Loc["UninstallerChangeFailed"], row.Name);
         }
         finally
         {
+            _changeWait = null;
             IsChanging = false;
+        }
+    }
+
+    /// <summary>Cancels the wait of the change in progress, so a long-lived "change" program never holds the window busy for good.</summary>
+    private CancellationTokenSource? _changeWait;
+
+    /// <summary>"Stop waiting": ends only the wait (the busy state), never the program the change started.</summary>
+    [RelayCommand]
+    internal void StopWaitingForChange()
+    {
+        try
+        {
+            _changeWait?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+            // The wait ended on its own in the same moment.
         }
     }
 

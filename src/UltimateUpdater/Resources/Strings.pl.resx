@@ -3719,6 +3719,9 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>Nie udało się uruchomić {0}.</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>Przestań czekać</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>Folder instalacji usuniętego programu</value>
   </data>

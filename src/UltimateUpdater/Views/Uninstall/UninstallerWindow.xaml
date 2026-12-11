@@ -652,6 +652,10 @@
                            Content="{Binding Loc[UninstallerStop]}"
                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
                            IsEnabled="{Binding IsStopping, Converter={StaticResource InverseBool}}"/>
+                <!-- A change or repair window is open: ends only the wait, the program's own window stays. -->
+                <ui:Button x:Name="StopWaitingButton" Command="{Binding StopWaitingForChangeCommand}" Appearance="Secondary" MinWidth="96" Margin="0,0,10,0"
+                           Content="{Binding Loc[UninstallerStopWaiting]}"
+                           Visibility="{Binding IsChanging, Converter={StaticResource BoolToVisibility}}"/>
                 <!-- One ticked row that has its own repair or change window: the program's own setup, never a removal. -->
                 <ui:Button x:Name="RepairButton" Command="{Binding RepairSelectedCommand}" Appearance="Secondary" MinWidth="96" Margin="0,0,10,0"
                            Content="{Binding Loc[UninstallerRepair]}"

@@ -138,6 +138,47 @@ public partial class UninstallerViewModelTests
     }
 
     [Fact]
+    public async Task Stop_waiting_ends_the_busy_state_of_a_long_change_without_touching_the_program()
+    {
+        var listing = Listing("Alpha");
+        listing = listing with { Entry = listing.Entry with { ModifyPath = $"\"{ChangeSetup}\" /modify" } };
+        var (vm, _) = await LoadedAsync(listing);
+        vm.RowActions.PlanChange = _ => ChangePlanFor(UninstallMethod.Change);
+        vm.ConfirmChange = (_, _, _) => true;
+        var running = new TaskCompletionSource();
+        var programEnded = false;
+        vm.RowActions.RunChange = async (_, token) =>
+        {
+            // A program that never ends on its own: only the wait token can end the wait.
+            try
+            {
+                await running.Task.WaitAsync(token);
+                programEnded = true;
+            }
+            catch (OperationCanceledException)
+            {
+            }
+
+            return true;
+        };
+
+        var change = vm.ChangeOrRepairAsync(Row(vm, "Alpha"), UninstallMethod.Change);
+        Assert.True(vm.IsChanging);
+        Assert.True(vm.IsBusy);
+
+        vm.StopWaitingForChange();
+        await change.WaitAsync(TimeSpan.FromSeconds(10));
+
+        Assert.False(vm.IsChanging);
+        Assert.False(vm.IsBusy);
+        Assert.False(programEnded);
+        Assert.Equal(string.Empty, vm.SelectionNote);
+
+        // Nothing to stop any more: no failure.
+        vm.StopWaitingForChange();
+    }
+
+    [Fact]
     public async Task Several_ticked_rows_offer_neither_repair_nor_change()
     {
         var one = Listing("Alpha");

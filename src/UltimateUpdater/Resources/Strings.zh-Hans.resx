@@ -3719,6 +3719,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>无法启动 {0}。</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>停止等待</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>已卸载程序的安装文件夹</value>
   </data>

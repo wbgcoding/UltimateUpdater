@@ -3719,6 +3719,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerChangeFailed" xml:space="preserve">
     <value>Impossibile avviare {0}.</value>
   </data>
+  <data name="UninstallerStopWaiting" xml:space="preserve">
+    <value>Smetti di attendere</value>
+  </data>
   <data name="UninstallerLeftoverReasonInstallFolder" xml:space="preserve">
     <value>Cartella di installazione del programma rimosso</value>
   </data>
