@@ -192,6 +192,20 @@ public partial class MainViewModelTests
     }
 
     [Fact]
+    public void The_history_reinstall_confirm_names_the_winget_id_that_is_really_installed()
+    {
+        WithAttendedUi(() =>
+        {
+            var (viewModel, _, _, _) = CreateReinstall();
+
+            var text = viewModel.HistoryReinstallConfirmText("Firefox", "Other.Package");
+
+            Assert.Contains("Firefox", text);
+            Assert.Contains("Other.Package", text);
+        });
+    }
+
+    [Fact]
     public void Reinstall_from_history_stops_before_confirming_when_the_package_cannot_be_fetched()
     {
         WithAttendedUi(() =>
