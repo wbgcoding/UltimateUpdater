@@ -31,7 +31,7 @@ public partial class UninstallerViewModelTests
         vm.RowActions.RunChange = (plan, _) =>
         {
             started.Add(plan);
-            return Task.FromResult(true);
+            return Task.FromResult(UninstallChangeResult.Ran());
         };
 
         var row = Row(vm, "Alpha");
@@ -64,7 +64,7 @@ public partial class UninstallerViewModelTests
         vm.RowActions.RunChange = (_, _) =>
         {
             started++;
-            return Task.FromResult(false);
+            return Task.FromResult(UninstallChangeResult.NotStarted);
         };
         Row(vm, "Alpha").IsSelected = true;
 
@@ -91,7 +91,7 @@ public partial class UninstallerViewModelTests
         vm.RowActions.RunChange = (_, _) =>
         {
             started++;
-            return Task.FromResult(true);
+            return Task.FromResult(UninstallChangeResult.Ran());
         };
         var row = Row(vm, "Alpha");
         row.IsSelected = true;
@@ -122,7 +122,7 @@ public partial class UninstallerViewModelTests
         vm.RowActions.RunChange = (_, _) =>
         {
             started++;
-            return Task.FromResult(true);
+            return Task.FromResult(UninstallChangeResult.Ran());
         };
         vm.ConfirmChange = (_, _, _) =>
         {
@@ -159,7 +159,7 @@ public partial class UninstallerViewModelTests
             {
             }
 
-            return true;
+            return UninstallChangeResult.Ran();
         };
 
         var change = vm.ChangeOrRepairAsync(Row(vm, "Alpha"), UninstallMethod.Change);
@@ -193,5 +193,48 @@ public partial class UninstallerViewModelTests
         Row(vm, "Beta").IsSelected = true;
         Assert.False(vm.ShowsChangeButton);
         Assert.False(vm.ShowsRepairButton);
+    }
+
+    [Theory]
+    [InlineData(3010, true)]
+    [InlineData(1641, true)]
+    [InlineData(0, false)]
+    [InlineData(1603, false)]
+    [InlineData(null, false)]
+    public async Task A_repair_that_ends_with_a_restart_code_goes_to_the_restart_choice(int? exitCode, bool expectRestart)
+    {
+        var listing = Listing("Alpha");
+        listing = listing with { Entry = listing.Entry with { ModifyPath = $"\"{ChangeSetup}\" /modify" } };
+        var (vm, _) = await LoadedAsync(listing);
+        var reasons = new List<string>();
+        vm.RowActions.PlanRepair = _ => ChangePlanFor(UninstallMethod.Repair);
+        vm.ConfirmChange = (_, _, _) => true;
+        vm.RowActions.RunChange = (_, _) => Task.FromResult(UninstallChangeResult.Ran(exitCode));
+        vm.RestartRequest = reason =>
+        {
+            reasons.Add(reason);
+            return Task.CompletedTask;
+        };
+
+        await vm.ChangeOrRepairAsync(Row(vm, "Alpha"), UninstallMethod.Repair);
+
+        Assert.Equal(expectRestart ? ["Alpha"] : [], reasons);
+        Assert.Equal(expectRestart, vm.SelectionNote.Contains("Alpha", StringComparison.Ordinal));
+        Assert.False(vm.IsChanging);
+    }
+
+    [Fact]
+    public async Task A_restart_code_without_a_restart_window_only_leaves_the_note()
+    {
+        var listing = Listing("Alpha");
+        listing = listing with { Entry = listing.Entry with { ModifyPath = $"\"{ChangeSetup}\" /modify" } };
+        var (vm, _) = await LoadedAsync(listing);
+        vm.RowActions.PlanRepair = _ => ChangePlanFor(UninstallMethod.Repair);
+        vm.ConfirmChange = (_, _, _) => true;
+        vm.RowActions.RunChange = (_, _) => Task.FromResult(UninstallChangeResult.Ran(3010));
+
+        await vm.ChangeOrRepairAsync(Row(vm, "Alpha"), UninstallMethod.Repair);
+
+        Assert.Contains("Alpha", vm.SelectionNote, StringComparison.Ordinal);
     }
 }

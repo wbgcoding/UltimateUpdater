@@ -55,20 +55,42 @@ public sealed partial class UninstallerViewModel
             return;
 
         SelectionNote = string.Empty;
+        var result = UninstallChangeResult.NotStarted;
         using var wait = new CancellationTokenSource();
         _changeWait = wait;
         IsChanging = true;
         try
         {
             // The wait ends with the program's window, or here by "stop waiting" or the window's close; the program itself is never ended.
-            var started = await Task.Run(() => RowActions.RunChange(plan, wait.Token));
-            if (!started)
+            result = await Task.Run(() => RowActions.RunChange(plan, wait.Token));
+            if (!result.Started)
                 SelectionNote = string.Format(Loc["UninstallerChangeFailed"], row.Name);
         }
         finally
         {
             _changeWait = null;
             IsChanging = false;
+        }
+
+        if (result.NeedsRestart)
+            await OfferRestartAsync(row);
+    }
+
+    /// <summary>The program asked for a restart (the repair never restarts by itself): the note names it and the countdown window, cancellable, is the choice.</summary>
+    private async Task OfferRestartAsync(UninstallRowViewModel row)
+    {
+        SelectionNote = string.Format(Loc["UninstallProgressNeedsRestart"], row.Name);
+        if (RestartRequest is not { } request)
+            return;
+
+        try
+        {
+            Logging.Info("Uninstaller: restart requested after a change or repair");
+            await request(row.Name);
+        }
+        catch (Exception ex)
+        {
+            Logging.Warn($"Uninstaller: restart request failed: {ex.Message}");
         }
     }
 
