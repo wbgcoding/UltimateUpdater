@@ -346,6 +346,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(ShowsConsequenceLine));
         OnPropertyChanged(nameof(BatteryHintText));
         OnPropertyChanged(nameof(LastDurationText));
+        OnPropertyChanged(nameof(DefragLastRunText));
+        OnPropertyChanged(nameof(DefragNotNeededText));
         OnPropertyChanged(nameof(RiskLevelText));
         OnPropertyChanged(nameof(RiskTooltip));
         OnPropertyChanged(nameof(SelectedEntryRiskHint));

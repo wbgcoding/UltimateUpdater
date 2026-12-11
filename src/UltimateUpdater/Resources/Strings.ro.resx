@@ -4859,4 +4859,22 @@ Continuați cu drepturi de administrator?</value>
   <data name="SettingsCleanupHintTooltip" xml:space="preserve">
     <value>Afișează un punct când se poate elibera mult spațiu sau unitatea este aproape plină.</value>
   </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows a optimizat această unitate {0}.</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>Nu este necesar acum</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>Nu s-a găsit nicio optimizare.</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>astăzi</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>ieri</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>acum {0} zile</value>
+  </data>
 </root>

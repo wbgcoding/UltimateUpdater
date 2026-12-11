@@ -139,11 +139,16 @@ public partial class CleanupViewModel : ObservableObject
         {
             // A builder that ignores the user's ages (a test's own list) still gets them applied; the real catalogue already has them.
             var ages = new Dictionary<string, int>(_settings.Current.CleanupMinFileAgeHours, StringComparer.Ordinal);
-            var targets = await Task.Run(() => CleanupMinFileAge.ApplyAll(_catalogBuilder(_logging.Warn), ages));
+            var (targets, optimized) = await Task.Run(() =>
+            {
+                var built = CleanupMinFileAge.ApplyAll(_catalogBuilder(_logging.Warn), ages);
+                return (built, ReadLastOptimized(built));
+            });
 
             await _catalogDispatcher.InvokeAsync(() =>
             {
                 var (builtItems, builtGroups) = BuildItemsAndGroups(targets);
+                ApplyLastOptimized(builtItems, optimized);
                 Items = builtItems;
                 Groups = builtGroups;
                 IsCatalogLoading = false;
@@ -167,6 +172,35 @@ public partial class CleanupViewModel : ObservableObject
                 IsCatalogLoading = false;
                 CatalogLoadFailed = true;
             }).Task;
+        }
+    }
+
+    /// <summary>When Windows last optimised each drive of the optimise rows, read on the background thread; a drive without a record maps to null, a failed read leaves the drive out so its row says nothing.</summary>
+    private Dictionary<string, DateTime?> ReadLastOptimized(IReadOnlyList<CleanupTarget> targets)
+    {
+        var result = new Dictionary<string, DateTime?>(StringComparer.Ordinal);
+        foreach (var target in targets.Where(t => t.Kind == CleanupKind.Defragmentation && t.DriveLetter is { Length: > 0 }))
+        {
+            try
+            {
+                result[target.Id] = DriveOptimizationHistory.Reader(target.DriveLetter![0]);
+            }
+            catch (Exception ex)
+            {
+                _logging.Warn($"Cleanup: the last drive optimisation could not be read: {ex.Message}");
+            }
+        }
+
+        return result;
+    }
+
+    private void ApplyLastOptimized(IEnumerable<CleanupItemViewModel> items, Dictionary<string, DateTime?> optimized)
+    {
+        var now = Clock();
+        foreach (var item in items)
+        {
+            if (optimized.TryGetValue(item.Target.Id, out var at))
+                item.ApplyLastOptimized(at, now);
         }
     }
 

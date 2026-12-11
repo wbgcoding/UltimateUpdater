@@ -4859,4 +4859,22 @@ Continuare con privilegi di amministratore?</value>
   <data name="SettingsCleanupHintTooltip" xml:space="preserve">
     <value>Mostra un punto quando si può liberare molto spazio o l'unità è quasi piena.</value>
   </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows ha ottimizzato questa unità {0}.</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>Non necessario adesso</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>Nessuna ottimizzazione trovata.</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>oggi</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>ieri</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>{0} giorni fa</value>
+  </data>
 </root>

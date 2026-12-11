@@ -4859,4 +4859,22 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SettingsCleanupHintTooltip" xml:space="preserve">
     <value>当可以释放大量空间或驱动器即将占满时显示一个圆点。</value>
   </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows 于{0}优化了此驱动器。</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>目前无需优化</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>未找到优化记录。</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
 </root>

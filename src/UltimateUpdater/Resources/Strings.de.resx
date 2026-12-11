@@ -4859,4 +4859,22 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="SettingsCleanupHintTooltip" xml:space="preserve">
     <value>Zeigt einen Punkt, wenn viel Platz frei werden kann oder das Laufwerk fast voll ist.</value>
   </data>
+  <data name="CleanupDefragLastRun" xml:space="preserve">
+    <value>Windows hat dieses Laufwerk {0} optimiert.</value>
+  </data>
+  <data name="CleanupDefragNotNeeded" xml:space="preserve">
+    <value>Gerade nicht nötig</value>
+  </data>
+  <data name="CleanupDefragNeverRun" xml:space="preserve">
+    <value>Keine Optimierung gefunden.</value>
+  </data>
+  <data name="CleanupToday" xml:space="preserve">
+    <value>heute</value>
+  </data>
+  <data name="CleanupYesterday" xml:space="preserve">
+    <value>gestern</value>
+  </data>
+  <data name="CleanupDaysAgo" xml:space="preserve">
+    <value>vor {0} Tagen</value>
+  </data>
 </root>
