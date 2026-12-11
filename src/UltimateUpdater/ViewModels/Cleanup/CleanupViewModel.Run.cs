@@ -317,7 +317,7 @@ public partial class CleanupViewModel
         _pendingEntryProgress.Clear();
         _entryProgressTimer.Start();
 
-        // Five lanes run concurrently. FILE: everything that only deletes files. REGISTRY: needs catalogue order but waits on the same restore-point task. REPAIR: DISM then sfc, strictly in that order (sfc restores from the store DISM repairs). DISK CLEANUP: separate because it walks the temp folders the file lane empties (see ShowsLaneOverlapNote). DEFRAG: drives one after another.
+        // Four lanes run concurrently. FILE: everything that only deletes files. REGISTRY: needs catalogue order but waits on the same restore-point task. SERVICING: DISM then sfc, strictly in that order (sfc restores from the store DISM repairs), and only after them Disk Cleanup, because all of them work in the component store behind one servicing lock. DEFRAG: drives one after another.
         var fileLane = selected.Where(i => LaneFor(i.Target.Kind) == CleanupLane.File).ToList();
         var registryLane = selected.Where(i => LaneFor(i.Target.Kind) == CleanupLane.Registry).ToList();
         var repairLane = ApplyComponentCleanupSupersedeRule(
@@ -340,8 +340,9 @@ public partial class CleanupViewModel
             await RunLanesConcurrentlyAsync(BuildRunLanes(
                 () => Task.WhenAll(fileLane.Select(item => CleanOneAsync(item, elevatedTargets, _cleanCts.Token, restorePointTask))),
                 () => RunLaneInOrderAsync(registryLane, elevatedTargets, _cleanCts.Token, restorePointTask),
-                () => RunLaneInOrderAsync(repairLane, elevatedTargets, _cleanCts.Token),
-                () => RunLaneInOrderAsync(diskCleanupLane, elevatedTargets, _cleanCts.Token),
+                () => RunServicingLanesAsync(
+                    () => RunLaneInOrderAsync(repairLane, elevatedTargets, _cleanCts.Token),
+                    () => RunLaneInOrderAsync(diskCleanupLane, elevatedTargets, _cleanCts.Token)),
                 () => RunLaneInOrderAsync(defragLane, elevatedTargets, _cleanCts.Token),
                 restorePointTask));
 

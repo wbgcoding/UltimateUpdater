@@ -179,6 +179,22 @@ public partial class CleanupViewModelTests
         Assert.Equal(repairLane.Count - 1, result.Count);
     }
 
+    /// <summary>Disk Cleanup drops its "Update Cleanup" handler exactly when the same run cleans the component
+    /// store through DISM (either row).</summary>
+    [Theory]
+    [InlineData("component-cleanup", true)]
+    [InlineData("component-resetbase", true)]
+    [InlineData("system-repair-sfc", false)]
+    [InlineData("system-repair-dism", false)]
+    public void Disk_cleanup_skips_update_cleanup_only_with_a_component_store_cleanup_in_the_run(string id, bool skips)
+    {
+        var viewModel = Create(CreateSettings());
+        var row = viewModel.Items.Single(i => i.Target.Id == id);
+
+        Assert.Equal(skips, CleanupViewModel.DiskCleanupSkipsUpdateCleanup([row]));
+        Assert.False(CleanupViewModel.DiskCleanupSkipsUpdateCleanup([]));
+    }
+
     /// <summary>The rule must never touch the lane when ResetBase itself is not part of this run.</summary>
     [Fact]
     public void The_supersede_rule_leaves_the_lane_untouched_without_ResetBase()

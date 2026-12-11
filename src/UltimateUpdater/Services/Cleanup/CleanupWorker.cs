@@ -105,7 +105,7 @@ public static class CleanupWorker
             RetentionCount = command.RegistryBackupRetentionCount,
         };
 
-        var targets = ResolveElevatedTargets(command, logging.Warn);
+        var targets = WithRunFlags(ResolveElevatedTargets(command, logging.Warn), command);
         var workerSid = workerSidOverride ?? RecycleBinScanner.TryGetOwnSid();
         service.PythonCaller = new PythonCallerView(
             command.CallerPythonOnPath ?? [], IsForeignUser(command.CallerSid, workerSid));
@@ -408,6 +408,12 @@ public static class CleanupWorker
         CleanupCatalog.BuildFor(logWarning, callerTempPaths, usersRoot, minFileAgeHours: minFileAgeHours)
             .Where(target => target.NeedsElevation && targetIds.Contains(target.Id, StringComparer.Ordinal))
             .ToList();
+
+    /// <summary>Applies the run-wide flags of the command to the resolved targets. The flag only narrows a Disk Cleanup target (see <see cref="CleanupTarget.SkipsUpdateCleanup"/>).</summary>
+    internal static IReadOnlyList<CleanupTarget> WithRunFlags(IReadOnlyList<CleanupTarget> targets, CleanupCommand command) =>
+        !command.SkipUpdateCleanup
+            ? targets
+            : targets.Select(t => t.Kind == CleanupKind.DiskCleanup ? t with { SkipsUpdateCleanup = true } : t).ToList();
 
     /// <summary>Whether the target reads or writes a per-user registry hive (any root under HKCU).</summary>
     internal static bool TouchesCurrentUserHive(CleanupTarget target) =>

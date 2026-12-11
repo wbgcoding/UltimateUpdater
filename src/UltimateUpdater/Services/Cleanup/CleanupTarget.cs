@@ -200,6 +200,13 @@ public sealed record CleanupTarget(
     /// </summary>
     public IReadOnlyList<string> DiskCleanupHandlers { get; init; } = [];
 
+    /// <summary>
+    /// Set by the app for a run that also cleans the component store itself (DISM): Disk Cleanup then leaves out its
+    /// "Update Cleanup" handler, which is the same work behind the same servicing lock and kept cleanmgr waiting
+    /// until its time limit. Only ever removes a handler from the allow-list, never adds one.
+    /// </summary>
+    public bool SkipsUpdateCleanup { get; init; }
+
     /// <summary>The Disk Cleanup handler that removes the Windows.old folder and the upgrade folders.</summary>
     public const string PreviousInstallationsHandler = "Previous Installations";
 

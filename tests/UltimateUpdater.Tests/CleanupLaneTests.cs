@@ -321,11 +321,60 @@ public class BuildRunLanesTests
     private static Task NoOp() => Task.CompletedTask;
 
     [Fact]
+    public async Task Disk_cleanup_starts_only_after_the_repair_lane_has_ended()
+    {
+        var order = new List<string>();
+        var repairDone = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        var servicing = CleanupViewModel.RunServicingLanesAsync(
+            async () => { order.Add("repair start"); await repairDone.Task; order.Add("repair end"); },
+            () => { order.Add("disk cleanup"); return Task.CompletedTask; });
+
+        await Task.Delay(100);
+        Assert.Equal(["repair start"], order);
+
+        repairDone.SetResult();
+        await servicing;
+
+        Assert.Equal(["repair start", "repair end", "disk cleanup"], order);
+    }
+
+    [Fact]
+    public async Task A_stopped_repair_lane_does_not_start_disk_cleanup()
+    {
+        var diskCleanupRan = false;
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => CleanupViewModel.RunServicingLanesAsync(
+            () => Task.FromCanceled(new CancellationToken(true)),
+            () => { diskCleanupRan = true; return Task.CompletedTask; }));
+
+        Assert.False(diskCleanupRan);
+    }
+
+    [Fact]
+    public async Task The_servicing_lane_runs_beside_the_file_lane()
+    {
+        var fileStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var servicingSawFile = false;
+
+        var lanes = CleanupViewModel.BuildRunLanes(
+            () => { fileStarted.SetResult(); return Task.CompletedTask; },
+            NoOp,
+            async () => { await fileStarted.Task.WaitAsync(TimeSpan.FromSeconds(5)); servicingSawFile = true; },
+            NoOp,
+            Task.CompletedTask);
+
+        await CleanupViewModel.RunLanesConcurrentlyAsync(lanes);
+
+        Assert.True(servicingSawFile);
+    }
+
+    [Fact]
     public async Task Waits_for_the_restore_point_task_even_when_every_other_lane_is_a_no_op()
     {
         var restorePoint = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        var lanes = CleanupViewModel.BuildRunLanes(NoOp, NoOp, NoOp, NoOp, NoOp, restorePoint.Task);
+        var lanes = CleanupViewModel.BuildRunLanes(NoOp, NoOp, NoOp, NoOp, restorePoint.Task);
         var run = CleanupViewModel.RunLanesConcurrentlyAsync(lanes);
 
         // The old lane array never included the restore-point task, so a run with no file/registry
@@ -347,7 +396,7 @@ public class BuildRunLanesTests
     {
         var restorePoint = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        var lanes = CleanupViewModel.BuildRunLanes(NoOp, NoOp, NoOp, NoOp, NoOp, restorePoint.Task);
+        var lanes = CleanupViewModel.BuildRunLanes(NoOp, NoOp, NoOp, NoOp, restorePoint.Task);
         var run = CleanupViewModel.RunLanesConcurrentlyAsync(lanes);
 
         restorePoint.SetException(new InvalidOperationException("simulated restore-point failure"));

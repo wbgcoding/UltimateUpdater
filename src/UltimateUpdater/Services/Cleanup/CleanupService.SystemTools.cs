@@ -609,7 +609,12 @@ public partial class CleanupService
     internal static (int Number, IReadOnlyList<string> Handlers) ProfileFor(CleanupTarget target) =>
         target.RunsPreviousInstallations
             ? (SagesetNumberPreviousInstallations, [CleanupTarget.PreviousInstallationsHandler])
-            : (SagesetNumber, SafeVolumeCaches);
+            : (SagesetNumber, target.SkipsUpdateCleanup
+                ? SafeVolumeCaches.Where(h => !string.Equals(h, UpdateCleanupHandler, StringComparison.OrdinalIgnoreCase)).ToList()
+                : SafeVolumeCaches);
+
+    /// <summary>The Disk Cleanup handler that cleans the Windows Update component store (the same work as DISM StartComponentCleanup).</summary>
+    internal const string UpdateCleanupHandler = "Update Cleanup";
 
     /// <summary>
     /// The cleanmgr handlers we are willing to run unattended. Deliberately a short allow-list: everything

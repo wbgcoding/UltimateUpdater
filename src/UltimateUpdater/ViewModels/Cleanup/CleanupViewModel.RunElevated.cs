@@ -155,6 +155,8 @@ public partial class CleanupViewModel
                 ? SelectionFor(onlyItem).ExcludedPaths.ToList()
                 : [],
             RetryInUseOnce = command == "clean",
+            SkipUpdateCleanup = command == "clean" && _runItems is { } runItems
+                && DiskCleanupSkipsUpdateCleanup(runItems.Where(i => LaneFor(i.Target.Kind) == CleanupLane.Repair)),
             ConfirmedEntryPaths = command == "clean" && targets is [{ Target.Kind: CleanupKind.RecycleBin } onlyBin]
                 ? SelectionFor(onlyBin).ConfirmedEntryPaths?.ToList()
                 : null,
