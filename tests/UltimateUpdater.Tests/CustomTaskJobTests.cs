@@ -201,7 +201,7 @@ public sealed class CustomTaskJobTests
     }
 
     [Fact]
-    public async Task An_elevated_task_with_a_matching_pin_runs_through_the_service_only()
+    public async Task An_elevated_task_with_a_matching_pin_is_offered_because_the_service_helper_refuses_own_tasks()
     {
         var harness = new Harness();
         harness.Task!.RunElevated = true;
@@ -210,10 +210,12 @@ public sealed class CustomTaskJobTests
 
         await harness.Job(AutomationMode.Automatic).RunAsync(CancellationToken.None);
 
-        var run = Assert.Single(harness.Runner.TaskRuns);
-        Assert.Equal(CleanupElevationPolicy.ServiceOnly, run.Elevation);
-        Assert.True(run.BackgroundPriority);
-        Assert.Empty(harness.Offers);
+        // The helper the service starts refuses the own-task job kind (ViaServiceGate): sending the run would end as a
+        // failure on every tick, so the task goes to the one-window offer and nothing runs unattended.
+        Assert.Empty(harness.Runner.TaskRuns);
+        var entry = Assert.Single(Assert.Single(harness.Offers));
+        Assert.Equal(TaskId.ToString("D"), entry.ItemId);
+        Assert.Empty(harness.Balloons);
     }
 
     [Fact]
@@ -270,8 +272,6 @@ public sealed class CustomTaskJobTests
     public async Task A_helper_that_turned_the_elevated_run_down_sends_the_task_to_the_window()
     {
         var harness = new Harness();
-        harness.Task!.RunElevated = true;
-        harness.Pinned = CustomTaskDefinitionHash.Compute(harness.Task);
         harness.Runner.TaskReportToReturn = FakeHeadlessCleanupRunner.TaskReport(
             CleanupRunOutcome.Stopped, refused: CleanupHeadlessRunner.AdminDeclinedReasonKey);
 

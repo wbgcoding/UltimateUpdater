@@ -103,7 +103,7 @@ internal sealed class CustomTaskJob(
         return true;
     }
 
-    /// <summary>Automatic mode: runs with no window. A task with admin rights runs only through the service with a matching pinned hash.</summary>
+    /// <summary>Automatic mode: runs with no window. A task with admin rights is offered in one window (the service route does not run own tasks yet, see <see cref="ServiceRunsOwnTasks"/>).</summary>
     private async Task<bool> RunAutomaticallyAsync(Guid taskId, CustomCleanupTask task, CancellationToken cancellationToken)
     {
         if (task.RunElevated && !MayRunElevatedByItself(taskId, task))
@@ -123,9 +123,24 @@ internal sealed class CustomTaskJob(
         return Finish(report, task);
     }
 
-    /// <summary>True when the service wakes scheduled runs and the protected config pins exactly this definition of the task. Any doubt is a no.</summary>
+    /// <summary>
+    /// Whether the helper the service starts runs an own task at all. It does not: the gate in that helper
+    /// (<c>ViaServiceGate</c>) refuses the own-task job kind until a task's definition can be hashed again inside the
+    /// helper, and the service itself runs no job content as SYSTEM. Sending the task anyway would only end as a failed
+    /// run on every schedule tick instead of the one-window offer, so a task with admin rights is offered, never run
+    /// unattended. Flip together with the gate.
+    /// </summary>
+    private static readonly bool ServiceRunsOwnTasks = false;
+
+    /// <summary>True when the service may run this task unattended: the service wakes scheduled runs, runs own tasks, and the protected config pins exactly this definition. Any doubt is a no.</summary>
     private bool MayRunElevatedByItself(Guid taskId, CustomCleanupTask task)
     {
+        if (!ServiceRunsOwnTasks)
+        {
+            context.Logging.Info($"Own task {taskId}: it needs admin rights and the helper started by the service does not run own tasks, so it is offered in one window.");
+            return false;
+        }
+
         if (context.Route() != BackgroundRoute.Service)
         {
             context.Logging.Info($"Own task {taskId}: it needs admin rights and there is no background service, so it is left out.");
