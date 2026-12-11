@@ -5042,4 +5042,124 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskConsequenceMove" xml:space="preserve">
     <value>De passende bestanden worden naar de gekozen map verplaatst, desgewenst gezipt, en uit de bron verwijderd.</value>
   </data>
+  <data name="CustomTaskWindowTitleNew" xml:space="preserve">
+    <value>Nieuwe opruimtaak</value>
+  </data>
+  <data name="CustomTaskWindowTitleEdit" xml:space="preserve">
+    <value>Opruimtaak bewerken</value>
+  </data>
+  <data name="CustomTaskName" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="CustomTaskFolder" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="CustomTaskBrowse" xml:space="preserve">
+    <value>Bladeren…</value>
+  </data>
+  <data name="CustomTaskSubfolders" xml:space="preserve">
+    <value>Submappen meenemen</value>
+  </data>
+  <data name="CustomTaskWhat" xml:space="preserve">
+    <value>Welke bestanden</value>
+  </data>
+  <data name="CustomTaskWhatAll" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="CustomTaskWhatOlder" xml:space="preserve">
+    <value>Ouder dan</value>
+  </data>
+  <data name="CustomTaskWhatPattern" xml:space="preserve">
+    <value>Naam komt overeen met</value>
+  </data>
+  <data name="CustomTaskWhatPatternHint" xml:space="preserve">
+    <value>Bijvoorbeeld *.pdf;*.tmp</value>
+  </data>
+  <data name="CustomTaskWhatLarger" xml:space="preserve">
+    <value>Groter dan</value>
+  </data>
+  <data name="CustomTaskWhatSmaller" xml:space="preserve">
+    <value>Kleiner dan</value>
+  </data>
+  <data name="CustomTaskAction" xml:space="preserve">
+    <value>Wat er gebeurt</value>
+  </data>
+  <data name="CustomTaskActionDelete" xml:space="preserve">
+    <value>Definitief verwijderen</value>
+  </data>
+  <data name="CustomTaskActionRecycle" xml:space="preserve">
+    <value>Naar de prullenbak</value>
+  </data>
+  <data name="CustomTaskActionMove" xml:space="preserve">
+    <value>Naar een map verplaatsen</value>
+  </data>
+  <data name="CustomTaskZip" xml:space="preserve">
+    <value>Comprimeren</value>
+  </data>
+  <data name="CustomTaskZipNone" xml:space="preserve">
+    <value>Niet comprimeren</value>
+  </data>
+  <data name="CustomTaskZipPerFile" xml:space="preserve">
+    <value>Eén zip per bestand</value>
+  </data>
+  <data name="CustomTaskZipOne" xml:space="preserve">
+    <value>Alles in één zip</value>
+  </data>
+  <data name="CustomTaskLevel" xml:space="preserve">
+    <value>Compressie</value>
+  </data>
+  <data name="CustomTaskLevelFastest" xml:space="preserve">
+    <value>Snelst</value>
+  </data>
+  <data name="CustomTaskLevelOptimal" xml:space="preserve">
+    <value>Gebalanceerd</value>
+  </data>
+  <data name="CustomTaskLevelSmallest" xml:space="preserve">
+    <value>Kleinst</value>
+  </data>
+  <data name="CustomTaskPattern" xml:space="preserve">
+    <value>Bestandsnaam</value>
+  </data>
+  <data name="CustomTaskPatternTokens" xml:space="preserve">
+    <value>Tijdelijke aanduidingen: {name} {task} {dd} {MM} {yyyy} {yy} {HH} {mm}</value>
+  </data>
+  <data name="CustomTaskPatternPreview" xml:space="preserve">
+    <value>Voorbeeld: {0}</value>
+  </data>
+  <data name="CustomTaskRemoveEmpty" xml:space="preserve">
+    <value>Lege submappen verwijderen</value>
+  </data>
+  <data name="CustomTaskRunElevated" xml:space="preserve">
+    <value>Uitvoeren met beheerdersrechten</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
+    <value>Met beheerdersrechten kan deze taak ook mappen opruimen die Windows beschermt. Controleer de map en het filter goed. Windows vraagt bij elke uitvoering om toestemming, tenzij de achtergrondservice de taak uitvoert. De prullenbak is dan niet beschikbaar.</value>
+  </data>
+  <data name="CustomTaskTest" xml:space="preserve">
+    <value>Testen</value>
+  </data>
+  <data name="CustomTaskTestResult" xml:space="preserve">
+    <value>{0} bestanden, {1} zou worden aangepast.</value>
+  </data>
+  <data name="CustomTaskFolderTooltip" xml:space="preserve">
+    <value>De map die deze taak opruimt. Windows- en programmamappen zijn niet toegestaan.</value>
+  </data>
+  <data name="CustomTaskWhatTooltip" xml:space="preserve">
+    <value>Kies welke bestanden in de map meetellen.</value>
+  </data>
+  <data name="CustomTaskActionTooltip" xml:space="preserve">
+    <value>Bestanden verwijderen, naar de prullenbak sturen of verplaatsen, desgewenst gecomprimeerd.</value>
+  </data>
+  <data name="CustomTaskPatternTooltip" xml:space="preserve">
+    <value>Hoe het verplaatste bestand of de zip heet.</value>
+  </data>
+  <data name="CustomTaskTestTooltip" xml:space="preserve">
+    <value>Telt de passende bestanden zonder iets te wijzigen.</value>
+  </data>
+  <data name="CustomTaskSubfoldersTooltip" xml:space="preserve">
+    <value>Zoekt ook in alle mappen eronder.</value>
+  </data>
+  <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
+    <value>Na afloop worden lege mappen in de taakmap verwijderd. De taakmap zelf blijft staan.</value>
+  </data>
 </root>

@@ -5042,4 +5042,124 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskConsequenceMove" xml:space="preserve">
     <value>Eşleşen dosyalar seçtiğin klasöre taşınır, istersen sıkıştırılır ve kaynaktan kaldırılır.</value>
   </data>
+  <data name="CustomTaskWindowTitleNew" xml:space="preserve">
+    <value>Yeni temizlik görevi</value>
+  </data>
+  <data name="CustomTaskWindowTitleEdit" xml:space="preserve">
+    <value>Temizlik görevini düzenle</value>
+  </data>
+  <data name="CustomTaskName" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="CustomTaskFolder" xml:space="preserve">
+    <value>Klasör</value>
+  </data>
+  <data name="CustomTaskBrowse" xml:space="preserve">
+    <value>Gözat…</value>
+  </data>
+  <data name="CustomTaskSubfolders" xml:space="preserve">
+    <value>Alt klasörleri dahil et</value>
+  </data>
+  <data name="CustomTaskWhat" xml:space="preserve">
+    <value>Hangi dosyalar</value>
+  </data>
+  <data name="CustomTaskWhatAll" xml:space="preserve">
+    <value>Hepsi</value>
+  </data>
+  <data name="CustomTaskWhatOlder" xml:space="preserve">
+    <value>Şundan eski</value>
+  </data>
+  <data name="CustomTaskWhatPattern" xml:space="preserve">
+    <value>Ad eşleşiyor</value>
+  </data>
+  <data name="CustomTaskWhatPatternHint" xml:space="preserve">
+    <value>Örneğin *.pdf;*.tmp</value>
+  </data>
+  <data name="CustomTaskWhatLarger" xml:space="preserve">
+    <value>Şundan büyük</value>
+  </data>
+  <data name="CustomTaskWhatSmaller" xml:space="preserve">
+    <value>Şundan küçük</value>
+  </data>
+  <data name="CustomTaskAction" xml:space="preserve">
+    <value>Ne olacak</value>
+  </data>
+  <data name="CustomTaskActionDelete" xml:space="preserve">
+    <value>Kalıcı olarak sil</value>
+  </data>
+  <data name="CustomTaskActionRecycle" xml:space="preserve">
+    <value>Geri dönüşüm kutusuna taşı</value>
+  </data>
+  <data name="CustomTaskActionMove" xml:space="preserve">
+    <value>Klasöre taşı</value>
+  </data>
+  <data name="CustomTaskZip" xml:space="preserve">
+    <value>Sıkıştır</value>
+  </data>
+  <data name="CustomTaskZipNone" xml:space="preserve">
+    <value>Sıkıştırma</value>
+  </data>
+  <data name="CustomTaskZipPerFile" xml:space="preserve">
+    <value>Dosya başına bir zip</value>
+  </data>
+  <data name="CustomTaskZipOne" xml:space="preserve">
+    <value>Hepsi tek zip içinde</value>
+  </data>
+  <data name="CustomTaskLevel" xml:space="preserve">
+    <value>Sıkıştırma</value>
+  </data>
+  <data name="CustomTaskLevelFastest" xml:space="preserve">
+    <value>En hızlı</value>
+  </data>
+  <data name="CustomTaskLevelOptimal" xml:space="preserve">
+    <value>Dengeli</value>
+  </data>
+  <data name="CustomTaskLevelSmallest" xml:space="preserve">
+    <value>En küçük</value>
+  </data>
+  <data name="CustomTaskPattern" xml:space="preserve">
+    <value>Dosya adı</value>
+  </data>
+  <data name="CustomTaskPatternTokens" xml:space="preserve">
+    <value>Yer tutucular: {name} {task} {dd} {MM} {yyyy} {yy} {HH} {mm}</value>
+  </data>
+  <data name="CustomTaskPatternPreview" xml:space="preserve">
+    <value>Örnek: {0}</value>
+  </data>
+  <data name="CustomTaskRemoveEmpty" xml:space="preserve">
+    <value>Boş alt klasörleri kaldır</value>
+  </data>
+  <data name="CustomTaskRunElevated" xml:space="preserve">
+    <value>Yönetici haklarıyla çalıştır</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
+    <value>Yönetici haklarıyla bu görev, Windows'un koruduğu klasörleri de temizleyebilir. Klasörü ve filtreyi dikkatle kontrol et. Arka plan hizmeti çalıştırmadıkça Windows her çalıştırmada izin ister. Geri dönüşüm kutusu seçilemez.</value>
+  </data>
+  <data name="CustomTaskTest" xml:space="preserve">
+    <value>Dene</value>
+  </data>
+  <data name="CustomTaskTestResult" xml:space="preserve">
+    <value>{0} dosya, {1} etkilenirdi.</value>
+  </data>
+  <data name="CustomTaskFolderTooltip" xml:space="preserve">
+    <value>Bu görevin temizlediği klasör. Windows ve program klasörlerine izin verilmez.</value>
+  </data>
+  <data name="CustomTaskWhatTooltip" xml:space="preserve">
+    <value>Klasördeki hangi dosyaların sayılacağını seç.</value>
+  </data>
+  <data name="CustomTaskActionTooltip" xml:space="preserve">
+    <value>Dosyaları sil, geri dönüşüm kutusuna at veya taşı; istersen sıkıştırılmış olarak.</value>
+  </data>
+  <data name="CustomTaskPatternTooltip" xml:space="preserve">
+    <value>Taşınan dosyanın veya zip'in adı.</value>
+  </data>
+  <data name="CustomTaskTestTooltip" xml:space="preserve">
+    <value>Hiçbir şeyi değiştirmeden eşleşen dosyaları sayar.</value>
+  </data>
+  <data name="CustomTaskSubfoldersTooltip" xml:space="preserve">
+    <value>Altındaki tüm klasörlere de bakar.</value>
+  </data>
+  <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
+    <value>Çalıştırmadan sonra görev klasöründe boş kalan klasörler silinir. Görev klasörünün kendisi kalır.</value>
+  </data>
 </root>

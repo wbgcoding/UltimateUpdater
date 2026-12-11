@@ -5042,4 +5042,124 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskConsequenceMove" xml:space="preserve">
     <value>Les fichiers concernés sont déplacés vers le dossier choisi, compressés si tu le souhaites, et retirés de la source.</value>
   </data>
+  <data name="CustomTaskWindowTitleNew" xml:space="preserve">
+    <value>Nouvelle tâche de nettoyage</value>
+  </data>
+  <data name="CustomTaskWindowTitleEdit" xml:space="preserve">
+    <value>Modifier la tâche de nettoyage</value>
+  </data>
+  <data name="CustomTaskName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="CustomTaskFolder" xml:space="preserve">
+    <value>Dossier</value>
+  </data>
+  <data name="CustomTaskBrowse" xml:space="preserve">
+    <value>Parcourir…</value>
+  </data>
+  <data name="CustomTaskSubfolders" xml:space="preserve">
+    <value>Inclure les sous-dossiers</value>
+  </data>
+  <data name="CustomTaskWhat" xml:space="preserve">
+    <value>Quels fichiers</value>
+  </data>
+  <data name="CustomTaskWhatAll" xml:space="preserve">
+    <value>Tout</value>
+  </data>
+  <data name="CustomTaskWhatOlder" xml:space="preserve">
+    <value>Plus anciens que</value>
+  </data>
+  <data name="CustomTaskWhatPattern" xml:space="preserve">
+    <value>Le nom correspond à</value>
+  </data>
+  <data name="CustomTaskWhatPatternHint" xml:space="preserve">
+    <value>Par exemple *.pdf;*.tmp</value>
+  </data>
+  <data name="CustomTaskWhatLarger" xml:space="preserve">
+    <value>Plus gros que</value>
+  </data>
+  <data name="CustomTaskWhatSmaller" xml:space="preserve">
+    <value>Plus petits que</value>
+  </data>
+  <data name="CustomTaskAction" xml:space="preserve">
+    <value>Que se passe-t-il</value>
+  </data>
+  <data name="CustomTaskActionDelete" xml:space="preserve">
+    <value>Supprimer définitivement</value>
+  </data>
+  <data name="CustomTaskActionRecycle" xml:space="preserve">
+    <value>Mettre à la corbeille</value>
+  </data>
+  <data name="CustomTaskActionMove" xml:space="preserve">
+    <value>Déplacer vers un dossier</value>
+  </data>
+  <data name="CustomTaskZip" xml:space="preserve">
+    <value>Compresser</value>
+  </data>
+  <data name="CustomTaskZipNone" xml:space="preserve">
+    <value>Ne pas compresser</value>
+  </data>
+  <data name="CustomTaskZipPerFile" xml:space="preserve">
+    <value>Un zip par fichier</value>
+  </data>
+  <data name="CustomTaskZipOne" xml:space="preserve">
+    <value>Tout dans un seul zip</value>
+  </data>
+  <data name="CustomTaskLevel" xml:space="preserve">
+    <value>Compression</value>
+  </data>
+  <data name="CustomTaskLevelFastest" xml:space="preserve">
+    <value>Plus rapide</value>
+  </data>
+  <data name="CustomTaskLevelOptimal" xml:space="preserve">
+    <value>Équilibrée</value>
+  </data>
+  <data name="CustomTaskLevelSmallest" xml:space="preserve">
+    <value>Plus petite</value>
+  </data>
+  <data name="CustomTaskPattern" xml:space="preserve">
+    <value>Nom du fichier</value>
+  </data>
+  <data name="CustomTaskPatternTokens" xml:space="preserve">
+    <value>Variables : {name} {task} {dd} {MM} {yyyy} {yy} {HH} {mm}</value>
+  </data>
+  <data name="CustomTaskPatternPreview" xml:space="preserve">
+    <value>Exemple : {0}</value>
+  </data>
+  <data name="CustomTaskRemoveEmpty" xml:space="preserve">
+    <value>Supprimer les sous-dossiers vides</value>
+  </data>
+  <data name="CustomTaskRunElevated" xml:space="preserve">
+    <value>Exécuter avec les droits d'administrateur</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
+    <value>Avec les droits d'administrateur, cette tâche peut aussi nettoyer des dossiers que Windows protège. Vérifie bien le dossier et le filtre. Windows demande l'autorisation à chaque exécution, sauf si le service en arrière-plan la lance. La corbeille n'est pas disponible.</value>
+  </data>
+  <data name="CustomTaskTest" xml:space="preserve">
+    <value>Tester</value>
+  </data>
+  <data name="CustomTaskTestResult" xml:space="preserve">
+    <value>{0} fichiers, {1} seraient concernés.</value>
+  </data>
+  <data name="CustomTaskFolderTooltip" xml:space="preserve">
+    <value>Le dossier que cette tâche nettoie. Les dossiers de Windows et des programmes ne sont pas autorisés.</value>
+  </data>
+  <data name="CustomTaskWhatTooltip" xml:space="preserve">
+    <value>Choisis quels fichiers du dossier comptent.</value>
+  </data>
+  <data name="CustomTaskActionTooltip" xml:space="preserve">
+    <value>Supprimer, mettre à la corbeille ou déplacer les fichiers, au choix compressés.</value>
+  </data>
+  <data name="CustomTaskPatternTooltip" xml:space="preserve">
+    <value>Le nom du fichier ou du zip déplacé.</value>
+  </data>
+  <data name="CustomTaskTestTooltip" xml:space="preserve">
+    <value>Compte les fichiers concernés sans rien modifier.</value>
+  </data>
+  <data name="CustomTaskSubfoldersTooltip" xml:space="preserve">
+    <value>Cherche aussi dans tous les dossiers en dessous.</value>
+  </data>
+  <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
+    <value>Après l'exécution, les dossiers restés vides dans le dossier de la tâche sont supprimés. Le dossier de la tâche reste.</value>
+  </data>
 </root>

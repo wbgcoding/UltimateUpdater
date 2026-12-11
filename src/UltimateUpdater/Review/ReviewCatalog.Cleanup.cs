@@ -1,5 +1,7 @@
 #if DEBUG
+using System.IO;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 using UltimateUpdater.ViewModels.Cleanup;
 using UltimateUpdater.Views.Cleanup;
 
@@ -166,6 +168,33 @@ internal static partial class ReviewCatalog
                     ],
                 });
 
+        // The last section with two saved tasks, expanded.
+        Add(list, "cleanup.custom-tasks", CleanupArea, "Cleanup window with the custom tasks section and two tasks", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                viewModel.Groups.Single(g => g.Key == CleanupGroupKey.CustomTasks).IsExpanded = true;
+            }, customTasks: s.NewCustomTaskStore())));
+
+        // The editor with a refused folder, a move into one archive and admin rights ticked: every conditional line is showing.
+        Add(list, "cleanup.custom-task-editor", CleanupArea, "Task editor with a refused folder, a zip move, the admin rights warning and a test result", s =>
+        {
+            var editor = new CustomCleanupTaskEditorViewModel(null, s.NewCustomTaskStore(seed: false), s.Logging)
+            {
+                Name = "Archive scans",
+                Folder = @"C:\Windows\System32",
+                IsFilterPattern = true,
+                NamePatterns = "*.pdf;*.tmp",
+                IsActionMove = true,
+                Destination = Path.Combine(s.Root, "Archive"),
+                Zip = CustomTaskZipMode.OneArchive,
+                RunElevated = true,
+                TestText = string.Format(LocalizationService.Instance["CustomTaskTestResult"], 12, "48 MB"),
+            };
+            ReviewPump.Wait(editor.ValidateAsync());
+            return Task.FromResult(new ReviewScene { Window = new CustomCleanupTaskWindow(editor) });
+        });
+
         Add(list, "cleanup.large-items", CleanupArea, "What else is big window with a scanned drive: files, a protected row with its lock, long paths", s =>
         {
             var viewModel = new LargeItemsViewModel(s.Logging);
@@ -188,9 +217,10 @@ internal static partial class ReviewCatalog
     }
 
     private static ReviewScene CleanupScene(
-        ReviewSession session, TimeSpan cleanDelay, Func<CleanupViewModel, Task>? prepare, Action<CleanupHistoryService>? seedHistory = null)
+        ReviewSession session, TimeSpan cleanDelay, Func<CleanupViewModel, Task>? prepare, Action<CleanupHistoryService>? seedHistory = null,
+        CustomCleanupTaskStore? customTasks = null)
     {
-        var viewModel = session.NewCleanupViewModel(cleanDelay, seedHistory);
+        var viewModel = session.NewCleanupViewModel(cleanDelay, seedHistory, customTasks);
         var window = new CleanupWindow(viewModel);
         var scene = new ReviewScene { Window = window };
         if (prepare is not null)

@@ -5042,4 +5042,124 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskConsequenceMove" xml:space="preserve">
     <value>該当するファイルは選んだフォルダーへ移動され（必要なら圧縮）、元の場所からなくなります。</value>
   </data>
+  <data name="CustomTaskWindowTitleNew" xml:space="preserve">
+    <value>新しいクリーンアップタスク</value>
+  </data>
+  <data name="CustomTaskWindowTitleEdit" xml:space="preserve">
+    <value>クリーンアップタスクを編集</value>
+  </data>
+  <data name="CustomTaskName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="CustomTaskFolder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="CustomTaskBrowse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="CustomTaskSubfolders" xml:space="preserve">
+    <value>サブフォルダーを含める</value>
+  </data>
+  <data name="CustomTaskWhat" xml:space="preserve">
+    <value>対象のファイル</value>
+  </data>
+  <data name="CustomTaskWhatAll" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="CustomTaskWhatOlder" xml:space="preserve">
+    <value>次より古い</value>
+  </data>
+  <data name="CustomTaskWhatPattern" xml:space="preserve">
+    <value>名前が一致</value>
+  </data>
+  <data name="CustomTaskWhatPatternHint" xml:space="preserve">
+    <value>例: *.pdf;*.tmp</value>
+  </data>
+  <data name="CustomTaskWhatLarger" xml:space="preserve">
+    <value>次より大きい</value>
+  </data>
+  <data name="CustomTaskWhatSmaller" xml:space="preserve">
+    <value>次より小さい</value>
+  </data>
+  <data name="CustomTaskAction" xml:space="preserve">
+    <value>実行する処理</value>
+  </data>
+  <data name="CustomTaskActionDelete" xml:space="preserve">
+    <value>完全に削除</value>
+  </data>
+  <data name="CustomTaskActionRecycle" xml:space="preserve">
+    <value>ごみ箱へ移動</value>
+  </data>
+  <data name="CustomTaskActionMove" xml:space="preserve">
+    <value>フォルダーへ移動</value>
+  </data>
+  <data name="CustomTaskZip" xml:space="preserve">
+    <value>圧縮</value>
+  </data>
+  <data name="CustomTaskZipNone" xml:space="preserve">
+    <value>圧縮しない</value>
+  </data>
+  <data name="CustomTaskZipPerFile" xml:space="preserve">
+    <value>ファイルごとに zip</value>
+  </data>
+  <data name="CustomTaskZipOne" xml:space="preserve">
+    <value>すべてを1つの zip に</value>
+  </data>
+  <data name="CustomTaskLevel" xml:space="preserve">
+    <value>圧縮率</value>
+  </data>
+  <data name="CustomTaskLevelFastest" xml:space="preserve">
+    <value>最速</value>
+  </data>
+  <data name="CustomTaskLevelOptimal" xml:space="preserve">
+    <value>バランス</value>
+  </data>
+  <data name="CustomTaskLevelSmallest" xml:space="preserve">
+    <value>最小</value>
+  </data>
+  <data name="CustomTaskPattern" xml:space="preserve">
+    <value>ファイル名</value>
+  </data>
+  <data name="CustomTaskPatternTokens" xml:space="preserve">
+    <value>プレースホルダー: {name} {task} {dd} {MM} {yyyy} {yy} {HH} {mm}</value>
+  </data>
+  <data name="CustomTaskPatternPreview" xml:space="preserve">
+    <value>例: {0}</value>
+  </data>
+  <data name="CustomTaskRemoveEmpty" xml:space="preserve">
+    <value>空のサブフォルダーを削除</value>
+  </data>
+  <data name="CustomTaskRunElevated" xml:space="preserve">
+    <value>管理者権限で実行</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
+    <value>管理者権限では、Windows が保護しているフォルダーも整理できます。フォルダーと条件をよく確認してください。バックグラウンドサービスが実行する場合を除き、実行のたびに Windows が許可を求めます。ごみ箱は選べません。</value>
+  </data>
+  <data name="CustomTaskTest" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="CustomTaskTestResult" xml:space="preserve">
+    <value>{0} 個のファイル、{1} が対象になります。</value>
+  </data>
+  <data name="CustomTaskFolderTooltip" xml:space="preserve">
+    <value>このタスクが整理するフォルダーです。Windows やプログラムのフォルダーは使えません。</value>
+  </data>
+  <data name="CustomTaskWhatTooltip" xml:space="preserve">
+    <value>フォルダー内の対象にするファイルを選びます。</value>
+  </data>
+  <data name="CustomTaskActionTooltip" xml:space="preserve">
+    <value>ファイルを削除、ごみ箱へ移動、または移動します。圧縮も選べます。</value>
+  </data>
+  <data name="CustomTaskPatternTooltip" xml:space="preserve">
+    <value>移動したファイルまたは zip の名前の付け方です。</value>
+  </data>
+  <data name="CustomTaskTestTooltip" xml:space="preserve">
+    <value>何も変更せずに、該当するファイルを数えます。</value>
+  </data>
+  <data name="CustomTaskSubfoldersTooltip" xml:space="preserve">
+    <value>この下にあるすべてのフォルダーも対象にします。</value>
+  </data>
+  <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
+    <value>実行後、タスクのフォルダー内で空になったフォルダーを削除します。タスクのフォルダー自体は残ります。</value>
+  </data>
 </root>

@@ -19,6 +19,9 @@ public partial class CleanupViewModel
     /// <summary>Rows that appeared or changed while a scan was running or after a run: measured as soon as a quiet moment allows.</summary>
     private readonly List<CleanupItemViewModel> _customUnmeasured = [];
 
+    /// <summary>The store behind the custom tasks section, for the editor window; null when this view model has none.</summary>
+    internal CustomCleanupTaskStore? CustomTaskStore => _customTasks;
+
     [RelayCommand]
     private void AddCustomTask() => EditTaskRequested?.Invoke(null);
 

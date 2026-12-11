@@ -5042,4 +5042,124 @@ Continue with admin rights?</value>
   <data name="CustomTaskConsequenceMove" xml:space="preserve">
     <value>The matching files are moved to the folder you chose, optionally zipped, and removed from the source.</value>
   </data>
+  <data name="CustomTaskWindowTitleNew" xml:space="preserve">
+    <value>New cleanup task</value>
+  </data>
+  <data name="CustomTaskWindowTitleEdit" xml:space="preserve">
+    <value>Edit cleanup task</value>
+  </data>
+  <data name="CustomTaskName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CustomTaskFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="CustomTaskBrowse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="CustomTaskSubfolders" xml:space="preserve">
+    <value>Include subfolders</value>
+  </data>
+  <data name="CustomTaskWhat" xml:space="preserve">
+    <value>Which files</value>
+  </data>
+  <data name="CustomTaskWhatAll" xml:space="preserve">
+    <value>Everything</value>
+  </data>
+  <data name="CustomTaskWhatOlder" xml:space="preserve">
+    <value>Older than</value>
+  </data>
+  <data name="CustomTaskWhatPattern" xml:space="preserve">
+    <value>Name matches</value>
+  </data>
+  <data name="CustomTaskWhatPatternHint" xml:space="preserve">
+    <value>For example *.pdf;*.tmp</value>
+  </data>
+  <data name="CustomTaskWhatLarger" xml:space="preserve">
+    <value>Bigger than</value>
+  </data>
+  <data name="CustomTaskWhatSmaller" xml:space="preserve">
+    <value>Smaller than</value>
+  </data>
+  <data name="CustomTaskAction" xml:space="preserve">
+    <value>What happens</value>
+  </data>
+  <data name="CustomTaskActionDelete" xml:space="preserve">
+    <value>Delete permanently</value>
+  </data>
+  <data name="CustomTaskActionRecycle" xml:space="preserve">
+    <value>Move to recycle bin</value>
+  </data>
+  <data name="CustomTaskActionMove" xml:space="preserve">
+    <value>Move to folder</value>
+  </data>
+  <data name="CustomTaskZip" xml:space="preserve">
+    <value>Compress</value>
+  </data>
+  <data name="CustomTaskZipNone" xml:space="preserve">
+    <value>Do not compress</value>
+  </data>
+  <data name="CustomTaskZipPerFile" xml:space="preserve">
+    <value>One zip per file</value>
+  </data>
+  <data name="CustomTaskZipOne" xml:space="preserve">
+    <value>All in one zip</value>
+  </data>
+  <data name="CustomTaskLevel" xml:space="preserve">
+    <value>Compression</value>
+  </data>
+  <data name="CustomTaskLevelFastest" xml:space="preserve">
+    <value>Fastest</value>
+  </data>
+  <data name="CustomTaskLevelOptimal" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="CustomTaskLevelSmallest" xml:space="preserve">
+    <value>Smallest</value>
+  </data>
+  <data name="CustomTaskPattern" xml:space="preserve">
+    <value>File name</value>
+  </data>
+  <data name="CustomTaskPatternTokens" xml:space="preserve">
+    <value>Placeholders: {name} {task} {dd} {MM} {yyyy} {yy} {HH} {mm}</value>
+  </data>
+  <data name="CustomTaskPatternPreview" xml:space="preserve">
+    <value>Example: {0}</value>
+  </data>
+  <data name="CustomTaskRemoveEmpty" xml:space="preserve">
+    <value>Remove empty subfolders</value>
+  </data>
+  <data name="CustomTaskRunElevated" xml:space="preserve">
+    <value>Run with admin rights</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
+    <value>With admin rights this task can also clean folders that Windows protects. Check the folder and the filter carefully. Windows asks for permission at every run, unless the background service runs it. The recycle bin is not available.</value>
+  </data>
+  <data name="CustomTaskTest" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="CustomTaskTestResult" xml:space="preserve">
+    <value>{0} files, {1} would be affected.</value>
+  </data>
+  <data name="CustomTaskFolderTooltip" xml:space="preserve">
+    <value>The folder this task cleans. Windows and program folders are not allowed.</value>
+  </data>
+  <data name="CustomTaskWhatTooltip" xml:space="preserve">
+    <value>Pick which files in the folder count.</value>
+  </data>
+  <data name="CustomTaskActionTooltip" xml:space="preserve">
+    <value>Delete, recycle or move the files, optionally compressed.</value>
+  </data>
+  <data name="CustomTaskPatternTooltip" xml:space="preserve">
+    <value>How the moved file or zip is named.</value>
+  </data>
+  <data name="CustomTaskTestTooltip" xml:space="preserve">
+    <value>Counts the matching files without changing anything.</value>
+  </data>
+  <data name="CustomTaskSubfoldersTooltip" xml:space="preserve">
+    <value>Also look in every folder below this one.</value>
+  </data>
+  <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
+    <value>After the run, folders left empty inside the task folder are removed. The task folder itself stays.</value>
+  </data>
 </root>

@@ -1,0 +1,233 @@
+<ui:FluentWindow x:Class="UltimateUpdater.Views.Cleanup.CustomCleanupTaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="{Binding WindowTitle, Mode=OneWay}"
+        Width="560" MinHeight="0" SizeToContent="Height" MaxHeight="820"
+        ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        ExtendsContentIntoTitleBar="True"
+        Background="{DynamicResource ApplicationBackgroundBrush}"
+        FocusManager.FocusedElement="{Binding ElementName=NameBox}">
+    <!-- An owned work window like the large items list: it stays open when another window is clicked, closes with
+         Escape (nothing is saved then) and saves with Enter. Every refusal is shown as a line in caution colour under the
+         field it belongs to, so Save is never disabled without a reason on screen. -->
+    <ui:FluentWindow.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,14,0,6"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+        </Style>
+
+        <Style x:Key="ReasonText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCautionBrush}"/>
+            <Setter Property="AutomationProperties.LiveSetting" Value="Polite"/>
+            <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="OptionRadio" TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}">
+            <Setter Property="Margin" Value="0,0,0,2"/>
+            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- title bar -->
+            <RowDefinition Height="*"/>      <!-- the form, scrolls when the screen is short -->
+            <RowDefinition Height="Auto"/>   <!-- test line and buttons -->
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="{Binding WindowTitle, Mode=OneWay}" FontSize="16" FontWeight="SemiBold">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Style="{StaticResource TitleBarAppIcon}" Source="pack://application:,,,/UltimateUpdater;component/Assets/icon.png"/>
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,0,24,0">
+            <StackPanel>
+                <TextBlock Style="{StaticResource SectionLabel}" Margin="0,6,0,6" Text="{Binding Loc[CustomTaskName], Mode=OneWay}"/>
+                <ui:TextBox x:Name="NameBox" MaxLength="60" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                            AutomationProperties.Name="{Binding Loc[CustomTaskName], Mode=OneWay}"/>
+
+                <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Loc[CustomTaskFolder], Mode=OneWay}"
+                           ToolTip="{Binding Loc[CustomTaskFolderTooltip], Mode=OneWay}"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:TextBox x:Name="FolderBox" Grid.Column="0" Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"
+                                ToolTip="{Binding Loc[CustomTaskFolderTooltip], Mode=OneWay}"
+                                AutomationProperties.Name="{Binding Loc[CustomTaskFolder], Mode=OneWay}"/>
+                    <ui:Button x:Name="BrowseFolderButton" Grid.Column="1" Margin="8,0,0,0" MinWidth="96" Click="OnBrowseFolder"
+                               Content="{Binding Loc[CustomTaskBrowse], Mode=OneWay}"/>
+                </Grid>
+                <TextBlock x:Name="FolderReasonText" Style="{StaticResource ReasonText}" Text="{Binding SourceReason}"/>
+                <CheckBox x:Name="SubfoldersBox" Margin="0,8,0,0" IsChecked="{Binding IncludeSubfolders}"
+                          Content="{Binding Loc[CustomTaskSubfolders], Mode=OneWay}"
+                          ToolTip="{Binding Loc[CustomTaskSubfoldersTooltip], Mode=OneWay}"/>
+
+                <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Loc[CustomTaskWhat], Mode=OneWay}"
+                           ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                <RadioButton x:Name="FilterAllRadio" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}"
+                             IsChecked="{Binding IsFilterAll}" Content="{Binding Loc[CustomTaskWhatAll], Mode=OneWay}"
+                             ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="FilterOlderRadio" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}" MinWidth="150"
+                                 IsChecked="{Binding IsFilterOlder}" Content="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"/>
+                    <ui:TextBox x:Name="AgeBox" Width="80" MaxLength="6" Text="{Binding AgeText, UpdateSourceTrigger=PropertyChanged}"
+                                IsEnabled="{Binding IsFilterOlder}"
+                                AutomationProperties.Name="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"/>
+                    <ComboBox x:Name="AgeUnitBox" Margin="8,0,0,0" MinWidth="120" ItemsSource="{Binding AgeUnits}"
+                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AgeUnit}"
+                              IsEnabled="{Binding IsFilterOlder}"
+                              AutomationProperties.Name="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"/>
+                </StackPanel>
+                <Grid Margin="0,2,0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <RadioButton x:Name="FilterPatternRadio" Grid.Column="0" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}"
+                                 IsChecked="{Binding IsFilterPattern}" Content="{Binding Loc[CustomTaskWhatPattern], Mode=OneWay}"/>
+                    <ui:TextBox x:Name="PatternsBox" Grid.Column="1" MaxLength="200" Text="{Binding NamePatterns, UpdateSourceTrigger=PropertyChanged}"
+                                PlaceholderText="{Binding Loc[CustomTaskWhatPatternHint], Mode=OneWay}"
+                                IsEnabled="{Binding IsFilterPattern}"
+                                AutomationProperties.Name="{Binding Loc[CustomTaskWhatPattern], Mode=OneWay}"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="FilterLargerRadio" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}" MinWidth="150"
+                                 IsChecked="{Binding IsFilterLarger}" Content="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"/>
+                    <ui:TextBox x:Name="SizeBox" Width="80" MaxLength="6" Text="{Binding SizeText, UpdateSourceTrigger=PropertyChanged}"
+                                IsEnabled="{Binding IsSizeFilter}"
+                                AutomationProperties.Name="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"/>
+                    <ComboBox x:Name="SizeUnitBox" Margin="8,0,0,0" MinWidth="120" ItemsSource="{Binding SizeUnits}"
+                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding SizeUnit}"
+                              IsEnabled="{Binding IsSizeFilter}"
+                              AutomationProperties.Name="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"/>
+                </StackPanel>
+                <RadioButton x:Name="FilterSmallerRadio" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}"
+                             IsChecked="{Binding IsFilterSmaller}" Content="{Binding Loc[CustomTaskWhatSmaller], Mode=OneWay}"/>
+
+                <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Loc[CustomTaskAction], Mode=OneWay}"
+                           ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"/>
+                <RadioButton x:Name="ActionDeleteRadio" GroupName="CustomTaskAction" Style="{StaticResource OptionRadio}"
+                             IsChecked="{Binding IsActionDelete}" Content="{Binding Loc[CustomTaskActionDelete], Mode=OneWay}"
+                             ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"/>
+                <RadioButton x:Name="ActionRecycleRadio" GroupName="CustomTaskAction" Style="{StaticResource OptionRadio}"
+                             IsChecked="{Binding IsActionRecycle}" IsEnabled="{Binding RecycleAvailable}"
+                             Content="{Binding Loc[CustomTaskActionRecycle], Mode=OneWay}"
+                             ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"/>
+                <RadioButton x:Name="ActionMoveRadio" GroupName="CustomTaskAction" Style="{StaticResource OptionRadio}"
+                             IsChecked="{Binding IsActionMove}" Content="{Binding Loc[CustomTaskActionMove], Mode=OneWay}"
+                             ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"/>
+
+                <StackPanel x:Name="MovePanel" Margin="28,2,0,0"
+                            Visibility="{Binding IsMove, Converter={StaticResource BoolToVisibility}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox x:Name="DestinationBox" Grid.Column="0" Text="{Binding Destination, UpdateSourceTrigger=PropertyChanged}"
+                                    AutomationProperties.Name="{Binding Loc[CustomTaskActionMove], Mode=OneWay}"/>
+                        <ui:Button x:Name="BrowseDestinationButton" Grid.Column="1" Margin="8,0,0,0" MinWidth="96" Click="OnBrowseDestination"
+                                   Content="{Binding Loc[CustomTaskBrowse], Mode=OneWay}"/>
+                    </Grid>
+                    <TextBlock x:Name="DestinationReasonText" Style="{StaticResource ReasonText}" Text="{Binding DestinationReason}"/>
+
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Loc[CustomTaskZip], Mode=OneWay}"/>
+                        <ComboBox x:Name="ZipBox" Grid.Column="1" ItemsSource="{Binding ZipModes}" DisplayMemberPath="Label"
+                                  SelectedValuePath="Value" SelectedValue="{Binding Zip}" HorizontalAlignment="Left" MinWidth="200"
+                                  AutomationProperties.Name="{Binding Loc[CustomTaskZip], Mode=OneWay}"/>
+                    </Grid>
+                    <StackPanel x:Name="ZipPanel" Visibility="{Binding Zips, Converter={StaticResource BoolToVisibility}}">
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Loc[CustomTaskLevel], Mode=OneWay}"/>
+                            <ComboBox x:Name="LevelBox" Grid.Column="1" ItemsSource="{Binding Levels}" DisplayMemberPath="Label"
+                                      SelectedValuePath="Value" SelectedValue="{Binding Level}" HorizontalAlignment="Left" MinWidth="200"
+                                      AutomationProperties.Name="{Binding Loc[CustomTaskLevel], Mode=OneWay}"/>
+                        </Grid>
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Loc[CustomTaskPattern], Mode=OneWay}"
+                                       ToolTip="{Binding Loc[CustomTaskPatternTooltip], Mode=OneWay}"/>
+                            <ui:TextBox x:Name="PatternBox" Grid.Column="1" MaxLength="120" Text="{Binding NamePattern, UpdateSourceTrigger=PropertyChanged}"
+                                        ToolTip="{Binding Loc[CustomTaskPatternTooltip], Mode=OneWay}"
+                                        AutomationProperties.Name="{Binding Loc[CustomTaskPattern], Mode=OneWay}"/>
+                        </Grid>
+                        <TextBlock x:Name="PatternPreviewText" Margin="120,6,0,0" FontSize="12" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding PatternPreview, Mode=OneWay}"/>
+                        <TextBlock x:Name="PatternTokensText" Margin="120,2,0,0" FontSize="12" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{Binding PatternTokensText, Mode=OneWay}"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock x:Name="ActionReasonText" Style="{StaticResource ReasonText}" Text="{Binding ActionReason, Mode=OneWay}"/>
+
+                <CheckBox x:Name="RemoveEmptyBox" Margin="0,12,0,0" IsChecked="{Binding RemoveEmptySubfolders}"
+                          Content="{Binding Loc[CustomTaskRemoveEmpty], Mode=OneWay}"
+                          ToolTip="{Binding Loc[CustomTaskRemoveEmptyTooltip], Mode=OneWay}"/>
+                <CheckBox x:Name="RunElevatedBox" Margin="0,4,0,0" IsChecked="{Binding RunElevated}"
+                          Content="{Binding Loc[CustomTaskRunElevated], Mode=OneWay}"
+                          ToolTip="{Binding Loc[CustomTaskRunElevatedWarning], Mode=OneWay}"/>
+                <TextBlock x:Name="RunElevatedWarningText" Margin="28,4,0,0" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                           Text="{Binding Loc[CustomTaskRunElevatedWarning], Mode=OneWay}"
+                           Visibility="{Binding RunElevated, Converter={StaticResource BoolToVisibility}}"/>
+                <Border Height="12"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="24,8,24,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <!-- Reserves no line while empty: a refusal of the store at save time appears here. -->
+            <TextBlock x:Name="SaveReasonText" Grid.Row="0" Style="{StaticResource ReasonText}" Margin="0,0,0,8" Text="{Binding SaveReason}"/>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ui:Button x:Name="TestButton" Grid.Column="0" MinWidth="96" Command="{Binding TestCommand}"
+                           Content="{Binding Loc[CustomTaskTest], Mode=OneWay}"
+                           ToolTip="{Binding Loc[CustomTaskTestTooltip], Mode=OneWay}"/>
+                <TextBlock x:Name="TestResultText" Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" FontSize="12"
+                           TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           Text="{Binding TestText}" AutomationProperties.LiveSetting="Polite"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <ui:Button x:Name="CancelButton" Click="OnCancel" Margin="0,0,10,0" MinWidth="96"
+                               Content="{Binding Loc[DialogCancel], Mode=OneWay}"/>
+                    <ui:Button x:Name="SaveButton" Command="{Binding SaveCommand}" Appearance="Primary" IsDefault="True" MinWidth="96"
+                               Content="{Binding Loc[DialogSave], Mode=OneWay}"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>
