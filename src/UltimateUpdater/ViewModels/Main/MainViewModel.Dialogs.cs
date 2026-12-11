@@ -230,6 +230,10 @@ public partial class MainViewModel
             Clock = () => CleanupClock(),
         };
 
+        // Only the window gets the automation button; the unattended runner has no window to put it in.
+        if (withCustomTasks)
+            viewModel.OpenAutoCleanupSettings = () => ShowSettingsAt(SettingsSection.AutoCleanup);
+
         viewModel.PropertyChanged += (_, args) =>
         {
             if (args.PropertyName == nameof(CleanupViewModel.IsCleaning))
