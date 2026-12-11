@@ -71,9 +71,21 @@ public sealed class CustomCleanupTaskStore
                 saved.CreatedAt = index < 0 ? DateTimeOffset.UtcNow : stored[index].CreatedAt;
 
             if (index < 0)
+            {
                 stored.Add(saved);
+            }
             else
+            {
+                // An edited definition is a new task to the user: saved profiles must not re-tick it.
+                if (CustomTaskDefinitionHash.Compute(stored[index]) != CustomTaskDefinitionHash.Compute(saved))
+                {
+                    var selectionId = "custom:" + saved.Id;
+                    foreach (var profile in _settings.Current.CleanupProfiles)
+                        profile.Selection.Remove(selectionId);
+                }
+
                 stored[index] = saved;
+            }
 
             task.Id = saved.Id;
             task.CreatedAt = saved.CreatedAt;

@@ -154,6 +154,35 @@ public sealed class CustomCleanupTaskStoreTests : IDisposable
     }
 
     [Fact]
+    public void Save_of_a_changed_definition_unticks_the_task_in_every_profile_but_a_rename_does_not()
+    {
+        var storage = new FileSettings(_tempDir);
+        var settings = storage.Open();
+        var store = storage.NewStore(settings);
+        var task = NewTask();
+        Assert.Null(store.Save(task));
+        var selectionId = "custom:" + task.Id;
+        settings.Current.CleanupProfiles =
+        [
+            new() { Id = CleanupProfileIds.NewUserId(), Name = "First", Selection = new() { [selectionId] = true, ["user-temp"] = true } },
+            new() { Id = CleanupProfileIds.NewUserId(), Name = "Second", Selection = new() { [selectionId] = false } }
+        ];
+
+        var renamed = task.Copy();
+        renamed.Name = "Other name";
+        Assert.Null(store.Save(renamed));
+        Assert.All(settings.Current.CleanupProfiles, profile => Assert.True(profile.Selection.ContainsKey(selectionId)));
+
+        var edited = task.Copy();
+        edited.SourceFolder = @"D:\Elsewhere";
+        Assert.Null(store.Save(edited));
+
+        var reloaded = storage.Open();
+        Assert.All(reloaded.Current.CleanupProfiles, profile => Assert.False(profile.Selection.ContainsKey(selectionId)));
+        Assert.True(reloaded.Current.CleanupProfiles[0].Selection["user-temp"]);
+    }
+
+    [Fact]
     public void Save_refuses_a_blocked_folder()
     {
         var storage = new FileSettings(_tempDir);
