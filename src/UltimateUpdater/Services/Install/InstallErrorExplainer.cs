@@ -33,7 +33,8 @@ public sealed record InstallErrorExplanation(
     bool AllowsAutomaticRetry = false,
     bool UseAsRowText = false,
     bool CountsAsFailure = true,
-    bool OffersReinstall = false)
+    bool OffersReinstall = false,
+    bool NeedsHandWorkAtOnce = false)
 {
     /// <summary>
     /// The cause is plain enough to be the row's own line instead of the generic "install failed": the single
@@ -48,6 +49,11 @@ public sealed record InstallErrorExplanation(
     // OffersReinstall: only winget's different-install-technology refusal (0x8A15008E), where removing the old
     // version and installing the new one is the fix. Not the no-uninstall-info case (nothing to run) nor a
     // stale hash (clears by itself).
+
+    // NeedsHandWorkAtOnce: the refusal is the same on every run and only the user's own action changes it
+    // (0x8A15008E, 0x8A15002F), so the row goes to "needs manual work" on the first failure instead of after
+    // the third: an automatic run never queues it again, the explanation and (for 0x8A15008E) the reinstall
+    // button stay on the row.
 
     /// <summary>The interactive-retry eligibility test, deliberately narrow, see InstallErrorExplainer's own table.</summary>
     public bool AllowsInteractiveRetry => Classification == InstallErrorClassification.Recoverable;
@@ -168,6 +174,12 @@ public static class InstallErrorExplainer
             return StalledExplanation;
         if (RustupSource.IsInitMetadataFailure(outputText))
             return RustupMetadataExplanation;
+
+        // No internet at all reads differently in every tool (winget and Windows Update by HRESULT, pip and
+        // rustup by their resolver text). It comes before any code lookup: pip's own "(exit code 1)" would
+        // otherwise turn it into a vendor-installer failure.
+        if (IsOfflineFailure(outputText))
+            return OfflineExplanation;
 
         var vendorCode = ExtractVendorDecimalCode(outputText);
         var hexCode = TryExtractHexCode(outputText);
@@ -292,6 +304,22 @@ public static class InstallErrorExplainer
             return TimeoutExplanation;
 
         return null;
+    }
+
+    // ERROR_INTERNET_NAME_NOT_RESOLVED (winget), WU_E_PT_ENDPOINT_UNREACHABLE and WU_E_PT_WINHTTP_NAME_NOT_RESOLVED
+    // (Windows Update): the name of the server could not be looked up, which is what a missing connection looks like.
+    private static readonly HashSet<uint> OfflineHresults = [0x80072EE7u, 0x80240438u, 0x8024402Cu];
+
+    // WSAHOST_NOT_FOUND (11001) as Python and Rust print it, plus Python's own resolver message.
+    private static readonly string[] OfflineMarkers = ["getaddrinfo failed", "Errno 11001", "os error 11001"];
+
+    /// <summary>True when the failure text says the tool could not reach the internet at all (name lookup failed).</summary>
+    internal static bool IsOfflineFailure(string text)
+    {
+        if (TryExtractHexCode(text) is { } hex && OfflineHresults.Contains(unchecked((uint)hex)))
+            return true;
+
+        return OfflineMarkers.Any(marker => text.Contains(marker, StringComparison.OrdinalIgnoreCase));
     }
 
     private static readonly Regex[] DecimalExitCodePatterns =
@@ -420,10 +448,11 @@ public static class InstallErrorExplainer
 
     private static readonly InstallErrorExplanation DifferentInstallTechnologyExplanation = new(
         "InstallErrorWingetDifferentTechWhat", [], "InstallErrorWingetDifferentTechNow", [], InstallErrorClassification.ManualWork,
-        OffersReinstall: true);
+        OffersReinstall: true, NeedsHandWorkAtOnce: true);
 
     private static readonly InstallErrorExplanation NoUninstallInfoExplanation = new(
-        "InstallErrorWingetNoUninstallWhat", [], "InstallErrorWingetNoUninstallNow", [], InstallErrorClassification.ManualWork);
+        "InstallErrorWingetNoUninstallWhat", [], "InstallErrorWingetNoUninstallNow", [], InstallErrorClassification.ManualWork,
+        NeedsHandWorkAtOnce: true);
 
     // ---- Windows Update's own codes/HRESULTs, matched by fixed English wording and hex value
     // instead of the vendor-exit-code regexes above; see WuResultCodeRegex's own doc comment. ----
@@ -527,6 +556,12 @@ public static class InstallErrorExplainer
 
     private static readonly InstallErrorExplanation RustupMetadataExplanation = new(
         "InstallRustupMetadata", [], "", [], InstallErrorClassification.ManualWork, UseAsRowText: true);
+
+    // Says nothing about the package or this PC, so it never counts toward the repeated-failure flag, and a
+    // blind automatic retry within the same run would only fail the same way.
+    private static readonly InstallErrorExplanation OfflineExplanation = new(
+        "InstallErrorOfflineWhat", [], "InstallErrorOfflineNow", [], InstallErrorClassification.ManualWork,
+        UseAsRowText: true, CountsAsFailure: false);
 
     private static readonly InstallErrorExplanation TimeoutExplanation = new(
         "InstallErrorTimeoutWhat", [], "InstallErrorTimeoutNow", [], InstallErrorClassification.Recoverable,

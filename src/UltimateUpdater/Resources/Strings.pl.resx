@@ -1794,7 +1794,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Nowa wersja instaluje się inaczej niż obecnie zainstalowana wersja.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Odinstaluj program, a następnie zainstaluj go ponownie.</value>
+    <value>Odinstaluj starą wersję i zainstaluj nową albo zaktualizuj program z jego własnego poziomu. Nie jest ponawiane automatycznie.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Instalator producenta zakończył się niepowodzeniem z własnym kodem błędu {0}.</value>
@@ -1839,10 +1839,16 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Ponowna próba zwykle pomaga; jeśli instalacja wciąż jest przerywana, narzędzie do rozwiązywania problemów z Windows Update może pomóc dalej.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Inna instalacja jest już uruchomiona lub nadal oczekiwane jest ponowne uruchomienie.</value>
+    <value>System Windows instaluje coś innego albo nadal oczekuje ponowne uruchomienie.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Poczekaj chwilę, a następnie spróbuj ponownie.</value>
+    <value>Spróbuj ponownie później.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>Brak połączenia z internetem.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Połącz się z internetem i spróbuj ponownie.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Ta instalacja wymaga uprawnień administratora.</value>
@@ -2053,6 +2059,9 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Brak odpowiedzi od {0} sekund</value>
+  </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>System Windows jest zajęty obsługą, spróbuj ponownie później</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Brak połączenia z internetem. Sprawdzono tylko źródła lokalne.</value>

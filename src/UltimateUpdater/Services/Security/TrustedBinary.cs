@@ -107,34 +107,126 @@ internal static class TrustedBinary
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool CryptCATAdminReleaseContext(IntPtr catAdmin, uint flags);
 
+    /// <summary>The outcome of one signature attempt: a transient failure (the catalog database busy, a
+    /// sharing violation, a provider error that says nothing about the file) is told apart from a file that
+    /// really is not signed.</summary>
+    internal enum SignVerdict { Signed, NotSigned, Transient }
+
+    internal readonly record struct SignCheck(SignVerdict Verdict, string Detail);
+
+    /// <summary>How many times a transient failure is tried, and the pause (times the attempt number) between.</summary>
+    internal const int MaxAttempts = 4;
+    private const int PauseMilliseconds = 500;
+
+    private const int ErrorNotFound = 1168;
+    private const int ErrorFileNotFound = 2;
+    private const int ErrorNoMoreItems = 259;
+    private const int CryptENotFound = unchecked((int)0x80092004);
+
     /// <summary>
     /// True for a file Windows itself would consider signed, by catalog or embedded signature.
     /// <paramref name="pinned"/> is the handle the caller holds open across the launch: given one, both forms
     /// read their bytes through it instead of reopening the path, so the answer is about the file that will
     /// actually run. Null answers for the path, fine for a question that is not about launching anything.
     /// </summary>
-    public static bool IsSigned(string path, FileStream? pinned = null)
-    {
-        if (string.IsNullOrWhiteSpace(path) || (pinned is null && !File.Exists(path)))
-            return false;
+    public static bool IsSigned(string path, FileStream? pinned = null) => IsSigned(path, pinned, out _);
 
-        try
+    /// <summary>
+    /// As <see cref="IsSigned(string, FileStream?)"/>, with the reason for a refusal. A failure of the lookup
+    /// itself (not of the file) is retried a few times after a short pause, because a catalog database busy
+    /// with a Windows servicing job answers wrongly for a moment; a file that verifies on no attempt stays
+    /// refused, and the verdict "signed" only ever comes from a verification that succeeded.
+    /// </summary>
+    public static bool IsSigned(string path, FileStream? pinned, out string? refusal)
+    {
+        refusal = null;
+        if (string.IsNullOrWhiteSpace(path) || (pinned is null && !File.Exists(path)))
         {
-            return IsCatalogSigned(path, pinned) || IsEmbeddedSigned(path, pinned);
-        }
-        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or IOException or UnauthorizedAccessException)
-        {
-            // No way to tell a real tool from a planted one: refuse, do not guess.
+            refusal = "file not found";
             return false;
         }
+
+        return SignedWithRetry(
+            () => CheckOnce(() => CatalogCheck(path, pinned), () => EmbeddedCheck(path, pinned)),
+            attempt => Thread.Sleep(PauseMilliseconds * attempt),
+            out refusal);
     }
+
+    /// <summary>The retry rule, with the attempt and the pause injected so a test can drive it.</summary>
+    internal static bool SignedWithRetry(Func<SignCheck> attempt, Action<int> pause, out string? refusal)
+    {
+        refusal = null;
+        for (var number = 1; number <= MaxAttempts; number++)
+        {
+            SignCheck check;
+            try
+            {
+                check = attempt();
+            }
+            catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+            {
+                // No way to tell a real tool from a planted one: refuse, do not guess.
+                refusal = ex.GetType().Name;
+                return false;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                check = new SignCheck(SignVerdict.Transient, $"{ex.GetType().Name}: {ex.Message}");
+            }
+
+            if (check.Verdict == SignVerdict.Signed)
+                return true;
+
+            refusal = check.Verdict == SignVerdict.Transient ? $"{check.Detail}, attempt {number} of {MaxAttempts}" : check.Detail;
+            if (check.Verdict != SignVerdict.Transient)
+                return false;
+
+            if (number < MaxAttempts)
+                pause(number);
+        }
+
+        return false;
+    }
+
+    /// <summary>Catalog first, embedded second, as Windows does. A catalog lookup that failed for a reason of
+    /// its own wins over the embedded answer: a catalog-signed file has no embedded signature, so the second
+    /// attempt says "not signed" about it every time.</summary>
+    internal static SignCheck CheckOnce(Func<SignCheck> catalog, Func<SignCheck> embedded)
+    {
+        var fromCatalog = catalog();
+        if (fromCatalog.Verdict == SignVerdict.Signed)
+            return fromCatalog;
+
+        var fromFile = embedded();
+        if (fromFile.Verdict == SignVerdict.Signed)
+            return fromFile;
+
+        return fromCatalog.Verdict == SignVerdict.Transient ? fromCatalog
+            : fromFile.Verdict == SignVerdict.Transient ? fromFile
+            : new SignCheck(SignVerdict.NotSigned, $"not signed (catalog: {fromCatalog.Detail}; file: {fromFile.Detail})");
+    }
+
+    /// <summary>A WinVerifyTrust result that is a statement about the file (no signature, bad digest, an
+    /// untrusted chain, a refused policy) and not about the machinery.</summary>
+    internal static bool IsDefinitiveVerdict(int code) =>
+        ((code >> 16) & 0xFFFF) == 0x800B
+        || code is unchecked((int)0x80096010) // TRUST_E_BAD_DIGEST
+            or unchecked((int)0x80092026) // CRYPT_E_SECURITY_SETTINGS
+            or unchecked((int)0x80092009); // CRYPT_E_NO_MATCH
+
+    internal static SignCheck FromTrustCode(int code, string what) =>
+        code == 0 ? new SignCheck(SignVerdict.Signed, what)
+        : new SignCheck(IsDefinitiveVerdict(code) ? SignVerdict.NotSigned : SignVerdict.Transient, $"{what} 0x{code:X8}");
 
     /// <param name="verifyOverride">Test seam: judges each catalog context instead of WinVerifyTrust, so a test
     /// can walk the real enumeration of a system file past its first catalog.</param>
-    internal static bool IsCatalogSigned(string path, FileStream? pinned, Func<IntPtr, bool>? verifyOverride = null)
+    internal static bool IsCatalogSigned(string path, FileStream? pinned, Func<IntPtr, bool>? verifyOverride = null) =>
+        CatalogCheck(path, pinned, verifyOverride).Verdict == SignVerdict.Signed;
+
+    internal static SignCheck CatalogCheck(string path, FileStream? pinned, Func<IntPtr, bool>? verifyOverride = null)
     {
         if (!CryptCATAdminAcquireContext2(out var catAdmin, IntPtr.Zero, "SHA256", IntPtr.Zero, 0))
-            return false;
+            return new SignCheck(SignVerdict.Transient, $"catalog context 0x{Marshal.GetLastPInvokeError():X}");
 
         SafeFileHandle? opened = null;
         try
@@ -146,24 +238,53 @@ internal static class TrustedBinary
             uint hashSize = 0;
             CryptCATAdminCalcHashFromFileHandle2(catAdmin, file, ref hashSize, null, 0);
             if (hashSize == 0)
-                return false;
+                return new SignCheck(SignVerdict.Transient, $"catalog hash size 0x{Marshal.GetLastPInvokeError():X}");
 
             var hash = new byte[hashSize];
             if (!CryptCATAdminCalcHashFromFileHandle2(catAdmin, file, ref hashSize, hash, 0))
-                return false;
+                return new SignCheck(SignVerdict.Transient, $"catalog hash 0x{Marshal.GetLastPInvokeError():X}");
+
+            var enumerateError = 0;
+            var verifyCode = 0;
+            var tried = false;
 
             // A hash can sit in several catalogs (an older, superseded one first), so every one is tried
             // until one verifies. Not in any catalog: the caller falls back to the embedded signature.
-            return AnyCatalogVerifies(
+            var verified = AnyCatalogVerifies(
                 previous =>
                 {
                     // The API takes a POINTER to the previous handle; passing the handle itself would make it
                     // read the context's own memory as a handle.
                     var previousCatInfo = previous;
-                    return CryptCATAdminEnumCatalogFromHash(catAdmin, hash, hashSize, 0, ref previousCatInfo);
+                    var next = CryptCATAdminEnumCatalogFromHash(catAdmin, hash, hashSize, 0, ref previousCatInfo);
+                    if (next == IntPtr.Zero)
+                        enumerateError = Marshal.GetLastPInvokeError();
+
+                    return next;
                 },
-                verifyOverride ?? (catInfo => VerifyCatalog(catInfo, catAdmin, hash, hashSize, path, file)),
+                catInfo =>
+                {
+                    tried = true;
+                    if (verifyOverride is not null)
+                        return verifyOverride(catInfo);
+
+                    var code = VerifyCatalog(catInfo, catAdmin, hash, hashSize, path, file);
+                    if (code != 0 && (verifyCode == 0 || IsDefinitiveVerdict(verifyCode)))
+                        verifyCode = code;
+
+                    return code == 0;
+                },
                 catInfo => CryptCATAdminReleaseCatalogContext(catAdmin, catInfo, 0));
+
+            if (verified)
+                return new SignCheck(SignVerdict.Signed, "catalog");
+
+            if (tried)
+                return verifyCode != 0 ? FromTrustCode(verifyCode, "catalog verify") : new SignCheck(SignVerdict.NotSigned, "catalog verify refused");
+
+            return enumerateError is 0 or ErrorNotFound or ErrorFileNotFound or ErrorNoMoreItems or CryptENotFound
+                ? new SignCheck(SignVerdict.NotSigned, "in no catalog")
+                : new SignCheck(SignVerdict.Transient, $"catalog lookup 0x{enumerateError:X}");
         }
         finally
         {
@@ -202,12 +323,13 @@ internal static class TrustedBinary
         return false;
     }
 
-    private static bool VerifyCatalog(
+    /// <summary>The WinVerifyTrust result for one catalog (0 = verified).</summary>
+    private static int VerifyCatalog(
         IntPtr catInfoHandle, IntPtr catAdmin, byte[] hash, uint hashSize, string path, SafeFileHandle file)
     {
         var catalog = new CatalogInfo { cbStruct = (uint)Marshal.SizeOf<CatalogInfo>(), wszCatalogFile = string.Empty };
         if (!CryptCATCatalogInfoFromContext(catInfoHandle, ref catalog, 0))
-            return false;
+            return Marshal.GetLastPInvokeError() is var error and not 0 ? error : -1;
 
         var hashHandle = GCHandle.Alloc(hash, GCHandleType.Pinned);
         try
@@ -233,7 +355,7 @@ internal static class TrustedBinary
         }
     }
 
-    private static bool IsEmbeddedSigned(string path, FileStream? pinned)
+    private static SignCheck EmbeddedCheck(string path, FileStream? pinned)
     {
         // hFile is what wintrust reads the image from when it is given one, so the embedded signature is
         // checked on the same pinned bytes the catalog attempt just hashed.
@@ -245,9 +367,9 @@ internal static class TrustedBinary
             pgKnownSubject = IntPtr.Zero,
         };
 
-        var verified = Verify(ChoiceFile, fileInfo);
+        var code = Verify(ChoiceFile, fileInfo);
         GC.KeepAlive(pinned);
-        return verified;
+        return FromTrustCode(code, "embedded");
     }
 
     /// <summary>The pinned handle is shared between the two attempts, and each of them walks the whole
@@ -258,7 +380,7 @@ internal static class TrustedBinary
         return pinned.SafeFileHandle;
     }
 
-    private static bool Verify<T>(uint unionChoice, T unionInfo) where T : struct
+    private static int Verify<T>(uint unionChoice, T unionInfo) where T : struct
     {
         var unionPtr = Marshal.AllocHGlobal(Marshal.SizeOf<T>());
         try
@@ -277,13 +399,13 @@ internal static class TrustedBinary
             };
 
             var action = GenericVerifyV2;
-            var verified = WinVerifyTrust(IntPtr.Zero, ref action, ref data) == 0;
+            var result = WinVerifyTrust(IntPtr.Zero, ref action, ref data);
 
             // The verify call allocates state that has to be handed back, or the provider leaks it.
             data.dwStateAction = StateActionClose;
             WinVerifyTrust(IntPtr.Zero, ref action, ref data);
 
-            return verified;
+            return result;
         }
         finally
         {

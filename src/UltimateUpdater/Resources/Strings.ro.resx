@@ -1794,7 +1794,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Versiunea nouă se instalează într-un mod diferit față de cea instalată.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Dezinstalați programul, apoi instalați-l din nou.</value>
+    <value>Dezinstalați versiunea veche și instalați-o pe cea nouă sau actualizați programul din interiorul lui. Nu se reîncearcă automat.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Programul de instalare al furnizorului a eșuat cu propriul său cod de eroare {0}.</value>
@@ -1839,10 +1839,16 @@ Continuați cu drepturi de administrator?</value>
     <value>A încerca din nou ajută de obicei; dacă tot se întrerupe, depanatorul Windows Update poate ajuta în continuare.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>O altă instalare rulează deja, sau o repornire este încă în așteptare.</value>
+    <value>Windows instalează altceva sau o repornire este încă în așteptare.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Așteptați un moment, apoi încercați din nou.</value>
+    <value>Încercați din nou mai târziu.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>Nu există conexiune la internet.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Conectați-vă la internet, apoi încercați din nou.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Această instalare necesită drepturi de administrator.</value>
@@ -2053,6 +2059,9 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Niciun răspuns de {0} secunde</value>
+  </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows este ocupat cu întreținerea, încercați din nou mai târziu</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Nicio conexiune la internet. Doar sursele locale au fost verificate.</value>

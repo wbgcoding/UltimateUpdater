@@ -1794,7 +1794,7 @@ Continuar com direitos de administrador?</value>
     <value>A nova versão é instalada de forma diferente da versão instalada.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Desinstale o programa e instale-o novamente.</value>
+    <value>Desinstale a versão antiga e instale a nova, ou atualize o programa a partir dele próprio. Não é repetido automaticamente.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>O instalador do fornecedor falhou com o seu próprio código de erro {0}.</value>
@@ -1839,10 +1839,16 @@ Continuar com direitos de administrador?</value>
     <value>Tentar novamente costuma ajudar; se continuar a ser interrompida, a resolução de problemas do Windows Update pode ajudar mais.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Já está em execução outra instalação, ou ainda é necessária uma reinicialização.</value>
+    <value>O Windows está a instalar outra coisa, ou ainda há um reinício pendente.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Aguarde um momento e tente novamente.</value>
+    <value>Tente novamente mais tarde.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>Não há ligação à internet.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Ligue-se à internet e tente novamente.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Esta instalação precisa de direitos de administrador.</value>
@@ -2053,6 +2059,9 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Sem resposta há {0} segundos</value>
+  </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>O Windows está ocupado com manutenção, tente novamente mais tarde</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Sem conexão com a internet. Apenas as fontes locais foram verificadas.</value>

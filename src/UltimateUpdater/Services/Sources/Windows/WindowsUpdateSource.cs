@@ -40,6 +40,19 @@ public sealed partial class WindowsUpdateSource : IUpdateSource, IScanNoteSource
         _time = time;
     }
 
+    /// <summary>
+    /// How long a scan waits for the (uninterruptible) search. Below the scan lane's own 12 minutes, so this
+    /// source ends with its own message instead of the generic lane timeout.
+    /// </summary>
+    internal static readonly TimeSpan DefaultSearchTimeout = TimeSpan.FromMinutes(10);
+
+    internal TimeSpan SearchTimeout { get; init; } = DefaultSearchTimeout;
+
+    /// <summary>Test seam: replaces the COM search.</summary>
+    internal Func<CancellationToken, List<UpdateItem>>? SearchOverride { get; init; }
+
+    private volatile Task? _abandonedSearch;
+
     public string Id => "windowsupdate";
 
     public string? DescribeInstall(UpdateItem item) => LocalizationService.Instance["WhatRunsWindowsUpdate"];
@@ -56,11 +69,30 @@ public sealed partial class WindowsUpdateSource : IUpdateSource, IScanNoteSource
         // The COM search is a long blocking call; keep it off the caller's thread. It only checks the token
         // between results, so Stop waits on the task rather than on the search: an abandoned search finishes
         // in the background and its fault, if any, is observed instead of going unnoticed.
-        var search = Task.Run(() => Search(cancellationToken), cancellationToken);
+        // A search that was given up on is still blocked inside Windows Update: a second one would only add
+        // another stuck thread, so the scan answers "busy" at once until the first one has returned.
+        if (_abandonedSearch is { IsCompleted: false })
+        {
+            _logging.Warn("windowsupdate: the previous search is still waiting on Windows; not starting another.");
+            throw new WindowsUpdateBusyException(SearchTimeout);
+        }
+
+        var search = Task.Run(() => SearchOverride is { } replaced ? replaced(cancellationToken) : Search(cancellationToken), cancellationToken);
         _ = search.ContinueWith(t => _ = t.Exception, CancellationToken.None,
             TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
         ScanNote = null;
-        var items = await search.WaitAsync(cancellationToken);
+        _logging.Info($"windowsupdate: search started (waits at most {SearchTimeout.TotalMinutes:0} min).");
+        List<UpdateItem> items;
+        try
+        {
+            items = await search.WaitAsync(SearchTimeout, cancellationToken);
+        }
+        catch (TimeoutException)
+        {
+            _abandonedSearch = search;
+            _logging.Warn($"windowsupdate: no answer after {SearchTimeout.TotalMinutes:0} min; Windows is probably busy servicing. Search given up.");
+            throw new WindowsUpdateBusyException(SearchTimeout);
+        }
 
         var (offered, waiting) = SplitRestartPending(items);
         if (waiting.Count > 0)

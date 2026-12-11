@@ -1794,7 +1794,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yeni sürüm, yüklü olandan farklı bir şekilde yükleniyor.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Programı kaldırın, ardından yeniden yükleyin.</value>
+    <value>Eski sürümü kaldırıp yenisini yükleyin ya da programı kendi içinden güncelleyin. Otomatik olarak yeniden denenmez.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Üreticinin yükleyicisi kendi hata kodu {0} ile başarısız oldu.</value>
@@ -1839,10 +1839,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Tekrar denemek genellikle yardımcı olur; iptal etmeye devam ederse Windows Update sorun gidericisi daha fazla yardımcı olabilir.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Zaten başka bir yükleme çalışıyor veya hâlâ bekleyen bir yeniden başlatma var.</value>
+    <value>Windows başka bir şey yüklüyor ya da bir yeniden başlatma hâlâ bekliyor.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Biraz bekleyin, sonra tekrar deneyin.</value>
+    <value>Daha sonra yeniden deneyin.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>İnternet bağlantısı yok.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>İnternete bağlanın, ardından yeniden deneyin.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Bu yükleme yönetici hakları gerektiriyor.</value>
@@ -2053,6 +2059,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>{0} saniyedir yanıt yok</value>
+  </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows bakım işlemiyle meşgul, daha sonra yeniden deneyin</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>İnternet bağlantısı yok. Yalnızca yerel kaynaklar kontrol edildi.</value>

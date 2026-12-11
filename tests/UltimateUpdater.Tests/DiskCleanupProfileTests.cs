@@ -70,6 +70,47 @@ public class DiskCleanupProfileTests
     }
 
     [Fact]
+    public void A_run_with_a_component_cleanup_leaves_the_update_cleanup_handler_out_of_the_profile()
+    {
+        var plain = Row("disk-cleanup");
+        Assert.Contains(CleanupService.UpdateCleanupHandler, CleanupService.ProfileFor(plain).Handlers);
+
+        var skipping = plain with { SkipsUpdateCleanup = true };
+        var (number, handlers) = CleanupService.ProfileFor(skipping);
+
+        Assert.Equal(4711, number);
+        Assert.DoesNotContain(CleanupService.UpdateCleanupHandler, handlers, StringComparer.OrdinalIgnoreCase);
+        Assert.Equal(CleanupService.SafeVolumeCaches.Count - 1, handlers.Count);
+        Assert.All(handlers, h => Assert.Contains(h, CleanupService.SafeVolumeCaches));
+    }
+
+    [Fact]
+    public void The_skip_flag_never_changes_the_previous_installations_profile()
+    {
+        var target = Row("windows-old") with { SkipsUpdateCleanup = true };
+
+        var (number, handlers) = CleanupService.ProfileFor(target);
+
+        Assert.Equal(4712, number);
+        Assert.Equal([CleanupTarget.PreviousInstallationsHandler], handlers);
+    }
+
+    [Fact]
+    public void The_worker_applies_the_skip_flag_to_disk_cleanup_targets_only_and_only_when_asked()
+    {
+        var diskCleanup = Row("disk-cleanup");
+        var repair = CleanupCatalog.Build().First(t => t.Kind == CleanupKind.SystemRepair);
+        IReadOnlyList<CleanupTarget> targets = [diskCleanup, repair];
+
+        var skipped = CleanupWorker.WithRunFlags(targets, new CleanupCommand { SkipUpdateCleanup = true });
+        Assert.True(skipped[0].SkipsUpdateCleanup);
+        Assert.False(skipped[1].SkipsUpdateCleanup);
+
+        var untouched = CleanupWorker.WithRunFlags(targets, new CleanupCommand());
+        Assert.All(untouched, t => Assert.False(t.SkipsUpdateCleanup));
+    }
+
+    [Fact]
     public void The_4712_profile_contains_only_previous_installations()
     {
         var target = Row("windows-old");

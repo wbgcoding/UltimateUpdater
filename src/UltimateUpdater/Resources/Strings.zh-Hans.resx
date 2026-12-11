@@ -1794,7 +1794,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>新版本的安装方式与已安装的版本不同。</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>请先卸载该程序，然后重新安装。</value>
+    <value>请卸载旧版本并安装新版本，或在程序内部自行更新。不会自动重试。</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>供应商的安装程序以其自身的错误代码 {0} 失败。</value>
@@ -1839,10 +1839,16 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>重试通常会有帮助；如果一直中止，Windows 更新疑难解答工具可以进一步提供帮助。</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>已有另一个安装正在运行，或仍有待处理的重启。</value>
+    <value>Windows 正在安装其他内容，或仍有待处理的重启。</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>请稍等片刻后重试。</value>
+    <value>请稍后重试。</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>没有互联网连接。</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>请连接到互联网后重试。</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>此安装需要管理员权限。</value>
@@ -2053,6 +2059,9 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>{0} 秒内无响应</value>
+  </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows 正忙于维护，请稍后重试</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>没有网络连接。仅检查了本地来源。</value>

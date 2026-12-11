@@ -243,6 +243,7 @@ public class InstallErrorExplainerTests
         Assert.Equal(InstallErrorClassification.ManualWork, explanation!.Classification);
         Assert.False(explanation.AllowsInteractiveRetry);
         Assert.False(explanation.AllowsAutomaticRetry);
+        Assert.True(explanation.NeedsHandWorkAtOnce);
         Assert.Equal("InstallErrorWingetDifferentTechWhat", explanation.WhatHappenedKey);
     }
 
@@ -604,5 +605,51 @@ public class InstallErrorExplainerTests
     public void An_ordinary_failure_keeps_the_generic_row_line()
     {
         Assert.Null(InstallErrorExplainer.RowText("winget", "winget install failed for 'X' (exit 0x8A150109).", key => key));
+    }
+
+    /// <summary>The offline run on a real laptop: each tool reported the missing connection in its own words and
+    /// every row got a long raw text. All of them read as the one "no internet connection" explanation.</summary>
+    [Theory]
+    [InlineData("winget", "Installing Some.Tool failed (exit 0x80072EE7).")]
+    [InlineData("windowsupdate", "Windows Update install returned result code 4 (failed), HRESULT 0x80240438.")]
+    [InlineData("windowsupdate", "Windows Update search failed: 0x8024402C")]
+    [InlineData("pip", "WARNING: ... Failed to resolve: [Errno 11001] getaddrinfo failed. pip failed (exit code 1)")]
+    [InlineData("pip", "socket.gaierror: [Errno 11001] getaddrinfo failed (exit code 1)")]
+    [InlineData("rustup", "info: syncing channel updates: error: error resolving DNS (os error 11001) (exit code 1)")]
+    public void Every_tools_offline_failure_maps_to_the_one_no_internet_explanation(string sourceId, string text)
+    {
+        var explanation = InstallErrorExplainer.Explain(sourceId, text);
+
+        Assert.NotNull(explanation);
+        Assert.Equal("InstallErrorOfflineWhat", explanation!.WhatHappenedKey);
+        Assert.False(explanation.CountsAsFailure);
+        Assert.False(explanation.AllowsAutomaticRetry);
+        Assert.False(explanation.AllowsInteractiveRetry);
+        Assert.Equal(
+            "There is no internet connection.",
+            InstallErrorExplainer.RowText(sourceId, text, key => key == "InstallErrorOfflineWhat" ? "There is no internet connection." : key));
+    }
+
+    /// <summary>Only a failed name lookup means offline: another code or a pip error about a package stays as it was.</summary>
+    [Theory]
+    [InlineData("winget", "Installing Some.Tool failed (exit 0x8A150011).", "InstallErrorOfflineWhat")]
+    [InlineData("pip", "pip: cannot install 'a' version '1': conflicting dependencies. (exit code 1)", "InstallErrorOfflineWhat")]
+    public void An_unrelated_failure_is_not_mistaken_for_offline(string sourceId, string text, string notExpectedKey)
+    {
+        var explanation = InstallErrorExplainer.Explain(sourceId, text);
+
+        Assert.NotNull(explanation);
+        Assert.NotEqual(notExpectedKey, explanation!.WhatHappenedKey);
+    }
+
+    /// <summary>Windows Update's "another install is running" code has its own plain wording and may be retried.</summary>
+    [Fact]
+    public void Windows_update_busy_hresult_says_windows_is_installing_something_else()
+    {
+        var explanation = InstallErrorExplainer.Explain("windowsupdate", "Windows Update install failed: 0x80240016");
+
+        Assert.NotNull(explanation);
+        Assert.Equal("InstallErrorWuHresult80240016What", explanation!.WhatHappenedKey);
+        Assert.True(explanation.AllowsAutomaticRetry);
     }
 }

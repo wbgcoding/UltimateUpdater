@@ -1794,7 +1794,7 @@ Continuare con privilegi di amministratore?</value>
     <value>La nuova versione si installa in un modo diverso da quella installata.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Disinstallare il programma, quindi installarlo di nuovo.</value>
+    <value>Disinstallare la vecchia versione e installare la nuova, oppure aggiornare il programma dal suo interno. Non viene ritentato automaticamente.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Il programma di installazione del fornitore non è riuscito con il proprio codice di errore {0}.</value>
@@ -1839,10 +1839,16 @@ Continuare con privilegi di amministratore?</value>
     <value>Riprovare di solito aiuta; se continua a interrompersi, lo strumento di risoluzione dei problemi di Windows Update può aiutare ulteriormente.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>È già in esecuzione un'altra installazione oppure è ancora necessario un riavvio.</value>
+    <value>Windows sta installando altro, oppure è ancora in sospeso un riavvio.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Attendere un momento, quindi riprovare.</value>
+    <value>Riprova più tardi.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>Non c'è connessione a internet.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Connettiti a internet, poi riprova.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Questa installazione richiede diritti di amministratore.</value>
@@ -2053,6 +2059,9 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Nessuna risposta da {0} secondi</value>
+  </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows è occupato con la manutenzione, riprova più tardi</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Nessuna connessione a internet. Sono state controllate solo le fonti locali.</value>

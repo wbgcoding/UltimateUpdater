@@ -10,7 +10,7 @@ namespace UltimateUpdater.ViewModels.Cleanup;
 // The concurrent lanes a run dispatches its targets into, and the restore-point wait that gates them.
 public partial class CleanupViewModel
 {
-    /// <summary>The five concurrent lanes a selected target is dispatched into.</summary>
+    /// <summary>The lanes a selected target is dispatched into. Repair and DiskCleanup are both Windows servicing and run one after the other as one lane (see <see cref="RunServicingLanesAsync"/>), the others run at the same time.</summary>
     public enum CleanupLane
     {
         File,
@@ -65,11 +65,22 @@ public partial class CleanupViewModel
         }
     }
 
-    /// <summary>The lane functions one run hands to <see cref="RunLanesConcurrentlyAsync"/>. The restore-point task is appended as its own lane: repair, Disk Cleanup and defrag lanes never wait on it, and without this a repair-only run could report Finished while it is still being created.</summary>
+    /// <summary>The lane functions one run hands to <see cref="RunLanesConcurrentlyAsync"/>. The restore-point task is appended as its own lane: the servicing and defrag lanes never wait on it, and without this a repair-only run could report Finished while it is still being created.</summary>
     internal static IReadOnlyList<Func<Task>> BuildRunLanes(
-        Func<Task> fileLane, Func<Task> registryLane, Func<Task> repairLane, Func<Task> diskCleanupLane,
+        Func<Task> fileLane, Func<Task> registryLane, Func<Task> servicingLane,
         Func<Task> defragLane, Task restorePointTask) =>
-        [fileLane, registryLane, repairLane, diskCleanupLane, defragLane, () => restorePointTask];
+        [fileLane, registryLane, servicingLane, defragLane, () => restorePointTask];
+
+    /// <summary>DISM, sfc and Disk Cleanup all work in the Windows component store and its servicing lock. Side by side Disk Cleanup (its "Update Cleanup" handler) waited on DISM until its own 30 minute limit on every run, so the repair steps go first and Disk Cleanup starts only after they have ended. A stop or a failure of the repair lane (an exception) skips Disk Cleanup; a repair step that merely failed or timed out does not, that is reported per row.</summary>
+    internal static async Task RunServicingLanesAsync(Func<Task> repairLane, Func<Task> diskCleanupLane)
+    {
+        await repairLane();
+        await diskCleanupLane();
+    }
+
+    /// <summary>Whether this run's Disk Cleanup must leave out its "Update Cleanup" handler: the component-store cleanup of the same run already covers it, and both together are what kept the servicing lock busy.</summary>
+    internal static bool DiskCleanupSkipsUpdateCleanup(IEnumerable<CleanupItemViewModel> repairLane) =>
+        repairLane.Any(i => i.Target.Id is "component-cleanup" or "component-resetbase");
 
     /// <summary>One lane's targets, strictly in the order given (catalogue order, which keeps DISM ahead of sfc). <paramref name="waitForRestorePoint"/> is passed through to every target; only the registry lane's caller supplies it.</summary>
     private async Task RunLaneInOrderAsync(

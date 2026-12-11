@@ -71,6 +71,12 @@ public partial class MainViewModel
             _settings.Current.PersistentFailures[key] = record;
         }
 
+        // A refusal that comes back identical on every run until the user acts (winget's different install
+        // technology) is flagged at once: three more automatic tries would only repeat it. The count is raised
+        // to the threshold so the flag also survives a restart (ApplyPersistentFailureState reads it).
+        if (explanation.NeedsHandWorkAtOnce && record.Count < 3)
+            record.Count = 3;
+
         if (record.Count >= 3)
             row.InstallState = RowInstallState.NeedsManualWork;
 

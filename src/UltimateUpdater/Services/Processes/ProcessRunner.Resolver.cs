@@ -54,21 +54,26 @@ public static partial class ProcessRunner
             // (ElevatedPathTrust), and then the signature of the pinned bytes is the right question. The
             // locationTrust parameter lets a test vary the location alone; production never passes it.
             var trustedLocation = locationTrust ?? ElevatedPathTrust.IsTrustedLocation;
-            if (IsUnderUserProfile(resolved)
-                || !trustedLocation(resolved, pin)
-                || !TrustedBinary.IsSigned(resolved, pin))
-                throw new UntrustedToolException(resolved);
+            if (IsUnderUserProfile(resolved))
+                throw new UntrustedToolException(resolved, "inside a user profile");
+
+            if (!trustedLocation(resolved, pin))
+                throw new UntrustedToolException(resolved, "location not admin-only");
+
+            if (!TrustedBinary.IsSigned(resolved, pin, out var refusal))
+                throw new UntrustedToolException(resolved, refusal);
 
             // A shim starts ANOTHER image that loads its own DLLs from its own directory, so the image it
             // starts is held to the same location and signature rules, pinned until the launch as well.
             if (KnownShimTarget(resolved) is { } shimTarget)
             {
                 shimPin = TryPin(shimTarget);
+                string? shimRefusal = null;
                 if (shimPin is null
                     || IsUnderUserProfile(shimTarget)
                     || !trustedLocation(shimTarget, shimPin)
-                    || !TrustedBinary.IsSigned(shimTarget, shimPin))
-                    throw new UntrustedToolException(shimTarget);
+                    || !TrustedBinary.IsSigned(shimTarget, shimPin, out shimRefusal))
+                    throw new UntrustedToolException(shimTarget, shimRefusal);
             }
         }
         catch

@@ -1794,7 +1794,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>De nieuwe versie wordt op een andere manier geïnstalleerd dan de geïnstalleerde versie.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Verwijder het programma en installeer het daarna opnieuw.</value>
+    <value>Verwijder de oude versie en installeer de nieuwe, of werk het programma bij vanuit het programma zelf. Het wordt niet automatisch opnieuw geprobeerd.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Het installatieprogramma van de leverancier mislukte met eigen foutcode {0}.</value>
@@ -1839,10 +1839,16 @@ Doorgaan met beheerdersrechten?</value>
     <value>Opnieuw proberen helpt meestal; als het blijft afbreken, kan de probleemoplosser voor Windows Update verder helpen.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Er loopt al een andere installatie, of er staat nog een herstart uit.</value>
+    <value>Windows installeert iets anders, of er staat nog een herstart open.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Wacht even en probeer het dan opnieuw.</value>
+    <value>Probeer het later opnieuw.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>Er is geen internetverbinding.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Maak verbinding met internet en probeer het opnieuw.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Deze installatie vereist beheerdersrechten.</value>
@@ -2053,6 +2059,9 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Geen reactie gedurende {0} seconden</value>
+  </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows is bezig met onderhoud, probeer het later opnieuw</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Geen internetverbinding. Alleen lokale bronnen zijn gecontroleerd.</value>

@@ -62,6 +62,10 @@ public sealed class CleanupCommand
     /// </summary>
     public List<string> ExcludedEntryPaths { get; set; } = new();
 
+    /// <summary>A "clean" only: the same run also cleans the component store through DISM, so Disk Cleanup leaves out
+    /// its "Update Cleanup" handler (see <see cref="CleanupTarget.SkipsUpdateCleanup"/>). Only narrows what runs.</summary>
+    public bool SkipUpdateCleanup { get; set; }
+
     /// <summary>A "clean" only: after its own pass the worker tries the files it found in use once more
     /// (the same safety checks, on its own list; no path travels over the pipe). Off by default.</summary>
     public bool RetryInUseOnce { get; set; }

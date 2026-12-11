@@ -1794,7 +1794,7 @@ Esto no se puede deshacer.</value>
     <value>La nueva versión se instala de una manera diferente a la instalada.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Desinstala el programa y vuelve a instalarlo.</value>
+    <value>Desinstala la versión antigua e instala la nueva, o actualiza el programa desde dentro de él. No se reintenta automáticamente.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>El instalador del proveedor falló con su propio código de error {0}.</value>
@@ -1839,10 +1839,16 @@ Esto no se puede deshacer.</value>
     <value>Volver a intentarlo suele ayudar; si sigue cancelándose, el solucionador de problemas de Windows Update puede ayudar más.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Ya hay otra instalación en ejecución o aún hay un reinicio pendiente.</value>
+    <value>Windows está instalando otra cosa, o aún hay un reinicio pendiente.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Espera un momento y vuelve a intentarlo.</value>
+    <value>Inténtalo de nuevo más tarde.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>No hay conexión a internet.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Conéctate a internet y vuelve a intentarlo.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Esta instalación necesita derechos de administrador.</value>
@@ -2053,6 +2059,9 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Sin respuesta durante {0} segundos</value>
+  </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows está ocupado con tareas de mantenimiento, inténtalo más tarde</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Sin conexión a internet. Solo se comprobaron las fuentes locales.</value>

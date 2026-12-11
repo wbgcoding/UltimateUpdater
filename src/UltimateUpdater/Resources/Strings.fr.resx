@@ -1794,7 +1794,7 @@ Continuer avec les droits administrateur ?</value>
     <value>La nouvelle version s'installe d'une autre manière que celle déjà installée.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Désinstallez le programme, puis installez-le de nouveau.</value>
+    <value>Désinstallez l'ancienne version et installez la nouvelle, ou mettez le programme à jour depuis son propre menu. Aucune nouvelle tentative automatique n'est faite.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Le programme d'installation de l'éditeur a échoué avec son propre code d'erreur {0}.</value>
@@ -1839,10 +1839,16 @@ Continuer avec les droits administrateur ?</value>
     <value>Réessayer aide généralement ; si elle est toujours interrompue, l'utilitaire de résolution des problèmes de Windows Update peut aider davantage.</value>
   </data>
   <data name="InstallErrorWuHresult80240016What" xml:space="preserve">
-    <value>Une autre installation est déjà en cours, ou un redémarrage est encore en attente.</value>
+    <value>Windows installe déjà autre chose, ou un redémarrage est encore en attente.</value>
   </data>
   <data name="InstallErrorWuHresult80240016Now" xml:space="preserve">
-    <value>Patientez un instant, puis réessayez.</value>
+    <value>Réessayez plus tard.</value>
+  </data>
+  <data name="InstallErrorOfflineWhat" xml:space="preserve">
+    <value>Il n'y a pas de connexion Internet.</value>
+  </data>
+  <data name="InstallErrorOfflineNow" xml:space="preserve">
+    <value>Connectez-vous à Internet, puis réessayez.</value>
   </data>
   <data name="InstallErrorWuHresult80240044What" xml:space="preserve">
     <value>Cette installation nécessite des droits administrateur.</value>
@@ -2053,6 +2059,9 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Aucune réponse depuis {0} secondes</value>
+  </data>
+  <data name="ScanWindowsUpdateBusy" xml:space="preserve">
+    <value>Windows est occupé par la maintenance, réessayez plus tard</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
     <value>Pas de connexion Internet. Seules les sources locales ont été vérifiées.</value>
