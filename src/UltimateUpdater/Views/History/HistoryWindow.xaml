@@ -285,12 +285,16 @@
                                                 <ContentPresenter/>
                                             </Border>
                                             <ControlTemplate.Triggers>
-                                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                                <MultiTrigger>
+                                                    <MultiTrigger.Conditions>
+                                                        <Condition Property="IsKeyboardFocused" Value="True"/>
+                                                        <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                                    </MultiTrigger.Conditions>
                                                     <Setter TargetName="EntryChrome" Property="BorderBrush"
                                                             Value="{DynamicResource AccentFillColorDefaultBrush}"/>
                                                     <Setter TargetName="EntryChrome" Property="Background"
                                                             Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
-                                                </Trigger>
+                                                </MultiTrigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
                                     </Setter.Value>
@@ -492,10 +496,14 @@
                                                                                         <ContentPresenter HorizontalAlignment="Stretch"/>
                                                                                     </Border>
                                                                                     <ControlTemplate.Triggers>
-                                                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                                        <MultiTrigger>
+                                                                                            <MultiTrigger.Conditions>
+                                                                                                <Condition Property="IsKeyboardFocused" Value="True"/>
+                                                                                                <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                                                                            </MultiTrigger.Conditions>
                                                                                             <Setter TargetName="Hit" Property="BorderBrush"
                                                                                                     Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-                                                                                        </Trigger>
+                                                                                        </MultiTrigger>
                                                                                     </ControlTemplate.Triggers>
                                                                                 </ControlTemplate>
                                                                             </ToggleButton.Template>

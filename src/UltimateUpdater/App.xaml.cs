@@ -181,6 +181,8 @@ public partial class App : Application
         if (SuppressRealStartupForTests)
             return;
 
+        Views.Behaviors.KeyboardFocusCue.Register();
+
 #if DEBUG
         // Review harness: opens every window and state with fake data and shoots it. Debug builds only.
         if (Review.ReviewMode.IsRequested(e.Args))

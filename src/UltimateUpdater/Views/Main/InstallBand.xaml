@@ -315,10 +315,14 @@
                                             <ContentPresenter HorizontalAlignment="Stretch"/>
                                         </Border>
                                         <ControlTemplate.Triggers>
-                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="IsKeyboardFocused" Value="True"/>
+                                                    <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                                </MultiTrigger.Conditions>
                                                 <Setter TargetName="Hit" Property="BorderBrush"
                                                         Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-                                            </Trigger>
+                                            </MultiTrigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </ToggleButton.Template>
@@ -422,10 +426,14 @@
                                             <!-- Keyboard-only reachable otherwise: this card is the only
                                                  focusable thing on the row until the remove button (Hidden
                                                  except on hover/focus, see below) reveals itself. -->
-                                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="IsKeyboardFocusWithin" Value="True"/>
+                                                    <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                                </MultiTrigger.Conditions>
                                                 <Setter Property="Background" Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
                                                 <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}"/>
-                                            </Trigger>
+                                            </MultiTrigger>
                                         </Style.Triggers>
                                     </Style>
                                 </Border.Style>
@@ -457,9 +465,13 @@
                                                     <DataTrigger Binding="{Binding IsMouseOver, ElementName=QueueRowCard}" Value="True">
                                                         <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                     </DataTrigger>
-                                                    <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=QueueRowCard}" Value="True">
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding IsKeyboardFocusWithin, ElementName=QueueRowCard}" Value="True"/>
+                                                            <Condition Binding="{Binding Path=(behaviors:KeyboardFocusCue.IsActive), ElementName=QueueRowCard}" Value="True"/>
+                                                        </MultiDataTrigger.Conditions>
                                                         <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                                    </DataTrigger>
+                                                    </MultiDataTrigger>
                                                 </Style.Triggers>
                                             </Style>
                                         </ui:SymbolIcon.Style>
@@ -607,9 +619,13 @@
                                                          users nothing to Tab to. Delete on the card
                                                          (OnQueueRowKeyDown) reaches the same command without
                                                          a second Tab. -->
-                                                    <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=QueueRowCard}" Value="True">
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding IsKeyboardFocusWithin, ElementName=QueueRowCard}" Value="True"/>
+                                                            <Condition Binding="{Binding Path=(behaviors:KeyboardFocusCue.IsActive), ElementName=QueueRowCard}" Value="True"/>
+                                                        </MultiDataTrigger.Conditions>
                                                         <Setter Property="Visibility" Value="Visible"/>
-                                                    </DataTrigger>
+                                                    </MultiDataTrigger>
                                                 </Style.Triggers>
                                             </Style>
                                         </ui:Button.Style>

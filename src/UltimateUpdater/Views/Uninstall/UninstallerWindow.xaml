@@ -60,9 +60,13 @@
                                     <Setter TargetName="Label" Property="FontWeight" Value="SemiBold"/>
                                     <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
                                 </Trigger>
-                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsKeyboardFocused" Value="True"/>
+                                        <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                    </MultiTrigger.Conditions>
                                     <Setter TargetName="Focus" Property="Visibility" Value="Visible"/>
-                                </Trigger>
+                                </MultiTrigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>
@@ -88,9 +92,13 @@
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
                                 </Trigger>
-                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsKeyboardFocused" Value="True"/>
+                                        <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                    </MultiTrigger.Conditions>
                                     <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-                                </Trigger>
+                                </MultiTrigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
                     </Setter.Value>

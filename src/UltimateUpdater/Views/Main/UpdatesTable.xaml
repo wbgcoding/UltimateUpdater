@@ -437,10 +437,14 @@
                                             <Setter TargetName="Root" Property="Background"
                                                     Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
                                         </Trigger>
-                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                        <MultiTrigger>
+                                            <MultiTrigger.Conditions>
+                                                <Condition Property="IsKeyboardFocusWithin" Value="True"/>
+                                                <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                            </MultiTrigger.Conditions>
                                             <Setter TargetName="Root" Property="Background"
                                                     Value="{DynamicResource ControlFillColorSecondaryBrush}"/>
-                                        </Trigger>
+                                        </MultiTrigger>
                                         <!-- A row eases in rather than appearing hard, so a scan streaming
                                              in results reads as the table filling up instead of
                                              flickering. Opacity ONLY and capped at 60 fps, because
@@ -507,10 +511,14 @@
                                                                             <ContentPresenter HorizontalAlignment="Stretch"/>
                                                                         </Border>
                                                                         <ControlTemplate.Triggers>
-                                                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                            <MultiTrigger>
+                                                                                <MultiTrigger.Conditions>
+                                                                                    <Condition Property="IsKeyboardFocused" Value="True"/>
+                                                                                    <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                                                                </MultiTrigger.Conditions>
                                                                                 <Setter TargetName="Hit" Property="BorderBrush"
                                                                                         Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-                                                                            </Trigger>
+                                                                            </MultiTrigger>
                                                                         </ControlTemplate.Triggers>
                                                                     </ControlTemplate>
                                                                 </ToggleButton.Template>
@@ -661,10 +669,14 @@
                                                 <Setter TargetName="Root" Property="Background"
                                                         Value="{DynamicResource ControlFillColorTertiaryBrush}"/>
                                             </Trigger>
-                                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                            <MultiTrigger>
+                                                <MultiTrigger.Conditions>
+                                                    <Condition Property="IsKeyboardFocusWithin" Value="True"/>
+                                                    <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                                </MultiTrigger.Conditions>
                                                 <Setter TargetName="Root" Property="Background"
                                                         Value="{DynamicResource ControlFillColorTertiaryBrush}"/>
-                                            </Trigger>
+                                            </MultiTrigger>
                                             <DataTrigger Binding="{Binding IsIgnored}" Value="True">
                                                 <Setter TargetName="Root" Property="Opacity" Value="0.55"/>
                                             </DataTrigger>

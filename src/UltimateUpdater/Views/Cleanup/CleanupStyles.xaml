@@ -74,10 +74,14 @@
                             <Setter TargetName="Hit" Property="Background"
                                     Value="{DynamicResource ControlFillColorTertiaryBrush}"/>
                         </Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True">
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsKeyboardFocused" Value="True"/>
+                                <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                            </MultiTrigger.Conditions>
                             <Setter TargetName="Hit" Property="BorderBrush"
                                     Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-                        </Trigger>
+                        </MultiTrigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
@@ -145,10 +149,14 @@
                             <Setter TargetName="Chevron" Property="Stroke"
                                     Value="{DynamicResource TextFillColorPrimaryBrush}"/>
                         </Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True">
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsKeyboardFocused" Value="True"/>
+                                <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                            </MultiTrigger.Conditions>
                             <Setter TargetName="Hit" Property="BorderBrush"
                                     Value="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
-                        </Trigger>
+                        </MultiTrigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
