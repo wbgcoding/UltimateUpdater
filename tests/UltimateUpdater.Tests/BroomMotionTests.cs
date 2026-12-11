@@ -349,6 +349,38 @@ public class BroomMotionTests : IDisposable
         });
     }
 
+    /// <summary>Windows animations switched off while a run is going take the motion away, switching them on again brings it back, and an unloaded icon no longer listens.</summary>
+    [Fact]
+    public void Switching_animations_off_and_on_while_running_follows_the_setting_and_stops_listening_when_unloaded()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var broom = new AnimatedBroomIcon();
+            broom.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
+            Assert.True(broom.IsWatchingMotionPreference);
+            broom.IsAnimating = true;
+            Assert.NotNull(broom.Clock);
+
+            var animationsChanged = new System.ComponentModel.PropertyChangedEventArgs(nameof(SystemParameters.ClientAreaAnimation));
+            MotionPreference.AnimationsEnabledForTest = false;
+            broom.OnSystemParameterChanged(null, animationsChanged);
+            Assert.Null(broom.Clock);
+            WpfClock.AssertNothingAnimated(broom.AnimatedParts);
+
+            // Another system value changing leaves the icon alone.
+            MotionPreference.AnimationsEnabledForTest = true;
+            broom.OnSystemParameterChanged(null, new System.ComponentModel.PropertyChangedEventArgs(nameof(SystemParameters.HighContrast)));
+            Assert.Null(broom.Clock);
+
+            broom.OnSystemParameterChanged(null, animationsChanged);
+            Assert.NotNull(broom.Clock);
+
+            broom.RaiseEvent(new RoutedEventArgs(FrameworkElement.UnloadedEvent));
+            Assert.False(broom.IsWatchingMotionPreference);
+            Assert.Null(broom.Clock);
+        });
+    }
+
     /// <summary>The cleanup window drives its broom from the run: going while cleaning, held with the run's own pause, settling when it ends.</summary>
     [Fact]
     public void The_cleanup_window_runs_its_broom_with_the_run()

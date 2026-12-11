@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Media.Animation;
 
@@ -42,6 +43,7 @@ public abstract class MotionIcon : System.Windows.Controls.UserControl
     private bool _paused;
     private bool _windowHidden;
     private Window? _window;
+    private bool _watchingMotionPreference;
 
     protected MotionIcon()
     {
@@ -50,6 +52,7 @@ public abstract class MotionIcon : System.Windows.Controls.UserControl
         Width = Height = 24;
         Loaded += (_, _) =>
         {
+            WatchMotionPreference();
             AttachWindow();
             SyncWindowVisibility();
             if (IsAnimating)
@@ -57,6 +60,7 @@ public abstract class MotionIcon : System.Windows.Controls.UserControl
         };
         Unloaded += (_, _) =>
         {
+            UnwatchMotionPreference();
             DetachWindow();
             Halt();
         };
@@ -115,6 +119,48 @@ public abstract class MotionIcon : System.Windows.Controls.UserControl
 
         _settling = false;
         _paused = false;
+    }
+
+    /// <summary>True while the icon listens for the Windows animation setting: from Loaded to Unloaded, so the static event never keeps an unloaded icon alive.</summary>
+    internal bool IsWatchingMotionPreference => _watchingMotionPreference;
+
+    /// <summary>Follows the Windows "Show animations" setting while the icon is up: off takes the motion away at once, on starts it again when a run is going. Called by the system event and directly by tests.</summary>
+    internal void ApplyMotionPreference()
+    {
+        if (!MotionPreference.AnimationsEnabled)
+            Halt();
+        else if (IsAnimating)
+            StartLoop();
+    }
+
+    private void WatchMotionPreference()
+    {
+        if (_watchingMotionPreference)
+            return;
+
+        SystemParameters.StaticPropertyChanged += OnSystemParameterChanged;
+        _watchingMotionPreference = true;
+    }
+
+    private void UnwatchMotionPreference()
+    {
+        if (!_watchingMotionPreference)
+            return;
+
+        SystemParameters.StaticPropertyChanged -= OnSystemParameterChanged;
+        _watchingMotionPreference = false;
+    }
+
+    internal void OnSystemParameterChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        // An empty name means "everything may have changed".
+        if (!string.IsNullOrEmpty(e.PropertyName) && e.PropertyName != nameof(SystemParameters.ClientAreaAnimation))
+            return;
+
+        if (Dispatcher.CheckAccess())
+            ApplyMotionPreference();
+        else
+            Dispatcher.BeginInvoke(ApplyMotionPreference);
     }
 
     private void OnIsAnimatingChanged(bool animating)
