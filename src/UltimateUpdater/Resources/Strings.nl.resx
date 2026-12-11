@@ -4901,4 +4901,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>{0} konden niet worden hersteld.</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} computervermeldingen kunnen niet worden hersteld omdat er geen beveiligde kopie van bestaat.</value>
+  </data>
 </root>

@@ -4901,4 +4901,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>{0} 件は復元できませんでした。</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} 件のコンピューター全体の項目は、保護されたコピーがないため復元できません。</value>
+  </data>
 </root>

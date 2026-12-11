@@ -4901,4 +4901,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>Nie udało się przywrócić: {0}.</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>Nie można przywrócić {0} wpisów komputera, ponieważ nie istnieje ich chroniona kopia.</value>
+  </data>
 </root>

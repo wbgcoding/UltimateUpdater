@@ -33,6 +33,9 @@ public partial class CleanupViewModel
     /// <summary>Test seam: replaces the registry writes of the user's own hive (the validation stays real).</summary>
     internal IRestoreRegistryStore? RestoreUserStoreOverride { get; set; }
 
+    /// <summary>Test seam: replaces the read of the protected machine copy (by backup name).</summary>
+    internal Func<string, RegistryMachineBackup.ReadResult>? RestoreMachineCopyOverride { get; set; }
+
     /// <summary>Test seam: the existence check for a key (the real registry by default).</summary>
     internal Func<string, bool>? RestoreKeyExistsOverride { get; set; }
 
@@ -81,12 +84,15 @@ public partial class CleanupViewModel
             return Loc["CleanupRestoreBackupMissing"];
 
         var exists = RestoreKeyExistsOverride ?? RegistryCleanupScanner.KeyExists;
-        var plan = await Task.Run(() => CleanupRestoreService.PlanRegistry(file, exists));
+        var plan = await Task.Run(() => CleanupRestoreService.PlanRegistry(file, exists, RestoreMachineCopyOverride));
         if (plan is null)
             return Loc["CleanupRestoreBackupMissing"];
 
+        var unavailable = plan.MachineUnavailable > 0
+            ? $" {string.Format(Loc["CleanupRestoreMachineUnavailable"], plan.MachineUnavailable)}"
+            : string.Empty;
         if (plan.Keys.Count == 0)
-            return string.Format(Loc["CleanupRestoreDone"], 0, plan.AlreadyPresent);
+            return string.Format(Loc["CleanupRestoreDone"], 0, plan.AlreadyPresent) + unavailable;
 
         var headline = string.Format(Loc["CleanupRestoreConfirmHeadline"], plan.EntryCount);
         var body = ConfirmationBody(plan);
@@ -107,8 +113,10 @@ public partial class CleanupViewModel
         CleanupRestoreMessage? machineResult = null;
         if (machineKeys.Count > 0)
         {
+            // Names only: the helper reads the values from the protected copy of the machine keys, never from this app.
             machineResult = await RunRestoreJobAsync(
-                CleanupRestoreWorker.RegistryJobKind, new CleanupRestoreRegistryJob { Keys = machineKeys });
+                CleanupRestoreWorker.RegistryJobKind,
+                new CleanupRestoreRegistryJob { BackupName = backupName, KeyPaths = machineKeys.Select(k => k.KeyPath).ToList() });
             if (machineResult is null && userKeys.Count == 0)
                 return Loc["CleanupTargetFailed"];
         }
@@ -119,9 +127,9 @@ public partial class CleanupViewModel
 
         _logging.Info($"Cleanup restore: {result.Restored} restored, {result.AlreadyPresent} present, {result.Refused} refused, {result.Failed} failed.");
         var line = string.Format(Loc["CleanupRestoreDone"], result.Restored, result.AlreadyPresent + plan.AlreadyPresent);
-        return result.Refused + result.Failed > 0
+        return (result.Refused + result.Failed > 0
             ? $"{line} {string.Format(Loc["CleanupRestoreNotDone"], result.Refused + result.Failed)}"
-            : line;
+            : line) + unavailable;
     }
 
     private async Task<string> RestoreDriversAsync(string folderName)

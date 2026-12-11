@@ -4901,4 +4901,7 @@ Esto no se puede deshacer.</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>No se pudieron restaurar {0}.</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>No se pueden restaurar {0} entradas del equipo porque no existe una copia protegida de ellas.</value>
+  </data>
 </root>

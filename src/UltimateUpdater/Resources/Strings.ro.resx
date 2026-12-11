@@ -4901,4 +4901,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>{0} nu au putut fi restaurate.</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} intrări ale computerului nu pot fi restaurate, deoarece nu există o copie protejată a lor.</value>
+  </data>
 </root>

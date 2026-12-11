@@ -4901,4 +4901,7 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>Não foi possível restaurar {0}.</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>Não é possível restaurar {0} entradas do computador porque não existe uma cópia protegida delas.</value>
+  </data>
 </root>

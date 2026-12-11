@@ -30,6 +30,15 @@ public partial class CleanupViewModelTests
         return folder;
     }
 
+    /// <summary>Stands in for the protected machine copy: the machine records of the export in <paramref name="folder"/>.</summary>
+    private static Func<string, RegistryMachineBackup.ReadResult> MachineCopyOf(string folder) => name =>
+    {
+        var parsed = RegistryRestoreParser.ParseFile(Path.Combine(folder, name));
+        return new RegistryMachineBackup.ReadResult(
+            RegistryMachineBackup.ReadStatus.Ok,
+            parsed!.Keys.Where(k => k.KeyPath.StartsWith(@"HKLM\", StringComparison.Ordinal)).ToList());
+    };
+
     private static CleanupHistoryArea RegistryArea(string? reference = BackupName) =>
         new() { Id = RegistryAreaId, TitleKey = "CleanupGroupRegistry", BackupReference = reference };
 
@@ -39,6 +48,7 @@ public partial class CleanupViewModelTests
         var folder = PlantBackup();
         var viewModel = Create(CreateSettings());
         viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
         viewModel.RestoreKeyExistsOverride = path => path.EndsWith(@"\Back", StringComparison.Ordinal);
         string? asked = null;
         viewModel.ConfirmRestoreOverride = (_, body) =>
@@ -58,11 +68,33 @@ public partial class CleanupViewModelTests
         var line = await viewModel.RestoreFromHistoryAsync(RegistryArea());
 
         Assert.Equal(CleanupRestoreWorker.RegistryJobKind, sentKind);
-        var key = Assert.Single(sent!.Keys);
-        Assert.EndsWith(@"\Gone", key.KeyPath);
+        Assert.Equal(BackupName, sent!.BackupName);
+        var key = Assert.Single(sent.KeyPaths);
+        Assert.EndsWith(@"\Gone", key);
         Assert.Contains("Gone Program", asked);
         Assert.DoesNotContain("Back Program", asked);
         Assert.Equal(LocText("CleanupRestoreDone", 1, 1), line);
+    }
+
+    [Fact]
+    public async Task Restore_never_sends_a_machine_key_only_the_users_own_backup_file_holds()
+    {
+        var folder = PlantBackup();
+        var viewModel = Create(CreateSettings());
+        viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = _ => new RegistryMachineBackup.ReadResult(RegistryMachineBackup.ReadStatus.Missing, []);
+        viewModel.RestoreKeyExistsOverride = path => path.EndsWith(@"\Back", StringComparison.Ordinal);
+        var ran = false;
+        viewModel.RunRestoreJobOverride = (_, _, _) =>
+        {
+            ran = true;
+            return Task.FromResult<CleanupRestoreMessage?>(null);
+        };
+
+        var line = await viewModel.RestoreFromHistoryAsync(RegistryArea());
+
+        Assert.False(ran);
+        Assert.Contains(LocText("CleanupRestoreMachineUnavailable", 1), line);
     }
 
     private sealed class RecordingStore : IRestoreRegistryStore
@@ -90,6 +122,7 @@ public partial class CleanupViewModelTests
         File.WriteAllText(Path.Combine(folder, BackupName), string.Join("\r\n", lines), Encoding.Unicode);
         var viewModel = Create(CreateSettings());
         viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
         viewModel.RestoreKeyExistsOverride = _ => false;
         viewModel.ConfirmRestoreOverride = (_, _) => true;
         var userStore = new RecordingStore();
@@ -104,8 +137,9 @@ public partial class CleanupViewModelTests
         var line = await viewModel.RestoreFromHistoryAsync(RegistryArea());
 
         Assert.EndsWith(@"\Mine", Assert.Single(userStore.Created));
-        Assert.EndsWith(@"\Gone", Assert.Single(sent!.Keys).KeyPath);
-        Assert.StartsWith("HKLM", sent.Keys[0].KeyPath);
+        Assert.Equal(BackupName, sent!.BackupName);
+        Assert.EndsWith(@"\Gone", Assert.Single(sent.KeyPaths));
+        Assert.StartsWith("HKLM", sent.KeyPaths[0]);
         Assert.Equal(LocText("CleanupRestoreDone", 2, 0), line);
     }
 
@@ -115,6 +149,7 @@ public partial class CleanupViewModelTests
         var folder = PlantBackup();
         var viewModel = Create(CreateSettings());
         viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
         viewModel.RestoreKeyExistsOverride = _ => false;
         viewModel.ConfirmRestoreOverride = (_, _) => false;
         var ran = false;
@@ -136,6 +171,7 @@ public partial class CleanupViewModelTests
         var folder = PlantBackup();
         var viewModel = Create(CreateSettings());
         viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
         viewModel.RestoreKeyExistsOverride = _ => true;
         var ran = false;
         viewModel.RunRestoreJobOverride = (_, _, _) =>
@@ -156,6 +192,7 @@ public partial class CleanupViewModelTests
         var folder = PlantBackup();
         var viewModel = Create(CreateSettings());
         viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
         viewModel.RestoreKeyExistsOverride = _ => false;
         viewModel.ConfirmRestoreOverride = (_, _) => true;
         viewModel.RunRestoreJobOverride = (_, _, _) =>
@@ -191,6 +228,7 @@ public partial class CleanupViewModelTests
         var folder = PlantBackup();
         var viewModel = Create(CreateSettings());
         viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
         viewModel.RestoreKeyExistsOverride = _ => false;
         viewModel.ConfirmRestoreOverride = (_, _) => true;
         viewModel.RunRestoreJobOverride = (_, _, _) => Task.FromResult<CleanupRestoreMessage?>(null);

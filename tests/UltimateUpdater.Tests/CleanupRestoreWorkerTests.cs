@@ -29,11 +29,13 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     {
         Directory.CreateDirectory(_root);
         DriverBackupStaging.ProgramDataRootOverride = _root;
+        RegistryMachineBackup.OpenForWriteForTest = RestoreTestData.GrantWrite;
     }
 
     public void Dispose()
     {
         DriverBackupStaging.ProgramDataRootOverride = null;
+        RegistryMachineBackup.OpenForWriteForTest = null;
         DriverCleanupExecutor.PnputilForTest.Value = null;
         GrantFullControl(_root);
         try
@@ -52,6 +54,8 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     {
         public List<string> Created { get; } = [];
 
+        public List<RestoreKeyDto> Keys { get; } = [];
+
         public HashSet<string> Existing { get; } = new(StringComparer.OrdinalIgnoreCase);
 
         public RestoreCreateResult Create(RestoreKeyDto key, LoggingService logging)
@@ -60,6 +64,7 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
                 return new RestoreCreateResult(RestoreCreateKind.AlreadyPresent);
 
             Created.Add(key.KeyPath);
+            Keys.Add(key);
             return new RestoreCreateResult(RestoreCreateKind.Created);
         }
     }
@@ -70,9 +75,21 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     private static RestoreValueDto Text(string name, string value) =>
         new() { Name = name, Type = 1, Data = Encoding.Unicode.GetBytes(value + "\0") };
 
+    /// <summary>The record checks every restore runs (the shared code of the worker and the app).</summary>
     private CleanupRestoreMessage Restore(FakeStore store, params RestoreKeyDto[] keys) =>
-        CleanupRestoreWorker.RestoreRegistry(
-            new CleanupRestoreRegistryJob { Keys = [.. keys] }, store, _logging, CancellationToken.None);
+        CleanupRestoreApply.Run([.. keys], @"HKLM\", "a per-user key is restored by the app itself", store, _logging, CancellationToken.None);
+
+    private static string Backup => RestoreTestData.BackupName;
+
+    /// <summary>Keeps the protected copy for <see cref="Backup"/> and runs the worker's restore for those key paths.</summary>
+    private CleanupRestoreMessage WorkerRestore(FakeStore store, RestoreKeyDto[] copy, params string[] paths)
+    {
+        if (copy.Length > 0)
+            Assert.True(RestoreTestData.KeepCopy(Backup, _logging, copy));
+
+        return CleanupRestoreWorker.RestoreRegistry(
+            new CleanupRestoreRegistryJob { BackupName = Backup, KeyPaths = [.. paths] }, store, _logging, CancellationToken.None);
+    }
 
     // ---- registry: the roots ----
 
@@ -164,32 +181,233 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     // ---- registry: the per-user hive is the app's own job ----
 
     [Fact]
-    public void A_per_user_record_is_refused_by_the_helper_while_a_machine_record_in_the_same_job_restores()
+    public void A_per_user_path_is_refused_by_the_helper_while_a_machine_path_in_the_same_job_restores()
     {
         var store = new FakeStore();
 
-        var result = Restore(store,
-            Key($@"{User}\Mine", Text("DisplayName", "Mine")),
-            Key($@"{Machine}\Shared", Text("DisplayName", "Shared")));
+        var result = WorkerRestore(store, [Key($@"{Machine}\Shared", Text("DisplayName", "Shared"))], $@"{User}\Mine", $@"{Machine}\Shared");
 
         Assert.Equal([$@"{Machine}\Shared"], store.Created);
         var refused = Assert.Single(result.Items, i => i.Outcome == "refused");
         Assert.Equal($@"{User}\Mine", refused.Subject);
-        Assert.False(string.IsNullOrWhiteSpace(refused.Reason));
+        Assert.Contains("per-user", refused.Reason);
         Assert.Equal(1, result.Restored);
     }
 
     [Fact]
-    public async Task A_job_made_only_of_per_user_records_writes_nothing_through_the_whole_pipe_path()
+    public async Task A_job_made_only_of_per_user_paths_writes_nothing_through_the_whole_pipe_path()
     {
         var store = new FakeStore();
-        var job = new CleanupRestoreRegistryJob { Keys = [Key($@"{User}\Mine"), Key($@"{User}\Other", Text("DisplayName", "x"))] };
+        Assert.True(RestoreTestData.KeepCopy(Backup, _logging, Key($@"{Machine}\Shared")));
+        var job = new CleanupRestoreRegistryJob { BackupName = Backup, KeyPaths = [$@"{User}\Mine", $@"{User}\Other"] };
 
         var lines = await RunJobAsync(CleanupRestoreWorker.RegistryJobKind, job, store);
 
         Assert.Empty(store.Created);
         Assert.Equal(2, lines[0].Refused);
         Assert.Equal(0, lines[0].Restored);
+    }
+
+    [Fact]
+    public void A_per_user_record_placed_in_the_copy_is_still_never_restored_by_the_helper()
+    {
+        var store = new FakeStore();
+        var copyText = RestoreTestData.RegText(Key($@"{User}\Mine", Text("DisplayName", "Mine")), Key($@"{Machine}\Shared"));
+        Assert.True(RegistryMachineBackup.Keep(Backup, copyText, 5, _logging));
+
+        var result = CleanupRestoreWorker.RestoreRegistry(
+            new CleanupRestoreRegistryJob { BackupName = Backup, KeyPaths = [$@"{User}\Mine"] }, store, _logging, CancellationToken.None);
+
+        Assert.Empty(store.Created);
+        Assert.Equal(1, result.Refused);
+    }
+
+    // ---- registry: the values come from the protected copy, never from the job or the user's file ----
+
+    [Fact]
+    public void The_helper_writes_the_values_of_the_protected_copy_for_the_paths_it_was_given()
+    {
+        var store = new FakeStore();
+        var copy = new[]
+        {
+            Key($@"{Machine}\Good", Text("DisplayName", "Good"), Text("UninstallString", "C:\\Program Files\\Good\\un.exe")),
+            Key($@"{Machine}\Other", Text("DisplayName", "Other")),
+        };
+
+        var result = WorkerRestore(store, copy, $@"{Machine}\Good");
+
+        Assert.Equal(1, result.Restored);
+        var written = Assert.Single(store.Keys);
+        Assert.Equal($@"{Machine}\Good", written.KeyPath);
+        Assert.Equal(
+            "C:\\Program Files\\Good\\un.exe\0",
+            Encoding.Unicode.GetString(written.Values.Single(v => v.Name == "UninstallString").Data));
+    }
+
+    [Fact]
+    public void A_key_the_protected_copy_does_not_hold_is_refused_with_its_own_reason()
+    {
+        var store = new FakeStore();
+
+        var result = WorkerRestore(store, [Key($@"{Machine}\Good", Text("DisplayName", "Good"))], $@"{Machine}\Planted", $@"{Machine}\Good");
+
+        Assert.Equal([$@"{Machine}\Good"], store.Created);
+        var refused = Assert.Single(result.Items, i => i.Outcome == "refused");
+        Assert.Equal($@"{Machine}\Planted", refused.Subject);
+        Assert.Contains("protected copy", refused.Reason);
+    }
+
+    [Fact]
+    public void A_backup_without_a_protected_copy_is_refused_whole_and_nothing_is_written()
+    {
+        var store = new FakeStore();
+
+        var result = WorkerRestore(store, [], $@"{Machine}\Good");
+
+        Assert.Empty(store.Created);
+        Assert.Equal(1, result.Refused);
+        Assert.Equal(0, result.Restored);
+        Assert.Contains("no protected copy", Assert.Single(result.Items).Reason);
+    }
+
+    [Fact]
+    public void A_tampered_user_backup_has_no_say_in_what_the_helper_restores()
+    {
+        // The user's own backup file is writable by the signed-in user: a planted entry there must not matter.
+        var folder = Path.Combine(_root, "user-backups");
+        Directory.CreateDirectory(folder);
+        var userFile = Path.Combine(folder, Backup);
+        File.WriteAllText(
+            userFile,
+            RestoreTestData.RegText(Key($@"{Machine}\Planted", Text("DisplayName", "Planted"), Text("QuietUninstallString", "calc.exe"))),
+            Encoding.Unicode);
+        var store = new FakeStore();
+
+        var result = WorkerRestore(store, [Key($@"{Machine}\Good", Text("DisplayName", "Good"))], $@"{Machine}\Planted");
+
+        Assert.Empty(store.Created);
+        Assert.Equal(1, result.Refused);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("..")]
+    [InlineData(@"..\ultimate updater registry backup 01.02.2026.reg")]
+    [InlineData("ultimate updater registry backup 01.02.2026.reg\n")]
+    [InlineData(@"C:\Windows\ultimate updater registry backup 01.02.2026.reg")]
+    [InlineData("not a backup name.reg")]
+    public void A_backup_name_that_is_not_a_backup_name_is_refused(string name)
+    {
+        var store = new FakeStore();
+        Assert.True(RestoreTestData.KeepCopy(Backup, _logging, Key($@"{Machine}\Good")));
+
+        var result = CleanupRestoreWorker.RestoreRegistry(
+            new CleanupRestoreRegistryJob { BackupName = name, KeyPaths = [$@"{Machine}\Good"] }, store, _logging, CancellationToken.None);
+
+        Assert.Empty(store.Created);
+        Assert.Equal(1, result.Refused);
+    }
+
+    [Fact]
+    public void A_folder_a_plain_user_made_first_is_never_trusted_as_the_protected_copy()
+    {
+        var store = new FakeStore();
+        // The first Keep makes the protected root; the planted folder then lies inside it like a user's own would.
+        Assert.True(RestoreTestData.KeepCopy("ultimate updater registry backup 01.01.2026.reg", _logging, Key($@"{Machine}\Other")));
+        var planted = Path.Combine(RegistryMachineBackup.Root(), RegistryMachineBackup.FolderNameFor(Backup)!);
+        Directory.CreateDirectory(planted);
+        File.WriteAllText(
+            Path.Combine(planted, RegistryMachineBackup.FileName),
+            RestoreTestData.RegText(Key($@"{Machine}\Planted", Text("QuietUninstallString", "calc.exe"))), Encoding.Unicode);
+
+        var result = CleanupRestoreWorker.RestoreRegistry(
+            new CleanupRestoreRegistryJob { BackupName = Backup, KeyPaths = [$@"{Machine}\Planted"] }, store, _logging, CancellationToken.None);
+
+        Assert.Empty(store.Created);
+        Assert.Equal(1, result.Refused);
+        Assert.Contains("not trusted", Assert.Single(result.Items).Reason);
+    }
+
+    [Fact]
+    public void A_job_without_key_paths_or_over_the_cap_is_refused_whole()
+    {
+        var store = new FakeStore();
+        Assert.True(RestoreTestData.KeepCopy(Backup, _logging, Key($@"{Machine}\Good")));
+        var many = Enumerable.Range(0, CleanupRestoreRules.MaxKeys + 1).Select(i => $@"{Machine}\K{i}").ToList();
+
+        var none = CleanupRestoreWorker.RestoreRegistry(
+            new CleanupRestoreRegistryJob { BackupName = Backup }, store, _logging, CancellationToken.None);
+        var over = CleanupRestoreWorker.RestoreRegistry(
+            new CleanupRestoreRegistryJob { BackupName = Backup, KeyPaths = many }, store, _logging, CancellationToken.None);
+
+        Assert.Empty(store.Created);
+        Assert.Equal(1, none.Refused);
+        Assert.Equal(1, over.Refused);
+    }
+
+    [Fact]
+    public void The_job_carries_a_name_and_paths_and_nothing_else()
+    {
+        var properties = typeof(CleanupRestoreRegistryJob).GetProperties().Select(p => p.Name).OrderBy(n => n).ToArray();
+
+        Assert.Equal(["BackupName", "KeyPaths"], properties);
+    }
+
+    // ---- the protected copy itself ----
+
+    [Fact]
+    public void Keeping_a_copy_makes_the_protected_folder_the_helper_then_reads_back()
+    {
+        var text = RestoreTestData.RegText(
+            Key($@"{Machine}\Good", Text("DisplayName", "Good")), Key($@"{User}\Mine", Text("DisplayName", "Mine")));
+
+        Assert.True(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
+
+        Assert.True(RegistryMachineBackup.Exists(Backup));
+        var read = RegistryMachineBackup.ReadPinned(Backup, _logging);
+        Assert.Equal(RegistryMachineBackup.ReadStatus.Ok, read.Status);
+        Assert.Equal([$@"{Machine}\Good"], read.Keys.Select(k => k.KeyPath).ToArray());
+        Assert.Equal(RegistryMachineBackup.ReadStatus.Ok, RegistryMachineBackup.ReadForDisplay(Backup).Status);
+    }
+
+    [Fact]
+    public void An_unknown_backup_has_no_copy_and_a_bad_name_never_reaches_the_disk()
+    {
+        Assert.False(RegistryMachineBackup.Exists(Backup));
+        Assert.Equal(RegistryMachineBackup.ReadStatus.Missing, RegistryMachineBackup.ReadPinned(Backup, _logging).Status);
+        Assert.False(RegistryMachineBackup.Keep(@"..\evil.reg", "x", 5, _logging));
+        Assert.False(RegistryMachineBackup.Keep(Backup, string.Empty, 5, _logging));
+    }
+
+    [Fact]
+    public void A_copy_over_the_retention_prunes_the_oldest_and_keeps_the_new_one()
+    {
+        var names = new[]
+        {
+            "ultimate updater registry backup 01.01.2026.reg",
+            "ultimate updater registry backup 02.01.2026.reg",
+            "ultimate updater registry backup 03.01.2026.reg",
+        };
+        foreach (var name in names)
+            Assert.True(RegistryMachineBackup.Keep(name, RestoreTestData.RegText(Key($@"{Machine}\A")), 2, _logging));
+
+        Assert.False(RegistryMachineBackup.Exists(names[0]));
+        Assert.True(RegistryMachineBackup.Exists(names[1]));
+        Assert.True(RegistryMachineBackup.Exists(names[2]));
+    }
+
+    [Fact]
+    public void A_copy_of_the_same_name_is_replaced_only_when_it_is_still_the_protected_folder()
+    {
+        var text = RestoreTestData.RegText(Key($@"{Machine}\A", Text("DisplayName", "A")));
+        Assert.True(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
+        Assert.True(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
+
+        // Swapped for a plain folder, it is not ours any more: no copy is written into it.
+        var folder = Path.Combine(RegistryMachineBackup.Root(), RegistryMachineBackup.FolderNameFor(Backup)!);
+        GrantFullControl(folder);
+
+        Assert.False(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
     }
 
     [Fact]
@@ -311,7 +529,8 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     public async Task The_registry_job_answers_with_one_result_line_and_then_done()
     {
         var store = new FakeStore();
-        var job = new CleanupRestoreRegistryJob { Keys = [Key($@"{Machine}\Good", Text("DisplayName", "Good"))] };
+        Assert.True(RestoreTestData.KeepCopy(Backup, _logging, Key($@"{Machine}\Good", Text("DisplayName", "Good"))));
+        var job = new CleanupRestoreRegistryJob { BackupName = Backup, KeyPaths = [$@"{Machine}\Good"] };
 
         var lines = await RunJobAsync(CleanupRestoreWorker.RegistryJobKind, job, store);
 

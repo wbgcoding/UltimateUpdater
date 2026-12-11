@@ -4901,4 +4901,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>有 {0} 项无法还原。</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>有 {0} 个计算机级条目无法还原，因为没有它们的受保护副本。</value>
+  </data>
 </root>

@@ -39,6 +39,53 @@ public sealed class CleanupRestoreServiceTests : IDisposable
         return path;
     }
 
+    /// <summary>Plans with the machine records of the same file standing in for the protected copy.</summary>
+    private static CleanupRestorePlan? PlanFromFile(string file, Func<string, bool> exists) =>
+        CleanupRestoreService.PlanRegistry(file, exists, _ =>
+        {
+            var parsed = RegistryRestoreParser.ParseFile(file);
+            return new RegistryMachineBackup.ReadResult(
+                RegistryMachineBackup.ReadStatus.Ok,
+                parsed?.Keys.Where(k => k.KeyPath.StartsWith(@"HKLM\", StringComparison.Ordinal)).ToList() ?? []);
+        });
+
+    [Fact]
+    public void Machine_keys_come_from_the_protected_copy_and_never_from_the_users_own_file()
+    {
+        var file = WriteBackup("ultimate updater registry backup 01.02.2026.reg",
+            $"[{LongUninstall}\\Genuine]", "\"DisplayName\"=\"Genuine\"", "",
+            $"[{LongUninstall}\\Planted]", "\"DisplayName\"=\"Planted\"", "\"QuietUninstallString\"=\"calc.exe\"", "",
+            @"[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Mine]", "\"DisplayName\"=\"Mine\"");
+        var copy = new RegistryMachineBackup.ReadResult(
+            RegistryMachineBackup.ReadStatus.Ok,
+            [new RestoreKeyDto { KeyPath = $@"{Uninstall}\Genuine", Values = [] }]);
+
+        var plan = CleanupRestoreService.PlanRegistry(file, _ => false, _ => copy);
+
+        Assert.NotNull(plan);
+        Assert.Equal(
+            [@"HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Mine", $@"{Uninstall}\Genuine"],
+            plan.Keys.Select(k => k.KeyPath).ToArray());
+        Assert.Equal(1, plan.MachineUnavailable);
+    }
+
+    [Fact]
+    public void A_backup_without_a_protected_copy_plans_no_machine_key_and_counts_them_as_unavailable()
+    {
+        var file = WriteBackup("ultimate updater registry backup 01.02.2026.reg",
+            $"[{LongUninstall}\\A]", "\"DisplayName\"=\"A\"", "",
+            $"[{LongUninstall}\\B]", "\"DisplayName\"=\"B\"", "",
+            $"[{LongUninstall}\\Back]", "\"DisplayName\"=\"Back\"");
+
+        var plan = CleanupRestoreService.PlanRegistry(
+            file, path => path.EndsWith(@"\Back", StringComparison.Ordinal),
+            _ => new RegistryMachineBackup.ReadResult(RegistryMachineBackup.ReadStatus.Missing, []));
+
+        Assert.NotNull(plan);
+        Assert.Empty(plan.Keys);
+        Assert.Equal(2, plan.MachineUnavailable);
+    }
+
     [Fact]
     public void A_key_outside_the_uninstall_roots_is_dropped_before_it_can_reach_the_pipe()
     {
@@ -49,7 +96,7 @@ public sealed class CleanupRestoreServiceTests : IDisposable
             $"[{LongUninstall}\\..\\Run\\Dotdot]", "\"x\"=\"1\"", "",
             $"[{LongUninstall}]", "\"x\"=\"root itself\"");
 
-        var plan = CleanupRestoreService.PlanRegistry(file, _ => false);
+        var plan = PlanFromFile(file, _ => false);
 
         Assert.NotNull(plan);
         var only = Assert.Single(plan.Keys);
@@ -64,7 +111,7 @@ public sealed class CleanupRestoreServiceTests : IDisposable
             $"[{LongUninstall}\\Back]", "\"DisplayName\"=\"Back\"", "",
             $"[{LongUninstall}\\Missing]", "\"DisplayName\"=\"Missing\"");
 
-        var plan = CleanupRestoreService.PlanRegistry(file, path => path.EndsWith(@"\Back", StringComparison.Ordinal));
+        var plan = PlanFromFile(file, path => path.EndsWith(@"\Back", StringComparison.Ordinal));
 
         Assert.NotNull(plan);
         Assert.Equal(1, plan.AlreadyPresent);
@@ -83,7 +130,7 @@ public sealed class CleanupRestoreServiceTests : IDisposable
             $"[{LongUninstall}\\Broken]", "\"DisplayName\"=\"Broken", "",
             $"[{LongUninstall}\\Fine]", "\"DisplayName\"=\"Fine\"");
 
-        var plan = CleanupRestoreService.PlanRegistry(file, _ => false);
+        var plan = PlanFromFile(file, _ => false);
 
         Assert.NotNull(plan);
         // A key holding a deletion value or an unreadable value is dropped whole, never half restored.
@@ -98,8 +145,8 @@ public sealed class CleanupRestoreServiceTests : IDisposable
         var path = Path.Combine(_folder, "ultimate updater registry backup 01.02.2026.reg");
         File.WriteAllText(path, "MZ not a registry export", Encoding.Unicode);
 
-        Assert.Null(CleanupRestoreService.PlanRegistry(path, _ => false));
-        Assert.Null(CleanupRestoreService.PlanRegistry(Path.Combine(_folder, "missing.reg"), _ => false));
+        Assert.Null(PlanFromFile(path, _ => false));
+        Assert.Null(PlanFromFile(Path.Combine(_folder, "missing.reg"), _ => false));
     }
 
     [Fact]
@@ -114,7 +161,7 @@ public sealed class CleanupRestoreServiceTests : IDisposable
             "\"Multi\"=hex(7):61,00,00,00,62,00,00,00,00,00",
             "\"Qword\"=hex(b):2a,00,00,00,00,00,00,00");
 
-        var plan = CleanupRestoreService.PlanRegistry(file, _ => false);
+        var plan = PlanFromFile(file, _ => false);
 
         Assert.NotNull(plan);
         var values = Assert.Single(plan.Keys).Values.ToDictionary(v => v.Name);
@@ -136,7 +183,7 @@ public sealed class CleanupRestoreServiceTests : IDisposable
             $"[{LongUninstall}\\Link]", "\"SymbolicLinkValue\"=hex(6):01,02", "",
             $"[{LongUninstall}\\Fine]", "\"DisplayName\"=\"Fine\"");
 
-        var plan = CleanupRestoreService.PlanRegistry(file, _ => false);
+        var plan = PlanFromFile(file, _ => false);
 
         Assert.NotNull(plan);
         Assert.Equal([$@"{Uninstall}\Fine"], plan.Keys.Select(k => k.KeyPath).ToArray());

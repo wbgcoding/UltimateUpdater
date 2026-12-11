@@ -4901,4 +4901,7 @@ Continue with admin rights?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>{0} could not be restored.</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} machine entries cannot be restored because no protected copy of them exists.</value>
+  </data>
 </root>

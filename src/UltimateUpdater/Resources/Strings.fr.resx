@@ -4901,4 +4901,7 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>{0} n'ont pas pu être restaurées.</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} entrées de l'ordinateur ne peuvent pas être restaurées, car aucune copie protégée n'existe.</value>
+  </data>
 </root>

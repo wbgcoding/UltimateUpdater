@@ -4901,4 +4901,7 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupRestoreNotDone" xml:space="preserve">
     <value>{0} konnten nicht wiederhergestellt werden.</value>
   </data>
+  <data name="CleanupRestoreMachineUnavailable" xml:space="preserve">
+    <value>{0} Computereinträge können nicht wiederhergestellt werden, weil es keine geschützte Kopie davon gibt.</value>
+  </data>
 </root>

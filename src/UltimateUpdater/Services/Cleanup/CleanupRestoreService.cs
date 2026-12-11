@@ -7,7 +7,7 @@ namespace UltimateUpdater.Services.Cleanup;
 /// <summary>What a registry restore would do today: the records to send, how many already exist again, and the
 /// entry names the confirmation lists.</summary>
 internal sealed record CleanupRestorePlan(
-    IReadOnlyList<RestoreKeyDto> Keys, int AlreadyPresent, IReadOnlyList<string> Entries, int Deferred)
+    IReadOnlyList<RestoreKeyDto> Keys, int AlreadyPresent, IReadOnlyList<string> Entries, int Deferred, int MachineUnavailable = 0)
 {
     /// <summary>What the confirmation counts: the program entries, or every key when none is a program entry.</summary>
     public int EntryCount => Entries.Count > 0 ? Entries.Count : Keys.Count;
@@ -59,12 +59,32 @@ internal static class CleanupRestoreService
     /// <summary>
     /// Parses the backup and plans the restore; null when the file cannot be read as a registry export.
     /// <paramref name="keyExists"/> is the existence check (the real registry by default), so a key that exists
-    /// again today is never part of what is sent.
+    /// again today is never part of what is sent. The user's own hive (HKCU) comes from the backup file; the machine
+    /// keys (HKLM) never do: that file is writable by the signed-in user, so they come from the protected copy the
+    /// elevated cleanup kept (<paramref name="machineCopy"/>, by default <see cref="RegistryMachineBackup.ReadForDisplay"/>).
+    /// A machine key only the user's file holds (an older backup, or a planted one) is counted as unavailable.
     /// </summary>
-    public static CleanupRestorePlan? PlanRegistry(string backupFile, Func<string, bool>? keyExists = null)
+    public static CleanupRestorePlan? PlanRegistry(
+        string backupFile, Func<string, bool>? keyExists = null,
+        Func<string, RegistryMachineBackup.ReadResult>? machineCopy = null)
     {
         var parsed = RegistryRestoreParser.ParseFile(backupFile);
-        return parsed is null ? null : Plan(parsed.Keys, keyExists ?? RegistryCleanupScanner.KeyExists);
+        if (parsed is null)
+            return null;
+
+        var exists = keyExists ?? RegistryCleanupScanner.KeyExists;
+        var copy = (machineCopy ?? RegistryMachineBackup.ReadForDisplay)(Path.GetFileName(backupFile));
+        var user = parsed.Keys.Where(k => k.KeyPath.StartsWith(@"HKCU\", StringComparison.Ordinal));
+        IReadOnlyList<RestoreKeyDto> machine = copy.Status == RegistryMachineBackup.ReadStatus.Ok ? copy.Keys : [];
+        var plan = Plan([.. user, .. machine], exists);
+
+        var held = new HashSet<string>(machine.Select(k => k.KeyPath), StringComparer.OrdinalIgnoreCase);
+        var unavailable = parsed.Keys.Count(k =>
+            k.KeyPath.StartsWith(@"HKLM\", StringComparison.Ordinal)
+            && CleanupRestoreRules.KeyPathRefusal(k.KeyPath) is null
+            && !held.Contains(k.KeyPath)
+            && !exists(k.KeyPath));
+        return plan with { MachineUnavailable = unavailable };
     }
 
     internal static CleanupRestorePlan Plan(IReadOnlyList<RestoreKeyDto> parsed, Func<string, bool> keyExists)

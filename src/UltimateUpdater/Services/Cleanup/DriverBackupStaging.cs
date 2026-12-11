@@ -334,7 +334,7 @@ internal static class DriverBackupStaging
 
     /// <summary>The folder is checked through an open handle, then released for the delete (the pin has no
     /// delete share): what is inside such a folder could only be put there by an administrator.</summary>
-    private static bool IsStillOurProtectedFolder(string folder)
+    internal static bool IsStillOurProtectedFolder(string folder)
     {
         using var pin = CleanupSafety.TryLockForUse(folder);
         return pin is not null && IsOurOwnNewFolder(pin, folder);
@@ -493,7 +493,8 @@ internal static class DriverBackupStaging
     /// plain user created first (ProgramData lets them make subfolders and own them) is never trusted, because
     /// what lies in it could be planted or re-pointed by that user while an elevated process acts on it.
     /// </summary>
-    internal static IDisposable? PinMachineQuarantine(string root, string? folderName, LoggingService logging, string label)
+    internal static IDisposable? PinMachineQuarantine(
+        string root, string? folderName, LoggingService logging, string label, bool usersCanRead = false)
     {
         var pins = new List<SafeFileHandle>(3);
         var parentExtra = !ProductionRules && TokenOwner() is { } t && !IsAdminOrSystem(t) ? t : null;
@@ -528,8 +529,8 @@ internal static class DriverBackupStaging
         var appRoot = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)));
         var ok = appRoot is not null
             && Add(appRoot, usersCanRead: true, requireAcl: false, isNewFolder: false)
-            && Add(root, usersCanRead: false, requireAcl: true, isNewFolder: false)
-            && (folderName is null || Add(Path.Combine(root, folderName), usersCanRead: false, requireAcl: true, isNewFolder: true));
+            && Add(root, usersCanRead, requireAcl: true, isNewFolder: false)
+            && (folderName is null || Add(Path.Combine(root, folderName), usersCanRead, requireAcl: true, isNewFolder: true));
         if (ok)
             return new PinSet(pins);
 

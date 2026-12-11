@@ -19,11 +19,15 @@ public sealed class RestoreKeyDto
 }
 
 /// <summary>
-/// The payload of the elevated job <c>cleanup-restore-registry</c>: parsed records for the machine hive only, never a file or a path to one.
+/// The payload of the elevated job <c>cleanup-restore-registry</c>: the NAME of the registry backup and the machine
+/// (HKLM) key paths to put back from it. No values, no file and no folder travel with it: the elevated worker reads
+/// the values itself from the protected machine copy it finds by that name (<see cref="RegistryMachineBackup"/>).
 /// </summary>
 public sealed class CleanupRestoreRegistryJob
 {
-    public List<RestoreKeyDto> Keys { get; set; } = [];
+    public string BackupName { get; set; } = string.Empty;
+
+    public List<string> KeyPaths { get; set; } = [];
 }
 
 /// <summary>The payload of the elevated job <c>cleanup-restore-drivers</c>: the staging folder's NAME, never a path.</summary>
