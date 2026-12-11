@@ -4983,7 +4983,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Suppression impossible. L'élément est peut-être utilisé ou nécessite des droits d'administrateur.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>Déplacé en quarantaine pour 14 jours</value>
+    <value>{0} déplacés en quarantaine pour 14 jours</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Tâches personnalisées</value>

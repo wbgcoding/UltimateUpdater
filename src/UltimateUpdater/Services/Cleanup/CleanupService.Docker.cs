@@ -27,8 +27,10 @@ public partial class CleanupService
     private static readonly string[] DockerMeasureArguments = [.. DockerLocalEngine, "system", "df", "--format", "{{json .}}"];
 
     /// <summary>The one prune command: the build cache only. Never <c>system prune</c>, never images, containers
-    /// or volumes.</summary>
-    internal static readonly string[] DockerPruneArguments = [.. DockerLocalEngine, "builder", "prune", "--force"];
+    /// or volumes. <c>--all</c> is what makes it match the measured figure: <c>docker system df</c> counts every
+    /// unused build record as reclaimable, while a plain prune removes only the dangling ones. (Docker's own
+    /// <c>--all</c> here means every unused build cache record, not images.)</summary>
+    internal static readonly string[] DockerPruneArguments = [.. DockerLocalEngine, "builder", "prune", "--force", "--all"];
 
     /// <summary>
     /// Measures Docker's build cache with <c>docker system df</c>. Read only. A Docker that is not installed,
@@ -58,7 +60,7 @@ public partial class CleanupService
         CleanupEntryType.Cache);
 
     /// <summary>
-    /// Runs <c>docker builder prune --force</c> through the trusted tool lookup, unelevated and only when Docker
+    /// Runs <c>docker builder prune --force --all</c> through the trusted tool lookup, unelevated and only when Docker
     /// answers. Whatever the command freed is what the build cache holds less afterwards, measured again, so a
     /// prune that said yes but left the cache alone is not credited.
     /// </summary>
@@ -110,6 +112,11 @@ public partial class CleanupService
     /// line reads as zero.</summary>
     private async Task<long?> ReadDockerBuildCacheBytesAsync(CancellationToken cancellationToken)
     {
+        // A docker found on %PATH% may sit in a user-writable folder: an elevated app never runs it, not even to
+        // measure (the prune and the directory command rule refuse the same case).
+        if (ElevationService.IsElevatedWorkerProcess || ElevationService.IsElevated)
+            return null;
+
         if (TrustedToolResolver("docker") is not { } tool)
             return null;
 

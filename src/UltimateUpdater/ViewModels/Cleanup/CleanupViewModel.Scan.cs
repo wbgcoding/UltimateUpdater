@@ -315,6 +315,7 @@ public partial class CleanupViewModel
                 item.IsDone = false;
                 item.Percent = 0;
                 item.FreedBytes = 0;
+                item.QuarantinedBytes = 0;
                 item.SkippedBytes = 0;
             }
 
@@ -410,6 +411,7 @@ public partial class CleanupViewModel
                             measuredByHelper.Add(row);
                             row.Bytes = message.Bytes;
                             row.Files = message.Files;
+                            row.SizeUnknownByScan = message.SizeUnknown;
                             row.SetLeftoverCandidates(message.LeftoverCandidates);
                             row.SetDriverCandidates(message.DriverDeviceCandidates, message.DriverPackageCandidates);
                             row.SetOldPythonVersionCandidates(message.PythonVersionCandidates);
@@ -505,6 +507,7 @@ public partial class CleanupViewModel
                         var message = CleanupWorker.ScanMessage(item.Target.Id, result);
                         item.Bytes = result.Bytes;
                         item.Files = result.Files;
+                        item.SizeUnknownByScan = result.SizeUnknown;
                         item.CustomRefusedKey = result.RefusedKey;
                         item.SetLeftoverCandidates(message.LeftoverCandidates);
                         item.SetDriverCandidates(message.DriverDeviceCandidates, message.DriverPackageCandidates);

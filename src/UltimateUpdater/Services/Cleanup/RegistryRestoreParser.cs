@@ -124,6 +124,10 @@ internal static class RegistryRestoreParser
         if (first)
             return null;
 
+        // A hex continuation still open at the end of the file: the value was cut off, so its key cannot be restored whole.
+        if (pending is not null)
+            current = Invalidate(current);
+
         var good = keys.Values.Where(k => !k.Invalid && k.Values.Values.All(v => CleanupRestoreRules.ValueRefusal(v) is null)).ToList();
         var result = good
             .OrderBy(k => CleanupRestoreRules.DepthOf(k.Path))

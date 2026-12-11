@@ -25,8 +25,12 @@ internal interface IRestorePointStore
     /// <summary>Removes one restore point by its sequence number. True when Windows reports success.</summary>
     bool Remove(int sequenceNumber);
 
-    /// <summary>The space the system volume's restore points use, in bytes; null when it cannot be read.</summary>
+    /// <summary>The space the system volume's shadow copies use, in bytes; null when it cannot be read. This is every
+    /// shadow copy of the volume (backup tools, Previous Versions), not only the restore points.</summary>
     long? UsedBytes();
+
+    /// <summary>How many shadow copies the system volume holds, whoever made them; null when it cannot be read.</summary>
+    int? ShadowCopyCount();
 }
 
 /// <summary>
@@ -49,26 +53,31 @@ internal sealed class RestorePointTrimmer(IRestorePointStore store, LoggingServi
     private static bool HasUnreadableTime(IReadOnlyList<RestorePointInfo> all) => all.Any(p => p.HasUnreadableTime);
 
     /// <summary>How many restore points would go and about how much space they use. The figure is the volume's used space
-    /// shared out by count, so it is an estimate and is shown as "about".</summary>
-    internal (int Count, long Bytes) Measure()
+    /// shared out by count, so it is an estimate and is shown as "about". The used space belongs to every shadow copy of
+    /// the volume: when the volume holds other copies than the restore points (or the count cannot be read) the share
+    /// would be a guess many times too high, so the size is reported as unknown (<c>SizeUnknown</c>, bytes 0).</summary>
+    internal (int Count, long Bytes, bool SizeUnknown) Measure()
     {
         try
         {
             var all = store.List();
             if (HasUnreadableTime(all))
-                return (0, 0);
+                return (0, 0, false);
 
             var superseded = Superseded(all);
             if (superseded.Count == 0)
-                return (0, 0);
+                return (0, 0, false);
 
-            var used = store.UsedBytes() ?? 0;
-            return (superseded.Count, used * superseded.Count / all.Count);
+            var used = store.UsedBytes();
+            if (used is null || store.ShadowCopyCount() != all.Count)
+                return (superseded.Count, 0, true);
+
+            return (superseded.Count, used.Value * superseded.Count / all.Count, false);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             logging.Info($"Cleanup: the restore points could not be listed: {ex.Message}");
-            return (0, 0);
+            return (0, 0, false);
         }
     }
 
@@ -188,26 +197,60 @@ internal sealed partial class WindowsRestorePointStore : IRestorePointStore
 
     public bool Remove(int sequenceNumber) => SRRemoveRestorePoint(sequenceNumber) == 0;
 
+    /// <summary>The volume GUID of the system drive; null when it cannot be found.</summary>
+    private static string? SystemVolumeGuid()
+    {
+        var systemRoot = Path.GetPathRoot(Environment.SystemDirectory)?.TrimEnd('\\');
+        if (string.IsNullOrEmpty(systemRoot))
+            return null;
+
+        string? deviceGuid = null;
+        using (var volumes = new ManagementObjectSearcher(
+                   @"\\.\root\cimv2", $"SELECT DeviceID FROM Win32_Volume WHERE DriveLetter = '{systemRoot}'"))
+        {
+            foreach (var volume in volumes.Get().Cast<ManagementBaseObject>())
+            {
+                using (volume)
+                    deviceGuid = VolumeGuid().Match(volume["DeviceID"] as string ?? string.Empty).Groups["g"].Value;
+            }
+        }
+
+        return string.IsNullOrEmpty(deviceGuid) ? null : deviceGuid;
+    }
+
+    public int? ShadowCopyCount()
+    {
+        try
+        {
+            if (SystemVolumeGuid() is not { } deviceGuid)
+                return null;
+
+            var count = 0;
+            using var copies = new ManagementObjectSearcher(@"\\.\root\cimv2", "SELECT VolumeName FROM Win32_ShadowCopy");
+            foreach (var row in copies.Get().Cast<ManagementBaseObject>())
+            {
+                using (row)
+                {
+                    var match = VolumeGuid().Match(row["VolumeName"] as string ?? string.Empty);
+                    if (match.Success && string.Equals(match.Groups["g"].Value, deviceGuid, StringComparison.OrdinalIgnoreCase))
+                        count++;
+                }
+            }
+
+            return count;
+        }
+        catch (Exception ex) when (ex is ManagementException or UnauthorizedAccessException or COMException
+                                       or InvalidOperationException or FormatException)
+        {
+            return null;
+        }
+    }
+
     public long? UsedBytes()
     {
         try
         {
-            var systemRoot = Path.GetPathRoot(Environment.SystemDirectory)?.TrimEnd('\\');
-            if (string.IsNullOrEmpty(systemRoot))
-                return null;
-
-            string? deviceGuid = null;
-            using (var volumes = new ManagementObjectSearcher(
-                       @"\\.\root\cimv2", $"SELECT DeviceID FROM Win32_Volume WHERE DriveLetter = '{systemRoot}'"))
-            {
-                foreach (var volume in volumes.Get().Cast<ManagementBaseObject>())
-                {
-                    using (volume)
-                        deviceGuid = VolumeGuid().Match(volume["DeviceID"] as string ?? string.Empty).Groups["g"].Value;
-                }
-            }
-
-            if (string.IsNullOrEmpty(deviceGuid))
+            if (SystemVolumeGuid() is not { } deviceGuid)
                 return null;
 
             long used = 0;

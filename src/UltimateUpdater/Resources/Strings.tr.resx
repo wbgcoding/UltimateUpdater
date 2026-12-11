@@ -4983,7 +4983,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Kaldırılamadı. Kullanımda olabilir veya yönetici hakları gerektirebilir.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>14 günlüğüne karantinaya taşındı</value>
+    <value>{0} 14 günlüğüne karantinaya taşındı</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Özel görevler</value>

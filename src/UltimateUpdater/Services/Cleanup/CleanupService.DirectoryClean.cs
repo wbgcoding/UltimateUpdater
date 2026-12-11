@@ -189,7 +189,7 @@ public partial class CleanupService
 
                 // The single-file extraction root of this app or any other running one, or our own data
                 // directory when it fell back to Temp, never even attempted.
-                if (CleanupSafety.IsOwnPath(subdirectory) || CleanupSafety.ContainsOwnPath(subdirectory))
+                if (CleanupSafety.IsOwnPathOutsideOwnData(subdirectory) || CleanupSafety.ContainsOwnPath(subdirectory))
                     continue;
 
                 // Deselected in the detail list, the same check the file pass above makes. Without it a row

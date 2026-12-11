@@ -335,7 +335,15 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     /// <summary>Targets that cannot report a size in advance: a repair pass deletes nothing, and Disk Cleanup decides for itself what it removes, so it only has a size once at least one of its parts (a handler with a known folder) was measured. The previous-Windows row measures its own folders, so it always has a figure (or says nothing found). Their cell stays empty.</summary>
     public bool HasUnknownSize => Target.Kind is CleanupKind.SystemRepair or CleanupKind.Defragmentation or CleanupKind.HibernationInfo
-        || (Target.Kind == CleanupKind.DiskCleanup && !Target.RunsPreviousInstallations && !HasEntries);
+        || (Target.Kind == CleanupKind.DiskCleanup && !Target.RunsPreviousInstallations && !HasEntries)
+        || SizeUnknownByScan;
+
+    /// <summary>True when the last measure found work but could not size it (older restore points beside other shadow copies): the size cell stays empty instead of showing a guess.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasUnknownSize))]
+    private bool sizeUnknownByScan;
+
+    partial void OnSizeUnknownByScanChanged(bool value) => RaiseSizeCell();
 
     /// <summary>Marks the target as needing admin, which explains why some of it may be skipped.</summary>
     /// <summary>A custom task that wants administrator rights is not one of these: it runs through a helper of its own, so the shared helper, its measuring and its hints never take it.</summary>

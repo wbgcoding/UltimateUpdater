@@ -286,6 +286,7 @@ public static class CleanupWorker
             Type = "result",
             Id = LeftoverProgramsId,
             Freed = outcome.FreedBytes,
+            QuarantinedBytes = outcome.QuarantinedBytes,
             Files = outcome.DeletedFiles,
             Skipped = outcome.SkippedFiles,
         };
@@ -463,6 +464,7 @@ public static class CleanupWorker
             Bytes = result.Bytes,
             Files = result.Files,
             Skipped = result.Skipped,
+            SizeUnknown = result.SizeUnknown,
             LeftoverCandidates = result.Candidates?
                 .Select(c => new LeftoverCandidateDto
                 {

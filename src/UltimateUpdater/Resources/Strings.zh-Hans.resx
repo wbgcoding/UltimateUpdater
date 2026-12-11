@@ -4983,7 +4983,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>无法删除。它可能正在使用，或需要管理员权限。</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
-    <value>已移入隔离区，保留 14 天</value>
+    <value>{0} 已移入隔离区，保留 14 天</value>
   </data>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>自定义任务</value>

@@ -33,13 +33,15 @@ namespace UltimateUpdater.Services.Cleanup;
 /// <paramref name="InUsePaths"/> are the files a folder pass found in use by another program (capped at
 /// <see cref="CleanupService.MaxInUsePaths"/>; never a refused or access-denied file), kept for the one second
 /// attempt at the end of the run. Never carried over the elevated pipe: the worker retries on its own side.
+/// <paramref name="QuarantinedBytes"/> is what the leftover programs row moved into the quarantine: a same-drive move that
+/// frees nothing for 14 days, so it is never part of <paramref name="FreedBytes"/>.
 /// </summary>
 public readonly record struct CleanupOutcome(
     long FreedBytes, int DeletedFiles, int SkippedFiles, long SkippedBytes = 0, bool WasStopped = false,
     string? DriverBackupFolderName = null, bool TimedOut = false, int ProtectedFiles = 0, long ProtectedBytes = 0,
     bool NeedsAdmin = false, RepairResult? RepairResult = null, bool Failed = false, int? ExitCode = null,
     bool BrowserRunning = false, string? SkipKey = null, IReadOnlyList<string>? InUsePaths = null,
-    string? RegistryBackupFileName = null)
+    string? RegistryBackupFileName = null, long QuarantinedBytes = 0)
 {
     /// <summary>A run that could not do its job: the tool or its setup failed, nothing was freed.</summary>
     public static CleanupOutcome Failure(int? exitCode = null) => new(0, 0, 0, Failed: true, ExitCode: exitCode);

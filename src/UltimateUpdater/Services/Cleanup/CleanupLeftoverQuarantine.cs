@@ -58,7 +58,7 @@ internal static class CleanupLeftoverQuarantine
                 skipped++;
         }
 
-        long freed = 0;
+        long quarantined = 0;
         var moved = 0;
         if (picks.Count > 0)
         {
@@ -76,7 +76,7 @@ internal static class CleanupLeftoverQuarantine
                     var item = new LeftoverItem(LeftoverKind.Folder, lane, pick.Path, pick.DisplayName, true, pick.SizeBytes);
                     if (session.TryMove(item))
                     {
-                        freed += pick.SizeBytes;
+                        quarantined += pick.SizeBytes;
                         moved++;
                     }
                     else
@@ -89,7 +89,9 @@ internal static class CleanupLeftoverQuarantine
 
         // Folders past their 14 days go with every run that touches the quarantine, the same limit the uninstaller keeps.
         prune();
-        return new CleanupOutcome(freed, moved, skipped);
+
+        // A same-drive move frees nothing on the drive for 14 days: the figure is reported as quarantined, never as freed.
+        return new CleanupOutcome(0, moved, skipped, QuarantinedBytes: quarantined);
     }
 
     private static void Prune(LeftoverLane lane, LoggingService logging)

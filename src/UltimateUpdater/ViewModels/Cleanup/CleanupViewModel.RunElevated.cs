@@ -60,7 +60,8 @@ public partial class CleanupViewModel
                 message.Freed, message.Files, message.Skipped, message.SkippedBytes,
                 WasStopped: message.Stopped, DriverBackupFolderName: message.DriverBackupFolderName, RegistryBackupFileName: message.RegistryBackupFileName,
                 TimedOut: message.TimedOut, ProtectedFiles: message.ProtectedFiles, ProtectedBytes: message.ProtectedBytes,
-                RepairResult: message.RepairResult, Failed: message.Failed, ExitCode: message.ExitCode);
+                RepairResult: message.RepairResult, Failed: message.Failed, ExitCode: message.ExitCode,
+                QuarantinedBytes: message.QuarantinedBytes);
             return (state with { Finished = true, Outcome = outcome }, null);
         }
 
@@ -108,7 +109,8 @@ public partial class CleanupViewModel
             user.FreedBytes + machine.FreedBytes,
             user.DeletedFiles + machine.DeletedFiles,
             user.SkippedFiles + machine.SkippedFiles,
-            user.SkippedBytes + machine.SkippedBytes);
+            user.SkippedBytes + machine.SkippedBytes,
+            QuarantinedBytes: user.QuarantinedBytes + machine.QuarantinedBytes);
     }
 
     /// <summary>One command to the shared elevated helper, replies decoded into cleanup messages. The helper belongs to the app, never shut down from here.</summary>

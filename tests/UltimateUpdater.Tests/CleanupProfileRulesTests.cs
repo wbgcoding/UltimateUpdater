@@ -95,6 +95,33 @@ public class CleanupProfileRulesTests
     }
 
     [Fact]
+    public void A_user_profile_never_ticks_a_row_reserved_for_a_click_on_that_row()
+    {
+        var catalog = new List<CleanupTarget>(Synthetic())
+        {
+            Row("restore-points", CleanupKind.RestorePoints, defaultEnabled: false, risk: CleanupRiskLevel.Considered),
+            Row("custom-task-1", CleanupKind.CustomTask, defaultEnabled: false, risk: CleanupRiskLevel.Considered),
+            Row("hibernation", CleanupKind.HibernationInfo, defaultEnabled: false, risk: CleanupRiskLevel.Considered),
+        };
+        var profile = new CleanupProfile
+        {
+            Id = CleanupProfileIds.NewUserId(),
+            Name = "mine",
+            Selection = catalog.ToDictionary(t => t.Id, _ => true),
+        };
+
+        var resolved = CleanupProfileRules.Resolve(profile.Id, catalog, profile);
+
+        Assert.DoesNotContain("restore-points", resolved);
+        Assert.DoesNotContain("custom-task-1", resolved);
+        Assert.DoesNotContain("hibernation", resolved);
+        Assert.DoesNotContain("defrag-C", resolved);
+        Assert.DoesNotContain("component-resetbase", resolved);
+        Assert.Contains("user-temp", resolved);
+        Assert.Contains("recycle-bin", resolved);
+    }
+
+    [Fact]
     public void An_unknown_profile_id_gives_the_Standard_set_instead_of_throwing()
     {
         var catalog = Synthetic();

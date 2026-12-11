@@ -7,8 +7,9 @@ namespace UltimateUpdater.Services.Cleanup;
 /// <summary>
 /// Gradle's downloaded distributions (<c>wrapper\dists\&lt;name&gt;\&lt;hash&gt;</c>) go as whole hash folders or not at
 /// all: a half-emptied distribution (its jars gone, its <c>.ok</c> marker still there) makes the wrapper believe it is
-/// complete and fail. A hash folder is left alone when any file in it is inside the age window, and every one is left
-/// alone while a Gradle daemon of this profile runs (it may be about to use a distribution).
+/// complete and fail. A hash folder is left alone when any file in it is inside the age window or a daemon of its
+/// version logged within it (using a distribution touches none of its files), and every one is left alone while a
+/// Gradle daemon of this profile runs (it may be about to use a distribution).
 /// </summary>
 internal static class GradleDistributions
 {
@@ -22,7 +23,8 @@ internal static class GradleDistributions
             StringComparison.OrdinalIgnoreCase);
 
     /// <summary>The hash folders below <paramref name="distributions"/> that must stay: all of them while a daemon runs,
-    /// otherwise the ones with a file inside the age window or one that cannot be judged.</summary>
+    /// otherwise the ones with a file inside the age window, a daemon log of the same version inside it, or one that
+    /// cannot be judged.</summary>
     internal static IReadOnlyList<string> FindKeptFolders(
         string distributions, string gradleHome, TimeSpan minAge, DateTime nowUtc)
     {
@@ -48,7 +50,69 @@ internal static class GradleDistributions
             return units;
 
         var cutoff = nowUtc - minAge;
-        return [.. units.Where(unit => HoldsRecentFile(unit, cutoff))];
+        var activeVersions = VersionsWithRecentDaemonLog(gradleHome, cutoff);
+        if (activeVersions is null)
+            return units;
+
+        return [.. units.Where(unit =>
+            activeVersions.Contains(VersionOfDistribution(Path.GetFileName(Path.GetDirectoryName(unit))))
+            || HoldsRecentFile(unit, cutoff))];
+    }
+
+    /// <summary>The Gradle version a distribution folder (<c>gradle-8.5-bin</c>, <c>gradle-8.5-all</c>) stands for:
+    /// the part between the <c>gradle-</c> prefix and the <c>-bin</c> or <c>-all</c> suffix; the name as it is when it
+    /// does not follow that pattern (such a name then matches no daemon folder).</summary>
+    internal static string VersionOfDistribution(string? distributionName)
+    {
+        var name = distributionName ?? string.Empty;
+        if (name.StartsWith("gradle-", StringComparison.OrdinalIgnoreCase))
+            name = name["gradle-".Length..];
+
+        foreach (var suffix in new[] { "-bin", "-all" })
+        {
+            if (name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                return name[..^suffix.Length];
+        }
+
+        return name;
+    }
+
+    /// <summary>
+    /// The Gradle versions whose daemon log (<c>daemon\&lt;version&gt;\daemon-*.out.log</c>) was written within the
+    /// cutoff: using a distribution touches none of its own files, but the daemon of that version logs while it works,
+    /// so such a version is in use even when it was downloaded long ago. Null when the daemon folder cannot be read
+    /// (the caller then keeps every distribution).
+    /// </summary>
+    private static HashSet<string>? VersionsWithRecentDaemonLog(string gradleHome, DateTime cutoffUtc)
+    {
+        var versions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            var daemons = Path.Combine(gradleHome, "daemon");
+            if (!Directory.Exists(daemons))
+                return versions;
+
+            foreach (var versionFolder in Directory.EnumerateDirectories(daemons))
+            {
+                if (IsLink(versionFolder))
+                    continue;
+
+                foreach (var log in Directory.EnumerateFiles(versionFolder, "daemon-*.out.log"))
+                {
+                    if (File.GetLastWriteTimeUtc(log) >= cutoffUtc)
+                    {
+                        versions.Add(Path.GetFileName(versionFolder));
+                        break;
+                    }
+                }
+            }
+
+            return versions;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     private static bool IsLink(string directory)

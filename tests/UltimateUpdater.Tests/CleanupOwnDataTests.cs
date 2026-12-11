@@ -18,6 +18,7 @@ public class CleanupOwnDataTests : IDisposable
     public void Dispose()
     {
         CleanupSafety.OwnDataRootsForTest.Value = null;
+        CleanupSafety.OwnPathsOverrideForTest.Value = null;
         TempTreeCleanup.Delete(_root);
     }
 
@@ -299,5 +300,73 @@ public class CleanupOwnDataTests : IDisposable
         Assert.False(CleanupSafety.IsDeletableFile(Path.Combine(Local, "logs"), Path.Combine(Local, "logs", "2026-12-08.log")));
         Assert.True(CleanupSafety.IsDeletableFile(Path.Combine(Local, "cache", "icons"), Path.Combine(Local, "cache", "icons", "a.png")));
         Assert.True(CleanupSafety.IsDeletableFile(Path.Combine(_root, "other"), Path.Combine(_root, "other", "x.txt")));
+    }
+
+    // ---- a portable copy: the data folder sits inside the program's own folder ----
+
+    /// <summary>The layout of a portable copy: everything under <c>data</c> beside the exe, the program's folder protected as a whole.</summary>
+    private (string Exe, string PortableData) UsePortableLayout()
+    {
+        var exeDir = Path.Combine(_root, "Portable");
+        var portableData = Path.Combine(exeDir, "data");
+        var roots = CleanupSafety.OwnDataRoots.TryCreate(portableData, portableData, Path.Combine(portableData, "registry-backups"));
+        Assert.NotNull(roots);
+        CleanupSafety.OwnDataRootsForTest.Value = roots;
+        CleanupSafety.OwnPathsOverrideForTest.Value = CleanupSafety.BuildOwnPaths(
+            exeDir, Path.Combine(exeDir, "UltimateUpdater.exe"), Path.Combine(_root, "Temp"), []);
+        foreach (var folder in roots.CleanableFolders)
+            Directory.CreateDirectory(folder);
+
+        Directory.CreateDirectory(Path.Combine(portableData, "logs"));
+        return (exeDir, portableData);
+    }
+
+    [Fact]
+    public void In_a_portable_copy_the_five_rows_folders_pass_the_safety_gate()
+    {
+        var (_, data) = UsePortableLayout();
+
+        foreach (var folder in new[]
+        {
+            Path.Combine(data, "logs", "archive"), Path.Combine(data, "cache", "icons"),
+            Path.Combine(data, "registry-backups"), Path.Combine(data, "driver-backups"),
+        })
+        {
+            Assert.True(CleanupSafety.IsSafeToEmpty(folder, out var reason), $"{folder}: {reason}");
+        }
+
+        var archive = Path.Combine(data, "logs", "archive");
+        Assert.True(CleanupSafety.IsDeletableFile(archive, Path.Combine(archive, "2026-01-01.zip")));
+        Assert.True(CleanupSafety.IsDeletableFile(Path.Combine(data, "logs"), Path.Combine(data, "logs", "crash-20260101-101010.dmp")));
+        Assert.True(CleanupSafety.IsDeletableFile(Path.Combine(data, "cache", "icons"), Path.Combine(data, "cache", "icons", "a.png")));
+    }
+
+    [Fact]
+    public void In_a_portable_copy_nothing_wider_than_those_folders_is_let_through()
+    {
+        var (exeDir, data) = UsePortableLayout();
+
+        Assert.False(CleanupSafety.IsSafeToEmpty(exeDir, out _));
+        Assert.False(CleanupSafety.IsSafeToEmpty(data, out _));
+        Assert.False(CleanupSafety.IsSafeToEmpty(Path.Combine(data, "logs"), out _));
+        Assert.False(CleanupSafety.IsSafeToEmpty(Path.Combine(data, "cache"), out _));
+        Assert.False(CleanupSafety.IsDeletableFile(Path.Combine(data, "logs"), Path.Combine(data, "logs", "2026-12-08.log")));
+        Assert.False(CleanupSafety.IsDeletableFile(data, Path.Combine(data, "settings.json")));
+        Assert.False(CleanupSafety.IsDeletableFile(exeDir, Path.Combine(exeDir, "UltimateUpdater.exe")));
+        Assert.True(CleanupSafety.IsOwnPathOutsideOwnData(Path.Combine(exeDir, "UltimateUpdater.exe")));
+        Assert.True(CleanupSafety.IsOwnPathOutsideOwnData(Path.Combine(data, "logs", "2026-12-08.log")));
+    }
+
+    [Fact]
+    public void An_own_data_folder_holding_a_protected_path_stays_refused()
+    {
+        var (_, data) = UsePortableLayout();
+        var archive = Path.Combine(data, "logs", "archive");
+
+        // A protected path (an extraction folder, say) that ends up inside the folder keeps the whole folder out.
+        CleanupSafety.OwnPathsOverrideForTest.Value = [.. CleanupSafety.OwnPathsOverrideForTest.Value!, Path.Combine(archive, "extract")];
+
+        Assert.False(CleanupSafety.IsSafeToEmpty(archive, out _));
+        Assert.False(CleanupSafety.IsDeletableFile(archive, Path.Combine(archive, "2026-01-01.zip")));
     }
 }

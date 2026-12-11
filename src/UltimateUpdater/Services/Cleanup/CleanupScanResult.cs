@@ -47,4 +47,8 @@ public readonly record struct CleanupScanResult(long Bytes, int Files, int Skipp
     /// (its folder is blocked, missing or needs administrator rights). Such a result says nothing about the folder, so the
     /// row shows the reason and never "nothing to clean".</summary>
     public string? RefusedKey { get; init; }
+
+    /// <summary>True when the target found something to do but cannot say how big it is (older restore points when the
+    /// volume holds shadow copies of other makers): the row then shows no size, never a made-up one.</summary>
+    public bool SizeUnknown { get; init; }
 }

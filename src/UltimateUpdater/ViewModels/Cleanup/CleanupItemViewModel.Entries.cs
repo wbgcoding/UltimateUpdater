@@ -184,7 +184,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     {
         FinishRunningEntry(completed ? EntryState.Cleaned : EntryState.Skipped, _freedAtLastReport);
 
-        var uncredited = Math.Max(0, FreedBytes - Entries.Sum(e => e.FreedBytes));
+        var uncredited = Math.Max(0, FreedBytes + QuarantinedBytes - Entries.Sum(e => e.FreedBytes));
 
         foreach (var entry in Entries)
         {

@@ -37,7 +37,8 @@ public sealed class CleanupLeftoverQuarantineTests
 
         var outcome = MoveUser(tree, [folder], [Candidate(folder)], root, out var prunes);
 
-        Assert.Equal(new CleanupOutcome(4096, 1, 0), outcome);
+        // A same-drive move frees nothing on the drive: the bytes are quarantined, never freed.
+        Assert.Equal(new CleanupOutcome(0, 1, 0, QuarantinedBytes: 4096), outcome);
         Assert.Equal(1, prunes);
         Assert.False(Directory.Exists(folder));
         var quarantine = Assert.Single(Directory.GetDirectories(root));
@@ -54,6 +55,20 @@ public sealed class CleanupLeftoverQuarantineTests
     }
 
     [Fact]
+    public void Moving_a_one_megabyte_folder_reports_it_as_quarantined_and_frees_nothing()
+    {
+        using var tree = new LeftoverTree();
+        var folder = tree.Folder("AppData", "Roaming", "BigTool");
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+
+        var outcome = MoveUser(tree, [folder], [Candidate(folder, 1024 * 1024)], root, out _);
+
+        Assert.Equal(0, outcome.FreedBytes);
+        Assert.Equal(1024 * 1024, outcome.QuarantinedBytes);
+        Assert.Equal(1, outcome.DeletedFiles);
+    }
+
+    [Fact]
     public void A_pick_that_discovery_no_longer_offers_stays_in_place_and_counts_as_skipped()
     {
         using var tree = new LeftoverTree();
@@ -63,7 +78,7 @@ public sealed class CleanupLeftoverQuarantineTests
 
         var outcome = MoveUser(tree, [stale, offered], [Candidate(offered)], root, out _);
 
-        Assert.Equal(new CleanupOutcome(4096, 1, 1), outcome);
+        Assert.Equal(new CleanupOutcome(0, 1, 1, QuarantinedBytes: 4096), outcome);
         Assert.True(File.Exists(Path.Combine(stale, "data.txt")));
         Assert.False(Directory.Exists(offered));
     }
@@ -124,12 +139,13 @@ public sealed class CleanupLeftoverQuarantineTests
         var message = CleanupWorker.LeftoverQuarantineResult(command, "s-1-5-21-1-2-3-1001", paths =>
         {
             seen.AddRange(paths);
-            return new CleanupOutcome(900, 3, 2);
+            return new CleanupOutcome(0, 3, 2, QuarantinedBytes: 900);
         });
 
         Assert.Equal("result", message.Type);
         Assert.Equal("leftover-programs", message.Id);
-        Assert.Equal(900, message.Freed);
+        Assert.Equal(0, message.Freed);
+        Assert.Equal(900, message.QuarantinedBytes);
         Assert.Equal(3, message.Files);
         Assert.Equal(2, message.Skipped);
         Assert.Equal(CleanupWorker.MaxSelectedLeftovers, seen.Count);
@@ -176,9 +192,22 @@ public sealed class CleanupLeftoverQuarantineTests
             SelectedLeftoverPaths = [@"C:\ProgramData\Old"],
         };
 
-        var message = CleanupWorker.LeftoverQuarantineResult(command, "S-1-5-21-1-2-3-1001", _ => new CleanupOutcome(10, 1, 0));
+        var message = CleanupWorker.LeftoverQuarantineResult(command, "S-1-5-21-1-2-3-1001", _ => new CleanupOutcome(0, 1, 0, QuarantinedBytes: 10));
 
-        Assert.Equal(10, message.Freed);
+        Assert.Equal(0, message.Freed);
+        Assert.Equal(10, message.QuarantinedBytes);
         Assert.Equal(1, message.Files);
+    }
+
+    [Fact]
+    public void The_quarantined_bytes_of_the_helper_reach_the_outcome_of_the_row()
+    {
+        var message = new CleanupWorkerMessage { Type = "result", Id = "leftover-programs", Files = 2, QuarantinedBytes = 5000 };
+
+        var (state, _) = CleanupViewModel.ApplySingleTargetMessage(CleanupViewModel.SingleTargetCleanupState.Initial, message);
+
+        Assert.True(state.Finished);
+        Assert.Equal(0, state.Outcome!.Value.FreedBytes);
+        Assert.Equal(5000, state.Outcome.Value.QuarantinedBytes);
     }
 }
