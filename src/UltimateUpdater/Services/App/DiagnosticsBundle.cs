@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using UltimateUpdater.Models.Settings;
 using UltimateUpdater.Services.Install;
 using UltimateUpdater.Services.Processes;
@@ -262,19 +263,22 @@ public static class DiagnosticsBundle
         return text.Length == 0 ? "(no log lines)" + Environment.NewLine : text + Environment.NewLine;
     }
 
-    /// <summary>The log redaction, then the user name as a path segment (a path outside the profile folder can still name it).</summary>
-    private static string Scrub(string text)
+    /// <summary>The user name as a path segment: after a separator, and before another separator, a space, a quote or the end of the text (a folder named like the user can end a path).</summary>
+    private static readonly Regex UserNameSegment = Environment.UserName.Length >= 3
+        ? new Regex(@"(?<=[\\/])" + Regex.Escape(Environment.UserName) + @"(?=[\\/\s""']|$)", RegexOptions.IgnoreCase | RegexOptions.Compiled)
+        : new Regex(@"(?!)");
+
+    /// <summary>The machine name as a whole word, wherever a log line or a setting names it.</summary>
+    private static readonly Regex MachineNameWord = Environment.MachineName.Length >= 3
+        ? new Regex(@"(?<![\w-])" + Regex.Escape(Environment.MachineName) + @"(?![\w-])", RegexOptions.IgnoreCase | RegexOptions.Compiled)
+        : new Regex(@"(?!)");
+
+    /// <summary>The log redaction (which also hides a UNC host), then the user name as a path segment (a path outside the profile folder can still name it) and the machine name.</summary>
+    internal static string Scrub(string text)
     {
         text = LoggingService.Redact(text);
-
-        var user = Environment.UserName;
-        if (user.Length >= 3)
-        {
-            foreach (var separator in new[] { '\\', '/' })
-                text = text.Replace(separator + user + separator, separator + "%USERNAME%" + separator, StringComparison.OrdinalIgnoreCase);
-        }
-
-        return text;
+        text = UserNameSegment.Replace(text, "%USERNAME%");
+        return MachineNameWord.Replace(text, "%COMPUTERNAME%");
     }
 
     private static void TryDelete(string path)
