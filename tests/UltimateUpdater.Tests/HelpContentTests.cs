@@ -117,6 +117,36 @@ public class HelpContentTests
         Assert.Equal("NoSuchKey", HelpLocalization.Get("NoSuchKey", new System.Globalization.CultureInfo("en")));
     }
 
+    /// <summary>
+    /// A window that binds F1 or Ctrl+F in its code must have a help section that names the key. The windows are read
+    /// from their source, so a new window or key that skips the help list fails here.
+    /// </summary>
+    [Theory]
+    [InlineData(HelpTopic.Cleanup, "Views/Cleanup/CleanupWindow.xaml.cs", true)]
+    [InlineData(HelpTopic.Uninstaller, "Views/Uninstall/UninstallerWindow.xaml.cs", true)]
+    [InlineData(HelpTopic.Autostart, "Views/Startup/StartupWindow.xaml.cs", true)]
+    [InlineData(HelpTopic.Settings, "Views/Settings/SettingsWindow.xaml.cs", false)]
+    [InlineData(HelpTopic.Settings, "Views/Settings/SettingsWindow.Search.cs", true)]
+    public void A_window_that_binds_keys_has_a_help_section_naming_them(HelpTopic topic, string relativePath, bool searchKey)
+    {
+        var source = File.ReadAllText(Path.Combine(SourceDirectory, relativePath.Replace('/', Path.DirectorySeparatorChar)));
+        var keys = HelpContent.Sections.Where(section => section.Topic == topic).SelectMany(section => section.Lines).Select(line => line.Keys).ToList();
+        Assert.NotEmpty(keys);
+
+        if (source.Contains($"BindF1(this, HelpTopic.{topic})"))
+            Assert.Contains("F1", keys);
+
+        if (searchKey)
+        {
+            Assert.True(source.Contains("Key.F") || source.Contains("ApplicationCommands.Find"), $"{relativePath} no longer handles Ctrl+F: drop the case");
+            Assert.Contains("Ctrl+F", keys);
+        }
+        else
+        {
+            Assert.Contains($"BindF1(this, HelpTopic.{topic})", source);
+        }
+    }
+
     private static Dictionary<string, string> ReadValues(string fileName) =>
         XDocument.Load(Path.Combine(ResourcesDirectory, fileName))
             .Descendants("data")

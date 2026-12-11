@@ -11,6 +11,7 @@ public enum HelpTopic
     Cleanup,
     Uninstaller,
     Autostart,
+    Settings,
 }
 
 /// <summary>One block of the help window's shortcut list: a heading and its key lines. Both keys name <c>Strings*.resx</c> entries.</summary>
@@ -73,12 +74,22 @@ public static class HelpContent
         new(HelpTopic.Cleanup, "CleanupTitle", WindowKeys()),
         new(HelpTopic.Uninstaller, "UninstallerTitle", [.. UninstallerShortcuts.All.Select(line => new KeyboardShortcuts.HelpLine(line.Keys, line.DescriptionKey))]),
         new(HelpTopic.Autostart, "StartupTitle", [.. StartupShortcuts.All.Select(line => new KeyboardShortcuts.HelpLine(line.Keys, line.DescriptionKey))]),
+        new(HelpTopic.Settings, "SettingsTitle", [.. SettingsKeys()]),
     ];
 
-    /// <summary>Esc and F1: what every secondary window answers to.</summary>
+    /// <summary>Ctrl+F, Esc and F1 of the cleanup window: the search box, the close key and help.</summary>
     private static KeyboardShortcuts.HelpLine[] WindowKeys() =>
     [
+        new("Ctrl+F", "UninstallerKeySearch"),
         new("Esc", "HelpKeyCloseWindow"),
+        new("F1", "HelpKeyHelp"),
+    ];
+
+    /// <summary>The settings window: Ctrl+F jumps into its search, Esc clears the search before it closes, F1 opens help.</summary>
+    private static KeyboardShortcuts.HelpLine[] SettingsKeys() =>
+    [
+        new("Ctrl+F", "UninstallerKeySearch"),
+        new("Esc", "UninstallerKeyEsc"),
         new("F1", "HelpKeyHelp"),
     ];
 }
