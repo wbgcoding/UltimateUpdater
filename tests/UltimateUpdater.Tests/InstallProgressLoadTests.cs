@@ -18,6 +18,7 @@ public class InstallProgressLoadTests(Xunit.Abstractions.ITestOutputHelper outpu
     private const int RowCount = 6;
     private const int ReportsPerRow = 100;
     private static readonly TimeSpan ReportGap = TimeSpan.FromMilliseconds(10);
+    private static readonly TimeSpan BaselineWindow = TimeSpan.FromMilliseconds(1000);
 
     [Fact]
     public void Progress_reports_cost_few_dispatcher_operations_and_no_filter_or_header_passes()
@@ -43,6 +44,17 @@ public class InstallProgressLoadTests(Xunit.Abstractions.ITestOutputHelper outpu
             var operations = 0;
             DispatcherHookEventHandler posted = (_, _) => Interlocked.Increment(ref operations);
             dispatcher.Hooks.OperationPosted += posted;
+
+            // Earlier tests leave view models with live timers on this shared dispatcher; their posts are not the
+            // install's. An idle stretch first gives the ambient rate, which the install's count is net of.
+            var idleFrame = new DispatcherFrame();
+            _ = Task.Delay(BaselineWindow).ContinueWith(_ => idleFrame.Continue = false, TaskScheduler.Default);
+            var baselineStart = DateTime.UtcNow;
+            var baselineBefore = Volatile.Read(ref operations);
+            Dispatcher.PushFrame(idleFrame);
+            var ambientPerSecond = (Volatile.Read(ref operations) - baselineBefore)
+                / (DateTime.UtcNow - baselineStart).TotalSeconds;
+            Interlocked.Exchange(ref operations, 0);
 
             var filterRunsBefore = viewModel.ApplyFilterRunCountForTest;
             var headerRunsBefore = viewModel.RefreshHeaderRunCountForTest;
@@ -73,11 +85,11 @@ public class InstallProgressLoadTests(Xunit.Abstractions.ITestOutputHelper outpu
             Dispatcher.PushFrame(frame);
             dispatcher.Hooks.OperationPosted -= posted;
 
-            var perSecond = operations / producersTook.TotalSeconds;
+            var perSecond = operations / producersTook.TotalSeconds - ambientPerSecond;
             var filterRuns = viewModel.ApplyFilterRunCountForTest - filterRunsBefore;
             var headerRuns = viewModel.RefreshHeaderRunCountForTest - headerRunsBefore;
             output.WriteLine(
-                $"[probe] dispatcher ops={operations} over {producersTook.TotalSeconds:F2}s = {perSecond:F0}/s, "
+                $"[probe] dispatcher ops={operations} over {producersTook.TotalSeconds:F2}s = {perSecond:F0}/s net of {ambientPerSecond:F0}/s ambient, "
                 + $"ApplyFilter={filterRuns}, RefreshHeader={headerRuns}");
 
             Assert.All(rows, row =>

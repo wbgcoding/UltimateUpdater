@@ -70,172 +70,178 @@ public class CleanupSubsetRescanTests
         return new Rig(viewModel, service, () => Volatile.Read(ref requests));
     }
 
+    /// <summary>Runs a test body on the harness UI thread, pumping while it awaits. The rows' detail lists feed
+    /// collection views owned by the dispatcher the view model was built on: once the shared application
+    /// exists, a body continuing on a pool thread fails every scan that finds entries.</summary>
+    private static void OnUi(Func<Task> body, [System.Runtime.CompilerServices.CallerMemberName] string testName = "") =>
+        WpfHarness.OnUiThread(() => WpfHarness.WaitPumping(body()), testName);
+
     private static CleanupItemViewModel UserItem(CleanupViewModel viewModel) =>
         viewModel.Items.First(i => !i.Target.NeedsElevation && !i.Target.Id.StartsWith("drive", StringComparison.Ordinal));
 
     [Fact]
-    public async Task Rescanning_one_item_measures_only_that_item_and_replaces_its_entries()
+    public void Rescanning_one_item_measures_only_that_item_and_replaces_its_entries() => OnUi(async () =>
     {
-        var rig = CreateRig();
-        await rig.ViewModel.StartScanAsync();
-        var item = UserItem(rig.ViewModel);
-        var other = rig.ViewModel.Items.First(i => i != item && !i.Target.NeedsElevation && i.Entries.Count > 0);
-        var before = other.Bytes;
-        var otherEntry = other.Entries.Single();
+            var rig = CreateRig();
+            await rig.ViewModel.StartScanAsync();
+            var item = UserItem(rig.ViewModel);
+            var other = rig.ViewModel.Items.First(i => i != item && !i.Target.NeedsElevation && i.Entries.Count > 0);
+            var before = other.Bytes;
+            var otherEntry = other.Entries.Single();
 
-        rig.Service.NextRound();
-        while (rig.Service.Scanned.TryDequeue(out _))
-        {
-        }
+            rig.Service.NextRound();
+            while (rig.Service.Scanned.TryDequeue(out _))
+            {
+            }
 
-        await rig.ViewModel.RescanItemCommand.ExecuteAsync(item);
+            await rig.ViewModel.RescanItemCommand.ExecuteAsync(item);
 
-        Assert.Equal([item.Target.Id], rig.Service.Scanned.ToArray());
-        Assert.Equal(StepService.BytesFor(1), item.Bytes);
-        Assert.Equal($"round {StepService.BytesFor(1)}", Assert.Single(item.Entries).DisplayName);
-        Assert.Equal(before, other.Bytes);
-        Assert.Same(otherEntry, Assert.Single(other.Entries));
-        Assert.All(rig.ViewModel.Items, i => Assert.False(i.IsScanning));
-        Assert.False(rig.ViewModel.IsScanning);
-    }
+            Assert.Equal([item.Target.Id], rig.Service.Scanned.ToArray());
+            Assert.Equal(StepService.BytesFor(1), item.Bytes);
+            Assert.Equal($"round {StepService.BytesFor(1)}", Assert.Single(item.Entries).DisplayName);
+            Assert.Equal(before, other.Bytes);
+            Assert.Same(otherEntry, Assert.Single(other.Entries));
+            Assert.All(rig.ViewModel.Items, i => Assert.False(i.IsScanning));
+            Assert.False(rig.ViewModel.IsScanning);
+    });
 
     [Fact]
-    public async Task Rescanning_a_category_measures_exactly_its_items()
+    public void Rescanning_a_category_measures_exactly_its_items() => OnUi(async () =>
     {
-        var rig = CreateRig();
-        await rig.ViewModel.StartScanAsync();
-        var group = rig.ViewModel.Groups.First(g => g.Items.Count > 1 && g.Items.Any(i => !i.Target.NeedsElevation));
-        var outside = rig.ViewModel.Items.Except(group.Items).First(i => i.Entries.Count > 0);
-        var outsideBytes = outside.Bytes;
+            var rig = CreateRig();
+            await rig.ViewModel.StartScanAsync();
+            var group = rig.ViewModel.Groups.First(g => g.Items.Count > 1 && g.Items.Any(i => !i.Target.NeedsElevation));
+            var outside = rig.ViewModel.Items.Except(group.Items).First(i => i.Entries.Count > 0);
+            var outsideBytes = outside.Bytes;
 
-        rig.Service.NextRound();
-        while (rig.Service.Scanned.TryDequeue(out _))
-        {
-        }
+            rig.Service.NextRound();
+            while (rig.Service.Scanned.TryDequeue(out _))
+            {
+            }
 
-        await rig.ViewModel.RescanGroupCommand.ExecuteAsync(group);
+            await rig.ViewModel.RescanGroupCommand.ExecuteAsync(group);
 
-        Assert.Equal(
-            group.Items.Select(i => i.Target.Id).Order().ToArray(),
-            rig.Service.Scanned.Order().ToArray());
-        Assert.All(group.Items, i => Assert.Equal(StepService.BytesFor(1), i.Bytes));
-        Assert.Equal(outsideBytes, outside.Bytes);
-    }
+            Assert.Equal(
+                group.Items.Select(i => i.Target.Id).Order().ToArray(),
+                rig.Service.Scanned.Order().ToArray());
+            Assert.All(group.Items, i => Assert.Equal(StepService.BytesFor(1), i.Bytes));
+            Assert.Equal(outsideBytes, outside.Bytes);
+    });
 
     /// <summary>After a finished run every row goes back to choosing; measuring only one of them again left
     /// the cleaned rows with their old figures, counting freed space as still to free.</summary>
     [Fact]
-    public async Task A_subset_rescan_after_a_finished_run_measures_every_row()
+    public void A_subset_rescan_after_a_finished_run_measures_every_row() => OnUi(async () =>
     {
-        var rig = CreateRig();
-        await rig.ViewModel.StartScanAsync();
-        var item = UserItem(rig.ViewModel);
-        var other = rig.ViewModel.Items.First(i => i != item && !i.Target.NeedsElevation && i.Entries.Count > 0);
-        rig.ViewModel.Phase = CleanupPhase.Finished;
+            var rig = CreateRig();
+            await rig.ViewModel.StartScanAsync();
+            var item = UserItem(rig.ViewModel);
+            var other = rig.ViewModel.Items.First(i => i != item && !i.Target.NeedsElevation && i.Entries.Count > 0);
+            rig.ViewModel.Phase = CleanupPhase.Finished;
 
-        rig.Service.NextRound();
-        while (rig.Service.Scanned.TryDequeue(out _))
-        {
-        }
+            rig.Service.NextRound();
+            while (rig.Service.Scanned.TryDequeue(out _))
+            {
+            }
 
-        await rig.ViewModel.RescanItemCommand.ExecuteAsync(item);
+            await rig.ViewModel.RescanItemCommand.ExecuteAsync(item);
 
-        Assert.Contains(item.Target.Id, rig.Service.Scanned);
-        Assert.Contains(other.Target.Id, rig.Service.Scanned);
-        Assert.Equal(StepService.BytesFor(1), other.Bytes);
-    }
+            Assert.Contains(item.Target.Id, rig.Service.Scanned);
+            Assert.Contains(other.Target.Id, rig.Service.Scanned);
+            Assert.Equal(StepService.BytesFor(1), other.Bytes);
+    });
 
     [Fact]
-    public async Task A_subset_rescan_recomputes_the_totals_and_leaves_ticks_alone()
+    public void A_subset_rescan_recomputes_the_totals_and_leaves_ticks_alone() => OnUi(async () =>
     {
-        var rig = CreateRig();
-        await rig.ViewModel.StartScanAsync();
-        var vm = rig.ViewModel;
-        var item = UserItem(vm);
-        var ticks = vm.Items.ToDictionary(i => i, i => i.IsSelected);
-        item.IsSelected = true;
-        ticks[item] = true;
-        var othersTotal = vm.Items.Where(i => i != item).Sum(i => i.Bytes);
-        var totalBefore = vm.TotalBytes;
+            var rig = CreateRig();
+            await rig.ViewModel.StartScanAsync();
+            var vm = rig.ViewModel;
+            var item = UserItem(vm);
+            var ticks = vm.Items.ToDictionary(i => i, i => i.IsSelected);
+            item.IsSelected = true;
+            ticks[item] = true;
+            var othersTotal = vm.Items.Where(i => i != item).Sum(i => i.Bytes);
+            var totalBefore = vm.TotalBytes;
 
-        rig.Service.NextRound();
-        await vm.RescanItemCommand.ExecuteAsync(item);
+            rig.Service.NextRound();
+            await vm.RescanItemCommand.ExecuteAsync(item);
 
-        Assert.NotEqual(totalBefore, vm.TotalBytes);
-        Assert.Equal(othersTotal + StepService.BytesFor(1), vm.TotalBytes);
-        Assert.Equal(
-            vm.Items.Where(i => i.IsSelected && !vm.WillSkipForMissingAdmin(i)).Sum(i => i.SelectedEntryBytes),
-            vm.SelectedBytes);
-        Assert.True(vm.SelectedBytes >= StepService.BytesFor(1));
-        Assert.All(vm.Items, i => Assert.Equal(ticks[i], i.IsSelected));
-        Assert.Equal(vm.Groups.First(g => g.Items.Contains(item)).TotalBytes,
-            vm.Groups.First(g => g.Items.Contains(item)).Items.Sum(i => i.Bytes));
-    }
+            Assert.NotEqual(totalBefore, vm.TotalBytes);
+            Assert.Equal(othersTotal + StepService.BytesFor(1), vm.TotalBytes);
+            Assert.Equal(
+                vm.Items.Where(i => i.IsSelected && !vm.WillSkipForMissingAdmin(i)).Sum(i => i.SelectedEntryBytes),
+                vm.SelectedBytes);
+            Assert.True(vm.SelectedBytes >= StepService.BytesFor(1));
+            Assert.All(vm.Items, i => Assert.Equal(ticks[i], i.IsSelected));
+            Assert.Equal(vm.Groups.First(g => g.Items.Contains(item)).TotalBytes,
+                vm.Groups.First(g => g.Items.Contains(item)).Items.Sum(i => i.Bytes));
+    });
 
     [Fact]
-    public async Task A_subset_rescan_asks_for_rights_only_when_a_chosen_admin_row_is_ticked()
+    public void A_subset_rescan_asks_for_rights_only_when_a_chosen_admin_row_is_ticked() => OnUi(async () =>
     {
-        var rig = CreateRig();
-        await rig.ViewModel.StartScanAsync();
-        var vm = rig.ViewModel;
-        var admin = vm.Items.First(i => i.Target.NeedsElevation);
+            var rig = CreateRig();
+            await rig.ViewModel.StartScanAsync();
+            var vm = rig.ViewModel;
+            var admin = vm.Items.First(i => i.Target.NeedsElevation);
 
-        // Dialogs are suppressed in tests, so the question is answered "no": that answer marks the admin
-        // rows with their hint, which is how a test tells that the question was asked at all.
-        foreach (var row in vm.Items.Where(i => i.Target.NeedsElevation))
-        {
-            row.IsSelected = false;
-            row.ShowsElevationHint = false;
-        }
+            // Dialogs are suppressed in tests, so the question is answered "no": that answer marks the admin
+            // rows with their hint, which is how a test tells that the question was asked at all.
+            foreach (var row in vm.Items.Where(i => i.Target.NeedsElevation))
+            {
+                row.IsSelected = false;
+                row.ShowsElevationHint = false;
+            }
 
-        await vm.RescanItemCommand.ExecuteAsync(UserItem(vm));
-        Assert.False(admin.ShowsElevationHint);
+            await vm.RescanItemCommand.ExecuteAsync(UserItem(vm));
+            Assert.False(admin.ShowsElevationHint);
 
-        await vm.RescanItemCommand.ExecuteAsync(admin);
-        Assert.False(admin.ShowsElevationHint);
+            await vm.RescanItemCommand.ExecuteAsync(admin);
+            Assert.False(admin.ShowsElevationHint);
 
-        admin.IsSelected = true;
-        await vm.RescanItemCommand.ExecuteAsync(admin);
-        Assert.True(admin.ShowsElevationHint);
-    }
+            admin.IsSelected = true;
+            await vm.RescanItemCommand.ExecuteAsync(admin);
+            Assert.True(admin.ShowsElevationHint);
+    });
 
     [Fact]
-    public async Task A_subset_rescan_is_refused_while_a_scan_or_a_run_is_going()
+    public void A_subset_rescan_is_refused_while_a_scan_or_a_run_is_going() => OnUi(async () =>
     {
-        var rig = CreateRig();
-        var vm = rig.ViewModel;
-        var item = UserItem(vm);
-        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        rig.Service.Gate = release.Task;
+            var rig = CreateRig();
+            var vm = rig.ViewModel;
+            var item = UserItem(vm);
+            var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            rig.Service.Gate = release.Task;
 
-        var scan = vm.StartScanAsync();
-        Assert.True(vm.IsScanning);
-        Assert.False(vm.RescanItemCommand.CanExecute(item));
-        Assert.False(vm.RescanGroupCommand.CanExecute(vm.Groups[0]));
+            var scan = vm.StartScanAsync();
+            Assert.True(vm.IsScanning);
+            Assert.False(vm.RescanItemCommand.CanExecute(item));
+            Assert.False(vm.RescanGroupCommand.CanExecute(vm.Groups[0]));
 
-        var calls = rig.Service.Scanned.Count;
-        await vm.RescanItemCommand.ExecuteAsync(item);
-        await vm.RescanGroupCommand.ExecuteAsync(vm.Groups[0]);
-        Assert.Equal(calls, rig.Service.Scanned.Count);
+            var calls = rig.Service.Scanned.Count;
+            await vm.RescanItemCommand.ExecuteAsync(item);
+            await vm.RescanGroupCommand.ExecuteAsync(vm.Groups[0]);
+            Assert.Equal(calls, rig.Service.Scanned.Count);
 
-        release.SetResult();
-        await scan;
-        Assert.True(vm.RescanItemCommand.CanExecute(item));
+            release.SetResult();
+            await scan;
+            Assert.True(vm.RescanItemCommand.CanExecute(item));
 
-        vm.Phase = CleanupPhase.Cleaning;
-        Assert.False(vm.RescanItemCommand.CanExecute(item));
-        Assert.False(vm.RescanGroupCommand.CanExecute(vm.Groups[0]));
-    }
+            vm.Phase = CleanupPhase.Cleaning;
+            Assert.False(vm.RescanItemCommand.CanExecute(item));
+            Assert.False(vm.RescanGroupCommand.CanExecute(vm.Groups[0]));
+    });
 
     [Fact]
-    public async Task Items_and_groups_carry_the_window_commands()
+    public void Items_and_groups_carry_the_window_commands() => OnUi(async () =>
     {
-        var rig = CreateRig();
-        await rig.ViewModel.StartScanAsync();
+            var rig = CreateRig();
+            await rig.ViewModel.StartScanAsync();
 
-        Assert.All(rig.ViewModel.Items, i => Assert.Same(rig.ViewModel.RescanItemCommand, i.RescanCommand));
-        Assert.All(rig.ViewModel.Groups, g => Assert.Same(rig.ViewModel.RescanGroupCommand, g.RescanCommand));
-    }
+            Assert.All(rig.ViewModel.Items, i => Assert.Same(rig.ViewModel.RescanItemCommand, i.RescanCommand));
+            Assert.All(rig.ViewModel.Groups, g => Assert.Same(rig.ViewModel.RescanGroupCommand, g.RescanCommand));
+    });
 
     [Fact]
     public void Both_context_menus_are_wired_to_the_commands_in_the_window()

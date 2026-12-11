@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
 
@@ -79,14 +80,16 @@ public class CleanupPrescanRenderTests
                 elevated: new ElevatedHost(logging))
             {
                 Clock = () => new DateTime(2026, 3, 4, 14, 5, 0),
+                ReadHibernation = () => new HibernationState(false, 0),
             };
             WpfHarness.WaitForCleanupCatalog(viewModel);
-            viewModel.PrescanAsync().GetAwaiter().GetResult();
+            WpfHarness.WaitPumping(viewModel.PrescanAsync());
 
             var window = new CleanupWindow(viewModel);
             var label = window.FindName("MeasuredAtLabel") as TextBlock;
             Assert.NotNull(label);
 
+            var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(window, "cleanup-prescan-stamp-en", 760, 620);
 
             Assert.Equal(Visibility.Visible, label!.Visibility);
@@ -96,7 +99,15 @@ public class CleanupPrescanRenderTests
                 new DateTime(2026, 3, 4, 14, 5, 0).ToString("t", System.Globalization.CultureInfo.CurrentUICulture),
                 label.Text);
 
-            viewModel.RescanCommand.ExecuteAsync(null).GetAwaiter().GetResult();
+            // The render detached the content from its window. Pumping the rescan with the content still
+            // detached would realize the group header templates there, whose window-relative bindings then
+            // find no window and report binding errors into whichever test walks the windows next. Hand the
+            // content back first; an unshown window lays nothing out.
+            var host = (Border)System.Windows.Media.VisualTreeHelper.GetParent(content);
+            host.Child = null;
+            window.Content = content;
+
+            WpfHarness.WaitPumping(viewModel.RescanCommand.ExecuteAsync(null));
 
             Assert.Equal(Visibility.Collapsed, label.Visibility);
         });

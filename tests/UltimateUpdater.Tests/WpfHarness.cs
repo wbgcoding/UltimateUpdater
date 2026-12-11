@@ -502,19 +502,29 @@ internal static class WpfHarness
     /// </summary>
     public static void WaitForCleanupCatalog(CleanupViewModel viewModel)
     {
-        var task = viewModel.CatalogReadyTask;
-        if (task.IsCompleted)
-            return;
+        WaitPumping(viewModel.CatalogReadyTask);
+    }
 
-        var frame = new DispatcherFrame();
-        _ = task.ContinueWith(
-            _ => frame.Continue = false,
-            CancellationToken.None,
-            TaskContinuationOptions.None,
-            TaskScheduler.Default);
-        Dispatcher.PushFrame(frame);
+    /// <summary>
+    /// Waits for a task from inside <see cref="OnUiThread"/> while the dispatcher keeps pumping. A plain
+    /// <c>GetAwaiter().GetResult()</c> there deadlocks as soon as the task awaits something truly asynchronous
+    /// and resumes on the captured dispatcher context, and a blocked harness thread then fails every later
+    /// UI test with the 60 s timeout.
+    /// </summary>
+    public static void WaitPumping(Task task)
+    {
+        if (!task.IsCompleted)
+        {
+            var frame = new DispatcherFrame();
+            _ = task.ContinueWith(
+                _ => frame.Continue = false,
+                CancellationToken.None,
+                TaskContinuationOptions.None,
+                TaskScheduler.Default);
+            Dispatcher.PushFrame(frame);
+        }
 
-        // Rethrow anything the background build itself threw, same as an ordinary await would.
+        // Rethrow anything the task itself threw, same as an ordinary await would.
         task.GetAwaiter().GetResult();
     }
 
