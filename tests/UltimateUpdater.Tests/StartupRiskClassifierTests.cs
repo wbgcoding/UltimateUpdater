@@ -206,6 +206,15 @@ public class CriticalServicesTests
     [InlineData("SgrmBroker")]
     [InlineData("MDCoreSvc")]
     [InlineData("windefend")]
+    [InlineData("NgcSvc")]
+    [InlineData("NgcCtnrSvc")]
+    [InlineData("WbioSrvc")]
+    [InlineData("AppIDSvc")]
+    [InlineData("netlogon")]
+    [InlineData("VSS")]
+    [InlineData("swprv")]
+    [InlineData("TextInputManagementService")]
+    [InlineData("PolicyAgent")]
     public void The_security_services_are_protected_whatever_the_spelling(string name)
     {
         Assert.Contains(name, CriticalServices.Names);
