@@ -70,7 +70,8 @@
                     <Expander Header="{Binding Loc[UninstallProgressDetails]}" Padding="0" Margin="0,4,0,0"
                               Visibility="{Binding HasResultDetail, Converter={StaticResource BoolToVisibility}}">
                         <TextBox Text="{Binding ResultDetail, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="110"
-                                 VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11" Margin="0,4,0,0"/>
+                                 VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11" Margin="0,4,0,0"
+                                 AutomationProperties.Name="{Binding Loc[UninstallProgressResultDetailName]}"/>
                     </Expander>
                 </StackPanel>
 

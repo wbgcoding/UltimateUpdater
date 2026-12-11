@@ -5186,4 +5186,16 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>Opschonen klaar: {0} vrijgemaakt</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Minimaliseren</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Maximaliseren of herstellen</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Details van het resultaat</value>
+  </data>
 </root>

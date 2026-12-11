@@ -5186,4 +5186,16 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>Czyszczenie zakończone: zwolniono {0}</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Minimalizuj</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Maksymalizuj lub przywróć</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Szczegóły wyniku</value>
+  </data>
 </root>

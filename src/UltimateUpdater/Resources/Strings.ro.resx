@@ -5186,4 +5186,16 @@ Continuați cu drepturi de administrator?</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>Curățare terminată: {0} eliberați</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Minimizare</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Maximizare sau restabilire</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Detaliile rezultatului</value>
+  </data>
 </root>

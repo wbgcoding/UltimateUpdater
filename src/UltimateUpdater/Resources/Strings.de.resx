@@ -5186,4 +5186,16 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>Bereinigung fertig: {0} frei</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Minimieren</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Maximieren oder wiederherstellen</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Details zum Ergebnis</value>
+  </data>
 </root>

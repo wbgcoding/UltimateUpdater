@@ -5186,4 +5186,16 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>クリーンアップが完了しました: {0} 解放</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>最大化または元に戻す</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>結果の詳細</value>
+  </data>
 </root>

@@ -5186,4 +5186,16 @@ Continuer avec les droits administrateur ?</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>Nettoyage terminé : {0} libérés</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Réduire</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Agrandir ou restaurer</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Détails du résultat</value>
+  </data>
 </root>

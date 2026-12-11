@@ -423,7 +423,7 @@
                 </Border>
             </DataTemplate>
 
-            <!-- The window buttons' hover state is added in code (App.AddTitleBarHover): WPF-UI keys no base style for TitleBarButton, so XAML cannot derive from it without the self-reference trap above. -->
+            <!-- The window buttons' hover state is added in code (App.StyleTitleBarButtons): WPF-UI keys no base style for TitleBarButton, so XAML cannot derive from it without the self-reference trap above. -->
 
             <!-- App-wide scrollbar: a solid, opaque 14 px gutter so content ends to its left and never draws under icons in the last column. Rounded thumb, no up/down buttons. Implicit by type so every ScrollViewer picks it up. -->
             <!-- The thumb's minimum length is not a Thumb MinHeight/MinWidth (the Track ignores those): it takes half of VerticalScrollBarButtonHeight / HorizontalScrollBarButtonWidth, so the Track in the template overrides those keys with 96 for a 48 point floor. -->

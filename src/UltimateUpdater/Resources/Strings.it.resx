@@ -5186,4 +5186,16 @@ Continuare con privilegi di amministratore?</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>Pulizia completata: {0} liberati</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Riduci a icona</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Ingrandisci o ripristina</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Dettagli del risultato</value>
+  </data>
 </root>

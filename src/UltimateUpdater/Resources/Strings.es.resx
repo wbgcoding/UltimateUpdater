@@ -5186,4 +5186,16 @@ Esto no se puede deshacer.</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>Limpieza terminada: {0} liberados</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Minimizar</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Maximizar o restaurar</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Detalles del resultado</value>
+  </data>
 </root>

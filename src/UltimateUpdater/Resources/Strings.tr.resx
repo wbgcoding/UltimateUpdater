@@ -5186,4 +5186,16 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>Temizlik bitti: {0} boşaltıldı</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Simge durumuna küçült</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Ekranı kapla veya geri yükle</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Sonucun ayrıntıları</value>
+  </data>
 </root>

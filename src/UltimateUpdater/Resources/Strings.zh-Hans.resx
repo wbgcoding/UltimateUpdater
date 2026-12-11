@@ -5186,4 +5186,16 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
     <value>清理完成:已释放 {0}</value>
   </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>最大化或还原</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>结果详情</value>
+  </data>
 </root>
