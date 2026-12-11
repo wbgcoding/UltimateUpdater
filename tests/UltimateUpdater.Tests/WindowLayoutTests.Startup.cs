@@ -103,6 +103,41 @@ public partial class WindowLayoutTests
         // The column header cells and the row cells use the same widths, so a label sits over its values.
         var header = FindByName<Grid>(content, "TableHeader")!;
         Assert.True(header.ColumnDefinitions.Sum(definition => definition.ActualWidth) <= header.ActualWidth + 0.5, "the header columns are wider than the header");
+
+        AssertRowCellsDoNotOverlap(content);
+    }
+
+    /// <summary>
+    /// In every realised row no text cell reaches into the next one: a long name is trimmed inside its column
+    /// (an Auto-sized name used to run under the publisher and status cells).
+    /// </summary>
+    private static void AssertRowCellsDoNotOverlap(FrameworkElement content)
+    {
+        var rows = FindAllByName<Grid>(content, "RowContent");
+        Assert.NotEmpty(rows);
+
+        foreach (var row in rows)
+        {
+            var cells = FindAllDescendants<TextBlock>(row)
+                .Where(text => text.Text.Length > 0 && text.ActualWidth > 0)
+                .Select(text =>
+                {
+                    var origin = text.TransformToAncestor(content).Transform(new Point(0, 0));
+                    return (Text: text.Text, Rect: new Rect(origin.X, origin.Y, text.ActualWidth, text.ActualHeight));
+                })
+                .ToList();
+
+            Assert.True(cells.Count >= 3, "a row shows its name, publisher and status");
+            for (var i = 0; i < cells.Count; i++)
+            {
+                for (var j = i + 1; j < cells.Count; j++)
+                {
+                    var overlapX = Math.Min(cells[i].Rect.Right, cells[j].Rect.Right) - Math.Max(cells[i].Rect.Left, cells[j].Rect.Left);
+                    var overlapY = Math.Min(cells[i].Rect.Bottom, cells[j].Rect.Bottom) - Math.Max(cells[i].Rect.Top, cells[j].Rect.Top);
+                    Assert.False(overlapX > 0.5 && overlapY > 0.5, $"row cells overlap: '{cells[i].Text}' and '{cells[j].Text}'");
+                }
+            }
+        }
     }
 
     [Theory]

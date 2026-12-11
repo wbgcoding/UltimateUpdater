@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         Title="{Binding Loc[IgnoreListTitle]}"
-        Width="480" MinHeight="240" MinWidth="380"
+        Width="480" MinHeight="240" MinWidth="440"
         SizeToContent="Height" MaxHeight="560"
         WindowStartupLocation="CenterOwner"
         ExtendsContentIntoTitleBar="True"

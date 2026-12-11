@@ -115,13 +115,30 @@
                                   Visibility="{Binding PlacementTarget.DataContext.HasCopyableError, RelativeSource={RelativeSource AncestorType=ContextMenu}, Converter={StaticResource BoolToVisibility}}"/>
                     </ContextMenu>
                 </Border.ContextMenu>
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{Binding DisplayName}"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                               FontSize="12" VerticalAlignment="Center"/>
+                <!-- A DockPanel, not a horizontal StackPanel: the stack measures its children without a limit, so a
+                     pill in a narrow row was cut mid-letter. The extras are docked right in reverse order and the
+                     name fills what is left and ends in an ellipsis; the pill's tip carries the full text. -->
+                <DockPanel LastChildFill="True">
+                    <!-- Cancels only this one source; a ui:Button marks its own click Handled, so it
+                         never also fires the pill's own MouseBinding underneath. -->
+                    <ui:Button DockPanel.Dock="Right" Margin="5,0,0,0" Padding="2" Appearance="Transparent"
+                               Command="{Binding DataContext.CancelSourceScanCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                               CommandParameter="{Binding SourceId}"
+                               ToolTip="{Binding DataContext.Loc[CancelSourceScanTooltip], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                               AutomationProperties.Name="{Binding DataContext.Loc[CancelSourceScanTooltip], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                               Visibility="{Binding IsCancellable, Converter={StaticResource BoolToVisibility}}">
+                        <ui:SymbolIcon Symbol="Dismiss16" FontSize="12"/>
+                    </ui:Button>
+                    <Border DockPanel.Dock="Right" Margin="6,0,0,0" Padding="5,0" CornerRadius="7" MinWidth="18"
+                            Background="{DynamicResource AccentFillColorDefaultBrush}"
+                            Visibility="{Binding HasOpenUpdates, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding OpenCount}" FontSize="11" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
+                    </Border>
                     <!-- Wait/running/cancelled/error word; Done says enough with the badge, so this stays
                          empty for it. The error word is red, like every other failure mark. -->
-                    <TextBlock Text="{Binding StateText}"
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding StateText}"
                                FontSize="11" Margin="5,0,0,0" VerticalAlignment="Center"
                                Visibility="{Binding HasStateText, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock.Style>
@@ -135,24 +152,10 @@
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>
-                    <Border Margin="6,0,0,0" Padding="5,0" CornerRadius="7" MinWidth="18"
-                            Background="{DynamicResource AccentFillColorDefaultBrush}"
-                            Visibility="{Binding HasOpenUpdates, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{Binding OpenCount}" FontSize="11" FontWeight="SemiBold"
-                                   HorizontalAlignment="Center"
-                                   Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"/>
-                    </Border>
-                    <!-- Cancels only this one source; a ui:Button marks its own click Handled, so it
-                         never also fires the pill's own MouseBinding underneath. -->
-                    <ui:Button Margin="5,0,0,0" Padding="2" Appearance="Transparent"
-                               Command="{Binding DataContext.CancelSourceScanCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                               CommandParameter="{Binding SourceId}"
-                               ToolTip="{Binding DataContext.Loc[CancelSourceScanTooltip], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                               AutomationProperties.Name="{Binding DataContext.Loc[CancelSourceScanTooltip], RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                               Visibility="{Binding IsCancellable, Converter={StaticResource BoolToVisibility}}">
-                        <ui:SymbolIcon Symbol="Dismiss16" FontSize="12"/>
-                    </ui:Button>
-                </StackPanel>
+                    <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               FontSize="12" VerticalAlignment="Center"/>
+                </DockPanel>
             </Border>
         </DataTemplate>
     </ui:FluentWindow.Resources>
@@ -303,7 +306,7 @@
                                         <MouseBinding MouseAction="LeftClick"
                                                       Command="{Binding DataContext.TogglePillsCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"/>
                                     </Border.InputBindings>
-                                    <TextBlock Text="{Binding Text}"
+                                    <TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                FontSize="12" VerticalAlignment="Center"/>
                                 </Border>
