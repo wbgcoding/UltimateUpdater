@@ -143,8 +143,9 @@ public sealed class CliConsole : ICliOutput, IDisposable
         return builder.ToString();
     }
 
+    /// <summary>Control characters and the invisible direction marks: LRM, RLM, ALM (U+200E, U+200F, U+061C), the embeddings and overrides (U+202A to U+202E) and the isolates (U+2066 to U+2069).</summary>
     private static bool NeedsCleaning(char c) =>
-        char.IsControl(c) || (c >= '‪' && c <= '‮') || (c >= '⁦' && c <= '⁩');
+        char.IsControl(c) || c is '\u200E' or '\u200F' or '\u061C' || (c >= '\u202A' && c <= '\u202E') || (c >= '\u2066' && c <= '\u2069');
 
     private abstract class Sink : IDisposable
     {
