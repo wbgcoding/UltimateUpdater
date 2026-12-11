@@ -109,7 +109,9 @@ internal static partial class AutomationTaskXml
         builder.Append("  </Principals>\n");
         builder.Append("  <Settings>\n");
         builder.Append("    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\n");
-        builder.Append("    <DisallowStartIfOnBatteries>").Append(request.OnlyOnAc ? "true" : "false").Append("</DisallowStartIfOnBatteries>\n");
+        // Never refused by Task Scheduler: a slot that fires on battery would be skipped for good (StartWhenAvailable does
+        // not catch it up on AC). The run itself waits for AC when the setting asks for it.
+        builder.Append("    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\n");
         builder.Append("    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\n");
         builder.Append("    <AllowHardTerminate>true</AllowHardTerminate>\n");
         builder.Append("    <StartWhenAvailable>true</StartWhenAvailable>\n");

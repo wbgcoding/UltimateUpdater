@@ -73,13 +73,13 @@ public class AutomationTaskXmlTests
     }
 
     [Theory]
-    [InlineData(true, "true")]
-    [InlineData(false, "false")]
-    public void Starting_on_battery_follows_only_on_ac(bool onlyOnAc, string expected)
+    [InlineData(true)]
+    [InlineData(false)]
+    public void The_task_always_starts_on_battery_and_the_run_itself_waits_for_ac(bool onlyOnAc)
     {
         var settings = Parse(Request(new AutomationSchedule { Kind = ScheduleKind.Daily }, onlyOnAc: onlyOnAc)).Element(Ns + "Settings")!;
 
-        Assert.Equal(expected, settings.Element(Ns + "DisallowStartIfOnBatteries")!.Value);
+        Assert.Equal("false", settings.Element(Ns + "DisallowStartIfOnBatteries")!.Value);
         Assert.Equal("false", settings.Element(Ns + "StopIfGoingOnBatteries")!.Value);
     }
 
