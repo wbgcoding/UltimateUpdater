@@ -44,6 +44,11 @@ internal static class CleanupRestoreRules
         if (string.IsNullOrWhiteSpace(keyPath))
             return "the key path is empty";
 
+        // The hive prefix is matched exactly as the registry store dispatches on it (ordinal, upper case), so the
+        // path that is approved is the path that is opened; only the part below it is compared case-insensitively.
+        if (!keyPath.StartsWith(@"HKLM\", StringComparison.Ordinal) && !keyPath.StartsWith(@"HKCU\", StringComparison.Ordinal))
+            return "the key is not below an uninstall list";
+
         string? matched = null;
         foreach (var root in WindowsRegistryRoots.Uninstall)
         {
@@ -91,7 +96,42 @@ internal static class CleanupRestoreRules
         if (value.Data.Length > MaxValueBytes)
             return "a value is too large";
 
-        return null;
+        return ShapeRefusal(value.Type, value.Data);
+    }
+
+    /// <summary>
+    /// The bytes must have the shape of their type: a DWORD is four and a QWORD eight bytes, a string is whole
+    /// UTF-16 characters ending in its terminator, a multi-string ends in the double terminator. Binary is free.
+    /// </summary>
+    internal static string? ShapeRefusal(uint type, byte[] data)
+    {
+        switch (type)
+        {
+            case 4 when data.Length != 4:
+                return "a DWORD value does not have four bytes";
+            case 11 when data.Length != 8:
+                return "a QWORD value does not have eight bytes";
+            case 1 or 2 when data.Length < 2 || data.Length % 2 != 0 || !EndsWithZeros(data, 2):
+                return "a text value is not a terminated string";
+            case 7 when data.Length < 2 || data.Length % 2 != 0 || !EndsWithZeros(data, data.Length == 2 ? 2 : 4):
+                return "a multi-string value is not terminated";
+            default:
+                return null;
+        }
+    }
+
+    private static bool EndsWithZeros(byte[] data, int count)
+    {
+        if (data.Length < count)
+            return false;
+
+        for (var i = data.Length - count; i < data.Length; i++)
+        {
+            if (data[i] != 0)
+                return false;
+        }
+
+        return true;
     }
 
     /// <summary>The parent key's path (the key without its last segment).</summary>
