@@ -10,6 +10,9 @@ namespace UltimateUpdater.Services.Cleanup;
 /// <see cref="VerifiedDelete"/> reports as freed) and how long its content is (<see cref="Logical"/>).</summary>
 internal readonly record struct ListedSize(long Allocated, long Logical);
 
+/// <summary>One file of a folder listing: its name, sizes and last write time (UTC).</summary>
+internal readonly record struct ListedEntry(string Name, long Allocated, long Logical, DateTime LastWriteUtc);
+
 /// <summary>
 /// The files of one folder with their allocated size, read from the folder's own listing: the folder is opened
 /// once and <c>FileFullDirectoryInfo</c> hands back <c>AllocationSize</c> and <c>EndOfFile</c> for every entry,
@@ -29,9 +32,11 @@ internal static class AllocatedSizeListing
     private const int FileFullDirectoryRestartInfoClass = 15;
     private const uint DirectoryAttribute = 0x10;
 
-    // FILE_FULL_DIR_INFO: NextEntryOffset(4) FileIndex(4) four FILETIMEs(32) EndOfFile(8) AllocationSize(8)
+    // FILE_FULL_DIR_INFO: NextEntryOffset(4) FileIndex(4) four FILETIMEs(32: creation, access, write, change) EndOfFile(8) AllocationSize(8)
     // FileAttributes(4) FileNameLength(4) EaSize(4) FileName.
+    private const int LastWriteOffset = 24;
     private const int EndOfFileOffset = 40;
+    private const int NoMoreFiles = 18;
     private const int AllocationSizeOffset = 48;
     private const int AttributesOffset = 56;
     private const int NameLengthOffset = 60;
@@ -41,7 +46,13 @@ internal static class AllocatedSizeListing
 
     /// <summary>The files directly inside <paramref name="directory"/> (no folder, no link target), hidden and
     /// system ones included.</summary>
-    internal static IEnumerable<ListedSize> Files(string directory)
+    internal static IEnumerable<ListedSize> Files(string directory) =>
+        Entries(directory, onError: null).Select(entry => new ListedSize(entry.Allocated, entry.Logical));
+
+    /// <summary>The same listing with each file's name and last write time. <paramref name="onError"/> runs when
+    /// the folder cannot be opened or the listing breaks part-way, for a caller that counts unreadable folders;
+    /// what was listed before the break is kept.</summary>
+    internal static IEnumerable<ListedEntry> Entries(string directory, Action? onError)
     {
         SafeFileHandle? handle = null;
 
@@ -60,38 +71,43 @@ internal static class AllocatedSizeListing
         if (handle is null || handle.IsInvalid)
         {
             handle?.Dispose();
+            onError?.Invoke();
             yield break;
         }
 
         using (handle)
         {
             var buffer = new byte[BufferBytes];
-            var batch = new List<(string Name, long Allocated, long Logical)>();
+            var batch = new List<(string Name, long Allocated, long Logical, long WriteTime)>();
             var restart = true;
             var prefix = directory.TrimEnd('\\') + "\\";
 
             while (true)
             {
                 batch.Clear();
-                var more = ReadBatch(handle, buffer, restart, batch, out var unsupported);
+                var more = ReadBatch(handle, buffer, restart, batch, out var unsupported, out var broke);
                 restart = false;
 
                 if (unsupported)
                 {
                     // A file system that cannot give the listing with sizes: the plain lengths are the best it offers.
-                    foreach (var length in SafeEnumerate.FileLengths(directory))
-                        yield return new ListedSize(length, length);
+                    foreach (var entry in PlainEntries(directory, onError))
+                        yield return entry;
 
                     yield break;
                 }
 
-                foreach (var (name, allocated, logical) in batch)
+                foreach (var (name, allocated, logical, writeTime) in batch)
                 {
                     // A file that holds no space (a small one kept in the folder record, a cloud placeholder)
                     // frees nothing and needs no link check.
-                    yield return new ListedSize(
-                        allocated > 0 && VerifiedDelete.IsHardLinked(prefix + name) ? 0 : allocated, logical);
+                    yield return new ListedEntry(
+                        name, allocated > 0 && VerifiedDelete.IsHardLinked(prefix + name) ? 0 : allocated, logical,
+                        FromFileTime(writeTime));
                 }
+
+                if (broke)
+                    onError?.Invoke();
 
                 if (!more)
                     yield break;
@@ -99,12 +115,52 @@ internal static class AllocatedSizeListing
         }
     }
 
+    private static DateTime FromFileTime(long fileTime)
+    {
+        // A zero or out of range stamp (never written) reads as the oldest date, never throws.
+        return fileTime is > 0 and < 2650467743999999999L
+            ? DateTime.FromFileTimeUtc(fileTime)
+            : DateTime.FromFileTimeUtc(0);
+    }
+
+    private static IEnumerable<ListedEntry> PlainEntries(string directory, Action? onError)
+    {
+        List<FileInfo> files;
+        try
+        {
+            files = new DirectoryInfo(directory).EnumerateFiles().ToList();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            onError?.Invoke();
+            yield break;
+        }
+
+        foreach (var file in files)
+        {
+            long length;
+            DateTime written;
+            try
+            {
+                length = file.Length;
+                written = file.LastWriteTimeUtc;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                continue;
+            }
+
+            yield return new ListedEntry(file.Name, length, length, written);
+        }
+    }
+
     /// <summary>Reads the next block of entries; false when the listing is over (or broke).</summary>
     private static bool ReadBatch(
-        SafeFileHandle handle, byte[] buffer, bool restart, List<(string Name, long Allocated, long Logical)> into,
-        out bool unsupported)
+        SafeFileHandle handle, byte[] buffer, bool restart, List<(string Name, long Allocated, long Logical, long WriteTime)> into,
+        out bool unsupported, out bool broke)
     {
         unsupported = false;
+        broke = false;
         var ok = GetFileInformationByHandleEx(
             handle, restart ? FileFullDirectoryRestartInfoClass : FileFullDirectoryInfoClass, buffer, (uint)buffer.Length);
         if (!ok)
@@ -112,6 +168,8 @@ internal static class AllocatedSizeListing
             var error = Marshal.GetLastWin32Error();
             // Not "no more files": the volume cannot answer this class (a share, a filter driver) on the first call.
             unsupported = restart && error is 1 or 50 or 87;
+            // ERROR_NO_MORE_FILES (18) is the normal end; anything else means the listing broke.
+            broke = !unsupported && error != NoMoreFiles;
             return false;
         }
 
@@ -127,7 +185,8 @@ internal static class AllocatedSizeListing
                 into.Add((
                     Encoding.Unicode.GetString(span.Slice(NameOffset, nameLength)),
                     BinaryPrimitives.ReadInt64LittleEndian(span[AllocationSizeOffset..]),
-                    BinaryPrimitives.ReadInt64LittleEndian(span[EndOfFileOffset..])));
+                    BinaryPrimitives.ReadInt64LittleEndian(span[EndOfFileOffset..]),
+                    BinaryPrimitives.ReadInt64LittleEndian(span[LastWriteOffset..])));
             }
 
             if (next == 0)

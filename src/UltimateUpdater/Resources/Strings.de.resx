@@ -2085,7 +2085,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Ordner von Programmen, die nicht mehr installiert sind, in AppData, ProgramData und Programme. Aufgelistet werden nur Ordner, auf die nichts auf diesem PC verweist und die seit sechs Monaten unberührt sind, jeweils mit Größe und letzter Nutzung. Nichts ist vorausgewählt.</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>Die angehakten Ordner landen im Papierkorb und lassen sich wiederherstellen. Einstellungen und gespeicherte Daten dieses Programms liegen dann nicht mehr dort, wo es sie erwartet.</value>
+    <value>Die angehakten Ordner kommen für 14 Tage in eine Quarantäne und lassen sich wiederherstellen. Einstellungen und gespeicherte Daten dieses Programms liegen dann nicht mehr dort, wo es sie erwartet.</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Ältere Python-Versionen</value>
@@ -4915,5 +4915,74 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="CleanupRestoreMachineCount" xml:space="preserve">
     <value>{0} davon sind Computereinträge. Ihr Deinstallationsbefehl kann später mit Admin-Rechten laufen.</value>
+  </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>Was ist noch groß?</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>Zeigt die größten Dateien und Ordner eines Laufwerks, damit du sie selbst prüfen kannst.</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>Was ist noch groß?</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>Durchsuchen</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>Ort</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>Zuletzt geändert</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>Pfad kopieren</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>In den Papierkorb verschieben</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>Endgültig löschen</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>„{0}“ ({1}) in den Papierkorb verschieben?</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>„{0}“ ({1}) endgültig löschen? Das lässt sich nicht wiederherstellen.</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>Teil von Windows, eines Programms oder deiner Kontoeinstellungen. Ansehen ja, hier löschen nein.</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>Ohne Admin-Rechte erlaubt Windows das nicht.</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>{0} Ordner ließen sich nicht lesen und sind nicht mitgezählt.</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>Durchsuche {0}…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>Das ließ sich nicht entfernen. Es ist vielleicht in Benutzung oder braucht Admin-Rechte.</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>Für 14 Tage in Quarantäne verschoben</value>
   </data>
 </root>

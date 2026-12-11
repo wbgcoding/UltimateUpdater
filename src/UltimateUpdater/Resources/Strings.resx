@@ -2085,7 +2085,7 @@ Continue with admin rights?</value>
     <value>Folders of programs that are no longer installed, found in AppData, ProgramData and Program Files. Only folders that nothing on this PC refers to and that have not been touched for six months are listed, each with its size and last use. Nothing is ticked for you.</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>The folders you tick move to the Recycle Bin, so you can restore them. The settings and saved data of that program are no longer where it expects them.</value>
+    <value>The folders you tick go into a quarantine for 14 days, so you can restore them. The settings and saved data of that program are no longer where it expects them.</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Older Python versions</value>
@@ -4915,5 +4915,74 @@ Continue with admin rights?</value>
   </data>
   <data name="CleanupRestoreMachineCount" xml:space="preserve">
     <value>{0} of these are machine entries. Their uninstall command may later run with admin rights.</value>
+  </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>What else is big?</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>Lists the largest files and folders of a drive so you can check them yourself.</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>What else is big?</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>Last changed</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>Copy path</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>Move to recycle bin</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>Delete permanently</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>Move "{0}" ({1}) to the recycle bin?</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>Delete "{0}" ({1}) permanently? It cannot be restored.</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>Part of Windows, a program or your account settings. You can look, but not delete it here.</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>Windows does not allow this without admin rights.</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>{0} folders could not be read and are not counted.</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>Scanning {0}…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>Could not remove it. It may be in use or need admin rights.</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>Moved to quarantine for 14 days</value>
   </data>
 </root>

@@ -1,0 +1,184 @@
+using System.IO;
+using UltimateUpdater.Models;
+using UltimateUpdater.Services.App;
+using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Uninstall;
+
+namespace UltimateUpdater.Tests;
+
+/// <summary>The leftover programs row moves its picks into the shared quarantine (never the recycle bin), after
+/// a fresh discovery pass in the lane that runs the move.</summary>
+[Trait("Layer", "Integration")]
+public sealed class CleanupLeftoverQuarantineTests
+{
+    private static LeftoverCandidate Candidate(string path, long size = 4096) =>
+        new(path, Path.GetFileName(path), size, DateTimeOffset.UtcNow.AddDays(-400));
+
+    private static CleanupOutcome MoveUser(
+        LeftoverTree tree, IReadOnlyCollection<string> picks, IReadOnlyList<LeftoverCandidate> offered, string quarantineRoot,
+        out int prunes)
+    {
+        var pruned = 0;
+        var outcome = CleanupLeftoverQuarantine.Move(
+            picks, LeftoverLane.User, new LoggingService(), CancellationToken.None,
+            () => offered, tree.Roots,
+            () => QuarantineSession.OpenUser(CleanupLeftoverQuarantine.ProgramName, new LoggingService(), quarantineRoot),
+            () => pruned++);
+        prunes = pruned;
+        return outcome;
+    }
+
+    [Fact]
+    public async Task A_picked_user_folder_goes_into_a_quarantine_folder_and_can_be_restored()
+    {
+        using var tree = new LeftoverTree();
+        var folder = tree.Folder("AppData", "Roaming", "OldTool");
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+
+        var outcome = MoveUser(tree, [folder], [Candidate(folder)], root, out var prunes);
+
+        Assert.Equal(new CleanupOutcome(4096, 1, 0), outcome);
+        Assert.Equal(1, prunes);
+        Assert.False(Directory.Exists(folder));
+        var quarantine = Assert.Single(Directory.GetDirectories(root));
+        var manifest = QuarantineStore.ReadManifest(quarantine);
+        Assert.NotNull(manifest);
+        Assert.Equal(LeftoverLane.User, manifest!.Lane);
+        Assert.Equal(CleanupLeftoverQuarantine.ProgramName, manifest.Program);
+        Assert.Equal(folder, Assert.Single(manifest.Items).OriginalPath);
+
+        var restored = await new QuarantineRestorer(new LoggingService(), tree.Roots)
+            .RestoreAsync(quarantine, LeftoverLane.User, CancellationToken.None);
+        Assert.Equal(new QuarantineRestoreResult(1, 0, 0), restored);
+        Assert.True(File.Exists(Path.Combine(folder, "data.txt")));
+    }
+
+    [Fact]
+    public void A_pick_that_discovery_no_longer_offers_stays_in_place_and_counts_as_skipped()
+    {
+        using var tree = new LeftoverTree();
+        var stale = tree.Folder("AppData", "Roaming", "NowInUse");
+        var offered = tree.Folder("AppData", "Roaming", "OldTool");
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+
+        var outcome = MoveUser(tree, [stale, offered], [Candidate(offered)], root, out _);
+
+        Assert.Equal(new CleanupOutcome(4096, 1, 1), outcome);
+        Assert.True(File.Exists(Path.Combine(stale, "data.txt")));
+        Assert.False(Directory.Exists(offered));
+    }
+
+    [Fact]
+    public void A_candidate_of_the_other_lane_is_not_moved_by_a_user_pass()
+    {
+        using var tree = new LeftoverTree();
+        var machine = Path.Combine(tree.ProgramFiles, "OldSuite");
+        Directory.CreateDirectory(machine);
+        File.WriteAllText(Path.Combine(machine, "data.txt"), "x");
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+
+        var outcome = MoveUser(tree, [machine], [Candidate(machine)], root, out _);
+
+        Assert.Equal(new CleanupOutcome(0, 0, 1), outcome);
+        Assert.True(File.Exists(Path.Combine(machine, "data.txt")));
+        Assert.False(Directory.Exists(root));
+    }
+
+    [Fact]
+    public void No_pick_opens_no_quarantine_folder()
+    {
+        using var tree = new LeftoverTree();
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+
+        var outcome = MoveUser(tree, [], [], root, out _);
+
+        Assert.Equal(new CleanupOutcome(0, 0, 0), outcome);
+        Assert.False(Directory.Exists(root));
+    }
+
+    [Fact]
+    public void A_quarantine_that_cannot_be_made_leaves_every_pick_where_it_is()
+    {
+        using var tree = new LeftoverTree();
+        var folder = tree.Folder("AppData", "Roaming", "OldTool");
+
+        var outcome = CleanupLeftoverQuarantine.Move(
+            [folder], LeftoverLane.User, new LoggingService(), CancellationToken.None,
+            () => [Candidate(folder)], tree.Roots, () => null, () => { });
+
+        Assert.Equal(new CleanupOutcome(0, 0, 1), outcome);
+        Assert.True(File.Exists(Path.Combine(folder, "data.txt")));
+    }
+
+    [Fact]
+    public void The_worker_result_carries_the_outcome_of_the_row_and_caps_the_paths()
+    {
+        var seen = new List<string>();
+        var command = new CleanupCommand
+        {
+            Command = CleanupWorker.LeftoverQuarantineCommand,
+            CallerSid = "S-1-5-21-1-2-3-1001",
+            SelectedLeftoverPaths = [.. Enumerable.Range(0, CleanupWorker.MaxSelectedLeftovers + 20).Select(i => $@"C:\x\{i}")],
+        };
+
+        var message = CleanupWorker.LeftoverQuarantineResult(command, "s-1-5-21-1-2-3-1001", paths =>
+        {
+            seen.AddRange(paths);
+            return new CleanupOutcome(900, 3, 2);
+        });
+
+        Assert.Equal("result", message.Type);
+        Assert.Equal("leftover-programs", message.Id);
+        Assert.Equal(900, message.Freed);
+        Assert.Equal(3, message.Files);
+        Assert.Equal(2, message.Skipped);
+        Assert.Equal(CleanupWorker.MaxSelectedLeftovers, seen.Count);
+    }
+
+    [Theory]
+    [InlineData("S-1-5-21-1-2-3-1001", "S-1-5-21-1-2-3-1002")]
+    [InlineData("S-1-5-21-1-2-3-1001", null)]
+    [InlineData(null, "S-1-5-21-1-2-3-1001")]
+    [InlineData("", "")]
+    public void A_helper_running_as_another_account_than_the_caller_moves_nothing(string? callerSid, string? workerSid)
+    {
+        var moveCalled = false;
+        var warned = new List<string>();
+        var command = new CleanupCommand
+        {
+            Command = CleanupWorker.LeftoverQuarantineCommand,
+            CallerSid = callerSid,
+            SelectedLeftoverPaths = [@"C:\ProgramData\Old", @"C:\ProgramData\Other", @"c:\programdata\old"],
+        };
+
+        var message = CleanupWorker.LeftoverQuarantineResult(command, workerSid, _ =>
+        {
+            moveCalled = true;
+            return new CleanupOutcome(1, 1, 0);
+        }, warned.Add);
+
+        Assert.False(moveCalled);
+        Assert.Equal("result", message.Type);
+        Assert.Equal(2, message.Skipped);
+        Assert.Equal(0, message.Freed);
+        Assert.Equal(0, message.Files);
+        Assert.False(message.Failed);
+        Assert.Single(warned);
+    }
+
+    [Fact]
+    public void A_helper_running_as_the_caller_still_moves_the_picks()
+    {
+        var command = new CleanupCommand
+        {
+            Command = CleanupWorker.LeftoverQuarantineCommand,
+            CallerSid = "S-1-5-21-1-2-3-1001",
+            SelectedLeftoverPaths = [@"C:\ProgramData\Old"],
+        };
+
+        var message = CleanupWorker.LeftoverQuarantineResult(command, "S-1-5-21-1-2-3-1001", _ => new CleanupOutcome(10, 1, 0));
+
+        Assert.Equal(10, message.Freed);
+        Assert.Equal(1, message.Files);
+    }
+}

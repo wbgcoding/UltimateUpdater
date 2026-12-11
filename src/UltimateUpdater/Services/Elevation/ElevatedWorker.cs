@@ -17,7 +17,7 @@ public sealed class ElevatedJob
     public string Id { get; set; } = string.Empty;
 
     /// <summary>"install", "uninstall-program", "uninstall-restore", "cleanup" (and its per-lane variants "cleanup-repair", "cleanup-diskcleanup",
-    /// "cleanup-defrag", "cleanup-registry"), "cleanup-custom-task" (one custom cleanup task, sent whole), "cleanup-hibernation" (a bool: switch hibernation on or off), "cleanup-restore-registry" (parsed registry records to put back), "cleanup-restore-drivers" (a backup folder name to install driver packages from again), or "control" to stop or hold one of those.</summary>
+    /// "cleanup-defrag", "cleanup-registry"), "cleanup-leftovers-quarantine" (the ticked leftover program folders in Program Files or ProgramData, moved into the machine quarantine), "cleanup-custom-task" (one custom cleanup task, sent whole), "cleanup-hibernation" (a bool: switch hibernation on or off), "cleanup-restore-registry" (parsed registry records to put back), "cleanup-restore-drivers" (a backup folder name to install driver packages from again), or "control" to stop or hold one of those.</summary>
     public string Kind { get; set; } = string.Empty;
 
     /// <summary>
@@ -71,8 +71,8 @@ public static partial class ElevatedWorker
     internal static bool IsExclusiveJob(ElevatedJob job) => job.Kind switch
     {
         "install" or "uninstall-program" or "uninstall-restore" => true,
-        "cleanup" or "cleanup-repair" or "cleanup-diskcleanup" or "cleanup-defrag" or "cleanup-registry" =>
-            !IsReadOnlyCleanupCommand(job.Payload),
+        "cleanup" or "cleanup-repair" or "cleanup-diskcleanup" or "cleanup-defrag" or "cleanup-registry"
+            or CleanupWorker.LeftoverQuarantineKind => !IsReadOnlyCleanupCommand(job.Payload),
         // One powercfg call with fixed arguments; it touches neither an install nor a file cleanup, so it needs no exclusion.
         HibernationWorker.JobKind => false,
         // Puts back registry keys or driver packages from a backup: changes the machine, one at a time on the registry cleanup lane.
@@ -104,7 +104,7 @@ public static partial class ElevatedWorker
     /// </summary>
     internal static bool IsRecognizedKind(string kind) =>
         kind is "install" or "uninstall-program" or "uninstall-restore" or "cleanup" or "cleanup-repair" or "cleanup-diskcleanup"
-            or "cleanup-defrag" or "cleanup-registry" or CustomTaskWorker.JobKind or HibernationWorker.JobKind
+            or "cleanup-defrag" or "cleanup-registry" or CleanupWorker.LeftoverQuarantineKind or CustomTaskWorker.JobKind or HibernationWorker.JobKind
             or CleanupRestoreWorker.RegistryJobKind or CleanupRestoreWorker.DriversJobKind or "control"
         || BackgroundService.ServiceWorker.IsServiceKind(kind)
         || StartupWorker.IsStartupKind(kind)
@@ -541,7 +541,7 @@ public static partial class ElevatedWorker
             file, writer, job.Id, logging, control.Cancellation.Token, sources, control.ItemCancellations, control.Pause);
     }
 
-    private static async Task RunCleanupAsync(
+    internal static async Task RunCleanupAsync(
         ElevatedJob job, StreamWriter writer, LoggingService logging, JobControl control)
     {
         CleanupCommand? command;
@@ -551,6 +551,13 @@ public static partial class ElevatedWorker
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException or KeyNotFoundException)
         {
+            command = null;
+        }
+
+        // The kind chose the lane and the exclusivity before this point: a command that does not belong to it is refused.
+        if (command is not null && !CleanupWorker.CommandMatchesKind(job.Kind, command.Command))
+        {
+            logging.Warn($"Elevated job '{job.Kind}' refused: its command '{command.Command}' does not belong to that kind.");
             command = null;
         }
 

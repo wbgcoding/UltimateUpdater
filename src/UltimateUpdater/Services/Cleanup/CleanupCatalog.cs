@@ -205,7 +205,7 @@ public static partial class CleanupCatalog
 
             // Whole folders of programs that are gone, found by AppDataLeftoverDiscovery: only folders no
             // evidence on this machine explains and nothing has touched for months. OFF and never
-            // pre-selected, every folder is its own row the user ticks, and deletion goes to the recycle bin.
+            // pre-selected, every folder is its own row the user ticks, and a pick moves into the 14-day quarantine.
             new CleanupTarget("leftover-programs", "CleanupLeftoverInstalls", "CleanupLeftoverInstallsDesc",
                 CleanupKind.LeftoverInstalls, DefaultEnabled: false,
                 RiskLevel: CleanupRiskLevel.Risky, ConsequenceKey: "CleanupLeftoverInstallsConsequence"),

@@ -2046,4 +2046,66 @@ public partial class WindowLayoutTests
 
         AssertRendered(result);
     }
+
+    /// <summary>"What else is big?" at its minimum width: the drive row, both tabs, the list with a protected
+    /// row (lock glyph) and a long path, and the footer all stay inside the window in both languages and themes.</summary>
+    [Theory]
+    [InlineData("en", "light")]
+    [InlineData("en", "dark")]
+    [InlineData("de", "light")]
+    [InlineData("de", "dark")]
+    public void Large_items_window_renders(string language, string theme)
+    {
+        RenderResult? result = null;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            ApplyTheme(theme);
+            LocalizationService.Instance.Apply(language);
+
+            var viewModel = new LargeItemsViewModel(new LoggingService());
+            var longPath = @"D:\Projects\Archive\Customer-Exports\2019\Quarterly-Reports\Raw-Footage-Backup-Final-v2\clip-0001.mov";
+            viewModel.Files.Add(new LargeItemRowViewModel(
+                new UltimateUpdater.Services.Cleanup.LargeItems.LargeItem(longPath, 7L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false),
+                isFolder: false, viewModel));
+            viewModel.Files.Add(new LargeItemRowViewModel(
+                new UltimateUpdater.Services.Cleanup.LargeItems.LargeItem(@"C:\hiberfil.sys", 6L * 1024 * 1024 * 1024, new DateTime(2026, 1, 2), true),
+                isFolder: false, viewModel));
+            viewModel.Files.Add(new LargeItemRowViewModel(
+                new UltimateUpdater.Services.Cleanup.LargeItems.LargeItem(@"D:\Games\Setup.iso", 512L * 1024 * 1024, new DateTime(2024, 11, 30), false),
+                isFolder: false, viewModel));
+
+            var window = new LargeItemsWindow(viewModel);
+            var content = (FrameworkElement)window.Content;
+            result = WpfHarness.RenderWindow(
+                window, $"large-items-{language}-{theme}", (int)window.MinWidth, (int)window.MinHeight);
+
+            foreach (var name in new[] { "LargeItemsScanButton", "LargeItemsOpenFolderButton", "LargeItemsFilesTab", "LargeItemsFoldersTab" })
+            {
+                var element = FindByName<FrameworkElement>(content, name)!;
+                Assert.True(element.ActualWidth > 20, $"{name} is only {element.ActualWidth:0}px wide.");
+                var origin = element.TransformToAncestor(content).Transform(new Point(0, 0));
+                Assert.True(
+                    origin.X >= 0 && origin.X + element.ActualWidth <= window.MinWidth + 0.5,
+                    $"{name} sits outside the {window.MinWidth:0}px window.");
+            }
+
+            var list = FindByName<ListBox>(content, "LargeItemsFilesList")!;
+            Assert.True(list.ActualHeight > 60, "The list has no room.");
+            var rows = list.Items.Count;
+            Assert.Equal(3, rows);
+
+            // Every size cell shows its text whole: a cut figure would hide a digit of the thing being judged.
+            foreach (var text in FindAllDescendants<TextBlock>(list).Where(t => t.Text.Contains(" GB") || t.Text.Contains(" MB")))
+            {
+                text.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                Assert.True(text.ActualWidth + 0.5 >= text.DesiredSize.Width, $"The size '{text.Text}' is cut.");
+                var edge = text.TransformToAncestor(content).Transform(new Point(text.ActualWidth, 0)).X;
+                Assert.True(edge <= window.MinWidth + 0.5, $"The size '{text.Text}' ends at {edge:0}px, outside the window.");
+            }
+        });
+
+        WpfHarness.OnUiThread(() => ApplyTheme("dark"));
+        AssertRendered(result);
+    }
 }

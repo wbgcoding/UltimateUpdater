@@ -1,0 +1,102 @@
+using UltimateUpdater.Services.Uninstall;
+
+namespace UltimateUpdater.Services.Cleanup;
+
+/// <summary>
+/// The "leftover programs" row's way of removing a folder: into the shared 14-day quarantine the uninstaller
+/// uses (<see cref="QuarantineStore"/>), never the recycle bin, so every pick can be put back with
+/// <see cref="QuarantineRestorer"/>. This is not <see cref="LeftoverRemover"/>: that one re-scans for a named
+/// removed program, while a cleanup pick has no program. The picks are judged again here by a fresh
+/// <see cref="AppDataLeftoverDiscovery"/> pass in the lane that runs this code (a user pick in the app, a
+/// machine pick in the elevated worker), so a path that came over a pipe or went stale while the user read the
+/// list is skipped, never moved.
+/// </summary>
+internal static class CleanupLeftoverQuarantine
+{
+    /// <summary>The program name the quarantine folder's manifest carries for a cleanup pick (folder metadata, not shown text).</summary>
+    internal const string ProgramName = "Cleanup";
+
+    /// <summary>
+    /// Moves every pick that discovery still offers in <paramref name="lane"/> into a new quarantine folder.
+    /// A pick not offered again, outside the lane, or one the quarantine cannot take (a link in the way, another
+    /// drive, a locked file) stays where it is and counts as skipped.
+    /// </summary>
+    internal static CleanupOutcome Move(
+        IReadOnlyCollection<string> selectedPaths, LeftoverLane lane, LoggingService logging, CancellationToken ct) =>
+        Move(
+            selectedPaths, lane, logging, ct,
+            () => AppDataLeftoverDiscovery.DiscoverCandidates(DateTimeOffset.UtcNow, ct),
+            LeftoverRoots.Current(),
+            () => lane == LeftoverLane.User
+                ? QuarantineSession.OpenUser(ProgramName, logging)
+                : QuarantineSession.OpenMachine(ProgramName, logging),
+            () => Prune(lane, logging));
+
+    /// <summary>The same with the discovery, the roots, the quarantine session and the prune supplied (a test points them at a temp tree).</summary>
+    internal static CleanupOutcome Move(
+        IReadOnlyCollection<string> selectedPaths, LeftoverLane lane, LoggingService logging, CancellationToken ct,
+        Func<IReadOnlyList<LeftoverCandidate>> discover, LeftoverRoots roots, Func<QuarantineSession?> openSession, Action prune)
+    {
+        if (selectedPaths is not { Count: > 0 })
+            return new CleanupOutcome(0, 0, 0);
+
+        var fresh = new Dictionary<string, LeftoverCandidate>(StringComparer.OrdinalIgnoreCase);
+        foreach (var candidate in discover())
+        {
+            if (roots.LaneOfFolder(candidate.Path) == lane)
+                fresh[candidate.Path] = candidate;
+        }
+
+        var picks = new List<LeftoverCandidate>();
+        var skipped = 0;
+        foreach (var path in selectedPaths.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            ct.ThrowIfCancellationRequested();
+            if (fresh.TryGetValue(path, out var found))
+                picks.Add(found);
+            else
+                skipped++;
+        }
+
+        long freed = 0;
+        var moved = 0;
+        if (picks.Count > 0)
+        {
+            using var session = openSession();
+            if (session is null)
+            {
+                logging.Warn("Cleanup leftovers: no quarantine folder could be made; nothing was moved.");
+                skipped += picks.Count;
+            }
+            else
+            {
+                foreach (var pick in picks)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    var item = new LeftoverItem(LeftoverKind.Folder, lane, pick.Path, pick.DisplayName, true, pick.SizeBytes);
+                    if (session.TryMove(item))
+                    {
+                        freed += pick.SizeBytes;
+                        moved++;
+                    }
+                    else
+                    {
+                        skipped++;
+                    }
+                }
+            }
+        }
+
+        // Folders past their 14 days go with every run that touches the quarantine, the same limit the uninstaller keeps.
+        prune();
+        return new CleanupOutcome(freed, moved, skipped);
+    }
+
+    private static void Prune(LeftoverLane lane, LoggingService logging)
+    {
+        if (lane == LeftoverLane.User)
+            QuarantineStore.Prune(QuarantineStore.UserRoot(), DateTime.Now, logging);
+        else
+            QuarantineStore.Prune(QuarantineStore.MachineRoot(), DateTime.Now, logging, requireProtectedAcl: true);
+    }
+}

@@ -75,6 +75,42 @@ public partial class CleanupViewModel
         public static readonly SingleTargetCleanupState Initial = new(false, null);
     }
 
+    /// <summary>The picks of the leftover programs row that lie in a machine-wide place (Program Files, ProgramData): the elevated worker's, never moved by the unelevated pass.</summary>
+    internal static List<string> MachineLeftoverPaths(IEnumerable<string> picks)
+    {
+        var roots = Services.Uninstall.LeftoverRoots.Current();
+        return [.. picks.Where(path => Services.Uninstall.LeftoverRoots.Full(path) is { } full
+            && roots.LaneOfFolder(full) == Services.Uninstall.LeftoverLane.Machine)];
+    }
+
+    /// <summary>
+    /// Adds the machine-lane picks of the leftover programs row to the unelevated pass's outcome: they go to the
+    /// elevated worker (job kind "cleanup-leftovers-quarantine", paths only, the worker judges them again). A helper
+    /// that is refused or dropped leaves them where they are and counts them as skipped.
+    /// </summary>
+    private async Task<CleanupOutcome> WithMachineLeftoversAsync(
+        CleanupItemViewModel item, IReadOnlyList<string> picks, Task<CleanupOutcome> unelevatedPass,
+        CancellationToken cancellationToken)
+    {
+        var user = await unelevatedPass;
+        var machineCount = MachineLeftoverPaths(picks).Count;
+        if (machineCount == 0 || user.WasStopped)
+            return user;
+
+        var state = SingleTargetCleanupState.Initial;
+        var completed = await RunElevatedAsync(
+            CleanupWorker.LeftoverQuarantineCommand, [item],
+            message => state = ApplySingleTargetMessage(state, message).State,
+            cancellationToken);
+
+        var machine = completed && state.Outcome is { Failed: false } moved ? moved : new CleanupOutcome(0, 0, machineCount);
+        return new CleanupOutcome(
+            user.FreedBytes + machine.FreedBytes,
+            user.DeletedFiles + machine.DeletedFiles,
+            user.SkippedFiles + machine.SkippedFiles,
+            user.SkippedBytes + machine.SkippedBytes);
+    }
+
     /// <summary>One command to the shared elevated helper, replies decoded into cleanup messages. The helper belongs to the app, never shut down from here.</summary>
     private async Task<bool> RunElevatedAsync(
         string command,
@@ -101,7 +137,9 @@ public partial class CleanupViewModel
             // A "clean" command targets one item at a time; a scan needs no selection.
             SelectedLeftoverPaths = command == "clean" && targets is [{ Target.Kind: CleanupKind.LeftoverInstalls } only]
                 ? SelectionFor(only).LeftoverPaths.ToList()
-                : [],
+                : command == CleanupWorker.LeftoverQuarantineCommand && targets is [{ Target.Kind: CleanupKind.LeftoverInstalls } machineOnly]
+                    ? MachineLeftoverPaths(SelectionFor(machineOnly).LeftoverPaths)
+                    : [],
             RegistryFindings = command == "clean" && targets is [{ Target.Kind: CleanupKind.RegistryCleanup } onlyRegistry]
                 ? SelectionFor(onlyRegistry).RegistryFindings.Select(f => new RegistryFindingDto
                 {
@@ -143,9 +181,11 @@ public partial class CleanupViewModel
         };
 
         // "cleanup" for a scan and for file-deletion "clean"; "cleanup-repair", "cleanup-diskcleanup", "cleanup-defrag" and "cleanup-registry" only for a single-target "clean" of that kind, so each gets its own lane in the elevated worker.
-        var jobKind = command == "clean" && targets is [{ } onlyTarget]
-            ? ElevatedJobKindFor(onlyTarget.Target.Kind)
-            : "cleanup";
+        var jobKind = command == CleanupWorker.LeftoverQuarantineCommand
+            ? CleanupWorker.LeftoverQuarantineKind
+            : command == "clean" && targets is [{ } onlyTarget]
+                ? ElevatedJobKindFor(onlyTarget.Target.Kind)
+                : "cleanup";
 
         return await _elevated.RunAsync(jobKind, payload, line =>
         {
@@ -242,6 +282,8 @@ public partial class CleanupViewModel
         // The restore points join the repair job kind so they never run beside DISM or sfc; their lane in the dialog is the registry
         // one, which waits for this run's own restore point so that one is the newest and stays.
         CleanupKind.SystemRepair or CleanupKind.RestorePoints => "cleanup-repair",
+        // The machine-lane picks of the leftover programs row (Program Files, ProgramData) move into the machine quarantine on their own job kind.
+        CleanupKind.LeftoverInstalls => CleanupWorker.LeftoverQuarantineKind,
         CleanupKind.DiskCleanup => "cleanup-diskcleanup",
         CleanupKind.Defragmentation => "cleanup-defrag",
         CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions => "cleanup-registry",

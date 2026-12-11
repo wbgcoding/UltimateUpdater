@@ -2085,7 +2085,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Foldere ale programelor care nu mai sunt instalate, din AppData, ProgramData și Program Files. Sunt listate doar folderele la care nu face referire nimic de pe acest PC și care nu au fost atinse de șase luni, fiecare cu dimensiunea și ultima utilizare. Nimic nu este bifat în locul tău.</value>
   </data>
   <data name="CleanupLeftoverInstallsConsequence" xml:space="preserve">
-    <value>Folderele bifate merg în Coșul de reciclare, deci le poți restaura. Setările și datele salvate ale acelui program nu mai sunt unde le caută.</value>
+    <value>Folderele bifate merg în carantină pentru 14 zile, deci le poți restaura. Setările și datele salvate ale acelui program nu mai sunt unde le caută.</value>
   </data>
   <data name="CleanupOldPythonVersions" xml:space="preserve">
     <value>Versiuni Python mai vechi</value>
@@ -4915,5 +4915,74 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupRestoreMachineCount" xml:space="preserve">
     <value>{0} dintre acestea sunt intrări ale computerului. Comanda lor de dezinstalare poate rula ulterior cu drepturi de administrator.</value>
+  </data>
+  <data name="CleanupLargeItemsButton" xml:space="preserve">
+    <value>Ce altceva este mare?</value>
+  </data>
+  <data name="CleanupLargeItemsTooltip" xml:space="preserve">
+    <value>Afișează cele mai mari fișiere și foldere ale unei unități, ca să le puteți verifica singur.</value>
+  </data>
+  <data name="LargeItemsTitle" xml:space="preserve">
+    <value>Ce altceva este mare?</value>
+  </data>
+  <data name="LargeItemsDrive" xml:space="preserve">
+    <value>Unitate</value>
+  </data>
+  <data name="LargeItemsScan" xml:space="preserve">
+    <value>Scanează</value>
+  </data>
+  <data name="LargeItemsStop" xml:space="preserve">
+    <value>Oprește</value>
+  </data>
+  <data name="LargeItemsFiles" xml:space="preserve">
+    <value>Fișiere</value>
+  </data>
+  <data name="LargeItemsFolders" xml:space="preserve">
+    <value>Foldere</value>
+  </data>
+  <data name="LargeItemsColumnPath" xml:space="preserve">
+    <value>Locație</value>
+  </data>
+  <data name="LargeItemsColumnSize" xml:space="preserve">
+    <value>Dimensiune</value>
+  </data>
+  <data name="LargeItemsColumnChanged" xml:space="preserve">
+    <value>Ultima modificare</value>
+  </data>
+  <data name="LargeItemsOpenFolder" xml:space="preserve">
+    <value>Deschide folderul</value>
+  </data>
+  <data name="LargeItemsCopyPath" xml:space="preserve">
+    <value>Copiază calea</value>
+  </data>
+  <data name="LargeItemsRecycle" xml:space="preserve">
+    <value>Mută în coșul de reciclare</value>
+  </data>
+  <data name="LargeItemsDelete" xml:space="preserve">
+    <value>Șterge definitiv</value>
+  </data>
+  <data name="LargeItemsRecycleConfirm" xml:space="preserve">
+    <value>Mutați „{0}” ({1}) în coșul de reciclare?</value>
+  </data>
+  <data name="LargeItemsDeleteConfirm" xml:space="preserve">
+    <value>Ștergeți „{0}” ({1}) definitiv? Nu poate fi restaurat.</value>
+  </data>
+  <data name="LargeItemsProtected" xml:space="preserve">
+    <value>Face parte din Windows, dintr-un program sau din setările contului dvs. Îl puteți vedea, dar nu îl puteți șterge aici.</value>
+  </data>
+  <data name="LargeItemsAccessDenied" xml:space="preserve">
+    <value>Windows nu permite acest lucru fără drepturi de administrator.</value>
+  </data>
+  <data name="LargeItemsUnreadable" xml:space="preserve">
+    <value>{0} foldere nu au putut fi citite și nu sunt numărate.</value>
+  </data>
+  <data name="LargeItemsScanning" xml:space="preserve">
+    <value>Se scanează {0}…</value>
+  </data>
+  <data name="LargeItemsFailed" xml:space="preserve">
+    <value>Nu s-a putut elimina. Poate fi în uz sau poate necesita drepturi de administrator.</value>
+  </data>
+  <data name="CleanupLeftoversQuarantined" xml:space="preserve">
+    <value>Mutat în carantină pentru 14 zile</value>
   </data>
 </root>

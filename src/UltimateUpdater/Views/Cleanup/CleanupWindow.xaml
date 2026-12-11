@@ -95,6 +95,12 @@
                            AutomationProperties.Name="{Binding Loc[CleanupCollapseAll], Mode=OneWay}">
                     <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowCollapseAll24" FontSize="18"/></ui:Button.Icon>
                 </ui:Button>
+                <ui:Button x:Name="CleanupLargeItemsButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
+                           Margin="0,0,8,0" VerticalAlignment="Center" Click="OnShowLargeItems"
+                           ToolTip="{Binding Loc[CleanupLargeItemsTooltip], Mode=OneWay}"
+                           AutomationProperties.Name="{Binding Loc[CleanupLargeItemsButton], Mode=OneWay}">
+                    <ui:Button.Icon><ui:SymbolIcon Symbol="DataBarVertical24" FontSize="18"/></ui:Button.Icon>
+                </ui:Button>
                 <ui:Button x:Name="CleanupHistoryButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
                            VerticalAlignment="Center" Click="OnShowHistory"
                            ToolTip="{Binding Loc[CleanupHistoryTooltip], Mode=OneWay}"

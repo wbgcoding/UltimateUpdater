@@ -59,6 +59,8 @@ public static partial class ElevatedWorker
         "cleanup",
         "cleanup-diskcleanup",
         CustomTaskWorker.JobKind,
+        // Moving a program's folder out of Program Files must not race an install writing into it.
+        CleanupWorker.LeftoverQuarantineKind,
     };
 
     /// <summary>

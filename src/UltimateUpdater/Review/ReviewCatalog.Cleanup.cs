@@ -165,6 +165,22 @@ internal static partial class ReviewCatalog
                         new CleanupHistoryArea { Id = "recycle-bin", TitleKey = "CleanupRecycleBin", FreedBytes = 3_600_000_000 },
                     ],
                 });
+
+        Add(list, "cleanup.large-items", CleanupArea, "What else is big window with a scanned drive: files, a protected row with its lock, long paths", s =>
+        {
+            var viewModel = new LargeItemsViewModel(s.Logging);
+            var longPath = @"D:\Projects\Archive\Customer-Exports\2019\Quarterly-Reports\Raw-Footage-Backup-Final-v2\clip-0001.mov";
+            LargeItemRowViewModel Row(string path, long bytes, DateTime changed, bool isProtected, bool isFolder = false) =>
+                new(new Services.Cleanup.LargeItems.LargeItem(path, bytes, changed, isProtected), isFolder, viewModel);
+
+            viewModel.Files.Add(Row(longPath, 7L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false));
+            viewModel.Files.Add(Row(@"C:\hiberfil.sys", 6L * 1024 * 1024 * 1024, new DateTime(2026, 1, 2), true));
+            viewModel.Files.Add(Row(@"D:\Games\Setup.iso", 512L * 1024 * 1024, new DateTime(2024, 11, 30), false));
+            viewModel.Files.Add(Row(@"D:\Downloads\installer-full.exe", 340L * 1024 * 1024, new DateTime(2026, 5, 9), false));
+            viewModel.Folders.Add(Row(@"D:\Projects\Archive", 21L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false, isFolder: true));
+            viewModel.UnreadableText = string.Format(LocalizationService.Instance["LargeItemsUnreadable"], 2);
+            return Task.FromResult(new ReviewScene { Window = new LargeItemsWindow(viewModel) });
+        });
                 history.Append(new CleanupHistoryEntry { Timestamp = now.AddDays(-9), FreedBytes = 0, Stopped = true });
             });
             return Task.FromResult(new ReviewScene { Window = new CleanupHistoryWindow(viewModel, expandNewest: true) });
