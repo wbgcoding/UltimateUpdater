@@ -71,6 +71,46 @@ public partial class CleanupDeveloperCacheTests
     }
 
     [Fact]
+    public async Task An_old_distribution_whose_version_logged_a_daemon_recently_is_kept()
+    {
+        var old = TimeSpan.FromDays(60);
+        var inUse = Distribution("aaaa", old, old);
+        var other = Path.Combine(Distributions, "gradle-7.0-all", "dddd");
+        AgedFile(Path.Combine(other, "gradle-7.0", "lib"), "gradle-core.jar", old, 800);
+        AgedFile(other, "gradle-7.0-all.zip.ok", old, 10);
+
+        // The daemon of 8.5 logged yesterday (no process of that number runs); the one of 7.0 stopped long ago.
+        var gradleHome = Path.Combine(_profile, ".gradle");
+        AgedFile(Path.Combine(gradleHome, "daemon", "8.5"), "daemon-2147483000.out.log", TimeSpan.FromDays(1), 10);
+        AgedFile(Path.Combine(gradleHome, "daemon", "7.0"), "daemon-2147482000.out.log", old, 10);
+
+        GradleDistributions.DaemonRunningForTest.Value = false;
+        try
+        {
+            var service = ServiceWith(new FakeTool(), null);
+            var row = ExtraRow();
+
+            await service.CleanAsync(row, progress: null, CancellationToken.None);
+
+            Assert.True(File.Exists(Path.Combine(inUse, "gradle-8.5", "lib", "gradle-core.jar")));
+            Assert.True(File.Exists(Path.Combine(inUse, "gradle-8.5-bin.zip.ok")));
+            Assert.Empty(Directory.GetFiles(other, "*", SearchOption.AllDirectories));
+        }
+        finally
+        {
+            GradleDistributions.DaemonRunningForTest.Value = null;
+        }
+    }
+
+    [Theory]
+    [InlineData("gradle-8.5-bin", "8.5")]
+    [InlineData("gradle-8.5-all", "8.5")]
+    [InlineData("gradle-8.6-rc-1-bin", "8.6-rc-1")]
+    [InlineData("custom-dist", "custom-dist")]
+    public void The_version_of_a_distribution_folder_is_read_from_its_name(string folder, string version) =>
+        Assert.Equal(version, GradleDistributions.VersionOfDistribution(folder));
+
+    [Fact]
     public void A_daemon_log_of_a_process_that_is_not_running_does_not_count()
     {
         var gradleHome = Path.Combine(_profile, ".gradle");
