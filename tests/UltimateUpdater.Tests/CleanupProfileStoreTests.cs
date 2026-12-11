@@ -87,6 +87,23 @@ public class CleanupProfileStoreTests : IDisposable
     }
 
     [Fact]
+    public void A_built_in_name_of_another_app_language_is_refused_too()
+    {
+        // The German name is no built-in name of the English UI, but a profile saved under it would collide after a language switch.
+        Assert.True(CleanupProfileStore.IsBuiltInName("Gr\u00fcndlich"));
+        Assert.True(CleanupProfileStore.IsBuiltInName("GR\u00dcNDLICH"));
+        Assert.Throws<ArgumentException>(() => NewStore(NewSettings()).Save("Gr\u00fcndlich", new Dictionary<string, bool>()));
+
+        foreach (var language in UltimateUpdater.Services.App.LocalizationService.SupportedLanguages)
+        {
+            var culture = System.Globalization.CultureInfo.GetCultureInfo(language);
+            Assert.True(CleanupProfileStore.IsBuiltInName(Strings.Get("CleanupProfileStandard", culture)), language);
+            Assert.True(CleanupProfileStore.IsBuiltInName(Strings.Get("CleanupProfileThorough", culture)), language);
+        }
+        Assert.False(CleanupProfileStore.IsBuiltInName("My own profile"));
+    }
+
+    [Fact]
     public void The_built_ins_come_first_and_user_profiles_follow_by_name()
     {
         var store = NewStore(NewSettings());

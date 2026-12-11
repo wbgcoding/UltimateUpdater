@@ -1,11 +1,12 @@
 using System.IO.Compression;
+using System.Runtime.InteropServices;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Cleanup.CustomTasks;
 
 namespace UltimateUpdater.Tests;
 
 [Trait("Layer", "Integration")]
-public class CustomCleanupExecutorTests : IDisposable
+public partial class CustomCleanupExecutorTests : IDisposable
 {
     private readonly string _root = Directory.CreateTempSubdirectory("uu-custom-cleanup").FullName;
     private readonly List<string> _outputRoots = [];
@@ -452,6 +453,94 @@ public class CustomCleanupExecutorTests : IDisposable
         AssertDone(await Run(task), 2);
     }
 
+    [Fact]
+    public async Task A_per_file_copy_is_taken_back_when_its_source_cannot_be_deleted()
+    {
+        var task = NewMove(CustomTaskZipMode.PerFile);
+        using var image = LoadedImage.Create(task.SourceFolder, "busy.dll");
+        var previousDelay = CleanupService.RetryDelay;
+        CleanupService.RetryDelay = TimeSpan.Zero;
+        try
+        {
+            var result = await Run(task);
+
+            Assert.Null(result.RefusedReasonKey);
+            Assert.Equal(0, result.Files);
+            Assert.Equal(1, result.SkippedFiles);
+            Assert.True(File.Exists(image.Path));
+            Assert.Empty(Directory.GetFileSystemEntries(task.DestinationFolder!));
+        }
+        finally
+        {
+            CleanupService.RetryDelay = previousDelay;
+        }
+    }
+
+    [Fact]
+    public async Task An_archive_whose_every_source_stayed_is_taken_back()
+    {
+        var task = NewMove(CustomTaskZipMode.OneArchive);
+        task.NamePattern = "output";
+        using var image = LoadedImage.Create(task.SourceFolder, "busy.dll");
+
+        var result = await Run(task);
+
+        Assert.Equal(0, result.Files);
+        Assert.Equal(1, result.SkippedFiles);
+        Assert.True(File.Exists(image.Path));
+        Assert.Empty(Directory.GetFileSystemEntries(task.DestinationFolder!));
+    }
+
+    [Fact]
+    public async Task An_archive_that_holds_the_only_copy_of_a_deleted_file_stays()
+    {
+        var task = NewMove(CustomTaskZipMode.OneArchive);
+        task.NamePattern = "output";
+        using var image = LoadedImage.Create(task.SourceFolder, "busy.dll");
+        var gone = AddFile(task.SourceFolder, "gone.bin", 8);
+
+        var result = await Run(task);
+
+        Assert.Equal(1, result.Files);
+        Assert.Equal(1, result.SkippedFiles);
+        Assert.False(File.Exists(gone));
+        using var archive = ZipFile.OpenRead(Path.Combine(task.DestinationFolder!, "output.zip"));
+        Assert.Contains(archive.Entries, entry => entry.Name == "gone.bin");
+    }
+
+    [Fact]
+    public async Task A_file_that_changes_size_after_listing_nets_the_skipped_bytes_to_its_real_size()
+    {
+        var task = NewTask();
+        var path = AddFile(task.SourceFolder, "grows.bin", 40);
+        var previousDelay = CleanupService.RetryDelay;
+        CleanupService.RetryDelay = TimeSpan.Zero;
+        // The delete of the pinned file is refused on both attempts.
+        CustomCleanupExecutor.DeleteOutcomeForTest.Value = _ => VerifiedDelete.Outcome.Refused;
+        var gate = new PauseGate();
+        gate.Pause();
+        try
+        {
+            var run = _executor.RunAsync(task, null, CancellationToken.None, pause: gate);
+            await Task.Delay(400);
+            // The run has listed the file by now; it grows before the run pins it.
+            using (var append = new FileStream(path, FileMode.Append, FileAccess.Write))
+                append.Write(new byte[100]);
+            gate.Resume();
+
+            var result = await run.WaitAsync(TimeSpan.FromSeconds(30));
+
+            Assert.Equal(1, result.SkippedFiles);
+            Assert.Equal(140L, result.SkippedBytes);
+        }
+        finally
+        {
+            gate.Resume();
+            CustomCleanupExecutor.DeleteOutcomeForTest.Value = null;
+            CleanupService.RetryDelay = previousDelay;
+        }
+    }
+
     private Task<CustomTaskRunResult> Run(CustomCleanupTask task) => _executor.RunAsync(task, null, CancellationToken.None);
 
     private CustomCleanupTask NewTask() => new()
@@ -517,6 +606,28 @@ public class CustomCleanupExecutorTests : IDisposable
             if (Directory.Exists(output))
                 Directory.Delete(output, recursive: true);
         Directory.Delete(_root, recursive: true);
+    }
+
+    /// <summary>A copy of a system DLL loaded into this process: it opens for delete but cannot be deleted.</summary>
+    private sealed class LoadedImage : IDisposable
+    {
+        private readonly nint _module;
+        public string Path { get; }
+
+        private LoadedImage(string path, nint module)
+        {
+            Path = path;
+            _module = module;
+        }
+
+        public static LoadedImage Create(string folder, string name)
+        {
+            var path = System.IO.Path.Combine(folder, name);
+            File.Copy(System.IO.Path.Combine(Environment.SystemDirectory, "version.dll"), path);
+            return new(path, NativeLibrary.Load(path));
+        }
+
+        public void Dispose() => NativeLibrary.Free(_module);
     }
 
     private sealed class InlineProgress(Action<CleanupProgress> report) : IProgress<CleanupProgress>

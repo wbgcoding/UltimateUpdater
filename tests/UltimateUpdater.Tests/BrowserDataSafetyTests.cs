@@ -79,6 +79,28 @@ public class BrowserDataSafetyTests
     }
 
     [Fact]
+    public void Every_firefox_sqlite_entry_comes_with_its_wal_and_shm_siblings()
+    {
+        var checkedAny = false;
+        foreach (var kind in Enum.GetValues<BrowserDataKind>())
+        {
+            var names = BrowserDataSafety.EntriesFor(BrowserFamily.Firefox, kind).Select(e => e.Relative).ToList();
+            foreach (var db in names.Where(n => n.EndsWith(".sqlite", StringComparison.OrdinalIgnoreCase)))
+            {
+                checkedAny = true;
+                Assert.Contains(db + "-wal", names);
+                Assert.Contains(db + "-shm", names);
+                foreach (var sibling in new[] { db, db + "-wal", db + "-shm" })
+                {
+                    Assert.True(BrowserDataSafety.IsAllowed(
+                        Path.Combine(FirefoxProfile, sibling), kind, FirefoxProfile, BrowserFamily.Firefox, Roots), sibling);
+                }
+            }
+        }
+        Assert.True(checkedAny);
+    }
+
+    [Fact]
     public void Chromium_offers_no_form_data_because_its_web_data_file_also_holds_cards_and_addresses()
     {
         Assert.False(BrowserDataSafety.IsOffered(BrowserFamily.Chromium, BrowserDataKind.FormData));

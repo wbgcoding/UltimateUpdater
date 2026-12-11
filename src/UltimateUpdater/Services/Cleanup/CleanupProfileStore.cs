@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using UltimateUpdater.Resources;
 using UltimateUpdater.Services.App;
@@ -220,12 +221,24 @@ public sealed class CleanupProfileStore(SettingsService settings, LoggingService
         }
     }
 
-    /// <summary>True when the name is one of the built-in profiles' (their id or their localised name, ignoring case), so the name dialog can refuse it before <see cref="Save"/> would.</summary>
-    public static bool IsBuiltInName(string name) =>
-        string.Equals(name, CleanupProfileIds.Standard, StringComparison.OrdinalIgnoreCase)
-        || string.Equals(name, CleanupProfileIds.Thorough, StringComparison.OrdinalIgnoreCase)
-        || string.Equals(name, Strings.Get("CleanupProfileStandard"), StringComparison.CurrentCultureIgnoreCase)
-        || string.Equals(name, Strings.Get("CleanupProfileThorough"), StringComparison.CurrentCultureIgnoreCase);
+    /// <summary>True when the name is one of the built-in profiles' (their id or their localised name in any app language, ignoring case), so the name dialog can refuse it before <see cref="Save"/> would. Every language counts: a profile named in another language than the one showing now would otherwise collide with the built-in one after a language switch.</summary>
+    public static bool IsBuiltInName(string name)
+    {
+        if (string.Equals(name, CleanupProfileIds.Standard, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(name, CleanupProfileIds.Thorough, StringComparison.OrdinalIgnoreCase))
+            return true;
+        foreach (var key in new[] { "CleanupProfileStandard", "CleanupProfileThorough" })
+        {
+            if (string.Equals(name, Strings.Get(key), StringComparison.CurrentCultureIgnoreCase))
+                return true;
+            foreach (var language in LocalizationService.SupportedLanguages)
+            {
+                if (string.Equals(name, Strings.Get(key, CultureInfo.GetCultureInfo(language)), StringComparison.CurrentCultureIgnoreCase))
+                    return true;
+            }
+        }
+        return false;
+    }
 
     /// <summary>A failed write never loses the change for this session and never crashes the caller.</summary>
     private void Persist()
