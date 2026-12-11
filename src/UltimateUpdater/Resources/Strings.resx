@@ -4914,6 +4914,6 @@ Continue with admin rights?</value>
     <value>{0} ({1}), uninstall command: {2}</value>
   </data>
   <data name="CleanupRestoreMachineCount" xml:space="preserve">
-    <value>{0} of these are machine entries. Their uninstall command may later run with administrator rights.</value>
+    <value>{0} of these are machine entries. Their uninstall command may later run with admin rights.</value>
   </data>
 </root>

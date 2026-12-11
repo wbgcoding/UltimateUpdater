@@ -4914,6 +4914,6 @@ Mit Admin-Rechten fortfahren?</value>
     <value>{0} ({1}), Deinstallationsbefehl: {2}</value>
   </data>
   <data name="CleanupRestoreMachineCount" xml:space="preserve">
-    <value>{0} davon sind Computereinträge. Ihr Deinstallationsbefehl kann später mit Administratorrechten laufen.</value>
+    <value>{0} davon sind Computereinträge. Ihr Deinstallationsbefehl kann später mit Admin-Rechten laufen.</value>
   </data>
 </root>
