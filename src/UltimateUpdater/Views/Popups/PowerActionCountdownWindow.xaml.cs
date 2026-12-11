@@ -67,6 +67,16 @@ public partial class PowerActionCountdownWindow
             }
 
             viewModel.Finished += OnFinished;
+
+            // An answer that came before the subscription (it would be lost, the window never closes) completes the request at once.
+            if (viewModel.Outcome is { } answered)
+            {
+                OnFinished(answered);
+                return;
+            }
+
+            // The clock starts when the window is on screen, so a busy UI thread never shortens what the user sees.
+            window.Loaded += (_, _) => viewModel.Start();
             PowerActionPrompt.NoteOpenWindow(window);
             window.Show();
         });

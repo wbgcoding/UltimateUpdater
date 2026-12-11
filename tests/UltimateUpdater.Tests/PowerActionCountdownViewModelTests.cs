@@ -103,6 +103,36 @@ public class PowerActionCountdownViewModelTests
     }
 
     [Fact]
+    public void Start_begins_the_full_countdown_whatever_time_passed_since_the_view_model_was_made()
+    {
+        var (viewModel, clock, results) = Create();
+
+        clock.Advance(TimeSpan.FromMinutes(6));
+        viewModel.Start();
+        viewModel.Tick();
+
+        Assert.Equal(TimeSpan.FromMinutes(5), viewModel.Remaining);
+        Assert.Empty(results);
+
+        clock.Advance(TimeSpan.FromMinutes(5));
+        viewModel.Tick();
+        Assert.Equal([true], results);
+    }
+
+    [Fact]
+    public void An_answer_before_a_late_subscriber_is_readable_as_the_outcome()
+    {
+        var clock = new HandDrivenTimeProvider(new DateTimeOffset(2026, 12, 6, 20, 0, 0, TimeSpan.Zero));
+        var viewModel = new PowerActionCountdownViewModel(PowerAction.Restart, "Git", clock);
+        Assert.Null(viewModel.Outcome);
+
+        viewModel.ConfirmNowCommand.Execute(null);
+        viewModel.Start();
+
+        Assert.True(viewModel.Outcome);
+    }
+
+    [Fact]
     public void The_texts_follow_the_action()
     {
         var restart = Create(PowerAction.Restart).ViewModel;
