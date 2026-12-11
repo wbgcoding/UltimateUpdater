@@ -4,6 +4,7 @@ using System.IO.Compression;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 using UltimateUpdater.Services.Elevation;
+using UltimateUpdater.Services.Install;
 using UltimateUpdater.Services.Uninstall;
 using static UltimateUpdater.Services.Cleanup.CleanupNative;
 
@@ -45,7 +46,7 @@ public sealed partial class CustomCleanupExecutor
     }
 
     private static void MoveIntoOneArchive(CustomCleanupTask task, string root, string rootFinal, IReadOnlyList<ListedFile> files,
-        TaskFilter filter, MoveTarget destination, DateTime now, RunTally tally, CancellationToken ct)
+        TaskFilter filter, MoveTarget destination, DateTime now, RunTally tally, PauseGate? pause, CancellationToken ct)
     {
         var included = new List<PinnedFile>();
         try
@@ -59,6 +60,7 @@ public sealed partial class CustomCleanupExecutor
                 {
                     while (next < files.Count)
                     {
+                        pause?.Wait(ct);
                         ct.ThrowIfCancellationRequested();
                         var file = files[next++];
                         var source = TryOpenForArchive(rootFinal, file, tally);

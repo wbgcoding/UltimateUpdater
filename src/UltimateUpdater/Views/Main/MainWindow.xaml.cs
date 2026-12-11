@@ -39,13 +39,10 @@ public partial class MainWindow : FluentWindow
         // Sets the starting fill directly, without a glide: a window that opens mid-batch should show the real percentage at once.
         UpdateInstallBarFill(animate: false);
 
-        // The toolbar cleanup sweep is ambient motion nobody sees while the window is minimised or hidden behind another (e.g. close-to-tray); kept apart from the run's own IsCleanupRunning check.
-        IsVisibleChanged += (_, _) => ApplyToolbarSweepVisibility(IsVisible && WindowState != WindowState.Minimized);
         StateChanged += (_, _) =>
         {
             if (WindowState != WindowState.Minimized)
                 _restoreState = WindowState;
-            ApplyToolbarSweepVisibility(IsVisible && WindowState != WindowState.Minimized);
         };
 
         RestorePlacement(viewModel.WindowPlacement);
@@ -269,9 +266,6 @@ public partial class MainWindow : FluentWindow
         if (e.PropertyName is nameof(MainViewModel.InstallOverallPercent) or "")
             UpdateInstallBarFill(animate: true);
 
-        if (e.PropertyName is nameof(MainViewModel.IsCleanupRunning) or "")
-            UpdateCleanupIconSweep();
-
         if (e.PropertyName is nameof(MainViewModel.IsUninstallRunning) or nameof(MainViewModel.ToolbarUninstallerText) or "")
         {
             UpdateToolbarLabels();
@@ -385,65 +379,6 @@ public partial class MainWindow : FluentWindow
         var compact = available < needed;
         foreach (var label in labels)
             label.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
-    }
-
-    /// <summary>The travelling light's clock, kept so <see cref="ApplyToolbarSweepVisibility"/> can pause and resume it; BeginAnimation returns no handle, so it is built with <c>CreateClock(hasControllableRoot: true)</c>.</summary>
-    private AnimationClock? _toolbarSweepClock;
-
-    /// <summary>True while the sweep is paused because the window is minimised or hidden, apart from the run's own state, so a window restored while nothing is cleaning never resumes a removed clock.</summary>
-    private bool _toolbarSweepPausedForVisibility;
-
-    /// <summary>The travelling light on the toolbar cleanup button's disk (ToolbarCleaningLight in the XAML), a smaller mirror of the cleanup dialog's centre animation. A plain BeginAnimation on the transform it owns, not a Storyboard on a Style trigger: animating a Brush's RelativeTransform that way corrupted later renders of other windows in the render harness. Gated on ClientAreaAnimation, the system "animations on" setting.</summary>
-    private void UpdateCleanupIconSweep()
-    {
-        if (_viewModel.IsCleanupRunning && MotionPreference.AnimationsEnabled)
-        {
-            if (_toolbarSweepClock is not null)
-                return;
-
-            var sweep = new DoubleAnimation(-0.75, 0.75, TimeSpan.FromSeconds(1.3))
-            {
-                AutoReverse = true,
-                RepeatBehavior = RepeatBehavior.Forever,
-            };
-            Timeline.SetDesiredFrameRate(sweep, 30);
-
-            var clock = (AnimationClock)sweep.CreateClock(hasControllableRoot: true);
-            _toolbarSweepClock = clock;
-            Toolbar.ToolbarLightSlide.ApplyAnimationClock(TranslateTransform.XProperty, clock);
-
-            // Started while already minimised or hidden: match the paused state, or the fresh clock would animate unseen until the next visibility change.
-            if (_toolbarSweepPausedForVisibility)
-                clock.Controller?.Pause();
-        }
-        else
-        {
-            Toolbar.ToolbarLightSlide.ApplyAnimationClock(TranslateTransform.XProperty, null);
-            Toolbar.ToolbarLightSlide.X = -0.75;
-            _toolbarSweepClock = null;
-        }
-    }
-
-    /// <summary>Pausing never fights the run's own state, and restoring never starts a sweep the run already ended.</summary>
-    private void ApplyToolbarSweepVisibility(bool visible)
-    {
-        if (visible)
-        {
-            if (!_toolbarSweepPausedForVisibility)
-                return;
-
-            _toolbarSweepPausedForVisibility = false;
-            _toolbarSweepClock?.Controller?.Resume();
-        }
-        else
-        {
-            if (_toolbarSweepPausedForVisibility)
-                return;
-
-            // Recorded even with no clock yet: a clean started later from the independent cleanup window must begin paused.
-            _toolbarSweepClock?.Controller?.Pause();
-            _toolbarSweepPausedForVisibility = true;
-        }
     }
 
     private void UpdateInstallBarFill(bool animate)

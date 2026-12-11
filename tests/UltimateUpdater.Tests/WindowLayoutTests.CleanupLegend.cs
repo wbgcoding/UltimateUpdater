@@ -33,15 +33,23 @@ public partial class WindowLayoutTests
             Assert.True(legend.ActualWidth > 0, "the legend must be on screen");
             Assert.True(toolbarBounds.Contains(legendBounds), $"the legend {legendBounds} leaves the toolbar row {toolbarBounds}");
 
-            foreach (var pair in new[] { "Safe", "Considered", "Risky" })
+            foreach (var pair in new[] { "Safe", "Considered", "Risky", "Manual" })
             {
-                var dot = FindByName<FrameworkElement>(content, $"CleanupLegend{pair}Dot")!;
+                var dot = FindByName<FrameworkElement>(content, pair == "Manual" ? "CleanupLegendManualIcon" : $"CleanupLegend{pair}Dot")!;
                 var word = FindByName<FrameworkElement>(content, $"CleanupLegend{pair}Word")!;
                 var dotCentre = dot.TransformToAncestor(content).Transform(new Point(0, 0)).Y + dot.ActualHeight / 2;
                 var wordCentre = word.TransformToAncestor(content).Transform(new Point(0, 0)).Y + word.ActualHeight / 2;
 
                 Assert.True(dot.ActualWidth > 0 && word.ActualWidth > 0, $"{pair}: dot and word must be on screen");
                 Assert.True(Math.Abs(dotCentre - wordCentre) <= 1, $"{pair}: dot centre {dotCentre:F1} against word centre {wordCentre:F1}");
+            }
+
+            // The fourth pair is whole and on one line: the legend is not clipped and no word wraps.
+            Assert.True(legend.ActualWidth >= legend.DesiredSize.Width - 0.5, $"the legend is clipped: {legend.ActualWidth:F1} of {legend.DesiredSize.Width:F1}");
+            foreach (var word in new[] { "Safe", "Considered", "Risky", "Manual" })
+            {
+                var block = FindByName<FrameworkElement>(content, $"CleanupLegend{word}Word")!;
+                Assert.True(block.ActualHeight < 22, $"{word}: the word wraps (height {block.ActualHeight:F1})");
             }
         });
 

@@ -10,6 +10,7 @@ using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.SelfUpdate;
 using UltimateUpdater.Services.Sources;
 using Wpf.Ui.Appearance;
+using WpfPath = System.Windows.Shapes.Path;
 
 namespace UltimateUpdater.Tests;
 
@@ -339,22 +340,28 @@ public partial class WindowLayoutTests
     }
 
     /// <summary>
-    /// A snapshot while cleaning is running, so the hand-authored hard-disk Path geometry (drive
-    /// body, platter ring and actuator arm, replacing the earlier plain rounded surface) can be checked for
-    /// being SHARP rather than blurred. The harness never shows the window, so Loaded, and with it
-    /// StartSweep's Storyboard, never runs; one glint is nudged visible by hand (FindName reaches it
-    /// without needing a public field) so its own shape is provable too, not only the drive's static rest
-    /// pose. The platter ring and the arm need no nudge: they are drawn once, always at full opacity, never
-    /// animated. Motion itself is out of scope for this test.
+    /// The centre of the cleaning window while a run goes: the broom stands in its 140 px scene, 108 px
+    /// big, centred, both of its parts are drawn in the text colour of the theme (not a missing or a
+    /// transparent brush) and the percentage sits beneath it. Rendered in both themes and both languages.
+    /// The harness never shows the window, so no clock ticks: this is the broom at rest. Motion is proven
+    /// in <see cref="CleanupRingAnimationTests"/>.
     /// </summary>
-    [Fact]
-    public void Cleanup_window_while_cleaning_shows_the_new_drive_and_glint_vectors()
+    [Theory]
+    [InlineData("light", "en")]
+    [InlineData("dark", "en")]
+    [InlineData("light", "de")]
+    [InlineData("dark", "de")]
+    public void Cleanup_broom_scene_renders(string themeName, string language)
     {
         RenderResult? result = null;
 
         WpfHarness.OnUiThread(() =>
         {
-            LocalizationService.Instance.Apply("de");
+            // The look at rest: the render pumps the dispatcher, which would tick a running broom.
+            MotionPreference.AnimationsEnabledForTest = false;
+
+            LocalizationService.Instance.Apply(language);
+            ApplyTheme(themeName);
 
             var logging = new LoggingService();
             var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
@@ -365,29 +372,52 @@ public partial class WindowLayoutTests
             viewModel.CleanPercent = 47;
 
             var window = new CleanupWindow(viewModel) { DisplayPercent = 47 };
+            var root = (FrameworkElement)window.Content;
+            result = WpfHarness.RenderWindow(window, $"cleanup-broom-{themeName}-{language}", (int)window.Width, (int)window.Height);
 
-            if (window.FindName("Glint1") is FrameworkElement glint1)
-                glint1.Opacity = 1;
+            var broom = window.CleaningBroom;
+            Assert.Equal(108, broom.ActualWidth, 0.5);
+            Assert.Equal(108, broom.ActualHeight, 0.5);
 
-            result = WpfHarness.RenderWindow(window, "cleanup-cleaning-de", (int)window.Width, (int)window.Height);
+            var scene = BoundsIn(root, window.CenterScene);
+            var drawn = BoundsIn(root, broom);
+            Assert.True(
+                drawn.Left >= scene.Left - 0.5 && drawn.Right <= scene.Right + 0.5 && drawn.Top >= scene.Top - 0.5 && drawn.Bottom <= scene.Bottom + 0.5,
+                $"the broom {drawn} leaves its scene {scene}");
+            Assert.Equal(scene.Left + (scene.Width / 2), drawn.Left + (drawn.Width / 2), 1);
+
+            foreach (var part in new[] { window.CleaningBroom.FindName("BroomHandle"), window.CleaningBroom.FindName("BroomHead") }.Cast<WpfPath>())
+            {
+                var fill = Assert.IsType<SolidColorBrush>(part.Fill);
+                Assert.Equal(255, fill.Color.A);
+                Assert.False(part.Data.Bounds.IsEmpty);
+            }
+
+            // The head tilts about the top of the handle: at rest it is upright.
+            Assert.Equal(0, window.CleaningBroom.HeadTilt.Angle);
         });
 
         AssertRendered(result);
+
+        WpfHarness.OnUiThread(() =>
+        {
+            MotionPreference.AnimationsEnabledForTest = null;
+            ApplyTheme("dark");
+            LocalizationService.Instance.Apply("de");
+        });
     }
 
     /// <summary>
-    /// The hard-disk cleaning symbol (drive body, platter ring and actuator arm, 108 of a 140px
-    /// scene box) at three points along a run: just starting, roughly halfway, and effectively done - the
-    /// glints' own peak amplitude rises with progress (<see cref="CleanupRingAnimationTests"/> proves the
-    /// numbers; this is where the centre figure and percentage text are checked for still having room at
-    /// the new size, and where the rendered PNG goes for visual review). German, dark (the
-    /// suite's default theme).
+    /// The cleaning broom (108 of a 140px scene box) at three points along a run: just starting,
+    /// roughly halfway, and effectively done. <see cref="BroomMotionTests"/> proves the motion; this is
+    /// where the centre figure and percentage text are checked for still having room, and where the
+    /// rendered PNG goes for visual review. German, dark (the suite's default theme).
     /// </summary>
     [Theory]
     [InlineData(0)]
     [InlineData(45)]
     [InlineData(100)]
-    public void Cleanup_window_shows_the_bigger_cleaning_symbol_at_various_progress(int percent)
+    public void Cleanup_window_shows_the_cleaning_broom_at_various_progress(int percent)
     {
         RenderResult? result = null;
 
@@ -413,7 +443,7 @@ public partial class WindowLayoutTests
     /// <summary>Same case, roughly halfway, the light theme AND English, so a colour resource missing from
     /// either combination would still show up.</summary>
     [Fact]
-    public void Cleanup_window_shows_the_bigger_cleaning_symbol_in_the_light_theme_english()
+    public void Cleanup_window_shows_the_cleaning_broom_in_the_light_theme_english()
     {
         RenderResult? result = null;
 
@@ -445,12 +475,11 @@ public partial class WindowLayoutTests
     }
 
     /// <summary>
-    /// The scene box grew from 72 to 100 for the three glints outside the drive body. Proves that
-    /// growth stays clear of the progress ring and the percentage text even at the window's own minimum
-    /// size, the tightest room the symbol ever has to fit in.
+    /// The 140px scene box stays clear of the progress ring and the percentage text even at the
+    /// window's own minimum size, the tightest room the broom ever has to fit in.
     /// </summary>
     [Fact]
-    public void Cleanup_window_shows_the_cleaning_symbol_without_clipping_at_minimum_size()
+    public void Cleanup_window_shows_the_cleaning_broom_without_clipping_at_minimum_size()
     {
         RenderResult? result = null;
 

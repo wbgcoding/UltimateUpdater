@@ -3,6 +3,7 @@ using System.IO;
 using System.Net.Http;
 using System.Windows;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 using UltimateUpdater.Services.SelfUpdate;
 using UltimateUpdater.Services.Sources;
 using UltimateUpdater.Services.Uninstall;
@@ -89,13 +90,36 @@ internal sealed class ReviewSession : IDisposable
         return new SettingsViewModel(settings, Logging, ThemeService, NewAutostart(), ids);
     }
 
-    public CleanupViewModel NewCleanupViewModel(TimeSpan? cleanDelay = null, Action<CleanupHistoryService>? seedHistory = null)
+    /// <summary>A custom tasks store over the real folder rules, seeded with two tasks whose folders are made in the scratch folder. A task the rules refuse is simply left out.</summary>
+    public CustomCleanupTaskStore NewCustomTaskStore(bool seed = true)
+    {
+        var store = new CustomCleanupTaskStore(NewSettings(), Logging);
+        if (!seed)
+            return store;
+
+        var downloads = Directory.CreateDirectory(Path.Combine(Root, "Downloads")).FullName;
+        var archive = Directory.CreateDirectory(Path.Combine(Root, "Archive")).FullName;
+        store.Save(new CustomCleanupTask
+        {
+            Name = "Old downloads", SourceFolder = downloads, Filter = CustomTaskFilterKind.OlderThan,
+            AgeValue = 30, AgeUnit = CustomTaskAgeUnit.Days, Action = CustomTaskAction.RecycleBin,
+        });
+        store.Save(new CustomCleanupTask
+        {
+            Name = "Archive scans", SourceFolder = downloads, Filter = CustomTaskFilterKind.NamePattern, NamePatterns = "*.pdf;*.tmp",
+            Action = CustomTaskAction.Move, DestinationFolder = archive, Zip = CustomTaskZipMode.PerFile,
+        });
+        return store;
+    }
+
+    public CleanupViewModel NewCleanupViewModel(
+        TimeSpan? cleanDelay = null, Action<CleanupHistoryService>? seedHistory = null, CustomCleanupTaskStore? customTasks = null)
     {
         var settings = NewSettings();
         var history = new CleanupHistoryService(Logging, Path.Combine(Root, "cleanup-history.json"));
         seedHistory?.Invoke(history);
         var viewModel = new CleanupViewModel(
-            new ReviewCleanupService(Logging, cleanDelay ?? TimeSpan.Zero), Logging, settings, elevated: null, history: history)
+            new ReviewCleanupService(Logging, cleanDelay ?? TimeSpan.Zero), Logging, settings, elevated: null, history: history, customTasks: customTasks)
         {
             CreateRestorePointOverride = _ => Task.FromResult(true),
         };

@@ -12,7 +12,9 @@ namespace UltimateUpdater.Views.Cleanup;
 /// reached the same AncestorType=Window way <see cref="CleanupCardVisibilityConverter"/> already does).
 /// The card shows only when at least one member is either one of the default-visible categories or the
 /// toggle is open. An optional third bool, the group's own <c>IsVisibleUnderFilter</c>, hides it
-/// while the search or a chip leaves none of its members on screen.
+/// while the search or a chip leaves none of its members on screen. An optional fourth bool, the group's
+/// <c>KeepsWhenEmpty</c>, keeps the custom tasks section in the list without members, so its "Add task"
+/// button stays reachable.
 /// </summary>
 public sealed class CleanupGroupVisibilityConverter : IMultiValueConverter
 {
@@ -23,6 +25,9 @@ public sealed class CleanupGroupVisibilityConverter : IMultiValueConverter
 
         if (values is [_, _, false])
             return Visibility.Collapsed;
+
+        if (values is [_, _, _, true])
+            return Visibility.Visible;
 
         foreach (var entry in items)
         {

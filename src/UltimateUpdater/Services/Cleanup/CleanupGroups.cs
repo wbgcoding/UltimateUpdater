@@ -15,6 +15,9 @@ public enum CleanupGroupKey
 
     /// <summary>One row per installed browser and data kind (cache, history, cookies, sessions, form entries), all off by default.</summary>
     Browser,
+
+    /// <summary>The user's own tasks (one folder, a filter, an action), all off by default.</summary>
+    CustomTasks,
 }
 
 /// <summary>
@@ -93,6 +96,9 @@ public static class CleanupGroups
 
         // Last: nothing in it frees space.
         CleanupGroupKey.SystemRepair,
+
+        // The user's own tasks close the list: they are theirs to find, not part of the built-in order.
+        CleanupGroupKey.CustomTasks,
     ];
 
     /// <summary>Null when nothing here knows this target's group: the caller must never guess and fall
@@ -121,6 +127,8 @@ public static class CleanupGroups
         // rather than by id; it frees no space, so it sits with the repair steps.
         CleanupKind.Defragmentation => CleanupGroupKey.SystemRepair,
 
+        CleanupKind.CustomTask => CleanupGroupKey.CustomTasks,
+
         _ => ByTargetId.GetValueOrDefault(target.Id),
     };
 
@@ -135,6 +143,7 @@ public static class CleanupGroups
         CleanupGroupKey.Drivers => "CleanupGroupDrivers",
         CleanupGroupKey.ProgramsAndLeftovers => "CleanupGroupProgramsAndLeftovers",
         CleanupGroupKey.Browser => "CleanupGroupBrowser",
+        CleanupGroupKey.CustomTasks => "CleanupGroupCustomTasks",
         _ => throw new ArgumentOutOfRangeException(nameof(key)),
     };
 }

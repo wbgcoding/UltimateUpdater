@@ -145,6 +145,12 @@ public sealed record CleanupTarget(
     public bool DefaultVisible { get; init; } = true;
 
     /// <summary>
+    /// The user's own task a <see cref="CleanupKind.CustomTask"/> target runs: a private copy taken when the row was built,
+    /// so editing the store never changes a run that is under way. Null for every other target.
+    /// </summary>
+    public Services.Cleanup.CustomTasks.CustomCleanupTask? CustomTask { get; init; }
+
+    /// <summary>
     /// Files younger than this are left alone by both the scan and the clean, so a running installer's
     /// extracted payload, a download in progress or another user's live temp file is never taken. A file is
     /// young when the newer of its creation and write time lies inside the window. Null keeps the old

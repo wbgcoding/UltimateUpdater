@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using UltimateUpdater.Models;
 using UltimateUpdater.Services.Elevation;
+using UltimateUpdater.Services.Install;
 
 namespace UltimateUpdater.Services.Cleanup.CustomTasks;
 
@@ -82,7 +83,8 @@ internal static class CustomTaskWorker
     }
 
     public static async Task RunJobAsync(
-        JsonElement payload, StreamWriter writer, string jobId, LoggingService logging, CancellationToken cancellationToken)
+        JsonElement payload, StreamWriter writer, string jobId, LoggingService logging, CancellationToken cancellationToken,
+        PauseGate? pause = null)
     {
         var check = Check(payload, new CustomPathProbe());
         if (check.Task is not { } task)
@@ -96,7 +98,7 @@ internal static class CustomTaskWorker
             return;
         }
 
-        var result = await new CustomCleanupExecutor(logging).RunElevatedAsync(task, cancellationToken);
+        var result = await new CustomCleanupExecutor(logging).RunElevatedAsync(task, cancellationToken, pause);
         ElevatedWorker.Send(writer, jobId, new InstallProgressMessage
         {
             Type = "result",

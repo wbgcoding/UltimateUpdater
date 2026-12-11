@@ -7,7 +7,7 @@ namespace UltimateUpdater.Services.Cleanup;
 /// </summary>
 public static class CleanupHeadlessRules
 {
-    /// <summary>False for a red area and for leftover installs, driver cleanup, old Python and .NET versions, older restore points, registry cleanup, the hibernation switch and every browser row that holds more than a cache (cookies, history, sessions, form data).</summary>
+    /// <summary>False for a red area and for leftover installs, driver cleanup, old Python and .NET versions, older restore points, registry cleanup, the hibernation switch, a custom task (it has its own timers) and every browser row that holds more than a cache (cookies, history, sessions, form data).</summary>
     public static bool AllowsUnattended(CleanupTarget target)
     {
         ArgumentNullException.ThrowIfNull(target);
@@ -17,12 +17,12 @@ public static class CleanupHeadlessRules
             && target.Kind is not (CleanupKind.LeftoverInstalls or CleanupKind.DriverCleanup
                 or CleanupKind.OldPythonVersions or CleanupKind.OldDotnetVersions or CleanupKind.RestorePoints
                 or CleanupKind.RegistryCleanup
-                or CleanupKind.HibernationInfo);
+                or CleanupKind.HibernationInfo or CleanupKind.CustomTask);
     }
 
     /// <summary>
     /// Whether a select-all or a group header checkbox may tick the row. Drive optimisation, the hibernation switch, the
-    /// older restore points and a browser's cookies, history, sessions and form data are only ever ticked by the person
+    /// older restore points, a custom task (it may delete for good) and a browser's cookies, history, sessions and form data are only ever ticked by the person
     /// on that very row, and a red row is never ticked in bulk.
     /// </summary>
     public static bool AllowsBulkSelection(CleanupTarget target)
@@ -31,7 +31,8 @@ public static class CleanupHeadlessRules
 
         return target.RiskLevel != CleanupRiskLevel.Risky
             && !IsPersonalBrowserData(target)
-            && target.Kind is not (CleanupKind.Defragmentation or CleanupKind.HibernationInfo or CleanupKind.RestorePoints);
+            && target.Kind is not (CleanupKind.Defragmentation or CleanupKind.HibernationInfo or CleanupKind.RestorePoints
+                or CleanupKind.CustomTask);
     }
 
     /// <summary>A browser row for anything but the cache: it removes something the user keeps (logins, history, open tabs, saved entries).</summary>

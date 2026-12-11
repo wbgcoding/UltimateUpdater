@@ -1,0 +1,43 @@
+<controls:MotionIcon x:Class="UltimateUpdater.Views.Controls.AnimatedBroomIcon"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls"
+                     AutomationProperties.AutomationId="AnimatedBroomIcon">
+    <!-- The broom of the Fluent System Icons set (the glyph WPF-UI's Broom24 draws), split in two parts by
+         tools/make-motion-icons.py: the handle end, which never moves, and the head, which sweeps and
+         tilts about the handle. Both are filled with the control's inherited Foreground, so the icon takes
+         the colour of the text around it in every state (hover, pressed, disabled, high contrast). The
+         three dust dots at the bristle tips fade in and out once per stroke and stay still otherwise.
+         Everything lives in the 24 unit box of the generated geometry, scaled to IconSize. -->
+    <controls:MotionIcon.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/UltimateUpdater;component/Views/Controls/MotionIconGeometries.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </controls:MotionIcon.Resources>
+
+    <Viewbox Stretch="Uniform">
+        <Canvas Width="24" Height="24">
+            <Path x:Name="BroomHandle" Data="{StaticResource BroomHandleGeometry}"
+                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type controls:MotionIcon}}}"/>
+            <!-- The head's transform: [0] tilts about the top of the handle, [1] slides along the seam so
+                 the two parts stay joined while it moves. Both are driven by the storyboard in code. -->
+            <Path x:Name="BroomHead" Data="{StaticResource BroomHeadGeometry}"
+                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type controls:MotionIcon}}}">
+                <Path.RenderTransform>
+                    <TransformGroup>
+                        <RotateTransform x:Name="HeadTilt"/>
+                        <TranslateTransform x:Name="HeadSlide"/>
+                    </TransformGroup>
+                </Path.RenderTransform>
+            </Path>
+            <Path x:Name="BroomDust1" Data="{StaticResource BroomDust1Geometry}" Opacity="0"
+                  Fill="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <Path x:Name="BroomDust2" Data="{StaticResource BroomDust2Geometry}" Opacity="0"
+                  Fill="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <Path x:Name="BroomDust3" Data="{StaticResource BroomDust3Geometry}" Opacity="0"
+                  Fill="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </Canvas>
+    </Viewbox>
+</controls:MotionIcon>

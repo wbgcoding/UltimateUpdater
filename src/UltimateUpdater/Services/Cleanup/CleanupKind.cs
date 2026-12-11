@@ -102,4 +102,11 @@ public enum CleanupKind
     /// and no clean step: the window reads <see cref="HibernationInfo"/> itself.
     /// </summary>
     HibernationInfo,
+
+    /// <summary>
+    /// A task the user wrote themselves (one folder, a file filter and an action): the whole definition travels on
+    /// <see cref="CleanupTarget.CustomTask"/>, run by <c>CustomCleanupExecutor</c>. Never in the built-in catalogue, never
+    /// part of an unattended run, never ticked by default.
+    /// </summary>
+    CustomTask,
 }

@@ -3,6 +3,7 @@ using System.IO.Enumeration;
 using Microsoft.Win32.SafeHandles;
 using UltimateUpdater.Services.App;
 using UltimateUpdater.Services.Elevation;
+using UltimateUpdater.Services.Install;
 using UltimateUpdater.Services.Support;
 
 namespace UltimateUpdater.Services.Cleanup.CustomTasks;
@@ -18,21 +19,23 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         StartAsync(task, measureOnly: true, progress: null, backgroundPriority, ct);
 
     /// <param name="backgroundPriority">Runs the work thread in background processing mode so the machine stays responsive.</param>
+    /// <param name="pause">Held between two files: a closed gate waits there until it opens or the run is stopped.</param>
     public Task<CustomTaskRunResult> RunAsync(
-        CustomCleanupTask task, IProgress<CleanupProgress>? progress, CancellationToken ct, bool backgroundPriority = false) =>
-        StartAsync(task, measureOnly: false, progress, backgroundPriority, ct);
+        CustomCleanupTask task, IProgress<CleanupProgress>? progress, CancellationToken ct, bool backgroundPriority = false,
+        PauseGate? pause = null) =>
+        StartAsync(task, measureOnly: false, progress, backgroundPriority, ct, pause: pause);
 
     /// <summary>
     /// The one way in for the elevated helper. Runs only when this process holds administrator rights AND the task
     /// itself says <see cref="CustomCleanupTask.RunElevated"/>, so a copy that was never asked for elevation can
     /// not be turned into one. Every folder rule stays in force; only the "needs admin" rule is lifted.
     /// </summary>
-    internal Task<CustomTaskRunResult> RunElevatedAsync(CustomCleanupTask task, CancellationToken ct) =>
-        StartAsync(task, measureOnly: false, progress: null, backgroundPriority: false, ct, elevatedEntry: true);
+    internal Task<CustomTaskRunResult> RunElevatedAsync(CustomCleanupTask task, CancellationToken ct, PauseGate? pause = null) =>
+        StartAsync(task, measureOnly: false, progress: null, backgroundPriority: false, ct, elevatedEntry: true, pause: pause);
 
     private Task<CustomTaskRunResult> StartAsync(
         CustomCleanupTask task, bool measureOnly, IProgress<CleanupProgress>? progress, bool backgroundPriority,
-        CancellationToken ct, bool elevatedEntry = false)
+        CancellationToken ct, bool elevatedEntry = false, PauseGate? pause = null)
     {
         ArgumentNullException.ThrowIfNull(task);
         var snapshot = task.Copy();
@@ -40,12 +43,12 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         {
             // The whole run is synchronous, so the mode begins and ends on this pool thread.
             using (backgroundPriority ? BackgroundWork.Enter() : null)
-                return Execute(snapshot, measureOnly, progress, elevatedEntry, ct);
+                return Execute(snapshot, measureOnly, progress, elevatedEntry, pause, ct);
         }, ct);
     }
 
     private CustomTaskRunResult Execute(
-        CustomCleanupTask task, bool measureOnly, IProgress<CleanupProgress>? progress, bool elevatedEntry, CancellationToken ct)
+        CustomCleanupTask task, bool measureOnly, IProgress<CleanupProgress>? progress, bool elevatedEntry, PauseGate? pause, CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
         if (elevatedEntry)
@@ -108,16 +111,16 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
             {
                 // One archive is written in one go: a file it could not take is not tried again on its own.
                 retryable = false;
-                MoveIntoOneArchive(task, sourcePath, sourcePins.FinalPath, files, filter, target, now, tally, ct);
+                MoveIntoOneArchive(task, sourcePath, sourcePins.FinalPath, files, filter, target, now, tally, pause, ct);
             }
             else
             {
-                RunFiles(task, sourcePins.FinalPath, files, filter, target, now, tally, ct, skippedFiles);
+                RunFiles(task, sourcePins.FinalPath, files, filter, target, now, tally, pause, ct, skippedFiles);
             }
         }
         else
         {
-            RunFiles(task, sourcePins.FinalPath, files, filter, target: null, now, tally, ct, skippedFiles);
+            RunFiles(task, sourcePins.FinalPath, files, filter, target: null, now, tally, pause, ct, skippedFiles);
         }
 
         // Files another program held get one more try after a pause, through the very same checks.
@@ -126,7 +129,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
             ct.WaitHandle.WaitOne(CleanupService.RetryDelay);
             ct.ThrowIfCancellationRequested();
             CleanupService.BeforeRetryForTest.Value?.Invoke();
-            RunFiles(task, sourcePins.FinalPath, skippedFiles, filter, retryTarget, now, tally, ct, retrying: true);
+            RunFiles(task, sourcePins.FinalPath, skippedFiles, filter, retryTarget, now, tally, pause, ct, retrying: true);
         }
 
         if (task.RemoveEmptySubfolders)
@@ -145,11 +148,13 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
     }
 
     private void RunFiles(CustomCleanupTask task, string rootFinal, IReadOnlyList<ListedFile> files,
-        TaskFilter filter, MoveTarget? target, DateTime now, RunTally tally, CancellationToken ct,
+        TaskFilter filter, MoveTarget? target, DateTime now, RunTally tally, PauseGate? pause, CancellationToken ct,
         List<ListedFile>? skippedOut = null, bool retrying = false)
     {
         foreach (var file in files)
         {
+            // Between files, so Pause takes hold within one file's worth of work and Stop leaves at once.
+            pause?.Wait(ct);
             ct.ThrowIfCancellationRequested();
 
             // The second attempt takes the file back out of the skipped figure first; a file that is skipped again is counted again.

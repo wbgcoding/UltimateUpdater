@@ -4985,4 +4985,205 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Movido para quarentena durante 14 dias</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Tarefas personalizadas</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Adicionar tarefa</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Cria a tua própria limpeza para uma pasta à tua escolha.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Editar tarefa</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Eliminar tarefa</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Eliminar a tarefa «{0}»? Os ficheiros não são alterados.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: tudo, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: mais antigos que {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: ficheiros com o nome {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: ficheiros maiores que {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: ficheiros menores que {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>eliminados</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>para a reciclagem</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>movidos para {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>comprimidos para {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minutos</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>horas</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>dias</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Executa com direitos de administrador</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Ainda não há tarefas. Adiciona uma para uma pasta que queiras manter arrumada.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>Os ficheiros correspondentes são eliminados em definitivo e não podem ser restaurados depois.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>Os ficheiros correspondentes vão para a reciclagem e podem ser restaurados a partir daí.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>Os ficheiros correspondentes são movidos para a pasta escolhida, comprimidos se quiseres, e removidos da origem.</value>
+  </data>
+  <data name="CustomTaskWindowTitleNew" xml:space="preserve">
+    <value>Nova tarefa de limpeza</value>
+  </data>
+  <data name="CustomTaskWindowTitleEdit" xml:space="preserve">
+    <value>Editar tarefa de limpeza</value>
+  </data>
+  <data name="CustomTaskName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="CustomTaskFolder" xml:space="preserve">
+    <value>Pasta</value>
+  </data>
+  <data name="CustomTaskBrowse" xml:space="preserve">
+    <value>Procurar…</value>
+  </data>
+  <data name="CustomTaskSubfolders" xml:space="preserve">
+    <value>Incluir subpastas</value>
+  </data>
+  <data name="CustomTaskWhat" xml:space="preserve">
+    <value>Que ficheiros</value>
+  </data>
+  <data name="CustomTaskWhatAll" xml:space="preserve">
+    <value>Tudo</value>
+  </data>
+  <data name="CustomTaskWhatOlder" xml:space="preserve">
+    <value>Mais antigos que</value>
+  </data>
+  <data name="CustomTaskWhatPattern" xml:space="preserve">
+    <value>O nome corresponde a</value>
+  </data>
+  <data name="CustomTaskWhatPatternHint" xml:space="preserve">
+    <value>Por exemplo *.pdf;*.tmp</value>
+  </data>
+  <data name="CustomTaskWhatLarger" xml:space="preserve">
+    <value>Maiores que</value>
+  </data>
+  <data name="CustomTaskWhatSmaller" xml:space="preserve">
+    <value>Menores que</value>
+  </data>
+  <data name="CustomTaskAction" xml:space="preserve">
+    <value>O que acontece</value>
+  </data>
+  <data name="CustomTaskActionDelete" xml:space="preserve">
+    <value>Eliminar em definitivo</value>
+  </data>
+  <data name="CustomTaskActionRecycle" xml:space="preserve">
+    <value>Mover para a reciclagem</value>
+  </data>
+  <data name="CustomTaskActionMove" xml:space="preserve">
+    <value>Mover para uma pasta</value>
+  </data>
+  <data name="CustomTaskZip" xml:space="preserve">
+    <value>Comprimir</value>
+  </data>
+  <data name="CustomTaskZipNone" xml:space="preserve">
+    <value>Não comprimir</value>
+  </data>
+  <data name="CustomTaskZipPerFile" xml:space="preserve">
+    <value>Um zip por ficheiro</value>
+  </data>
+  <data name="CustomTaskZipOne" xml:space="preserve">
+    <value>Tudo num só zip</value>
+  </data>
+  <data name="CustomTaskLevel" xml:space="preserve">
+    <value>Compressão</value>
+  </data>
+  <data name="CustomTaskLevelFastest" xml:space="preserve">
+    <value>Mais rápida</value>
+  </data>
+  <data name="CustomTaskLevelOptimal" xml:space="preserve">
+    <value>Equilibrada</value>
+  </data>
+  <data name="CustomTaskLevelSmallest" xml:space="preserve">
+    <value>Mais pequena</value>
+  </data>
+  <data name="CustomTaskPattern" xml:space="preserve">
+    <value>Nome do ficheiro</value>
+  </data>
+  <data name="CustomTaskPatternTokens" xml:space="preserve">
+    <value>Marcadores: {name} {task} {dd} {MM} {yyyy} {yy} {HH} {mm}</value>
+  </data>
+  <data name="CustomTaskPatternPreview" xml:space="preserve">
+    <value>Exemplo: {0}</value>
+  </data>
+  <data name="CustomTaskRemoveEmpty" xml:space="preserve">
+    <value>Remover subpastas vazias</value>
+  </data>
+  <data name="CustomTaskRunElevated" xml:space="preserve">
+    <value>Executar com direitos de administrador</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
+    <value>Com direitos de administrador, esta tarefa também pode limpar pastas que o Windows protege. Verifica bem a pasta e o filtro. O Windows pede permissão em cada execução, a menos que o serviço em segundo plano a execute. A reciclagem não está disponível.</value>
+  </data>
+  <data name="CustomTaskTest" xml:space="preserve">
+    <value>Testar</value>
+  </data>
+  <data name="CustomTaskTestResult" xml:space="preserve">
+    <value>{0} ficheiros, seriam afetados {1}.</value>
+  </data>
+  <data name="CustomTaskFolderTooltip" xml:space="preserve">
+    <value>A pasta que esta tarefa limpa. As pastas do Windows e dos programas não são permitidas.</value>
+  </data>
+  <data name="CustomTaskWhatTooltip" xml:space="preserve">
+    <value>Escolhe que ficheiros da pasta contam.</value>
+  </data>
+  <data name="CustomTaskActionTooltip" xml:space="preserve">
+    <value>Eliminar, enviar para a reciclagem ou mover os ficheiros, se quiseres comprimidos.</value>
+  </data>
+  <data name="CustomTaskPatternTooltip" xml:space="preserve">
+    <value>Como se chama o ficheiro ou zip movido.</value>
+  </data>
+  <data name="CustomTaskTestTooltip" xml:space="preserve">
+    <value>Conta os ficheiros correspondentes sem alterar nada.</value>
+  </data>
+  <data name="CustomTaskSubfoldersTooltip" xml:space="preserve">
+    <value>Procura também em todas as pastas abaixo.</value>
+  </data>
+  <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
+    <value>Após a execução, as pastas que ficaram vazias dentro da pasta da tarefa são removidas. A pasta da tarefa mantém-se.</value>
+  </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Só manual</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>As limpezas automáticas ignoram sempre esta área. Só é executada quando tu inicias a limpeza.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Não faz parte das limpezas automáticas</value>
+  </data>
 </root>

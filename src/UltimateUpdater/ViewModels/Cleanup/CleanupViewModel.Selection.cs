@@ -4,6 +4,7 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 
 namespace UltimateUpdater.ViewModels.Cleanup;
 
@@ -318,6 +319,7 @@ public partial class CleanupViewModel
             CleanupGroupKey.ProgramsAndLeftovers,
             CleanupGroupKey.TempFiles, CleanupGroupKey.Caches,
             CleanupGroupKey.WindowsMaintenance, CleanupGroupKey.SystemRepair,
+            CleanupGroupKey.CustomTasks,
         ];
 
         var lines = new List<string>();
@@ -332,9 +334,13 @@ public partial class CleanupViewModel
             lines.Add(groupBytes > 0 ? LabelValue.Join(groupTitle, ByteSize.Format(groupBytes)) : groupTitle);
             lines.AddRange(selected.Select(i => WillSkipForMissingAdmin(i)
                 ? "  • " + LabelValue.Join(i.Title, Loc["CleanupNeedsAdmin"])
-                : i.SelectedEntryBytes > 0
-                    ? "  • " + LabelValue.Join(i.Title, ByteSize.Format(i.SelectedEntryBytes))
-                    : $"  • {i.Title}"));
+                : i.Target.CustomTask is { } customTask
+                    ? "  • " + LabelValue.Join(i.Title, i.SelectedEntryBytes > 0
+                        ? CustomTaskText.ActionText(customTask) + ", " + ByteSize.Format(i.SelectedEntryBytes)
+                        : CustomTaskText.ActionText(customTask))
+                    : i.SelectedEntryBytes > 0
+                        ? "  • " + LabelValue.Join(i.Title, ByteSize.Format(i.SelectedEntryBytes))
+                        : $"  • {i.Title}"));
             lines.Add(string.Empty);
         }
 

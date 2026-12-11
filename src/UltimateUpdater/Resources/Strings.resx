@@ -4985,4 +4985,205 @@ Continue with admin rights?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Moved to quarantine for 14 days</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Custom tasks</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Add task</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Create your own cleanup for a folder of your choice.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Edit task</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Delete task</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Delete the task "{0}"? Files are not touched.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: everything, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: older than {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: files named {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: files bigger than {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: files smaller than {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>deleted</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>to the recycle bin</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>moved to {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>zipped to {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>days</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Runs with admin rights</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>No tasks yet. Add one for a folder you want to keep tidy.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>The matching files are deleted for good and cannot be restored afterwards.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>The matching files go to the recycle bin and can be restored from there.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>The matching files are moved to the folder you chose, optionally zipped, and removed from the source.</value>
+  </data>
+  <data name="CustomTaskWindowTitleNew" xml:space="preserve">
+    <value>New cleanup task</value>
+  </data>
+  <data name="CustomTaskWindowTitleEdit" xml:space="preserve">
+    <value>Edit cleanup task</value>
+  </data>
+  <data name="CustomTaskName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CustomTaskFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="CustomTaskBrowse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="CustomTaskSubfolders" xml:space="preserve">
+    <value>Include subfolders</value>
+  </data>
+  <data name="CustomTaskWhat" xml:space="preserve">
+    <value>Which files</value>
+  </data>
+  <data name="CustomTaskWhatAll" xml:space="preserve">
+    <value>Everything</value>
+  </data>
+  <data name="CustomTaskWhatOlder" xml:space="preserve">
+    <value>Older than</value>
+  </data>
+  <data name="CustomTaskWhatPattern" xml:space="preserve">
+    <value>Name matches</value>
+  </data>
+  <data name="CustomTaskWhatPatternHint" xml:space="preserve">
+    <value>For example *.pdf;*.tmp</value>
+  </data>
+  <data name="CustomTaskWhatLarger" xml:space="preserve">
+    <value>Bigger than</value>
+  </data>
+  <data name="CustomTaskWhatSmaller" xml:space="preserve">
+    <value>Smaller than</value>
+  </data>
+  <data name="CustomTaskAction" xml:space="preserve">
+    <value>What happens</value>
+  </data>
+  <data name="CustomTaskActionDelete" xml:space="preserve">
+    <value>Delete permanently</value>
+  </data>
+  <data name="CustomTaskActionRecycle" xml:space="preserve">
+    <value>Move to recycle bin</value>
+  </data>
+  <data name="CustomTaskActionMove" xml:space="preserve">
+    <value>Move to folder</value>
+  </data>
+  <data name="CustomTaskZip" xml:space="preserve">
+    <value>Compress</value>
+  </data>
+  <data name="CustomTaskZipNone" xml:space="preserve">
+    <value>Do not compress</value>
+  </data>
+  <data name="CustomTaskZipPerFile" xml:space="preserve">
+    <value>One zip per file</value>
+  </data>
+  <data name="CustomTaskZipOne" xml:space="preserve">
+    <value>All in one zip</value>
+  </data>
+  <data name="CustomTaskLevel" xml:space="preserve">
+    <value>Compression</value>
+  </data>
+  <data name="CustomTaskLevelFastest" xml:space="preserve">
+    <value>Fastest</value>
+  </data>
+  <data name="CustomTaskLevelOptimal" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="CustomTaskLevelSmallest" xml:space="preserve">
+    <value>Smallest</value>
+  </data>
+  <data name="CustomTaskPattern" xml:space="preserve">
+    <value>File name</value>
+  </data>
+  <data name="CustomTaskPatternTokens" xml:space="preserve">
+    <value>Placeholders: {name} {task} {dd} {MM} {yyyy} {yy} {HH} {mm}</value>
+  </data>
+  <data name="CustomTaskPatternPreview" xml:space="preserve">
+    <value>Example: {0}</value>
+  </data>
+  <data name="CustomTaskRemoveEmpty" xml:space="preserve">
+    <value>Remove empty subfolders</value>
+  </data>
+  <data name="CustomTaskRunElevated" xml:space="preserve">
+    <value>Run with admin rights</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
+    <value>With admin rights this task can also clean folders that Windows protects. Check the folder and the filter carefully. Windows asks for permission at every run, unless the background service runs it. The recycle bin is not available.</value>
+  </data>
+  <data name="CustomTaskTest" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="CustomTaskTestResult" xml:space="preserve">
+    <value>{0} files, {1} would be affected.</value>
+  </data>
+  <data name="CustomTaskFolderTooltip" xml:space="preserve">
+    <value>The folder this task cleans. Windows and program folders are not allowed.</value>
+  </data>
+  <data name="CustomTaskWhatTooltip" xml:space="preserve">
+    <value>Pick which files in the folder count.</value>
+  </data>
+  <data name="CustomTaskActionTooltip" xml:space="preserve">
+    <value>Delete, recycle or move the files, optionally compressed.</value>
+  </data>
+  <data name="CustomTaskPatternTooltip" xml:space="preserve">
+    <value>How the moved file or zip is named.</value>
+  </data>
+  <data name="CustomTaskTestTooltip" xml:space="preserve">
+    <value>Counts the matching files without changing anything.</value>
+  </data>
+  <data name="CustomTaskSubfoldersTooltip" xml:space="preserve">
+    <value>Also look in every folder below this one.</value>
+  </data>
+  <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
+    <value>After the run, folders left empty inside the task folder are removed. The task folder itself stays.</value>
+  </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Manual only</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Automatic cleanups always skip this area. It runs only when you start the cleanup yourself.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Not part of automatic cleanups</value>
+  </data>
 </root>

@@ -435,7 +435,7 @@ public static partial class ElevatedWorker
             else if (job.Kind == "uninstall-restore")
                 await QuarantineRestoreWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else if (job.Kind == CustomTaskWorker.JobKind)
-                await CustomTaskWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
+                await CustomTaskWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token, control.Pause);
             else if (job.Kind == HibernationWorker.JobKind)
                 await HibernationWorker.RunJobAsync(job.Payload, writer, job.Id, logging, control.Cancellation.Token);
             else if (job.Kind is CleanupRestoreWorker.RegistryJobKind or CleanupRestoreWorker.DriversJobKind)

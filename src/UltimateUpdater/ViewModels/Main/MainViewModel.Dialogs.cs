@@ -122,7 +122,7 @@ public partial class MainViewModel
         {
             _cleanupViewModel?.CancelScan();
             _cleanupViewModel?.Discard();
-            _cleanupViewModel = CreateCleanupViewModel();
+            _cleanupViewModel = CreateCleanupViewModel(withCustomTasks: true);
         }
 
         return _cleanupViewModel;
@@ -177,7 +177,7 @@ public partial class MainViewModel
         if (_cleanupViewModel is not null)
             return;
 
-        _cleanupViewModel = CreateCleanupViewModel();
+        _cleanupViewModel = CreateCleanupViewModel(withCustomTasks: true);
         CleanupPrescanTask = _cleanupViewModel.PrescanAsync();
     }
 
@@ -191,6 +191,10 @@ public partial class MainViewModel
         ApplyWaitingSelfUpdateWhenIdle();
         OnPropertyChanged(nameof(ToolbarCleanupText));
     }
+
+    /// <summary>True while the running cleanup is held with Pause: the toolbar broom holds its stroke like the one in the window.</summary>
+    [ObservableProperty]
+    private bool isCleanupPaused;
 
     private int _cleanupRunPercent;
 
@@ -213,10 +217,15 @@ public partial class MainViewModel
         ? string.Format(Loc["ToolbarCleanupRunning"], CleanupRunPercent)
         : Loc["ToolbarCleanupLabel"];
 
-    private CleanupViewModel CreateCleanupViewModel()
+    /// <summary>The view model the unattended runner works with: the built-in rows only. Custom tasks run through their own path there.</summary>
+    private CleanupViewModel CreateCleanupViewModel() => CreateCleanupViewModel(withCustomTasks: false);
+
+    /// <param name="withCustomTasks">True for the dialog: its last section lists the user's own tasks.</param>
+    private CleanupViewModel CreateCleanupViewModel(bool withCustomTasks)
     {
         var viewModel = new CleanupViewModel(
-            CleanupServiceOverride?.Invoke() ?? new Services.Cleanup.CleanupService(_logging), _logging, _settings, _elevated)
+            CleanupServiceOverride?.Invoke() ?? new Services.Cleanup.CleanupService(_logging), _logging, _settings, _elevated,
+            customTasks: withCustomTasks ? CustomCleanupTasks : null)
         {
             Clock = () => CleanupClock(),
         };
@@ -228,6 +237,8 @@ public partial class MainViewModel
                 CleanupRunPercent = (int)Math.Round(viewModel.CleanPercent);
                 IsCleanupRunning = viewModel.IsCleaning;
             }
+            else if (args.PropertyName == nameof(CleanupViewModel.IsPaused))
+                IsCleanupPaused = viewModel.IsPaused;
             else if (args.PropertyName == nameof(CleanupViewModel.CleanPercent))
                 CleanupRunPercent = (int)Math.Round(viewModel.CleanPercent);
             else if (args.PropertyName is nameof(CleanupViewModel.PrescanFinishedAt) or nameof(CleanupViewModel.IsScanning) or nameof(CleanupViewModel.Phase))

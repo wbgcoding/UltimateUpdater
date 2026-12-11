@@ -34,6 +34,9 @@ re-licenses a package.
 Brand marks shown in the update table are a separate matter, covered by
 [`NOTICE-brand-icons.md`](NOTICE-brand-icons.md).
 
+The two animated icons (broom, trash can) are derived from Fluent System Icons (MIT, Microsoft) as shipped
+inside WPF-UI; `tools/make-motion-icons.py` extracts the outlines.
+
 ## Inno Setup translations
 
 - Romanian translation by Alexandru Bogdan Munteanu from the [Inno Setup unofficial translations page](https://jrsoftware.org/files/istrans/).

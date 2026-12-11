@@ -152,6 +152,42 @@ and nothing runs until you press the button and confirm.
 | Registry | Orphaned uninstall entries and other safe-to-remove registry leftovers, only ever after a registry backup is written | Yes |
 | Drivers | Devices that are no longer connected but still carry a third-party driver, and third-party driver packages no device uses; never inbox drivers, every package exported to the data folder first (a copy also stays in `%ProgramData%\UltimateUpdater\driver-backups`), the backups of the last five runs are kept, all rows off by default; in the same section, older Python versions (off by default) | Yes |
 
+### Profiles
+
+The Profile picker above the list chooses which areas are ticked. Standard is the safe choice; Thorough adds system
+repair and SSD optimisation. Save current selection stores the ticked areas under a name of your own, so you can pick
+the same selection again later; the trash button beside a saved profile deletes only the saved selection, nothing on
+the PC changes. A profile also gives the command line (`--cleanup <profile>`) and the cleanup schedule something to
+run. The search field and the filter chips narrow the list; a hint beside the Clean button says when ticked rows are
+hidden by the filter. The dots in front of the rows rate each area (safe, moderate, risky); hover a dot for the reason, or open the legend
+above the list. Risky areas are off by default.
+
+### Browsers
+
+Every installed browser has its own group with cache, history, cookies, open tabs and sessions, and form entries. Each
+row says what it does and what you will notice afterwards. Ticking cookies or sessions shows a warning under the group:
+you will be logged out of websites. Bookmarks and saved passwords always stay. A browser that is open is skipped; close
+it and check again.
+
+### Your own tasks
+
+Add task creates a cleanup for a folder of your choice, for example to archive a download folder every week. A task
+names the folder (with or without subfolders), which files it takes (everything, older than, name matches, bigger than,
+smaller than) and what happens to them: delete for good, move to the recycle bin, or move to another folder, optionally
+zipped. The editor refuses folders that belong to Windows or hold programs or user accounts, network folders and paths
+through links; the Test button counts the matching files without touching anything. A task for a folder only
+administrators can change needs Run with admin rights and then cannot use the recycle bin. Tasks run only from the
+Cleanup window or from their own timer in Settings, Automation; they are never part of a profile or of Select all, and
+the window never starts one while the app itself runs with admin rights.
+
+### What else is big
+
+The button opens a window that lists the largest files and folders of a drive, so you can look at them yourself.
+Pick a drive, press Scan, switch between files and folders. A row opens its folder, copies its path, or, after a
+confirmation, moves to the recycle bin or is deleted for good. Rows that belong to Windows, a program or your account
+settings are marked with a lock and cannot be removed here. Folders the scan could not read are named below the list and
+are not counted.
+
 ## Automation
 
 Settings, Automation lets the app act on a schedule: look for updates, install them, clean up, or run one of your own

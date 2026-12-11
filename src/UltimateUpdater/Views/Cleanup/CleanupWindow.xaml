@@ -13,10 +13,6 @@
     <ui:FluentWindow.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- The cleaning-disk body/platter/hub/arm geometry, shared with the main toolbar's
-                     cleanup button; this window's own sparkle geometry stays below, since the
-                     toolbar button never shows it. -->
-                <ResourceDictionary Source="CleaningDiskGeometries.xaml"/>
                 <!-- The card, expander and toggle styles, converters and item templates: Cleanup/CleanupTemplates.xaml. -->
                 <cleanup:CleanupTemplates/>
             </ResourceDictionary.MergedDictionaries>
@@ -510,81 +506,23 @@
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
 
-                <!-- Centre while cleaning: a hard disk (a real drive body, platter ring and actuator arm) with a
-                     light slowly travelling across the body. The light is the same geometry as the body, used as
-                     an OpacityMask, so it cannot spill past the body's silhouette without a separate Clip; only
-                     the mask's RelativeTransform (a TranslateTransform) moves. The platter ring and the arm are
-                     drawn once at full opacity, never animated. Nothing here triggers a layout pass, the ring
-                     never rotates, and the whole thing is capped at 30 fps: this is ambient motion. The
+                <!-- Centre while cleaning: a broom sweeping (AnimatedBroomIcon, the Fluent broom glyph in two
+                     parts: the handle stands still, the head tilts and slides about it, three dust dots fade
+                     in and out once per stroke). It runs while the run goes and freezes where it is while
+                     the run is held; the motion limits are DESIGN.md "Bewegte Symbole". Nothing here
+                     triggers a layout pass and the clock is capped at 30 fps: this is ambient motion. The
                      percentage sits beneath, never behind the animation. -->
                 <Grid Visibility="{Binding IsCleaning, Converter={StaticResource BoolToVisibility}}">
                     <Grid x:Name="CenterScene" Width="140" Height="140"
                           HorizontalAlignment="Center" VerticalAlignment="Center"
-                          Margin="0,0,0,22" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
-                        <Grid.RenderTransform>
-                            <ScaleTransform x:Name="SurfaceBreathe"/>
-                        </Grid.RenderTransform>
-
-                        <!-- The drive body, platter ring and arm share one 24x24 design box (the approved
-                             reference drawing) scaled up together by this Viewbox, so the three stay aligned to each
-                             other exactly as drawn: scaling each Path on its own instead would stretch them
-                             against their own, different ink extents and throw the parts out of register. -->
-                        <Viewbox Width="108" Height="108" Stretch="Uniform">
-                            <Canvas Width="24" Height="24">
-                                <!-- The resting body, always at its own quiet fill
-                                     (CardBackgroundFillColorDefaultBrush, the elevated-surface brush a card uses,
-                                     opaque enough to still read against the page in the light theme) with a
-                                     themed edge stroke so the silhouette holds where fill and page are close in
-                                     tone. -->
-                                <Path x:Name="SurfaceBase" Data="{StaticResource CleaningDriveBodyOutlineGeometry}"
-                                      Fill="{DynamicResource CardBackgroundFillColorDefaultBrush}"
-                                      Stroke="{DynamicResource ControlStrokeColorDefaultBrush}" StrokeThickness="0.35"/>
-
-                                <!-- The travelling light: same shape as the body above, drawn in the accent
-                                     colour but only shown through a moving gradient mask, so its own
-                                     silhouette is what keeps the light inside the body's edge, not a Clip. -->
-                                <Path x:Name="SurfaceLight" Data="{StaticResource CleaningDriveBodyOutlineGeometry}"
-                                      Opacity="0.5" Fill="{DynamicResource AccentFillColorDefaultBrush}">
-                                    <Path.OpacityMask>
-                                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5" MappingMode="RelativeToBoundingBox">
-                                            <LinearGradientBrush.RelativeTransform>
-                                                <TranslateTransform x:Name="LightSlide" X="-0.75"/>
-                                            </LinearGradientBrush.RelativeTransform>
-                                            <GradientStop Color="Transparent" Offset="0"/>
-                                            <GradientStop Color="White" Offset="0.5"/>
-                                            <GradientStop Color="Transparent" Offset="1"/>
-                                        </LinearGradientBrush>
-                                    </Path.OpacityMask>
-                                </Path>
-
-                                <!-- The four screw holes, their own colour (same edge brush as the body's
-                                     stroke) rather than a cutout showing whatever sits behind the body. -->
-                                <Path x:Name="ScrewHoles" Data="{StaticResource CleaningDriveScrewHolesGeometry}"
-                                      Fill="{DynamicResource ControlStrokeColorDefaultBrush}"/>
-
-                                <!-- The platter: a recessed disc (ControlFillColorSecondaryBrush), an
-                                     accent-coloured STROKE ring drawn on top of its own edge (never filled: the
-                                     ring is not what fills with progress, that is the separate outer RingFill arc
-                                     around the whole dialog), the hub and its centre dot. Always drawn, never
-                                     masked or animated. -->
-                                <Path x:Name="PlatterDisc" Data="{StaticResource CleaningDrivePlatterDiscGeometry}"
-                                      Fill="{DynamicResource ControlFillColorSecondaryBrush}"/>
-                                <Path x:Name="PlatterRing" Data="{StaticResource CleaningDrivePlatterDiscGeometry}"
-                                      Stroke="{DynamicResource AccentFillColorDefaultBrush}" StrokeThickness="0.8"/>
-                                <Path x:Name="Hub" Data="{StaticResource CleaningDriveHubGeometry}"
-                                      Fill="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                <Path x:Name="HubDot" Data="{StaticResource CleaningDriveHubDotGeometry}"
-                                      Fill="{DynamicResource ControlFillColorSecondaryBrush}"/>
-                                <Path x:Name="ActuatorArm" Data="{StaticResource CleaningDriveArmGeometry}"
-                                      Fill="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                <Path x:Name="PivotDot" Data="{StaticResource CleaningDrivePivotDotGeometry}"
-                                      Fill="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
-                            </Canvas>
-                        </Viewbox>
-
+                          Margin="0,0,0,22" IsHitTestVisible="False">
+                        <controls:AnimatedBroomIcon x:Name="CleaningBroom" IconSize="108"
+                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                    IsAnimating="{Binding IsCleaning, Mode=OneWay}"
+                                                    IsHeld="{Binding IsPaused, Mode=OneWay}"/>
                     </Grid>
 
-                    <!-- Sits just below the drive body (108px Viewbox in a 140px scene lifted 11px above the
+                    <!-- Sits just below the broom (108px icon in a 140px scene lifted 11px above the
                          ring's centre) with a visible gap, and with the two lines under it still inside the
                          226px progress ring's own track. -->
                     <TextBlock Text="{Binding CleanPercentText}" FontSize="17" FontWeight="SemiBold"
@@ -665,6 +603,15 @@
                         <Border x:Name="CleanupLegendRiskyDot" Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center"
                                 Background="{DynamicResource SystemFillColorCriticalBrush}"/>
                         <TextBlock x:Name="CleanupLegendRiskyWord" Text="{Binding Loc[CleanupRiskRisky]}" FontSize="12" Margin="6,0,0,0"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                    <StackPanel x:Name="CleanupLegendManual" Orientation="Horizontal" VerticalAlignment="Center"
+                                Background="Transparent" Margin="14,0,0,0"
+                                ToolTip="{Binding Loc[CleanupNotAutomaticTooltip]}"
+                                AutomationProperties.Name="{Binding Loc[CleanupNotAutomaticTooltip]}">
+                        <ui:SymbolIcon x:Name="CleanupLegendManualIcon" Symbol="CalendarCancel16" FontSize="14" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="CleanupLegendManualWord" Text="{Binding Loc[CleanupNotAutomaticLegend]}" FontSize="12" Margin="6,0,0,0"
                                    VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     </StackPanel>
                 </StackPanel>
@@ -792,6 +739,7 @@
                                         <Binding Path="Items"/>
                                         <Binding Path="DataContext.ShowAllCategories" RelativeSource="{RelativeSource AncestorType=Window}"/>
                                         <Binding Path="IsVisibleUnderFilter"/>
+                                        <Binding Path="KeepsWhenEmpty"/>
                                     </MultiBinding>
                                 </Expander.Visibility>
                                 <Expander.Header>
@@ -814,7 +762,19 @@
                                                   Margin="0,0,8,0" IsThreeState="True"
                                                   IsChecked="{Binding IsSelected, Mode=OneWay}"
                                                   Command="{Binding ToggleSelectionCommand}"
-                                                  AutomationProperties.Name="{Binding Title}"/>
+                                                  AutomationProperties.Name="{Binding Title}">
+                                            <!-- Hidden, not collapsed, so the glyph and title keep their column: a custom
+                                                 task is ticked one by one, never by a group click. -->
+                                            <CheckBox.Style>
+                                                <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding KeepsWhenEmpty}" Value="True">
+                                                            <Setter Property="Visibility" Value="Hidden"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </CheckBox.Style>
+                                        </CheckBox>
 
                                         <!-- The section's own glyph, the one the status block shows while
                                              the section is being cleaned. Decorative: the title beside it
@@ -931,6 +891,23 @@
                                                    FontSize="11" TextWrapping="Wrap"
                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                     </StackPanel>
+
+                                    <!-- The custom tasks section: the button that opens the editor for a new task, and one
+                                         quiet line while there is none yet. -->
+                                    <DockPanel x:Name="CustomTasksActions" Margin="28,6,0,0" LastChildFill="True"
+                                               Visibility="{Binding KeepsWhenEmpty, Converter={StaticResource BoolToVisibility}}">
+                                        <ui:Button x:Name="AddCustomTaskButton" DockPanel.Dock="Left" Appearance="Secondary"
+                                                   Padding="10,4" Command="{Binding AddTaskCommand}"
+                                                   ToolTip="{Binding AddTaskTooltip}"
+                                                   AutomationProperties.Name="{Binding AddTaskText}"
+                                                   Content="{Binding AddTaskText}">
+                                            <ui:Button.Icon><ui:SymbolIcon Symbol="Add24" FontSize="14"/></ui:Button.Icon>
+                                        </ui:Button>
+                                        <TextBlock x:Name="CustomTasksEmptyHint" Margin="12,0,0,0" VerticalAlignment="Center"
+                                                   Text="{Binding EmptyHintText}" FontSize="11" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                   Visibility="{Binding ShowsEmptyHint, Converter={StaticResource BoolToVisibility}}"/>
+                                    </DockPanel>
                                     </StackPanel>
                                 </Expander.Header>
 

@@ -4,6 +4,7 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Cleanup.CustomTasks;
 
 namespace UltimateUpdater.ViewModels.Cleanup;
 
@@ -56,8 +57,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         int initialRecycleBinMinAgeDays = 0, Action<int>? onRecycleBinMinAgeDaysChanged = null)
     {
         Target = target;
+        NotAutomatic = IsManualOnly(target);
         isSelected = target.DefaultEnabled;
-        showsElevationHint = target.NeedsElevation;
+        showsElevationHint = target.NeedsElevation && target.Kind != CleanupKind.CustomTask;
         _onSelectionChanged = onSelectionChanged;
         _onPermanentlyExcludePath = onPermanentlyExcludePath;
         recycleBinMinAgeDays = initialRecycleBinMinAgeDays;
@@ -71,6 +73,19 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     public CleanupTarget Target { get; private set; }
 
+    /// <summary>True for an area automatic cleanups never touch (the headless rule), computed once: the rule reads only facts that do not change for a row. A custom task is not marked: it runs on its own schedule, so "manual only" would be wrong for it.</summary>
+    public bool NotAutomatic { get; }
+
+    internal static bool IsManualOnly(CleanupTarget target) =>
+        target.Kind != CleanupKind.CustomTask && !CleanupHeadlessRules.AllowsUnattended(target);
+
+    /// <summary>The detail line under a ticked manual-only row: this tick counts for a run you start yourself only.</summary>
+    public bool ShowsNotAutomaticDetail => NotAutomatic && IsSelected;
+
+    public string NotAutomaticTooltip => LocalizationService.Instance["CleanupNotAutomaticTooltip"];
+
+    public string NotAutomaticDetail => LocalizationService.Instance["CleanupNotAutomaticDetail"];
+
     /// <summary>A key lookup for ordinary targets; formatted with the target's own arguments for the per-drive defragmentation rows (drive letter, volume label), so several rows of the same kind stay readable.</summary>
     public string Title => Target.TitleArguments.Count == 0
         ? LocalizationService.Instance[Target.TitleKey]
@@ -82,7 +97,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     public override string ToString() => Title;
 
     /// <summary>A key lookup for ordinary targets. A drive row resolves each of <see cref="CleanupTarget.DescriptionWordKeys"/>, appends its byte size as the last argument and formats <see cref="CleanupTarget.DescriptionKey"/> with those. The recycle bin row names the age limit in force, so its text follows the setting.</summary>
-    public string Description => Target.Kind == CleanupKind.RecycleBin
+    public string Description => Target.Kind == CleanupKind.CustomTask && Target.CustomTask is { } customTask
+        ? CustomTaskText.Summary(customTask)
+        : Target.Kind == CleanupKind.RecycleBin
         ? string.Format(
             System.Globalization.CultureInfo.CurrentUICulture,
             LocalizationService.Instance[Target.DescriptionKey],
@@ -321,7 +338,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         || (Target.Kind == CleanupKind.DiskCleanup && !Target.RunsPreviousInstallations && !HasEntries);
 
     /// <summary>Marks the target as needing admin, which explains why some of it may be skipped.</summary>
-    public bool NeedsElevation => Target.NeedsElevation;
+    /// <summary>A custom task that wants administrator rights is not one of these: it runs through a helper of its own, so the shared helper, its measuring and its hints never take it.</summary>
+    public bool NeedsElevation => Target.NeedsElevation && Target.Kind != CleanupKind.CustomTask;
 
     /// <summary>True only while this target needs admin and the run does not have it; with the elevated helper running there is nothing to warn about.</summary>
     [ObservableProperty]
@@ -344,6 +362,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(Description));
         OnPropertyChanged(nameof(ConsequenceText));
         OnPropertyChanged(nameof(ShowsConsequenceLine));
+        OnPropertyChanged(nameof(NotAutomaticTooltip));
+        OnPropertyChanged(nameof(NotAutomaticDetail));
         OnPropertyChanged(nameof(BatteryHintText));
         OnPropertyChanged(nameof(LastDurationText));
         OnPropertyChanged(nameof(DefragLastRunText));
@@ -372,6 +392,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(RecycleAgeDaysText));
         RefreshMinAgeText();
         RefreshAdminMeasureText();
+        RefreshCustomTaskText();
 
         // The note of a skipped target was resolved when the run ended: say it again in the new language.
         if (RunState == CleanupTargetState.Skipped && SkipReason is { } reason && !IsCleaning)
@@ -410,6 +431,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
         OnPropertyChanged(nameof(ChosenSizeText));
         OnPropertyChanged(nameof(ShowsConsequenceLine));
+        OnPropertyChanged(nameof(ShowsNotAutomaticDetail));
         OnPropertyChanged(nameof(ShowsBatteryHint));
         RaiseSelectedRisk();
         _onSelectionChanged();

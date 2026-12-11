@@ -39,10 +39,10 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     [ObservableProperty]
     private bool isVisibleUnderFilter = true;
 
-    /// <summary>Re-reads the section's visibility and the figures that count only the rows the filter shows.</summary>
-    internal void RefreshFilter()
+    /// <summary>Re-reads the section's visibility and the figures that count only the rows the filter shows. The custom tasks section stays while it has no rows and no search or chip is active, so its "Add task" button stays reachable.</summary>
+    internal void RefreshFilter(bool filterActive = false)
     {
-        IsVisibleUnderFilter = Items.Any(i => i.IsVisibleUnderFilter);
+        IsVisibleUnderFilter = Items.Any(i => i.IsVisibleUnderFilter) || (KeepsWhenEmpty && !filterActive);
         OnPropertyChanged(nameof(IsSelected));
         OnPropertyChanged(nameof(ShowsBrowserWarning));
         OnPropertyChanged(nameof(SelectedCount));
@@ -56,10 +56,68 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
 
     public string RescanHeader => LocalizationService.Instance["CleanupRescanMenu"];
 
-    public IReadOnlyList<CleanupItemViewModel> Items { get; }
+    public IReadOnlyList<CleanupItemViewModel> Items { get; private set; }
 
     /// <summary>What the section's list binds to: the same rows, in catalogue order or, with "areas by size", biggest first. It follows a row's size while the scan fills it in.</summary>
-    public System.Windows.Data.ListCollectionView ItemsView { get; }
+    public System.Windows.Data.ListCollectionView ItemsView { get; private set; }
+
+    /// <summary>The custom tasks section is the one whose rows come and go while the window is open (tasks are added, edited and deleted), so it is the only one that swaps its members.</summary>
+    internal void ReplaceItems(IReadOnlyList<CleanupItemViewModel> items)
+    {
+        foreach (var old in Items)
+        {
+            old.PropertyChanged -= OnItemPropertyChanged;
+            old.PropertyChanged -= OnItemSizeChanged;
+        }
+
+        Items = items;
+        ItemsView = new System.Windows.Data.ListCollectionView(items.ToList());
+        foreach (var item in items)
+        {
+            item.PropertyChanged += OnItemPropertyChanged;
+            if (_sortedBySize)
+                item.PropertyChanged += OnItemSizeChanged;
+        }
+
+        if (_sortedBySize)
+            ItemsView.SortDescriptions.Add(new System.ComponentModel.SortDescription(nameof(CleanupItemViewModel.Bytes), System.ComponentModel.ListSortDirection.Descending));
+
+        OnPropertyChanged(nameof(Items));
+        OnPropertyChanged(nameof(ItemsView));
+        OnPropertyChanged(nameof(ShowsEmptyHint));
+        OnPropertyChanged(nameof(IsSelected));
+        OnPropertyChanged(nameof(ShowsBrowserWarning));
+        OnPropertyChanged(nameof(SelectedCount));
+        OnPropertyChanged(nameof(SelectedCountText));
+        OnPropertyChanged(nameof(SelectedBytes));
+        OnPropertyChanged(nameof(ChosenSizeText));
+        OnPropertyChanged(nameof(SelectedRiskLevel));
+        OnPropertyChanged(nameof(ShowsSelectedRisk));
+        OnPropertyChanged(nameof(SelectedRiskHint));
+        OnPropertyChanged(nameof(TotalBytes));
+        OnPropertyChanged(nameof(TotalFiles));
+        OnPropertyChanged(nameof(SizeText));
+        OnPropertyChanged(nameof(ShowsSize));
+        OnPropertyChanged(nameof(IsEmpty));
+        OnPropertyChanged(nameof(FreedBytes));
+        OnPropertyChanged(nameof(FreedText));
+        OnPropertyChanged(nameof(ShowsFreed));
+    }
+
+    /// <summary>The section that holds the user's own cleanup tasks. It stays in the list without rows and carries the "Add task" button instead of a group checkbox.</summary>
+    public bool KeepsWhenEmpty => Key == CleanupGroupKey.CustomTasks;
+
+    /// <summary>The "Add task" row under the custom tasks header. Set by the window's view model.</summary>
+    public System.Windows.Input.ICommand? AddTaskCommand { get; internal set; }
+
+    public string AddTaskText => LocalizationService.Instance["CustomTaskAdd"];
+
+    public string AddTaskTooltip => LocalizationService.Instance["CustomTaskAddTooltip"];
+
+    /// <summary>One quiet sentence while no task exists yet.</summary>
+    public bool ShowsEmptyHint => KeepsWhenEmpty && Items.Count == 0;
+
+    public string EmptyHintText => LocalizationService.Instance["CustomTaskEmpty"];
 
     /// <summary>Orders the rows inside this section by size (largest first), or back to the catalogue order. A row that gets its size later moves then: the section re-sorts when a row's size changes while "by size" is on.</summary>
     internal void ApplyAreaSort(bool bySize)
@@ -168,8 +226,17 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     /// <summary>The rows the header checkbox acts on: eligible and not skipped for missing admin rights, so ticking them all ends in the checked state.</summary>
     private int TogglableCount => Items.Count(i => IsEligibleForGroupToggle(i) && i.IsVisibleUnderFilter && !_skipsForMissingAdmin(i));
 
-    public string SelectedCountText =>
-        string.Format(LocalizationService.Instance[VisibleCount == 1 ? "CleanupSelectedCountOne" : "CleanupSelectedCount"], SelectedCount, VisibleCount);
+    /// <summary>"3 of 5 areas selected". The custom tasks section counts every task and every tick: its rows are never part of a group-wide toggle, so the eligible-row count would read "0 of 0".</summary>
+    public string SelectedCountText
+    {
+        get
+        {
+            var (selected, shown) = KeepsWhenEmpty
+                ? (Items.Count(i => i.IsSelected), Items.Count(i => i.IsVisibleUnderFilter))
+                : (SelectedCount, VisibleCount);
+            return string.Format(LocalizationService.Instance[shown == 1 ? "CleanupSelectedCountOne" : "CleanupSelectedCount"], selected, shown);
+        }
+    }
 
     /// <summary>The worst level among the ticked rows and their ticked detail rows, Safe when nothing is ticked. Drives the dot beside the title, so a collapsed category still shows that something ticked inside it is not harmless.</summary>
     public CleanupRiskLevel SelectedRiskLevel =>
@@ -270,5 +337,8 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         OnPropertyChanged(nameof(RegistryBackupNoteText));
         OnPropertyChanged(nameof(NoSpaceHintText));
         OnPropertyChanged(nameof(BrowserWarningText));
+        OnPropertyChanged(nameof(AddTaskText));
+        OnPropertyChanged(nameof(AddTaskTooltip));
+        OnPropertyChanged(nameof(EmptyHintText));
     }
 }

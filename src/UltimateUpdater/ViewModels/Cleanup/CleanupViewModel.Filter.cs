@@ -92,7 +92,7 @@ public partial class CleanupViewModel
         }
 
         foreach (var group in Groups)
-            group.RefreshFilter();
+            group.RefreshFilter(IsFilterActive);
 
         if (openMatchingSections)
             ApplySearchExpansion(query);

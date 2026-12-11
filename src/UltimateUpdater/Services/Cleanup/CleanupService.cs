@@ -15,7 +15,7 @@ public partial class CleanupService(LoggingService logging)
     /// on a live dev machine can run for minutes, far past a test's own patience.</summary>
     public virtual Task<CleanupScanResult> ScanAsync(
         CleanupTarget target, CancellationToken cancellationToken, int recycleBinMinAgeDays = 0) =>
-        Task.Run(() =>
+        target.Kind == CleanupKind.CustomTask ? ScanCustomTaskAsync(target, cancellationToken) : Task.Run(() =>
         {
             // A scan nobody is waiting on (the startup prescan, no window attached) runs in background
             // thread mode to keep the rest of the machine responsive. A scan for an open window does not:
@@ -134,6 +134,7 @@ public partial class CleanupService(LoggingService logging)
             CleanupKind.DockerBuildCache => await CleanDockerBuildCacheAsync(target, excludedEntryPaths, cancellationToken),
             CleanupKind.OldDotnetVersions => await CleanOldDotnetVersionsAsync(confirmedEntryPaths, progress, cancellationToken),
             CleanupKind.RestorePoints => TrimRestorePoints(progress, cancellationToken),
+            CleanupKind.CustomTask => await CleanCustomTaskAsync(target, progress, cancellationToken, pause),
             _ => new CleanupOutcome(0, 0, 0),
         }, cancellationToken);
 

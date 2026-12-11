@@ -42,4 +42,9 @@ public readonly record struct CleanupScanResult(long Bytes, int Files, int Skipp
     /// <summary>Populated only for <see cref="CleanupKind.OldPythonVersions"/>: one row per interpreter
     /// older than the newest of its own architecture.</summary>
     public IReadOnlyList<PythonVersionCandidate>? PythonVersionCandidates { get; init; }
+
+    /// <summary>Set only by <see cref="CleanupKind.CustomTask"/>: the text key of why the task could not be measured
+    /// (its folder is blocked, missing or needs administrator rights). Such a result says nothing about the folder, so the
+    /// row shows the reason and never "nothing to clean".</summary>
+    public string? RefusedKey { get; init; }
 }

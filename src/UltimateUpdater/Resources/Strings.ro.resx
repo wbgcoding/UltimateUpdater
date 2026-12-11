@@ -4985,4 +4985,205 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Mutat în carantină pentru 14 zile</value>
   </data>
+  <data name="CleanupGroupCustomTasks" xml:space="preserve">
+    <value>Sarcini personalizate</value>
+  </data>
+  <data name="CustomTaskRowTitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="CustomTaskAdd" xml:space="preserve">
+    <value>Adaugă sarcină</value>
+  </data>
+  <data name="CustomTaskAddTooltip" xml:space="preserve">
+    <value>Creează propria curățare pentru un dosar la alegere.</value>
+  </data>
+  <data name="CustomTaskEdit" xml:space="preserve">
+    <value>Editează sarcina</value>
+  </data>
+  <data name="CustomTaskDelete" xml:space="preserve">
+    <value>Șterge sarcina</value>
+  </data>
+  <data name="CustomTaskDeleteConfirm" xml:space="preserve">
+    <value>Ștergi sarcina „{0}”? Fișierele nu sunt atinse.</value>
+  </data>
+  <data name="CustomTaskSummaryAll" xml:space="preserve">
+    <value>{0}: tot, {1}</value>
+  </data>
+  <data name="CustomTaskSummaryOlder" xml:space="preserve">
+    <value>{0}: mai vechi de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryPattern" xml:space="preserve">
+    <value>{0}: fișiere numite {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummaryLarger" xml:space="preserve">
+    <value>{0}: fișiere mai mari de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskSummarySmaller" xml:space="preserve">
+    <value>{0}: fișiere mai mici de {1}, {2}</value>
+  </data>
+  <data name="CustomTaskActionDeleteShort" xml:space="preserve">
+    <value>șterse</value>
+  </data>
+  <data name="CustomTaskActionRecycleShort" xml:space="preserve">
+    <value>în Coșul de reciclare</value>
+  </data>
+  <data name="CustomTaskActionMoveShort" xml:space="preserve">
+    <value>mutate în {0}</value>
+  </data>
+  <data name="CustomTaskActionZipShort" xml:space="preserve">
+    <value>arhivate în {0}</value>
+  </data>
+  <data name="CustomTaskUnitMinutes" xml:space="preserve">
+    <value>minute</value>
+  </data>
+  <data name="CustomTaskUnitHours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="CustomTaskUnitDays" xml:space="preserve">
+    <value>zile</value>
+  </data>
+  <data name="CustomTaskRowAdminNote" xml:space="preserve">
+    <value>Rulează cu drepturi de administrator</value>
+  </data>
+  <data name="CustomTaskEmpty" xml:space="preserve">
+    <value>Încă nu există sarcini. Adaugă una pentru un dosar pe care vrei să-l ții în ordine.</value>
+  </data>
+  <data name="CustomTaskConsequenceDelete" xml:space="preserve">
+    <value>Fișierele potrivite sunt șterse definitiv și nu mai pot fi restaurate.</value>
+  </data>
+  <data name="CustomTaskConsequenceRecycle" xml:space="preserve">
+    <value>Fișierele potrivite merg în Coșul de reciclare și pot fi restaurate de acolo.</value>
+  </data>
+  <data name="CustomTaskConsequenceMove" xml:space="preserve">
+    <value>Fișierele potrivite sunt mutate în dosarul ales, arhivate dacă vrei, și scoase din sursă.</value>
+  </data>
+  <data name="CustomTaskWindowTitleNew" xml:space="preserve">
+    <value>Sarcină nouă de curățare</value>
+  </data>
+  <data name="CustomTaskWindowTitleEdit" xml:space="preserve">
+    <value>Editează sarcina de curățare</value>
+  </data>
+  <data name="CustomTaskName" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="CustomTaskFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="CustomTaskBrowse" xml:space="preserve">
+    <value>Răsfoiește…</value>
+  </data>
+  <data name="CustomTaskSubfolders" xml:space="preserve">
+    <value>Include subfolderele</value>
+  </data>
+  <data name="CustomTaskWhat" xml:space="preserve">
+    <value>Ce fișiere</value>
+  </data>
+  <data name="CustomTaskWhatAll" xml:space="preserve">
+    <value>Tot</value>
+  </data>
+  <data name="CustomTaskWhatOlder" xml:space="preserve">
+    <value>Mai vechi de</value>
+  </data>
+  <data name="CustomTaskWhatPattern" xml:space="preserve">
+    <value>Numele se potrivește cu</value>
+  </data>
+  <data name="CustomTaskWhatPatternHint" xml:space="preserve">
+    <value>De exemplu *.pdf;*.tmp</value>
+  </data>
+  <data name="CustomTaskWhatLarger" xml:space="preserve">
+    <value>Mai mari de</value>
+  </data>
+  <data name="CustomTaskWhatSmaller" xml:space="preserve">
+    <value>Mai mici de</value>
+  </data>
+  <data name="CustomTaskAction" xml:space="preserve">
+    <value>Ce se întâmplă</value>
+  </data>
+  <data name="CustomTaskActionDelete" xml:space="preserve">
+    <value>Șterge definitiv</value>
+  </data>
+  <data name="CustomTaskActionRecycle" xml:space="preserve">
+    <value>Mută în coșul de reciclare</value>
+  </data>
+  <data name="CustomTaskActionMove" xml:space="preserve">
+    <value>Mută într-un folder</value>
+  </data>
+  <data name="CustomTaskZip" xml:space="preserve">
+    <value>Comprimare</value>
+  </data>
+  <data name="CustomTaskZipNone" xml:space="preserve">
+    <value>Nu comprima</value>
+  </data>
+  <data name="CustomTaskZipPerFile" xml:space="preserve">
+    <value>Un zip pe fișier</value>
+  </data>
+  <data name="CustomTaskZipOne" xml:space="preserve">
+    <value>Totul într-un singur zip</value>
+  </data>
+  <data name="CustomTaskLevel" xml:space="preserve">
+    <value>Nivel de comprimare</value>
+  </data>
+  <data name="CustomTaskLevelFastest" xml:space="preserve">
+    <value>Cea mai rapidă</value>
+  </data>
+  <data name="CustomTaskLevelOptimal" xml:space="preserve">
+    <value>Echilibrată</value>
+  </data>
+  <data name="CustomTaskLevelSmallest" xml:space="preserve">
+    <value>Cea mai mică</value>
+  </data>
+  <data name="CustomTaskPattern" xml:space="preserve">
+    <value>Nume fișier</value>
+  </data>
+  <data name="CustomTaskPatternTokens" xml:space="preserve">
+    <value>Substituenți: {name} {task} {dd} {MM} {yyyy} {yy} {HH} {mm}</value>
+  </data>
+  <data name="CustomTaskPatternPreview" xml:space="preserve">
+    <value>Exemplu: {0}</value>
+  </data>
+  <data name="CustomTaskRemoveEmpty" xml:space="preserve">
+    <value>Elimină subfolderele goale</value>
+  </data>
+  <data name="CustomTaskRunElevated" xml:space="preserve">
+    <value>Rulează cu drepturi de administrator</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
+    <value>Cu drepturi de administrator, această sarcină poate curăța și foldere pe care Windows le protejează. Verifică atent folderul și filtrul. Windows cere permisiunea la fiecare rulare, cu excepția cazului în care o rulează serviciul din fundal. Coșul de reciclare nu este disponibil.</value>
+  </data>
+  <data name="CustomTaskTest" xml:space="preserve">
+    <value>Testează</value>
+  </data>
+  <data name="CustomTaskTestResult" xml:space="preserve">
+    <value>{0} fișiere, ar fi afectați {1}.</value>
+  </data>
+  <data name="CustomTaskFolderTooltip" xml:space="preserve">
+    <value>Folderul pe care îl curăță această sarcină. Folderele Windows și ale programelor nu sunt permise.</value>
+  </data>
+  <data name="CustomTaskWhatTooltip" xml:space="preserve">
+    <value>Alege ce fișiere din folder se iau în calcul.</value>
+  </data>
+  <data name="CustomTaskActionTooltip" xml:space="preserve">
+    <value>Șterge, mută în coșul de reciclare sau mută fișierele, opțional comprimate.</value>
+  </data>
+  <data name="CustomTaskPatternTooltip" xml:space="preserve">
+    <value>Cum se numește fișierul sau zip-ul mutat.</value>
+  </data>
+  <data name="CustomTaskTestTooltip" xml:space="preserve">
+    <value>Numără fișierele potrivite fără să modifice nimic.</value>
+  </data>
+  <data name="CustomTaskSubfoldersTooltip" xml:space="preserve">
+    <value>Caută și în toate folderele de sub acesta.</value>
+  </data>
+  <data name="CustomTaskRemoveEmptyTooltip" xml:space="preserve">
+    <value>După rulare, folderele rămase goale din folderul sarcinii sunt șterse. Folderul sarcinii rămâne.</value>
+  </data>
+  <data name="CleanupNotAutomaticLegend" xml:space="preserve">
+    <value>Doar manual</value>
+  </data>
+  <data name="CleanupNotAutomaticTooltip" xml:space="preserve">
+    <value>Curățările automate omit întotdeauna această zonă. Rulează doar când pornești tu curățarea.</value>
+  </data>
+  <data name="CleanupNotAutomaticDetail" xml:space="preserve">
+    <value>Nu face parte din curățările automate</value>
+  </data>
 </root>

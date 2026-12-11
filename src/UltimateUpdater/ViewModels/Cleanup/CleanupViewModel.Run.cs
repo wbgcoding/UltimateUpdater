@@ -277,9 +277,6 @@ public partial class CleanupViewModel
         _liveFreedShown = 0;
         FreedBytes = 0;
 
-        Activity = NeutralActivity;
-        _lastProgressTick = 0;
-
         SkippedFiles = 0;
         SkippedBytes = 0;
         ProtectedFiles = 0;
@@ -484,9 +481,11 @@ public partial class CleanupViewModel
         try
         {
             // The elevated helper owns the targets that need admin; the rest run here. A helper that dropped out falls back to a local pass.
-            var outcome = elevatedTargets.Contains(item)
-                ? await CleanElevatedAsync(item, progress, cancellationToken) ?? await FallBackLocallyAsync()
-                : await CleanLocallyAsync();
+            var outcome = item.Target is { Kind: CleanupKind.CustomTask, CustomTask.RunElevated: true }
+                ? await CleanElevatedCustomTaskAsync(item.Target.CustomTask, cancellationToken)
+                : elevatedTargets.Contains(item)
+                    ? await CleanElevatedAsync(item, progress, cancellationToken) ?? await FallBackLocallyAsync()
+                    : await CleanLocallyAsync();
 
             // What the helper confirmed before it dropped stays counted once; the local pass reports from zero on top of it.
             async Task<CleanupOutcome> FallBackLocallyAsync()

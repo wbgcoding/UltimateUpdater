@@ -25,6 +25,7 @@ public sealed class CleanupGroupIconConverter : IValueConverter
         CleanupGroupKey.Drivers => SymbolRegular.DeveloperBoard24,
         CleanupGroupKey.ProgramsAndLeftovers => SymbolRegular.AppGeneric24,
         CleanupGroupKey.Browser => SymbolRegular.GlobeDesktop24,
+        CleanupGroupKey.CustomTasks => SymbolRegular.TaskListSquareLtr24,
         _ => SymbolRegular.Broom24,
     };
 

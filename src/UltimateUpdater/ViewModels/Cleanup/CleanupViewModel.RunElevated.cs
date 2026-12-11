@@ -284,6 +284,8 @@ public partial class CleanupViewModel
         CleanupKind.SystemRepair or CleanupKind.RestorePoints => "cleanup-repair",
         // The machine-lane picks of the leftover programs row (Program Files, ProgramData) move into the machine quarantine on their own job kind.
         CleanupKind.LeftoverInstalls => CleanupWorker.LeftoverQuarantineKind,
+        // A custom task never goes through this shared helper: it has its own host and payload (CustomTaskElevatedRunner).
+        CleanupKind.CustomTask => throw new InvalidOperationException("A custom task runs through CustomTaskElevatedRunner, not the shared cleanup helper."),
         CleanupKind.DiskCleanup => "cleanup-diskcleanup",
         CleanupKind.Defragmentation => "cleanup-defrag",
         CleanupKind.RegistryCleanup or CleanupKind.DriverCleanup or CleanupKind.OldPythonVersions => "cleanup-registry",
