@@ -1794,7 +1794,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Nowa wersja instaluje się inaczej niż obecnie zainstalowana wersja.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Odinstaluj program, a następnie zainstaluj go ponownie.</value>
+    <value>Odinstaluj starą wersję i zainstaluj nową albo zaktualizuj program z jego własnego poziomu. Nie jest ponawiane automatycznie.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Instalator producenta zakończył się niepowodzeniem z własnym kodem błędu {0}.</value>

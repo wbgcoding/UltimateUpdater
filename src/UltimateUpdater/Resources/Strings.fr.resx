@@ -1794,7 +1794,7 @@ Continuer avec les droits administrateur ?</value>
     <value>La nouvelle version s'installe d'une autre manière que celle déjà installée.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Désinstallez le programme, puis installez-le de nouveau.</value>
+    <value>Désinstallez l'ancienne version et installez la nouvelle, ou mettez le programme à jour depuis son propre menu. Aucune nouvelle tentative automatique n'est faite.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Le programme d'installation de l'éditeur a échoué avec son propre code d'erreur {0}.</value>

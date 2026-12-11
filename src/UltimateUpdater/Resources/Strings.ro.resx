@@ -1794,7 +1794,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Versiunea nouă se instalează într-un mod diferit față de cea instalată.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Dezinstalați programul, apoi instalați-l din nou.</value>
+    <value>Dezinstalați versiunea veche și instalați-o pe cea nouă sau actualizați programul din interiorul lui. Nu se reîncearcă automat.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Programul de instalare al furnizorului a eșuat cu propriul său cod de eroare {0}.</value>

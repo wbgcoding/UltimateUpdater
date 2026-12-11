@@ -208,6 +208,50 @@ public partial class MainViewModelTests
         }
     }
 
+    private static void ApplyFailureAndTrack(MainViewModel viewModel, UpdateRowViewModel row, string detail)
+    {
+        row.ApplyInstallStatus(new InstallItemStatus(row.SourceId, row.Item.Id, 0, "failed", false, "failed") { Detail = detail });
+        typeof(MainViewModel).GetMethod("TrackPersistentFailure", BindingFlags.NonPublic | BindingFlags.Instance)!
+            .Invoke(viewModel, [row]);
+    }
+
+    /// <summary>winget's different-install-technology refusal (0x8A15008E) is the same on every run until the
+    /// user acts, so its FIRST failure already flags the row: automatic mode skips it from then on, and the flag
+    /// survives a restart (a real laptop retried it on every run).</summary>
+    [Fact]
+    public void A_different_install_technology_refusal_flags_the_row_on_the_first_failure()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var viewModel = CreateWithSettings([], out var settings);
+            var row = new UpdateRowViewModel(Item("Synology.DriveClient", "Synology Drive Client", "winget"));
+            viewModel.Updates.Add(row);
+
+            ApplyFailureAndTrack(viewModel, row, "Installing Synology.DriveClient failed (exit 0x8A15008E).");
+
+            Assert.Equal(RowInstallState.NeedsManualWork, row.InstallState);
+            Assert.False(row.CanInstall);
+            Assert.True(settings.Current.PersistentFailures["winget:Synology.DriveClient"].Count >= 3);
+        });
+    }
+
+    /// <summary>An ordinary classified failure keeps the three-strikes rule: the at-once flag is only for the
+    /// refusals that never change on their own.</summary>
+    [Fact]
+    public void An_ordinary_classified_failure_is_not_flagged_on_the_first_failure()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var viewModel = CreateWithSettings([], out _);
+            var row = new UpdateRowViewModel(Item("Some.Tool", "Some Tool", "winget"));
+            viewModel.Updates.Add(row);
+
+            ApplyFailureAndTrack(viewModel, row, "Installing Some.Tool failed (exit 0x80070005).");
+
+            Assert.Equal(RowInstallState.Failed, row.InstallState);
+        });
+    }
+
     /// <summary>
     /// Three installs that fail the SAME classified way in a row flag the row as needing manual work
     /// instead of leaving it as an ordinary retryable failure forever. The first two

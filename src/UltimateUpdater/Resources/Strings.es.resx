@@ -1794,7 +1794,7 @@ Esto no se puede deshacer.</value>
     <value>La nueva versión se instala de una manera diferente a la instalada.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Desinstala el programa y vuelve a instalarlo.</value>
+    <value>Desinstala la versión antigua e instala la nueva, o actualiza el programa desde dentro de él. No se reintenta automáticamente.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>El instalador del proveedor falló con su propio código de error {0}.</value>

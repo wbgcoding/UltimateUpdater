@@ -1794,7 +1794,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yeni sürüm, yüklü olandan farklı bir şekilde yükleniyor.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Programı kaldırın, ardından yeniden yükleyin.</value>
+    <value>Eski sürümü kaldırıp yenisini yükleyin ya da programı kendi içinden güncelleyin. Otomatik olarak yeniden denenmez.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Üreticinin yükleyicisi kendi hata kodu {0} ile başarısız oldu.</value>

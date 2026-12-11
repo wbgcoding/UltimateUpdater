@@ -1794,7 +1794,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>新しいバージョンは、インストール済みのバージョンとは異なる方法でインストールされます。</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>プログラムをアンインストールしてから、もう一度インストールしてください。</value>
+    <value>古いバージョンをアンインストールして新しいバージョンをインストールするか、プログラム自身の更新機能で更新してください。自動では再試行されません。</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>提供元のインストーラーが独自のエラーコード {0} で失敗しました。</value>

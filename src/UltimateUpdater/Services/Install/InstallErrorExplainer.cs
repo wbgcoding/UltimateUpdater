@@ -33,7 +33,8 @@ public sealed record InstallErrorExplanation(
     bool AllowsAutomaticRetry = false,
     bool UseAsRowText = false,
     bool CountsAsFailure = true,
-    bool OffersReinstall = false)
+    bool OffersReinstall = false,
+    bool NeedsHandWorkAtOnce = false)
 {
     /// <summary>
     /// The cause is plain enough to be the row's own line instead of the generic "install failed": the single
@@ -48,6 +49,11 @@ public sealed record InstallErrorExplanation(
     // OffersReinstall: only winget's different-install-technology refusal (0x8A15008E), where removing the old
     // version and installing the new one is the fix. Not the no-uninstall-info case (nothing to run) nor a
     // stale hash (clears by itself).
+
+    // NeedsHandWorkAtOnce: the refusal is the same on every run and only the user's own action changes it
+    // (0x8A15008E, 0x8A15002F), so the row goes to "needs manual work" on the first failure instead of after
+    // the third: an automatic run never queues it again, the explanation and (for 0x8A15008E) the reinstall
+    // button stay on the row.
 
     /// <summary>The interactive-retry eligibility test, deliberately narrow, see InstallErrorExplainer's own table.</summary>
     public bool AllowsInteractiveRetry => Classification == InstallErrorClassification.Recoverable;
@@ -420,10 +426,11 @@ public static class InstallErrorExplainer
 
     private static readonly InstallErrorExplanation DifferentInstallTechnologyExplanation = new(
         "InstallErrorWingetDifferentTechWhat", [], "InstallErrorWingetDifferentTechNow", [], InstallErrorClassification.ManualWork,
-        OffersReinstall: true);
+        OffersReinstall: true, NeedsHandWorkAtOnce: true);
 
     private static readonly InstallErrorExplanation NoUninstallInfoExplanation = new(
-        "InstallErrorWingetNoUninstallWhat", [], "InstallErrorWingetNoUninstallNow", [], InstallErrorClassification.ManualWork);
+        "InstallErrorWingetNoUninstallWhat", [], "InstallErrorWingetNoUninstallNow", [], InstallErrorClassification.ManualWork,
+        NeedsHandWorkAtOnce: true);
 
     // ---- Windows Update's own codes/HRESULTs, matched by fixed English wording and hex value
     // instead of the vendor-exit-code regexes above; see WuResultCodeRegex's own doc comment. ----

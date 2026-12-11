@@ -243,6 +243,7 @@ public class InstallErrorExplainerTests
         Assert.Equal(InstallErrorClassification.ManualWork, explanation!.Classification);
         Assert.False(explanation.AllowsInteractiveRetry);
         Assert.False(explanation.AllowsAutomaticRetry);
+        Assert.True(explanation.NeedsHandWorkAtOnce);
         Assert.Equal("InstallErrorWingetDifferentTechWhat", explanation.WhatHappenedKey);
     }
 

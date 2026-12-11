@@ -1794,7 +1794,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>De nieuwe versie wordt op een andere manier geïnstalleerd dan de geïnstalleerde versie.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Verwijder het programma en installeer het daarna opnieuw.</value>
+    <value>Verwijder de oude versie en installeer de nieuwe, of werk het programma bij vanuit het programma zelf. Het wordt niet automatisch opnieuw geprobeerd.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Het installatieprogramma van de leverancier mislukte met eigen foutcode {0}.</value>

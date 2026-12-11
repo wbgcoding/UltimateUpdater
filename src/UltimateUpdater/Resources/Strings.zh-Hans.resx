@@ -1794,7 +1794,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>新版本的安装方式与已安装的版本不同。</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>请先卸载该程序，然后重新安装。</value>
+    <value>请卸载旧版本并安装新版本，或在程序内部自行更新。不会自动重试。</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>供应商的安装程序以其自身的错误代码 {0} 失败。</value>

@@ -1794,7 +1794,7 @@ Continue with admin rights?</value>
     <value>The new version installs in a different way than the installed one.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Uninstall the program, then install it again.</value>
+    <value>Uninstall the old version and install the new one, or update it from inside the program itself. It is not retried automatically.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>The vendor's installer failed with its own error code {0}.</value>

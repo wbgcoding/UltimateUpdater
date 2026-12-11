@@ -1794,7 +1794,7 @@ Continuare con privilegi di amministratore?</value>
     <value>La nuova versione si installa in un modo diverso da quella installata.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Disinstallare il programma, quindi installarlo di nuovo.</value>
+    <value>Disinstallare la vecchia versione e installare la nuova, oppure aggiornare il programma dal suo interno. Non viene ritentato automaticamente.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Il programma di installazione del fornitore non è riuscito con il proprio codice di errore {0}.</value>

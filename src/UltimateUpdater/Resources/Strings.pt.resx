@@ -1794,7 +1794,7 @@ Continuar com direitos de administrador?</value>
     <value>A nova versão é instalada de forma diferente da versão instalada.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Desinstale o programa e instale-o novamente.</value>
+    <value>Desinstale a versão antiga e instale a nova, ou atualize o programa a partir dele próprio. Não é repetido automaticamente.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>O instalador do fornecedor falhou com o seu próprio código de erro {0}.</value>

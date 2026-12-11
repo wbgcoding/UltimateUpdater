@@ -1794,7 +1794,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Die neue Version wird anders installiert als die vorhandene.</value>
   </data>
   <data name="InstallErrorWingetDifferentTechNow" xml:space="preserve">
-    <value>Programm deinstallieren und danach neu installieren.</value>
+    <value>Alte Version deinstallieren und die neue installieren, oder das Programm in sich selbst aktualisieren. Es wird nicht automatisch erneut versucht.</value>
   </data>
   <data name="InstallErrorGenericWhat" xml:space="preserve">
     <value>Das Installationsprogramm des Herstellers ist mit dem eigenen Fehlercode {0} fehlgeschlagen.</value>
