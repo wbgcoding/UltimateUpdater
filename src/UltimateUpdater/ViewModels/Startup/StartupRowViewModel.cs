@@ -136,8 +136,8 @@ public sealed partial class StartupRowViewModel : ObservableObject
     /// <summary>What the lock says: a locked row is never changed from here.</summary>
     public string InfoText => IsLocked ? Loc["StartupRiskSystemCritical"] : string.Empty;
 
-    /// <summary>The reason text and the command line, one under the other.</summary>
-    public string Tooltip => string.Join(Environment.NewLine, new[] { ReasonText, CommandText }.Where(line => line.Length > 0));
+    /// <summary>The full name (the cell trims a long one), the reason text and the command line, one under the other.</summary>
+    public string Tooltip => string.Join(Environment.NewLine, new[] { Name, ReasonText, CommandText }.Where(line => line.Length > 0));
 
     public bool HasTooltip => Tooltip.Length > 0;
 

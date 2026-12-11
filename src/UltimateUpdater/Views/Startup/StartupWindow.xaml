@@ -137,8 +137,8 @@
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <!-- The risk dot (amber: part of Windows or a driver helper, red: security software); the row's hover names the reason. -->
                                 <Border x:Name="RiskDot" Grid.Column="0" Width="8" Height="8" CornerRadius="4" Margin="0,1,8,0" VerticalAlignment="Center"
@@ -155,7 +155,9 @@
                                         </Style>
                                     </Border.Style>
                                 </Border>
+                                <!-- A star column, not Auto: an Auto column measures the name without a limit and it is never trimmed. The row's hover tip carries the full name. -->
                                 <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                           HorizontalAlignment="Left"
                                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                 <Border Grid.Column="2" Margin="8,0,0,0" Padding="6,0,6,1" CornerRadius="4" VerticalAlignment="Center" HorizontalAlignment="Left"
                                         Background="{DynamicResource ControlAltFillColorQuarternaryBrush}"
