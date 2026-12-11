@@ -30,6 +30,9 @@ public partial class CleanupViewModel
     /// result line, or null when the helper could not be reached.</summary>
     internal Func<string, object, CancellationToken, Task<CleanupRestoreMessage?>>? RunRestoreJobOverride { get; set; }
 
+    /// <summary>Test seam: replaces the registry writes of the user's own hive (the validation stays real).</summary>
+    internal IRestoreRegistryStore? RestoreUserStoreOverride { get; set; }
+
     /// <summary>Test seam: the existence check for a key (the real registry by default).</summary>
     internal Func<string, bool>? RestoreKeyExistsOverride { get; set; }
 
@@ -92,10 +95,27 @@ public partial class CleanupViewModel
         if (!confirmed)
             return string.Empty;
 
-        var job = new CleanupRestoreRegistryJob { CallerSid = RecycleBinScanner.TryGetOwnSid(), Keys = [.. plan.Keys] };
-        var result = await RunRestoreJobAsync(CleanupRestoreWorker.RegistryJobKind, job);
-        if (result is null)
-            return Loc["CleanupTargetFailed"];
+        // The user's own hive is restored here, unelevated: the elevated helper gains nothing writing it and refuses it.
+        var userKeys = plan.Keys.Where(k => k.KeyPath.StartsWith(@"HKCU\", StringComparison.Ordinal)).ToList();
+        var machineKeys = plan.Keys.Except(userKeys).ToList();
+        var userResult = userKeys.Count == 0
+            ? new CleanupRestoreMessage { Type = "result" }
+            : await Task.Run(() => CleanupRestoreApply.Run(
+                [.. userKeys], @"HKCU\", "a machine key is restored by the elevated helper", RestoreUserStoreOverride ?? new RegistryRestoreStore(),
+                _logging, CancellationToken.None));
+
+        CleanupRestoreMessage? machineResult = null;
+        if (machineKeys.Count > 0)
+        {
+            machineResult = await RunRestoreJobAsync(
+                CleanupRestoreWorker.RegistryJobKind, new CleanupRestoreRegistryJob { Keys = machineKeys });
+            if (machineResult is null && userKeys.Count == 0)
+                return Loc["CleanupTargetFailed"];
+        }
+
+        var result = CleanupRestoreApply.Combine(userResult, machineResult);
+        if (machineKeys.Count > 0 && machineResult is null)
+            result.Failed += machineKeys.Count;
 
         _logging.Info($"Cleanup restore: {result.Restored} restored, {result.AlreadyPresent} present, {result.Refused} refused, {result.Failed} failed.");
         var line = string.Format(Loc["CleanupRestoreDone"], result.Restored, result.AlreadyPresent + plan.AlreadyPresent);

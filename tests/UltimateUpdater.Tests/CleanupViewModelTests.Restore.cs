@@ -65,6 +65,50 @@ public partial class CleanupViewModelTests
         Assert.Equal(LocText("CleanupRestoreDone", 1, 1), line);
     }
 
+    private sealed class RecordingStore : IRestoreRegistryStore
+    {
+        public List<string> Created { get; } = [];
+
+        public RestoreCreateResult Create(RestoreKeyDto key, LoggingService logging)
+        {
+            Created.Add(key.KeyPath);
+            return new RestoreCreateResult(RestoreCreateKind.Created);
+        }
+    }
+
+    [Fact]
+    public async Task Restore_writes_the_user_hive_in_the_app_and_sends_only_machine_keys_to_the_helper()
+    {
+        var folder = TestTempRun.Create("wu-restore-vm-hkcu-");
+        const string UserUninstall = @"HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+        var lines = new[]
+        {
+            "Windows Registry Editor Version 5.00", "",
+            $@"[{LongUninstall}\Gone]", "\"DisplayName\"=\"Gone Program\"", "",
+            $@"[{UserUninstall}\Mine]", "\"DisplayName\"=\"Mine Program\"", "",
+        };
+        File.WriteAllText(Path.Combine(folder, BackupName), string.Join("\r\n", lines), Encoding.Unicode);
+        var viewModel = Create(CreateSettings());
+        viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreKeyExistsOverride = _ => false;
+        viewModel.ConfirmRestoreOverride = (_, _) => true;
+        var userStore = new RecordingStore();
+        viewModel.RestoreUserStoreOverride = userStore;
+        CleanupRestoreRegistryJob? sent = null;
+        viewModel.RunRestoreJobOverride = (_, payload, _) =>
+        {
+            sent = (CleanupRestoreRegistryJob)payload;
+            return Task.FromResult<CleanupRestoreMessage?>(new CleanupRestoreMessage { Type = "result", Restored = 1 });
+        };
+
+        var line = await viewModel.RestoreFromHistoryAsync(RegistryArea());
+
+        Assert.EndsWith(@"\Mine", Assert.Single(userStore.Created));
+        Assert.EndsWith(@"\Gone", Assert.Single(sent!.Keys).KeyPath);
+        Assert.StartsWith("HKLM", sent.Keys[0].KeyPath);
+        Assert.Equal(LocText("CleanupRestoreDone", 2, 0), line);
+    }
+
     [Fact]
     public async Task Restore_does_nothing_when_the_user_declines()
     {

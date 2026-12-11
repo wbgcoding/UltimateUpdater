@@ -19,13 +19,10 @@ public sealed class RestoreKeyDto
 }
 
 /// <summary>
-/// The payload of the elevated job <c>cleanup-restore-registry</c>: parsed records only, never a file or a path to one.
-/// <see cref="CallerSid"/> is the signed-in user's SID, the same per-user check the cleanup jobs carry.
+/// The payload of the elevated job <c>cleanup-restore-registry</c>: parsed records for the machine hive only, never a file or a path to one.
 /// </summary>
 public sealed class CleanupRestoreRegistryJob
 {
-    public string? CallerSid { get; set; }
-
     public List<RestoreKeyDto> Keys { get; set; } = [];
 }
 

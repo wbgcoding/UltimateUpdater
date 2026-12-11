@@ -1,6 +1,5 @@
 using System.IO;
 using System.Runtime.InteropServices;
-using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
 
 namespace UltimateUpdater.Services.Cleanup;
@@ -27,12 +26,14 @@ internal interface IRestoreRegistryStore
 /// The real store. The parent is opened through the same link-safe helpers the registry cleanup deletes with
 /// (<see cref="RegistryCleanupScanner.Open"/>), the key is created with <c>REG_OPTION_OPEN_LINK</c> so a link that
 /// sits at its name is never followed, and values are written only when the call itself reported that it CREATED
-/// the key (<c>REG_CREATED_NEW_KEY</c>): a key that was there is left exactly as it is. A failed value write deletes
-/// the key made a moment ago, so a half restored entry never stays.
+/// the key (<c>REG_CREATED_NEW_KEY</c>): a key that was there is left exactly as it is. A failed value write removes
+/// the key made a moment ago through its own handle (opened with DELETE access, <c>NtDeleteKey</c>), never by its
+/// name, so a link put at that name in the meantime is never followed; a half restored entry never stays.
 /// </summary>
 internal sealed class RegistryRestoreStore : IRestoreRegistryStore
 {
     private const int KeyReadWrite = 0x2001F;
+    private const int DeleteAccess = 0x10000;
     private const int RegOptionOpenLink = 0x8;
     private const int RegCreatedNewKey = 1;
 
@@ -48,7 +49,8 @@ internal sealed class RegistryRestoreStore : IRestoreRegistryStore
                 return new RestoreCreateResult(RestoreCreateKind.ParentMissing, "the parent key does not exist");
 
             var error = RegCreateKeyExW(
-                parent.Handle, name, 0, null, RegOptionOpenLink, KeyReadWrite, IntPtr.Zero, out var handle, out var disposition);
+                parent.Handle, name, 0, null, RegOptionOpenLink, KeyReadWrite | DeleteAccess, IntPtr.Zero,
+                out var handle, out var disposition);
             if (error != 0)
                 return new RestoreCreateResult(RestoreCreateKind.Failed, $"the key could not be created (error {error})");
 
@@ -62,8 +64,9 @@ internal sealed class RegistryRestoreStore : IRestoreRegistryStore
                     var set = RegSetValueExW(handle, value.Name, 0, value.Type, value.Data, value.Data.Length);
                     if (set != 0)
                     {
-                        handle.Dispose();
-                        TryDeleteNew(parent, name);
+                        if (NtDeleteKey(handle.DangerousGetHandle()) < 0)
+                            logging.Warn($"Registry restore: the half-made key '{key.KeyPath}' could not be removed again.");
+
                         return new RestoreCreateResult(RestoreCreateKind.Failed, $"a value could not be written (error {set})");
                     }
                 }
@@ -78,18 +81,10 @@ internal sealed class RegistryRestoreStore : IRestoreRegistryStore
         }
     }
 
-    private static void TryDeleteNew(RegistryKey parent, string name)
-    {
-        try
-        {
-            parent.DeleteSubKey(name, throwOnMissingSubKey: false);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException
-                                       or InvalidOperationException)
-        {
-            // the half-made key stays; the failure itself is reported by the caller
-        }
-    }
+    /// <summary>Marks the key behind an open handle (opened with DELETE access) for deletion; it goes when the last
+    /// handle closes. A negative NTSTATUS means it failed.</summary>
+    [DllImport("ntdll.dll")]
+    private static extern int NtDeleteKey(IntPtr keyHandle);
 
     [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern int RegCreateKeyExW(

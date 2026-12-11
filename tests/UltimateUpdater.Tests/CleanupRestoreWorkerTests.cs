@@ -21,8 +21,6 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
 {
     private const string Machine = @"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
     private const string User = @"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall";
-    private const string CallerSid = "S-1-5-21-1-2-3-1001";
-    private const string OtherSid = "S-1-5-21-1-2-3-500";
 
     private readonly string _root = Path.Combine(TestTempRun.Shared.Root, "wu-restore-worker-" + Guid.NewGuid());
     private readonly LoggingService _logging = new();
@@ -72,9 +70,9 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     private static RestoreValueDto Text(string name, string value) =>
         new() { Name = name, Type = 1, Data = Encoding.Unicode.GetBytes(value + "\0") };
 
-    private CleanupRestoreMessage Restore(FakeStore store, string? workerSid, params RestoreKeyDto[] keys) =>
+    private CleanupRestoreMessage Restore(FakeStore store, params RestoreKeyDto[] keys) =>
         CleanupRestoreWorker.RestoreRegistry(
-            new CleanupRestoreRegistryJob { CallerSid = CallerSid, Keys = [.. keys] }, store, workerSid, _logging, CancellationToken.None);
+            new CleanupRestoreRegistryJob { Keys = [.. keys] }, store, _logging, CancellationToken.None);
 
     // ---- registry: the roots ----
 
@@ -90,7 +88,7 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     {
         var store = new FakeStore();
 
-        var result = Restore(store, CallerSid, Key(path, Text("DisplayName", "x")));
+        var result = Restore(store, Key(path, Text("DisplayName", "x")));
 
         Assert.Empty(store.Created);
         Assert.Equal(1, result.Refused);
@@ -105,7 +103,7 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     {
         var store = new FakeStore();
 
-        var result = Restore(store, CallerSid,
+        var result = Restore(store,
             Key($@"{Machine}\Good", Text("DisplayName", "Good")),
             Key(@"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\Evil", Text("x", "calc.exe")));
 
@@ -119,7 +117,7 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     {
         var store = new FakeStore();
 
-        var result = Restore(store, CallerSid,
+        var result = Restore(store,
             Key($@"{Machine}\Link", new RestoreValueDto { Name = "SymbolicLinkValue", Type = 6, Data = [1, 2] }),
             Key($@"{Machine}\Huge", new RestoreValueDto { Name = "Blob", Type = 3, Data = new byte[CleanupRestoreRules.MaxValueBytes + 1] }),
             Key($@"{Machine}\Twice", Text("Name", "a"), Text("name", "b")));
@@ -133,7 +131,7 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     {
         var store = new FakeStore();
 
-        var result = Restore(store, CallerSid, Key($@"{Machine}\Dup"), Key($@"{Machine}\dup"));
+        var result = Restore(store, Key($@"{Machine}\Dup"), Key($@"{Machine}\dup"));
 
         Assert.Single(store.Created);
         Assert.Equal(1, result.Refused);
@@ -145,7 +143,7 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
         var store = new FakeStore();
         var keys = Enumerable.Range(0, CleanupRestoreRules.MaxKeys + 1).Select(i => Key($@"{Machine}\K{i}")).ToArray();
 
-        var result = Restore(store, CallerSid, keys);
+        var result = Restore(store, keys);
 
         Assert.Empty(store.Created);
         Assert.Equal(1, result.Refused);
@@ -157,56 +155,94 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
         var store = new FakeStore();
         store.Existing.Add($@"{Machine}\Back");
 
-        var result = Restore(store, CallerSid, Key($@"{Machine}\Back", Text("DisplayName", "old")));
+        var result = Restore(store, Key($@"{Machine}\Back", Text("DisplayName", "old")));
 
         Assert.Empty(store.Created);
         Assert.Equal(1, result.AlreadyPresent);
     }
 
-    // ---- registry: the per-user hive ----
+    // ---- registry: the per-user hive is the app's own job ----
 
     [Fact]
-    public void A_per_user_record_for_a_different_worker_account_is_refused_while_a_machine_record_in_the_same_job_restores()
+    public void A_per_user_record_is_refused_by_the_helper_while_a_machine_record_in_the_same_job_restores()
     {
         var store = new FakeStore();
 
-        var result = Restore(store, OtherSid,
+        var result = Restore(store,
             Key($@"{User}\Mine", Text("DisplayName", "Mine")),
             Key($@"{Machine}\Shared", Text("DisplayName", "Shared")));
 
         Assert.Equal([$@"{Machine}\Shared"], store.Created);
         var refused = Assert.Single(result.Items, i => i.Outcome == "refused");
         Assert.Equal($@"{User}\Mine", refused.Subject);
-        Assert.Equal(CleanupWorker.ForeignUserReason($@"{User}\Mine"), refused.Reason);
+        Assert.False(string.IsNullOrWhiteSpace(refused.Reason));
         Assert.Equal(1, result.Restored);
     }
 
     [Fact]
-    public void A_per_user_record_without_a_known_account_is_refused()
+    public async Task A_job_made_only_of_per_user_records_writes_nothing_through_the_whole_pipe_path()
     {
         var store = new FakeStore();
+        var job = new CleanupRestoreRegistryJob { Keys = [Key($@"{User}\Mine"), Key($@"{User}\Other", Text("DisplayName", "x"))] };
 
-        var missingWorker = Restore(store, null, Key($@"{User}\Mine"));
-        var missingCaller = CleanupRestoreWorker.RestoreRegistry(
-            new CleanupRestoreRegistryJob { CallerSid = null, Keys = [Key($@"{User}\Mine")] }, store, CallerSid, _logging, CancellationToken.None);
+        var lines = await RunJobAsync(CleanupRestoreWorker.RegistryJobKind, job, store);
 
         Assert.Empty(store.Created);
-        Assert.Equal(1, missingWorker.Refused);
-        Assert.Equal(1, missingCaller.Refused);
+        Assert.Equal(2, lines[0].Refused);
+        Assert.Equal(0, lines[0].Restored);
     }
 
     [Fact]
-    public void A_per_user_record_for_the_signed_in_account_restores()
+    public void The_app_restores_the_user_hive_itself_and_refuses_a_machine_record()
     {
         var store = new FakeStore();
 
-        var result = Restore(store, CallerSid, Key($@"{User}\Mine", Text("DisplayName", "Mine")));
+        var result = CleanupRestoreApply.Run(
+            [Key($@"{User}\Mine", Text("DisplayName", "Mine")), Key($@"{Machine}\Shared", Text("DisplayName", "Shared"))],
+            @"HKCU\", "a machine key is restored by the elevated helper", store, _logging, CancellationToken.None);
 
         Assert.Equal([$@"{User}\Mine"], store.Created);
         Assert.Equal(1, result.Restored);
+        Assert.Equal(1, result.Refused);
     }
 
     // ---- registry: the real store ----
+
+    [Fact]
+    public void A_failed_value_write_removes_the_new_key_through_its_handle()
+    {
+        var name = "wu-restore-test-" + Guid.NewGuid().ToString("N");
+        var sub = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\" + name;
+        try
+        {
+            var key = Key($@"{User}\{name}", Text("DisplayName", "First"),
+                new RestoreValueDto { Name = new string('n', 17000), Type = 4, Data = [1, 0, 0, 0] });
+
+            var result = new RegistryRestoreStore().Create(key, _logging);
+
+            Assert.Equal(RestoreCreateKind.Failed, result.Kind);
+            Assert.Null(Registry.CurrentUser.OpenSubKey(sub));
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(sub, throwOnMissingSubKey: false);
+        }
+    }
+
+    [Fact]
+    public void The_real_store_never_deletes_by_name()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "UltimateUpdater.slnx")))
+            directory = directory.Parent;
+
+        var source = File.ReadAllText(
+            Path.Combine(directory!.FullName, "src", "UltimateUpdater", "Services", "Cleanup", "RegistryRestoreStore.cs"));
+
+        Assert.DoesNotContain(".DeleteSubKey", source);
+        Assert.DoesNotContain("RegDeleteKey", source);
+        Assert.Contains("NtDeleteKey(handle", source);
+    }
 
     [Fact]
     public void The_real_store_creates_a_missing_key_and_never_overwrites_an_existing_one()
@@ -254,10 +290,9 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
 
     // ---- the job, end to end through the lines it sends ----
 
-    private static async Task<List<CleanupRestoreMessage>> RunJobAsync(string kind, object payload, FakeStore? store, string? workerSid)
+    private static async Task<List<CleanupRestoreMessage>> RunJobAsync(string kind, object payload, FakeStore? store)
     {
         CleanupRestoreWorker.StoreForTest.Value = store;
-        CleanupRestoreWorker.WorkerSidForTest.Value = workerSid;
         using var stream = new MemoryStream();
         await using (var writer = new StreamWriter(stream, new UTF8Encoding(false), leaveOpen: true) { AutoFlush = true })
         {
@@ -276,9 +311,9 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     public async Task The_registry_job_answers_with_one_result_line_and_then_done()
     {
         var store = new FakeStore();
-        var job = new CleanupRestoreRegistryJob { CallerSid = CallerSid, Keys = [Key($@"{Machine}\Good", Text("DisplayName", "Good"))] };
+        var job = new CleanupRestoreRegistryJob { Keys = [Key($@"{Machine}\Good", Text("DisplayName", "Good"))] };
 
-        var lines = await RunJobAsync(CleanupRestoreWorker.RegistryJobKind, job, store, CallerSid);
+        var lines = await RunJobAsync(CleanupRestoreWorker.RegistryJobKind, job, store);
 
         Assert.Equal(["result", "done"], lines.Select(l => l.Type).ToArray());
         Assert.Equal(1, lines[0].Restored);
@@ -287,7 +322,7 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     [Fact]
     public async Task A_payload_that_is_not_a_job_is_answered_with_a_refusal()
     {
-        var lines = await RunJobAsync(CleanupRestoreWorker.RegistryJobKind, "just text", new FakeStore(), CallerSid);
+        var lines = await RunJobAsync(CleanupRestoreWorker.RegistryJobKind, "just text", new FakeStore());
 
         Assert.Equal("done", lines[^1].Type);
         Assert.Equal(1, lines[0].Refused);

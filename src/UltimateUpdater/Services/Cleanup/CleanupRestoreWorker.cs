@@ -12,7 +12,7 @@ namespace UltimateUpdater.Services.Cleanup;
 /// touched, a failed write removes the half-made key again); <c>cleanup-restore-drivers</c> carries the staging
 /// folder's NAME, resolved under this process' own machine staging root, and runs the fixed
 /// <c>%windir%\System32\pnputil.exe /add-driver &lt;inf&gt; /install</c> for each package inside it.
-/// A per-user (HKCU) record is refused when this worker's account is not the signed-in user, like the cleanup jobs.
+/// Only the machine hive (HKLM) is restored here; a per-user (HKCU) record is refused, the app restores that itself.
 /// </summary>
 internal static class CleanupRestoreWorker
 {
@@ -28,9 +28,6 @@ internal static class CleanupRestoreWorker
     /// <summary>Test seam: replaces the registry writes (the validation stays real). Per async flow.</summary>
     internal static readonly AsyncLocal<IRestoreRegistryStore?> StoreForTest = new();
 
-    /// <summary>Test seam: the worker's own SID. Per async flow.</summary>
-    internal static readonly AsyncLocal<string?> WorkerSidForTest = new();
-
     public static async Task RunJobAsync(
         string kind, JsonElement payload, StreamWriter writer, string jobId, LoggingService logging, CancellationToken cancellationToken)
     {
@@ -38,8 +35,7 @@ internal static class CleanupRestoreWorker
         try
         {
             result = kind == RegistryJobKind
-                ? RestoreRegistry(Deserialize<CleanupRestoreRegistryJob>(payload), StoreForTest.Value ?? new RegistryRestoreStore(),
-                    WorkerSidForTest.Value ?? RecycleBinScanner.TryGetOwnSid(), logging, cancellationToken)
+                ? RestoreRegistry(Deserialize<CleanupRestoreRegistryJob>(payload), StoreForTest.Value ?? new RegistryRestoreStore(), logging, cancellationToken)
                 : await RestoreDriversAsync(Deserialize<CleanupRestoreDriversJob>(payload), logging, cancellationToken);
         }
         catch (OperationCanceledException)
@@ -66,118 +62,19 @@ internal static class CleanupRestoreWorker
     // ---- registry ----
 
     /// <summary>
-    /// Validates every record and writes the ones that pass through <paramref name="store"/>. A record outside the
-    /// roots, with a value type or size that is not restored, or a per-user record for a foreign worker account is
-    /// refused with its own reason and nothing of it is written; the others in the same job still restore.
+    /// Validates every record and writes the machine (HKLM) ones through <paramref name="store"/>. A record outside the
+    /// roots, with a value type, shape or size that is not restored, or in the per-user hive (the app restores that
+    /// itself, unelevated, in the user's own hive) is refused with its own reason and nothing of it is written; the
+    /// others in the same job still restore.
     /// </summary>
     internal static CleanupRestoreMessage RestoreRegistry(
-        CleanupRestoreRegistryJob? job, IRestoreRegistryStore store, string? workerSid, LoggingService logging,
-        CancellationToken cancellationToken)
-    {
-        var result = new CleanupRestoreMessage { Type = "result" };
-        if (job is null || job.Keys is null)
-        {
-            Add(result, "refused", "(job)", "the job has no records");
-            return result;
-        }
+        CleanupRestoreRegistryJob? job, IRestoreRegistryStore store, LoggingService logging, CancellationToken cancellationToken) =>
+        CleanupRestoreApply.Run(
+            job?.Keys, @"HKLM\", "a per-user key is restored by the app itself, never by the elevated helper", store, logging,
+            cancellationToken);
 
-        if (job.Keys.Count > CleanupRestoreRules.MaxKeys
-            || job.Keys.Sum(k => (long)(k?.Values?.Sum(v => (long)(v?.Data?.Length ?? 0)) ?? 0)) > CleanupRestoreRules.MaxTotalDataBytes)
-        {
-            Add(result, "refused", "(job)", "the job is larger than a restore may be");
-            logging.Warn("Registry restore refused: the job is larger than allowed.");
-            return result;
-        }
-
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var ordered = job.Keys
-            .Where(k => k is not null)
-            .OrderBy(k => CleanupRestoreRules.DepthOf(k.KeyPath ?? string.Empty))
-            .ToList();
-
-        foreach (var key in ordered)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            var path = key.KeyPath ?? string.Empty;
-            var subject = path.Length > 300 ? path[..300] : path;
-
-            var refusal = CleanupRestoreRules.KeyPathRefusal(path);
-            if (refusal is null && !seen.Add(path))
-                refusal = "the key is listed twice";
-
-            if (refusal is null && path.StartsWith(@"HKCU\", StringComparison.OrdinalIgnoreCase)
-                && CleanupWorker.IsForeignUser(job.CallerSid, workerSid))
-            {
-                var foreign = CleanupWorker.ForeignUserReason(subject);
-                logging.Warn(foreign);
-                Add(result, "refused", subject, foreign);
-                continue;
-            }
-
-            refusal ??= ValuesRefusal(key);
-            if (refusal is not null)
-            {
-                logging.Warn($"Registry restore: '{subject}' refused; {refusal}.");
-                Add(result, "refused", subject, refusal);
-                continue;
-            }
-
-            var outcome = store.Create(key, logging);
-            switch (outcome.Kind)
-            {
-                case RestoreCreateKind.Created:
-                    logging.Info($"Registry restore: '{path}' restored.");
-                    Add(result, "restored", path, null);
-                    break;
-                case RestoreCreateKind.AlreadyPresent:
-                    Add(result, "present", path, null);
-                    break;
-                default:
-                    logging.Warn($"Registry restore: '{path}' not restored; {outcome.Reason}.");
-                    Add(result, "failed", path, outcome.Reason ?? "it could not be written");
-                    break;
-            }
-        }
-
-        return result;
-    }
-
-    private static string? ValuesRefusal(RestoreKeyDto key)
-    {
-        if (key.Values is null)
-            return "the key has no value list";
-
-        if (key.Values.Count > CleanupRestoreRules.MaxValuesPerKey)
-            return "the key has too many values";
-
-        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var value in key.Values)
-        {
-            if (value is null || value.Name is null || value.Data is null)
-                return "a value is incomplete";
-
-            if (CleanupRestoreRules.ValueRefusal(value) is { } reason)
-                return reason;
-
-            if (!names.Add(value.Name))
-                return "a value is listed twice";
-        }
-
-        return null;
-    }
-
-    private static void Add(CleanupRestoreMessage message, string outcome, string subject, string? reason)
-    {
-        switch (outcome)
-        {
-            case "restored": message.Restored++; break;
-            case "present": message.AlreadyPresent++; break;
-            case "refused": message.Refused++; break;
-            default: message.Failed++; break;
-        }
-
-        message.Items.Add(new RestoreItemResult { Outcome = outcome, Subject = subject, Reason = reason });
-    }
+    private static void Add(CleanupRestoreMessage message, string outcome, string subject, string? reason) =>
+        CleanupRestoreApply.Add(message, outcome, subject, reason);
 
     // ---- drivers ----
 

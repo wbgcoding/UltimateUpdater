@@ -816,7 +816,7 @@ public class CleanupAdversarialAuditTests : IDisposable
     [Fact]
     public void The_restore_kinds_take_records_and_a_name_never_a_path_or_a_command()
     {
-        Assert.Equal(["CallerSid", "Keys"], typeof(CleanupRestoreRegistryJob).GetProperties().Select(p => p.Name).Order().ToArray());
+        Assert.Equal(["Keys"], typeof(CleanupRestoreRegistryJob).GetProperties().Select(p => p.Name).Order().ToArray());
         Assert.Equal(["FolderName"], typeof(CleanupRestoreDriversJob).GetProperties().Select(p => p.Name).ToArray());
         Assert.Equal(["Data", "Name", "Type"], typeof(RestoreValueDto).GetProperties().Select(p => p.Name).Order().ToArray());
 
