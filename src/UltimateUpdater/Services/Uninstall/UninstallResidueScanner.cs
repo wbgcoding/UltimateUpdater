@@ -27,8 +27,17 @@ public sealed class UninstallResidueScanner(IStartupInventory inventory, Logging
     /// The residue of the removed programs, each item once, under the program whose folder holds it (the deepest one when
     /// folders nest). A list that cannot be read is logged and skipped; an empty result is a normal answer.
     /// </summary>
-    public async Task<IReadOnlyList<UninstallResidue>> FindAsync(
-        IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken)
+    public Task<IReadOnlyList<UninstallResidue>> FindAsync(
+        IReadOnlyList<InstalledProgramEntry> removed, CancellationToken cancellationToken) =>
+        FindAsync(removed, null, cancellationToken);
+
+    /// <summary>
+    /// As above, but an item whose executable lies in a folder that a program still installed claims is not residue: the
+    /// removed program shared that folder with a live one, and the live program's service or task must not be offered for
+    /// removal. The deeper claim wins; on a tie the installed program keeps it.
+    /// </summary>
+    internal async Task<IReadOnlyList<UninstallResidue>> FindAsync(
+        IReadOnlyList<InstalledProgramEntry> removed, LeftoverClaims? installed, CancellationToken cancellationToken)
     {
         var folders = removed
             .Select(entry => (Entry: entry, Folder: SafeFolder(entry.InstallLocation)))
@@ -37,6 +46,11 @@ public sealed class UninstallResidueScanner(IStartupInventory inventory, Logging
             .ToList();
         if (folders.Count == 0)
             return [];
+
+        var installedFolders = (installed?.Paths ?? [])
+            .Select(SafeFolder)
+            .OfType<string>()
+            .ToList();
 
         var reads = await Task.WhenAll(
             ReadAsync(inventory.ReadAppsAsync, UninstallResidueKind.Autostart, cancellationToken),
@@ -52,12 +66,15 @@ public sealed class UninstallResidueScanner(IStartupInventory inventory, Logging
                 if (FullPath(item.ExecutablePath) is not { } executable)
                     continue;
 
-                var owner = folders
+                var match = folders
                     .Where(pair => IsInside(executable, pair.Folder))
                     .OrderByDescending(pair => pair.Folder.Length)
-                    .Select(pair => pair.Entry)
+                    .Select(pair => (pair.Entry, pair.Folder))
                     .FirstOrDefault();
-                if (owner is null)
+                if (match.Entry is not { } owner)
+                    continue;
+
+                if (installedFolders.Any(folder => folder.Length >= match.Folder.Length && IsInside(executable, folder)))
                     continue;
 
                 var name = string.IsNullOrWhiteSpace(item.DisplayName) ? item.Name : item.DisplayName;
@@ -94,7 +111,7 @@ public sealed class UninstallResidueScanner(IStartupInventory inventory, Logging
         && path[folder.Length] == Path.DirectorySeparatorChar;
 
     /// <summary>The recorded install folder as a full path without a trailing separator, or null when there is none worth matching (empty, relative, a drive root or a shared system folder).</summary>
-    private static string? SafeFolder(string? location)
+    internal static string? SafeFolder(string? location)
     {
         var folder = FullPath(location);
         if (folder is null || folder.Length <= Path.GetPathRoot(folder)?.Length)
@@ -129,10 +146,26 @@ public sealed class UninstallResidueScanner(IStartupInventory inventory, Logging
                      Environment.SpecialFolder.CommonApplicationData, Environment.SpecialFolder.UserProfile,
                      Environment.SpecialFolder.ApplicationData, Environment.SpecialFolder.LocalApplicationData,
                      Environment.SpecialFolder.System, Environment.SpecialFolder.SystemX86,
+                     Environment.SpecialFolder.CommonProgramFiles, Environment.SpecialFolder.CommonProgramFilesX86,
+                     Environment.SpecialFolder.Desktop, Environment.SpecialFolder.MyDocuments,
                  })
         {
             var path = Environment.GetFolderPath(folder, Environment.SpecialFolderOption.DoNotVerify);
             if (!string.IsNullOrEmpty(path))
+                set.Add(path.TrimEnd(Path.DirectorySeparatorChar));
+        }
+
+        var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolderOption.DoNotVerify);
+        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.DoNotVerify);
+        var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile, Environment.SpecialFolderOption.DoNotVerify);
+        foreach (var path in new[]
+                 {
+                     programFiles.Length > 0 ? Path.Combine(programFiles, "WindowsApps") : "",
+                     local.Length > 0 ? Path.Combine(local, "Programs") : "",
+                     profile.Length > 0 ? Path.Combine(profile, "Downloads") : "",
+                 })
+        {
+            if (path.Length > 0)
                 set.Add(path.TrimEnd(Path.DirectorySeparatorChar));
         }
 

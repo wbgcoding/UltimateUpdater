@@ -25,7 +25,11 @@ internal sealed class LeftoverClaims
 
     /// <summary>Every Uninstall key of all four roots except <paramref name="excludeKey"/> (the removed
     /// program itself, should its key still be there).</summary>
-    internal static LeftoverClaims FromRegistry(IRegistryView registry, string? excludeKey = null)
+    internal static LeftoverClaims FromRegistry(IRegistryView registry, string? excludeKey = null) =>
+        FromRegistry(registry, excludeKey is null ? [] : [excludeKey]);
+
+    /// <summary>Every Uninstall key of all four roots except the <paramref name="excludeKeys"/> (the removed programs).</summary>
+    internal static LeftoverClaims FromRegistry(IRegistryView registry, IReadOnlyCollection<string> excludeKeys)
     {
         var claims = new LeftoverClaims();
         foreach (var root in WindowsRegistryRoots.Uninstall)
@@ -33,7 +37,7 @@ internal sealed class LeftoverClaims
             foreach (var name in registry.SubKeyNames(root))
             {
                 var key = $@"{root}\{name}";
-                if (excludeKey is not null && string.Equals(key, excludeKey, StringComparison.OrdinalIgnoreCase))
+                if (excludeKeys.Any(excluded => string.Equals(key, excluded, StringComparison.OrdinalIgnoreCase)))
                     continue;
 
                 claims.AddName(registry.Value(key, "DisplayName"));
@@ -52,11 +56,15 @@ internal sealed class LeftoverClaims
     }
 
     /// <summary>The inventory's entries (Store apps and winget programs included) on top.</summary>
-    internal LeftoverClaims With(IEnumerable<InstalledProgramEntry> entries, string? excludeKey)
+    internal LeftoverClaims With(IEnumerable<InstalledProgramEntry> entries, string? excludeKey) =>
+        With(entries, excludeKey is null ? [] : [excludeKey]);
+
+    /// <summary>The inventory's entries on top, except those whose key is in <paramref name="excludeKeys"/>.</summary>
+    internal LeftoverClaims With(IEnumerable<InstalledProgramEntry> entries, IReadOnlyCollection<string> excludeKeys)
     {
         foreach (var entry in entries)
         {
-            if (excludeKey is not null && string.Equals(entry.Key, excludeKey, StringComparison.OrdinalIgnoreCase))
+            if (excludeKeys.Any(excluded => string.Equals(entry.Key, excluded, StringComparison.OrdinalIgnoreCase)))
                 continue;
 
             AddName(entry.Name);

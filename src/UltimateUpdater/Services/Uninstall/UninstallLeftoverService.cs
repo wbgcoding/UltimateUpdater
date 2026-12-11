@@ -126,12 +126,15 @@ internal sealed class UninstallLeftoverService(
         [.. group.Items.Where(item => item.Lane == lane)
             .Select(item => new LeftoverSelectionDto { Kind = item.Kind, Path = item.Path })];
 
-    private async Task<LeftoverClaims> ReadClaimsAsync(CancellationToken cancellationToken)
+    private Task<LeftoverClaims> ReadClaimsAsync(CancellationToken cancellationToken) => ReadClaimsAsync([], cancellationToken);
+
+    /// <summary>What every still-installed program claims, the programs with the <paramref name="excludeKeys"/> (just removed) left out. Reads the machine: never on the UI thread.</summary>
+    internal async Task<LeftoverClaims> ReadClaimsAsync(IReadOnlyCollection<string> excludeKeys, CancellationToken cancellationToken)
     {
         var inventory = new InstalledProgramInventory(
             WindowsRegistryView.Instance, new AppxPackageReader(), new WingetListReader());
         var entries = await inventory.ReadAsync(cancellationToken);
-        return LeftoverClaims.FromRegistry(WindowsRegistryView.Instance).With(entries, excludeKey: null);
+        return LeftoverClaims.FromRegistry(WindowsRegistryView.Instance, excludeKeys).With(entries, excludeKeys);
     }
 
     /// <summary>The command the elevated helper gets: the removed program, the ticked machine items (a pointer, the helper scans again itself) and what is still installed.</summary>

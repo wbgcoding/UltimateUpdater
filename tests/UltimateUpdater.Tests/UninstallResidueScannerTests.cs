@@ -164,4 +164,72 @@ public class UninstallResidueScannerTests
 
         Assert.Empty(found);
     }
+
+    [Fact]
+    public async Task A_service_in_a_folder_a_still_installed_program_claims_is_not_residue()
+    {
+        var inventory = new Inventory();
+        inventory.Services.Add(Entry(StartupKind.Service, "SuiteSvc", @"C:\Apps\Suite\svc.exe"));
+        inventory.Tasks.Add(Entry(StartupKind.Task, "SuiteTask", @"C:\Apps\Suite\Tools	ask.exe"));
+        var installed = new LeftoverClaims().WithText(null, null, [@"C:\Apps\Suite"]);
+
+        var found = await Scanner(inventory).FindAsync([Program("SuiteTool", @"C:\Apps\Suite")], installed, CancellationToken.None);
+
+        Assert.Empty(found);
+    }
+
+    [Fact]
+    public async Task A_removed_program_in_a_deeper_folder_still_owns_its_own_items()
+    {
+        var inventory = new Inventory();
+        inventory.Services.Add(Entry(StartupKind.Service, "ToolSvc", @"C:\Apps\Suite\Tool\svc.exe"));
+        inventory.Services.Add(Entry(StartupKind.Service, "SuiteSvc", @"C:\Apps\Suite\svc.exe"));
+        var installed = new LeftoverClaims().WithText(null, null, [@"C:\Apps\Suite"]);
+
+        var found = await Scanner(inventory).FindAsync([Program("Tool", @"C:\Apps\Suite\Tool")], installed, CancellationToken.None);
+
+        Assert.Equal("ToolSvc", Assert.Single(found).Name);
+    }
+
+    [Fact]
+    public async Task Without_installed_claims_the_removed_folder_alone_decides()
+    {
+        var inventory = new Inventory();
+        inventory.Services.Add(Entry(StartupKind.Service, "SuiteSvc", @"C:\Apps\Suite\svc.exe"));
+
+        var found = await Scanner(inventory).FindAsync([Program("SuiteTool", @"C:\Apps\Suite")], new LeftoverClaims(), CancellationToken.None);
+
+        Assert.Single(found);
+    }
+
+    [Theory]
+    [InlineData(Environment.SpecialFolder.CommonProgramFiles)]
+    [InlineData(Environment.SpecialFolder.CommonProgramFilesX86)]
+    [InlineData(Environment.SpecialFolder.Desktop)]
+    [InlineData(Environment.SpecialFolder.MyDocuments)]
+    public async Task A_record_that_names_a_shared_user_or_common_folder_matches_nothing(Environment.SpecialFolder folder)
+    {
+        var path = Environment.GetFolderPath(folder, Environment.SpecialFolderOption.DoNotVerify);
+        var inventory = new Inventory();
+        inventory.Apps.Add(Entry(StartupKind.App, "Other", Path.Combine(path, "other", "other.exe")));
+
+        var found = await Scanner(inventory).FindAsync([Program("Foo", path)], CancellationToken.None);
+
+        Assert.Empty(found);
+    }
+
+    [Theory]
+    [InlineData(Environment.SpecialFolder.LocalApplicationData, "Programs")]
+    [InlineData(Environment.SpecialFolder.UserProfile, "Downloads")]
+    public async Task A_record_that_names_the_per_user_programs_or_downloads_folder_matches_nothing(
+        Environment.SpecialFolder parent, string leaf)
+    {
+        var path = Path.Combine(Environment.GetFolderPath(parent, Environment.SpecialFolderOption.DoNotVerify), leaf);
+        var inventory = new Inventory();
+        inventory.Apps.Add(Entry(StartupKind.App, "Other", Path.Combine(path, "other", "other.exe")));
+
+        var found = await Scanner(inventory).FindAsync([Program("Foo", path)], CancellationToken.None);
+
+        Assert.Empty(found);
+    }
 }
