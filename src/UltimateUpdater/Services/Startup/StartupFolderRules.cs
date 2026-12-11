@@ -46,12 +46,17 @@ internal static class StartupFolderRules
             && IsValidBaseName(newName[..^extension.Length]);
     }
 
-    /// <summary>An absolute path of a local drive ("C:\..."), at most 520 characters, no control character; never a UNC path.</summary>
+    /// <summary>
+    /// An absolute path of a local drive ("C:\..."), at most 520 characters, no control character; never a UNC path, never a
+    /// second colon (an alternate data stream: "x.exe::$DATA" is the same file under a spelling no name list matches) and
+    /// never a "~" (an 8.3 alias opens a file under a name no name list matches).
+    /// </summary>
     internal static bool IsValidTargetSpelling(string? target) =>
         target is { Length: > 3 and <= MaxTargetLength } && !target.Any(char.IsControl) && !target.Contains('"')
         && !target.StartsWith(@"\\", StringComparison.Ordinal) && !target.StartsWith("//", StringComparison.Ordinal)
         && Path.IsPathFullyQualified(target) && char.IsAsciiLetter(target[0]) && target[1] == ':' && target[2] == '\\'
-        && target[^1] is not ('\\' or ' ' or '.') && target.Split('\\').All(part => part is not ("." or ".."));
+        && target[^1] is not ('\\' or ' ' or '.') && target.Split('\\').All(part => part is not ("." or ".."))
+        && target.IndexOf(':', 2) < 0 && !target.Contains('~');
 
     internal static bool IsValidArguments(string? arguments) =>
         arguments is null || (arguments.Length <= MaxArgumentsLength && !arguments.Any(char.IsControl));

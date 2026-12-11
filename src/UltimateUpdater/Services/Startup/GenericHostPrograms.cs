@@ -16,11 +16,13 @@ internal static class GenericHostPrograms
     {
         // Shells and script hosts.
         "cmd", "powershell", "powershell_ise", "pwsh", "wscript", "cscript", "mshta", "bash", "wsl", "wslhost", "conhost",
-        "wt", "forfiles", "explorer", "hh", "mmc",
+        "wt", "forfiles", "explorer", "hh", "mmc", "sh", "zsh", "mintty", "git-bash", "autohotkey", "autohotkey32", "autohotkey64",
+        "autohotkeyu32", "autohotkeyu64", "autohotkeya32",
         // Windows binaries that load, install or fetch code.
         "rundll32", "regsvr32", "regasm", "regsvcs", "msiexec", "msbuild", "installutil", "cmstp", "certutil", "bitsadmin",
         "curl", "wget", "ftp", "tftp", "schtasks", "sc", "reg", "at", "pcalua", "wmic", "msdt", "odbcconf", "ieexec",
-        "control", "runonce", "infdefaultinstall", "syncappvpublishingserver", "presentationhost", "netsh", "dllhost", "svchost",
+        "csc", "vbc", "jsc", "msxsl", "mavinject", "atbroker", "esentutl", "expand", "extrac32", "xwizard", "ttdinject",
+        "finger", "winrm", "control", "runonce", "infdefaultinstall", "syncappvpublishingserver", "presentationhost", "netsh", "dllhost", "svchost",
         // Language runtimes that run a script or inline code from their arguments.
         "java", "javaw", "javaws", "node", "electron", "deno", "bun", "python", "pythonw", "py", "ruby", "perl", "php", "dotnet",
     }.ToFrozenSet(StringComparer.OrdinalIgnoreCase);

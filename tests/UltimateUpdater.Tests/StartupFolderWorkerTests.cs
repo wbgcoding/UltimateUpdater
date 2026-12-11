@@ -150,6 +150,24 @@ public class StartupFolderWorkerTests
     [InlineData(@"C:\Program Files\Chat\run.vbs")]
     [InlineData(@"C:\Program Files\Chat\run.ps1")]
     [InlineData(@"C:\Program Files\Chat\setup.msi")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\sh.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\zsh.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\mintty.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\git-bash.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\AutoHotkey64.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\csc.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\vbc.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\jsc.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\msxsl.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\mavinject.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\atbroker.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\esentutl.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\expand.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\extrac32.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\xwizard.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\ttdinject.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\finger.exe")]
+    [InlineData(@"C:\Program Files\Git\usr\bin\winrm.exe")]
     public async Task A_shell_script_host_or_loader_is_refused_as_the_target_even_in_a_trusted_place(string target)
     {
         var system = new FakeFolder();
@@ -158,6 +176,22 @@ public class StartupFolderWorkerTests
         var messages = await Run(system, Edit(target: target, arguments: ""));
 
         Assert.Equal("target-host", Detail(messages));
+        Assert.Empty(system.Calls);
+    }
+
+    [Theory]
+    [InlineData(@"C:\Windows\System32\WINDOW~1\v1.0\POWERS~1.EXE")]
+    [InlineData(@"C:\PROGRA~1\Chat\chat.exe")]
+    [InlineData(@"C:\Windows\System32\cmd.exe::$DATA")]
+    [InlineData(@"C:\Program Files\Chat\chat.exe:evil")]
+    public async Task A_short_name_or_a_stream_spelling_is_refused_as_the_target(string target)
+    {
+        var system = new FakeFolder();
+        system.TrustedTargets.Add(target);
+
+        var messages = await Run(system, Edit(target: target, arguments: ""));
+
+        Assert.Equal("target", Detail(messages));
         Assert.Empty(system.Calls);
     }
 

@@ -80,9 +80,27 @@ internal sealed class StartupFolderSystem(LoggingService logging, string? folder
         {
             // The pin keeps the file and its folders from being renamed or replaced while the verdict is read.
             using var pin = new FileStream(target, FileMode.Open, FileAccess.Read, FileShare.Read);
-            return ElevatedPathTrust.IsTrustedLocation(target, pin);
+            return ElevatedPathTrust.IsTrustedLocation(target, pin)
+                && RegistryBackupService.TryGetFinalPath(pin.SafeFileHandle) is { } final && IsFinalNameAcceptable(final, target);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// The name the system really reaches the pinned file under must be the spelled target, and must not be a generic
+    /// host: a short (8.3) alias or a stream spelling can pass the spelled-name list while the final name is a shell.
+    /// </summary>
+    internal static bool IsFinalNameAcceptable(string finalPath, string target)
+    {
+        try
+        {
+            return string.Equals(finalPath, Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase)
+                && !GenericHostPrograms.IsGenericHost(finalPath);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
         {
             return false;
         }

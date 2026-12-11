@@ -85,4 +85,17 @@ public sealed class StartupFolderSystemTests : IDisposable
     {
         Assert.True(StartupFolderRules.ArgumentsReferenceOnlyTrustedPaths(arguments, p => p == @"C:\ok\a.ini"));
     }
+
+    [Theory]
+    [InlineData(@"C:\Program Files\Chat\chat.exe", @"C:\Program Files\Chat\chat.exe", true)]
+    [InlineData(@"C:\Program Files\Chat\CHAT.EXE", @"C:\Program Files\Chat\chat.exe", true)]
+    [InlineData(@"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe", @"C:\Windows\System32\WindowsPowerShell\v1.0\POWERS~1.EXE", false)]
+    [InlineData(@"C:\Windows\System32\cmd.exe", @"C:\Windows\System32\cmd.exe", false)]
+    [InlineData(@"C:\Program Files\Git\usr\bin\sh.exe", @"C:\Program Files\Git\usr\bin\sh.exe", false)]
+    [InlineData(@"C:\Program Files\Chat\other.exe", @"C:\Program Files\Chat\chat.exe", false)]
+    public void The_final_name_of_the_pinned_target_must_be_the_spelled_one_and_not_a_generic_host(
+        string finalPath, string target, bool accepted)
+    {
+        Assert.Equal(accepted, StartupFolderSystem.IsFinalNameAcceptable(finalPath, target));
+    }
 }
