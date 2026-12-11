@@ -21,7 +21,7 @@ public partial class CleanupService
     }
 
     private async Task<CleanupOutcome> CleanCustomTaskAsync(
-        CleanupTarget target, IProgress<CleanupProgress>? progress, CancellationToken cancellationToken)
+        CleanupTarget target, IProgress<CleanupProgress>? progress, CancellationToken cancellationToken, PauseGate? pause)
     {
         if (target.CustomTask is not { } task)
             return CleanupOutcome.Failure();
@@ -31,7 +31,7 @@ public partial class CleanupService
         if (task.RunElevated)
             return CleanupOutcome.AdminRequired;
 
-        var result = await CustomExecutor.RunAsync(task, progress, cancellationToken);
+        var result = await CustomExecutor.RunAsync(task, progress, cancellationToken, pause: pause);
         return OutcomeOf(result);
     }
 

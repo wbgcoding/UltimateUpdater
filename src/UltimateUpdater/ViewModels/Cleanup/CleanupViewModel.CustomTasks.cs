@@ -110,9 +110,24 @@ public partial class CleanupViewModel
     /// <summary>A task that asks for administrator rights runs in a helper of its own: the Windows prompt is always shown for it and it never borrows the shared helper. A prompt turned down leaves it untouched and says so on the row.</summary>
     private async Task<CleanupOutcome> CleanElevatedCustomTaskAsync(CustomCleanupTask task, CancellationToken cancellationToken)
     {
-        var result = await CustomTaskElevatedRunner.RunAsync(
-            task, _elevated is not null, () => new ElevatedHost(_logging), _logging, cancellationToken,
-            backgroundPriority: false, CleanupElevationPolicy.PromptAllowed);
+        // Kept while it runs, so Pause and Stop reach the helper of this task too.
+        var handle = new ElevatedJobHandle();
+        _cleanJobs.Add(handle);
+        if (IsPaused)
+            _ = handle.PauseAsync();
+
+        CustomTaskRunResult result;
+        try
+        {
+            result = await CustomTaskElevatedRunner.RunAsync(
+                task, _elevated is not null, () => new ElevatedHost(_logging), _logging, cancellationToken,
+                backgroundPriority: false, CleanupElevationPolicy.PromptAllowed, handle);
+        }
+        finally
+        {
+            _cleanJobs.Remove(handle);
+        }
+
         if (result.RefusedReasonKey == CustomTaskElevatedRunner.AdminDeclinedReasonKey)
         {
             _logging.Warn($"Cleanup: '{CleanupCatalog.CustomTaskId(task.Id)}' skipped, administrator rights were not given.");

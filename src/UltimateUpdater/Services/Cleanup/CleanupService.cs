@@ -134,7 +134,7 @@ public partial class CleanupService(LoggingService logging)
             CleanupKind.DockerBuildCache => await CleanDockerBuildCacheAsync(target, excludedEntryPaths, cancellationToken),
             CleanupKind.OldDotnetVersions => await CleanOldDotnetVersionsAsync(confirmedEntryPaths, progress, cancellationToken),
             CleanupKind.RestorePoints => TrimRestorePoints(progress, cancellationToken),
-            CleanupKind.CustomTask => await CleanCustomTaskAsync(target, progress, cancellationToken),
+            CleanupKind.CustomTask => await CleanCustomTaskAsync(target, progress, cancellationToken, pause),
             _ => new CleanupOutcome(0, 0, 0),
         }, cancellationToken);
 

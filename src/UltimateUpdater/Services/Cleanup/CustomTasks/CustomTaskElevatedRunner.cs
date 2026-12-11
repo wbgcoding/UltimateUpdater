@@ -18,11 +18,13 @@ internal static class CustomTaskElevatedRunner
     private static readonly JsonSerializerOptions WireJson = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     /// <param name="hostAvailable">False when this context has no way to elevate at all (the shared helper is only the capability check).</param>
+    /// <param name="handle">Lets the window hold and stop the run on the helper's side (Pause is relayed to the worker's gate).</param>
     /// <param name="dedicatedHost">Makes the one-run helper; null makes a plain one.</param>
     /// <remarks>A prompt turned down, or a helper that does not start, is <see cref="AdminDeclinedReasonKey"/> and nothing has been touched.</remarks>
     internal static async Task<CustomTaskRunResult> RunAsync(
         CustomCleanupTask task, bool hostAvailable, Func<ElevatedHost>? dedicatedHost, LoggingService logging,
-        CancellationToken cancellationToken, bool backgroundPriority, CleanupElevationPolicy elevation)
+        CancellationToken cancellationToken, bool backgroundPriority, CleanupElevationPolicy elevation,
+        ElevatedJobHandle? handle = null)
     {
         var declined = new CustomTaskRunResult(0, 0, 0, 0, AdminDeclinedReasonKey);
         if (!hostAvailable || elevation is not (CleanupElevationPolicy.PromptAllowed or CleanupElevationPolicy.ServiceOnly))
@@ -65,7 +67,7 @@ internal static class CustomTaskElevatedRunner
         }
 
         var ok = await helper.RunAsync(CustomTaskWorker.JobKind, task.Copy(), OnLine, cancellationToken,
-            exclusive: true, background: backgroundPriority);
+            exclusive: true, handle: handle, background: backgroundPriority);
         if (result is not null)
             return new(result.TaskFiles, result.TaskBytes, result.TaskSkippedFiles, result.TaskSkippedBytes, result.Error);
 

@@ -307,6 +307,85 @@ public class CustomCleanupExecutorTests : IDisposable
     }
 
     [Fact]
+    public async Task A_closed_pause_gate_holds_the_run_until_it_opens()
+    {
+        var task = NewTask();
+        var file = AddFile(task.SourceFolder, "held.txt");
+        var gate = new PauseGate();
+        gate.Pause();
+
+        var run = _executor.RunAsync(task, null, CancellationToken.None, pause: gate);
+        await Task.Delay(400);
+
+        Assert.False(run.IsCompleted);
+        Assert.True(File.Exists(file));
+
+        gate.Resume();
+        AssertDone(await run.WaitAsync(TimeSpan.FromSeconds(30)), 1);
+        Assert.False(File.Exists(file));
+    }
+
+    [Fact]
+    public async Task The_cleanup_service_hands_the_window_pause_gate_to_a_custom_task()
+    {
+        var task = NewTask();
+        var file = AddFile(task.SourceFolder, "held.txt");
+        var gate = new PauseGate();
+        gate.Pause();
+        var service = new CleanupService(new LoggingService(_ => { }));
+
+        var run = service.CleanAsync(CleanupCatalog.CustomTaskTarget(task), null, CancellationToken.None, gate);
+        await Task.Delay(400);
+        Assert.False(run.IsCompleted);
+        Assert.True(File.Exists(file));
+
+        gate.Resume();
+        Assert.Equal(1, (await run.WaitAsync(TimeSpan.FromSeconds(30))).DeletedFiles);
+        Assert.False(File.Exists(file));
+    }
+
+    [Fact]
+    public async Task A_closed_pause_gate_holds_the_elevated_entry_and_a_stop_leaves_the_wait()
+    {
+        var task = NewTask();
+        task.RunElevated = true;
+        var file = AddFile(task.SourceFolder, "held.txt");
+        ElevationService.IsElevatedForTest.Value = true;
+        var gate = new PauseGate();
+        gate.Pause();
+        using var cts = new CancellationTokenSource();
+
+        var run = _executor.RunElevatedAsync(task, cts.Token, gate);
+        await Task.Delay(400);
+        Assert.False(run.IsCompleted);
+        Assert.True(File.Exists(file));
+
+        cts.Cancel();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => run.WaitAsync(TimeSpan.FromSeconds(30)));
+        Assert.True(File.Exists(file));
+    }
+
+    [Fact]
+    public async Task A_closed_pause_gate_holds_a_one_archive_move()
+    {
+        var task = NewMove(CustomTaskZipMode.OneArchive);
+        task.NamePattern = "output";
+        var source = AddFile(task.SourceFolder, "keep.bin", 16);
+        var gate = new PauseGate();
+        gate.Pause();
+
+        var run = _executor.RunAsync(task, null, CancellationToken.None, pause: gate);
+        await Task.Delay(400);
+        Assert.False(run.IsCompleted);
+        Assert.True(File.Exists(source));
+        Assert.DoesNotContain(Directory.GetFiles(task.DestinationFolder!), path => path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase));
+
+        gate.Resume();
+        AssertDone(await run.WaitAsync(TimeSpan.FromSeconds(30)), 1);
+        Assert.False(File.Exists(source));
+    }
+
+    [Fact]
     public async Task Cancelling_before_archive_publication_keeps_sources_and_removes_the_partial_file()
     {
         var task = NewMove(CustomTaskZipMode.OneArchive);
