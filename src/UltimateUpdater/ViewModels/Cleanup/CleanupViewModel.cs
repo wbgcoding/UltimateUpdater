@@ -97,7 +97,7 @@ public partial class CleanupViewModel : ObservableObject
         _settings = settings;
         _elevated = elevated;
         _cleanupHistory = history ?? new CleanupHistoryService(logging);
-        _catalogBuilder = catalogBuilder ?? CleanupCatalog.Build;
+        _catalogBuilder = catalogBuilder ?? (warn => CleanupCatalog.Build(warn));
 
         // The system drive's free space at open; the affected set widens once rows are ticked.
         RefreshDriveFree();
@@ -137,7 +137,9 @@ public partial class CleanupViewModel : ObservableObject
     {
         try
         {
-            var targets = await Task.Run(() => _catalogBuilder(_logging.Warn));
+            // A builder that ignores the user's ages (a test's own list) still gets them applied; the real catalogue already has them.
+            var ages = new Dictionary<string, int>(_settings.Current.CleanupMinFileAgeHours, StringComparer.Ordinal);
+            var targets = await Task.Run(() => CleanupMinFileAge.ApplyAll(_catalogBuilder(_logging.Warn), ages));
 
             await _catalogDispatcher.InvokeAsync(() =>
             {
@@ -195,7 +197,10 @@ public partial class CleanupViewModel : ObservableObject
             item.ComponentStoreHost = this;
 
         foreach (var item in built)
+        {
             item.RescanCommand = RescanItemCommand;
+            item.MinFileAgeChanged = OnMinFileAgeChanged;
+        }
 
         // Fixed once and never rebuilt, in a stable order, so an Expander the user opened never resets while a scan fills in figures.
         var builtGroups = CleanupGroups.Order

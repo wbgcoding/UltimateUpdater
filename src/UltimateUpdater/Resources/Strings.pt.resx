@@ -4847,4 +4847,10 @@ Continuar com direitos de administrador?</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Estes itens ainda iniciam arquivos que foram removidos. Desative-os na janela de Inicialização.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>horas</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Arquivos mais recentes ficam, porque um programa ainda pode estar usando-os.</value>
+  </data>
 </root>

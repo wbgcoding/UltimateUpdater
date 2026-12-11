@@ -4847,4 +4847,10 @@ Continuare con privilegi di amministratore?</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Questi elementi avviano ancora file che sono stati rimossi. Disattivali nella finestra Avvio automatico.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>I file più recenti restano, perché un programma potrebbe ancora usarli.</value>
+  </data>
 </root>

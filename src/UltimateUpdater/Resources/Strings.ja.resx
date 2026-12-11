@@ -4847,4 +4847,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>これらは削除されたファイルをまだ起動します。スタートアップ画面でオフにしてください。</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>新しいファイルは、プログラムがまだ使用中の可能性があるため残されます。</value>
+  </data>
 </root>

@@ -4847,4 +4847,10 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Diese starten noch Dateien, die entfernt wurden. Schalte sie im Autostart-Fenster ab.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>Stunden</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Jüngere Dateien bleiben, weil ein Programm sie vielleicht noch braucht.</value>
+  </data>
 </root>

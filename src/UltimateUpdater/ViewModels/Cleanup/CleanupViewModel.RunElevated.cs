@@ -130,6 +130,9 @@ public partial class CleanupViewModel
                 ? SelectionFor(onlyPython).PythonVersionPaths.ToList()
                 : [],
             CallerTempPaths = CleanupCatalog.OwnTempPaths().ToList(),
+            MinFileAgeHours = _settings.Current.CleanupMinFileAgeHours.Count == 0
+                ? null
+                : new Dictionary<string, int>(_settings.Current.CleanupMinFileAgeHours, StringComparer.Ordinal),
             CallerProfilePath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
             CallerProtectedFolders = CleanupSafety.ResolveOwnFolders().Protected.ToList(),
             CallerUserDataFolders = CleanupSafety.ResolveOwnFolders().UserData.ToList(),

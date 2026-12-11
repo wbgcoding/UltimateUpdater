@@ -4847,4 +4847,10 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Acestea încă pornesc fișiere care au fost eliminate. Dezactivează-le în fereastra Pornire automată.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>ore</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Fișierele mai noi rămân, pentru că un program le-ar putea folosi încă.</value>
+  </data>
 </root>

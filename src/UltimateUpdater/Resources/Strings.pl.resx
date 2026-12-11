@@ -4847,4 +4847,10 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Te wpisy nadal uruchamiają usunięte pliki. Wyłącz je w oknie Autostart.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>godzin</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Młodsze pliki zostają, ponieważ program może jeszcze z nich korzystać.</value>
+  </data>
 </root>

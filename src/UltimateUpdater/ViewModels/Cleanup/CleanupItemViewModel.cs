@@ -69,7 +69,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     /// <summary>Pass-through so <see cref="CleanupEntryViewModel"/> never needs to know about settings.</summary>
     private void OnEntryPermanentlyExcluded(CleanupEntryViewModel entry) => _onPermanentlyExcludePath?.Invoke(entry.Model.Path);
 
-    public CleanupTarget Target { get; }
+    public CleanupTarget Target { get; private set; }
 
     /// <summary>A key lookup for ordinary targets; formatted with the target's own arguments for the per-drive defragmentation rows (drive letter, volume label), so several rows of the same kind stay readable.</summary>
     public string Title => Target.TitleArguments.Count == 0
@@ -368,6 +368,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectAllEntriesText));
         OnPropertyChanged(nameof(RecycleAgeLabelText));
         OnPropertyChanged(nameof(RecycleAgeDaysText));
+        RefreshMinAgeText();
 
         // The note of a skipped target was resolved when the run ended: say it again in the new language.
         if (RunState == CleanupTargetState.Skipped && SkipReason is { } reason && !IsCleaning)

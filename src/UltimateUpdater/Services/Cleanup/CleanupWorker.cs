@@ -308,12 +308,12 @@ public static class CleanupWorker
     /// test seam for the profiles folder.</summary>
     internal static IReadOnlyList<CleanupTarget> ResolveElevatedTargets(
         CleanupCommand command, Action<string>? logWarning = null, string? usersRoot = null) =>
-        ResolveElevatedTargets(command.TargetIds, command.CallerTempPaths, logWarning, usersRoot);
+        ResolveElevatedTargets(command.TargetIds, command.CallerTempPaths, logWarning, usersRoot, command.MinFileAgeHours);
 
     private static IReadOnlyList<CleanupTarget> ResolveElevatedTargets(
         IReadOnlyList<string> targetIds, IReadOnlyList<string>? callerTempPaths, Action<string>? logWarning,
-        string? usersRoot) =>
-        CleanupCatalog.BuildFor(logWarning, callerTempPaths, usersRoot)
+        string? usersRoot, IReadOnlyDictionary<string, int>? minFileAgeHours = null) =>
+        CleanupCatalog.BuildFor(logWarning, callerTempPaths, usersRoot, minFileAgeHours: minFileAgeHours)
             .Where(target => target.NeedsElevation && targetIds.Contains(target.Id, StringComparer.Ordinal))
             .ToList();
 

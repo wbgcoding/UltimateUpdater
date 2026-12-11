@@ -125,6 +125,11 @@ public sealed class AppSettings
     /// want back.</summary>
     public int CleanupRecycleBinMinAgeDays { get; set; } = 30;
 
+    /// <summary>Temp and cache rows keep files younger than this many hours; target id to hours. An id without an entry
+    /// keeps the catalogue's own age (a day for temp rows, an hour for cache rows). Clamped to 0..720 on load and again
+    /// per row where the catalogue is built (a temp row never goes below one hour).</summary>
+    public Dictionary<string, int> CleanupMinFileAgeHours { get; set; } = [];
+
     /// <summary>Right-click "permanently exclude": detail-list entries the user never wants shown again. Full path,
     /// case-insensitive (a registry finding's key path counts too). Applied by unchecking a matching entry whenever
     /// <c>SetEntries</c> runs (<c>CleanupViewModel.ApplyPermanentExclusions</c>); it changes what starts checked, never

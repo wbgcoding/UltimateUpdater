@@ -4847,4 +4847,10 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Ces éléments lancent encore des fichiers supprimés. Désactivez-les dans la fenêtre Démarrage.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>heures</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Les fichiers plus récents sont conservés, car un programme peut encore les utiliser.</value>
+  </data>
 </root>

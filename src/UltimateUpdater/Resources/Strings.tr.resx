@@ -4847,4 +4847,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Bunlar kaldırılan dosyaları hâlâ başlatıyor. Başlangıç penceresinden kapatın.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>saat</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Daha yeni dosyalar kalır, çünkü bir program onları hâlâ kullanıyor olabilir.</value>
+  </data>
 </root>

@@ -4847,4 +4847,10 @@ Esto no se puede deshacer.</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Siguen iniciando archivos que se eliminaron. Desactívalos en la ventana de Inicio.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>horas</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Los archivos más recientes se conservan, porque puede que un programa aún los esté usando.</value>
+  </data>
 </root>

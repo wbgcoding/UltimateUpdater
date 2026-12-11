@@ -4847,4 +4847,10 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>Deze starten nog bestanden die zijn verwijderd. Zet ze uit in het opstartvenster.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>uur</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Jongere bestanden blijven staan, omdat een programma ze misschien nog gebruikt.</value>
+  </data>
 </root>

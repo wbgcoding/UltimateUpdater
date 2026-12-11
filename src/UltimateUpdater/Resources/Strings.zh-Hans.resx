@@ -4847,4 +4847,10 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>这些项目仍会启动已被移除的文件。请在启动项窗口中将其关闭。</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>小时</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>较新的文件会保留，因为可能仍有程序在使用它们。</value>
+  </data>
 </root>

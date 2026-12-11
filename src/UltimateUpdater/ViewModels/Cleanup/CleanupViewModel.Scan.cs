@@ -575,7 +575,10 @@ public partial class CleanupViewModel
 
                 // An age change the scan swallowed.
                 if (!cts.IsCancellationRequested)
+                {
                     RunPendingRecycleBinRescan();
+                    RunPendingMinAgeRescans();
+                }
             }
         }
     }

@@ -368,6 +368,22 @@
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
 
+                <!-- The same sub-row for the temp and cache rows: how old a file must be before a clean takes it.
+                     The number is in hours, or in days from two days on (MinAgeInDays); a change rescans this row only. -->
+                <StackPanel x:Name="MinAgeRow" Orientation="Horizontal" Margin="20,6,12,0"
+                            ToolTip="{Binding MinAgeTooltip}"
+                            Visibility="{Binding HasMinAgeEditor, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding MinAgeLabelText}" FontSize="12" VerticalAlignment="Center"/>
+                    <ui:NumberBox x:Name="MinAgeNumberBox" MinWidth="72" Margin="8,0,0,0" Minimum="0" Maximum="720"
+                                  ClearButtonEnabled="False" SpinButtonPlacementMode="Hidden"
+                                  VerticalAlignment="Center"
+                                  Value="{Binding MinAgeNumber, Mode=TwoWay}"
+                                  AutomationProperties.Name="{Binding MinAgeLabelText}"/>
+                    <TextBlock Text="{Binding MinAgeUnitText}" Margin="6,0,0,0" FontSize="11"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+
                 <!-- The one target whose findings are never a single count. Every candidate is its
                      own row with its own tick box, NONE pre-selected, and a warning that never goes
                      away as long as anything is found, this is the one category where "select all"

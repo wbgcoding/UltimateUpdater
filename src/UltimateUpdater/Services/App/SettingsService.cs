@@ -143,6 +143,7 @@ public sealed partial class SettingsService
             Current.CleanupRecycleInsteadOfDelete = defaults.CleanupRecycleInsteadOfDelete;
             Current.CleanupPrescanAtStartup = defaults.CleanupPrescanAtStartup;
             Current.CleanupRecycleBinMinAgeDays = defaults.CleanupRecycleBinMinAgeDays;
+            Current.CleanupMinFileAgeHours.Clear();
             Current.CleanupReminderDays = defaults.CleanupReminderDays;
             Current.CleanupReminderOff = defaults.CleanupReminderOff;
             Current.HistoryRetentionDays = defaults.HistoryRetentionDays;
@@ -530,6 +531,7 @@ public sealed partial class SettingsService
         foreach (var task in settings.CustomCleanupTasks)
             task.Normalize();
         settings.CleanupPermanentlyExcludedPaths ??= defaults.CleanupPermanentlyExcludedPaths;
+        settings.CleanupMinFileAgeHours = Services.Cleanup.CleanupMinFileAge.Normalize(settings.CleanupMinFileAgeHours);
         settings.CleanupExpandedGroups ??= defaults.CleanupExpandedGroups;
         settings.CleanupDetailSort = UltimateUpdater.Services.Cleanup.CleanupSortModes.Parse(settings.CleanupDetailSort).ToString();
         settings.UninstallSuggestionsDismissed ??= defaults.UninstallSuggestionsDismissed;

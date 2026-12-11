@@ -4847,4 +4847,10 @@ Continue with admin rights?</value>
   <data name="UninstallerResidueHint" xml:space="preserve">
     <value>These still start files that were removed. Turn them off in the Autostart window.</value>
   </data>
+  <data name="CleanupMinAgeHours" xml:space="preserve">
+    <value>hours</value>
+  </data>
+  <data name="CleanupMinAgeTooltip" xml:space="preserve">
+    <value>Younger files stay, because a program may still be using them.</value>
+  </data>
 </root>
