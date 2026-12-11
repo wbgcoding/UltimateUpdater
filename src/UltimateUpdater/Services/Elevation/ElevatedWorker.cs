@@ -541,7 +541,7 @@ public static partial class ElevatedWorker
             file, writer, job.Id, logging, control.Cancellation.Token, sources, control.ItemCancellations, control.Pause);
     }
 
-    private static async Task RunCleanupAsync(
+    internal static async Task RunCleanupAsync(
         ElevatedJob job, StreamWriter writer, LoggingService logging, JobControl control)
     {
         CleanupCommand? command;
@@ -551,6 +551,13 @@ public static partial class ElevatedWorker
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException or KeyNotFoundException)
         {
+            command = null;
+        }
+
+        // The kind chose the lane and the exclusivity before this point: a command that does not belong to it is refused.
+        if (command is not null && !CleanupWorker.CommandMatchesKind(job.Kind, command.Command))
+        {
+            logging.Warn($"Elevated job '{job.Kind}' refused: its command '{command.Command}' does not belong to that kind.");
             command = null;
         }
 

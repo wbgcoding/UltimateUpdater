@@ -213,6 +213,20 @@ public static class CleanupWorker
     /// <summary>The command of the job kind "cleanup-leftovers-quarantine": the machine-lane picks of the leftover programs row.</summary>
     internal const string LeftoverQuarantineCommand = "leftovers-quarantine";
 
+    /// <summary>
+    /// Whether a cleanup job of <paramref name="kind"/> may carry <paramref name="command"/>. The kind picks the
+    /// lane, the exclusivity and the contention group, so the caller must not be able to choose those
+    /// separately from the work: the quarantine kind carries only the quarantine command (and that command only
+    /// that kind), the per-lane kinds only "scan" or "clean", plain "cleanup" the rest.
+    /// </summary>
+    internal static bool CommandMatchesKind(string kind, string? command) => kind switch
+    {
+        LeftoverQuarantineKind => command == LeftoverQuarantineCommand,
+        "cleanup" => command is "scan" or "clean" or "analyze" or "leftovers",
+        "cleanup-repair" or "cleanup-diskcleanup" or "cleanup-defrag" or "cleanup-registry" => command is "scan" or "clean",
+        _ => false,
+    };
+
     /// <summary>The target id the "result" of a <see cref="LeftoverQuarantineCommand"/> carries (the catalogue row's id).</summary>
     internal const string LeftoverProgramsId = "leftover-programs";
 
