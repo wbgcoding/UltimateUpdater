@@ -155,9 +155,12 @@ internal static class CleanupRestoreWorker
             return result;
         }
 
+        // All three levels (the app folder, driver-backups, the backup) are pinned and must be the administrator-only
+        // folders this code makes; the pins hold until the end, so nothing on the way is swapped while we install.
         var folder = Path.GetFullPath(DriverBackupStaging.ResolveExistingPath(name!));
-        using var pin = CleanupSafety.TryLockForUse(folder);
-        if (pin is null || !DriverBackupStaging.IsOurOwnNewFolder(pin, folder))
+        var root = Path.GetDirectoryName(folder)!;
+        using var pin = DriverBackupStaging.PinMachineQuarantine(root, name, logging, "Driver restore", usersCanRead: true);
+        if (pin is null)
         {
             logging.Warn("Driver restore refused: the backup folder is missing or is not the protected folder this app made.");
             Add(result, "refused", name!, "the backup folder is missing or not trusted");
@@ -186,6 +189,27 @@ internal static class CleanupRestoreWorker
             return result;
         }
 
+        // Every INF and CAT must still be the file the cleanup recorded when it exported the package; a changed or
+        // added one ends the whole restore before any program runs.
+        var hashes = DriverBackupHashes.Manifest.Load(folder);
+        if (hashes is null)
+        {
+            logging.Warn("Driver restore refused: the backup has no hash list.");
+            Add(result, "refused", name!, "the backup has no recorded hash list");
+            return result;
+        }
+
+        foreach (var file in DriverBackupHashes.PackageFiles(folder))
+        {
+            if (hashes.Check(file) is { } mismatch)
+            {
+                var shown = Path.GetFileName(file);
+                logging.Warn($"Driver restore refused: '{shown}' {mismatch}.");
+                Add(result, "refused", name!, $"'{shown}': {mismatch}");
+                return result;
+            }
+        }
+
         foreach (var inf in infs)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -195,6 +219,13 @@ internal static class CleanupRestoreWorker
             {
                 logging.Warn($"Driver restore: '{display}' refused; it does not lie inside the backup folder.");
                 Add(result, "refused", display, "the package is not inside the backup folder");
+                continue;
+            }
+
+            if (hashes.Check(full) is { } changed)
+            {
+                logging.Warn($"Driver restore: '{display}' refused; {changed}.");
+                Add(result, "refused", display, changed);
                 continue;
             }
 

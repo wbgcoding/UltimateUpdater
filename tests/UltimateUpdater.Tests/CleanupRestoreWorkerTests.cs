@@ -660,7 +660,10 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     }
 
     /// <summary>A staging folder made the protected way the cleanup makes it, with one package inside.</summary>
-    private string MakeBackup(string name, params string[] infs)
+    private string MakeBackup(string name, params string[] infs) => MakeBackup(name, record: true, infs);
+
+    /// <param name="record">Whether the hash list the cleanup writes after an export is written too.</param>
+    private string MakeBackup(string name, bool record, params string[] infs)
     {
         using var staging = DriverBackupStaging.PrepareStagingRoot(_logging, folderName: name);
         Assert.NotNull(staging);
@@ -680,7 +683,11 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
             var file = Path.Combine(folder, inf);
             Directory.CreateDirectory(Path.GetDirectoryName(file)!);
             File.WriteAllText(file, "[Version]");
+            File.WriteAllText(Path.ChangeExtension(file, ".cat"), "catalog of " + inf);
         }
+
+        if (record)
+            Assert.True(DriverBackupHashes.Record(folder, _logging));
 
         security = info.GetAccessControl();
         security.RemoveAccessRule(rule);
@@ -794,5 +801,155 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
         Assert.Equal(1, result.Restored);
         Assert.Equal(1, result.Failed);
         Assert.Contains(result.Items, i => i.Outcome == "failed" && i.Reason!.Contains('5'));
+    }
+
+    private const string DriverBackupName = "2026-02-01_131500";
+
+    private static string FolderOf(string name) => DriverBackupStaging.ResolveExistingPath(name);
+
+    /// <summary>Runs the driver restore for <see cref="DriverBackupName"/> and answers the result with the pnputil calls it made.</summary>
+    private async Task<(CleanupRestoreMessage Result, List<string> Calls)> RestoreDriverBackup()
+    {
+        var calls = new List<string>();
+        DriverCleanupExecutor.PnputilForTest.Value = args =>
+        {
+            calls.Add(string.Join(' ', args));
+            return Task.FromResult(0);
+        };
+
+        var result = await CleanupRestoreWorker.RestoreDriversAsync(
+            new CleanupRestoreDriversJob { FolderName = DriverBackupName }, _logging, CancellationToken.None);
+        return (result, calls);
+    }
+
+    private static void OverwriteInProtectedFolder(string file, string text)
+    {
+        using var grant = RestoreTestData.GrantWrite(Path.GetDirectoryName(file)!);
+        File.WriteAllText(file, text);
+    }
+
+    [Fact]
+    public async Task A_driver_backup_without_a_hash_list_is_refused_and_pnputil_never_runs()
+    {
+        MakeBackup(DriverBackupName, record: false, @"oem1.inf\oem1.inf");
+
+        var (result, calls) = await RestoreDriverBackup();
+
+        Assert.Empty(calls);
+        Assert.Equal(1, result.Refused);
+        Assert.Contains("hash list", result.Items.Single().Reason);
+    }
+
+    [Fact]
+    public async Task A_driver_package_whose_inf_changed_after_the_export_is_refused_as_a_whole()
+    {
+        var folder = MakeBackup(DriverBackupName, @"oem1.inf\oem1.inf", @"oem2.inf\oem2.inf");
+        OverwriteInProtectedFolder(Path.Combine(folder, "oem2.inf", "oem2.inf"), "[Version]\nSignature=evil");
+
+        var (result, calls) = await RestoreDriverBackup();
+
+        Assert.Empty(calls);
+        Assert.Equal(0, result.Restored);
+        Assert.Contains("changed", result.Items.Single().Reason);
+    }
+
+    [Fact]
+    public async Task A_driver_package_whose_catalog_changed_after_the_export_is_refused()
+    {
+        var folder = MakeBackup(DriverBackupName, @"oem1.inf\oem1.inf");
+        OverwriteInProtectedFolder(Path.Combine(folder, "oem1.inf", "oem1.cat"), "swapped");
+
+        var (result, calls) = await RestoreDriverBackup();
+
+        Assert.Empty(calls);
+        Assert.Equal(1, result.Refused);
+    }
+
+    [Fact]
+    public async Task An_inf_added_to_the_backup_after_the_export_is_refused()
+    {
+        var folder = MakeBackup(DriverBackupName, @"oem1.inf\oem1.inf");
+        OverwriteInProtectedFolder(Path.Combine(folder, "oem1.inf", "extra.inf"), "[Version]");
+
+        var (result, calls) = await RestoreDriverBackup();
+
+        Assert.Empty(calls);
+        Assert.Contains("not part of the backup", result.Items.Single().Reason);
+    }
+
+    [Fact]
+    public async Task A_driver_backup_whose_parent_folder_lost_its_protection_is_refused()
+    {
+        MakeBackup(DriverBackupName, @"oem1.inf\oem1.inf");
+        var root = Path.GetDirectoryName(FolderOf(DriverBackupName))!;
+        var info = new DirectoryInfo(root);
+        var security = info.GetAccessControl();
+        security.AddAccessRule(new FileSystemAccessRule(
+            new SecurityIdentifier(WellKnownSidType.BuiltinUsersSid, null), FileSystemRights.Modify,
+            InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+        info.SetAccessControl(security);
+
+        var (result, calls) = await RestoreDriverBackup();
+
+        Assert.Empty(calls);
+        Assert.Equal(1, result.Refused);
+    }
+
+    [Fact]
+    public void The_export_records_the_hashes_and_a_failed_record_stops_the_removal()
+    {
+        MakeBackup(DriverBackupName, record: false, @"oem9.inf\oem9.inf");
+        var folder = FolderOf(DriverBackupName);
+
+        // The protected folder is not writable for this test user: the list cannot be written, so the export fails.
+        Assert.False(DriverBackupHashes.Record(folder, _logging));
+        Assert.False(File.Exists(Path.Combine(folder, DriverBackupHashes.ManifestName)));
+
+        DriverBackupHashes.OpenForWriteForTest = RestoreTestData.GrantWrite;
+        try
+        {
+            Assert.True(DriverBackupHashes.Record(folder, _logging));
+        }
+        finally
+        {
+            DriverBackupHashes.OpenForWriteForTest = null;
+        }
+
+        var lines = File.ReadAllLines(Path.Combine(folder, DriverBackupHashes.ManifestName));
+        Assert.Equal(2, lines.Length);
+        Assert.All(lines, l => Assert.Matches("^[0-9a-f]{64}  oem9\\.inf\\\\oem9\\.(inf|cat)$", l));
+    }
+
+    [Fact]
+    public async Task A_package_is_not_removed_when_the_hash_list_of_its_export_cannot_be_written()
+    {
+        using var staging = DriverBackupStaging.PrepareStagingRoot(_logging, folderName: DriverBackupName);
+        Assert.NotNull(staging);
+        DriverCleanupExecutor.PnputilForTest.Value = args =>
+        {
+            if (args[0] == "/export-driver")
+            {
+                using var grant = RestoreTestData.GrantWrite(staging.BackupRoot);
+                Directory.CreateDirectory(Path.Combine(staging.BackupRoot, "oem7.inf"));
+                File.WriteAllText(Path.Combine(staging.BackupRoot, "oem7.inf", "oem7.inf"), "[Version]");
+            }
+
+            return Task.FromResult(0);
+        };
+
+        // The test user cannot write into the protected folder, so the list is not written: no backup to rely on.
+        Assert.False(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem7.inf", staging, _logging, CancellationToken.None));
+
+        DriverBackupHashes.OpenForWriteForTest = RestoreTestData.GrantWrite;
+        try
+        {
+            Assert.True(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem7.inf", staging, _logging, CancellationToken.None));
+        }
+        finally
+        {
+            DriverBackupHashes.OpenForWriteForTest = null;
+        }
+
+        Assert.True(File.Exists(Path.Combine(staging.BackupRoot, DriverBackupHashes.ManifestName)));
     }
 }
