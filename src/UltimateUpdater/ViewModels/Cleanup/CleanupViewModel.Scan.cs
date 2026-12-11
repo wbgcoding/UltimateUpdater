@@ -25,7 +25,9 @@ public partial class CleanupViewModel
     internal async Task<bool> EnsureElevationAsync(
         CancellationToken cancellationToken, IReadOnlyCollection<CleanupItemViewModel>? scope = null)
     {
-        var needsAdmin = (scope ?? Items).Any(i => IsInRunScope(i) && i.NeedsElevation);
+        var needsAdmin = scope is null
+            ? Items.Any(i => IsInRunScope(i) && i.NeedsElevation)
+            : scope.Any(i => i.NeedsElevation);
         if (!needsAdmin || ElevationService.IsElevated || _elevated is null)
         {
             SetElevationHints(show: false);
@@ -69,7 +71,13 @@ public partial class CleanupViewModel
 
     /// <summary>What the consent prompt is for: how many ticked rows need administrator rights.</summary>
     private ElevationSummary AdminRowsSummary(IReadOnlyCollection<CleanupItemViewModel>? scope) =>
-        new(0, 0, (scope ?? Items).Count(i => IsInRunScope(i) && i.NeedsElevation), 0);
+        new(0, 0, AdminScopeRows(scope).Count(), 0);
+
+    /// <summary>The rows the prompt is about: the ticked ones, or exactly the rows a click named.</summary>
+    private IEnumerable<CleanupItemViewModel> AdminScopeRows(IReadOnlyCollection<CleanupItemViewModel>? scope) =>
+        scope is null
+            ? Items.Where(i => IsInRunScope(i) && i.NeedsElevation)
+            : scope.Where(i => i.NeedsElevation);
 
     /// <summary>Test seam: answers the admin prompt (headline, body) instead of showing it.</summary>
     internal Func<string, string, bool>? AdminConfirmOverride { get; set; }
@@ -80,10 +88,7 @@ public partial class CleanupViewModel
     /// <summary>The prompt text: the ticked rows that need admin rights, in list order, the first few by name and the rest as a count.</summary>
     internal string BuildAdminBody(IReadOnlyCollection<CleanupItemViewModel>? scope = null)
     {
-        var titles = (scope ?? Items)
-            .Where(i => IsInRunScope(i) && i.NeedsElevation)
-            .Select(i => i.Title)
-            .ToList();
+        var titles = AdminScopeRows(scope).Select(i => i.Title).ToList();
 
         var list = string.Join(", ", titles.Take(AdminPromptNamedAreas));
         if (titles.Count > AdminPromptNamedAreas)
@@ -169,7 +174,7 @@ public partial class CleanupViewModel
         RescanGroupCommand.NotifyCanExecuteChanged();
     }
 
-    /// <summary>How far one measuring pass reaches. Full: every target, asking for rights first. Prescan: the quiet startup pass, user-scope targets only. Remaining: finishes a prescan on open. Late: Remaining done quietly after the elevated helper started, at low priority. Subset: a user-requested rescan of chosen rows, otherwise Full.</summary>
+    /// <summary>How far one measuring pass reaches. Full: every target; rows needing rights stay unmeasured unless a helper already runs. Prescan: the quiet startup pass, user-scope targets only. Remaining: finishes a prescan on open, never asking. Late: Remaining done quietly after the elevated helper started, at low priority. Subset: a user-requested rescan of chosen rows, which asks for rights when a chosen row needs them.</summary>
     private enum ScanMode
     {
         Full,
@@ -328,13 +333,19 @@ public partial class CleanupViewModel
 
         // Every row is being measured again: shown as such, not with the old figure as if current.
         foreach (var item in scope)
+        {
             item.IsScanning = true;
+            item.IsAdminUnmeasured = false;
+        }
 
         IsScanning = true;
         try
         {
             // StartScanAsync runs fire-and-forget, so an exception escaping here would only reach the unobserved-task handler and leave spinners running. A failure degrades to scanning the unelevated targets only.
             var elevated = new List<CleanupItemViewModel>();
+
+            // Admin rows no helper could take in this pass: left without a figure, never scanned in part.
+            var adminUnreached = new List<CleanupItemViewModel>();
 
             // Admin rows a quiet pass handed to the helper but never got a figure for must not be stamped as measured.
             var helperMissed = new List<CleanupItemViewModel>();
@@ -349,12 +360,15 @@ public partial class CleanupViewModel
                 {
                     row.Bytes = 0;
                     row.Files = 0;
-                    row.SetEntries(null);
+                    if (row.Entries.Count > 0)
+                        row.SetEntries(null);
+
                     row.SetRegistryFindings(null);
                     row.SetLeftoverCandidates(null);
                     row.SetDriverCandidates(null, null);
                     row.SetOldPythonVersionCandidates(null);
                     row.ShowsElevationHint = true;
+                    row.IsAdminUnmeasured = true;
                     row.IsScanning = false;
                 }
 
@@ -363,13 +377,18 @@ public partial class CleanupViewModel
 
             try
             {
-                // Asked before anything is measured: without admin the elevated targets report a floor rather than a total. The prescan asks nothing; finishing it asks only when a left-out target really needs the rights.
-                if (mode == ScanMode.Full || (mode == ScanMode.Remaining && scope.Any(i => i.Target.NeedsElevation)))
-                    await EnsureElevationAsync(cts.Token);
-                else if (mode == ScanMode.Subset && scope.Any(i => IsInRunScope(i) && i.NeedsElevation))
+                // Opening the window and a full rescan never ask for rights. Only a click that names rows needing them (the row's link, a rescan of the row or its section) asks, here, before those rows are measured.
+                if (mode == ScanMode.Subset && scope.Any(i => i.NeedsElevation))
                     await EnsureElevationAsync(cts.Token, scope);
 
                 elevated = ElevatedItems(scope);
+
+                // Rows the helper cannot reach are not measured at all (a floor figure would read as the total): they say so and offer the link.
+                if (!quietMode && !ElevationService.IsElevated)
+                {
+                    adminUnreached = scope.Where(i => i.Target.NeedsElevation && !elevated.Contains(i)).ToList();
+                    MarkUnmeasured(adminUnreached);
+                }
 
                 // As soon as admin rights exist, not after the whole walk: the analysis is the longest single measurement and needs nothing from the scan.
                 if (!cts.IsCancellationRequested)
@@ -401,7 +420,7 @@ public partial class CleanupViewModel
                             RefreshTotals();
                         },
                         cts.Token,
-                        allowStart: !quietMode,
+                        allowStart: false,
                         backgroundPriority: (quietMode && !_windowAttached) || (Unattended && BackgroundPriority));
 
                     var unmeasured = elevated.Where(item => !measuredByHelper.Contains(item)).ToList();
@@ -445,7 +464,9 @@ public partial class CleanupViewModel
             if (quietMode && IsCurrentScan())
                 _prescanSkipped = skipped;
 
-            var unelevated = scope.Where(item => !elevated.Contains(item) && !skipped.Contains(item)).ToList();
+            var unelevated = scope
+                .Where(item => !elevated.Contains(item) && !skipped.Contains(item) && !adminUnreached.Contains(item))
+                .ToList();
             using var throttle = new SemaphoreSlim(Math.Max(1, Math.Min(4, Environment.ProcessorCount)));
 
             async Task ScanOneAsync(CleanupItemViewModel item)

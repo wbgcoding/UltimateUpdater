@@ -242,6 +242,7 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(SelectedCountText));
         OnPropertyChanged(nameof(SelectedOfFoundText));
         OnPropertyChanged(nameof(FileCountText));
+        OnPropertyChanged(nameof(ShowsTotalsIncomplete));
         OnPropertyChanged(nameof(TopAreas));
         OnPropertyChanged(nameof(HasTopAreas));
         OnPropertyChanged(nameof(FreeSpaceNowText));

@@ -4853,4 +4853,13 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupMinAgeTooltip" xml:space="preserve">
     <value>Młodsze pliki zostają, ponieważ program może jeszcze z nich korzystać.</value>
   </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Jeszcze nie zmierzono</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Zmierz z uprawnieniami administratora</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Obszary wymagające uprawnień administratora nie są jeszcze wliczone.</value>
+  </data>
 </root>

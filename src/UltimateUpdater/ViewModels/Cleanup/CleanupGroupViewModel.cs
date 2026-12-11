@@ -201,7 +201,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     }
 
     /// <summary>True only once every row has finished measuring and found nothing; never while scanning, and never for a group with an unknown-size target (Disk Cleanup, repair), which has nothing to report, not nothing found.</summary>
-    public bool IsEmpty => Items.All(i => !i.IsScanning && !i.IsWaiting && !i.HasUnknownSize && !i.ShowsSize
+    public bool IsEmpty => Items.All(i => !i.IsScanning && !i.IsWaiting && !i.IsAdminUnmeasured && !i.HasUnknownSize && !i.ShowsSize
                                           && !(i.IsDriverCleanup && i.Files > 0));
 
     private void OnItemPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

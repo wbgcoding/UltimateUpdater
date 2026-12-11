@@ -199,6 +199,7 @@ public partial class CleanupViewModel : ObservableObject
         foreach (var item in built)
         {
             item.RescanCommand = RescanItemCommand;
+            item.MeasureWithAdminCommand = MeasureWithAdminCommand;
             item.MinFileAgeChanged = OnMinFileAgeChanged;
         }
 

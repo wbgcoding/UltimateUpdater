@@ -4853,4 +4853,13 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupMinAgeTooltip" xml:space="preserve">
     <value>Jongere bestanden blijven staan, omdat een programma ze misschien nog gebruikt.</value>
   </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Nog niet gemeten</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Meten met beheerdersrechten</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Onderdelen die beheerdersrechten nodig hebben, zijn nog niet meegeteld.</value>
+  </data>
 </root>

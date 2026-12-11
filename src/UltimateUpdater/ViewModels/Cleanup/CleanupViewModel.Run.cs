@@ -147,7 +147,7 @@ public partial class CleanupViewModel
     /// <summary>Something is ticked that actually has something to free (or is Disk Cleanup).</summary>
     public bool CanClean =>
         Phase == CleanupPhase.Choosing
-        && Items.Any(i => IsInRunScope(i) && (i.SelectedEntryBytes > 0 || i.Target.Kind != CleanupKind.Directories))
+        && Items.Any(i => IsInRunScope(i) && (i.SelectedEntryBytes > 0 || i.IsAdminUnmeasured || i.Target.Kind != CleanupKind.Directories))
         // While a ticked recycle bin is re-measured for a new age filter, Clean waits for the new figure.
         && !(!IsScanning && Items.Any(i => IsInRunScope(i) && i.IsRecycleBin && i.IsScanning));
 
@@ -260,6 +260,10 @@ public partial class CleanupViewModel
 
         // Decided from what is ticked now: a target needing administrator rights ticked after the scan would otherwise run unelevated. Asks only when such a target is ticked and no helper runs.
         var elevationRefused = await EnsureElevationAsync(_cleanCts.Token);
+
+        // Rows that waited for the rights are measured first, so the run starts from figures rather than blind.
+        if (!elevationRefused)
+            await MeasureUnmeasuredAdminRowsAsync(selected);
 
         // A gate left closed by the previous run would stop this one.
         _pause.Resume();

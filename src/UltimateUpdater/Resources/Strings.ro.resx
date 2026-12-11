@@ -4853,4 +4853,13 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupMinAgeTooltip" xml:space="preserve">
     <value>Fișierele mai noi rămân, pentru că un program le-ar putea folosi încă.</value>
   </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Încă nemăsurat</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Măsoară cu drepturi de administrator</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Zonele care necesită drepturi de administrator nu sunt încă numărate.</value>
+  </data>
 </root>

@@ -4853,4 +4853,13 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupMinAgeTooltip" xml:space="preserve">
     <value>I file più recenti restano, perché un programma potrebbe ancora usarli.</value>
   </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Non ancora misurato</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Misura con i diritti di amministratore</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Le aree che richiedono i diritti di amministratore non sono ancora conteggiate.</value>
+  </data>
 </root>

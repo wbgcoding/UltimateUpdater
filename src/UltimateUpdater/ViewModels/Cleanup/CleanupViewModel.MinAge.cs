@@ -21,7 +21,8 @@ public partial class CleanupViewModel
         if (_minAgeRescanPending.Count == 0 || IsCleaning || !CanRescan())
             return;
 
-        var rows = _minAgeRescanPending.Where(Items.Contains).ToList();
+        // A row that needs rights nobody has yet stays as it is: a changed age never raises the prompt, its link does.
+        var rows = _minAgeRescanPending.Where(i => Items.Contains(i) && (!i.NeedsElevation || HasElevationAvailable())).ToList();
         _minAgeRescanPending.Clear();
         if (rows.Count > 0)
             _ = StartSubsetScanAsync(rows);

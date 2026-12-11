@@ -4853,4 +4853,13 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupMinAgeTooltip" xml:space="preserve">
     <value>较新的文件会保留，因为可能仍有程序在使用它们。</value>
   </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>尚未测量</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>以管理员权限测量</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>需要管理员权限的区域尚未计入。</value>
+  </data>
 </root>

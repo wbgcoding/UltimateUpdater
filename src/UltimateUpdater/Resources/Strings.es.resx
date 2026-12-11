@@ -4853,4 +4853,13 @@ Esto no se puede deshacer.</value>
   <data name="CleanupMinAgeTooltip" xml:space="preserve">
     <value>Los archivos más recientes se conservan, porque puede que un programa aún los esté usando.</value>
   </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Aún sin medir</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Medir con derechos de administrador</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Las áreas que necesitan derechos de administrador aún no se cuentan.</value>
+  </data>
 </root>

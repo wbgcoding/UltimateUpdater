@@ -205,6 +205,17 @@
                                    Foreground="{DynamicResource SystemFillColorSuccessBrush}"
                                    Visibility="{Binding IsDone, Converter={StaticResource BoolToVisibility}}"/>
 
+                    <!-- A row that needs admin rights and was not measured (no helper runs): one click asks for the
+                         rights and measures this row only. -->
+                    <ui:Button x:Name="MeasureWithAdminButton" Appearance="Transparent" Padding="6,1" MinWidth="0" MinHeight="0"
+                               Margin="8,0,0,0" VerticalAlignment="Center" FontSize="11"
+                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                               Content="{Binding MeasureWithAdminText}"
+                               Command="{Binding MeasureWithAdminCommand}"
+                               CommandParameter="{Binding}"
+                               Visibility="{Binding ShowsAdminUnmeasured, Converter={StaticResource BoolToVisibility}}"
+                               AutomationProperties.Name="{Binding MeasureWithAdminText}"/>
+
                     <!-- Measures just this area again. Shown while the pointer is on the row or the button has the
                          keyboard focus, so a resting list stays calm. -->
                     <ui:Button x:Name="ItemRescanButton" Appearance="Transparent" Padding="0" MinWidth="0" MinHeight="0"
@@ -250,6 +261,11 @@
                 <TextBlock Text="{Binding NothingText}" FontSize="11"
                            HorizontalAlignment="Right" Opacity="0.75"
                            Visibility="{Binding ShowsNothingFound, Converter={StaticResource BoolToVisibility}}"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                <!-- Not measured for lack of admin rights: said in words, so the empty cell is not read as "nothing found". -->
+                <TextBlock Text="{Binding NotMeasuredAdminText}" FontSize="11"
+                           HorizontalAlignment="Right" Opacity="0.75"
+                           Visibility="{Binding ShowsAdminUnmeasured, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 <!-- Being measured: three dots breathing in turn, rather than a static
                      "…". Opacity only, so a list of a dozen rows costs no layout pass, and

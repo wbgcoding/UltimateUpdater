@@ -4853,4 +4853,13 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupMinAgeTooltip" xml:space="preserve">
     <value>新しいファイルは、プログラムがまだ使用中の可能性があるため残されます。</value>
   </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>未測定</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>管理者権限で測定</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>管理者権限が必要な項目は、まだ合計に含まれていません。</value>
+  </data>
 </root>

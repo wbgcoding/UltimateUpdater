@@ -4853,4 +4853,13 @@ Continue with admin rights?</value>
   <data name="CleanupMinAgeTooltip" xml:space="preserve">
     <value>Younger files stay, because a program may still be using them.</value>
   </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Not measured yet</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Measure with admin rights</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Areas that need admin rights are not counted yet.</value>
+  </data>
 </root>

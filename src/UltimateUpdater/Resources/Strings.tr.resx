@@ -4853,4 +4853,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupMinAgeTooltip" xml:space="preserve">
     <value>Daha yeni dosyalar kalır, çünkü bir program onları hâlâ kullanıyor olabilir.</value>
   </data>
+  <data name="CleanupNotMeasuredAdmin" xml:space="preserve">
+    <value>Henüz ölçülmedi</value>
+  </data>
+  <data name="CleanupMeasureWithAdmin" xml:space="preserve">
+    <value>Yönetici haklarıyla ölç</value>
+  </data>
+  <data name="CleanupTotalsIncomplete" xml:space="preserve">
+    <value>Yönetici hakları gerektiren alanlar henüz toplama katılmadı.</value>
+  </data>
 </root>
