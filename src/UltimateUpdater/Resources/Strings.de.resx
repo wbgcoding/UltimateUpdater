@@ -3951,7 +3951,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Update-Verlauf leeren?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Entfernt alle Einträge. Einträge, die noch zum Rückgängigmachen einer Deinstallation gebraucht werden, bleiben.</value>
+    <value>Entfernt die Einträge, außer denen, die noch zum Rückgängigmachen einer Deinstallation gebraucht werden, und der letzten Installation jedes Programms, damit das Angebot zum Downgrade bleibt.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} erneut mit winget installieren? Es wird frisch heruntergeladen.</value>

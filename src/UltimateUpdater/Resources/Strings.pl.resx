@@ -3951,7 +3951,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Wyczyścić historię aktualizacji?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Usuwa wszystkie wpisy. Wpisy potrzebne jeszcze do cofnięcia odinstalowania zostają.</value>
+    <value>Usuwa wpisy, z wyjątkiem tych, które są jeszcze potrzebne do cofnięcia odinstalowania, oraz ostatniej instalacji każdego programu, dzięki czemu zostaje propozycja powrotu do poprzedniej wersji.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Zainstalować {0} ponownie przez winget? Zostanie pobrany od nowa.</value>

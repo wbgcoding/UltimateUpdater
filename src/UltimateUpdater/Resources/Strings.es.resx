@@ -3951,7 +3951,7 @@ Esto no se puede deshacer.</value>
     <value>¿Borrar el historial de actualizaciones?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Elimina todas las entradas. Se conservan las que aún hacen falta para deshacer una desinstalación.</value>
+    <value>Elimina las entradas, salvo las que aún hacen falta para deshacer una desinstalación y la última instalación de cada programa, que conserva su oferta de volver a la versión anterior.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>¿Instalar {0} de nuevo con winget? Se descarga desde cero.</value>

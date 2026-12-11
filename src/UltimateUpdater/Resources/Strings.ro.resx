@@ -3951,7 +3951,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Ștergi istoricul actualizărilor?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Elimină toate intrările. Intrările încă necesare pentru a anula o dezinstalare rămân.</value>
+    <value>Elimină intrările, cu excepția celor încă necesare pentru a anula o dezinstalare și a ultimei instalări a fiecărui program, care își păstrează oferta de revenire la versiunea anterioară.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Instalezi din nou {0} cu winget? Se descarcă de la zero.</value>

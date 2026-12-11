@@ -3951,7 +3951,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>De updategeschiedenis wissen?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Verwijdert alle vermeldingen. Vermeldingen die nog nodig zijn om een verwijdering ongedaan te maken, blijven staan.</value>
+    <value>Verwijdert de vermeldingen, behalve die nog nodig zijn om een verwijdering ongedaan te maken en de laatste installatie van elk programma, zodat het aanbod om terug te gaan naar de vorige versie blijft.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} opnieuw installeren met winget? Het wordt opnieuw gedownload.</value>

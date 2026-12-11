@@ -3951,7 +3951,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Effacer l'historique des mises à jour ?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Supprime toutes les entrées. Celles qui servent encore à annuler une désinstallation sont conservées.</value>
+    <value>Supprime les entrées, sauf celles encore nécessaires pour annuler une désinstallation et la dernière installation de chaque programme, qui conserve son offre de retour à la version précédente.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Installer {0} à nouveau avec winget ? Il est téléchargé à nouveau.</value>

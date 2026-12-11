@@ -3951,7 +3951,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Güncelleme geçmişi temizlensin mi?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Tüm girdileri kaldırır. Bir kaldırma işlemini geri almak için hâlâ gereken girdiler korunur.</value>
+    <value>Kayıtları siler; bir kaldırmayı geri almak için hâlâ gereken kayıtlar ve her programın son kurulumu (önceki sürüme dönme teklifi için) kalır.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>{0} winget ile yeniden yüklensin mi? Baştan indirilir.</value>

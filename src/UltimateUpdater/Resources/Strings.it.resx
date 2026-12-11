@@ -3951,7 +3951,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Cancellare la cronologia degli aggiornamenti?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Rimuove tutte le voci. Quelle ancora necessarie per annullare una disinstallazione vengono mantenute.</value>
+    <value>Rimuove le voci, tranne quelle ancora necessarie per annullare una disinstallazione e l'ultima installazione di ogni programma, che mantiene l'offerta di tornare alla versione precedente.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Installare di nuovo {0} con winget? Viene scaricato da zero.</value>

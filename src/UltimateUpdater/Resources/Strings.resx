@@ -3951,7 +3951,7 @@ Continue with admin rights?</value>
     <value>Clear the update history?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Removes every entry. Entries still needed to undo an uninstall are kept.</value>
+    <value>Removes the entries, except the ones still needed to undo an uninstall and the latest install of each program, which keeps its Downgrade offer.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Install {0} again with winget? It is downloaded fresh.</value>

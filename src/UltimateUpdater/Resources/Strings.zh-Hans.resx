@@ -3951,7 +3951,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>要清除更新历史记录吗?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>将删除所有条目。仍需用于撤销卸载的条目会保留。</value>
+    <value>删除这些条目，但保留仍需用于撤销卸载的条目，以及每个程序的最近一次安装（以保留降级选项）。</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>用 winget 重新安装 {0}？将重新下载。</value>

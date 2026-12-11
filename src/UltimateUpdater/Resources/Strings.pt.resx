@@ -3951,7 +3951,7 @@ Continuar com direitos de administrador?</value>
     <value>Limpar o histórico de atualizações?</value>
   </data>
   <data name="HistoryClearConfirm" xml:space="preserve">
-    <value>Remove todas as entradas. As que ainda são necessárias para desfazer uma desinstalação são mantidas.</value>
+    <value>Remove as entradas, exceto as que ainda são necessárias para desfazer uma desinstalação e a última instalação de cada programa, que mantém a oferta de voltar à versão anterior.</value>
   </data>
   <data name="HistoryReinstallConfirm" xml:space="preserve">
     <value>Instalar {0} novamente com o winget? Ele é baixado de novo.</value>

@@ -86,7 +86,7 @@ public sealed class HistoryClearTests : IDisposable
         Assert.True(history.ClearUpdates());
 
         var left = history.Read().Select(e => e.ItemId).OrderBy(id => id, StringComparer.Ordinal).ToList();
-        Assert.Equal(["fresh-leftovers", "rolled-back"], left);
+        Assert.Equal(["fresh-leftovers", "plain-ok"], left);
     }
 
     [Fact]
@@ -111,7 +111,53 @@ public sealed class HistoryClearTests : IDisposable
         Assert.True(history.ClearUpdates());
 
         Assert.False(File.Exists(HistoryPath + ".1"));
-        Assert.DoesNotContain("winget:plain-ok", history.LastSuccessfulInstallByItem().Keys);
+        Assert.Contains("winget:plain-ok", history.LastSuccessfulInstallByItem().Keys);
+        Assert.Single(history.Read(), e => e.ItemId == "plain-ok");
+    }
+
+    [Fact]
+    public void Clear_keeps_the_newest_qualifying_install_per_item_so_the_downgrade_offer_survives()
+    {
+        var history = NewService();
+        var older = Install("tool");
+        older.Timestamp = DateTimeOffset.Now.AddMinutes(-30);
+        older.FromVersion = "1.0";
+        older.ToVersion = "2.0";
+        var newer = Install("tool");
+        newer.Timestamp = DateTimeOffset.Now.AddMinutes(-10);
+        newer.FromVersion = "2.0";
+        newer.ToVersion = "3.0";
+        history.Append(older);
+        history.Append(newer);
+        history.Append(Install("other", success: false));
+
+        Assert.True(history.ClearUpdates());
+
+        var left = history.Read();
+        var kept = Assert.Single(left);
+        Assert.Equal("2.0", kept.FromVersion);
+        Assert.Equal("2.0", history.LastSuccessfulInstallByItem()["winget:tool"].FromVersion);
+    }
+
+    [Fact]
+    public void A_rollback_entry_is_cleared_like_any_other_when_nothing_else_needs_it()
+    {
+        var history = NewService();
+        history.Append(new HistoryEntry
+        {
+            Timestamp = DateTimeOffset.Now.AddMinutes(-4),
+            SourceId = "winget",
+            ItemId = "rolled-back",
+            Name = "rolled-back",
+            FromVersion = "2.0",
+            ToVersion = "1.0",
+            Success = true,
+            IsRollback = true,
+        });
+
+        Assert.True(history.ClearUpdates());
+
+        Assert.Empty(history.Read());
     }
 
     [Fact]
@@ -131,7 +177,7 @@ public sealed class HistoryClearTests : IDisposable
 
         viewModel.ClearUpdatesCommand.Execute(null);
 
-        Assert.Equal(["fresh-leftovers", "rolled-back"], viewModel.Entries.Select(r => r.Name).OrderBy(n => n, StringComparer.Ordinal).ToList());
+        Assert.Equal(["fresh-leftovers", "plain-ok"], viewModel.Entries.Select(r => r.Name).OrderBy(n => n, StringComparer.Ordinal).ToList());
         Assert.False(viewModel.CanClearUpdates);
         Assert.False(viewModel.ClearUpdatesCommand.CanExecute(null));
         Assert.Equal(2, viewModel.Entries.Count);
@@ -146,11 +192,12 @@ public sealed class HistoryClearTests : IDisposable
         history.Append(new HistoryEntry
         {
             Timestamp = DateTimeOffset.Now.AddMinutes(-1),
-            SourceId = "winget",
-            ItemId = "rolled-back",
-            Name = "rolled-back",
+            SourceId = "uninstaller",
+            ItemId = "fresh-leftovers",
+            Name = "fresh-leftovers",
+            Action = "leftovers",
             Success = true,
-            IsRollback = true,
+            QuarantineUser = QuarantineName(1),
         });
 
         var viewModel = new ViewModels.History.HistoryViewModel(history);
