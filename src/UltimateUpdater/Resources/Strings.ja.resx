@@ -582,9 +582,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>終了せずにトレイへ最小化する</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>クリーンアップの期限を過ぎたときに通知する</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>開く</value>
   </data>
@@ -644,15 +641,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>新機能</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>前回のクリーンアップは {0} でした。</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>今回だけ</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>今後表示しない</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>更新を検証できなかったため破棄しました。</value>
@@ -2963,9 +2951,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>同時にチェックするソースの数です。多いほど速くなりますが、プロセッサとネットワークの負荷が増えます。</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>前回のクリーンアップから長い時間がたつと、メインウィンドウにお知らせを表示します。</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>このエントリを自動で削除する方法はありません</value>
   </data>
@@ -4861,5 +4846,17 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupTotalsIncomplete" xml:space="preserve">
     <value>管理者権限が必要な項目は、まだ合計に含まれていません。</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>クリーンアップ: 約 {0} を安全に解放できます。</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>クリーンアップ: ドライブ {0} の空きがわずかです (空き {1})。</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>クリーンアップボタンの通知</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>多くの容量を解放できるとき、またはドライブの空きがわずかなときに点を表示します。</value>
   </data>
 </root>

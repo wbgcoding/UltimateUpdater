@@ -582,9 +582,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Închide în zona de notificare în loc să iasă</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Amintește-mi când curățarea întârzie</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Deschide</value>
   </data>
@@ -644,15 +641,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Ce este nou</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>Ultima curățare a avut loc pe {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Doar de data aceasta</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Nu mai afișa</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>Actualizarea nu a putut fi verificată și a fost eliminată.</value>
@@ -2963,9 +2951,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Câte surse sunt verificate simultan. Mai multe merg mai repede, dar folosesc mai mult procesorul și rețeaua.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Afișează un memento în fereastra principală când ultima curățare a fost demult.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Nu există o cale automată de a elimina această intrare</value>
   </data>
@@ -4861,5 +4846,17 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupTotalsIncomplete" xml:space="preserve">
     <value>Zonele care necesită drepturi de administrator nu sunt încă numărate.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Curățare: se pot elibera în siguranță aproximativ {0}.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Curățare: unitatea {0} este aproape plină ({1} liberi).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Indiciu pe butonul de curățare</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Afișează un punct când se poate elibera mult spațiu sau unitatea este aproape plină.</value>
   </data>
 </root>

@@ -582,9 +582,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Zamykaj do zasobnika zamiast kończyć działanie</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Przypomnij, gdy czyszczenie jest zaległe</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Otwórz</value>
   </data>
@@ -644,15 +641,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Co nowego</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>Ostatnie czyszczenie: {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Tylko tym razem</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Nie pokazuj ponownie</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>Nie można było zweryfikować aktualizacji, została odrzucona.</value>
@@ -2963,9 +2951,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Ile źródeł jest sprawdzanych jednocześnie. Więcej działa szybciej, ale mocniej obciąża procesor i sieć.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Pokazuje przypomnienie w głównym oknie, gdy ostatnie czyszczenie było dawno temu.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Nie ma automatycznego sposobu usunięcia tego wpisu</value>
   </data>
@@ -4861,5 +4846,17 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="CleanupTotalsIncomplete" xml:space="preserve">
     <value>Obszary wymagające uprawnień administratora nie są jeszcze wliczone.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Czyszczenie: można bezpiecznie zwolnić około {0}.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Czyszczenie: dysk {0} jest prawie pełny (wolne {1}).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Wskazówka na przycisku czyszczenia</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Pokazuje kropkę, gdy można zwolnić dużo miejsca lub dysk jest prawie pełny.</value>
   </data>
 </root>

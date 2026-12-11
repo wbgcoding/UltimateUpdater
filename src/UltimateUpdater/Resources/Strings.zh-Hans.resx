@@ -582,9 +582,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>关闭时最小化到系统托盘而非退出</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>清理逾期时提醒我</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>打开</value>
   </data>
@@ -644,15 +641,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>新增内容</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>上次清理是在 {0}。</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>仅此一次</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>不再显示</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>更新无法验证，已被丢弃。</value>
@@ -2963,9 +2951,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>同时检查的来源数量。数量越多速度越快，但会占用更多处理器和网络资源。</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>距上次清理很久时，在主窗口显示提醒。</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>无法自动移除此条目</value>
   </data>
@@ -4861,5 +4846,17 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="CleanupTotalsIncomplete" xml:space="preserve">
     <value>需要管理员权限的区域尚未计入。</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>清理：约 {0} 可以安全释放。</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>清理：驱动器 {0} 即将占满（剩余 {1}）。</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>清理按钮上的提示</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>当可以释放大量空间或驱动器即将占满时显示一个圆点。</value>
   </data>
 </root>

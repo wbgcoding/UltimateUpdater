@@ -582,9 +582,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>In den Infobereich schließen</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Erinnern, wenn lange nicht bereinigt wurde</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Öffnen</value>
   </data>
@@ -644,15 +641,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Was ist neu</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>Die letzte Bereinigung war am {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Nur diesmal</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Nie wieder anzeigen</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>Update nicht verifizierbar, deshalb verworfen.</value>
@@ -2963,9 +2951,6 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Wie viele Quellen gleichzeitig geprüft werden. Mehr geht schneller, braucht aber mehr Prozessor und Netzwerk.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Zeigt im Hauptfenster einen Hinweis, wenn die letzte Bereinigung lange zurückliegt.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Für diesen Eintrag gibt es keinen automatischen Weg zum Entfernen</value>
   </data>
@@ -4861,5 +4846,17 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="CleanupTotalsIncomplete" xml:space="preserve">
     <value>Bereiche, die Admin-Rechte brauchen, sind noch nicht mitgezählt.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Bereinigen: Etwa {0} lassen sich sicher freigeben.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Bereinigen: Laufwerk {0} ist fast voll ({1} frei).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Hinweis am Bereinigen-Knopf</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Zeigt einen Punkt, wenn viel Platz frei werden kann oder das Laufwerk fast voll ist.</value>
   </data>
 </root>

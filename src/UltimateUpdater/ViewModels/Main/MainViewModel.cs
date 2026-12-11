@@ -272,7 +272,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
         OnPropertyChanged(nameof(RebootInfoText));
         OnPropertyChanged(nameof(QueuePauseText));
         OnPropertyChanged(nameof(QueuePausedText));
-        OnPropertyChanged(nameof(CleanupReminderText));
+        OnPropertyChanged(nameof(CleanupHintTooltipText));
         OnPropertyChanged(nameof(CachedResultAgeText));
         OnPropertyChanged(nameof(SourceFilterChipLabel));
         OnPropertyChanged(nameof(OfflineBannerText));

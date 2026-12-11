@@ -582,9 +582,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Chiudi nell'area di notifica invece di uscire</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Avvisa quando la pulizia è in ritardo</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Apri</value>
   </data>
@@ -644,15 +641,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Novità</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>L'ultima pulizia risale al {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Solo questa volta</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Non mostrare più</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>Impossibile verificare l'aggiornamento, che è stato scartato.</value>
@@ -2963,9 +2951,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Quante fonti vengono controllate contemporaneamente. Più fonti è più veloce, ma usa più processore e rete.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Mostra un promemoria nella finestra principale quando l'ultima pulizia risale a molto tempo fa.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Non esiste un modo automatico per rimuovere questa voce</value>
   </data>
@@ -4861,5 +4846,17 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="CleanupTotalsIncomplete" xml:space="preserve">
     <value>Le aree che richiedono i diritti di amministratore non sono ancora conteggiate.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Pulizia: circa {0} possono essere liberati in sicurezza.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Pulizia: l'unità {0} è quasi piena ({1} liberi).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Avviso sul pulsante di pulizia</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Mostra un punto quando si può liberare molto spazio o l'unità è quasi piena.</value>
   </data>
 </root>

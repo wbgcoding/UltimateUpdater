@@ -164,13 +164,15 @@ public sealed class AppSettings
     /// <see cref="UltimateUpdater.Services.Uninstall.UninstallSuggestionSensitivity"/> ("Careful", "Normal" or "Eager").</summary>
     public string UninstallerSuggestionSensitivity { get; set; } = nameof(UltimateUpdater.Services.Uninstall.UninstallSuggestionSensitivity.Normal);
 
-    /// <summary>How many days may pass since the last cleanup (or since the app was set up, if
-    /// none ever ran) before the main window's quiet reminder banner offers one.</summary>
-    public int CleanupReminderDays { get; set; } = 90;
+    /// <summary>True switches off the quiet dot on the main window's cleanup button (shown when a lot
+    /// of space can be freed or the system drive is nearly full).</summary>
+    public bool CleanupHintOff { get; set; }
 
-    /// <summary>Set by the banner's "never again" choice; the settings window carries the same
-    /// switch (inverted) so it can be turned back on.</summary>
-    public bool CleanupReminderOff { get; set; }
+    /// <summary>The old banner's "never again" flag. Read once so Normalize can carry it over to
+    /// <see cref="CleanupHintOff"/>, never written again (null is skipped).</summary>
+    [JsonPropertyName("cleanupReminderOff")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? LegacyCleanupReminderOff { get; set; }
 
     /// <summary>
     /// False until a parallelism slider (<see cref="ScanSettings.MaxParallelSources"/>,

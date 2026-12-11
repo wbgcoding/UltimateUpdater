@@ -88,6 +88,8 @@ public partial class MainViewModel
         var openStarted = System.Diagnostics.Stopwatch.GetTimestamp();
         var cleanupViewModel = EnsureCleanupViewModel();
 
+        NoteCleanupOpened();
+
         // Covers a fresh instance (subscribed once by its constructor) and a reused one whose earlier window close left it subscribed; this is the one place a window attaches.
         cleanupViewModel.WindowAttached();
 
@@ -228,6 +230,8 @@ public partial class MainViewModel
             }
             else if (args.PropertyName == nameof(CleanupViewModel.CleanPercent))
                 CleanupRunPercent = (int)Math.Round(viewModel.CleanPercent);
+            else if (args.PropertyName is nameof(CleanupViewModel.PrescanFinishedAt) or nameof(CleanupViewModel.IsScanning) or nameof(CleanupViewModel.Phase))
+                RefreshCleanupHint();
         };
 
         return viewModel;

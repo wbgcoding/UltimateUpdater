@@ -144,8 +144,7 @@ public sealed partial class SettingsService
             Current.CleanupPrescanAtStartup = defaults.CleanupPrescanAtStartup;
             Current.CleanupRecycleBinMinAgeDays = defaults.CleanupRecycleBinMinAgeDays;
             Current.CleanupMinFileAgeHours.Clear();
-            Current.CleanupReminderDays = defaults.CleanupReminderDays;
-            Current.CleanupReminderOff = defaults.CleanupReminderOff;
+            Current.CleanupHintOff = defaults.CleanupHintOff;
             Current.HistoryRetentionDays = defaults.HistoryRetentionDays;
             Current.UninstallerHideUnavailable = defaults.UninstallerHideUnavailable;
             Current.UninstallerHideGames = defaults.UninstallerHideGames;
@@ -532,6 +531,14 @@ public sealed partial class SettingsService
             task.Normalize();
         settings.CleanupPermanentlyExcludedPaths ??= defaults.CleanupPermanentlyExcludedPaths;
         settings.CleanupMinFileAgeHours = Services.Cleanup.CleanupMinFileAge.Normalize(settings.CleanupMinFileAgeHours);
+        // The old reminder banner's "never again" now means the same for the cleanup button's dot.
+        if (settings.LegacyCleanupReminderOff is { } legacyReminderOff)
+        {
+            if (legacyReminderOff)
+                settings.CleanupHintOff = true;
+            settings.LegacyCleanupReminderOff = null;
+        }
+
         settings.CleanupExpandedGroups ??= defaults.CleanupExpandedGroups;
         settings.CleanupDetailSort = UltimateUpdater.Services.Cleanup.CleanupSortModes.Parse(settings.CleanupDetailSort).ToString();
         settings.UninstallSuggestionsDismissed ??= defaults.UninstallSuggestionsDismissed;

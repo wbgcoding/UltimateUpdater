@@ -582,9 +582,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   <data name="SettingsCloseToTray" xml:space="preserve">
     <value>Naar systeemvak sluiten in plaats van afsluiten</value>
   </data>
-  <data name="SettingsCleanupReminder" xml:space="preserve">
-    <value>Herinneren wanneer opschonen achterstallig is</value>
-  </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Openen</value>
   </data>
@@ -644,15 +641,6 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
   </data>
   <data name="SelfUpdateWhatsNew" xml:space="preserve">
     <value>Wat is nieuw</value>
-  </data>
-  <data name="CleanupReminderBanner" xml:space="preserve">
-    <value>De laatste opschoning was op {0}.</value>
-  </data>
-  <data name="CleanupReminderThisTime" xml:space="preserve">
-    <value>Alleen deze keer</value>
-  </data>
-  <data name="CleanupReminderNeverAgain" xml:space="preserve">
-    <value>Nooit meer tonen</value>
   </data>
   <data name="SelfUpdateFailed" xml:space="preserve">
     <value>De update kon niet worden geverifieerd en is verwijderd.</value>
@@ -2963,9 +2951,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
     <value>Hoeveel bronnen tegelijk worden gecontroleerd. Meer is sneller, maar kost meer processor en netwerk.</value>
   </data>
-  <data name="SettingsCleanupReminderDesc" xml:space="preserve">
-    <value>Toont een herinnering in het hoofdvenster als de laatste opruiming lang geleden is.</value>
-  </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Er is geen automatische manier om dit item te verwijderen</value>
   </data>
@@ -4861,5 +4846,17 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="CleanupTotalsIncomplete" xml:space="preserve">
     <value>Onderdelen die beheerdersrechten nodig hebben, zijn nog niet meegeteld.</value>
+  </data>
+  <data name="CleanupHintTooltip" xml:space="preserve">
+    <value>Opruimen: ongeveer {0} kan veilig worden vrijgemaakt.</value>
+  </data>
+  <data name="CleanupHintTooltipLowSpace" xml:space="preserve">
+    <value>Opruimen: station {0} is bijna vol ({1} vrij).</value>
+  </data>
+  <data name="SettingsCleanupHint" xml:space="preserve">
+    <value>Aanwijzing op de opruimknop</value>
+  </data>
+  <data name="SettingsCleanupHintTooltip" xml:space="preserve">
+    <value>Toont een stip wanneer veel ruimte kan worden vrijgemaakt of het station bijna vol is.</value>
   </data>
 </root>

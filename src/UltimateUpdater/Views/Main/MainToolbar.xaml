@@ -5,6 +5,7 @@
              xmlns:converters="clr-namespace:UltimateUpdater.Views.Converters">
     <UserControl.Resources>
         <converters:ShortcutTooltipConverter x:Key="ShortcutTooltip"/>
+        <converters:ShortcutTooltipWithHintConverter x:Key="ShortcutTooltipWithHint"/>
         <!-- The toolbar's own filter chip: a full pill at the search box's height, with primary-colour text and
              the controls' own fills. It does not derive from the shared App.xaml FilterChip, whose smaller look
              the history and settings lists keep. FilterChipLabel is a short word so all four chips fit at the
@@ -114,9 +115,17 @@
                      run. A plain broom glyph shows otherwise. Both are RenderTransforms (no layout pass), the
                      storyboard exists only while the trigger holds, and it respects "reduce motion"
                      (SystemParameters.MinimizeAnimation). -->
-                <ui:Button x:Name="ToolbarCleanupButton" Command="{Binding ShowCleanupCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"
-                           ToolTip="{Binding Loc[ToolbarCleanupLabel], Converter={StaticResource ShortcutTooltip}, ConverterParameter=CleanupTitle}"
+                <!-- The quiet hint dot overlays the button's top right corner (it takes no layout space and is
+                     never hit-testable) and shows only while ShowsCleanupDot holds: a lot to free or a nearly full drive. -->
+                <Grid Margin="0,0,8,0">
+                <ui:Button x:Name="ToolbarCleanupButton" Command="{Binding ShowCleanupCommand}" Appearance="Secondary" Padding="11,8"
                            AutomationProperties.Name="{Binding Loc[ToolbarCleanupLabel]}">
+                    <ui:Button.ToolTip>
+                        <MultiBinding Converter="{StaticResource ShortcutTooltipWithHint}" ConverterParameter="CleanupTitle">
+                            <Binding Path="Loc[ToolbarCleanupLabel]"/>
+                            <Binding Path="CleanupHintTooltipText"/>
+                        </MultiBinding>
+                    </ui:Button.ToolTip>
                     <ui:Button.Resources>
                         <converters:InverseBoolToVisibilityConverter x:Key="ToolbarInverseBoolToVisibility"/>
                     </ui:Button.Resources>
@@ -187,6 +196,11 @@
                       </StackPanel>
                     </ui:Button.Content>
                 </ui:Button>
+                <Ellipse x:Name="ToolbarCleanupDot" Width="6" Height="6" Margin="0,5,6,0"
+                         HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False"
+                         Fill="{DynamicResource AccentFillColorDefaultBrush}"
+                         Visibility="{Binding ShowsCleanupDot, Converter={StaticResource BoolToVisibility}}"/>
+                </Grid>
                 <!-- The label is set from MainWindow.UpdateToolbarLabels: shown only in a window wide enough for the filter chips to stay on the search row. -->
                 <ui:Button x:Name="ToolbarUninstallerButton" Command="{Binding ShowUninstallerCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"
                            ToolTip="{Binding Loc[UninstallerTitle], Converter={StaticResource ShortcutTooltip}, ConverterParameter=UninstallerTitle}"
