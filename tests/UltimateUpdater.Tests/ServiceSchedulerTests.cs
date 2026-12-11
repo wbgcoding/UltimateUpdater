@@ -154,13 +154,60 @@ public class ServiceSchedulerTests
         // 08:00: yesterday's slot counts for a never-seen job, the off job never wakes
         Assert.Equal(1, scheduler.Tick());
 
-        // 10:00: today's 09:00 slot has passed since the last wake, so once more; then nothing until the next slot
+        // 10:00: today's 09:00 slot has passed since the last wake, so once more; then nothing until the retry floor
         clock.Now = Start.AddHours(2);
         Assert.Equal(1, scheduler.Tick());
-        clock.Now = Start.AddHours(3);
+        clock.Now = Start.AddHours(2.5);
         Assert.Equal(0, scheduler.Tick());
         clock.Now = Start.AddHours(25);
         Assert.Equal(1, scheduler.Tick());
+    }
+
+    [Fact]
+    public void A_daily_job_is_started_again_after_the_retry_floor_when_the_copy_may_have_given_up()
+    {
+        var (scheduler, clock, _, launcher, store) = Build(Job("update", new AutomationSchedule { Kind = ScheduleKind.Daily, TimeOfDay = "08:00" }));
+
+        Assert.Equal(1, scheduler.Tick());
+        clock.Now = Start.AddMinutes(59);
+        Assert.Equal(0, scheduler.Tick());
+
+        clock.Now = Start.AddMinutes(61);
+        Assert.Equal(1, scheduler.Tick());
+        Assert.Equal(2, launcher.Launched.Count);
+        Assert.Equal(2, store.State.Attempts[Sid]["update"]);
+        Assert.Equal(clock.Now, store.State.LastWake[Sid]["update"]);
+    }
+
+    [Fact]
+    public void The_retries_of_one_slot_are_capped_and_a_new_slot_starts_the_count_over()
+    {
+        var (scheduler, clock, _, launcher, store) = Build(Job("update", new AutomationSchedule { Kind = ScheduleKind.Daily, TimeOfDay = "08:00" }));
+
+        var started = scheduler.Tick();
+        for (var hour = 1; hour <= 12; hour++)
+        {
+            clock.Now = Start.AddHours(hour).AddMinutes(1);
+            started += scheduler.Tick();
+        }
+
+        Assert.Equal(1 + ServiceScheduler.MaxRetries, started);
+
+        clock.Now = Start.AddHours(24).AddMinutes(1);
+        Assert.Equal(1, scheduler.Tick());
+        Assert.Equal(1, store.State.Attempts[Sid]["update"]);
+        Assert.Equal(2 + ServiceScheduler.MaxRetries, launcher.Launched.Count);
+    }
+
+    [Fact]
+    public void An_interval_job_is_never_started_again_inside_its_interval()
+    {
+        var (scheduler, clock, _, launcher, _) = Build(Job("scan", Every(6)));
+
+        Assert.Equal(1, scheduler.Tick());
+        clock.Now = Start.AddHours(3);
+        Assert.Equal(0, scheduler.Tick());
+        Assert.Single(launcher.Launched);
     }
 
     [Fact]

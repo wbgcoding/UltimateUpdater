@@ -9,6 +9,9 @@ internal sealed class ServiceState
 {
     /// <summary>Account SID, then job id, then the time the service last started that job.</summary>
     public Dictionary<string, Dictionary<string, DateTimeOffset>> LastWake { get; set; } = [];
+
+    /// <summary>Account SID, then job id, then how many times the service started that job for its current slot (1 = the first start).</summary>
+    public Dictionary<string, Dictionary<string, int>> Attempts { get; set; } = [];
 }
 
 internal interface IServiceStateStore

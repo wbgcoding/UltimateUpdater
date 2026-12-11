@@ -37,6 +37,16 @@ internal sealed class ServiceScheduler
     /// <summary>A launch that failed is not tried again sooner than this, so a broken session is not hammered every minute.</summary>
     internal static readonly TimeSpan RetryAfterFailure = TimeSpan.FromMinutes(10);
 
+    /// <summary>
+    /// A started copy that gave up (battery or metered line for hours, a failed run) leaves the job due for the account,
+    /// but the service cannot see that (it never reads the user's own state). A daily, weekly or sign-in job is therefore
+    /// started again after this long, while its slot lasts and up to <see cref="MaxRetries"/> times; a copy that finds the
+    /// job not due, or the app already running, ends at once.
+    /// </summary>
+    internal static readonly TimeSpan RetryFloor = TimeSpan.FromHours(1);
+
+    internal const int MaxRetries = 6;
+
     private readonly IServiceConfigSource _config;
     private readonly ISessionLauncher _launcher;
     private readonly IServiceStateStore _store;
@@ -120,15 +130,16 @@ internal sealed class ServiceScheduler
                         continue;
                     }
 
-                    if (!IsDue(user.Sid, job, now, session.LogonTime) || RecentlyFailed(user.Sid, job.JobId, now))
+                    var fresh = IsDue(user.Sid, job, now, session.LogonTime);
+                    if (!(fresh || IsRetryDue(user.Sid, job, now)) || RecentlyFailed(user.Sid, job.JobId, now))
                         continue;
 
                     if (SafeLaunch(user.Sid, job.JobId))
                     {
-                        Wake(user.Sid, job.JobId, now);
+                        Wake(user.Sid, job.JobId, now, fresh);
                         started++;
                         changed = true;
-                        _log.Info($"Started job '{job.JobId}' for an account.");
+                        _log.Info($"Started job '{job.JobId}' for an account{(fresh ? string.Empty : " (again, it may not have run)")}.");
                     }
                     else
                     {
@@ -152,15 +163,31 @@ internal sealed class ServiceScheduler
         return AutomationScheduleCalculator.IsDue(job.Schedule, lastWake, now, logon, _zone);
     }
 
+    private bool IsRetryDue(string sid, ServiceJob job, DateTimeOffset now)
+    {
+        if (job.Schedule.Kind is not (ScheduleKind.Daily or ScheduleKind.Weekly or ScheduleKind.AtLogon)
+            || !_state.LastWake.TryGetValue(sid, out var woke) || !woke.TryGetValue(job.JobId, out var lastWake))
+        {
+            return false;
+        }
+
+        var attempts = _state.Attempts.TryGetValue(sid, out var counts) && counts.TryGetValue(job.JobId, out var count) ? count : 0;
+        return attempts is >= 1 and <= MaxRetries && now - lastWake >= RetryFloor;
+    }
+
     private bool RecentlyFailed(string sid, string jobId, DateTimeOffset now) =>
         _lastFailure.TryGetValue((sid, jobId), out var failed) && now - failed < RetryAfterFailure;
 
-    private void Wake(string sid, string jobId, DateTimeOffset now)
+    private void Wake(string sid, string jobId, DateTimeOffset now, bool fresh)
     {
         if (!_state.LastWake.TryGetValue(sid, out var jobs))
             _state.LastWake[sid] = jobs = [];
 
         jobs[jobId] = now;
+        if (!_state.Attempts.TryGetValue(sid, out var counts))
+            _state.Attempts[sid] = counts = [];
+
+        counts[jobId] = fresh ? 1 : (counts.TryGetValue(jobId, out var before) ? before : 0) + 1;
         _lastFailure.Remove((sid, jobId));
     }
 
@@ -168,12 +195,19 @@ internal sealed class ServiceScheduler
     private bool Prune(IReadOnlyList<ServiceUserConfig> users)
     {
         var changed = false;
+        foreach (var sid in _state.Attempts.Keys.Where(sid => !_state.LastWake.ContainsKey(sid)).ToList())
+        {
+            _state.Attempts.Remove(sid);
+            changed = true;
+        }
+
         foreach (var sid in _state.LastWake.Keys.ToList())
         {
             var user = users.FirstOrDefault(candidate => string.Equals(candidate.Sid, sid, StringComparison.OrdinalIgnoreCase));
             if (user is null)
             {
                 _state.LastWake.Remove(sid);
+                _state.Attempts.Remove(sid);
                 changed = true;
                 continue;
             }
@@ -185,6 +219,9 @@ internal sealed class ServiceScheduler
                     continue;
 
                 jobs.Remove(jobId);
+                if (_state.Attempts.TryGetValue(sid, out var counts))
+                    counts.Remove(jobId);
+
                 changed = true;
             }
         }
