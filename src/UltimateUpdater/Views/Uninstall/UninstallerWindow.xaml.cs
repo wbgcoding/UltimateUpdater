@@ -39,6 +39,10 @@ public partial class UninstallerWindow
             }
         };
 
+        void OnTaskbarFlash() { if (!IsActive) Behaviors.TaskbarProgress.Flash(this); }
+        viewModel.TaskbarFlashRequested += OnTaskbarFlash;
+        Closed += (_, _) => viewModel.TaskbarFlashRequested -= OnTaskbarFlash;
+
         viewModel.RowsRevealRequested += OnRowsReveal;
         Closed += (_, _) => viewModel.RowsRevealRequested -= OnRowsReveal;
         Closed += (_, _) => viewModel.DetachFromBackend();

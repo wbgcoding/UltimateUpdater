@@ -224,6 +224,7 @@ public partial class MainViewModel
             customTasks: withCustomTasks ? CustomCleanupTasks : null)
         {
             Clock = () => CleanupClock(),
+            FinishedNotifier = _notifications.NotifyCleanupFinished,
         };
 
         viewModel.PropertyChanged += (_, args) =>

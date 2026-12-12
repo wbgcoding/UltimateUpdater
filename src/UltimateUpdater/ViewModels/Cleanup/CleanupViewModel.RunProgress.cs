@@ -60,6 +60,7 @@ public partial class CleanupViewModel
 
     partial void OnPhaseChanged(CleanupPhase value)
     {
+        RefreshTaskbar();
         if (value != CleanupPhase.Cleaning)
             AfterScanOrRunForCustomRows();
 
@@ -101,6 +102,7 @@ public partial class CleanupViewModel
 
     partial void OnCleanPercentChanged(double value)
     {
+        RefreshTaskbar();
         OnPropertyChanged(nameof(RingPercent));
         OnPropertyChanged(nameof(CleanPercentText));
     }

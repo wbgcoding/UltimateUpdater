@@ -10,6 +10,9 @@
         WindowStartupLocation="CenterScreen"
         ExtendsContentIntoTitleBar="True"
         Background="{DynamicResource ApplicationBackgroundBrush}">
+    <ui:FluentWindow.TaskbarItemInfo>
+        <TaskbarItemInfo ProgressState="{Binding TaskbarState, Mode=OneWay}" ProgressValue="{Binding TaskbarValue, Mode=OneWay}"/>
+    </ui:FluentWindow.TaskbarItemInfo>
     <ui:FluentWindow.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

@@ -5198,4 +5198,7 @@ Esto no se puede deshacer.</value>
   <data name="UninstallProgressResultDetailName" xml:space="preserve">
     <value>Detalles del resultado</value>
   </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Limpieza terminada: {0} liberados</value>
+  </data>
 </root>

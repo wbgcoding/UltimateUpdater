@@ -5198,4 +5198,7 @@ Doorgaan met beheerdersrechten?</value>
   <data name="UninstallProgressResultDetailName" xml:space="preserve">
     <value>Details van het resultaat</value>
   </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Opschonen klaar: {0} vrijgemaakt</value>
+  </data>
 </root>

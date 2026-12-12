@@ -5198,4 +5198,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="UninstallProgressResultDetailName" xml:space="preserve">
     <value>結果の詳細</value>
   </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>クリーンアップ完了: {0} を解放しました</value>
+  </data>
 </root>

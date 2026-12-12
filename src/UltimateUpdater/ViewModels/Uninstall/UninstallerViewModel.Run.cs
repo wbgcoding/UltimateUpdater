@@ -60,7 +60,11 @@ public sealed partial class UninstallerViewModel
     [ObservableProperty]
     private bool isRunning;
 
-    partial void OnIsRunningChanged(bool value) => OnBusyChanged();
+    partial void OnIsRunningChanged(bool value)
+    {
+        OnBusyChanged();
+        NoteTaskbarRunChange(value);
+    }
 
     /// <summary>True from the end of the removals until the cache is saved and the leftover scan is over: the window is still busy then, so it is never rebuilt over the run's result.</summary>
     [ObservableProperty]

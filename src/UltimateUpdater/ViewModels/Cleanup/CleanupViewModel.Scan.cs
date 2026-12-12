@@ -17,6 +17,7 @@ public partial class CleanupViewModel
 
     partial void OnIsScanningChanged(bool value)
     {
+        RefreshTaskbar();
         OnPropertyChanged(nameof(IsBusy));
         NotifyRescanCanExecuteChanged();
         if (!value)

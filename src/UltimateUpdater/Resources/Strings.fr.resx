@@ -5198,4 +5198,7 @@ Continuer avec les droits administrateur ?</value>
   <data name="UninstallProgressResultDetailName" xml:space="preserve">
     <value>Détails du résultat</value>
   </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Nettoyage terminé : {0} libérés</value>
+  </data>
 </root>

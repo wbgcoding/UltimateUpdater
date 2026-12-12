@@ -184,6 +184,7 @@ public sealed partial class UninstallProgressViewModel : ObservableObject, IDisp
     /// <summary>Raises every derived value again: a row changed its state or the owner changed what the run is doing.</summary>
     private void Refresh()
     {
+        Owner.RefreshTaskbar();
         foreach (var name in Derived)
             OnPropertyChanged(name);
     }

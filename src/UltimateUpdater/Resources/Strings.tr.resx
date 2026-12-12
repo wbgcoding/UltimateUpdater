@@ -5198,4 +5198,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="UninstallProgressResultDetailName" xml:space="preserve">
     <value>Sonucun ayrıntıları</value>
   </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Temizlik bitti: {0} boşaltıldı</value>
+  </data>
 </root>

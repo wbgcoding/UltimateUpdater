@@ -5198,4 +5198,7 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="UninstallProgressResultDetailName" xml:space="preserve">
     <value>Szczegóły wyniku</value>
   </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Czyszczenie zakończone: zwolniono {0}</value>
+  </data>
 </root>

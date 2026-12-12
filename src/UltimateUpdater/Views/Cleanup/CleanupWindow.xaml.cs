@@ -278,6 +278,13 @@ public partial class CleanupWindow
             if (ended && _viewModel.IsFinished && MotionPreference.AnimationsEnabled)
                 PlayFinish();
 
+            // Out of sight: the taskbar button flashes until the window is back in front, and a minimised window gets the notice too.
+            if (ended && _viewModel.IsFinished && !IsActive)
+            {
+                Behaviors.TaskbarProgress.Flash(this);
+                _viewModel.NoteRunEndedOutOfSight(WindowState == WindowState.Minimized);
+            }
+
             return;
         }
 

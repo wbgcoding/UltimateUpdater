@@ -5198,4 +5198,7 @@ Continuați cu drepturi de administrator?</value>
   <data name="UninstallProgressResultDetailName" xml:space="preserve">
     <value>Detaliile rezultatului</value>
   </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Curățare terminată: {0} eliberați</value>
+  </data>
 </root>

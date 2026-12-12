@@ -5198,4 +5198,7 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="UninstallProgressResultDetailName" xml:space="preserve">
     <value>结果详情</value>
   </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>清理完成：已释放 {0}</value>
+  </data>
 </root>
