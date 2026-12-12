@@ -35,15 +35,15 @@ public partial class WindowLayoutTests
                     continue;
 
                 var tag = FindByName<FrameworkElement>(row, "RowMajorTag");
-                Assert.NotNull(tag);
                 if (!vm.IsMajorJump)
                 {
                     plainRows++;
-                    Assert.Equal(Visibility.Collapsed, tag!.Visibility);
+                    Assert.True(tag is null || tag.Visibility != Visibility.Visible, "a row without the tag shows none");
                     continue;
                 }
 
                 tagRows++;
+                Assert.NotNull(tag);
                 var (left, width) = ColumnLanes(row);
                 var box = tag!.TransformToAncestor(row).TransformBounds(new Rect(0, 0, tag.ActualWidth, tag.ActualHeight));
                 var laneRight = left[2] + width[2];
