@@ -31,15 +31,15 @@ public partial class WindowLayoutTests
                     continue;
 
                 var shield = FindByName<FrameworkElement>(row, "RowAdminShield");
-                Assert.NotNull(shield);
                 if (!vm.NeedsAdmin)
                 {
                     plainRows++;
-                    Assert.Equal(Visibility.Collapsed, shield!.Visibility);
+                    Assert.True(shield is null || shield.Visibility != Visibility.Visible, "a row without the prompt shows no shield");
                     continue;
                 }
 
                 shieldRows++;
+                Assert.NotNull(shield);
                 var (left, width) = ColumnLanes(row);
                 var shieldBox = shield!.TransformToAncestor(row).TransformBounds(new Rect(0, 0, shield.ActualWidth, shield.ActualHeight));
                 var laneRight = left[2] + width[2];

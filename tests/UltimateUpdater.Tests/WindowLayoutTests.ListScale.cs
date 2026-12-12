@@ -97,6 +97,7 @@ public partial class WindowLayoutTests
     /// <summary>Main table: rows realized and layout cost at three sizes, plus the cost of narrowing the list by a typed filter.</summary>
     [Theory]
     [InlineData(50)]
+    [InlineData(100)]
     public void Perf_main_table_layout_and_filter(int rows)
     {
         var first = new List<double>();

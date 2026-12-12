@@ -206,6 +206,340 @@
         </Border>
     </DataTemplate>
 
+    <!-- Parts of a row that are seldom shown (state group, running bar, badges, icon tile, steam children,
+         buttons that only some rows have) are built only while their flag is on (controls:LazyPart): a hidden
+         element still costs its whole subtree per row, and a row carried ~100 of them. -->
+    <DataTemplate x:Key="UpdateRowTileLetterTemplate">
+                <TextBlock Text="{Binding InitialLetter}" FontSize="12" FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"/>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowTileGlyphTemplate">
+                <ui:SymbolIcon FontSize="13" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <ui:SymbolIcon.Style>
+                                <Style TargetType="ui:SymbolIcon">
+                                    <Setter Property="Symbol" Value="Box24"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Item.Category}" Value="SystemAndDrivers">
+                                            <Setter Property="Symbol" Value="Shield24"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Item.Category}" Value="DeveloperTools">
+                                            <Setter Property="Symbol" Value="Code24"/>
+                                        </DataTrigger>
+                                        <!-- Microsoft's own marks are not in the bundled
+                                             icon set (their owners had them removed
+                                             upstream), so the Store fell through to the
+                                             generic box. -->
+                                        <DataTrigger Binding="{Binding Item.Category}" Value="Store">
+                                            <Setter Property="Symbol" Value="StoreMicrosoft24"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Item.Category}" Value="Games">
+                                            <Setter Property="Symbol" Value="Games24"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:SymbolIcon.Style>
+                        </ui:SymbolIcon>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowTileBrandTemplate">
+                <Path Data="{Binding BrandGeometry}" Fill="{Binding BrandBrush}" Stretch="Uniform"
+                              Width="14" Height="14"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowInstallingPhaseTextLineTemplate">
+                <TextBlock x:Name="InstallingPhaseText" Text="{Binding RunningStatusText}" FontSize="12" Margin="0,1,0,0"
+                           TextTrimming="CharacterEllipsis"
+                           Style="{StaticResource TabularNumberText}"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowFailureLineTextLineTemplate">
+                <TextBlock x:Name="FailureLineText" Text="{Binding FailureLine}" FontSize="12" Margin="0,1,0,0"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding FailureLine}"
+                           Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowCancelledReasonTextLineTemplate">
+                <TextBlock x:Name="CancelledReasonText" Text="{Binding CancelledReasonLine}" FontSize="12" Margin="0,1,0,0"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding CancelledReasonLine}"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowRowPublisherTextLineTemplate">
+                <TextBlock x:Name="RowPublisherText" Text="{Binding PublisherDisplay}" FontSize="12"
+                       VerticalAlignment="Center" HorizontalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       ToolTip="{Binding Publisher}"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowMajorTagTemplate">
+                        <Border x:Name="RowMajorTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                ToolTip="{Binding MajorTagTooltip}">
+                            <TextBlock Text="{Binding MajorTagLabel}" FontSize="12" FontWeight="SemiBold" TextWrapping="NoWrap"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowHeldBackTagTemplate">
+                        <Border x:Name="RowHeldBackTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                ToolTip="{Binding HeldBackTagTooltip}">
+                            <TextBlock Text="{Binding HeldBackTagLabel}" FontSize="12" FontWeight="SemiBold" TextWrapping="NoWrap"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowOptionalTagTemplate">
+                        <Border x:Name="RowOptionalTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                ToolTip="{Binding OptionalTagTooltip}">
+                            <TextBlock Text="{Binding OptionalTagLabel}" FontSize="12" FontWeight="SemiBold" TextWrapping="NoWrap"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowAdminShieldTemplate">
+                    <ui:SymbolIcon x:Name="RowAdminShield" Symbol="Shield16" FontSize="13" Margin="8,0,0,0"
+                                   VerticalAlignment="Center"
+                                   ToolTip="{Binding NeedsAdminLabel}"
+                                   AutomationProperties.Name="{Binding NeedsAdminLabel}"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+    </DataTemplate>
+    <DataTemplate x:Key="UpdateRowCriticalTemplate">
+                    <Border x:Name="RowCriticalBadge" Margin="8,0,0,0" Padding="8,2" CornerRadius="5"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource SystemFillColorCriticalBackgroundBrush}">
+                        <TextBlock Text="{Binding CriticalLabel}" FontSize="12.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+                    </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowIgnoredTemplate">
+                    <Border Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                            HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                        <TextBlock Text="{Binding IgnoredBadgeLabel}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                    </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowSnoozedTemplate">
+                    <Border Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
+                            HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                        <TextBlock Text="{Binding SnoozedBadgeLabel}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                    </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowHintTemplate">
+                <ui:Button Content="{Binding PersistentFailureHintText}"
+                           Command="{Binding IgnoreCommand}"
+                           Appearance="Transparent" Padding="0,2" Margin="0,-7,0,0"
+                           MinHeight="0" BorderThickness="0"
+                           HorizontalAlignment="Left" HorizontalContentAlignment="Left"
+                           VerticalAlignment="Top" VerticalContentAlignment="Center"
+                           FontSize="12"
+                           Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowTileTemplate">
+                <Border CornerRadius="4" Background="{Binding TileBackground}">
+                    <Grid>
+                        <controls:LazyPart IsOn="{Binding UsesLetterTile}" PartTemplate="{StaticResource UpdateRowTileLetterTemplate}"/>
+
+                        <controls:LazyPart IsOn="{Binding UsesGlyphTile}" PartTemplate="{StaticResource UpdateRowTileGlyphTemplate}"/>
+
+                        <!-- bundled brand mark in its brand colour (the text colour where that colour would vanish on the tile) -->
+                        <controls:LazyPart IsOn="{Binding UsesBrandTile}" PartTemplate="{StaticResource UpdateRowTileBrandTemplate}"/>
+                    </Grid>
+                </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowSpinnerTemplate">
+                    <controls:WaitSpinner Width="12" Height="12" Margin="4,0,0,0"
+                                       VerticalAlignment="Center"/>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowOpenTemplate">
+                <ui:Button Style="{StaticResource RowOutlineButton}" Content="{Binding OpenHeader}" Command="{Binding OpenCommand}"
+                           Appearance="Secondary" Padding="10,3" FontSize="12"
+                           HorizontalAlignment="Right"/>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowRunningTemplate">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <!-- the percentage, then a hand-drawn bar. A hand-drawn bar
+                         (a pill-shaped PillProgressBar) is used rather than a ProgressBar on purpose: a
+                         WPF-UI ProgressBar given a star-sized or infinite measure here
+                         sends the layout into an infinite measure recursion. -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
+                                Visibility="{Binding ShowRunningProgress, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock x:Name="RunningPercentText" Text="{Binding InstallPercentText}" FontSize="12"
+                                   VerticalAlignment="Center" MinWidth="34" TextAlignment="Right"
+                                   Margin="0,0,8,0" Style="{StaticResource TabularNumberText}"
+                                   Visibility="{Binding ShowDeterminateProgress, Converter={StaticResource BoolToVisibility}}"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        <controls:PillProgressBar x:Name="RunningProgressBar" Width="96" Height="6" VerticalAlignment="Center"
+                                               Value="{Binding InstallPercent}"
+                                               Visibility="{Binding ShowDeterminateProgress, Converter={StaticResource BoolToVisibility}}"/>
+                        <!-- No figure to show (installing, or nothing measurable reported):
+                             a moving bar and no number; the line under the name says what
+                             is going on and for how long. -->
+                        <controls:IndeterminateBar x:Name="RunningIndeterminateBar" Width="96" Height="6"
+                                                VerticalAlignment="Center"
+                                                Visibility="{Binding ShowIndeterminateProgress, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+
+                    <!-- The vendor's own UI is driving, so a percentage would be
+                         meaningless, the row says so in words instead. -->
+                    <!-- MaxWidth and the tooltip as RowStateWord below: the longer es and pt wordings would spill past the action lane. -->
+                    <TextBlock Text="{Binding InteractiveRunningText}" FontSize="12"
+                               VerticalAlignment="Center" MaxWidth="140" TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding InteractiveRunningText}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Visibility="{Binding ShowInteractiveRunningLabel, Converter={StaticResource BoolToVisibility}}"/>
+
+                    <!-- this row's own stop button: stops just this one,
+                         the rest of the queue keeps running. -->
+                    <ui:Button Style="{StaticResource RowOutlineButton}" Margin="8,0,0,0" Padding="5,2" Appearance="Secondary"
+                               Command="{Binding StopSingleCommand}"
+                               ToolTip="{Binding StopSingleTooltip}"
+                               AutomationProperties.Name="{Binding StopSingleTooltip}"
+                               Visibility="{Binding ShowStopSingleButton, Converter={StaticResource BoolToVisibility}}">
+                        <ui:SymbolIcon Symbol="Stop24" FontSize="13" Filled="True"
+                                                     Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+                    </ui:Button>
+                </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowStateTemplate">
+                <DockPanel LastChildFill="False" HorizontalAlignment="Right"
+                           VerticalAlignment="Center">
+                    <!-- Queued: a turning ring in front of the word, so a waiting row
+                         reads as waiting rather than as stuck. -->
+                    <controls:WaitSpinner Margin="0,0,7,0" VerticalAlignment="Center"
+                                       Visibility="{Binding IsInstallQueued, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- RowStuck/RowHandedOff show a single word, the full sentence lives in the tooltip
+                         (InstallStateTooltip). MaxWidth is what makes TextTrimming engage
+                         (a StackPanel measures its children with infinite width in the
+                         stack direction, so trimming alone never trims; same reasoning
+                         as the name column's own Grid-instead-of-StackPanel fix above),
+                         and guards the action column against a longer word. -->
+                    <TextBlock x:Name="RowStateWord" VerticalAlignment="Center" MaxWidth="140"
+                               FontSize="12" TextTrimming="CharacterEllipsis"
+                               Text="{Binding InstallStateText}"
+                               ToolTip="{Binding InstallStateTooltip}"
+                               ToolTipService.InitialShowDelay="150"
+                               Visibility="{Binding ShowStateWord, Converter={StaticResource BoolToVisibility}}"
+                               Foreground="{Binding InstallStateBrush}"/>
+                    <!-- failed: a red warning triangle; the reason is one hover (or the
+                         details button) away -->
+                    <ui:SymbolIcon Symbol="Warning24" FontSize="16" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                   ToolTip="{Binding InstallFailedTooltip}"
+                                   ToolTipService.InitialShowDelay="150"
+                                   AutomationProperties.Name="{Binding InstallFailedTooltip}"
+                                   Visibility="{Binding IsInstallFailed, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- needs manual work, with its retry button beside: the word moves into the
+                         hover text so the button fits -->
+                    <ui:SymbolIcon Symbol="Warning24" FontSize="16" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                   ToolTip="{Binding InstallStateText}"
+                                   ToolTipService.InitialShowDelay="150"
+                                   AutomationProperties.Name="{Binding InstallStateText}"
+                                   Visibility="{Binding ShowResetAndRetryButton, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- installed, but a reboot is pending -->
+                    <TextBlock VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"
+                               TextTrimming="CharacterEllipsis"
+                               Text="{Binding RebootMarkerText}"
+                               ToolTip="{Binding RebootMarkerText}"
+                               Visibility="{Binding NeedsReboot, Converter={StaticResource BoolToVisibility}}"
+                               Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
+                    <!-- Installed, but the re-check found the same version as before: a quiet
+                         note, not a warning, so no caution colour. -->
+                    <TextBlock VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"
+                               TextTrimming="CharacterEllipsis"
+                               Text="{Binding VersionUnchangedText}"
+                               ToolTip="{Binding VersionUnchangedTooltip}"
+                               Visibility="{Binding VersionUnchanged, Converter={StaticResource BoolToVisibility}}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <!-- the details button carries the real tool output on demand -->
+                    <ui:Button Style="{StaticResource RowOutlineButton}" Margin="8,0,0,0" Padding="5,2" Appearance="Secondary"
+                               Command="{Binding ShowErrorDetailCommand}"
+                               ToolTip="{Binding DetailsHeader}"
+                               AutomationProperties.Name="{Binding DetailsHeader}"
+                               Visibility="{Binding HasInstallError, Converter={StaticResource BoolToVisibility}}">
+                        <ui:SymbolIcon Symbol="Info24" FontSize="13"/>
+                    </ui:Button>
+                    <!-- a failed row can be retried -->
+                    <ui:Button Style="{StaticResource RowOutlineButton}" Margin="6,0,0,0" Padding="10,3" FontSize="12" Appearance="Secondary"
+                               Content="{Binding TryAgainHeader}" Command="{Binding RetryCommand}"
+                               Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
+                    <!-- a row that needs manual work gets the same retry, clearing the flag first -->
+                    <ui:Button Style="{StaticResource RowOutlineButton}" Margin="6,0,0,0" Padding="10,3" FontSize="12" Appearance="Secondary"
+                               AutomationProperties.AutomationId="RowResetAndRetry"
+                               Content="{Binding TryAgainHeader}" Command="{Binding ResetAndRetryCommand}"
+                               Visibility="{Binding ShowResetAndRetryButton, Converter={StaticResource BoolToVisibility}}"/>
+                </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowUnignoreTemplate">
+                <ui:Button Content="{Binding UnignoreHeader}" Command="{Binding IgnoreCommand}"
+                           Appearance="Transparent" Padding="8,3" FontSize="12"
+                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                           HorizontalAlignment="Right"/>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowChildrenTemplate">
+        <Expander Margin="44,4,0,8" Padding="0" BorderThickness="0"
+                  Background="Transparent" HorizontalContentAlignment="Stretch"
+                  IsExpanded="{Binding AreChildrenExpanded, Mode=TwoWay}">
+            <Expander.Header>
+                <!-- Exactly the category group header's shape: the same
+                     MinHeight and font. The update glyph is gone but
+                     the MinHeight stays, so the row keeps its height either way. -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" MinHeight="30">
+                    <TextBlock Text="{Binding ChildCountText}" FontSize="14" FontWeight="SemiBold"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                </StackPanel>
+            </Expander.Header>
+
+            <ItemsControl ItemsSource="{Binding Children}" Margin="0,6,0,2"
+                          ItemTemplate="{StaticResource SteamChildRowTemplate}">
+            </ItemsControl>
+        </Expander>
+    </DataTemplate>
+
+    <DataTemplate x:Key="UpdateRowNameTooltipTemplate">
+                            <StackPanel MaxWidth="460">
+                                <TextBlock Text="{Binding NameTooltip}" TextWrapping="Wrap"/>
+                                <StackPanel Margin="0,8,0,0"
+                                            Visibility="{Binding HasWhatRuns, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Text="{Binding WhatRunsTitle}" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding WhatRunsCommand}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                               FontFamily="Cascadia Mono, Consolas"
+                                               Visibility="{Binding HasWhatRunsCommand, Converter={StaticResource BoolToVisibility}}"/>
+                                    <TextBlock Text="{Binding WhatRunsSentence}" TextWrapping="Wrap" Margin="0,2,0,0"
+                                               Visibility="{Binding HasWhatRunsSentence, Converter={StaticResource BoolToVisibility}}"/>
+                                    <TextBlock Text="{Binding WhatRunsScope}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                               Opacity="0.8"/>
+                                </StackPanel>
+                            </StackPanel>
+    </DataTemplate>
+
+
+
+
+
+
+
+
+
+
+
+
     <!-- Row: checkbox · icon · name over source · version change · action/state -->
     <DataTemplate x:Key="UpdateRowTemplate">
       <StackPanel>
@@ -250,49 +584,7 @@
                 <!-- Fallback only: it keeps the gutter from looking ragged when no icon
                      resolves, and it disappears the moment a real one does, a round
                      app icon otherwise showed the square tile through its corners. -->
-                <Border CornerRadius="4" Background="{Binding TileBackground}"
-                        Visibility="{Binding UsesTile, Converter={StaticResource BoolToVisibility}}">
-                    <Grid>
-                        <TextBlock Text="{Binding InitialLetter}" FontSize="12" FontWeight="SemiBold"
-                                   HorizontalAlignment="Center" VerticalAlignment="Center"
-                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
-                                   Visibility="{Binding UsesLetterTile, Converter={StaticResource BoolToVisibility}}"/>
-
-                        <ui:SymbolIcon FontSize="13" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       Visibility="{Binding UsesGlyphTile, Converter={StaticResource BoolToVisibility}}">
-                            <ui:SymbolIcon.Style>
-                                <Style TargetType="ui:SymbolIcon">
-                                    <Setter Property="Symbol" Value="Box24"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Item.Category}" Value="SystemAndDrivers">
-                                            <Setter Property="Symbol" Value="Shield24"/>
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding Item.Category}" Value="DeveloperTools">
-                                            <Setter Property="Symbol" Value="Code24"/>
-                                        </DataTrigger>
-                                        <!-- Microsoft's own marks are not in the bundled
-                                             icon set (their owners had them removed
-                                             upstream), so the Store fell through to the
-                                             generic box. -->
-                                        <DataTrigger Binding="{Binding Item.Category}" Value="Store">
-                                            <Setter Property="Symbol" Value="StoreMicrosoft24"/>
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding Item.Category}" Value="Games">
-                                            <Setter Property="Symbol" Value="Games24"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </ui:SymbolIcon.Style>
-                        </ui:SymbolIcon>
-
-                        <!-- bundled brand mark in its brand colour (the text colour where that colour would vanish on the tile) -->
-                        <Path Data="{Binding BrandGeometry}" Fill="{Binding BrandBrush}" Stretch="Uniform"
-                              Width="14" Height="14"
-                              HorizontalAlignment="Center" VerticalAlignment="Center"
-                              Visibility="{Binding UsesBrandTile, Converter={StaticResource BoolToVisibility}}"/>
-                    </Grid>
-                </Border>
+                <controls:LazyPart IsOn="{Binding UsesTile}" PartTemplate="{StaticResource UpdateRowTileTemplate}"/>
                 <Image Source="{Binding Icon}" Width="24" Height="24"/>
             </Grid>
 
@@ -326,81 +618,27 @@
                         <!-- The facts, then (where the source can say) what an install runs: the command in a
                              monospace face or one sentence, who it is for, and the admin line. -->
                         <TextBlock.ToolTip>
-                            <StackPanel MaxWidth="460">
-                                <TextBlock Text="{Binding NameTooltip}" TextWrapping="Wrap"/>
-                                <StackPanel Margin="0,8,0,0"
-                                            Visibility="{Binding HasWhatRuns, Converter={StaticResource BoolToVisibility}}">
-                                    <TextBlock Text="{Binding WhatRunsTitle}" FontWeight="SemiBold"/>
-                                    <TextBlock Text="{Binding WhatRunsCommand}" TextWrapping="Wrap" Margin="0,2,0,0"
-                                               FontFamily="Cascadia Mono, Consolas"
-                                               Visibility="{Binding HasWhatRunsCommand, Converter={StaticResource BoolToVisibility}}"/>
-                                    <TextBlock Text="{Binding WhatRunsSentence}" TextWrapping="Wrap" Margin="0,2,0,0"
-                                               Visibility="{Binding HasWhatRunsSentence, Converter={StaticResource BoolToVisibility}}"/>
-                                    <TextBlock Text="{Binding WhatRunsScope}" TextWrapping="Wrap" Margin="0,4,0,0"
-                                               Opacity="0.8"/>
-                                </StackPanel>
-                            </StackPanel>
+                            <ToolTip Content="{Binding}" ContentTemplate="{StaticResource UpdateRowNameTooltipTemplate}"/>
                         </TextBlock.ToolTip>
                     </TextBlock>
                     <!-- Both marks sit to the RIGHT of the name: the
                          critical badge first, then the ignored mark. -->
-                    <Border x:Name="RowCriticalBadge" Grid.Column="1" Margin="8,0,0,0" Padding="8,2" CornerRadius="5"
-                            VerticalAlignment="Center"
-                            Background="{DynamicResource SystemFillColorCriticalBackgroundBrush}"
-                            Visibility="{Binding IsCritical, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{Binding CriticalLabel}" FontSize="12.5" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
-                    </Border>
-                    <Border Grid.Column="2" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
-                            HorizontalAlignment="Left" VerticalAlignment="Center"
-                            Background="{DynamicResource ControlFillColorSecondaryBrush}"
-                            Visibility="{Binding IsIgnored, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{Binding IgnoredBadgeLabel}" FontSize="12" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
-                    </Border>
+                <controls:LazyPart IsOn="{Binding IsCritical}" PartTemplate="{StaticResource UpdateRowCriticalTemplate}" Grid.Column="1"/>
+                <controls:LazyPart IsOn="{Binding IsIgnored}" PartTemplate="{StaticResource UpdateRowIgnoredTemplate}" Grid.Column="2"/>
                     <!-- Says until WHEN, unlike the plain "Ignored" pill, without this a
                          row revealed by the "Zurückgestellt" chip gives no reason to trust
                          it will come back on its own. -->
-                    <Border Grid.Column="3" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
-                            HorizontalAlignment="Left" VerticalAlignment="Center"
-                            Background="{DynamicResource ControlFillColorSecondaryBrush}"
-                            Visibility="{Binding IsSnoozed, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{Binding SnoozedBadgeLabel}" FontSize="12" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
-                    </Border>
+                <controls:LazyPart IsOn="{Binding IsSnoozed}" PartTemplate="{StaticResource UpdateRowSnoozedTemplate}" Grid.Column="3"/>
                     <!-- Tags about the update itself (a new main version, optional, ...): quiet pills like the ignored mark. -->
                     <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border x:Name="RowMajorTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
-                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
-                                ToolTip="{Binding MajorTagTooltip}"
-                                Visibility="{Binding IsMajorJump, Converter={StaticResource BoolToVisibility}}">
-                            <TextBlock Text="{Binding MajorTagLabel}" FontSize="12" FontWeight="SemiBold" TextWrapping="NoWrap"
-                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                        </Border>
-                        <Border x:Name="RowHeldBackTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
-                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
-                                ToolTip="{Binding HeldBackTagTooltip}"
-                                Visibility="{Binding IsHeldBack, Converter={StaticResource BoolToVisibility}}">
-                            <TextBlock Text="{Binding HeldBackTagLabel}" FontSize="12" FontWeight="SemiBold" TextWrapping="NoWrap"
-                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                        </Border>
-                        <Border x:Name="RowOptionalTag" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
-                                Background="{DynamicResource ControlFillColorSecondaryBrush}"
-                                ToolTip="{Binding OptionalTagTooltip}"
-                                Visibility="{Binding IsOptional, Converter={StaticResource BoolToVisibility}}">
-                            <TextBlock Text="{Binding OptionalTagLabel}" FontSize="12" FontWeight="SemiBold" TextWrapping="NoWrap"
-                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                        </Border>
+                        <controls:LazyPart IsOn="{Binding IsMajorJump}" PartTemplate="{StaticResource UpdateRowMajorTagTemplate}"/>
+                        <controls:LazyPart IsOn="{Binding IsHeldBack}" PartTemplate="{StaticResource UpdateRowHeldBackTagTemplate}"/>
+                        <controls:LazyPart IsOn="{Binding IsOptional}" PartTemplate="{StaticResource UpdateRowOptionalTagTemplate}"/>
                     </StackPanel>
                     <!-- The install will raise the admin prompt (the queue's own rule, NeedsAdmin).
                          It sits after the name's badges, in the column that already trims, so no
                          fixed lane has to give up width at the minimum window size. -->
-                    <ui:SymbolIcon x:Name="RowAdminShield" Grid.Column="5" Symbol="Shield16" FontSize="13" Margin="8,0,0,0"
-                                   VerticalAlignment="Center"
-                                   ToolTip="{Binding NeedsAdminLabel}"
-                                   AutomationProperties.Name="{Binding NeedsAdminLabel}"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"
-                                   Visibility="{Binding NeedsAdmin, Converter={StaticResource BoolToVisibility}}"/>
+                    <controls:LazyPart Grid.Column="5" IsOn="{Binding NeedsAdmin}" PartTemplate="{StaticResource UpdateRowAdminShieldTemplate}"/>
                 </Grid>
                 <!-- The source line ("Battle.net", "Rockstar Games", …) is dropped for
                      manual-open rows where it just repeats the name; the name then sits
@@ -415,26 +653,14 @@
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 <!-- While the row installs without a figure to show, the line says what it
                      is doing and for how long, in place of the source. -->
-                <TextBlock x:Name="InstallingPhaseText" Text="{Binding RunningStatusText}" FontSize="12" Margin="0,1,0,0"
-                           TextTrimming="CharacterEllipsis"
-                           Style="{StaticResource TabularNumberText}"
-                           Visibility="{Binding ShowIndeterminateProgress, Converter={StaticResource BoolToVisibility}}"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                <controls:LazyPart IsOn="{Binding ShowIndeterminateProgress}" PartTemplate="{StaticResource UpdateRowInstallingPhaseTextLineTemplate}"/>
                 <!-- A failed row says WHY here, in place of the source: the translated
                      explainer only, never raw tool output (that stays behind Details). -->
-                <TextBlock x:Name="FailureLineText" Text="{Binding FailureLine}" FontSize="12" Margin="0,1,0,0"
-                           TextTrimming="CharacterEllipsis"
-                           ToolTip="{Binding FailureLine}"
-                           Visibility="{Binding IsInstallFailed, Converter={StaticResource BoolToVisibility}}"
-                           Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+                <controls:LazyPart IsOn="{Binding IsInstallFailed}" PartTemplate="{StaticResource UpdateRowFailureLineTextLineTemplate}"/>
                 <!-- A cancelled row that carries its own reason (a blocked row the user
                      skipped) says it here in place of the source; nothing failed, so the
                      secondary text brush, not the critical one. -->
-                <TextBlock x:Name="CancelledReasonText" Text="{Binding CancelledReasonLine}" FontSize="12" Margin="0,1,0,0"
-                           TextTrimming="CharacterEllipsis"
-                           ToolTip="{Binding CancelledReasonLine}"
-                           Visibility="{Binding ShowCancelledReason, Converter={StaticResource BoolToVisibility}}"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                <controls:LazyPart IsOn="{Binding ShowCancelledReason}" PartTemplate="{StaticResource UpdateRowCancelledReasonTextLineTemplate}"/>
                 <!-- A one-line nudge once the three-strikes tally has flagged
                      this row, wired straight to the row's own existing ignore command
                      rather than a new one. -->
@@ -450,15 +676,7 @@
                      StackPanel's own layout so the row's total stacked height still
                      does not pass 48px: the button's own box grows, its footprint in
                      the stack does not. -->
-                <ui:Button Content="{Binding PersistentFailureHintText}"
-                           Command="{Binding IgnoreCommand}"
-                           Appearance="Transparent" Padding="0,2" Margin="0,-7,0,0"
-                           MinHeight="0" BorderThickness="0"
-                           HorizontalAlignment="Left" HorizontalContentAlignment="Left"
-                           VerticalAlignment="Top" VerticalContentAlignment="Center"
-                           FontSize="12"
-                           Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                           Visibility="{Binding ShowPersistentFailureHint, Converter={StaticResource BoolToVisibility}}"/>
+                <controls:LazyPart IsOn="{Binding ShowPersistentFailureHint}" PartTemplate="{StaticResource UpdateRowHintTemplate}"/>
             </StackPanel>
 
             <!-- Date lane: its own fixed column so every row's date lines up. Filled up front
@@ -564,9 +782,7 @@
                     </Button>
 
                     <!-- A click-triggered fetch in flight: a small ring right of the version. -->
-                    <controls:WaitSpinner Grid.Column="1" Width="12" Height="12" Margin="4,0,0,0"
-                                       VerticalAlignment="Center"
-                                       Visibility="{Binding IsChangelogLoading, Converter={StaticResource BoolToVisibility}}"/>
+                <controls:LazyPart IsOn="{Binding IsChangelogLoading}" PartTemplate="{StaticResource UpdateRowSpinnerTemplate}" Grid.Column="1"/>
                 </Grid>
             </Grid>
 
@@ -585,60 +801,13 @@
                            HorizontalAlignment="Right"
                            Visibility="{Binding ShowInstallButton, Converter={StaticResource BoolToVisibility}}"/>
 
-                <ui:Button Style="{StaticResource RowOutlineButton}" Content="{Binding OpenHeader}" Command="{Binding OpenCommand}"
-                           Appearance="Secondary" Padding="10,3" FontSize="12"
-                           HorizontalAlignment="Right"
-                           Visibility="{Binding ShowOpenButton, Converter={StaticResource BoolToVisibility}}"/>
+                <controls:LazyPart IsOn="{Binding ShowOpenButton}" PartTemplate="{StaticResource UpdateRowOpenTemplate}"/>
 
                 <!-- Running: either the hand-drawn bar or the interactive label (never
                      both), plus this row's own stop button, all in one
                      Right-aligned group so they sit side by side instead of overlapping
                      (every sibling here is HorizontalAlignment="Right" on its own). -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
-                            VerticalAlignment="Center"
-                            Visibility="{Binding IsInstallRunning, Converter={StaticResource BoolToVisibility}}">
-                    <!-- the percentage, then a hand-drawn bar. A hand-drawn bar
-                         (a pill-shaped PillProgressBar) is used rather than a ProgressBar on purpose: a
-                         WPF-UI ProgressBar given a star-sized or infinite measure here
-                         sends the layout into an infinite measure recursion. -->
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
-                                Visibility="{Binding ShowRunningProgress, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock x:Name="RunningPercentText" Text="{Binding InstallPercentText}" FontSize="12"
-                                   VerticalAlignment="Center" MinWidth="34" TextAlignment="Right"
-                                   Margin="0,0,8,0" Style="{StaticResource TabularNumberText}"
-                                   Visibility="{Binding ShowDeterminateProgress, Converter={StaticResource BoolToVisibility}}"
-                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                        <controls:PillProgressBar x:Name="RunningProgressBar" Width="96" Height="6" VerticalAlignment="Center"
-                                               Value="{Binding InstallPercent}"
-                                               Visibility="{Binding ShowDeterminateProgress, Converter={StaticResource BoolToVisibility}}"/>
-                        <!-- No figure to show (installing, or nothing measurable reported):
-                             a moving bar and no number; the line under the name says what
-                             is going on and for how long. -->
-                        <controls:IndeterminateBar x:Name="RunningIndeterminateBar" Width="96" Height="6"
-                                                VerticalAlignment="Center"
-                                                Visibility="{Binding ShowIndeterminateProgress, Converter={StaticResource BoolToVisibility}}"/>
-                    </StackPanel>
-
-                    <!-- The vendor's own UI is driving, so a percentage would be
-                         meaningless, the row says so in words instead. -->
-                    <!-- MaxWidth and the tooltip as RowStateWord below: the longer es and pt wordings would spill past the action lane. -->
-                    <TextBlock Text="{Binding InteractiveRunningText}" FontSize="12"
-                               VerticalAlignment="Center" MaxWidth="140" TextTrimming="CharacterEllipsis"
-                               ToolTip="{Binding InteractiveRunningText}"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                               Visibility="{Binding ShowInteractiveRunningLabel, Converter={StaticResource BoolToVisibility}}"/>
-
-                    <!-- this row's own stop button: stops just this one,
-                         the rest of the queue keeps running. -->
-                    <ui:Button Style="{StaticResource RowOutlineButton}" Margin="8,0,0,0" Padding="5,2" Appearance="Secondary"
-                               Command="{Binding StopSingleCommand}"
-                               ToolTip="{Binding StopSingleTooltip}"
-                               AutomationProperties.Name="{Binding StopSingleTooltip}"
-                               Visibility="{Binding ShowStopSingleButton, Converter={StaticResource BoolToVisibility}}">
-                        <ui:SymbolIcon Symbol="Stop24" FontSize="13" Filled="True"
-                                                     Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
-                    </ui:Button>
-                </StackPanel>
+                <controls:LazyPart IsOn="{Binding IsInstallRunning}" PartTemplate="{StaticResource UpdateRowRunningTemplate}"/>
 
                 <!-- queued / done / failed. A failure shows a red warning icon rather than
                      the easily-missed "failed" word (the retry/details buttons make the
@@ -646,85 +815,13 @@
                 <!-- A DockPanel, not a horizontal StackPanel: it measures each child with what is
                      left of the column, so the marker texts below really trim instead of
                      pushing the whole group out past the column's left edge. -->
-                <DockPanel LastChildFill="False" HorizontalAlignment="Right"
-                           VerticalAlignment="Center"
-                           Visibility="{Binding ShowStateLabel, Converter={StaticResource BoolToVisibility}}">
-                    <!-- Queued: a turning ring in front of the word, so a waiting row
-                         reads as waiting rather than as stuck. -->
-                    <controls:WaitSpinner Margin="0,0,7,0" VerticalAlignment="Center"
-                                       Visibility="{Binding IsInstallQueued, Converter={StaticResource BoolToVisibility}}"/>
-                    <!-- RowStuck/RowHandedOff show a single word, the full sentence lives in the tooltip
-                         (InstallStateTooltip). MaxWidth is what makes TextTrimming engage
-                         (a StackPanel measures its children with infinite width in the
-                         stack direction, so trimming alone never trims; same reasoning
-                         as the name column's own Grid-instead-of-StackPanel fix above),
-                         and guards the action column against a longer word. -->
-                    <TextBlock x:Name="RowStateWord" VerticalAlignment="Center" MaxWidth="140"
-                               FontSize="12" TextTrimming="CharacterEllipsis"
-                               Text="{Binding InstallStateText}"
-                               ToolTip="{Binding InstallStateTooltip}"
-                               ToolTipService.InitialShowDelay="150"
-                               Visibility="{Binding ShowStateWord, Converter={StaticResource BoolToVisibility}}"
-                               Foreground="{Binding InstallStateBrush}"/>
-                    <!-- failed: a red warning triangle; the reason is one hover (or the
-                         details button) away -->
-                    <ui:SymbolIcon Symbol="Warning24" FontSize="16" VerticalAlignment="Center"
-                                   Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                                   ToolTip="{Binding InstallFailedTooltip}"
-                                   ToolTipService.InitialShowDelay="150"
-                                   AutomationProperties.Name="{Binding InstallFailedTooltip}"
-                                   Visibility="{Binding IsInstallFailed, Converter={StaticResource BoolToVisibility}}"/>
-                    <!-- needs manual work, with its retry button beside: the word moves into the
-                         hover text so the button fits -->
-                    <ui:SymbolIcon Symbol="Warning24" FontSize="16" VerticalAlignment="Center"
-                                   Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                                   ToolTip="{Binding InstallStateText}"
-                                   ToolTipService.InitialShowDelay="150"
-                                   AutomationProperties.Name="{Binding InstallStateText}"
-                                   Visibility="{Binding ShowResetAndRetryButton, Converter={StaticResource BoolToVisibility}}"/>
-                    <!-- installed, but a reboot is pending -->
-                    <TextBlock VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"
-                               TextTrimming="CharacterEllipsis"
-                               Text="{Binding RebootMarkerText}"
-                               ToolTip="{Binding RebootMarkerText}"
-                               Visibility="{Binding NeedsReboot, Converter={StaticResource BoolToVisibility}}"
-                               Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
-                    <!-- Installed, but the re-check found the same version as before: a quiet
-                         note, not a warning, so no caution colour. -->
-                    <TextBlock VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"
-                               TextTrimming="CharacterEllipsis"
-                               Text="{Binding VersionUnchangedText}"
-                               ToolTip="{Binding VersionUnchangedTooltip}"
-                               Visibility="{Binding VersionUnchanged, Converter={StaticResource BoolToVisibility}}"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <!-- the details button carries the real tool output on demand -->
-                    <ui:Button Style="{StaticResource RowOutlineButton}" Margin="8,0,0,0" Padding="5,2" Appearance="Secondary"
-                               Command="{Binding ShowErrorDetailCommand}"
-                               ToolTip="{Binding DetailsHeader}"
-                               AutomationProperties.Name="{Binding DetailsHeader}"
-                               Visibility="{Binding HasInstallError, Converter={StaticResource BoolToVisibility}}">
-                        <ui:SymbolIcon Symbol="Info24" FontSize="13"/>
-                    </ui:Button>
-                    <!-- a failed row can be retried -->
-                    <ui:Button Style="{StaticResource RowOutlineButton}" Margin="6,0,0,0" Padding="10,3" FontSize="12" Appearance="Secondary"
-                               Content="{Binding TryAgainHeader}" Command="{Binding RetryCommand}"
-                               Visibility="{Binding ShowRetryButton, Converter={StaticResource BoolToVisibility}}"/>
-                    <!-- a row that needs manual work gets the same retry, clearing the flag first -->
-                    <ui:Button Style="{StaticResource RowOutlineButton}" Margin="6,0,0,0" Padding="10,3" FontSize="12" Appearance="Secondary"
-                               AutomationProperties.AutomationId="RowResetAndRetry"
-                               Content="{Binding TryAgainHeader}" Command="{Binding ResetAndRetryCommand}"
-                               Visibility="{Binding ShowResetAndRetryButton, Converter={StaticResource BoolToVisibility}}"/>
-                </DockPanel>
+                <controls:LazyPart IsOn="{Binding ShowStateLabel}" PartTemplate="{StaticResource UpdateRowStateTemplate}"/>
 
                 <!-- Ignored rows offer an inline "show again" where their Install button
                      would otherwise be. A subtle accent-coloured text button rather than a
                      solid secondary one, whose black text looks out of place on the dimmed
                      row. -->
-                <ui:Button Content="{Binding UnignoreHeader}" Command="{Binding IgnoreCommand}"
-                           Appearance="Transparent" Padding="8,3" FontSize="12"
-                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
-                           HorizontalAlignment="Right"
-                           Visibility="{Binding ShowUnignoreButton, Converter={StaticResource BoolToVisibility}}"/>
+                <controls:LazyPart IsOn="{Binding ShowUnignoreButton}" PartTemplate="{StaticResource UpdateRowUnignoreTemplate}"/>
             </Grid>
 
             <!-- Publisher, hidden by default, shown through the column
@@ -732,37 +829,14 @@
                  matching how the rest of this row leaves an unknown fact out rather
                  than marking it. Text is the shortened form (Services/PublisherShortener.cs);
                  the tooltip keeps the full, unshortened name for whenever it differs. -->
-            <TextBlock x:Name="RowPublisherText" Grid.Column="3" Text="{Binding PublisherDisplay}" FontSize="12"
-                       VerticalAlignment="Center" HorizontalAlignment="Center"
-                       TextTrimming="CharacterEllipsis"
-                       ToolTip="{Binding Publisher}"
-                       Visibility="{Binding HasPublisher, Converter={StaticResource BoolToVisibility}}"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <controls:LazyPart IsOn="{Binding HasPublisher}" PartTemplate="{StaticResource UpdateRowRowPublisherTextLineTemplate}" Grid.Column="3"/>
         </Grid>
 
         <!-- Steam's pending game updates hang under the Steam launcher row as a
              collapsible sub-list instead of filling a category of their own. The
              open/closed state lives in the view model, so a scan streaming in new
              results cannot silently reopen what the user just closed. -->
-        <Expander Margin="44,4,0,8" Padding="0" BorderThickness="0"
-                  Background="Transparent" HorizontalContentAlignment="Stretch"
-                  Visibility="{Binding HasChildren, Converter={StaticResource BoolToVisibility}}"
-                  IsExpanded="{Binding AreChildrenExpanded, Mode=TwoWay}">
-            <Expander.Header>
-                <!-- Exactly the category group header's shape: the same
-                     MinHeight and font. The update glyph is gone but
-                     the MinHeight stays, so the row keeps its height either way. -->
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" MinHeight="30">
-                    <TextBlock Text="{Binding ChildCountText}" FontSize="14" FontWeight="SemiBold"
-                               VerticalAlignment="Center"
-                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                </StackPanel>
-            </Expander.Header>
-
-            <ItemsControl ItemsSource="{Binding Children}" Margin="0,6,0,2"
-                          ItemTemplate="{StaticResource SteamChildRowTemplate}">
-            </ItemsControl>
-        </Expander>
+                <controls:LazyPart IsOn="{Binding HasChildren}" PartTemplate="{StaticResource UpdateRowChildrenTemplate}"/>
       </StackPanel>
     </DataTemplate>
 
