@@ -2231,6 +2231,9 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Pliki trafiają do kosza i można je przywrócić, dopóki nie zostanie opróżniony. Wpisów rejestru, sterowników i napraw nie można cofnąć.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Foldery usuniętych programów trafiają na 14 dni do kwarantanny i w tym czasie można je przywrócić.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Jeszcze nie sprawdzono</value>
   </data>
@@ -4906,6 +4909,12 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>Wpisy, które istnieją dziś ponownie, pozostają bez zmian.</value>
+  </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>Przywrócić foldery?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>Foldery wracają na swoje miejsce. To, co jest tam znowu dzisiaj, zostaje bez zmian.</value>
   </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>Przywrócono: {0}, już istnieje: {1}.</value>

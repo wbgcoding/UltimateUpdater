@@ -38,10 +38,13 @@ public sealed class CleanupLeftoverQuarantineTests
         var outcome = MoveUser(tree, [folder], [Candidate(folder)], root, out var prunes);
 
         // A same-drive move frees nothing on the drive: the bytes are quarantined, never freed.
-        Assert.Equal(new CleanupOutcome(0, 1, 0, QuarantinedBytes: 4096), outcome);
+        Assert.Equal(new CleanupOutcome(0, 1, 0, QuarantinedBytes: 4096), outcome with { QuarantineUserFolder = null });
         Assert.Equal(1, prunes);
         Assert.False(Directory.Exists(folder));
         var quarantine = Assert.Single(Directory.GetDirectories(root));
+        // The outcome names the quarantine folder, so the run can be recorded and restored from history later.
+        Assert.Equal(Path.GetFileName(quarantine), outcome.QuarantineUserFolder);
+        Assert.Null(outcome.QuarantineMachineFolder);
         var manifest = QuarantineStore.ReadManifest(quarantine);
         Assert.NotNull(manifest);
         Assert.Equal(LeftoverLane.User, manifest!.Lane);
@@ -137,7 +140,7 @@ public sealed class CleanupLeftoverQuarantineTests
 
         var outcome = MoveUser(tree, [stale, offered], [Candidate(offered)], root, out _);
 
-        Assert.Equal(new CleanupOutcome(0, 1, 1, QuarantinedBytes: 4096), outcome);
+        Assert.Equal(new CleanupOutcome(0, 1, 1, QuarantinedBytes: 4096), outcome with { QuarantineUserFolder = null });
         Assert.True(File.Exists(Path.Combine(stale, "data.txt")));
         Assert.False(Directory.Exists(offered));
     }
@@ -347,6 +350,105 @@ public sealed class CleanupLeftoverQuarantineTests
         Assert.False(combined.WasStopped);
         Assert.Equal(3, combined.DeletedFiles);
         Assert.Equal(2, combined.SkippedFiles);
+    }
+
+    [Fact]
+    public async Task A_cleanup_leftover_move_is_listed_by_the_history_and_restores_to_the_original_path()
+    {
+        using var tree = new LeftoverTree();
+        var folder = tree.Folder("AppData", "Roaming", "OldTool");
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+
+        var outcome = MoveUser(tree, [folder], [Candidate(folder)], root, out _);
+
+        // The history line is built from the outcome and offers the same restore the uninstaller's leftovers get.
+        var entry = CleanupViewModel.QuarantineHistoryEntry("Leftovers", outcome.QuarantineUserFolder, outcome.QuarantineMachineFolder);
+        Assert.NotNull(entry);
+        Assert.True(new ViewModels.History.HistoryRowViewModel(entry!, onRestoreLeftovers: _ => Task.CompletedTask).CanRestoreLeftovers);
+
+        // The folder it names is the one the shared restorer takes back to the old place.
+        var quarantine = QuarantineStore.ResolveFolder(root, entry.QuarantineUser);
+        Assert.NotNull(quarantine);
+        var restored = await new QuarantineRestorer(new LoggingService(), tree.Roots)
+            .RestoreAsync(quarantine!, LeftoverLane.User, CancellationToken.None);
+        Assert.Equal(new QuarantineRestoreResult(1, 0, 0), restored);
+        Assert.True(File.Exists(Path.Combine(folder, "data.txt")));
+    }
+
+    [Fact]
+    public async Task Old_program_folders_removed_in_the_uninstaller_get_a_history_row_that_restores_them()
+    {
+        using var tree = new LeftoverTree();
+        var folder = tree.Folder("AppData", "Roaming", "OldTool");
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+        var outcome = MoveUser(tree, [folder], [Candidate(folder)], root, out _);
+        Assert.False(Directory.Exists(folder));
+
+        var entry = UninstallerBackend.HistoryForOldProgramFolders(outcome, "Leftover programs");
+
+        Assert.NotNull(entry);
+        Assert.Equal("uninstaller", entry!.SourceId);
+        Assert.Equal("leftovers", entry.Action);
+        Assert.Equal(outcome.QuarantineUserFolder, entry.QuarantineUser);
+        var asked = new List<HistoryEntry>();
+        var row = new ViewModels.History.HistoryRowViewModel(entry, onRestoreLeftovers: e => { asked.Add(e); return Task.CompletedTask; });
+        Assert.True(row.CanRestoreLeftovers);
+        row.RestoreLeftoversCommand.Execute(null);
+        var asked1 = Assert.Single(asked);
+
+        var restored = await new QuarantineRestorer(new LoggingService(), tree.Roots).RestoreAsync(
+            QuarantineStore.ResolveFolder(root, asked1.QuarantineUser)!, LeftoverLane.User, CancellationToken.None);
+        Assert.Equal(new QuarantineRestoreResult(1, 0, 0), restored);
+        Assert.True(File.Exists(Path.Combine(folder, "data.txt")));
+    }
+
+    [Fact]
+    public void Old_program_folders_that_were_not_quarantined_leave_no_history_row()
+    {
+        Assert.Null(UninstallerBackend.HistoryForOldProgramFolders(new CleanupOutcome(0, 0, 1), "Leftover programs"));
+        Assert.Null(UninstallerBackend.HistoryForOldProgramFolders(
+            new CleanupOutcome(0, 1, 0, QuarantineUserFolder: @"..\evil"), "Leftover programs"));
+    }
+
+    [Fact]
+    public void The_quarantine_folder_of_the_helper_travels_in_its_reply_and_reaches_the_outcome()
+    {
+        var command = new CleanupCommand
+        {
+            Command = CleanupWorker.LeftoverQuarantineCommand,
+            CallerSid = "S-1-5-21-1-2-3-1001",
+            SelectedLeftoverPaths = [@"C:\ProgramData\Old"],
+        };
+        const string folder = "2026-12-01_101500";
+
+        var message = CleanupWorker.LeftoverQuarantineResult(
+            command, "S-1-5-21-1-2-3-1001", _ => new CleanupOutcome(0, 1, 0, QuarantinedBytes: 10, QuarantineMachineFolder: folder));
+        var (state, _) = CleanupViewModel.ApplySingleTargetMessage(CleanupViewModel.SingleTargetCleanupState.Initial, message);
+
+        Assert.Equal(folder, message.QuarantineFolder);
+        Assert.Equal(folder, state.Outcome!.Value.QuarantineMachineFolder);
+    }
+
+    [Fact]
+    public void A_reply_that_names_no_valid_quarantine_folder_leaves_the_outcome_without_one()
+    {
+        var message = new CleanupWorkerMessage { Type = "result", Id = "leftover-programs", Files = 1, QuarantineFolder = @"..\..\Windows" };
+
+        var (state, _) = CleanupViewModel.ApplySingleTargetMessage(CleanupViewModel.SingleTargetCleanupState.Initial, message);
+
+        Assert.Null(state.Outcome!.Value.QuarantineMachineFolder);
+    }
+
+    [Fact]
+    public void The_combined_leftover_outcome_keeps_the_folder_of_each_lane()
+    {
+        var user = new CleanupOutcome(0, 1, 0, QuarantinedBytes: 1, QuarantineUserFolder: "2026-12-01_101500");
+        var machine = new CleanupOutcome(0, 1, 0, QuarantinedBytes: 1, QuarantineMachineFolder: "2026-12-01_101501");
+
+        var combined = CleanupViewModel.CombineLeftoverOutcomes(user, machine);
+
+        Assert.Equal("2026-12-01_101500", combined.QuarantineUserFolder);
+        Assert.Equal("2026-12-01_101501", combined.QuarantineMachineFolder);
     }
 
     [Fact]

@@ -55,6 +55,7 @@ public partial class CleanupViewModel
     {
         "registry-orphaned-uninstall" => FindRegistryBackup(area.BackupReference) is not null,
         "driver-cleanup" => CleanupRestoreService.DriverBackupExists(area.BackupReference),
+        LeftoverAreaId => QuarantineAvailable(area),
         _ => false,
     };
 
@@ -71,7 +72,12 @@ public partial class CleanupViewModel
     /// <summary>Restores one history area and answers the line the row shows under it.</summary>
     internal async Task<string> RestoreFromHistoryAsync(CleanupHistoryArea area)
     {
-        if (!HasRestore(area.Id) || area.BackupReference is null || _runClaimed || _restoreInFlight)
+        // The leftover programs area is restored from the shared quarantine (its folder names), the other two from a backup (its name).
+        var fromQuarantine = HasQuarantineFolders(area);
+        if (!fromQuarantine && (!HasRestore(area.Id) || area.BackupReference is null))
+            return string.Empty;
+
+        if (_runClaimed || _restoreInFlight)
             return string.Empty;
 
         // The same process-wide gate as a cleanup run: an automatic run holding it must not overlap the restore's writes.
@@ -82,9 +88,12 @@ public partial class CleanupViewModel
         SetRestoreInFlight(true);
         try
         {
+            if (fromQuarantine)
+                return await RestoreQuarantinedAsync(area);
+
             return area.Id == "driver-cleanup"
-                ? await RestoreDriversAsync(area.BackupReference)
-                : await RestoreRegistryAsync(area.BackupReference);
+                ? await RestoreDriversAsync(area.BackupReference!)
+                : await RestoreRegistryAsync(area.BackupReference!);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {

@@ -296,7 +296,15 @@ public partial class CleanupViewModel
                 Loc["CleanupConfirmWarningSteps"]);
         }
 
-        var recycle = _settings.Current.CleanupRecycleInsteadOfDelete && Items.Where(IsInRunScope).All(i =>
+        // The leftover programs row moves its folders into the 14-day quarantine, so it is neither a permanent delete nor a
+        // recycle-bin one: it never decides between the two wordings, and a note says what happens to its folders.
+        var quarantined = ticked.Where(i => i.Target.Kind == CleanupKind.LeftoverInstalls).ToList();
+        var others = ticked.Except(quarantined).ToList();
+        var size = ByteSize.Format(SelectedBytes);
+        if (quarantined.Count > 0 && others.Count == 0)
+            return (string.Format(Loc["CleanupConfirmHeadlineRecycle"], size), Loc["CleanupConfirmWarningQuarantine"]);
+
+        var recycle = _settings.Current.CleanupRecycleInsteadOfDelete && others.All(i =>
             i.Target.Kind switch
             {
                 CleanupKind.Directories or CleanupKind.AppCacheSweep => !i.Target.NeedsElevation,
@@ -305,9 +313,11 @@ public partial class CleanupViewModel
                 _ => false,
             });
 
-        return recycle
-            ? (string.Format(Loc["CleanupConfirmHeadlineRecycle"], ByteSize.Format(SelectedBytes)), Loc["CleanupConfirmWarningRecycle"])
-            : (string.Format(Loc["CleanupConfirmHeadline"], ByteSize.Format(SelectedBytes)), Loc["CleanupConfirmWarning"]);
+        var (headline, warning) = recycle
+            ? (string.Format(Loc["CleanupConfirmHeadlineRecycle"], size), Loc["CleanupConfirmWarningRecycle"])
+            : (string.Format(Loc["CleanupConfirmHeadline"], size), Loc["CleanupConfirmWarning"]);
+
+        return quarantined.Count > 0 ? (headline, $"{warning} {Loc["CleanupConfirmWarningQuarantine"]}") : (headline, warning);
     }
 
     /// <summary>The text of the second, red confirmation: every target to be emptied with its figure, and the total. The hardest to undo are named first: the recycle bin, then the registry (backed up, but a live edit), then driver and Python removals, which uninstall rather than delete.</summary>

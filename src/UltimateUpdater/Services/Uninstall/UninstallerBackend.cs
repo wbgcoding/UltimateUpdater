@@ -171,7 +171,18 @@ public sealed class UninstallerBackend(
     {
         var target = CleanupCatalog.Build().First(candidate => candidate.Id == "leftover-programs");
         var outcome = await new CleanupService(logging).CleanAsync(target, null, cancellationToken, selectedLeftoverPaths: paths);
+        if (HistoryForOldProgramFolders(outcome, LocalizationService.Instance[target.TitleKey]) is { } line)
+            history?.Append(line);
+
         return new UninstallLeftoverResult(outcome.DeletedFiles, outcome.SkippedFiles, outcome.FreedBytes);
+    }
+
+    /// <summary>The history line of old program folders moved into the quarantine, so the history can restore them; null when nothing was quarantined.</summary>
+    internal static HistoryEntry? HistoryForOldProgramFolders(CleanupOutcome outcome, string name)
+    {
+        var user = QuarantineStore.IsFolderName(outcome.QuarantineUserFolder) ? outcome.QuarantineUserFolder : null;
+        var machine = QuarantineStore.IsFolderName(outcome.QuarantineMachineFolder) ? outcome.QuarantineMachineFolder : null;
+        return user is null && machine is null ? null : HistoryForLeftovers(new QuarantinedLeftovers(name, user, machine));
     }
 
     public async Task<UninstallLeftoverResult> RemoveLeftoversAsync(

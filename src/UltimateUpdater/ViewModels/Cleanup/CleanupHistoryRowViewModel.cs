@@ -41,7 +41,9 @@ public sealed class CleanupHistoryAreaViewModel : ObservableObject
     public bool HasFolders => Folders.Count > 0;
 
     /// <summary>The area removed something that a backup can put back, and this setup can restore it.</summary>
-    public bool HasBackupReference => _restore is not null && !string.IsNullOrEmpty(_area.BackupReference);
+    public bool HasBackupReference => _restore is not null
+        && (!string.IsNullOrEmpty(_area.BackupReference)
+            || !string.IsNullOrEmpty(_area.QuarantineUser) || !string.IsNullOrEmpty(_area.QuarantineMachine));
 
     /// <summary>The restore button is shown: a restore exists and its backup is still there.</summary>
     public bool ShowsRestore => HasBackupReference && _backupPresent;

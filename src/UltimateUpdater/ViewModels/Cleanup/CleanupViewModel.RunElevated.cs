@@ -61,7 +61,9 @@ public partial class CleanupViewModel
                 WasStopped: message.Stopped, DriverBackupFolderName: message.DriverBackupFolderName, RegistryBackupFileName: message.RegistryBackupFileName,
                 TimedOut: message.TimedOut, ProtectedFiles: message.ProtectedFiles, ProtectedBytes: message.ProtectedBytes,
                 RepairResult: message.RepairResult, Failed: message.Failed, ExitCode: message.ExitCode,
-                QuarantinedBytes: message.QuarantinedBytes);
+                QuarantinedBytes: message.QuarantinedBytes,
+                // A name from the pipe is only kept in the shape this app gives its folders; the restore resolves it again.
+                QuarantineMachineFolder: Services.Uninstall.QuarantineStore.IsFolderName(message.QuarantineFolder) ? message.QuarantineFolder : null);
             return (state with { Finished = true, Outcome = outcome }, null);
         }
 
@@ -121,7 +123,9 @@ public partial class CleanupViewModel
         user.SkippedBytes + machine.SkippedBytes,
         WasStopped: user.WasStopped || machine.WasStopped,
         Failed: user.Failed || machine.Failed,
-        QuarantinedBytes: user.QuarantinedBytes + machine.QuarantinedBytes);
+        QuarantinedBytes: user.QuarantinedBytes + machine.QuarantinedBytes,
+        QuarantineUserFolder: user.QuarantineUserFolder,
+        QuarantineMachineFolder: machine.QuarantineMachineFolder);
 
     /// <summary>
     /// The machine lane's reply as figures. A reply flagged failed still carries what moved before the failure
@@ -134,7 +138,8 @@ public partial class CleanupViewModel
 
         var moved = Math.Clamp(reported.DeletedFiles, 0, machineCount);
         return new CleanupOutcome(
-            0, moved, machineCount - moved, WasStopped: reported.WasStopped, QuarantinedBytes: moved == 0 ? 0 : reported.QuarantinedBytes);
+            0, moved, machineCount - moved, WasStopped: reported.WasStopped, QuarantinedBytes: moved == 0 ? 0 : reported.QuarantinedBytes,
+            QuarantineMachineFolder: moved == 0 ? null : reported.QuarantineMachineFolder);
     }
 
     /// <summary>One command to the shared elevated helper, replies decoded into cleanup messages. The helper belongs to the app, never shut down from here.</summary>

@@ -2231,6 +2231,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Fișierele merg în coșul de reciclare și pot fi restaurate până când acesta este golit. Intrările din registru, driverele și reparațiile nu pot fi anulate.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Folderele programelor eliminate merg 14 zile în carantină și pot fi restaurate în acest timp.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Neverificat încă</value>
   </data>
@@ -4906,6 +4909,12 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>Intrările care există din nou astăzi rămân neschimbate.</value>
+  </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>Repui folderele la loc?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>Folderele revin la locul lor. Ce există din nou acolo rămâne neschimbat.</value>
   </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>{0} restaurate, {1} deja prezente.</value>

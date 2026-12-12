@@ -64,6 +64,7 @@ internal static class CleanupLeftoverQuarantine
         var moved = 0;
         var stopped = false;
         var failed = false;
+        string? folderName = null;
         if (picks.Count > 0)
         {
             using var session = openSession();
@@ -117,6 +118,10 @@ internal static class CleanupLeftoverQuarantine
                 }
 
                 skipped += pending;
+
+                // The handle the history keeps so the folders can be put back; only a folder that holds something is named.
+                if (session.HasItems)
+                    folderName = session.FolderName;
             }
         }
 
@@ -124,7 +129,10 @@ internal static class CleanupLeftoverQuarantine
         prune();
 
         // A same-drive move frees nothing on the drive for 14 days: the figure is reported as quarantined, never as freed.
-        return new CleanupOutcome(0, moved, skipped, WasStopped: stopped, QuarantinedBytes: quarantined, Failed: failed);
+        return new CleanupOutcome(
+            0, moved, skipped, WasStopped: stopped, QuarantinedBytes: quarantined, Failed: failed,
+            QuarantineUserFolder: lane == LeftoverLane.User ? folderName : null,
+            QuarantineMachineFolder: lane == LeftoverLane.Machine ? folderName : null);
     }
 
     private static void Prune(LeftoverLane lane, LoggingService logging)

@@ -91,12 +91,16 @@ public partial class CleanupViewModel : ObservableObject
     /// <summary>The user's custom tasks, shown as the last section; null in a view model without them (the unattended runner builds none).</summary>
     private readonly CustomCleanupTaskStore? _customTasks;
 
+    /// <summary>The app's own install and uninstall history; a run that quarantined leftover folders adds a line there so the folders can be restored from it. Null where there is none (tests, the unattended runner without one).</summary>
+    private readonly Services.App.HistoryService? _appHistory;
+
     public CleanupViewModel(
         CleanupService service, LoggingService logging, SettingsService settings, ElevatedHost? elevated = null,
         CleanupHistoryService? history = null, Func<Action<string>?, IReadOnlyList<CleanupTarget>>? catalogBuilder = null,
-        CustomCleanupTaskStore? customTasks = null)
+        CustomCleanupTaskStore? customTasks = null, Services.App.HistoryService? appHistory = null)
     {
         _customTasks = customTasks;
+        _appHistory = appHistory;
         _service = service;
         service.UninstallHost ??= elevated;
         _logging = logging;

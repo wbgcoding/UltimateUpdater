@@ -2231,6 +2231,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Bestanden gaan naar de prullenbak en kunnen worden hersteld totdat deze wordt geleegd. Registervermeldingen, stuurprogramma's en herstelacties kunnen niet ongedaan worden gemaakt.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Mappen van verwijderde programma's gaan 14 dagen in quarantaine en kunnen in die tijd worden hersteld.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Nog niet gecontroleerd</value>
   </data>
@@ -4906,6 +4909,12 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>Items die vandaag weer bestaan, blijven ongewijzigd.</value>
+  </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>De mappen terugzetten?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>De mappen gaan terug naar hun oude plek. Wat daar nu weer staat, blijft zoals het is.</value>
   </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>{0} hersteld, {1} al aanwezig.</value>

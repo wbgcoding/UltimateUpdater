@@ -287,6 +287,7 @@ public static class CleanupWorker
             Id = LeftoverProgramsId,
             Freed = outcome.FreedBytes,
             QuarantinedBytes = outcome.QuarantinedBytes,
+            QuarantineFolder = outcome.QuarantineMachineFolder,
             Files = outcome.DeletedFiles,
             Skipped = outcome.SkippedFiles,
             Stopped = outcome.WasStopped,
