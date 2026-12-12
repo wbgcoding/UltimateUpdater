@@ -114,6 +114,26 @@ public class CleanupProfilesViewModelTests
     }
 
     [Fact]
+    public void Saving_with_a_reserved_row_ticked_does_not_leave_the_selection_modified()
+    {
+        var settings = CreateSettings();
+        var viewModel = Create(settings);
+        var reserved = viewModel.Items.First(i => !CleanupHeadlessRules.AllowsBulkSelection(i.Target) && !i.IsSelected);
+        reserved.IsSelected = true;
+
+        viewModel.SaveSelectionAs("Reserved");
+
+        // The profile never ticks the reserved row again, yet nothing was changed by hand since the save.
+        Assert.False(viewModel.IsSelectionModified);
+        Assert.DoesNotContain(reserved.Target.Id, StoreOf(settings).ResolveSelection(
+            viewModel.SelectedProfile!.Id, viewModel.Items.Select(i => i.Target).ToList()));
+
+        // A real change after the save is still noticed.
+        viewModel.Items.First(i => i.IsSelected && CleanupHeadlessRules.AllowsBulkSelection(i.Target)).IsSelected = false;
+        Assert.True(viewModel.IsSelectionModified);
+    }
+
+    [Fact]
     public void Saving_under_the_chosen_profiles_name_overwrites_it()
     {
         var settings = CreateSettings();

@@ -112,13 +112,19 @@ public partial class CleanupViewModel
             ProfileStore.MarkUsed(id);
     }
 
-    /// <summary>Compares the ticked rows with what the chosen profile ticks. Cheap enough for every tick: a few dozen ids.</summary>
+    /// <summary>Compares the ticked rows with what the chosen profile ticks. Cheap enough for every tick: a few dozen ids.
+    /// A saved profile never ticks a row reserved for its own click (see <see cref="CleanupHeadlessRules.AllowsBulkSelection"/>),
+    /// so for it only the other rows are compared: ticking a reserved row cannot make the selection differ from what
+    /// was just saved. The built-in profiles are compared on every row.</summary>
     private void UpdateSelectionModified()
     {
         if (_applyingProfile || SelectedProfile is null)
             return;
 
-        IsSelectionModified = !_profileTicks.SetEquals(Items.Where(i => i.IsSelected).Select(i => i.Target.Id));
+        var comparedRows = SelectedProfile is { IsBuiltIn: false }
+            ? Items.Where(i => CleanupHeadlessRules.AllowsBulkSelection(i.Target))
+            : Items;
+        IsSelectionModified = comparedRows.Any(i => i.IsSelected != _profileTicks.Contains(i.Target.Id));
     }
 
     /// <summary>Back to what the recommended profile ticks. The same as picking Standard.</summary>
