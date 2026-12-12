@@ -216,8 +216,18 @@ public static class DriverCleanupExecutor
             return false;
         }
 
+        // pnputil writes a package's files flat into the folder it is given, so each package gets a folder of its own:
+        // same-named files of two packages (a catalog, a driver binary) must never write over each other.
+        var packageFolder = staging.CreatePackageFolder(packageName, logging);
+        if (packageFolder is null)
+        {
+            logging.Error($"Driver cleanup: no backup folder for '{packageName}'; it was not backed up and not removed.");
+            staging.DiscardChangesSince(before, logging);
+            return false;
+        }
+
         var exported = await RunPnputilAsync(
-            pnputil, ["/export-driver", packageName, staging.BackupRoot], logging, cancellationToken,
+            pnputil, ["/export-driver", packageName, packageFolder], logging, cancellationToken,
             failureMessage: $"Driver cleanup: could not back up '{packageName}'; it was not removed.",
             timeout: ExportTimeout(sizeBytes));
         if (!exported)

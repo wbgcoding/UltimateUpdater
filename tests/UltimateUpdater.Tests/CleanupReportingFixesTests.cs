@@ -20,11 +20,14 @@ public class CleanupReportingFixesTests : IDisposable
     {
         DriverBackupStaging.ProgramDataRootOverride = Path.Combine(_root, "programdata");
         Directory.CreateDirectory(DriverBackupStaging.ProgramDataRootOverride);
+        // The test user may make the folder each package is exported into (the real worker is an administrator).
+        DriverBackupHashes.OpenForWriteForTest = RestoreTestData.GrantWrite;
     }
 
     public void Dispose()
     {
         DriverBackupStaging.ProgramDataRootOverride = null;
+        DriverBackupHashes.OpenForWriteForTest = null;
         DriverBackupStaging.StagingNameOverride = null;
         DriverCleanupExecutor.PnputilForTest.Value = null;
         DriverCleanupExecutor.PnputilCallForTest.Value = null;
