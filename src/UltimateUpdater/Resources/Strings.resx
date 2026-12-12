@@ -1572,7 +1572,7 @@ Continue with admin rights?</value>
     <value>Finds cache and log folders for programs not listed individually above by matching typical folder patterns rather than using a fixed list. It never includes your documents or settings. Off by default; review the results before turning it on.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>All data for this software will be deleted!</value>
+    <value>The program's data goes into the quarantine for 14 days and can be restored there.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Last touched {0}</value>

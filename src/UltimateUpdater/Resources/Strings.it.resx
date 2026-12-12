@@ -1572,7 +1572,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Trova cartelle di cache e registri per i programmi non elencati singolarmente sopra, in base a modelli tipici di cartelle anziché a un elenco fisso. Non include mai documenti o impostazioni personali. Disattivato per impostazione predefinita; verifica ciò che trova prima di attivarlo.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>Tutti i dati di questo software verranno eliminati!</value>
+    <value>I dati del programma restano 14 giorni in quarantena e lì si possono ripristinare.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Ultima modifica {0}</value>

@@ -1572,7 +1572,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>固定リストではなく一般的なフォルダーパターンに照らして検索することで、上記に個別に記載されていないプログラムのキャッシュとログフォルダーを見つけます。自分のドキュメントや設定が対象になることはありません。既定ではオフです。オンにする前に検出結果を確認してください。</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>このソフトウェアのすべてのデータが削除されます！</value>
+    <value>プログラムのデータは14日間隔離され、そこから元に戻せます。</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>最終使用日 {0}</value>

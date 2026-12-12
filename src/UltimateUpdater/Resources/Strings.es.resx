@@ -1572,7 +1572,7 @@ Esto no se puede deshacer.</value>
     <value>Busca carpetas de caché y registros de programas que no aparecen individualmente arriba mediante patrones típicos de carpetas, en vez de una lista fija. Nunca incluye tus documentos ni ajustes. Está desactivado de forma predeterminada; revisa los resultados antes de activarlo.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>Se eliminarán todos los datos de este software.</value>
+    <value>Los datos del programa pasan 14 días en cuarentena y se pueden restaurar allí.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Modificado por última vez el {0}</value>

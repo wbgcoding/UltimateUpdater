@@ -1572,7 +1572,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Găsește foldere de cache și jurnal pentru programele care nu sunt listate individual mai sus, comparând cu tipare obișnuite de foldere în loc să folosească o listă fixă. Nu include niciodată documentele sau setările dvs. Dezactivat implicit; examinați rezultatele înainte de activare.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>Toate datele acestui software vor fi șterse!</value>
+    <value>Datele programului merg 14 zile în carantină și pot fi restaurate de acolo.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Ultima utilizare {0}</value>

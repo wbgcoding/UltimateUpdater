@@ -1572,7 +1572,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Znajduje foldery pamięci podręcznej i dzienników programów niewymienionych osobno powyżej, dopasowując typowe wzorce folderów zamiast korzystać ze stałej listy. Nigdy nie obejmuje Twoich dokumentów ani ustawień. Domyślnie wyłączone; przed włączeniem sprawdź, co znajdzie.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>Wszystkie dane tego oprogramowania zostaną usunięte!</value>
+    <value>Dane programu trafiają na 14 dni do kwarantanny i można je tam przywrócić.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Ostatnio używane: {0}</value>

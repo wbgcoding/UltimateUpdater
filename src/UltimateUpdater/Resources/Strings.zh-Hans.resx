@@ -1572,7 +1572,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>通过扫描特征而非固定列表，查找上面未单独列出的程序的缓存和日志文件夹，绝不涉及您自己的文档或设置。默认关闭；启用前请先查看找到的内容。</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>此软件的所有数据都将被删除！</value>
+    <value>程序的数据会放入隔离区保留14天，可以在那里恢复。</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>最后使用于 {0}</value>

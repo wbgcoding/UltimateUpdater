@@ -1572,7 +1572,7 @@ Continuar com direitos de administrador?</value>
     <value>Localiza pastas de cache e log de programas não listados individualmente acima, analisando o padrão em vez de uma lista fixa, nunca seus próprios documentos ou configurações. Desativado por padrão; revise o que encontrar antes de ativá-lo.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>Todos os dados deste software serão excluídos!</value>
+    <value>Os dados do programa ficam 14 dias em quarentena e podem ser restaurados lá.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Último acesso em {0}</value>

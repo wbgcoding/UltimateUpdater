@@ -1572,7 +1572,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Zoekt op basis van mapkenmerken, niet via een vaste lijst, naar cache- en logmappen van programma's die hierboven niet apart staan. Persoonlijke documenten en instellingen worden nooit meegenomen. Standaard uitgeschakeld; controleer de resultaten vóór inschakeling.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>Alle gegevens van deze software worden verwijderd!</value>
+    <value>De gegevens van het programma gaan 14 dagen in quarantaine en kunnen daar worden hersteld.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Laatst gebruikt op {0}</value>

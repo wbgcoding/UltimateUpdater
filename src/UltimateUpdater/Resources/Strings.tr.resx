@@ -1572,7 +1572,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yukarıda ayrı ayrı listelenmeyen programlar için, sabit bir liste yerine tipik klasör desenlerini tarayarak önbellek ve günlük klasörlerini bulur. Belgelerinizi veya ayarlarınızı asla içermez. Varsayılan olarak kapalıdır; açmadan önce bulduklarını inceleyin.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>Bu yazılıma ait tüm veriler silinecek!</value>
+    <value>Programın verileri 14 gün karantinaya alınır ve oradan geri yüklenebilir.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Son kullanım: {0}</value>

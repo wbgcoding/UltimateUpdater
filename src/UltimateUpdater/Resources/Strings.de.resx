@@ -1572,7 +1572,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Findet Cache- und Protokollordner von Programmen, die oben nicht einzeln aufgeführt sind, anhand typischer Ordnerstrukturen statt anhand einer festen Liste. Eigene Dokumente und Einstellungen werden nie erfasst. Standardmäßig aus; vor dem Einschalten die Funde prüfen.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>Alle Daten für diese Software werden gelöscht!</value>
+    <value>Die Daten des Programms kommen für 14 Tage in die Quarantäne und lassen sich dort wiederherstellen.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Zuletzt geändert am {0}</value>

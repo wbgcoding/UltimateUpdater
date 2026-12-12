@@ -1572,7 +1572,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Trouve les dossiers de cache et de journaux des programmes non listés individuellement ci-dessus, en se basant sur des motifs de dossiers typiques plutôt que sur une liste fixe. N'inclut jamais vos documents ni vos paramètres. Désactivé par défaut ; vérifiez les résultats avant de l'activer.</value>
   </data>
   <data name="CleanupLeftoverWarning" xml:space="preserve">
-    <value>Toutes les données de ce logiciel seront supprimées !</value>
+    <value>Les données du programme restent 14 jours en quarantaine et peuvent y être restaurées.</value>
   </data>
   <data name="CleanupLeftoverLastUsed" xml:space="preserve">
     <value>Dernier accès : {0}</value>
