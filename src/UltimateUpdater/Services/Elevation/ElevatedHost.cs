@@ -2,6 +2,7 @@ using System.IO;
 using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
+using UltimateUpdater.Services.BackgroundService;
 
 namespace UltimateUpdater.Services.Elevation;
 
@@ -75,6 +76,33 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     internal Func<string, CancellationToken, Task<int?>>? ServiceRoute { get; set; }
 
     private static readonly TimeSpan ServiceWorkerConnectWait = TimeSpan.FromSeconds(35);
+
+    /// <summary>True while the live session's worker is one the background service started (limited, never a service-* job).</summary>
+    private bool _sessionViaService;
+
+    /// <summary>The host that runs the service-* jobs on a consent-prompt worker; created on first need, ended with this host.</summary>
+    private ElevatedHost? _promptHost;
+
+    private readonly object _promptHostGate = new();
+
+    private ElevatedHost PromptHost()
+    {
+        lock (_promptHostGate)
+            return _promptHost ??= PromptHostForTest?.Invoke() ?? new ElevatedHost(logging);
+    }
+
+    /// <summary>Test seam: replaces the host that runs a service-* job.</summary>
+    internal Func<ElevatedHost>? PromptHostForTest { get; set; }
+
+    /// <summary>
+    /// True when a job must not use this host's worker: a service-* job (set up, remove or re-configure the service) may
+    /// only run in a worker the user confirmed through the consent prompt. A worker the service started refuses it, and
+    /// the service never changes itself through its own worker. With a session running, that session decides (a prompt
+    /// worker is reused, a service worker is bypassed); without one, a set service route would start the service's.
+    /// Holds whatever the app's own elevation.
+    /// </summary>
+    internal static bool NeedsPromptWorker(string kind, bool sessionRunning, bool sessionViaService, bool serviceRouteSet) =>
+        ServiceWorker.IsServiceKind(kind) && (sessionRunning ? sessionViaService : serviceRouteSet);
 
     /// <summary>
     /// Raised right before the consent prompt, only when no worker runs yet and the caller passed an
@@ -295,6 +323,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
             var generation = ++_generation;
             var sessionEnded = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             _sessionEnded = sessionEnded;
+            _sessionViaService = servicePid is not null;
             // Announced only once the session is fully published: a caller that sees IsRunning (or a
             // StateChanged listener that calls RunAsync) must capture THIS generation and THIS sessionEnded.
             SetRunning(true);
@@ -420,6 +449,12 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         bool exclusive = true, ElevatedJobHandle? handle = null, bool allowStart = true,
         CancellationToken stopWhenIdle = default, bool background = false, ElevationSummary? summary = null)
     {
+        if (NeedsPromptWorker(kind, IsRunning, _sessionViaService, ServiceRoute is not null))
+        {
+            return await PromptHost().RunAsync(
+                kind, payload, onLine, cancellationToken, exclusive, handle, allowStart, stopWhenIdle, background, summary);
+        }
+
         // A job that may not start the helper never enters the start sequence: if the helper ended right after
         // the check, that sequence would launch it and raise the prompt this flag prevents. A drop after the
         // check is caught by the session capture below.
@@ -570,7 +605,20 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// can land while a job waits on one, and disposing it would throw there. Neither holds an unmanaged
     /// handle (no AvailableWaitHandle is touched), so there is nothing to release.
     /// </summary>
-    public ValueTask DisposeAsync() => new(ReleaseAsync());
+    public async ValueTask DisposeAsync()
+    {
+        ElevatedHost? promptHost;
+        lock (_promptHostGate)
+        {
+            promptHost = _promptHost;
+            _promptHost = null;
+        }
+
+        if (promptHost is not null)
+            await promptHost.DisposeAsync();
+
+        await ReleaseAsync();
+    }
 
     /// <summary>
     /// Lets go of one helper session. Never throws, since it runs on shutdown and restart alike. Disposing a
