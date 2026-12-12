@@ -51,13 +51,13 @@
     <value>Die Tabelle</value>
   </data>
   <data name="HelpTableBody" xml:space="preserve">
-    <value>Ein Schild kennzeichnet ein Update, das Administratorrechte braucht; alle zusammen teilen sich eine Windows-Abfrage. Zeilen mit Selbst öffnen stammen aus einem Store, einem Launcher oder von einer Webseite: ihr Knopf öffnet sie dort. Ein Rechtsklick auf eine Zeile zeigt mehr: Versionshinweise, Ignorieren, Später erinnern, Kopieren.</value>
+    <value>Ein Schild kennzeichnet ein Update, das Admin-Rechte braucht; alle zusammen teilen sich eine Windows-Abfrage. Zeilen mit Selbst öffnen stammen aus einem Store, einem Launcher oder von einer Webseite: ihr Knopf öffnet sie dort. Ein Rechtsklick auf eine Zeile zeigt mehr: Versionshinweise, Ignorieren, Später erinnern, Kopieren.</value>
   </data>
   <data name="HelpSourcesTitle" xml:space="preserve">
     <value>Quellen</value>
   </data>
   <data name="HelpSourcesBody" xml:space="preserve">
-    <value>Die Pillen unter der Tabelle sind die Orte, die die App prüft, etwa winget oder Steam. Ein Klick auf eine Pille zeigt nur ihre Zeilen. Ein Rechtsklick prüft sie erneut oder schaltet die Quelle ab. Eine rote Pille konnte nicht geprüft werden: zeig mit der Maus darauf, um den Grund zu lesen. Quellen ohne Meldung sind in einer Pille zusammengefasst; ein Klick darauf zeigt alle.</value>
+    <value>Die Pillen unter der Tabelle sind die Orte, die die App durchsucht, etwa winget oder Steam. Ein Klick auf eine Pille zeigt nur ihre Zeilen. Ein Rechtsklick prüft sie erneut oder schaltet die Quelle ab. Eine rote Pille konnte nicht geprüft werden: zeig mit der Maus darauf, um den Grund zu lesen. Quellen ohne Meldung sind in einer Pille zusammengefasst; ein Klick darauf zeigt alle.</value>
   </data>
   <data name="HelpTipsTitle" xml:space="preserve">
     <value>Tipps</value>

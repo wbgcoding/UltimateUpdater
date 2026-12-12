@@ -16,9 +16,9 @@ to read its release notes.
 
 ## First start
 
-There is no setup window. The first start scans right away with every source the app finds on this PC; a
+There is no setup window. The first start checks right away with every source the app finds on this PC; a
 source whose tool is not installed simply shows no rows. Single sources can be switched off under
-Settings, Sources, and the scan at every start can be turned off under Settings, Automatic scans.
+Settings, Sources, and the check at every start can be turned off under Settings, Automatic checks.
 
 ## Rows you can install and rows you can open
 
@@ -31,13 +31,13 @@ Settings, Sources, and the scan at every start can be turned off under Settings,
 ## Open in the launcher
 
 "Open in ..." starts the launcher or store page and stops there. The app cannot see what happens next, so
-the row is never marked installed or failed; it stays until the next scan no longer finds the update. A
+the row is never marked installed or failed; it stays until the next check no longer finds the update. A
 package manager that can only open its own confirmation window for a package is handled the same way.
 
 ## Installing
 
 Ticked rows go into one queue. Updates that run as your user start right away. Updates that need
-administrator rights are collected and handed to one elevated helper, so a single UAC prompt covers the
+admin rights are collected and handed to one elevated helper, so a single UAC prompt covers the
 whole batch. Before the first such batch you can create a restore point. Each row shows its own progress,
 and one failed update never stops the rest.
 
@@ -87,12 +87,12 @@ removed. For every removed program the window then looks for what it left behind
 keys and shortcuts) and lists them under the program's name. Only an item the scan is sure belongs to
 the removed program starts ticked. Remove leftovers takes the ticked ones: folders and shortcuts are
 moved to a restorable quarantine and registry keys are exported there first (details below). Items in Program Files,
-ProgramData or HKLM need administrator rights and are removed by the elevated helper. The window cannot
+ProgramData or HKLM need admin rights and are removed by the elevated helper. The window cannot
 start a new run while the removals or the leftover step are still working, and closing it mid-run does
 not stop them.
 
-Before the removals start, the window can create a system restore point. Settings, Install, Backup before
-uninstalling decides when: Automatic (the default) creates one when a program that needs administrator
+Before the removals start, the window can create a system restore point. Settings, Install, Restore point before
+uninstalling decides when: Automatic (the default) creates one when a program that needs admin
 rights is among the ticked rows or a row rated Risky is, Always creates one for every run, Off never does.
 At most one restore point is made per 24 hours, shared with the install restore point: a run within that
 time says which point it uses instead. If Windows cannot create one, the window asks whether to uninstall
@@ -102,11 +102,11 @@ Leftovers you remove after an uninstall are not deleted at once: folders and sho
 (per user below the local app data folder, for all users below ProgramData, readable by administrators only) and
 registry keys are exported there before they are removed. In the history, the entry of the removed leftovers
 has a Restore leftovers button for 14 days: it moves the items back and imports the registry exports. A place
-that exists again is left alone and counted, never overwritten; restoring all-users items asks for administrator
+that exists again is left alone and counted, never overwritten; restoring all-users items asks for admin
 rights. Quarantine folders older than 14 days are deleted at the next removal. An item that cannot be moved
 (another drive, a locked file) goes to the recycle bin as before and is not restorable from the history.
 
-A row of the update table can be removed from its context menu too. Rows of sources that have an uninstall of their own (winget, Scoop, Chocolatey and similar) always offer it. A row found through its GitHub repository, or a game launcher itself, offers Uninstall only when it matches exactly one installed program by name (and publisher, where both are known). With two possible matches, or none, the entry is simply not there, so nothing is ever removed by a guess. Drivers, Windows updates and the games of a launcher never get it. The installed programs are read when you first open such a menu and kept until the next scan finishes. The removal asks first, makes the restore point the backup setting asks for, and lands in the history like a removal from the uninstall window.
+A row of the update table can be removed from its context menu too. Rows of sources that have an uninstall of their own (winget, Scoop, Chocolatey and similar) always offer it. A row found through its GitHub repository, or a game launcher itself, offers Uninstall only when it matches exactly one installed program by name (and publisher, where both are known). With two possible matches, or none, the entry is simply not there, so nothing is ever removed by a guess. Drivers, Windows updates and the games of a launcher never get it. The installed programs are read when you first open such a menu and kept until the next check finishes. The removal asks first, makes the restore point the backup setting asks for, and lands in the history like a removal from the uninstall window.
 
 ## Startup window
 
@@ -135,7 +135,7 @@ The right-click menu of a row does the work:
   deleted from its menu, in your own folder and in the all users folder. A deleted shortcut goes to the recycle bin, and
   Undo in the line under the header brings it back. The all users folder needs admin rights.
 
-**Always keep off** is for programs that switch their autostart back on after every update. The entry is switched off at
+**Always keep off** is for programs that switch their startup entry back on after every update. The entry is switched off at
 once and again at every sign-in, a minute after it. A kept-off row carries a Kept off badge; Stop keeping off in its menu
 and the list under Settings, Automation, Kept off at startup release it. Only an app entry can be kept off, matched by its
 full path, never by a bare program name.
@@ -160,7 +160,7 @@ The cleanup window groups its targets into seven sections. None of them touches 
 own maintenance tools, plus the opt-in registry, driver and old Python version removal, are in scope,
 and nothing runs until you press the button and confirm.
 
-| Section | What it touches | Needs administrator rights |
+| Section | What it touches | Needs admin rights |
 | --- | --- | --- |
 | Temporary files | The current user's own temp folder and crash dump folder always; every other user's temp folder, the Windows temp folder and memory dump files additionally | Partly: only the all-users, Windows-owned and memory-dump entries |
 | Caches | Thumbnail cache, GPU shader caches, package-manager caches, build-tool caches, and other apps' own cache folders | No |
@@ -208,13 +208,13 @@ are not counted.
 
 ## Automation
 
-Settings, Automation lets the app act on a schedule: look for updates, install them, clean up, or run one of your own
-cleanup tasks. Nothing there installs or cleans anything until you turn it on; a scheduled scan only tells you what is
+Settings, Automation lets the app act on a schedule: check for updates, install them, clean up, or run one of your own
+cleanup tasks. Nothing there installs or cleans anything until you turn it on; a scheduled check only tells you what is
 new.
 
 **What runs when.** Each job has its own schedule: every few hours, daily at a time, weekly on a day, or a few minutes after
 you sign in. A run that was missed because the PC was off or a condition held it back stays due and happens as soon as it
-can. The jobs are: Scan for updates, Install updates automatically (with its own filters: a list of programs or
+can. The jobs are: Check for updates, Install updates automatically (with its own filters: a list of programs or
 everything except the ones you exclude, only critical updates, which sources, skip programs that are running), Clean up
 automatically (one plan per cleanup profile) and Own cleanup tasks (a timer for a task you created in the Cleanup window).
 
@@ -263,15 +263,15 @@ UltimateUpdater.exe --cleanup <profile>
 UltimateUpdater.exe --help
 ```
 
-- `--list` prints the available updates (the default), the installed programs, or the cleanup profiles. With `--json` the output is a JSON array instead of text, with the same fields on every row. Updates you ignored or snoozed are left out. Rows that are held back or a major version jump are listed with a mark in brackets, as are rows that need administrator rights, critical updates, and rows you have to open yourself in their launcher or the Store.
-- `--install` installs the named updates. An id is the key `--list` prints, written `source:id`, for example `winget:Git.Git` or `npm:typescript`. Every id is checked against a fresh scan first: one id that names nothing stops the whole call before anything is installed (exit code 2), and so does an id whose source failed to scan, because it cannot be checked (exit code 1). When every source fails to scan, nothing is installed and the exit code is 1. Launcher and Store rows are not installed; they are reported as skipped. A program that is running and would be overwritten is skipped, never closed, and comes back on the next run. A named id that you ignored, snoozed or held back is skipped too, with the reason printed, so a name never gets around your own rules; add `--force` to install such an id anyway (`--force` goes with named ids only, and never closes a running program). A named update that was skipped for any of these reasons gives exit code 4, so a script can tell it from a finished run.
-- `--install all` installs every update that is not ignored, not snoozed, not held back and not a major version jump. `--include-major` adds the major jumps.
-- `--cleanup <profile>` runs a cleanup profile, given by its id (`standard`, `thorough`, or the id of one of your own) or by its name. Areas that need a person to look at them first are skipped and named with the reason. An area that fails, runs into its time limit or needs administrator rights that were not given is printed as `failed` and gives exit code 1.
+- `--list` prints the available updates (the default), the installed programs, or the cleanup profiles. With `--json` the output is a JSON array instead of text, with the same fields on every row. Updates you ignored or postponed are left out. Rows that are held back or a major version jump are listed with a mark in brackets, as are rows that need admin rights, critical updates, and rows you have to open yourself in their launcher or the Store.
+- `--install` installs the named updates. An id is the key `--list` prints, written `source:id`, for example `winget:Git.Git` or `npm:typescript`. Every id is checked against a fresh check first: one id that names nothing stops the whole call before anything is installed (exit code 2), and so does an id whose source failed its check, because it cannot be checked (exit code 1). When every source fails its check, nothing is installed and the exit code is 1. Launcher and Store rows are not installed; they are reported as skipped. A program that is running and would be overwritten is skipped, never closed, and comes back on the next run. A named id that you ignored, postponed or held back is skipped too, with the reason printed, so a name never gets around your own rules; add `--force` to install such an id anyway (`--force` goes with named ids only, and never closes a running program). A named update that was skipped for any of these reasons gives exit code 4, so a script can tell it from a finished run.
+- `--install all` installs every update that is not ignored, not postponed, not held back and not a major version jump. `--include-major` adds the major jumps.
+- `--cleanup <profile>` runs a cleanup profile, given by its id (`standard`, `thorough`, or the id of one of your own) or by its name. Areas that need a person to look at them first are skipped and named with the reason. An area that fails, runs into its time limit or needs admin rights that were not given is printed as `failed` and gives exit code 1.
 - `--list --json` is meant for scripts. In PowerShell: `.\UltimateUpdater.exe --list --json | ConvertFrom-Json`. In cmd, run it with `start /wait "" UltimateUpdater.exe --list` so the prompt waits for the output and the exit code.
 
-Exit codes: 0 done, 1 at least one item failed (or every source failed to scan), 2 wrong arguments, an unknown id or an unknown profile, 3 Ultimate Updater is already running, 4 nothing failed but a named update was left out (ignored, snoozed, held back, or its program is running). A failure (1) wins over a skip (4).
+Exit codes: 0 done, 1 at least one item failed (or every source failed its check), 2 wrong arguments, an unknown id or an unknown profile, 3 Ultimate Updater is already running, 4 nothing failed but a named update was left out (ignored, postponed, held back, or its program is running). A failure (1) wins over a skip (4).
 
-The window or tray copy must be closed first: the command line refuses with exit code 3 while one is running, and two command line runs at once refuse the same way. This holds across Windows sessions of the same account, so a run from the Task Scheduler or over SSH still sees the window on your desktop. The command line also refuses with exit code 3 when the lock name is held by something that is not a copy of this user (another account's object, or one it cannot open), because it cannot tell whether a copy is running. Updates that need administrator rights show one Windows prompt for the whole run, exactly like the window. A scan that finds no internet connection says so on standard error and skips the sources that need it. The command line never restarts the PC (it only says "A restart is needed to finish.") and cannot uninstall programs.
+The window or tray copy must be closed first: the command line refuses with exit code 3 while one is running, and two command line runs at once refuse the same way. This holds across Windows sessions of the same account, so a run from the Task Scheduler or over SSH still sees the window on your desktop. The command line also refuses with exit code 3 when the lock name is held by something that is not a copy of this user (another account's object, or one it cannot open), because it cannot tell whether a copy is running. Updates that need admin rights show one Windows prompt for the whole run, exactly like the window. A check that finds no internet connection says so on standard error and skips the sources that need it. The command line never restarts the PC (it only says "A restart is needed to finish.") and cannot uninstall programs.
 
 ## Where the data lives
 

@@ -75,7 +75,7 @@
     <value>Sprawdź aktualizacje</value>
   </data>
   <data name="ScanningButton" xml:space="preserve">
-    <value>Skanowanie…</value>
+    <value>Sprawdzanie…</value>
   </data>
   <data name="ColumnName" xml:space="preserve">
     <value>Nazwa</value>
@@ -150,7 +150,7 @@
     <value>Zignorowano</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Ukryte i odłożone</value>
+    <value>Zignorowane i odłożone</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>wszystkie wersje</value>
@@ -177,7 +177,7 @@
     <value>Pokaż ponownie teraz</value>
   </data>
   <data name="SnoozedBadge" xml:space="preserve">
-    <value>Odroczono do {0}</value>
+    <value>Odłożono do {0}</value>
   </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Wciąż się nie udaje ({0})</value>
@@ -288,10 +288,10 @@
     <value>Ustawienia</value>
   </data>
   <data name="SettingsScanGroup" xml:space="preserve">
-    <value>Skanowanie</value>
+    <value>Sprawdzanie aktualizacji</value>
   </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
-    <value>Skanuj przy uruchomieniu</value>
+    <value>Sprawdzaj przy uruchomieniu</value>
   </data>
   <data name="SettingsInstallGroup" xml:space="preserve">
     <value>Instalacja</value>
@@ -309,7 +309,7 @@
     <value>Druga próba</value>
   </data>
   <data name="AlreadyRunning" xml:space="preserve">
-    <value>Ultimate Updater jest już uruchomiony. Poszukaj go w obszarze powiadomień.</value>
+    <value>Ultimate Updater jest już uruchomiony. Poszukaj go w zasobniku.</value>
   </data>
   <data name="SettingsNotifyGroup" xml:space="preserve">
     <value>Powiadomienia</value>
@@ -430,7 +430,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Zainstalować starszą wersję?</value>
   </data>
   <data name="DowngradeConfirmBody" xml:space="preserve">
-    <value>{0} zostanie cofnięte z {1} do {2}. Nowsza wersja zostanie ponownie zaproponowana przy następnym skanowaniu.</value>
+    <value>{0} zostanie cofnięte z {1} do {2}. Nowsza wersja zostanie ponownie zaproponowana przy następnym sprawdzaniu.</value>
   </data>
   <data name="DowngradeBlockedByActivity" xml:space="preserve">
     <value>Nie można teraz cofnąć: trwa instalacja. Spróbuj ponownie, gdy się zakończy.</value>
@@ -439,10 +439,10 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Ostatni punkt przywracania: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Jeszcze nie ma punktu przywracania od tego programu</value>
+    <value>Jeszcze nie ma punktu przywracania od tej aplikacji</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Skanuj raz przy każdym uruchomieniu aplikacji.</value>
+    <value>Sprawdzaj raz przy każdym uruchomieniu aplikacji.</value>
   </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Automatycznie zaznaczaj aktualizacje istotne dla bezpieczeństwa.</value>
@@ -598,7 +598,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Skonfiguruj usługę w tle</value>
   </data>
   <data name="ServiceConsentBody" xml:space="preserve">
-    <value>Zaplanowane aktualizacje i czyszczenia działają przez małą usługę systemu Windows, także gdy Ultimate Updater jest zamknięty. System Windows raz poprosi o prawa administratora, aby ją skonfigurować. Dotyczy wszystkich kont na tym komputerze. Możesz ją wyłączyć w dowolnej chwili w Ustawienia &gt; Automatyzacja.</value>
+    <value>Zaplanowane aktualizacje i czyszczenia działają przez małą usługę systemu Windows, także gdy Ultimate Updater jest zamknięty. System Windows raz poprosi o uprawnienia administratora, aby ją skonfigurować. Dotyczy wszystkich kont na tym komputerze. Możesz ją wyłączyć w dowolnej chwili w Ustawienia &gt; Automatyzacja.</value>
   </data>
   <data name="ServiceConsentOk" xml:space="preserve">
     <value>Skonfiguruj</value>
@@ -661,7 +661,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Odpytywanie każdego skonfigurowanego źródła.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>Nie znaleziono aktualizacji. Uruchom skanowanie, aby sprawdzić ponownie.</value>
+    <value>Nie znaleziono aktualizacji. Sprawdź aktualizacje ponownie.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>Otwórz samodzielnie: ta aplikacja nie może uruchomić za Ciebie żadnej aktualizacji</value>
@@ -965,7 +965,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>To może potrwać godzinami</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Defragmentacja dużego dysku twardego trwa długo. Możesz zamknąć to okno, proces będzie kontynuowany. Zamknięcie programu go zatrzyma.</value>
+    <value>Defragmentacja dużego dysku twardego trwa długo. Możesz zamknąć to okno, proces będzie kontynuowany. Zamknięcie aplikacji go zatrzyma.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>Optymalizacja dysku wciąż trwa</value>
@@ -1352,7 +1352,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Folder danych</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Serwery, z którymi łączy się ten program</value>
+    <value>Serwery, z którymi łączy się ta aplikacja</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Przenieś</value>
@@ -1370,7 +1370,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>To jest folder systemowy Windows. Wybierz inny folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Ten folder znajduje się wewnątrz folderu samego programu. Wybierz inny folder.</value>
+    <value>Ten folder znajduje się wewnątrz folderu samej aplikacji. Wybierz inny folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>Nie można zapisywać w tym folderze. Wybierz inny folder.</value>
@@ -1881,7 +1881,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>System Windows anulował instalację tej aktualizacji.</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>Zwykle dzieje się tak, gdy Windows Update w tym samym czasie instaluje coś samodzielnie lub komputer się wyłącza. Spróbuj ponownie później; jeśli Windows już zainstalował aktualizację, wiersz zniknie przy następnym skanowaniu.</value>
+    <value>Zwykle dzieje się tak, gdy Windows Update w tym samym czasie instaluje coś samodzielnie lub komputer się wyłącza. Spróbuj ponownie później; jeśli Windows już zainstalował aktualizację, wiersz zniknie przy następnym sprawdzaniu.</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Własna usługa Windows Update nie odpowiedziała tak, jak oczekiwała ta aplikacja.</value>
@@ -1905,7 +1905,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Wiersz utracił informację o wersji do zainstalowania, zanim instalacja mogła się rozpocząć.</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>Przeskanuj ponownie i spróbuj jeszcze raz; lista wersji jest odświeżana przy każdym skanowaniu.</value>
+    <value>Sprawdź ponownie i spróbuj jeszcze raz; lista wersji jest odświeżana przy każdym sprawdzaniu.</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>Własna instalacja pip była uszkodzona; ta aplikacja naprawiła ją automatycznie.</value>
@@ -1947,7 +1947,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Instalator NVIDIA nadal działał, gdy ta aplikacja przestała na niego czekać.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Instalator nadal działa w tle i nie pokazuje okna. Uruchom skanowanie ponownie za kilka minut; pokaże ono, czy sterownik został zaktualizowany.</value>
+    <value>Instalator nadal działa w tle i nie pokazuje okna. Sprawdź ponownie za kilka minut; następne sprawdzanie pokaże, czy sterownik został zaktualizowany.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Narzędzie nie zakończyło pracy w czasie dozwolonym przez tę aplikację.</value>
@@ -2001,7 +2001,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Otwórz czyszczenie</value>
   </data>
   <data name="SettingsMeteredTitle" xml:space="preserve">
-    <value>Nie skanuj automatycznie przy połączeniu taryfowym</value>
+    <value>Nie sprawdzaj automatycznie przy połączeniu taryfowym</value>
   </data>
   <data name="InstallMeteredWarn" xml:space="preserve">
     <value>Sieć mierzona: pobrane zostanie około {0}.</value>
@@ -2175,7 +2175,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Błąd</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Tryb przenośny: ustawienia i dane są przechowywane obok programu.</value>
+    <value>Tryb przenośny: ustawienia i dane są przechowywane obok aplikacji.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Sortuj według: {0}</value>
@@ -2190,7 +2190,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Dysk {0}</value>
   </data>
   <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Automatyczne skanowanie</value>
+    <value>Automatyczne sprawdzanie</value>
   </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Przywrócono</value>
@@ -2238,7 +2238,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Jeszcze nie sprawdzono</value>
   </data>
   <data name="EmptyStateNotChecked" xml:space="preserve">
-    <value>Wyszukaj aktualizacje, aby zobaczyć, co nowego.</value>
+    <value>Sprawdź aktualizacje, aby zobaczyć, co nowego.</value>
   </data>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>Pokazać ponownie wszystkie ignorowane aktualizacje ({0})?</value>
@@ -2406,7 +2406,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Wykluczone prawym przyciskiem w Czyszczeniu</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Przenośny: dane obok programu</value>
+    <value>Przenośny: dane obok aplikacji</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Niezależny projekt. Znaki towarowe należą do ich właścicieli.</value>
@@ -2553,10 +2553,10 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Pokaż pozycje do otwarcia ręcznie</value>
   </data>
   <data name="SettingsAutoUpdateCheck" xml:space="preserve">
-    <value>Automatycznie szukaj nowych wersji</value>
+    <value>Automatycznie sprawdzaj nowe wersje</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Pyta GitHub przy starcie i przy każdym skanowaniu okresowym.</value>
+    <value>Pyta GitHub przy starcie i przy każdym sprawdzaniu okresowym.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Tego programu nie można usunąć automatycznie. Usuń go w Ustawieniach systemu Windows, w sekcji Aplikacje.</value>
@@ -2865,7 +2865,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Skrót</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Kopia zapasowa przed odinstalowaniem</value>
+    <value>Punkt przywracania przed odinstalowaniem</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automatycznie tylko dla programów wymagających uprawnień administratora.</value>
@@ -2988,7 +2988,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Usługa Windows Update utraciła ślad tej aktualizacji.</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
-    <value>Wyszukaj ponownie, a potem zainstaluj ją.</value>
+    <value>Sprawdź ponownie, a potem zainstaluj ją.</value>
   </data>
   <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
     <value>Są tu tylko gry, a są ukryte.</value>
@@ -3276,7 +3276,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Sugerowane ({0})</value>
   </data>
   <data name="UninstallerSuggestCleanups" xml:space="preserve">
-    <value>Sugerowane porządki</value>
+    <value>Sugerowane czyszczenia</value>
   </data>
   <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
     <value>Program dwa razy ({0})</value>
@@ -3549,7 +3549,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Zawsze zaznaczaj</value>
   </data>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
-    <value>Zaznacza ten pakiet po każdym wyszukiwaniu. Zostanie zainstalowany dopiero po kliknięciu Aktualizuj zaznaczone.</value>
+    <value>Zaznacza ten pakiet po każdym sprawdzaniu. Zostanie zainstalowany dopiero po kliknięciu Aktualizuj zaznaczone.</value>
   </data>
   <data name="WhatRunsTitle" xml:space="preserve">
     <value>Uruchamiane</value>
@@ -3891,7 +3891,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Włącz to źródło</value>
   </data>
   <data name="PillDisableTooltip" xml:space="preserve">
-    <value>Źródło pozostanie wyłączone w kolejnych wyszukiwaniach, dopóki go ponownie nie włączysz.</value>
+    <value>Źródło pozostanie wyłączone w kolejnych sprawdzaniach, dopóki go ponownie nie włączysz.</value>
   </data>
   <data name="PillCopyError" xml:space="preserve">
     <value>Kopiuj przyczynę</value>
@@ -4644,7 +4644,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Na baterii uruchomienia czekają na ładowarkę.</value>
   </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
-    <value>Na baterii zaplanowane wyszukiwania, aktualizacje i czyszczenia czekają, aż ładowarka zostanie podłączona.</value>
+    <value>Na baterii zaplanowane sprawdzania, aktualizacje i czyszczenia czekają, aż ładowarka zostanie podłączona.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Czekaj podczas gier i prezentacji</value>
@@ -4662,7 +4662,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Daje systemowi czas na uruchomienie.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
-    <value>Wyszukiwania i uruchomienia przy logowaniu startują o tyle później, aby system mógł się najpierw uspokoić.</value>
+    <value>Sprawdzania i uruchomienia przy logowaniu startują o tyle później, aby system mógł się najpierw uspokoić.</value>
   </data>
   <data name="AutomationDelayNone" xml:space="preserve">
     <value>Nie czekaj</value>
@@ -4671,7 +4671,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>{0} min</value>
   </data>
   <data name="AutomationScanTitle" xml:space="preserve">
-    <value>Szukaj aktualizacji</value>
+    <value>Sprawdź aktualizacje</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
     <value>Sprawdza wszystkie źródła. Niczego nie instaluje.</value>
@@ -4695,7 +4695,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Instaluje aktualizacje pasujące do filtrów.</value>
   </data>
   <data name="AutoUpdateTip" xml:space="preserve">
-    <value>Wyszukuje według tego harmonogramu i instaluje aktualizacje pasujące do filtrów poniżej. Zignorowane i odłożone aktualizacje są pomijane.</value>
+    <value>Sprawdza według tego harmonogramu i instaluje aktualizacje pasujące do filtrów poniżej. Zignorowane i odłożone aktualizacje są pomijane.</value>
   </data>
   <data name="AutoUpdateWhichTitle" xml:space="preserve">
     <value>Które aktualizacje</value>
@@ -4734,7 +4734,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Usuń</value>
   </data>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
-    <value>Aktualizacje wymagające praw administratora instaluje usługa w tle. Bez niej są pomijane, a komunikat pozwala nadać prawa administratora jednym kliknięciem.</value>
+    <value>Aktualizacje wymagające praw administratora instaluje usługa w tle. Bez niej są pomijane, a komunikat pozwala nadać uprawnienia administratora jednym kliknięciem.</value>
   </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Czyść automatycznie</value>
@@ -4803,7 +4803,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Sprawdzać dalej w tle?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
-    <value>Ultimate Updater może dalej wykonywać zaplanowane wyszukiwania po zamknięciu, abyś nadal dowiadywał się o nowych aktualizacjach.</value>
+    <value>Ultimate Updater może dalej wykonywać zaplanowane sprawdzania po zamknięciu, abyś nadal dowiadywał się o nowych aktualizacjach.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
     <value>Sprawdzaj w tle</value>
@@ -5232,7 +5232,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Gotowe: zaktualizowano {0}, niepowodzeń {1}</value>
   </data>
   <data name="AnnounceScanFinished" xml:space="preserve">
-    <value>Wyszukiwanie zakończone: {0} aktualizacji</value>
+    <value>Sprawdzanie zakończone: {0} aktualizacji</value>
   </data>
   <data name="AnnounceUninstallFinished" xml:space="preserve">
     <value>Odinstalowanie zakończone: usunięto {0}, niepowodzeń {1}</value>

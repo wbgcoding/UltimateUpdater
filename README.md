@@ -37,7 +37,7 @@ it in one go. A separate cleanup window frees disk space and runs Windows' own m
   of a row to read its release notes.
 - Uses each source's own install mechanism, so winget's manifest hashes, Windows Update's signatures and
   each package manager's checks still apply.
-- Scheduled scans only notify: nothing is installed until you click. The one exception is Scoop, which
+- Scheduled checks only notify: nothing is installed until you click. The one exception is Scoop, which
   refreshes its buckets before listing; that refresh can also update Scoop itself.
 - Never invents a version number. Game launchers and the Store get an "Open" button that takes you to
   their own update page.
@@ -87,7 +87,7 @@ open their own window instead of running silently say so; drivers and Windows up
 for them.
 
 Tick what should go and press Uninstall. The confirmation lists every program with its size and risk level and
-says whether a restore point comes first; by default it is created when a removal needs administrator
+says whether a restore point comes first; by default it is created when a removal needs admin
 rights or is rated risky. After a program's own uninstaller has run, the app looks for leftover files and registry keys; you
 choose which of them go, and they move to a quarantine first, so Restore leftovers in the history brings them back for
 14 days.
@@ -141,7 +141,7 @@ checks against the public key built into it.
 
 ## Security model
 
-An updater starts other people's installers with administrator rights. How the app keeps that safe:
+An updater starts other people's installers with admin rights. How the app keeps that safe:
 
 - The main app never runs elevated. Admin work goes to one elevated helper over a named pipe that
   authenticates both ends; no job file is written to disk that could be swapped in between.
@@ -161,7 +161,7 @@ No account, no ads. Nothing about you or your PC is sent to the author. The app 
 - the download hosts those sources name, with a header-only request to show the download size,
 - NVIDIA's driver lookup, which receives your GPU model and Windows version, when an NVIDIA GPU is present,
 - GitHub, for the app's own update check (automatic only when turned on in Settings, off by default), to
-  repair winget when you ask for it, and on every scan to look up the newest release of installed programs
+  repair winget when you ask for it, and on every check to look up the newest release of installed programs
   that publish their releases there: it receives their repository names (owner and project), taken from
   the program's own uninstall entry, plus the names of a few tools such as the gh extensions, deno, bun and
   uv, and GitLab, when you open the changelog of an update whose notes are published there (it receives
@@ -264,14 +264,14 @@ exe) and already redacts paths and credentials.
 
 ## Disclaimer
 
-This software only lists updates and starts them through each source's own
+This app only lists updates and starts them through each source's own
 mechanism (for example winget, Windows Update, package managers, game
 launchers and vendor tools). It does not create, host, check or modify the
 packages, installers, drivers or other content those sources deliver. The
 authors and copyright holders are not responsible for that content or for any
 damage, data loss, downtime or other harm caused by updates, installs,
-removals or cleanup actions carried out with this software. You decide what to
-install or remove and use the software at your own risk.
+removals or cleanup actions carried out with this app. You decide what to
+install or remove and use the app at your own risk.
 
 See [`LICENSE`](LICENSE) for the licence itself.
 

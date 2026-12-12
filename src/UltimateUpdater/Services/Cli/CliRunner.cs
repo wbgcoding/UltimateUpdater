@@ -36,9 +36,9 @@ internal sealed partial class CliRunner(ICliOutput output, LoggingService loggin
         "  UltimateUpdater.exe --cleanup <profile>",
         "  UltimateUpdater.exe --help",
         "",
-        "--force installs a named update that is ignored, snoozed or held back.",
+        "--force installs a named update that is ignored, postponed or held back.",
         "Exit codes: 0 done, 1 some items failed, 2 wrong arguments, 3 Ultimate Updater is already running,",
-        "4 a named update was left out (ignored, snoozed, held back or its program is running).",
+        "4 a named update was left out (ignored, postponed, held back or its program is running).",
         "In cmd run it with: start /wait \"\" UltimateUpdater.exe --list",
         "In PowerShell pipe it: .\\UltimateUpdater.exe --list --json | ConvertFrom-Json",
     ];

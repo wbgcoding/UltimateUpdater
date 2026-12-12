@@ -75,7 +75,7 @@
     <value>Caută actualizări</value>
   </data>
   <data name="ScanningButton" xml:space="preserve">
-    <value>Se scanează…</value>
+    <value>Se caută…</value>
   </data>
   <data name="ColumnName" xml:space="preserve">
     <value>Nume</value>
@@ -150,7 +150,7 @@
     <value>Ignorat</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Ascunse și amânate</value>
+    <value>Ignorate și amânate</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>toate versiunile</value>
@@ -288,10 +288,10 @@
     <value>Setări</value>
   </data>
   <data name="SettingsScanGroup" xml:space="preserve">
-    <value>Scanare</value>
+    <value>Căutare</value>
   </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
-    <value>Scanare la pornire</value>
+    <value>Căutare la pornire</value>
   </data>
   <data name="SettingsInstallGroup" xml:space="preserve">
     <value>Instalare</value>
@@ -430,7 +430,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Instalați versiunea mai veche?</value>
   </data>
   <data name="DowngradeConfirmBody" xml:space="preserve">
-    <value>{0} va fi readus de la {1} la {2}. Versiunea mai nouă va fi oferită din nou la următoarea scanare.</value>
+    <value>{0} va fi readus de la {1} la {2}. Versiunea mai nouă va fi oferită din nou la următoarea căutare.</value>
   </data>
   <data name="DowngradeBlockedByActivity" xml:space="preserve">
     <value>Nu se poate reveni acum: o instalare este în curs. Încercați din nou după ce s-a terminat.</value>
@@ -439,10 +439,10 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Ultimul punct de restaurare: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Niciun punct de restaurare de la acest program încă</value>
+    <value>Niciun punct de restaurare de la această aplicație încă</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Scanează o dată la fiecare pornire a aplicației.</value>
+    <value>Caută o dată la fiecare pornire a aplicației.</value>
   </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Bifează automat actualizările relevante pentru securitate.</value>
@@ -454,7 +454,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Mai multe instalări simultane sunt mai rapide. Unele programe de instalare refuză să ruleze alături de altul; acelea sunt reîncercate separat.</value>
   </data>
   <data name="SettingsParallelScans" xml:space="preserve">
-    <value>Surse verificate simultan</value>
+    <value>Surse cu căutare simultană</value>
   </data>
   <data name="SettingsParallelAuto" xml:space="preserve">
     <value>Setează automat pentru acest computer</value>
@@ -541,10 +541,10 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Actualizări ale aplicației</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Verifică dacă există o versiune nouă de Ultimate Updater</value>
+    <value>Caută o versiune nouă de Ultimate Updater</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
-    <value>Verifică acum</value>
+    <value>Caută acum</value>
   </data>
   <data name="SettingsUpToDate" xml:space="preserve">
     <value>Aveți cea mai recentă versiune.</value>
@@ -553,13 +553,13 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Versiunea {0}</value>
   </data>
   <data name="SettingsCheckingUpdates" xml:space="preserve">
-    <value>Se verifică…</value>
+    <value>Se caută…</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Surse</value>
   </data>
   <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Sursele dezactivate nu sunt scanate.</value>
+    <value>În sursele dezactivate nu se caută.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Toate sursele</value>
@@ -649,7 +649,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Actualizarea nu a putut fi verificată și a fost eliminată.</value>
   </data>
   <data name="HeadlineScanning" xml:space="preserve">
-    <value>Se verifică actualizările…</value>
+    <value>Se caută actualizări…</value>
   </data>
   <data name="HeadlineUpToDate" xml:space="preserve">
     <value>Totul este la zi</value>
@@ -661,7 +661,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Se interoghează fiecare sursă configurată.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>Nu s-au găsit actualizări. Rulați o scanare pentru a verifica din nou.</value>
+    <value>Nu s-au găsit actualizări. Căutați din nou.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>De deschis manual: această aplicație nu poate rula aceste actualizări</value>
@@ -700,13 +700,13 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Eșuat</value>
   </data>
   <data name="SubheadlineScanningProgress" xml:space="preserve">
-    <value>{0} din {1} surse verificate</value>
+    <value>Căutare făcută în {0} din {1} surse</value>
   </data>
   <data name="SubheadlineScanningProgressOne" xml:space="preserve">
-    <value>{0} din {1} sursă verificată</value>
+    <value>Căutare făcută în {0} din {1} sursă</value>
   </data>
   <data name="SubheadlineScanningSources" xml:space="preserve">
-    <value>Se verifică: {0}</value>
+    <value>Se caută în: {0}</value>
   </data>
   <data name="SourceDescWinget" xml:space="preserve">
     <value>Managerul oficial de pachete Windows al Microsoft. Listează și actualizează silențios aplicațiile instalate prin el.</value>
@@ -800,10 +800,10 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>critice: {0}</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
-    <value>Această sursă nu a putut fi verificată. Deschideți detaliile pentru motiv.</value>
+    <value>Căutarea în această sursă a eșuat. Deschideți detaliile pentru motiv.</value>
   </data>
   <data name="ScanSourceStillBusy" xml:space="preserve">
-    <value>Încă ocupată cu verificarea anterioară.</value>
+    <value>Încă ocupată cu căutarea anterioară.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>Se așteaptă…</value>
@@ -818,7 +818,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Anulat</value>
   </data>
   <data name="CancelSourceScanTooltip" xml:space="preserve">
-    <value>Oprește verificarea acestei surse</value>
+    <value>Oprește căutarea în această sursă</value>
   </data>
   <data name="EmptyStateFiltered" xml:space="preserve">
     <value>Nimic nu corespunde căutării sau filtrului curent.</value>
@@ -965,7 +965,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Aceasta poate dura ore</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Defragmentarea unui hard disk mare durează mult. Puteți închide această fereastră, procesul continuă. Ieșirea din program îl oprește.</value>
+    <value>Defragmentarea unui hard disk mare durează mult. Puteți închide această fereastră, procesul continuă. Ieșirea din aplicație îl oprește.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>O optimizare a unității încă rulează</value>
@@ -1352,7 +1352,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Folder de date</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Servere contactate de acest program</value>
+    <value>Servere contactate de această aplicație</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Mută</value>
@@ -1370,7 +1370,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Acesta este un folder de sistem Windows. Alegeți alt folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Acest folder este în interiorul propriului folder al programului. Alegeți alt folder.</value>
+    <value>Acest folder este în interiorul propriului folder al aplicației. Alegeți alt folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>Nu se poate scrie în acest folder. Alegeți alt folder.</value>
@@ -1881,7 +1881,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Windows a anulat instalarea acestei actualizări.</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>De obicei se întâmplă când Windows Update instalează singur în același timp sau PC-ul se închide. Încearcă din nou mai târziu; dacă Windows a instalat deja actualizarea, rândul dispare la următoarea scanare.</value>
+    <value>De obicei se întâmplă când Windows Update instalează singur în același timp sau PC-ul se închide. Încearcă din nou mai târziu; dacă Windows a instalat deja actualizarea, rândul dispare la următoarea căutare.</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Propriul serviciu al Windows Update nu a răspuns așa cum se aștepta această aplicație.</value>
@@ -1905,7 +1905,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Rândul a pierdut evidența versiunii de instalat înainte ca instalarea să poată începe.</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>Rescanați și încercați din nou; lista de versiuni este reîmprospătată la fiecare scanare.</value>
+    <value>Căutați din nou și încercați iar; lista de versiuni este reîmprospătată la fiecare căutare.</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>Propria instalare a pip era defectă; această aplicație a reparat-o automat.</value>
@@ -2001,7 +2001,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Deschide curățarea</value>
   </data>
   <data name="SettingsMeteredTitle" xml:space="preserve">
-    <value>Nu scana automat pe o conexiune contorizată</value>
+    <value>Nu căuta automat pe o conexiune contorizată</value>
   </data>
   <data name="InstallMeteredWarn" xml:space="preserve">
     <value>Conexiune cu date limitate: se vor descărca aproximativ {0}.</value>
@@ -2058,7 +2058,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Editor</value>
   </data>
   <data name="ScanCachedAge" xml:space="preserve">
-    <value>Rezultat din {0}, se verifică din nou</value>
+    <value>Rezultat din {0}, se caută din nou</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Niciun răspuns de {0} secunde</value>
@@ -2067,7 +2067,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Windows este ocupat cu întreținerea, încercați din nou mai târziu</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
-    <value>Nicio conexiune la internet. Doar sursele locale au fost verificate.</value>
+    <value>Nicio conexiune la internet. Căutarea a vizat doar sursele locale.</value>
   </data>
   <data name="ScanNoConnectionBanner" xml:space="preserve">
     <value>Nicio conexiune la internet: fiecare sursă online a eșuat. Verificați firewall-ul sau rețeaua.</value>
@@ -2175,7 +2175,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Eroare</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Mod portabil: setările și datele se află lângă program.</value>
+    <value>Mod portabil: setările și datele se află lângă aplicație.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Sortează după {0}</value>
@@ -2190,7 +2190,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Unitate {0}</value>
   </data>
   <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Scanări automate</value>
+    <value>Căutări automate</value>
   </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Revenit</value>
@@ -2211,7 +2211,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Aplicația se repornește pentru a termina propria actualizare. Pornește din nou aceste actualizări după repornire.</value>
   </data>
   <data name="SettingsCheckFailed" xml:space="preserve">
-    <value>Nu s-a putut verifica dacă există actualizări. Verifică conexiunea.</value>
+    <value>Căutarea de actualizări a eșuat. Verifică conexiunea.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
     <value>Nu se poate reîncerca acum: o instalare este în curs. Așteaptă să se termine.</value>
@@ -2235,7 +2235,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Folderele programelor eliminate merg 14 zile în carantină și pot fi restaurate în acest timp.</value>
   </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
-    <value>Neverificat încă</value>
+    <value>Încă nu s-a căutat</value>
   </data>
   <data name="EmptyStateNotChecked" xml:space="preserve">
     <value>Căutați actualizări pentru a vedea ce este nou.</value>
@@ -2253,7 +2253,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Va reapărea în lista de actualizări la următoarea căutare.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
-    <value>Nicio sursă nu a putut fi verificată</value>
+    <value>Căutarea nu a reușit în nicio sursă</value>
   </data>
   <data name="InstallErrorAndroidLockedWhat" xml:space="preserve">
     <value>Fișiere ale acestui pachet sunt în uz, de obicei de către un emulator care rulează sau de Android Studio.</value>
@@ -2406,7 +2406,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Excluse prin clic dreapta în Curățare</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Portabil: date lângă program</value>
+    <value>Portabil: date lângă aplicație</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Proiect independent. Mărcile aparțin proprietarilor lor.</value>
@@ -2556,7 +2556,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Caută automat versiuni noi</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Întreabă GitHub la pornire și la fiecare scanare periodică.</value>
+    <value>Întreabă GitHub la pornire și la fiecare căutare periodică.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Acest program nu poate fi eliminat automat. Elimină-l din Setările Windows, la Aplicații.</value>
@@ -2592,7 +2592,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Neînceput.</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>Această aplicație: se închide și pornește propriul dezinstalator.</value>
+    <value>Această aplicație: se închide și pornește propriul program de dezinstalare.</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>Driver: eliminarea lui poate dezactiva un dispozitiv.</value>
@@ -2652,7 +2652,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Aplicație din Store: datele ei de pe acest PC sunt șterse odată cu ea.</value>
   </data>
   <data name="UninstallRiskInteractive" xml:space="preserve">
-    <value>Afișează propriul dezinstalator, care poate pune întrebări.</value>
+    <value>Afișează propriul program de dezinstalare, care poate pune întrebări.</value>
   </data>
   <data name="UninstallRiskUnknown" xml:space="preserve">
     <value>Editor necunoscut, instalat pentru toți utilizatorii.</value>
@@ -2865,7 +2865,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Comandă rapidă</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Copie de siguranță înainte de dezinstalare</value>
+    <value>Punct de restaurare înainte de dezinstalare</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automat doar pentru programele care necesită drepturi de administrator.</value>
@@ -2964,7 +2964,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Actualizările Windows instalate nu vor mai putea fi dezinstalate după aceea.</value>
   </data>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
-    <value>Câte surse sunt verificate simultan. Mai multe merg mai repede, dar folosesc mai mult procesorul și rețeaua.</value>
+    <value>În câte surse se caută simultan. Mai multe merg mai repede, dar folosesc mai mult procesorul și rețeaua.</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Nu există o cale automată de a elimina această intrare</value>
@@ -3093,7 +3093,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Resturile găsite rămân unde sunt.</value>
   </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
-    <value>Ultimate Updater se va închide acum și va porni dezinstalatorul propriu.</value>
+    <value>Ultimate Updater se va închide acum și va porni programul de dezinstalare propriu.</value>
   </data>
   <data name="UninstallSelfBusyWork" xml:space="preserve">
     <value>Încă rulează actualizări sau eliminări. Așteaptă să se termine, apoi încearcă din nou.</value>
@@ -3105,7 +3105,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Încă rulează o optimizare de unitate. Așteaptă să se termine, apoi încearcă din nou.</value>
   </data>
   <data name="UninstallSelfFailed" xml:space="preserve">
-    <value>Dezinstalatorul Ultimate Updater nu a putut fi pornit.</value>
+    <value>Programul de dezinstalare al Ultimate Updater nu a putut fi pornit.</value>
   </data>
   <data name="CleanupProfileStandard" xml:space="preserve">
     <value>Standard</value>
@@ -3777,7 +3777,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Totul este la zi</value>
   </data>
   <data name="TrayCountNotChecked" xml:space="preserve">
-    <value>Încă nu s-a verificat</value>
+    <value>Încă nu s-a căutat</value>
   </data>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>Se instalează {0} din {1}</value>
@@ -3909,16 +3909,16 @@ Continuați cu drepturi de administrator?</value>
     <value>Sursă: {0}</value>
   </data>
   <data name="LastCheckedToday" xml:space="preserve">
-    <value>Verificat azi la {0}</value>
+    <value>Ultima căutare: azi la {0}</value>
   </data>
   <data name="LastCheckedYesterday" xml:space="preserve">
-    <value>Verificat ieri la {0}</value>
+    <value>Ultima căutare: ieri la {0}</value>
   </data>
   <data name="LastCheckedDate" xml:space="preserve">
-    <value>Verificat la {0}</value>
+    <value>Ultima căutare: la {0}</value>
   </data>
   <data name="PillCheckedAt" xml:space="preserve">
-    <value>Verificat la {0}</value>
+    <value>Căutare la {0}</value>
   </data>
   <data name="PillDuration" xml:space="preserve">
     <value>A durat {0}</value>
@@ -3930,13 +3930,13 @@ Continuați cu drepturi de administrator?</value>
     <value>{0} min {1} s</value>
   </data>
   <data name="PillRescan" xml:space="preserve">
-    <value>Verifică din nou</value>
+    <value>Caută din nou</value>
   </data>
   <data name="PillsSummary" xml:space="preserve">
-    <value>{0} surse verificate</value>
+    <value>Căutare în {0} surse</value>
   </data>
   <data name="PillsSummaryProblems" xml:space="preserve">
-    <value>{0} surse verificate, {1} cu o problemă</value>
+    <value>Căutare în {0} surse, {1} cu o problemă</value>
   </data>
   <data name="PillsExpandTooltip" xml:space="preserve">
     <value>Afișează toate sursele</value>
@@ -4674,10 +4674,10 @@ Continuați cu drepturi de administrator?</value>
     <value>Caută actualizări</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
-    <value>Verifică toate sursele. Nu instalează nimic.</value>
+    <value>Caută în toate sursele. Nu instalează nimic.</value>
   </data>
   <data name="AutomationScanTip" xml:space="preserve">
-    <value>Verifică toate sursele și îți spune ce este nou. Nu instalează nimic.</value>
+    <value>Caută în toate sursele și îți spune ce este nou. Nu instalează nimic.</value>
   </data>
   <data name="AutomationScanNotRunningHint" xml:space="preserve">
     <value>Aplicația nu rulează în fundal, deci asta se întâmplă doar cât timp este deschisă.</value>
@@ -4791,7 +4791,7 @@ Continuați cu drepturi de administrator?</value>
     <value>La aceste programe pornirea automată rămâne oprită, chiar dacă o actualizare o pornește la loc.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
-    <value>Niciun program. Alege-le în fereastra de pornire cu Păstrează mereu oprit.</value>
+    <value>Niciun program. Alege-le în fereastra Pornire automată cu Păstrează mereu oprit.</value>
   </data>
   <data name="StartupGuardRelease" xml:space="preserve">
     <value>Eliberează</value>
@@ -4800,13 +4800,13 @@ Continuați cu drepturi de administrator?</value>
     <value>Oprit din nou de {0} ori</value>
   </data>
   <data name="BackgroundAskTitle" xml:space="preserve">
-    <value>Continui verificarea în fundal?</value>
+    <value>Continui căutarea în fundal?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
     <value>Ultimate Updater poate continua căutările programate și după ce îl închizi, ca să afli în continuare despre actualizările noi.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
-    <value>Verifică în fundal</value>
+    <value>Caută în fundal</value>
   </data>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Doar cât timp aplicația e deschisă</value>

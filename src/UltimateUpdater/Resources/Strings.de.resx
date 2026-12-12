@@ -150,7 +150,7 @@
     <value>Ignoriert</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Ausgeblendet und zurückgestellt</value>
+    <value>Ignoriert und zurückgestellt</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>alle Versionen</value>
@@ -189,7 +189,7 @@
     <value>Version unverändert</value>
   </data>
   <data name="InstallVersionUnchangedDetail" xml:space="preserve">
-    <value>Der Installer meldet Erfolg, aber Windows zeigt noch die alte Version. Oft wird das Update erst fertig, wenn das Programm geschlossen ist; schließ es und versuch es erneut.</value>
+    <value>Das Installationsprogramm meldet Erfolg, aber Windows zeigt noch die alte Version. Oft wird das Update erst fertig, wenn das Programm geschlossen ist; schließ es und versuch es erneut.</value>
   </data>
   <data name="InstallVersionUnchangedRepeat" xml:space="preserve">
     <value>Schon {0}-mal so: der Hersteller nutzt vermutlich eine andere Versionsnummer als winget.</value>
@@ -439,7 +439,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Letzter Wiederherstellungspunkt: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Noch kein Wiederherstellungspunkt von diesem Programm</value>
+    <value>Noch kein Wiederherstellungspunkt von dieser App</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Bei jedem Start der App einmal suchen.</value>
@@ -454,7 +454,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Mehr auf einmal geht schneller. Manche Installationsprogramme laufen nicht neben einem anderen, die werden danach einzeln wiederholt.</value>
   </data>
   <data name="SettingsParallelScans" xml:space="preserve">
-    <value>Gleichzeitig geprüfte Quellen</value>
+    <value>Gleichzeitig durchsuchte Quellen</value>
   </data>
   <data name="SettingsParallelAuto" xml:space="preserve">
     <value>Für diesen Rechner automatisch gesetzt</value>
@@ -544,7 +544,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Nach einer neuen Version von Ultimate Updater suchen</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
-    <value>Jetzt prüfen</value>
+    <value>Jetzt suchen</value>
   </data>
   <data name="SettingsUpToDate" xml:space="preserve">
     <value>Du nutzt die neueste Version.</value>
@@ -661,7 +661,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Alle eingerichteten Quellen werden gefragt.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>Keine Updates gefunden. Suche starten, um erneut zu prüfen.</value>
+    <value>Keine Updates gefunden. Neue Suche starten.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>Selbst öffnen: hierfür kann diese App kein Update ausführen</value>
@@ -700,13 +700,13 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Fehlgeschlagen</value>
   </data>
   <data name="SubheadlineScanningProgress" xml:space="preserve">
-    <value>{0} von {1} Quellen geprüft</value>
+    <value>{0} von {1} Quellen durchsucht</value>
   </data>
   <data name="SubheadlineScanningProgressOne" xml:space="preserve">
-    <value>{0} von {1} Quelle geprüft</value>
+    <value>{0} von {1} Quelle durchsucht</value>
   </data>
   <data name="SubheadlineScanningSources" xml:space="preserve">
-    <value>Wird geprüft: {0}</value>
+    <value>Wird durchsucht: {0}</value>
   </data>
   <data name="SourceDescWinget" xml:space="preserve">
     <value>Microsofts offizieller Windows-Paketmanager. Listet und aktualisiert lautlos die darüber installierten Apps.</value>
@@ -800,10 +800,10 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>{0} kritisch</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
-    <value>Diese Quelle konnte nicht geprüft werden. Die Details zeigen den Grund.</value>
+    <value>Diese Quelle konnte nicht durchsucht werden. Die Details zeigen den Grund.</value>
   </data>
   <data name="ScanSourceStillBusy" xml:space="preserve">
-    <value>Noch mit der vorherigen Prüfung beschäftigt.</value>
+    <value>Noch mit der vorherigen Suche beschäftigt.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>Wartet…</value>
@@ -818,7 +818,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Abgebrochen</value>
   </data>
   <data name="CancelSourceScanTooltip" xml:space="preserve">
-    <value>Prüfung dieser Quelle abbrechen</value>
+    <value>Suche in dieser Quelle abbrechen</value>
   </data>
   <data name="EmptyStateFiltered" xml:space="preserve">
     <value>Nichts passt zur aktuellen Suche oder Filterung.</value>
@@ -965,7 +965,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Das kann Stunden dauern</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Eine große Festplatte zu defragmentieren dauert sehr lange. Du kannst dieses Fenster schließen, es läuft weiter. Beendest du das Programm, bricht es ab.</value>
+    <value>Eine große Festplatte zu defragmentieren dauert sehr lange. Du kannst dieses Fenster schließen, es läuft weiter. Beendest du die App, bricht es ab.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>Eine Laufwerks-Optimierung läuft noch</value>
@@ -1196,7 +1196,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Temporäre Windows-Dateien</value>
   </data>
   <data name="CleanupWindowsTempDesc" xml:space="preserve">
-    <value>Der System-Temp-Ordner, in den Windows und Installer schreiben.</value>
+    <value>Der System-Temp-Ordner, in den Windows und Installationsprogramme schreiben.</value>
   </data>
   <data name="CleanupUpdateCache" xml:space="preserve">
     <value>Windows-Update-Cache</value>
@@ -1352,7 +1352,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Datenordner</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Server, die dieses Programm kontaktiert</value>
+    <value>Server, die diese App kontaktiert</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Verschieben</value>
@@ -1370,7 +1370,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Dies ist ein Windows-Systemordner. Bitte einen anderen Ordner wählen.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Dieser Ordner liegt im Programmordner selbst. Bitte einen anderen Ordner wählen.</value>
+    <value>Dieser Ordner liegt im Ordner der App selbst. Bitte einen anderen Ordner wählen.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>In diesen Ordner kann nicht geschrieben werden. Bitte einen anderen Ordner wählen.</value>
@@ -1382,7 +1382,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Das ist der aktuelle Datenordner oder liegt darin. Bitte einen anderen Ordner wählen.</value>
   </data>
   <data name="SettingsDataFolderRejectedTempOrCache" xml:space="preserve">
-    <value>Dieser Ordner wird bei der Bereinigung geleert und eignet sich nicht für Programmdaten. Bitte einen anderen Ordner wählen.</value>
+    <value>Dieser Ordner wird bei der Bereinigung geleert und eignet sich nicht für App-Daten. Bitte einen anderen Ordner wählen.</value>
   </data>
   <data name="SettingsDataFolderFilesLocked" xml:space="preserve">
     <value>Einige Dateien waren gesperrt und konnten nicht verschoben werden: {0}. Es wurde nichts geändert.</value>
@@ -1437,7 +1437,7 @@ Das kann nicht rückgängig gemacht werden.</value>
     <value>Ersetzt beschädigte Windows-Dateien per sfc /scannow. Repariert statt zu löschen und dauert eine Weile.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
-    <value>Komponentenspeicher aufräumen</value>
+    <value>Komponentenspeicher bereinigen</value>
   </data>
   <data name="CleanupComponentCleanupDesc" xml:space="preserve">
     <value>Entfernt alte Versionen von Windows-Komponenten, die Updates zurückgelassen haben.</value>
@@ -1881,7 +1881,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Windows hat die Installation dieses Updates abgebrochen.</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>Das passiert meist, wenn Windows Update gleichzeitig selbst installiert oder der PC herunterfährt. Später erneut versuchen; hat Windows das Update schon installiert, verschwindet die Zeile beim nächsten Suchlauf.</value>
+    <value>Das passiert meist, wenn Windows Update gleichzeitig selbst installiert oder der PC herunterfährt. Später erneut versuchen; hat Windows das Update schon installiert, verschwindet die Zeile bei der nächsten Suche.</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Der Windows-Update-Dienst hat nicht so reagiert, wie diese App es erwartet hat.</value>
@@ -1926,28 +1926,28 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Den Treiber stattdessen direkt von der NVIDIA-Webseite herunterladen.</value>
   </data>
   <data name="InstallErrorNvidiaSizeLimitWhat" xml:space="preserve">
-    <value>Der Download war größer, als diese App für einen Treiber-Installer zulässt, deshalb wurde er abgebrochen.</value>
+    <value>Der Download war größer, als diese App für einen Treiber-Installationsprogramm zulässt, deshalb wurde er abgebrochen.</value>
   </data>
   <data name="InstallErrorNvidiaSizeLimitNow" xml:space="preserve">
     <value>Den Treiber stattdessen direkt von der NVIDIA-Webseite herunterladen.</value>
   </data>
   <data name="InstallErrorNvidiaElevationDeclinedWhat" xml:space="preserve">
-    <value>Die Windows-Berechtigungsabfrage für den NVIDIA-Installer wurde geschlossen oder abgelehnt.</value>
+    <value>Die Windows-Berechtigungsabfrage für das NVIDIA-Installationsprogramm wurde geschlossen oder abgelehnt.</value>
   </data>
   <data name="InstallErrorNvidiaElevationDeclinedNow" xml:space="preserve">
     <value>Einfach erneut versuchen und die Abfrage diesmal bestätigen.</value>
   </data>
   <data name="InstallErrorNvidiaDidNotStartWhat" xml:space="preserve">
-    <value>Der NVIDIA-Installer ließ sich nicht starten.</value>
+    <value>Das NVIDIA-Installationsprogramm ließ sich nicht starten.</value>
   </data>
   <data name="InstallErrorNvidiaDidNotStartNow" xml:space="preserve">
     <value>Einfach erneut versuchen; falls es weiter passiert, den Treiber direkt von der NVIDIA-Webseite installieren.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningWhat" xml:space="preserve">
-    <value>Der NVIDIA-Installer lief noch, als diese App aufgehört hat, auf ihn zu warten.</value>
+    <value>Das NVIDIA-Installationsprogramm lief noch, als diese App aufgehört hat, darauf zu warten.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Der Installer läuft im Hintergrund weiter und zeigt kein Fenster. Suche in einigen Minuten erneut; der nächste Suchlauf zeigt, ob der Treiber aktualisiert wurde.</value>
+    <value>Das Installationsprogramm läuft im Hintergrund weiter und zeigt kein Fenster. Suche in einigen Minuten erneut; der nächste Suche zeigt, ob der Treiber aktualisiert wurde.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Das Tool ist innerhalb der von dieser App vorgesehenen Zeit nicht fertig geworden.</value>
@@ -2058,7 +2058,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Hersteller</value>
   </data>
   <data name="ScanCachedAge" xml:space="preserve">
-    <value>Ergebnis von {0}, wird neu geprüft</value>
+    <value>Ergebnis von {0}, wird neu gesucht</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Seit {0} Sekunden keine Antwort</value>
@@ -2067,7 +2067,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Windows ist mit Wartungsarbeiten beschäftigt, später erneut versuchen</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
-    <value>Keine Internetverbindung. Es wurden nur lokale Quellen geprüft.</value>
+    <value>Keine Internetverbindung. Es wurden nur lokale Quellen durchsucht.</value>
   </data>
   <data name="ScanNoConnectionBanner" xml:space="preserve">
     <value>Keine Verbindung ins Netz: alle Online-Quellen sind gescheitert. Firewall oder Netzwerk prüfen.</value>
@@ -2175,7 +2175,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Fehler</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Portabler Modus: Einstellungen und Daten liegen neben dem Programm.</value>
+    <value>Portabler Modus: Einstellungen und Daten liegen neben der App.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Nach {0} sortieren</value>
@@ -2253,7 +2253,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Es erscheint bei der nächsten Suche wieder in der Liste.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
-    <value>Keine Quelle konnte geprüft werden</value>
+    <value>Keine Quelle konnte durchsucht werden</value>
   </data>
   <data name="InstallErrorAndroidLockedWhat" xml:space="preserve">
     <value>Dateien dieses Pakets sind in Benutzung, meist durch einen laufenden Emulator oder Android Studio.</value>
@@ -2307,7 +2307,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Git wird gerade benutzt ({0}), nächster Versuch beim nächsten Lauf.</value>
   </data>
   <data name="InstallStalled" xml:space="preserve">
-    <value>Der Installer reagiert nicht mehr und wurde abgebrochen.</value>
+    <value>Das Installationsprogramm reagiert nicht mehr und wurde abgebrochen.</value>
   </data>
   <data name="InstallPackageSourceStale" xml:space="preserve">
     <value>Die Paketquelle ist noch nicht aktuell, versuch es später erneut.</value>
@@ -2406,7 +2406,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Per Rechtsklick im Bereinigen ausgeschlossen</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Portabel: Daten neben dem Programm</value>
+    <value>Portabel: Daten neben der App</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Unabhängiges Projekt. Marken gehören ihren Inhabern.</value>
@@ -2556,7 +2556,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Automatisch nach neuen Versionen suchen</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Fragt GitHub beim Start und bei jedem Intervall-Scan.</value>
+    <value>Fragt GitHub beim Start und je Suche im Intervall.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Dieses Programm lässt sich nicht automatisch entfernen. Entferne es in den Windows-Einstellungen unter Apps.</value>
@@ -2592,7 +2592,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Nicht gestartet.</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>Dieses Programm: es schließt sich und startet seinen Deinstaller.</value>
+    <value>Diese App: sie schließt sich und startet ihr Deinstallationsprogramm.</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>Treiber: das Entfernen kann ein Gerät lahmlegen.</value>
@@ -2652,7 +2652,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Store-App: ihre Daten auf diesem PC werden mit gelöscht.</value>
   </data>
   <data name="UninstallRiskInteractive" xml:space="preserve">
-    <value>Zeigt einen eigenen Deinstaller, der Rückfragen stellen kann.</value>
+    <value>Zeigt ein eigenes Deinstallationsprogramm, der Rückfragen stellen kann.</value>
   </data>
   <data name="UninstallRiskUnknown" xml:space="preserve">
     <value>Unbekannter Herausgeber, für alle Benutzer installiert.</value>
@@ -2865,7 +2865,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Verknüpfung</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Sicherung vor dem Deinstallieren</value>
+    <value>Wiederherstellungspunkt vor dem Deinstallieren</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automatisch nur bei Programmen mit Admin-Rechten.</value>
@@ -2904,7 +2904,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Nichts wiederherzustellen: Die Reste sind schon zurückgeholt oder nicht mehr gespeichert.</value>
   </data>
   <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
-    <value>Die Elemente für alle Benutzer wurden nicht wiederhergestellt, weil die Administratorabfrage abgelehnt wurde oder fehlschlug.</value>
+    <value>Die Elemente für alle Benutzer wurden nicht wiederhergestellt, weil die Admin-Abfrage abgelehnt wurde oder fehlschlug.</value>
   </data>
   <data name="HistoryRestoreFailed" xml:space="preserve">
     <value>Die Reste konnten nicht wiederhergestellt werden.</value>
@@ -2964,7 +2964,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Installierte Windows-Updates lassen sich danach nicht mehr deinstallieren.</value>
   </data>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
-    <value>Wie viele Quellen gleichzeitig geprüft werden. Mehr geht schneller, braucht aber mehr Prozessor und Netzwerk.</value>
+    <value>Wie viele Quellen gleichzeitig durchsucht werden. Mehr geht schneller, braucht aber mehr Prozessor und Netzwerk.</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Für diesen Eintrag gibt es keinen automatischen Weg zum Entfernen</value>
@@ -3093,7 +3093,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Die gefundenen Reste bleiben, wo sie sind.</value>
   </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
-    <value>Ultimate Updater wird jetzt geschlossen und sein Deinstaller gestartet.</value>
+    <value>Ultimate Updater wird jetzt geschlossen und sein Deinstallationsprogramm gestartet.</value>
   </data>
   <data name="UninstallSelfBusyWork" xml:space="preserve">
     <value>Es laufen noch Updates oder Entfernungen. Warte, bis sie fertig sind, und versuche es dann noch einmal.</value>
@@ -3105,7 +3105,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Eine Laufwerksoptimierung läuft noch. Warte, bis sie fertig ist, und versuche es dann noch einmal.</value>
   </data>
   <data name="UninstallSelfFailed" xml:space="preserve">
-    <value>Der Deinstaller von Ultimate Updater konnte nicht gestartet werden.</value>
+    <value>Das Deinstallationsprogramm von Ultimate Updater konnte nicht gestartet werden.</value>
   </data>
   <data name="CleanupProfileStandard" xml:space="preserve">
     <value>Standard</value>
@@ -3276,7 +3276,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Vorgeschlagen ({0})</value>
   </data>
   <data name="UninstallerSuggestCleanups" xml:space="preserve">
-    <value>Vorgeschlagene Aufräumaktionen</value>
+    <value>Vorgeschlagene Bereinigungen</value>
   </data>
   <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
     <value>Programm doppelt ({0})</value>
@@ -3777,7 +3777,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Alles aktuell</value>
   </data>
   <data name="TrayCountNotChecked" xml:space="preserve">
-    <value>Noch nicht geprüft</value>
+    <value>Noch nicht gesucht</value>
   </data>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>Installiere {0} von {1}</value>
@@ -3909,16 +3909,16 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Quelle: {0}</value>
   </data>
   <data name="LastCheckedToday" xml:space="preserve">
-    <value>Geprüft heute um {0}</value>
+    <value>Zuletzt gesucht: heute um {0}</value>
   </data>
   <data name="LastCheckedYesterday" xml:space="preserve">
-    <value>Geprüft gestern um {0}</value>
+    <value>Zuletzt gesucht: gestern um {0}</value>
   </data>
   <data name="LastCheckedDate" xml:space="preserve">
-    <value>Geprüft am {0}</value>
+    <value>Zuletzt gesucht: am {0}</value>
   </data>
   <data name="PillCheckedAt" xml:space="preserve">
-    <value>Geprüft um {0}</value>
+    <value>Gesucht um {0}</value>
   </data>
   <data name="PillDuration" xml:space="preserve">
     <value>Dauerte {0}</value>
@@ -3930,13 +3930,13 @@ Mit Admin-Rechten fortfahren?</value>
     <value>{0} min {1} s</value>
   </data>
   <data name="PillRescan" xml:space="preserve">
-    <value>Erneut prüfen</value>
+    <value>Erneut suchen</value>
   </data>
   <data name="PillsSummary" xml:space="preserve">
-    <value>{0} Quellen geprüft</value>
+    <value>{0} Quellen durchsucht</value>
   </data>
   <data name="PillsSummaryProblems" xml:space="preserve">
-    <value>{0} Quellen geprüft, {1} mit Problem</value>
+    <value>{0} Quellen durchsucht, {1} mit Problem</value>
   </data>
   <data name="PillsExpandTooltip" xml:space="preserve">
     <value>Alle Quellen zeigen</value>
@@ -4062,7 +4062,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Startauswirkung ermitteln</value>
   </data>
   <data name="StartupMeasureTip" xml:space="preserve">
-    <value>Liest dieselben Werte wie der Task-Manager. Windows stellt sie nur Administratoren bereit, deshalb fragt das einmal nach Administratorrechten.</value>
+    <value>Liest dieselben Werte wie der Task-Manager. Windows stellt sie nur Administratoren bereit, deshalb fragt das einmal nach Admin-Rechten.</value>
   </data>
   <data name="StartupHideSystem" xml:space="preserve">
     <value>Systemeinträge ausblenden</value>
@@ -4152,7 +4152,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Diese Liste konnte nicht gelesen werden: {0}</value>
   </data>
   <data name="StartupUnreadableTasks" xml:space="preserve">
-    <value>{0} Aufgaben ließen sich ohne Administratorrechte nicht lesen.</value>
+    <value>{0} Aufgaben ließen sich ohne Admin-Rechte nicht lesen.</value>
   </data>
   <data name="StartupMenuEnable" xml:space="preserve">
     <value>Aktivieren</value>
@@ -4257,7 +4257,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Entfernen</value>
   </data>
   <data name="StartupNeedsAdminCancelled" xml:space="preserve">
-    <value>Administratorrechte wurden nicht erteilt, nichts wurde geändert.</value>
+    <value>Admin-Rechte wurden nicht erteilt, nichts wurde geändert.</value>
   </data>
   <data name="StartupChangeFailed" xml:space="preserve">
     <value>{0} konnte nicht geändert werden: {1}</value>
@@ -4674,10 +4674,10 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Nach Updates suchen</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
-    <value>Prüft alle Quellen, installiert nichts.</value>
+    <value>Durchsucht alle Quellen, installiert nichts.</value>
   </data>
   <data name="AutomationScanTip" xml:space="preserve">
-    <value>Prüft alle Quellen und meldet, was neu ist. Installiert nichts.</value>
+    <value>Durchsucht alle Quellen und meldet, was neu ist. Installiert nichts.</value>
   </data>
   <data name="AutomationScanNotRunningHint" xml:space="preserve">
     <value>Die App läuft nicht im Hintergrund, deshalb passiert das nur, solange sie offen ist.</value>
@@ -4800,13 +4800,13 @@ Mit Admin-Rechten fortfahren?</value>
     <value>{0}-mal wieder ausgeschaltet</value>
   </data>
   <data name="BackgroundAskTitle" xml:space="preserve">
-    <value>Im Hintergrund weiter prüfen?</value>
+    <value>Im Hintergrund weiter suchen?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
     <value>Ultimate Updater kann geplante Suchen auch nach dem Schließen ausführen, damit du weiter von neuen Updates erfährst.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
-    <value>Im Hintergrund prüfen</value>
+    <value>Im Hintergrund suchen</value>
   </data>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Nur bei offener App</value>

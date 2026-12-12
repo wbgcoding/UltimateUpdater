@@ -75,7 +75,7 @@
     <value>Check for updates</value>
   </data>
   <data name="ScanningButton" xml:space="preserve">
-    <value>Scanning…</value>
+    <value>Checking…</value>
   </data>
   <data name="ColumnName" xml:space="preserve">
     <value>Name</value>
@@ -150,7 +150,7 @@
     <value>Ignored</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Hidden and postponed</value>
+    <value>Ignored and postponed</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>all versions</value>
@@ -177,7 +177,7 @@
     <value>Show again now</value>
   </data>
   <data name="SnoozedBadge" xml:space="preserve">
-    <value>Snoozed until {0}</value>
+    <value>Postponed until {0}</value>
   </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Keeps failing ({0})</value>
@@ -198,7 +198,7 @@
     <value>Version unchanged after {0} installs. Ignore this package?</value>
   </data>
   <data name="RebootRequiredBadge" xml:space="preserve">
-    <value>Reboot needed</value>
+    <value>Restart needed</value>
   </data>
   <data name="RebootRequiredInfo" xml:space="preserve">
     <value>{0} updates installed. Restart to finish.</value>
@@ -288,10 +288,10 @@
     <value>Settings</value>
   </data>
   <data name="SettingsScanGroup" xml:space="preserve">
-    <value>Scan</value>
+    <value>Update check</value>
   </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
-    <value>Scan on start</value>
+    <value>Check on start</value>
   </data>
   <data name="SettingsInstallGroup" xml:space="preserve">
     <value>Installation</value>
@@ -309,7 +309,7 @@
     <value>Second attempt</value>
   </data>
   <data name="AlreadyRunning" xml:space="preserve">
-    <value>Ultimate Updater is already running. Look for it in the notification area.</value>
+    <value>Ultimate Updater is already running. Look for it in the tray.</value>
   </data>
   <data name="SettingsNotifyGroup" xml:space="preserve">
     <value>Notifications</value>
@@ -430,7 +430,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Install the older version?</value>
   </data>
   <data name="DowngradeConfirmBody" xml:space="preserve">
-    <value>{0} will be set back from {1} to {2}. The newer version will be offered again on the next scan.</value>
+    <value>{0} will be set back from {1} to {2}. The newer version will be offered again on the next check.</value>
   </data>
   <data name="DowngradeBlockedByActivity" xml:space="preserve">
     <value>Cannot roll back right now: an installation is in progress. Try again once it has finished.</value>
@@ -439,10 +439,10 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Last restore point: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>No restore point from this program yet</value>
+    <value>No restore point from this app yet</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Scan once each time the app starts.</value>
+    <value>Check once each time the app starts.</value>
   </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Tick security-relevant updates automatically.</value>
@@ -559,7 +559,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Sources</value>
   </data>
   <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Switched-off sources are not scanned.</value>
+    <value>Switched-off sources are not checked.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>All sources</value>
@@ -661,7 +661,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Asking every configured source.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>No updates found. Run a scan to check again.</value>
+    <value>No updates found. Check for updates again.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>Open these yourself: no update this app can run for you</value>
@@ -803,7 +803,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>This source could not be checked. Open the details for the reason.</value>
   </data>
   <data name="ScanSourceStillBusy" xml:space="preserve">
-    <value>Still busy with the previous scan.</value>
+    <value>Still busy with the previous check.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>Waiting…</value>
@@ -965,7 +965,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>This can take hours</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Defragmenting a large hard disk runs for a long time. You can close this window, it keeps going. Quitting the program stops it.</value>
+    <value>Defragmenting a large hard disk runs for a long time. You can close this window, it keeps going. Quitting the app stops it.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>A drive optimisation is still running</value>
@@ -1352,7 +1352,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Data folder</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Servers this program contacts</value>
+    <value>Servers this app contacts</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Move</value>
@@ -1370,7 +1370,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>This is a Windows system folder. Please choose another folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>This folder is inside the program's own folder. Please choose another folder.</value>
+    <value>This folder is inside the app's own folder. Please choose another folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>This folder cannot be written to. Please choose another folder.</value>
@@ -1881,7 +1881,7 @@ Continue with admin rights?</value>
     <value>Windows cancelled the installation of this update.</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>This usually happens when Windows Update installs on its own at the same time or the PC is shutting down. Try again later; if Windows already installed the update, the row disappears with the next scan.</value>
+    <value>This usually happens when Windows Update installs on its own at the same time or the PC is shutting down. Try again later; if Windows already installed the update, the row disappears with the next check.</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Windows Update's own service did not respond the way this app expected.</value>
@@ -1905,7 +1905,7 @@ Continue with admin rights?</value>
     <value>The row lost track of which version to install before the install could start.</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>Rescan and try again; the version list is refreshed on every scan.</value>
+    <value>Check for updates again and retry; the version list is refreshed on every check.</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>pip's own installation was broken; this app repaired it automatically.</value>
@@ -1947,7 +1947,7 @@ Continue with admin rights?</value>
     <value>The NVIDIA installer was still running when this app stopped waiting for it.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>The installer keeps running in the background and shows no window. Scan again in a few minutes; the next scan shows whether the driver was updated.</value>
+    <value>The installer keeps running in the background and shows no window. Check again in a few minutes; the next check shows whether the driver was updated.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>The tool did not finish within the time this app allows for it.</value>
@@ -2001,7 +2001,7 @@ Continue with admin rights?</value>
     <value>Open cleanup</value>
   </data>
   <data name="SettingsMeteredTitle" xml:space="preserve">
-    <value>Don't search automatically on a metered connection</value>
+    <value>Don't check automatically on a metered connection</value>
   </data>
   <data name="InstallMeteredWarn" xml:space="preserve">
     <value>Metered connection: about {0} will be downloaded.</value>
@@ -2175,7 +2175,7 @@ Continue with admin rights?</value>
     <value>Error</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Portable mode: settings and data live next to the program.</value>
+    <value>Portable mode: settings and data live next to the app.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Sort by {0}</value>
@@ -2190,7 +2190,7 @@ Continue with admin rights?</value>
     <value>Drive {0}</value>
   </data>
   <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Automatic scans</value>
+    <value>Automatic checks</value>
   </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Rolled back</value>
@@ -2238,7 +2238,7 @@ Continue with admin rights?</value>
     <value>Not checked yet</value>
   </data>
   <data name="EmptyStateNotChecked" xml:space="preserve">
-    <value>Search for updates to see what is new.</value>
+    <value>Check for updates to see what is new.</value>
   </data>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>Show all {0} ignored updates again?</value>
@@ -2247,10 +2247,10 @@ Continue with admin rights?</value>
     <value>Show the ignored update again?</value>
   </data>
   <data name="IgnoreListRemoveAllBody" xml:space="preserve">
-    <value>They return to the update list on the next search.</value>
+    <value>They return to the update list on the next check.</value>
   </data>
   <data name="IgnoreListRemoveAllBodyOne" xml:space="preserve">
-    <value>It returns to the update list on the next search.</value>
+    <value>It returns to the update list on the next check.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
     <value>No source could be checked</value>
@@ -2406,7 +2406,7 @@ Continue with admin rights?</value>
     <value>Excluded via right-click in Cleanup</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Portable: data next to the program</value>
+    <value>Portable: data next to the app</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Independent project. Trademarks belong to their owners.</value>
@@ -2556,7 +2556,7 @@ Continue with admin rights?</value>
     <value>Check for new versions automatically</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Asks GitHub at start and with each interval scan.</value>
+    <value>Asks GitHub at start and with each interval check.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>This program cannot be removed automatically. Remove it in Windows Settings under Apps.</value>
@@ -2865,7 +2865,7 @@ Continue with admin rights?</value>
     <value>Shortcut</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Backup before uninstalling</value>
+    <value>Restore point before uninstalling</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automatic only for programs that need admin rights.</value>
@@ -2904,7 +2904,7 @@ Continue with admin rights?</value>
     <value>Nothing to restore: the leftovers were restored already or are no longer stored.</value>
   </data>
   <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
-    <value>The machine-wide items were not restored because the administrator prompt was declined or failed.</value>
+    <value>The machine-wide items were not restored because the admin prompt was declined or failed.</value>
   </data>
   <data name="HistoryRestoreFailed" xml:space="preserve">
     <value>The leftovers could not be restored.</value>
@@ -2988,7 +2988,7 @@ Continue with admin rights?</value>
     <value>Windows Update lost track of this update.</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
-    <value>Search again, then install it.</value>
+    <value>Check again, then install it.</value>
   </data>
   <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
     <value>Only games are here, and they are hidden.</value>
@@ -3276,7 +3276,7 @@ Continue with admin rights?</value>
     <value>Suggested ({0})</value>
   </data>
   <data name="UninstallerSuggestCleanups" xml:space="preserve">
-    <value>Suggested clean-ups</value>
+    <value>Suggested cleanups</value>
   </data>
   <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
     <value>Same program twice ({0})</value>
@@ -3549,7 +3549,7 @@ Continue with admin rights?</value>
     <value>Always tick</value>
   </data>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
-    <value>Tick this package after every search. It is still only installed when you press Update selected.</value>
+    <value>Tick this package after every check. It is still only installed when you press Update selected.</value>
   </data>
   <data name="WhatRunsTitle" xml:space="preserve">
     <value>Runs</value>
@@ -3891,7 +3891,7 @@ Continue with admin rights?</value>
     <value>Switch this source on</value>
   </data>
   <data name="PillDisableTooltip" xml:space="preserve">
-    <value>The source stays off for future searches until you switch it on again.</value>
+    <value>The source stays off for future checks until you switch it on again.</value>
   </data>
   <data name="PillCopyError" xml:space="preserve">
     <value>Copy the reason</value>
@@ -4011,16 +4011,16 @@ Continue with admin rights?</value>
     <value>1 uninstall</value>
   </data>
   <data name="ElevationSummaryCleanup" xml:space="preserve">
-    <value>{0} clean up tasks</value>
+    <value>{0} cleanup tasks</value>
   </data>
   <data name="ElevationSummaryCleanupOne" xml:space="preserve">
-    <value>1 clean up task</value>
+    <value>1 cleanup task</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
-    <value>{0} autostart changes</value>
+    <value>{0} startup changes</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
-    <value>1 autostart change</value>
+    <value>1 startup change</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
     <value>The change needs admin rights and was cancelled.</value>
@@ -4644,7 +4644,7 @@ Continue with admin rights?</value>
     <value>On battery, scheduled runs wait for the charger.</value>
   </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
-    <value>On battery, scheduled scans, updates and cleanups wait until the charger is connected.</value>
+    <value>On battery, scheduled checks, updates and cleanups wait until the charger is connected.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Wait during games and presentations</value>
@@ -4662,7 +4662,7 @@ Continue with admin rights?</value>
     <value>Gives Windows time to settle first.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
-    <value>Scans and runs at sign-in start this much later, so Windows can settle first.</value>
+    <value>Checks and runs at sign-in start this much later, so Windows can settle first.</value>
   </data>
   <data name="AutomationDelayNone" xml:space="preserve">
     <value>Don't wait</value>
@@ -4671,7 +4671,7 @@ Continue with admin rights?</value>
     <value>{0} minutes</value>
   </data>
   <data name="AutomationScanTitle" xml:space="preserve">
-    <value>Scan for updates</value>
+    <value>Check for updates</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
     <value>Checks all sources. Installs nothing.</value>
@@ -4695,7 +4695,7 @@ Continue with admin rights?</value>
     <value>Installs the updates that match your filters.</value>
   </data>
   <data name="AutoUpdateTip" xml:space="preserve">
-    <value>Scans on this schedule and installs the updates that match the filters below. Ignored and postponed updates are left out.</value>
+    <value>Checks on this schedule and installs the updates that match the filters below. Ignored and postponed updates are left out.</value>
   </data>
   <data name="AutoUpdateWhichTitle" xml:space="preserve">
     <value>Which updates</value>
@@ -4785,10 +4785,10 @@ Continue with admin rights?</value>
     <value>Kept off at startup</value>
   </data>
   <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Autostart stays off, even after updates.</value>
+    <value>Startup stays off, even after updates.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
-    <value>These programs keep their autostart switched off, even when an update turns it back on.</value>
+    <value>These programs keep their startup entry switched off, even when an update turns it back on.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
     <value>No programs. Choose them in the Startup window with Always keep off.</value>
@@ -4803,7 +4803,7 @@ Continue with admin rights?</value>
     <value>Keep checking in the background?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
-    <value>Ultimate Updater can keep running its scheduled scans after you close it, so you still hear about new updates.</value>
+    <value>Ultimate Updater can keep running its scheduled checks after you close it, so you still hear about new updates.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
     <value>Check in the background</value>
@@ -4839,7 +4839,7 @@ Continue with admin rights?</value>
     <value>Scheduled task</value>
   </data>
   <data name="UninstallerResidueAutostart" xml:space="preserve">
-    <value>Autostart entry</value>
+    <value>Startup entry</value>
   </data>
   <data name="UninstallerResidueEnabled" xml:space="preserve">
     <value>active</value>
@@ -4848,10 +4848,10 @@ Continue with admin rights?</value>
     <value>off</value>
   </data>
   <data name="UninstallerResidueOpenAutostart" xml:space="preserve">
-    <value>Open Autostart window</value>
+    <value>Open Startup window</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
-    <value>These still start files that were removed. Turn them off in the Autostart window.</value>
+    <value>These still start files that were removed. Turn them off in the Startup window.</value>
   </data>
   <data name="CleanupMinAgeHours" xml:space="preserve">
     <value>hours</value>
@@ -5232,13 +5232,13 @@ Continue with admin rights?</value>
     <value>Finished: {0} updated, {1} failed</value>
   </data>
   <data name="AnnounceScanFinished" xml:space="preserve">
-    <value>Search finished: {0} updates</value>
+    <value>Check finished: {0} updates</value>
   </data>
   <data name="AnnounceUninstallFinished" xml:space="preserve">
     <value>Uninstall finished: {0} removed, {1} failed</value>
   </data>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
-    <value>Clean up finished: {0} freed</value>
+    <value>Cleanup finished: {0} freed</value>
   </data>
   <data name="TitleBarMinimize" xml:space="preserve">
     <value>Minimize</value>
@@ -5253,6 +5253,6 @@ Continue with admin rights?</value>
     <value>Details of the result</value>
   </data>
   <data name="NotifyCleanupFinished" xml:space="preserve">
-    <value>Clean up finished: {0} freed</value>
+    <value>Cleanup finished: {0} freed</value>
   </data>
 </root>
