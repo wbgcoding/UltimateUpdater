@@ -29,6 +29,27 @@ public class AllocatedSizeLookupTests
     }
 
     [Fact]
+    public void A_file_missing_from_a_partly_failed_listing_counts_the_length_the_walk_saw()
+    {
+        var lookup = new AllocatedSizeLookup((folder, onError) =>
+        {
+            onError();
+            return [new("a.bin", 4096, 10, Stamp)];
+        });
+
+        Assert.Equal(4096, lookup.Allocated(@"C:\Fake\a.bin", 10));
+        Assert.Equal(777, lookup.Allocated(@"C:\Fake\unlisted.bin", 777));
+    }
+
+    [Fact]
+    public void A_file_missing_from_a_complete_listing_counts_zero()
+    {
+        var lookup = new AllocatedSizeLookup(Fake);
+
+        Assert.Equal(0, lookup.Allocated(@"C:\Fake\gone.bin", 777));
+    }
+
+    [Fact]
     public void The_default_keeps_one_folder_and_lists_again_after_a_jump()
     {
         var lookup = new AllocatedSizeLookup(Fake);

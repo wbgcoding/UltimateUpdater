@@ -15,9 +15,11 @@ namespace UltimateUpdater.Services.Cleanup;
 /// </summary>
 internal sealed class AllocatedSizeLookup(Func<string, Action, IEnumerable<ListedEntry>>? listing = null, int maxCachedFolders = 1)
 {
+    /// <summary>What one folder's listing held; <paramref name="Complete"/> false when it broke part-way, so a file it lacks may only be unlisted.</summary>
+    private sealed record FolderSizes(Dictionary<string, long> Sizes, bool Complete);
 
     private readonly Func<string, Action, IEnumerable<ListedEntry>> _listing = listing ?? AllocatedSizeListing.Entries;
-    private readonly Dictionary<string, Dictionary<string, long>?> _folders = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, FolderSizes?> _folders = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>How many folders were listed so far (a test reads it).</summary>
     internal int Listings { get; private set; }
@@ -25,15 +27,16 @@ internal sealed class AllocatedSizeLookup(Func<string, Action, IEnumerable<Liste
     /// <summary>The walk is done with <paramref name="folder"/>: its listing is dropped.</summary>
     internal void Forget(string folder) => _folders.Remove(Path.TrimEndingDirectorySeparator(folder));
 
-    /// <summary>The space <paramref name="file"/> takes up on the drive; <paramref name="walkedLength"/> only
-    /// when the folder cannot be listed with sizes, 0 for a file the listing no longer holds (it vanished).</summary>
+    /// <summary>The space <paramref name="file"/> takes up on the drive; <paramref name="walkedLength"/> when the
+    /// folder cannot be listed with sizes, or only partly and the file is not among what was listed; 0 for a file a
+    /// complete listing no longer holds (it vanished).</summary>
     internal long Allocated(string file, long walkedLength)
     {
         var folder = Path.GetDirectoryName(file);
         if (folder is null)
             return walkedLength;
 
-        if (!_folders.TryGetValue(folder, out var sizes))
+        if (!_folders.TryGetValue(folder, out var folderSizes))
         {
             var listed = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
             var failed = false;
@@ -41,16 +44,19 @@ internal sealed class AllocatedSizeLookup(Func<string, Action, IEnumerable<Liste
             foreach (var entry in _listing(folder, () => failed = true))
                 listed[entry.Name] = entry.Allocated;
 
-            sizes = failed && listed.Count == 0 ? null : listed;
+            folderSizes = failed && listed.Count == 0 ? null : new FolderSizes(listed, !failed);
             if (_folders.Count >= maxCachedFolders)
                 _folders.Clear();
 
-            _folders[folder] = sizes;
+            _folders[folder] = folderSizes;
         }
 
-        if (sizes is null)
+        if (folderSizes is null)
             return walkedLength;
 
-        return sizes.TryGetValue(Path.GetFileName(file), out var allocated) ? allocated : 0;
+        if (folderSizes.Sizes.TryGetValue(Path.GetFileName(file), out var allocated))
+            return allocated;
+
+        return folderSizes.Complete ? 0 : walkedLength;
     }
 }
