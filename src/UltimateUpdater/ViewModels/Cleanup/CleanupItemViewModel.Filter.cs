@@ -24,10 +24,12 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     /// <summary>
     /// True while the search narrows this row to some of its detail rows but a run cannot honour that: a Disk Cleanup row cleans all
-    /// its parts (they are not selectable), so no exclusion can name the hidden ones. Such a row is left out of the run, every figure
-    /// and the confirmation, like a hidden card, rather than cleaning what the search hid.
+    /// its parts (they are not selectable), and a row past the entry cap keeps the rows it left out of the list (they are cleaned too),
+    /// so no exclusion can name them. Such a row is left out of the run, every figure and the confirmation, like a hidden card, rather
+    /// than cleaning what the search hid. The recycle bin and the old .NET versions run on the listed, ticked rows only, so they are fine.
     /// </summary>
-    internal bool IsOutOfRunScopeByEntryFilter => _entryQuery is not null && !EntriesSelectable;
+    internal bool IsOutOfRunScopeByEntryFilter =>
+        _entryQuery is not null && (!EntriesSelectable || (_omittedEntryCount > 0 && ConfirmedEntryPathsForRun is null));
 
     /// <summary>True for a detail row the search hides. Such a row keeps its tick but is left out of this row's figures, the confirmation and the run, like a hidden card (see <see cref="CleanupViewModel.IsInRunScope"/>).</summary>
     internal bool IsEntryHiddenByFilter(CleanupEntryViewModel entry) =>

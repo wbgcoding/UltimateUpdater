@@ -207,4 +207,33 @@ public partial class CleanupViewModelTests
         Assert.True(CleanupViewModel.IsInRunScope(row));
         Assert.False(viewModel.HasHiddenTickedRows);
     }
+
+    [Fact]
+    public void A_search_on_a_row_with_entries_past_the_cap_takes_the_row_out_of_the_run()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var row = Find(viewModel, "thumbnail-cache");
+        var now = DateTimeOffset.UtcNow;
+        row.Bytes = 900;
+        row.Files = 4;
+        row.SetEntries(
+        [
+            new CleanupEntry(@"C:\Fake\Alpha", "Alpha", 100, 1, now, now, CleanupEntryType.Cache),
+            new CleanupEntry(@"C:\Fake\Xqzvwkfolder", "Xqzvwkfolder", 400, 1, now, now, CleanupEntryType.Cache),
+        ], omittedCount: 2, omittedBytes: 400);
+        SelectOnly(viewModel, row);
+
+        viewModel.SearchText = "Xqzvwkfolder";
+
+        // The omitted rows are not in the list, so no exclusion could keep them out: the row is not run, and the hint says so.
+        Assert.True(row.IsVisibleUnderFilter);
+        Assert.False(CleanupViewModel.IsInRunScope(row));
+        Assert.True(viewModel.HasHiddenTickedRows);
+
+        viewModel.SearchText = string.Empty;
+
+        Assert.True(CleanupViewModel.IsInRunScope(row));
+        Assert.False(viewModel.HasHiddenTickedRows);
+    }
 }
