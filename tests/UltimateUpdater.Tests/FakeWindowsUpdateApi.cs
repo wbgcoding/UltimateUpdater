@@ -25,6 +25,9 @@ internal sealed class FakeWindowsUpdateApi : IWindowsUpdateApi
 
     public Action<WuUpdateRef, CancellationToken>? OnDownload { get; set; }
 
+    /// <summary>Runs inside every search before it answers (a test blocks here to model a search that hangs).</summary>
+    public Action<string, CancellationToken>? OnSearch { get; set; }
+
     private readonly Dictionary<string, Exception> _failures = new(StringComparer.Ordinal);
 
     /// <summary>Sets what the NEXT searches with this criteria return (replaces any earlier answer).</summary>
@@ -44,6 +47,7 @@ internal sealed class FakeWindowsUpdateApi : IWindowsUpdateApi
     {
         cancellationToken.ThrowIfCancellationRequested();
         SearchCriteria.Add(criteria);
+        OnSearch?.Invoke(criteria, cancellationToken);
         if (offline)
             OfflineSearches.Add(criteria);
 

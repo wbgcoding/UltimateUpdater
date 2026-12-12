@@ -18,8 +18,9 @@ public sealed class AutoUpdateSelectorTests
         bool snoozed = false,
         bool admin = false,
         bool own = false,
+        bool whole = false,
         params string[] processes) =>
-        new(key, key, source, tier, canInstall, manualOnly, critical, ignored, snoozed, admin, own, processes);
+        new(key, key, source, tier, canInstall, manualOnly, critical, ignored, snoozed, admin, own, processes, whole);
 
     private static AutoUpdateSettings Settings(AutomationMode mode = AutomationMode.Ask) =>
         new() { Enabled = true, Mode = mode };
@@ -77,6 +78,63 @@ public sealed class AutoUpdateSelectorTests
 
         Assert.Equal(["winget:fine"], Keys(result.Install));
         Assert.Equal(["winget:never"], Keys(result.SkippedOther));
+    }
+
+    [Fact]
+    public void A_whole_source_install_is_held_back_entirely_when_one_of_its_rows_is_excluded()
+    {
+        var settings = Settings();
+        settings.ExcludedKeys.Add("rustup:stable");
+
+        var result = AutoUpdateSelector.Select(
+            [Row("rustup:stable", "rustup", whole: true), Row("rustup:nightly", "rustup", whole: true), Row("winget:fine")],
+            settings, NothingRuns);
+
+        Assert.Equal(["winget:fine"], Keys(result.Install));
+        Assert.Equal(["rustup:stable", "rustup:nightly"], Keys(result.SkippedOther));
+    }
+
+    [Fact]
+    public void A_whole_source_install_is_held_back_when_only_listed_names_just_one_row()
+    {
+        var settings = Settings();
+        settings.OnlyListed = true;
+        settings.ListedKeys.Add("rustup:nightly");
+
+        var result = AutoUpdateSelector.Select(
+            [Row("rustup:stable", "rustup", whole: true), Row("rustup:nightly", "rustup", whole: true)], settings, NothingRuns);
+
+        Assert.Empty(result.Install);
+        Assert.Equal(["rustup:stable", "rustup:nightly"], Keys(result.SkippedOther));
+    }
+
+    [Fact]
+    public void A_whole_source_with_no_filtered_row_still_installs()
+    {
+        var result = AutoUpdateSelector.Select(
+            [Row("rustup:stable", "rustup", whole: true), Row("rustup:nightly", "rustup", whole: true)], Settings(), NothingRuns);
+
+        Assert.Equal(["rustup:stable", "rustup:nightly"], Keys(result.Install));
+    }
+
+    [Fact]
+    public void Two_rows_of_a_per_row_source_install_apart_when_one_is_excluded()
+    {
+        var settings = Settings();
+        settings.ExcludedKeys.Add("winget:never");
+
+        var result = AutoUpdateSelector.Select([Row("winget:never"), Row("winget:other")], settings, NothingRuns);
+
+        Assert.Equal(["winget:other"], Keys(result.Install));
+    }
+
+    [Fact]
+    public void The_whole_source_sources_declare_the_flag_and_per_row_sources_do_not()
+    {
+        Assert.True(((Services.Sources.IUpdateSource)new Services.Sources.PackageManagers.VcpkgSource(null!)).InstallsWholeSource);
+        Assert.True(((Services.Sources.IUpdateSource)new Services.Sources.PackageManagers.RustupSource(null!, new System.Net.Http.HttpClient())).InstallsWholeSource);
+        Assert.True(((Services.Sources.IUpdateSource)new Services.Sources.DevTools.GcloudComponentSource(null!)).InstallsWholeSource);
+        Assert.False(((Services.Sources.IUpdateSource)new Services.Sources.PackageManagers.PipxSource(null!, new System.Net.Http.HttpClient())).InstallsWholeSource);
     }
 
     [Fact]

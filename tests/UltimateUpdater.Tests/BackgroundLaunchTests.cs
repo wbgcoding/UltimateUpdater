@@ -69,4 +69,30 @@ public class BackgroundLaunchTests
         Assert.Equal(TimeSpan.FromMinutes(15), BackgroundLaunch.ResolveLinger("7"));
 #endif
     }
+
+    [Fact]
+    public void A_finished_run_without_a_balloon_ends_after_a_few_seconds_not_the_full_linger()
+    {
+        var full = TimeSpan.FromMinutes(15);
+
+        Assert.Equal(BackgroundLaunch.NoBalloonGrace, BackgroundLaunch.LingerAfterJob(full, balloonShown: false));
+        Assert.True(BackgroundLaunch.NoBalloonGrace <= TimeSpan.FromSeconds(10));
+    }
+
+    [Fact]
+    public void A_run_that_showed_a_balloon_keeps_the_full_linger_so_a_click_finds_the_icon()
+    {
+        var full = TimeSpan.FromMinutes(15);
+
+        Assert.Equal(full, BackgroundLaunch.LingerAfterJob(full, balloonShown: true));
+    }
+
+    [Fact]
+    public void A_shorter_configured_linger_is_never_extended()
+    {
+        var shorter = TimeSpan.FromSeconds(2);
+
+        Assert.Equal(shorter, BackgroundLaunch.LingerAfterJob(shorter, balloonShown: false));
+        Assert.Equal(shorter, BackgroundLaunch.LingerAfterJob(shorter, balloonShown: true));
+    }
 }

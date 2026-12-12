@@ -4,6 +4,7 @@ using UltimateUpdater.Services.App;
 namespace UltimateUpdater.ViewModels.Main;
 
 // The row menu's "Copy" entries: name, package id, and "Name: old -> new" for a bug report or a chat message.
+// A single value stays exactly as shown (no formula defusing like the list copy): it goes to a chat, a search box or a terminal, where a leading apostrophe on "@scope/pkg" would be wrong.
 public partial class UpdateRowViewModel
 {
     /// <summary>Where copied text goes; a test swaps in its own (the real clipboard is shared with the user's session).</summary>

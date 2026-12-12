@@ -20,6 +20,17 @@ internal static class BackgroundScope
         return new Restore(previous);
     }
 
+    /// <summary>
+    /// Ends the mark for the code that follows, until the returned scope is disposed: work that outlives the automatic run
+    /// that started it (the install loop) or answers a user click (Ask mode "Install now") must not inherit it.
+    /// </summary>
+    public static IDisposable Suppress()
+    {
+        var previous = Active.Value;
+        Active.Value = false;
+        return new Restore(previous);
+    }
+
     private sealed class Restore(bool previous) : IDisposable
     {
         public void Dispose() => Active.Value = previous;

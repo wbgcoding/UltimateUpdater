@@ -48,7 +48,7 @@ public static class ProblemReport
         _logging = logging;
     }
 
-    /// <summary>The finished clipboard text. The whole text goes through <see cref="LoggingService.Redact"/> as the last step, so no path of this user leaves the machine whatever a line carried.</summary>
+    /// <summary>The finished clipboard text. The whole text goes through <see cref="DiagnosticsBundle.Scrub"/> (the log redaction, the user name as a path segment, the machine name) as the last step, the same pass the diagnostics bundle uses, so nothing of this user or PC reaches a public issue whatever a line carried.</summary>
     public static string BuildClipboardText(ProblemReportInput input)
     {
         var lines = new List<string>
@@ -72,7 +72,7 @@ public static class ProblemReport
         var logLines = input.RecentLogLines.TakeLast(MaxLogLines).ToList();
         lines.AddRange(logLines.Count == 0 ? ["  none"] : logLines.Select(line => "  " + line.Trim()));
 
-        return LoggingService.Redact(string.Join(Environment.NewLine, lines));
+        return DiagnosticsBundle.Scrub(string.Join(Environment.NewLine, lines));
     }
 
     /// <summary>The new-issue page of the project with a title naming the version. No other data rides in the address.</summary>

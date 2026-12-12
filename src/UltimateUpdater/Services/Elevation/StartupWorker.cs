@@ -2,6 +2,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using UltimateUpdater.Models;
+using UltimateUpdater.Services.Automation;
 using UltimateUpdater.Services.BackgroundService;
 using UltimateUpdater.Services.Startup;
 
@@ -88,7 +89,6 @@ internal static partial class StartupWorker
     internal const int MaxNameLength = 260;
     internal const int MaxServiceNameLength = 256;
     internal const int MaxDependents = 20;
-    private const string OwnTaskPrefix = "UltimateUpdater ";
     private const string MicrosoftTasks = @"\Microsoft\";
 
     private static readonly string[] ProtectedTaskPrefixes =
@@ -343,8 +343,7 @@ internal static partial class StartupWorker
         if (!StartupTaskControl.IsValidTaskPath(path))
             return "task-path";
 
-        var leaf = path[(path.LastIndexOf('\\') + 1)..];
-        if (leaf.StartsWith(OwnTaskPrefix, StringComparison.OrdinalIgnoreCase))
+        if (OwnTaskName.Is(path))
             return "task-own";
 
         // Defender scans and signature updates, Windows Update and its orchestrator and restore points keep the PC safe and

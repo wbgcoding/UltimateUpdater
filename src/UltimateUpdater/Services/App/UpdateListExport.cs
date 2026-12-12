@@ -58,6 +58,6 @@ public static class UpdateListExport
     }
 
     /// <summary>A text cell: tabs and line breaks become spaces, a start like a formula is defused for a paste into a spreadsheet.</summary>
-    private static string Plain(string? value) =>
+    internal static string Plain(string? value) =>
         CsvWriter.DefuseFormula((value ?? "").Replace('\t', ' ').Replace('\r', ' ').Replace('\n', ' '));
 }

@@ -520,19 +520,22 @@ public static class InstallWorker
     /// </summary>
     private static async Task<bool> TryEnterAsync(SemaphoreSlim throttle, CancellationToken cancellationToken, PauseGate? pause = null)
     {
-        // A paused queue starts nothing new: the wait comes before the slot is taken, so an item already running is untouched.
-        if (!await WaitWhilePausedAsync(pause, cancellationToken))
-            return false;
-
+        // Slot first, then the pause wait while holding it: an item that waited for a slot while the queue was running
+        // must not start once the user paused in between (same order as InstallQueue). A running item is untouched.
         try
         {
             await throttle.WaitAsync(cancellationToken);
-            return true;
         }
         catch (OperationCanceledException)
         {
             return false;
         }
+
+        if (await WaitWhilePausedAsync(pause, cancellationToken))
+            return true;
+
+        throttle.Release();
+        return false;
     }
 
     /// <summary>Waits while the queue is paused. False when a stop ended the wait (a stop wins over a pause, the job never stays parked); true to go on.</summary>

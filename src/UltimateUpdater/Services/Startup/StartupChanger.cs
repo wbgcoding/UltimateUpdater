@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 using System.Security;
 using Microsoft.Win32;
 using UltimateUpdater.Models.Settings;
+using UltimateUpdater.Services.Automation;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Platform;
 using static UltimateUpdater.Services.Startup.StartupReadHelpers;
@@ -67,7 +68,6 @@ internal sealed record StartupChangerOptions
 /// </summary>
 internal sealed partial class StartupChanger
 {
-    private const string OwnTaskPrefix = "UltimateUpdater ";
     private const string MicrosoftTasks = @"\Microsoft\";
     internal const string StartupAppsSettingsUri = "ms-settings:startupapps";
 
@@ -299,7 +299,7 @@ internal sealed partial class StartupChanger
             return StartupChangeOutcome.Refused;
 
         // The app's own tasks are managed by the app's own settings, never from this list.
-        if (entry.IsOwn || path[(path.LastIndexOf('\\') + 1)..].StartsWith(OwnTaskPrefix, StringComparison.OrdinalIgnoreCase))
+        if (entry.IsOwn || OwnTaskName.Is(path))
             return StartupChangeOutcome.Refused;
 
         if (path.StartsWith(MicrosoftTasks, StringComparison.OrdinalIgnoreCase) || entry.Locked)

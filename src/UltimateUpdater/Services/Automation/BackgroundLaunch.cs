@@ -83,5 +83,15 @@ internal sealed partial class BackgroundLaunch
         return DefaultLinger;
     }
 
+    /// <summary>How long a run that showed no balloon stays after its job: only enough for a late result to arrive.
+    /// Without a balloon nothing is left to click, and the copy holds the single-instance lock, so a normal start
+    /// would be refused while it idles.</summary>
+    internal static readonly TimeSpan NoBalloonGrace = TimeSpan.FromSeconds(5);
+
+    /// <summary>The idle time after which a finished run ends: the full linger when a balloon was shown (a click on
+    /// it must still find a live icon), otherwise <see cref="NoBalloonGrace"/> at most.</summary>
+    internal static TimeSpan LingerAfterJob(TimeSpan linger, bool balloonShown) =>
+        balloonShown || linger <= NoBalloonGrace ? linger : NoBalloonGrace;
+
     internal static TimeSpan Linger() => ResolveLinger(Environment.GetEnvironmentVariable("UU_BACKGROUND_LINGER_SECONDS"));
 }

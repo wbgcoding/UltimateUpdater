@@ -51,6 +51,9 @@ public sealed class GcloudComponentSource(LoggingService logging) : CliUpdateSou
     protected override IReadOnlyList<string> InstallArguments(UpdateItem item) =>
         ["components", "update", "--quiet"];
 
+    /// <summary>The blanket `components update` moves every component, whichever row was chosen.</summary>
+    public override bool InstallsWholeSource => true;
+
     /// <summary>Unlike the blanket `update`, `remove` names one component, `--quiet` skips its own confirmation.</summary>
     protected override IReadOnlyList<string>? UninstallArguments(UpdateItem item) =>
         ["components", "remove", item.Id, "--quiet"];

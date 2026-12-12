@@ -359,6 +359,45 @@ public class InstallWorkerTests
         Assert.Equal(["first", "second"], source.Started);
     }
 
+    /// <summary>
+    /// The parallel (winget) loop: an item that is already waiting for a throttle slot when the user pauses must not
+    /// start as soon as the running item frees the slot (slot first, then the pause wait, like the in-process queue).
+    /// </summary>
+    [Fact]
+    public async Task A_paused_job_does_not_start_an_item_that_was_already_waiting_for_a_slot()
+    {
+        var (writer, _) = NewWriter();
+        var source = new GatedSource("winget");
+        var pause = new PauseGate();
+        var job = new InstallJob
+        {
+            MaxParallelInstalls = 1,
+            Items =
+            [
+                new InstallJobItem { SourceId = "winget", ItemId = "first", Name = "first" },
+                new InstallJobItem { SourceId = "winget", ItemId = "second", Name = "second" },
+            ],
+        };
+
+        var runTask = InstallWorker.RunJobAsync(
+            job, writer, "job1", new LoggingService(), CancellationToken.None, [source], pause: pause);
+
+        await source.FirstStarted.Task.WaitAsync(TimeSpan.FromSeconds(20));
+
+        // Let the loop reach the second item, which now waits for the single slot.
+        await Task.Delay(300);
+        pause.Pause();
+        source.ReleaseFirst.TrySetResult();
+
+        await Task.Delay(400);
+        Assert.False(runTask.IsCompleted);
+        Assert.Equal(["first"], source.Started);
+
+        pause.Resume();
+        Assert.True(await runTask.WaitAsync(TimeSpan.FromSeconds(20)));
+        Assert.Equal(["first", "second"], source.Started);
+    }
+
     [Fact]
     public async Task A_paused_job_ends_when_it_is_cancelled()
     {

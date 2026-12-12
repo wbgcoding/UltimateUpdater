@@ -65,6 +65,24 @@ public class ProblemReportTests : IDisposable
         Assert.Contains("not found", text);
     }
 
+    /// <summary>The report ends up in a public issue: the user name outside the profile folder and the machine name go the way the diagnostics bundle hides them.</summary>
+    [Fact]
+    public void Report_hides_the_user_name_outside_the_profile_and_the_machine_name()
+    {
+        var user = Environment.UserName;
+        var machine = Environment.MachineName;
+        Assert.True(user.Length >= 3 && machine.Length >= 3, "the scrub ignores names shorter than three characters");
+
+        var text = ProblemReport.BuildClipboardText(Input(
+            [Failure("Tool", $@"Could not reach {machine} for D:\{user}\tool.msi")],
+            [$@"10:00:00 W Cleanup: could not read D:\{user}\Projects\x on {machine}"]));
+
+        Assert.DoesNotContain(user, text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain(machine, text, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(@"D:\%USERNAME%\Projects\x", text);
+        Assert.Contains("%COMPUTERNAME%", text);
+    }
+
     [Fact]
     public void Report_keeps_to_three_failures_and_twenty_log_lines()
     {

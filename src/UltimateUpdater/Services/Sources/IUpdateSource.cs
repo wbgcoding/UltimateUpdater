@@ -67,6 +67,13 @@ public interface IUpdateSource
     /// </summary>
     string? DescribeInstall(UpdateItem item) => null;
 
+    /// <summary>
+    /// True when one install runs a tool-wide command that ignores the row (rustup update, gcloud components update,
+    /// vcpkg upgrade): letting one row through updates every row of the source. The automatic run treats such a
+    /// source as one unit, so a filtered-out row keeps all of them back.
+    /// </summary>
+    bool InstallsWholeSource => false;
+
     /// <summary>True when <see cref="DescribeInstall"/> returns a command line (shown in a monospace face), false for a sentence.</summary>
     bool DescribesCommand => false;
 
