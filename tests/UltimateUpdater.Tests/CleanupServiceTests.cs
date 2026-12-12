@@ -1244,6 +1244,31 @@ public class CleanupServiceTests : IDisposable
         }
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_stopped_or_timed_out_disk_cleanup_still_counts_what_it_removed(bool stopped)
+    {
+        var delivery = PartFolder(stopped ? "do-stop" : "do-time");
+        var reports = PartFolder(stopped ? "wer-stop" : "wer-time", ("r.wer", 400));
+        var service = new CleanupService(_logging)
+        {
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [delivery] : [reports],
+        };
+        var before = service.MeasureDiskCleanupParts(CancellationToken.None);
+        var expected = TestSizes.Allocated(Path.Combine(reports, "r.wer"));
+        File.Delete(Path.Combine(reports, "r.wer"));
+        var early = new CleanupOutcome(0, 0, 0, WasStopped: stopped, TimedOut: !stopped);
+
+        var outcome = service.AfterEarlyEnd(early, before, null, measureAgain: true);
+
+        Assert.Equal(expected, outcome.FreedBytes);
+        Assert.Equal(stopped, outcome.WasStopped);
+        Assert.Equal(!stopped, outcome.TimedOut);
+        Assert.Equal(0, service.AfterEarlyEnd(early, before, null, measureAgain: false).FreedBytes);
+    }
+
     [Fact]
     public void Disk_cleanup_freed_is_before_minus_after()
     {

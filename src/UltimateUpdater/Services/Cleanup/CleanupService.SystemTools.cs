@@ -200,7 +200,7 @@ public partial class CleanupService
                 {
                     var waited = await WaitForDiskCleanupAsync(process, DiskCleanupLimit, cancellationToken);
                     if (waited is { } early)
-                        return early;
+                        return AfterEarlyEnd(early, before, previous ? MeasureWindowsOld : null, measureAgain: !(previous && early.WasStopped));
                 }
 
                 // cleanmgr reports nothing about what it freed. The parts that sit in a known folder are measured
@@ -283,6 +283,23 @@ public partial class CleanupService
     /// many superseded updates, so the cap is generous; it only exists so a hung cleanmgr cannot hold the
     /// run for ever.</summary>
     internal static readonly TimeSpan DiskCleanupLimit = TimeSpan.FromMinutes(30);
+
+    /// <summary>
+    /// A run that was stopped or hit the time limit has still removed whatever cleanmgr got to before it was
+    /// ended: the parts are measured again (no cancellation, the run is already over) so the row reports that
+    /// instead of 0 B. After a Stop, Windows.old is not measured again: walking a large old installation would
+    /// hold the stop for minutes.
+    /// </summary>
+    internal CleanupOutcome AfterEarlyEnd(
+        CleanupOutcome early, IReadOnlyList<CleanupEntry> before,
+        Func<CancellationToken, IReadOnlyList<CleanupEntry>>? measure, bool measureAgain)
+    {
+        if (!measureAgain)
+            return early;
+
+        var parts = FreedByParts(before, CancellationToken.None, measure);
+        return early with { FreedBytes = parts.FreedBytes, DeletedFiles = parts.DeletedFiles };
+    }
 
     /// <summary>
     /// Waits for cleanmgr to end. Returns null when it did; otherwise the outcome that ends the target early
