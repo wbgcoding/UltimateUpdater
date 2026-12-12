@@ -9,10 +9,10 @@ namespace UltimateUpdater.Tests;
 /// </summary>
 public class WindowsUpdateBusyTests
 {
-    private static async Task<List<UpdateItem>> Drain(WindowsUpdateSource source)
+    private static async Task<List<UpdateItem>> Drain(WindowsUpdateSource source, CancellationToken token = default)
     {
         var items = new List<UpdateItem>();
-        await foreach (var item in source.ScanAsync(CancellationToken.None))
+        await foreach (var item in source.ScanAsync(token))
             items.Add(item);
         return items;
     }
@@ -85,6 +85,63 @@ public class WindowsUpdateBusyTests
         await Task.Delay(300);
 
         Assert.Empty(await Drain(source));
+        Assert.Equal(2, searches);
+    }
+
+    [Fact]
+    public async Task A_scan_stopped_by_the_user_leaves_its_search_behind_and_the_next_scan_does_not_start_another()
+    {
+        using var release = new ManualResetEventSlim();
+        var searches = 0;
+        var source = Source(_ => { Interlocked.Increment(ref searches); release.Wait(); return []; });
+        using var stop = new CancellationTokenSource();
+
+        try
+        {
+            var first = Drain(source, stop.Token);
+            await Task.Delay(50);
+            await stop.CancelAsync();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => first);
+
+            await Assert.ThrowsAsync<WindowsUpdateBusyException>(() => Drain(source));
+
+            Assert.Equal(1, searches);
+        }
+        finally
+        {
+            release.Set();
+        }
+    }
+
+    [Fact]
+    public async Task A_scan_after_a_stop_waits_for_the_search_left_behind_and_then_searches_afresh()
+    {
+        using var release = new ManualResetEventSlim();
+        var searches = 0;
+        var source = new WindowsUpdateSource(new LoggingService(), new FakeWindowsUpdateApi(), TimeProvider.System)
+        {
+            SearchTimeout = TimeSpan.FromSeconds(10),
+            SearchOverride = _ =>
+            {
+                if (Interlocked.Increment(ref searches) == 1)
+                    release.Wait();
+                return [];
+            },
+        };
+        using var stop = new CancellationTokenSource();
+
+        var first = Drain(source, stop.Token);
+        await Task.Delay(50);
+        await stop.CancelAsync();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => first);
+
+        var second = Drain(source);
+        await Task.Delay(100);
+        Assert.False(second.IsCompleted, "the second scan waits for the first search");
+        Assert.Equal(1, searches);
+
+        release.Set();
+        Assert.Empty(await second);
         Assert.Equal(2, searches);
     }
 }
