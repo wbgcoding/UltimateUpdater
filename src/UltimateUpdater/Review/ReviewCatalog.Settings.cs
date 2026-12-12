@@ -37,9 +37,18 @@ internal static partial class ReviewCatalog
             {
                 var window = (SettingsWindow)scene.Window;
                 window.RebuildSearch();
-                window.SettingsSearchBox.Text = "wiederherst";
+                // A half-typed word in the language of the shot, so the list shows real matches in every language.
+                window.SettingsSearchBox.Text = s.Language == "de" ? "wiederherst" : "restor";
                 window.RefreshSearch();
                 await ReviewPump.SettleAsync(300);
+
+                // The result list is the filtered view of the settings: it lives in a popup window of its own, which
+                // the window shot never contains, so it gets its own picture.
+                if (window.SettingsSearchPopup.Child is FrameworkElement results)
+                {
+                    scene.Popups.Add(("results", results));
+                    scene.AddCleanup(() => window.SettingsSearchPopup.IsOpen = false);
+                }
             };
             return Task.FromResult(scene);
         });
