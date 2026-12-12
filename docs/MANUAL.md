@@ -46,23 +46,41 @@ and asks once for all of them: close the programs and continue, skip those updat
 
 ## Uninstalling
 
-The Uninstall button in the toolbar (Ctrl+U) opens a window of its own that lists what is installed, in four
-tabs: programs and Store apps, package manager entries, drivers and Windows updates. Each tab shows how many
-entries it holds; a kind with no entry has no tab. Every row shows its publisher, version, size, install date,
-how it would be removed (silently, in the program's own window, or not automatically) and a risk level. The
-list from the last opening shows at once and is checked again in the background; you can tick rows right away,
-and the Uninstall button works once the check is done. A ticked row the check no longer finds, or can no longer
-remove, is unticked, and the footer names it.
+The Uninstall button in the toolbar (Ctrl+U) opens a window of its own that lists what is installed, in tabs:
+programs and Store apps, package manager entries and, once Show system entries is on in the Filter menu, drivers
+and Windows updates. Each tab shows how many entries it holds; a kind with no entry has no tab. Every row shows
+the name with publisher and version, the size, the install date, when Windows last saw the program started (Last
+used, only in a wide window) and a risk level. A program that opens its own window instead of running silently
+carries a tag saying so. The list from the last opening shows at once and is checked again in the background;
+you can tick rows right away, and the Uninstall button works once the check is done. A ticked row the check no
+longer finds, or can no longer remove, is unticked, and the footer names it.
 
 A click anywhere on a row ticks or unticks it, Shift+click ticks the range from the last click, and Space ticks
 the focused row. The box in the table header (or Ctrl+A) ticks every row of the tab on show except Risky ones and
 clears them all on the next click; a Risky row is ticked only by its own click. Ticks stay when you switch tabs or
-reload the list, and the footer counts them across all tabs with their total size; Clear selection unticks
-everything. A selection with Risky rows lists them with the reason and asks you to tick that you understand they
-can affect Windows or other programs before the Uninstall button works. Rows that cannot be removed automatically
-show a lock and say why on the row. They are hidden by default; Hide entries that can't be removed in the toolbar
-shows them again and the choice is kept. A search with no match in the tab on show offers the tabs that have
-matches. Stop lets the removals already running finish and starts no further one.
+reload the list, and the footer counts them across all tabs with their total size; Select none unticks
+everything. Rows that cannot be removed automatically show a lock and say why on the row. They are hidden by
+default; Hide entries that can't be removed in the Filter menu shows them again and the choice is kept. A search
+with no match in the tab on show offers the tabs that have matches. Stop lets the removals already running finish
+and starts no further one.
+
+The search box looks through name, publisher, folder and command (Ctrl+F jumps to it, Esc clears it). The Filter
+menu narrows the list by risk, by type (programs or Store apps), by installed in the last 30 days and by a
+minimum size, and holds the switches for hiding entries that can't be removed, hiding games and showing system
+entries. It also offers Suggested clean-ups: the same program installed twice, a program whose folder is empty
+and a program unused for a long time, each of which you can tick as a group or hide. Rescan (F5) reads the list
+again. The button next to it copies the list or saves it as a CSV file. The context menu of a row opens its
+folder, copies its name or its uninstall command, searches the web for it and, where the program offers them,
+starts its Repair or Change. Find old program leftovers looks for folders of programs that are no longer
+installed; nothing is removed without your choice. The question mark in the title bar (or F1) opens the help
+page with these keys.
+
+Pressing Uninstall first shows a confirmation. It lists the programs with the reason for their rating, their size
+and risk level, says how much room they free, whether a restore point comes first, and that programs without a
+silent mode show their own window. A selection with Risky rows also asks you to tick that these can affect Windows
+or other programs before its Uninstall button works. A progress window then shows each program's state; for a
+program that failed, Details shows the tool's own words. A program that needs a restart to finish says so, and
+the window offers Restart now or Later; the PC is never restarted without that click and a five-minute warning.
 
 When the run ends, a summary line counts what was removed, what failed and how many leftovers were
 removed. For every removed program the window then looks for what it left behind (its folders, registry

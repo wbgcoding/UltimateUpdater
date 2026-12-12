@@ -43,12 +43,8 @@ it in one go. A separate cleanup window frees disk space and runs Windows' own m
   their own update page.
 - Comes with a cleanup window for temp files, caches, old drivers, old Python versions, the component
   store, drive optimisation and system repair, each with its size and a risk level.
-- Comes with an uninstall window (Ctrl+U) that lists installed programs, Store apps, package manager
-  entries, drivers and Windows updates with their size, how they would be removed and a risk level;
-  entries that can affect Windows or other programs need an extra confirmation.
-  A restore point is made first when a removal needs administrator rights or is rated risky, and the
-  leftovers it removes can be restored from the history for 14 days. A row in the update table offers
-  Uninstall too when it maps to exactly one installed program.
+- Comes with an uninstall window (Ctrl+U) for programs, Store apps, package manager entries, drivers and
+  Windows updates; see [Uninstall](#uninstall).
 - Lets you undo: an optional restore point before the first admin batch, a registry backup before
   registry cleanup, a driver export before a driver package is removed, and a rollback to the previous
   version for winget packages.
@@ -78,6 +74,23 @@ long time, so you opt in when you want it.
 - Drive optimisation (TRIM for SSDs, defragmentation for hard drives) and system repair (`sfc`, DISM)
 
 You can close the window while a cleanup runs; the toolbar button keeps spinning until it is done.
+
+## Uninstall
+
+<p align="center">
+  <img src="docs/images/uninstaller-window.png" width="780" alt="Uninstall window listing installed programs with size and risk level">
+</p>
+
+The Uninstall button opens a window of its own with everything installed on the PC: desktop programs, Store apps,
+package manager entries, drivers and Windows updates. Each row shows its size and a risk level, and programs that
+open their own window instead of running silently say so; drivers and Windows updates stay hidden unless you ask
+for them.
+
+Tick what should go and press Uninstall. The confirmation lists every program with its size and risk level and
+says whether a restore point comes first; by default it is created when a removal needs administrator
+rights or is rated risky. After a program's own uninstaller has run, the app looks for leftover files and registry keys; you
+choose which of them go, and they move to a quarantine first, so Restore leftovers in the history brings them back for
+14 days.
 
 ## Supported sources
 
