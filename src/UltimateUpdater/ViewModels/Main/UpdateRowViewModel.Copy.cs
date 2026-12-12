@@ -1,9 +1,11 @@
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Services.App;
+using UltimateUpdater.Services.Formatting;
 
 namespace UltimateUpdater.ViewModels.Main;
 
 // The row menu's "Copy" entries: name, package id, and "Name: old -> new" for a bug report or a chat message.
+// Name and the version change start with the name, which a registry entry can write: a start like a formula is defused (the same rule as the list copy), so a paste into a spreadsheet cell runs nothing.
 public partial class UpdateRowViewModel
 {
     /// <summary>Where copied text goes; a test swaps in its own (the real clipboard is shared with the user's session).</summary>
@@ -32,13 +34,13 @@ public partial class UpdateRowViewModel
     public string CopyVersionChangeHeader => LocalizationService.Instance["CopyVersionChange"];
 
     [RelayCommand]
-    private void CopyName() => CopyText(Name);
+    private void CopyName() => CopyText(CsvWriter.DefuseFormula(Name));
 
     [RelayCommand(CanExecute = nameof(CanCopyId))]
     private void CopyId() => CopyText(PackageId);
 
     [RelayCommand(CanExecute = nameof(CanCopyVersionChange))]
-    private void CopyVersionChange() => CopyText(VersionChangeText);
+    private void CopyVersionChange() => CopyText(CsvWriter.DefuseFormula(VersionChangeText));
 
     /// <summary>Another program can hold the clipboard for a moment; that is told to the user instead of failing silently.</summary>
     private static void CopyText(string text)
