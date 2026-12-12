@@ -17,13 +17,17 @@ internal readonly record struct ListedEntry(string Name, long Allocated, long Lo
 /// The files of one folder with their allocated size, read from the folder's own listing: the folder is opened
 /// no handle per file. By default a file that occupies space gets one more handle, for its link count: a file with a
 /// second name frees nothing when one name goes, so it counts 0, exactly as <see cref="VerifiedDelete"/> does. A
-/// caller walking a big tree passes <c>linkAware: false</c> and gets the plain allocation: that handle per file made
-/// a scan of hundreds of thousands of cache files many times slower than the listing itself.
-/// second name frees nothing when one name goes, so it counts 0, exactly as <see cref="VerifiedDelete"/> does.
+/// caller walking a big tree passes <see cref="ScanLinkCheckFloorBytes"/> as the floor: that handle per file made
+/// a scan of hundreds of thousands of cache files many times slower than the listing itself, so only files at or
+/// above the floor (few handles, almost all bytes) get the check and smaller ones count their plain allocation.
 /// The folder is opened as itself (a link is not followed), and a folder that cannot be opened lists nothing.
 /// </summary>
 internal static class AllocatedSizeListing
 {
+    /// <summary>The size from which a big-tree scan still asks a file for its link count (1 MB): a smaller file
+    /// counts its plain allocation, so the error a hardlinked small file adds stays small.</summary>
+    internal const long ScanLinkCheckFloorBytes = 1024 * 1024;
+
     private const uint ListDirectory = 0x1;
     private const uint Synchronize = 0x00100000;
     private const uint ShareAll = 0x7;
@@ -53,9 +57,10 @@ internal static class AllocatedSizeListing
 
     /// <summary>The same listing with each file's name and last write time. <paramref name="onError"/> runs when
     /// the folder cannot be opened or the listing breaks part-way, for a caller that counts unreadable folders;
-    /// what was listed before the break is kept. <paramref name="linkAware"/> false skips the per-file link check
-    /// (a file with a second name then counts its full allocation).</summary>
-    internal static IEnumerable<ListedEntry> Entries(string directory, Action? onError, bool linkAware = true)
+    /// what was listed before the break is kept. A file allocating less than <paramref name="linkCheckFloor"/>
+    /// skips the per-file link check (a file with a second name then counts its full allocation); the default 0
+    /// checks every file that holds space.</summary>
+    internal static IEnumerable<ListedEntry> Entries(string directory, Action? onError, long linkCheckFloor = 0)
     {
         SafeFileHandle? handle = null;
 
@@ -103,10 +108,9 @@ internal static class AllocatedSizeListing
                 foreach (var (name, allocated, logical, writeTime) in batch)
                 {
                     // A file that holds no space (a small one kept in the folder record, a cloud placeholder)
-                    // frees nothing and needs no link check.
-                    yield return new ListedEntry(
-                        name, linkAware && allocated > 0 && VerifiedDelete.IsHardLinked(prefix + name) ? 0 : allocated, logical,
-                        FromFileTime(writeTime));
+                    // frees nothing and needs no link check; nor does one below the caller's floor.
+                    var linked = allocated > 0 && allocated >= linkCheckFloor && VerifiedDelete.IsHardLinked(prefix + name);
+                    yield return new ListedEntry(name, linked ? 0 : allocated, logical, FromFileTime(writeTime));
                 }
 
                 if (broke)

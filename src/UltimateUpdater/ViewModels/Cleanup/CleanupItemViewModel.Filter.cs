@@ -57,20 +57,21 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     }
 
     /// <summary>
-    /// What the per-drive "and N more" items add to the figures although a run will not touch them: on a recycle-bin drive where the
-    /// search hides a row, the run is limited to the listed, visible, ticked rows (like an unticked row), so the items the list
-    /// left out of that drive stay in the bin.
+    /// What the per-drive "and N more" items add to the figures although a run will not touch them: on a recycle-bin drive where a
+    /// listed row is unticked or hidden by the search, the run is limited to the listed, visible, ticked rows (see
+    /// <see cref="CleanupService.PlanRecycleBinEmpty"/>), so the items the list left out of that drive stay in the bin. The same
+    /// rule picks the drive note ("not cleaned"), see <see cref="DriveKeepsOmittedItems"/>.
     /// </summary>
-    private (long Bytes, int Files) OmittedHeldBackByFilter()
+    private (long Bytes, int Files) OmittedHeldBack()
     {
-        if (_entryQuery is null || !GroupsByDrive)
+        if (!GroupsByDrive)
             return (0, 0);
 
         long bytes = 0;
         var files = 0;
         foreach (var drive in _recycleBinDrives)
         {
-            if (drive.OmittedCount <= 0 || !DriveHasHiddenRow(drive))
+            if (drive.OmittedCount <= 0 || !DriveKeepsOmittedItems(drive))
                 continue;
 
             bytes += drive.OmittedBytes;
@@ -80,8 +81,16 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         return (bytes, files);
     }
 
-    private bool DriveHasHiddenRow(RecycleBinDriveSummary drive) =>
-        Entries.Any(e => string.Equals(e.DriveLabel, drive.Label, StringComparison.Ordinal) && IsEntryHiddenByFilter(e));
+    /// <summary>True when a listed row of the drive is unticked or hidden by the search: a run then cleans the listed, ticked, visible rows only and leaves the drive's omitted items alone.</summary>
+    private bool DriveKeepsOmittedItems(RecycleBinDriveSummary drive) =>
+        Entries.Any(e => string.Equals(e.DriveLabel, drive.Label, StringComparison.Ordinal) && (!e.IsSelected || IsEntryHiddenByFilter(e)));
+
+    /// <summary>The ticks or the search changed what a run cleans: the selected figures and the per-drive notes are read again together, since both follow the same rule.</summary>
+    private void RefreshEntryFiguresAndDriveNotes()
+    {
+        RaiseSelectedEntryFigures();
+        ApplyDriveNotes();
+    }
 
     /// <summary>Narrows the detail list to the rows that match the search, or shows all of them again for a null query. What a run would clean follows: the figures drop the hidden ticked rows.</summary>
     internal void FilterEntries(string? query)
@@ -90,9 +99,6 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         _entryQuery = query;
         EntriesView.Filter = query is null ? null : entry => entry is CleanupEntryViewModel row && EntryMatches(query, row);
         if (changed)
-        {
-            RaiseSelectedEntryFigures();
-            ApplyDriveNotes();
-        }
+            RefreshEntryFiguresAndDriveNotes();
     }
 }
