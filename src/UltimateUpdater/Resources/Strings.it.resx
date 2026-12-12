@@ -541,7 +541,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Aggiornamenti dell'app</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Controlla la disponibilità di una nuova versione di Ultimate Updater.</value>
+    <value>Controlla la disponibilità di una nuova versione di Ultimate Updater</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>Controlla ora</value>

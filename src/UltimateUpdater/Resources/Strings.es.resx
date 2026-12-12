@@ -541,7 +541,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Actualizaciones de la aplicación</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Busca una nueva versión de Ultimate Updater.</value>
+    <value>Busca una nueva versión de Ultimate Updater</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>Buscar ahora</value>

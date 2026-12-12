@@ -37,9 +37,18 @@ internal static partial class ReviewCatalog
             {
                 var window = (SettingsWindow)scene.Window;
                 window.RebuildSearch();
-                window.SettingsSearchBox.Text = "wiederherst";
+                // A half-typed word in the language of the shot, so the list shows real matches in every language.
+                window.SettingsSearchBox.Text = s.Language == "de" ? "wiederherst" : "restor";
                 window.RefreshSearch();
                 await ReviewPump.SettleAsync(300);
+
+                // The result list is the filtered view of the settings: it lives in a popup window of its own, which
+                // the window shot never contains, so it gets its own picture.
+                if (window.SettingsSearchPopup.Child is FrameworkElement results)
+                {
+                    scene.Popups.Add(("results", results));
+                    scene.AddCleanup(() => window.SettingsSearchPopup.IsOpen = false);
+                }
             };
             return Task.FromResult(scene);
         });
@@ -123,8 +132,9 @@ internal static partial class ReviewCatalog
             }
             else
             {
-                var entry = window.SettingsNav.Items.OfType<ListBoxItem>().First(i => (string)i.Tag == sectionTag);
-                window.ScrollToSection(entry);
+                // Selects the entry as a click on it does; scrolling alone leaves the highlight where it was, because
+                // the position only drives the highlight once a section list click has arrived.
+                window.ScrollToSection(sectionTag);
             }
 
             await ReviewPump.SettleAsync(900);

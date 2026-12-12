@@ -7,6 +7,28 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="SettingsStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- The data folder path: selectable text that reads like the description lines of the rows below.
+                 The stock text box template keeps a minimum height, its own outline and a text area exactly one
+                 line high, which cuts the descenders of the path; this one is the text plus a little room under it. -->
+            <Style x:Key="DataFolderPath" TargetType="TextBox">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border x:Name="Frame" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}"
+                                    BorderBrush="Transparent" BorderThickness="0,0,0,1">
+                                <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -32,7 +54,7 @@
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsDataFolder]}"/>
                         <TextBox x:Name="DataFolderPathText" Text="{Binding DataFolder, Mode=OneWay}"
-                                 IsReadOnly="True" BorderThickness="0" Padding="0" FontSize="12"
+                                 Style="{StaticResource DataFolderPath}" IsReadOnly="True" Padding="0,1,0,2" FontSize="12"
                                  Background="Transparent"
                                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                  TextWrapping="NoWrap" ToolTip="{Binding DataFolder}"

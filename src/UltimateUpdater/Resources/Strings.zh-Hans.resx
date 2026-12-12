@@ -541,7 +541,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>应用更新</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>检查 Ultimate Updater 是否有新版本。</value>
+    <value>检查 Ultimate Updater 是否有新版本</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>立即检查</value>

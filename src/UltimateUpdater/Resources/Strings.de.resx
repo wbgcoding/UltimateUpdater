@@ -541,7 +541,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>App-Updates</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Nach einer neuen Version von Ultimate Updater suchen.</value>
+    <value>Nach einer neuen Version von Ultimate Updater suchen</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>Jetzt prüfen</value>
