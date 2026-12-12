@@ -374,6 +374,10 @@ public partial class CleanupViewModel
             _entryProgressTimer.Stop();
             _pendingEntryProgress.Clear();
 
+            // A target may swallow the stop (Disk Cleanup answers with WasStopped instead of throwing), so the lanes end normally. A run the user stopped that left a target stopped is still a stopped run, never "finished".
+            if (!cancelled && _stopRequested && selected.Any(i => i.RunState == CleanupTargetState.Stopped))
+                cancelled = true;
+
             foreach (var item in selected)
             {
                 item.IsWaiting = false;

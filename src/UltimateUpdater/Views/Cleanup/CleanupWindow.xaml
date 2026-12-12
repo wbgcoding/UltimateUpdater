@@ -553,9 +553,21 @@
                          animated window property (DisplayFreed). Same reason the arc's geometry is
                          assigned there, an ancestor binding does not resolve once the render harness has
                          detached this content from its window. -->
+                    <!-- Success green, except for a run that was stopped before it freed anything: that one has
+                         no success to show and reads like the idle figure. -->
                     <TextBlock x:Name="FreedNumber" FontSize="44" FontWeight="SemiBold"
-                               HorizontalAlignment="Center" Style="{StaticResource TabularNumberText}"
-                               Foreground="{DynamicResource SystemFillColorSuccessBrush}"/>
+                               HorizontalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource TabularNumberText}">
+                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding FinishedFigureIsNeutral}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </StackPanel>
             </Grid>
         </Grid>
