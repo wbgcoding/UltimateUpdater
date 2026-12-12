@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using UltimateUpdater.Services.Automation;
 using static UltimateUpdater.Services.Platform.ComLateBound;
 using static UltimateUpdater.Services.Startup.StartupReadHelpers;
 
@@ -13,17 +14,19 @@ internal sealed class ScheduledTaskReader
     private readonly LoggingService _logging;
     private readonly Func<object?> _createService;
     private readonly TimeSpan _timeout;
+    private readonly string? _ownExecutable;
 
     public ScheduledTaskReader(LoggingService logging)
         : this(logging, () => CreateComObject("Schedule.Service"), ReadTimeout)
     {
     }
 
-    internal ScheduledTaskReader(LoggingService logging, Func<object?> createService, TimeSpan timeout)
+    internal ScheduledTaskReader(LoggingService logging, Func<object?> createService, TimeSpan timeout, string? ownExecutable = null)
     {
         _logging = logging;
         _createService = createService;
         _timeout = timeout;
+        _ownExecutable = ownExecutable ?? Environment.ProcessPath;
     }
 
     public async Task<ScheduledTaskReadResult> ReadAsync(CancellationToken cancellationToken = default)
@@ -39,7 +42,7 @@ internal sealed class ScheduledTaskReader
             await _readGate.WaitAsync(token).ConfigureAwait(false);
             try
             {
-                new Scan(_logging, progress, token).Read(_createService);
+                new Scan(_logging, progress, token, _ownExecutable).Read(_createService);
             }
             finally
             {
@@ -88,12 +91,11 @@ internal sealed class ScheduledTaskReader
         }
     }
 
-    private sealed class Scan(LoggingService logging, ReadProgress progress, CancellationToken token)
+    private sealed class Scan(LoggingService logging, ReadProgress progress, CancellationToken token, string? ownExecutable)
     {
         private const string RootPath = @"\";
         private const int IncludeHiddenTasks = 1;
         private const int ExecActionType = 0;
-        private const string OwnTaskPrefix = "UltimateUpdater ";
         // Task Scheduler reports "never" as 1899-12-30 or 1999-11-30 depending on the field and version.
         private static readonly DateTime NoRunDate = new(2000, 1, 1);
 
@@ -227,8 +229,8 @@ internal sealed class ScheduledTaskReader
                 1 => StartupTaskRunLevel.Highest,
                 _ => (StartupTaskRunLevel?)null,
             };
-            var isOwn = name.Length > OwnTaskPrefix.Length && name.StartsWith(OwnTaskPrefix, StringComparison.OrdinalIgnoreCase);
             var (executable, command) = ReadAction(actions);
+            var isOwn = OwnTaskName.Is(path, executable, ownExecutable);
             var entry = new StartupEntry
             {
                 Kind = StartupKind.Task,

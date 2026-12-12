@@ -21,7 +21,7 @@ public class StartupWorkerTests
         public HashSet<string> FolderFiles { get; } = new(StringComparer.OrdinalIgnoreCase) { "Chat.lnk" };
         public Dictionary<string, int> Types { get; } = new(StringComparer.OrdinalIgnoreCase) { ["Spooler"] = 0x10, ["Tcpip"] = 0x1 };
         public HashSet<string> TasksPresent { get; } = new(StringComparer.OrdinalIgnoreCase)
-            { @"\Vendor\Updater", @"\Microsoft\Windows\Defrag\Scheduled", @"\UltimateUpdater Scan" };
+            { @"\Vendor\Updater", @"\Microsoft\Windows\Defrag\Scheduled", @"\UltimateUpdater Scan S-1-5-21-1-2-3-1001", @"\Vendor\UltimateUpdater Sync" };
         public Dictionary<string, string[]> Dependents { get; } = new(StringComparer.OrdinalIgnoreCase);
         public List<string> Calls { get; } = [];
         public Exception? Throw { get; set; }
@@ -243,10 +243,14 @@ public class StartupWorkerTests
         system.Calls.Clear();
         Assert.Equal(["task-microsoft"], Details(await Run(system, new StartupChangeRequest { Action = StartupChangeRequest.TaskDelete, Path = @"\Microsoft\Windows\Defrag\Scheduled" })));
         Assert.Equal(["task-microsoft"], Details(await Run(system, new StartupChangeRequest { Action = StartupChangeRequest.TaskRun, Path = @"\Microsoft\Windows\Defrag\Scheduled" })));
-        Assert.Equal(["task-own"], Details(await Run(system, new StartupChangeRequest { Action = StartupChangeRequest.TaskEnabled, Path = @"\UltimateUpdater Scan", Enabled = false })));
+        Assert.Equal(["task-own"], Details(await Run(system, new StartupChangeRequest { Action = StartupChangeRequest.TaskEnabled, Path = @"\UltimateUpdater Scan S-1-5-21-1-2-3-1001", Enabled = false })));
         Assert.Equal(["task-path"], Details(await Run(system, new StartupChangeRequest { Action = StartupChangeRequest.TaskRun, Path = @"C:\evil.exe" })));
         Assert.Equal(["no-such-task"], Details(await Run(system, new StartupChangeRequest { Action = StartupChangeRequest.TaskRun, Path = @"\Vendor\Missing" })));
         Assert.Empty(system.Calls);
+
+        // A foreign task that only borrows the name is an ordinary entry, not the app's own.
+        Assert.Equal(["ok"], Details(await Run(system, new StartupChangeRequest { Action = StartupChangeRequest.TaskEnabled, Path = @"\Vendor\UltimateUpdater Sync", Enabled = false })));
+        Assert.Equal(@"task \Vendor\UltimateUpdater Sync=False", string.Join('|', system.Calls));
     }
 
     [Theory]

@@ -7,17 +7,20 @@ namespace UltimateUpdater.Tests;
 
 public class ScheduledTaskReaderLogicTests
 {
+    private const string OwnExe = @"C:\Program Files\Example\app.exe";
+    private const string Sid = "S-1-5-21-1-2-3-1001";
+
     [Fact]
     public async Task Denied_tasks_and_folders_are_counted_and_other_rows_are_preserved()
     {
-        const string ownName = "UltimateUpdater Fixture";
-        var task = new RegisteredTask($@"\Allowed\{ownName}", ownName, () => new Definition(
-            new Items(new Handler(), new Exec(@"C:\Program Files\Example\app.exe", "--quiet"),
+        const string ownName = "UltimateUpdater Scan S-1-5-21-1-2-3-1001";
+        var task = new RegisteredTask($@"\{ownName}", ownName, () => new Definition(
+            new Items(new Handler(), new Exec(OwnExe, "--quiet"),
                 new Exec(@"C:\other.exe", "")),
             new Items(new Trigger(8), new Trigger(9), new Trigger(2), new Trigger(11))));
         var denied = new Folder(@"\Denied", Denied, Denied);
-        var allowed = new Folder(@"\Allowed", () => new Items(task));
-        var root = new Folder(@"\", () => new Items(new RegisteredTask(@"\DeniedTask", "DeniedTask", Denied)),
+        var allowed = new Folder(@"\Allowed", () => new Items());
+        var root = new Folder(@"\", () => new Items(new RegisteredTask(@"\DeniedTask", "DeniedTask", Denied), task),
             () => new Items(denied, allowed));
         var reader = Reader(path => path switch
         {
@@ -45,10 +48,36 @@ public class ScheduledTaskReaderLogicTests
         Assert.Equal("Example", entry.Account);
         Assert.Equal("Fixture author", entry.Author);
         Assert.Equal("Fixture description", entry.Description);
-        Assert.Equal(@"C:\Program Files\Example\app.exe", entry.ExecutablePath);
-        Assert.Equal("\"C:\\Program Files\\Example\\app.exe\" --quiet", entry.Command);
+        Assert.Equal(OwnExe, entry.ExecutablePath);
+        Assert.Equal($"\"{OwnExe}\" --quiet", entry.Command);
         Assert.Equal(StartupTaskTriggers.Boot | StartupTaskTriggers.Logon | StartupTaskTriggers.Time |
             StartupTaskTriggers.Other, entry.Triggers);
+    }
+
+    [Fact]
+    public async Task A_foreign_task_that_borrows_the_apps_name_is_neither_own_nor_locked()
+    {
+        var lookalike = new RegisteredTask(@"\Vendor\UltimateUpdater Sync", "UltimateUpdater Sync", () => new Definition(
+            new Items(new Exec(@"C:\Vendor\sync.exe", "")), new Items(new Trigger(9))));
+        var wrongExe = new RegisteredTask($@"\UltimateUpdater Scan {Sid}", $"UltimateUpdater Scan {Sid}", () => new Definition(
+            new Items(new Exec(@"C:\Vendor\sync.exe", "")), new Items(new Trigger(9))));
+        var vendor = new Folder(@"\Vendor", () => new Items(lookalike));
+        var root = new Folder(@"\", () => new Items(wrongExe), () => new Items(vendor));
+        var reader = Reader(path => path switch
+        {
+            @"\" => root,
+            @"\Vendor" => vendor,
+            _ => throw new InvalidOperationException("Unexpected folder."),
+        });
+
+        var result = await reader.ReadAsync();
+
+        Assert.Equal(2, result.Entries.Count);
+        Assert.All(result.Entries, entry =>
+        {
+            Assert.False(entry.IsOwn);
+            Assert.False(entry.Locked);
+        });
     }
 
     [Fact]
@@ -94,7 +123,7 @@ public class ScheduledTaskReaderLogicTests
     }
 
     private static ScheduledTaskReader Reader(Func<string, object> getFolder, TimeSpan? timeout = null) =>
-        new(new LoggingService(_ => { }), () => new Scheduler(getFolder), timeout ?? TimeSpan.FromSeconds(10));
+        new(new LoggingService(_ => { }), () => new Scheduler(getFolder), timeout ?? TimeSpan.FromSeconds(10), OwnExe);
 
     private static object Denied() => throw new UnauthorizedAccessException();
 
@@ -186,7 +215,7 @@ public class ScheduledTaskReaderTests
         var action = objects.Track(Invoke(actions, "Create", 0))!;
         var image = Path.Combine(Environment.SystemDirectory, "whoami.exe");
         SetProperty(action, "Path", image);
-        var name = $"UltimateUpdater Reader Test {Guid.NewGuid():N}";
+        var name = $"UltimateUpdater Task-readertest-{Guid.NewGuid():N}"[..48] + $" {user}";
 
         try
         {
@@ -200,7 +229,7 @@ public class ScheduledTaskReaderTests
 
         try
         {
-            var result = await CreateReader().ReadAsync();
+            var result = await CreateReader(image).ReadAsync();
             var own = Assert.Single(result.Entries, entry => entry.TaskPath == $@"\{name}");
             Assert.True(own.IsOwn);
             Assert.True(own.Locked);
@@ -214,5 +243,6 @@ public class ScheduledTaskReaderTests
         }
     }
 
-    private static ScheduledTaskReader CreateReader() => new(new LoggingService(_ => { }));
+    private static ScheduledTaskReader CreateReader(string? ownExecutable = null) =>
+        new(new LoggingService(_ => { }), () => CreateComObject("Schedule.Service"), TimeSpan.FromSeconds(20), ownExecutable);
 }
