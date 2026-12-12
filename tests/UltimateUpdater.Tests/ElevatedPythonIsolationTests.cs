@@ -32,6 +32,36 @@ public class ElevatedPythonIsolationTests
         }
     }
 
+    [Theory]
+    [InlineData("-m|pip|install|-I|x")]
+    [InlineData("-m|pip|install|--ignore-installed|-I|x")]
+    [InlineData("-c|print(1)|-I")]
+    [InlineData("script.py|-I")]
+    [InlineData("-W|ignore|-m|pip|-I")]
+    [InlineData("-Wignore|script.py|-I")]
+    [InlineData("-E|-m|pip|-I")]
+    public void An_I_after_the_module_or_script_is_that_programs_argument_and_the_interpreter_is_still_isolated(string joined)
+    {
+        var arguments = joined.Split('|');
+
+        var result = ProcessRunner.IsolatePython("python.exe", arguments);
+
+        Assert.Equal("-I", result[0]);
+        Assert.Equal(arguments.Length + 1, result.Count);
+    }
+
+    [Theory]
+    [InlineData("-I|-m|pip|list")]
+    [InlineData("-Im|pip|list")]
+    [InlineData("-E|-I|-m|pip|list")]
+    [InlineData("-W|ignore|-I|script.py")]
+    public void Interpreter_options_that_already_isolate_are_left_alone(string joined)
+    {
+        var arguments = joined.Split('|');
+
+        Assert.Equal(arguments, ProcessRunner.IsolatePython("python.exe", arguments));
+    }
+
     [Fact]
     public void An_unelevated_python_and_any_other_elevated_tool_are_left_alone()
     {

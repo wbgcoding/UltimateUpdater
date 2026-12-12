@@ -480,13 +480,47 @@ public static partial class ProcessRunner
 
     /// <summary>
     /// The arguments of a Python interpreter start with <c>-I</c> in front (isolated mode: no user site, no PYTHON*
-    /// variables, no current directory on the module path). Any other program, or arguments that already isolate,
-    /// come back unchanged.
+    /// variables, no current directory on the module path). Any other program, or interpreter options that already
+    /// isolate, come back unchanged. Only the interpreter's own options count: an <c>-I</c> after the module, the
+    /// <c>-c</c> code or the script is that program's argument (<c>pip install -I x</c> is pip's ignore-installed), so
+    /// it must not stop the interpreter from being isolated.
     /// </summary>
     internal static IReadOnlyList<string> IsolatePython(string executablePath, IReadOnlyList<string> arguments) =>
-        PythonInterpreterName.IsMatch(Path.GetFileName(executablePath)) && !arguments.Contains("-I", StringComparer.Ordinal)
+        PythonInterpreterName.IsMatch(Path.GetFileName(executablePath)) && !InterpreterIsIsolated(arguments)
             ? ["-I", .. arguments]
             : arguments;
+
+    /// <summary>True when an option cluster before the first <c>-m</c>, <c>-c</c> or script argument holds <c>-I</c>.</summary>
+    private static bool InterpreterIsIsolated(IReadOnlyList<string> arguments)
+    {
+        for (var i = 0; i < arguments.Count; i++)
+        {
+            var argument = arguments[i];
+
+            // a script, "-" (stdin) or "--": everything after is the program's
+            if (argument.Length < 2 || argument[0] != '-' || argument[1] == '-')
+                return false;
+
+            for (var c = 1; c < argument.Length; c++)
+            {
+                switch (argument[c])
+                {
+                    case 'I':
+                        return true;
+                    case 'm' or 'c':
+                        return false;
+                    case 'W' or 'X' or 'Q':
+                        // the rest of the cluster, or the next argument, is this option's value
+                        if (c == argument.Length - 1)
+                            i++;
+                        c = argument.Length;
+                        break;
+                }
+            }
+        }
+
+        return false;
+    }
 
     internal static void RemoveCodeLoadingVariables(IDictionary<string, string?> environment)
     {
