@@ -72,6 +72,36 @@ public class CleanupLockedRetryTests : IDisposable
     }
 
     [Fact]
+    public async Task A_retry_waits_at_a_closed_pause_gate_and_deletes_nothing_until_it_is_resumed()
+    {
+        var busy = Write(_root, "busy.tmp", 8192);
+        var held = new FileStream(busy, FileMode.Open, FileAccess.Read, FileShare.None);
+        try
+        {
+            var first = await FirstPass();
+            held.Dispose();
+
+            var gate = new Services.Install.PauseGate();
+            gate.Pause();
+            var retry = _service.RetryInUseAsync(Target(), first.InUsePaths!, CancellationToken.None, pause: gate);
+
+            await Task.Delay(500);
+            Assert.False(retry.IsCompleted);
+            Assert.True(File.Exists(busy));
+
+            gate.Resume();
+            var result = await retry.WaitAsync(TimeSpan.FromSeconds(30));
+
+            Assert.False(File.Exists(busy));
+            Assert.Equal(1, result.DeletedFiles);
+        }
+        finally
+        {
+            held.Dispose();
+        }
+    }
+
+    [Fact]
     public async Task A_file_still_held_at_the_retry_stays_skipped()
     {
         var busy = Write(_root, "busy.tmp", 8192);

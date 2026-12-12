@@ -174,6 +174,42 @@ public partial class CleanupViewModelTests
     }
 
     [Fact]
+    public async Task A_second_restore_while_one_is_pending_does_nothing()
+    {
+        var folder = PlantBackup();
+        var viewModel = Create(CreateSettings());
+        viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
+        viewModel.RestoreKeyExistsOverride = _ => false;
+        viewModel.ConfirmRestoreOverride = (_, _) => true;
+        var jobs = 0;
+        var release = new TaskCompletionSource<CleanupRestoreMessage?>();
+        viewModel.RunRestoreJobOverride = (_, _, _) =>
+        {
+            jobs++;
+            return jobs == 1 ? release.Task : Task.FromResult<CleanupRestoreMessage?>(new CleanupRestoreMessage { Type = "result", Restored = 1 });
+        };
+
+        var first = viewModel.RestoreFromHistoryAsync(RegistryArea());
+        for (var wait = 0; wait < 200 && Volatile.Read(ref jobs) == 0; wait++)
+            await Task.Delay(50);
+
+        Assert.Equal(1, jobs);
+
+        var second = await viewModel.RestoreFromHistoryAsync(RegistryArea());
+
+        Assert.Equal(string.Empty, second);
+        Assert.Equal(1, jobs);
+
+        release.SetResult(new CleanupRestoreMessage { Type = "result", Restored = 1 });
+        Assert.NotEqual(string.Empty, await first);
+
+        // Once the first one is over, a restore works again.
+        await viewModel.RestoreFromHistoryAsync(RegistryArea());
+        Assert.Equal(2, jobs);
+    }
+
+    [Fact]
     public async Task Restore_does_nothing_when_the_user_declines()
     {
         var folder = PlantBackup();
