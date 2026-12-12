@@ -213,6 +213,7 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <ToggleButton Grid.Row="0" Style="{StaticResource CleanupCardToggle}"
+                                          AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
                                           Content="{TemplateBinding Header}"
                                           ContentTemplate="{TemplateBinding HeaderTemplate}"
                                           IsChecked="{Binding IsExpanded, Mode=TwoWay,
@@ -253,6 +254,7 @@
                     <StackPanel>
                         <ToggleButton HorizontalAlignment="Left"
                                       Style="{StaticResource CleanupInlineToggle}"
+                                      AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}"
                                       Content="{TemplateBinding Header}"
                                       ContentTemplate="{TemplateBinding HeaderTemplate}"
                                       IsChecked="{Binding IsExpanded, Mode=TwoWay,

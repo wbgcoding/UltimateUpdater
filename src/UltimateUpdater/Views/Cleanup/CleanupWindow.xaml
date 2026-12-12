@@ -733,6 +733,7 @@
                                  second row. The template's header column is a real "*" column instead, so
                                  title and meta share ONE vertically centred line. -->
                             <Expander x:Name="GroupCard" Margin="0" IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
+                                      AutomationProperties.Name="{Binding Title}"
                                       Style="{StaticResource CleanupGroupCard}">
                                 <Expander.Visibility>
                                     <!-- A group whose every member is hidden by DefaultVisible must collapse

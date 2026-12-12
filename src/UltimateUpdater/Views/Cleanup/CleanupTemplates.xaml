@@ -572,6 +572,7 @@
                      per-row marking during a run (CleanupItemViewModel.ApplyEntryProgress), closed
                      means the run never even looks for the row a report belongs to. -->
                 <Expander Margin="0,6,0,0" IsExpanded="{Binding IsDetailsExpanded, Mode=TwoWay}"
+                          AutomationProperties.Name="{Binding DetailsHeaderText}"
                           Style="{StaticResource CleanupDetailsExpander}"
                           Visibility="{Binding HasEntries, Converter={StaticResource BoolToVisibility}}">
                     <Expander.Header>
