@@ -1182,6 +1182,47 @@ public class CleanupServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task Disk_cleanup_part_whose_folder_cannot_be_listed_is_not_measured_as_zero()
+    {
+        var denied = PartFolder("do-denied", ("a.bin", 1000));
+        var emptyReadable = PartFolder("wer-empty");
+        var user = System.Security.Principal.WindowsIdentity.GetCurrent().User!;
+        var rule = new System.Security.AccessControl.FileSystemAccessRule(
+            user, System.Security.AccessControl.FileSystemRights.ListDirectory,
+            System.Security.AccessControl.AccessControlType.Deny);
+        var info = new DirectoryInfo(denied);
+        var security = info.GetAccessControl();
+        security.AddAccessRule(rule);
+        info.SetAccessControl(security);
+        try
+        {
+            var service = new CleanupService(_logging)
+            {
+                DiskCleanupHandlerPresent = _ => true,
+                DiskCleanupFolders = part => part.Handler switch
+                {
+                    "Delivery Optimization Files" => [denied],
+                    "Windows Error Reporting Files" => [emptyReadable],
+                    _ => [],
+                },
+            };
+
+            var scan = await service.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+
+            // The folder this account cannot list gives no entry; the empty readable one is still a real 0 B.
+            var entry = Assert.Single(scan.Entries!);
+            Assert.Equal(CleanupEntryType.Other, entry.Type);
+            Assert.Equal(0, entry.Bytes);
+        }
+        finally
+        {
+            security = info.GetAccessControl();
+            security.RemoveAccessRule(rule);
+            info.SetAccessControl(security);
+        }
+    }
+
+    [Fact]
     public void Disk_cleanup_freed_is_before_minus_after()
     {
         var delivery = PartFolder("do2", ("a.bin", 1000), ("b.bin", 500));

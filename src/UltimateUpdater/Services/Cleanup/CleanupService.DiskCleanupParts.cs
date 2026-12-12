@@ -86,6 +86,11 @@ public partial class CleanupService
                 if (!Path.IsPathFullyQualified(folder) || !Directory.Exists(folder) || !CleanupSafety.IsLocalPathWithoutLinks(folder))
                     continue;
 
+                // The listing below skips what it cannot open, so an unlistable folder would read as an empty one
+                // (a measured 0 B). Only a folder this account can really list counts as read.
+                if (!CanListFolder(folder))
+                    continue;
+
                 folderRead = true;
                 foreach (var file in EnumerateFileDetails(folder, [], cancellationToken, measureAllocation: true))
                 {
@@ -112,6 +117,21 @@ public partial class CleanupService
         }
 
         return entries;
+    }
+
+    /// <summary>True when the folder can be listed (empty or not); a denied or failing listing is "not read".</summary>
+    private static bool CanListFolder(string folder)
+    {
+        try
+        {
+            using var entries = Directory.EnumerateFileSystemEntries(folder).GetEnumerator();
+            entries.MoveNext();
+            return true;
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or System.Security.SecurityException)
+        {
+            return false;
+        }
     }
 
     /// <summary>
