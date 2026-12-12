@@ -921,6 +921,45 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     }
 
     [Fact]
+    public async Task A_failed_export_leaves_no_unlisted_files_so_the_earlier_packages_still_restore()
+    {
+        using var staging = DriverBackupStaging.PrepareStagingRoot(_logging, folderName: DriverBackupName);
+        Assert.NotNull(staging);
+        DriverBackupHashes.OpenForWriteForTest = RestoreTestData.GrantWrite;
+        try
+        {
+            DriverCleanupExecutor.PnputilForTest.Value = args =>
+            {
+                if (args[0] != "/export-driver")
+                    return Task.FromResult(0);
+
+                // The first package exports fine; the second one writes its INF and then runs into the limit.
+                using var grant = RestoreTestData.GrantWrite(staging.BackupRoot);
+                var folder = Path.Combine(staging.BackupRoot, args[1]);
+                Directory.CreateDirectory(folder);
+                File.WriteAllText(Path.Combine(folder, args[1]), "[Version]");
+                File.WriteAllText(Path.Combine(folder, Path.ChangeExtension(args[1], ".cat")), "cat");
+                return Task.FromResult(args[1] == "oem8.inf" ? 5 : 0);
+            };
+
+            Assert.True(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem7.inf", staging, _logging, CancellationToken.None));
+            Assert.False(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem8.inf", staging, _logging, CancellationToken.None));
+        }
+        finally
+        {
+            DriverBackupHashes.OpenForWriteForTest = null;
+        }
+
+        Assert.True(Directory.Exists(Path.Combine(staging.BackupRoot, "oem7.inf")));
+        Assert.False(Directory.Exists(Path.Combine(staging.BackupRoot, "oem8.inf")));
+        var manifest = DriverBackupHashes.Manifest.Load(staging.BackupRoot);
+        Assert.NotNull(manifest);
+        var files = DriverBackupHashes.PackageFiles(staging.BackupRoot);
+        Assert.Equal(2, files.Count);
+        Assert.All(files, f => Assert.Null(manifest!.Check(f)));
+    }
+
+    [Fact]
     public async Task A_package_is_not_removed_when_the_hash_list_of_its_export_cannot_be_written()
     {
         using var staging = DriverBackupStaging.PrepareStagingRoot(_logging, folderName: DriverBackupName);

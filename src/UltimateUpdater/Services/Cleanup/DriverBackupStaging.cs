@@ -75,6 +75,52 @@ internal static class DriverBackupStaging
             return ResolvesTo(pin, BackupRoot);
         }
 
+        /// <summary>The names directly inside the folder right now (what a later export added is everything not listed).</summary>
+        public HashSet<string> EntryNames() =>
+            Directory.EnumerateFileSystemEntries(BackupRoot).Select(Path.GetFileName).OfType<string>()
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Removes what a failed export left behind: every entry directly inside the folder that is not in
+        /// <paramref name="keep"/>. Such files were never listed by the hash list, so one of them would make a
+        /// restore refuse the whole folder. Only after the pin is verified again; a link is never followed.
+        /// </summary>
+        public void DiscardEntriesNotIn(HashSet<string> keep, LoggingService logging)
+        {
+            if (!IsStillSafe())
+            {
+                logging.Warn("Driver cleanup: the backup folder failed verification; the leftovers of a failed export were not removed.");
+                return;
+            }
+
+            try
+            {
+                using var grant = DriverBackupHashes.OpenForWriteForTest?.Invoke(BackupRoot);
+                foreach (var entry in Directory.EnumerateFileSystemEntries(BackupRoot).ToList())
+                {
+                    var name = Path.GetFileName(entry);
+                    if (keep.Contains(name))
+                        continue;
+
+                    var attributes = File.GetAttributes(entry);
+                    if (attributes.HasFlag(FileAttributes.ReparsePoint))
+                    {
+                        logging.Warn($"Driver cleanup: '{name}' in the backup folder is a link and was left alone.");
+                        continue;
+                    }
+
+                    if (attributes.HasFlag(FileAttributes.Directory))
+                        Directory.Delete(entry, recursive: true);
+                    else
+                        File.Delete(entry);
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                logging.Warn($"Driver cleanup: could not remove the leftovers of a failed export: {ex.Message}");
+            }
+        }
+
         /// <summary>
         /// The end of the run. When it exported at least one package, the older backup folders beyond the
         /// newest few are trimmed (only then: a run that backed up nothing must never cost an older backup,
