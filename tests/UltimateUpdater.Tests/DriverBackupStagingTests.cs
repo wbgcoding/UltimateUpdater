@@ -681,4 +681,58 @@ public sealed class DriverBackupStagingTests : IDisposable
             DriverBackupStaging.ProductionOwnerRulesForTest = false;
         }
     }
+
+    /// <summary>A package folder is created fresh or not at all: whatever already carries the name <c>oemNN.inf</c>
+    /// inside the staging folder was put there by someone else, so the export is refused (pnputil never runs, the
+    /// planted entry stays as it was, no hash list is written) and the package is not removed without its backup.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task A_package_folder_that_already_exists_refuses_the_export_and_stays_untouched(bool planAsJunction)
+    {
+        using var staging = DriverBackupStaging.PrepareStagingRoot(new LoggingService());
+        Assert.NotNull(staging);
+        var planted = Path.Combine(staging!.BackupRoot, "oem7.inf");
+        var elsewhere = Path.Combine(TestTempRun.Shared.Root, "wu-driverstaging-elsewhere-" + Guid.NewGuid());
+        Directory.CreateDirectory(elsewhere);
+        var keep = Path.Combine(planAsJunction ? elsewhere : planted, "keep.txt");
+        using (RestoreTestData.GrantWrite(staging.BackupRoot))
+        {
+            if (planAsJunction)
+                TestLinks.CreateJunction(planted, elsewhere);
+            else
+                Directory.CreateDirectory(planted);
+
+            File.WriteAllText(keep, "planted");
+        }
+
+        var pnputilCalls = 0;
+        DriverCleanupExecutor.PnputilForTest.Value = _ =>
+        {
+            pnputilCalls++;
+            return Task.FromResult(0);
+        };
+
+        try
+        {
+            Assert.False(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem7.inf", staging, new LoggingService(), CancellationToken.None));
+
+            Assert.Equal(0, pnputilCalls);
+            Assert.Equal("planted", File.ReadAllText(keep));
+            Assert.Equal(planAsJunction, new DirectoryInfo(planted).Attributes.HasFlag(FileAttributes.ReparsePoint));
+            Assert.Single(Directory.GetFileSystemEntries(planAsJunction ? elsewhere : planted));
+            Assert.False(File.Exists(Path.Combine(staging.BackupRoot, DriverBackupHashes.ManifestName)));
+        }
+        finally
+        {
+            DriverCleanupExecutor.PnputilForTest.Value = null;
+            if (planAsJunction)
+            {
+                using var grant = RestoreTestData.GrantWrite(staging.BackupRoot);
+                try { Directory.Delete(planted); } catch { }
+            }
+
+            try { Directory.Delete(elsewhere, recursive: true); } catch { }
+        }
+    }
 }
