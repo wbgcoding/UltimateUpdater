@@ -4017,10 +4017,10 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>1 项清理任务</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
-    <value>{0} 项自动启动更改</value>
+    <value>{0} 项启动项更改</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
-    <value>1 项自动启动更改</value>
+    <value>1 项启动项更改</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
     <value>此更改需要管理员权限，已取消。</value>
@@ -4779,13 +4779,13 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>任务已删除</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
-    <value>始终禁止开机启动</value>
+    <value>启动项始终保持关闭</value>
   </data>
   <data name="StartupGuardDesc" xml:space="preserve">
-    <value>即使更新后，开机启动也保持关闭。</value>
+    <value>即使更新后，启动项也保持关闭。</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
-    <value>这些程序的开机启动会一直保持关闭，即使更新又将其打开。</value>
+    <value>这些程序的启动项会一直保持关闭，即使更新又将其打开。</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
     <value>没有程序。请在启动窗口中使用“始终保持关闭”来选择。</value>

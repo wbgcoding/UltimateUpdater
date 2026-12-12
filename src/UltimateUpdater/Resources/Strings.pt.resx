@@ -4017,10 +4017,10 @@ Continuar com direitos de administrador?</value>
     <value>1 tarefa de limpeza</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
-    <value>{0} alterações de arranque automático</value>
+    <value>{0} alterações de inicialização</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
-    <value>1 alteração de arranque automático</value>
+    <value>1 alteração de inicialização</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
     <value>A alteração precisa de direitos de administrador e foi cancelada.</value>
@@ -4779,16 +4779,16 @@ Continuar com direitos de administrador?</value>
     <value>Tarefa eliminada</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
-    <value>Sempre desativados no arranque</value>
+    <value>Sempre desativados na Inicialização</value>
   </data>
   <data name="StartupGuardDesc" xml:space="preserve">
-    <value>O arranque automático fica desligado, mesmo após atualizações.</value>
+    <value>A inicialização fica desligada, mesmo após atualizações.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
-    <value>Nestes programas o arranque automático fica desligado, mesmo que uma atualização o volte a ligar.</value>
+    <value>Nestes programas a entrada de inicialização fica desligada, mesmo que uma atualização a volte a ligar.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
-    <value>Nenhum programa. Escolha-os na janela de arranque com Manter sempre desligado.</value>
+    <value>Nenhum programa. Escolha-os na janela Inicialização com Manter sempre desligado.</value>
   </data>
   <data name="StartupGuardRelease" xml:space="preserve">
     <value>Libertar</value>

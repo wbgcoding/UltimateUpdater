@@ -4017,10 +4017,10 @@ Esto no se puede deshacer.</value>
     <value>1 tarea de limpieza</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
-    <value>{0} cambios de inicio automático</value>
+    <value>{0} cambios de inicio</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
-    <value>1 cambio de inicio automático</value>
+    <value>1 cambio de inicio</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
     <value>El cambio necesita derechos de administrador y se canceló.</value>
@@ -4782,13 +4782,13 @@ Esto no se puede deshacer.</value>
     <value>Siempre desactivados al iniciar</value>
   </data>
   <data name="StartupGuardDesc" xml:space="preserve">
-    <value>El inicio automático sigue apagado, incluso tras actualizar.</value>
+    <value>El inicio sigue desactivado, incluso tras actualizar.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
-    <value>Estos programas mantienen su inicio automático desactivado, aunque una actualización lo vuelva a activar.</value>
+    <value>Estos programas mantienen su entrada de inicio desactivada, aunque una actualización la vuelva a activar.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
-    <value>Ningún programa. Elígelos en la ventana de inicio con Mantener siempre desactivado.</value>
+    <value>Ningún programa. Elígelos en la ventana Inicio con Mantener siempre desactivado.</value>
   </data>
   <data name="StartupGuardRelease" xml:space="preserve">
     <value>Liberar</value>

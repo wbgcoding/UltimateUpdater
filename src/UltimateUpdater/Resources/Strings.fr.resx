@@ -4017,10 +4017,10 @@ Continuer avec les droits administrateur ?</value>
     <value>1 tâche de nettoyage</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
-    <value>{0} modifications de démarrage automatique</value>
+    <value>{0} modifications de démarrage</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
-    <value>1 modification de démarrage automatique</value>
+    <value>1 modification de démarrage</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
     <value>La modification nécessite des droits d'administrateur et a été annulée.</value>
@@ -4782,13 +4782,13 @@ Continuer avec les droits administrateur ?</value>
     <value>Toujours désactivés au démarrage</value>
   </data>
   <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Le démarrage auto reste désactivé, même après une mise à jour.</value>
+    <value>Le démarrage reste désactivé, même après une mise à jour.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
-    <value>Ces programmes gardent leur démarrage automatique désactivé, même si une mise à jour le réactive.</value>
+    <value>Ces programmes gardent leur entrée de démarrage désactivée, même si une mise à jour la réactive.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
-    <value>Aucun programme. Choisissez-les dans la fenêtre de démarrage avec Toujours laisser désactivé.</value>
+    <value>Aucun programme. Choisissez-les dans la fenêtre Démarrage avec Toujours laisser désactivé.</value>
   </data>
   <data name="StartupGuardRelease" xml:space="preserve">
     <value>Libérer</value>

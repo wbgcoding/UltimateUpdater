@@ -4017,10 +4017,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>1 temizlik görevi</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
-    <value>{0} otomatik başlatma değişikliği</value>
+    <value>{0} başlangıç değişikliği</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
-    <value>1 otomatik başlatma değişikliği</value>
+    <value>1 başlangıç değişikliği</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
     <value>Değişiklik yönetici hakları gerektiriyor ve iptal edildi.</value>
@@ -4782,10 +4782,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Başlangıçta hep kapalı</value>
   </data>
   <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Otomatik başlatma güncellemelerden sonra da kapalı kalır.</value>
+    <value>Başlangıç girdisi güncellemelerden sonra da kapalı kalır.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
-    <value>Bu programların otomatik başlatması, bir güncelleme onu yeniden açsa bile kapalı kalır.</value>
+    <value>Bu programların başlangıç girdisi, bir güncelleme onu yeniden açsa bile kapalı kalır.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
     <value>Program yok. Bunları Başlangıç penceresinde Her zaman kapalı tut ile seç.</value>

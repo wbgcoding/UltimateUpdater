@@ -4017,10 +4017,10 @@ Doorgaan met beheerdersrechten?</value>
     <value>1 opruimtaak</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
-    <value>{0} wijzigingen aan automatisch starten</value>
+    <value>{0} wijzigingen aan opstarten</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
-    <value>1 wijziging aan automatisch starten</value>
+    <value>1 wijziging aan opstarten</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
     <value>De wijziging heeft beheerdersrechten nodig en is geannuleerd.</value>
@@ -4233,7 +4233,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Beveiligingssoftware uitschakelen?</value>
   </data>
   <data name="StartupConfirmRiskyText" xml:space="preserve">
-    <value>{0} beschermt deze pc. Zonder automatisch starten kan de bescherming laat of helemaal niet starten.</value>
+    <value>{0} beschermt deze pc. Als het niet bij het opstarten start, kan de bescherming laat of helemaal niet starten.</value>
   </data>
   <data name="StartupConfirmDeleteTaskTitle" xml:space="preserve">
     <value>Deze taak verwijderen?</value>
@@ -4782,10 +4782,10 @@ Doorgaan met beheerdersrechten?</value>
     <value>Altijd uit bij het opstarten</value>
   </data>
   <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Automatisch starten blijft uit, ook na updates.</value>
+    <value>Opstarten blijft uit, ook na updates.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
-    <value>Bij deze programma's blijft automatisch starten uit, ook als een update het weer aanzet.</value>
+    <value>Bij deze programma's blijft het opstartitem uit, ook als een update het weer aanzet.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
     <value>Geen programma's. Kies ze in het opstartvenster met Altijd uit laten.</value>

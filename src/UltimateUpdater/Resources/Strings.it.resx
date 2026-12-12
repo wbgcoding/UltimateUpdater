@@ -4788,7 +4788,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Per questi programmi l'avvio automatico resta disattivato, anche se un aggiornamento lo riattiva.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
-    <value>Nessun programma. Sceglili nella finestra di avvio con Mantieni sempre disattivato.</value>
+    <value>Nessun programma. Sceglili nella finestra Avvio automatico con Mantieni sempre disattivato.</value>
   </data>
   <data name="StartupGuardRelease" xml:space="preserve">
     <value>Rilascia</value>

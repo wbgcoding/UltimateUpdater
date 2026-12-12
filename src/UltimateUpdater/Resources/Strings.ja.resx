@@ -4017,10 +4017,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>クリーンアップ 1 件</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
-    <value>自動起動の変更 {0} 件</value>
+    <value>スタートアップの変更 {0} 件</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
-    <value>自動起動の変更 1 件</value>
+    <value>スタートアップの変更 1 件</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
     <value>この変更には管理者権限が必要なため、キャンセルされました。</value>
@@ -4782,10 +4782,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>起動時は常にオフ</value>
   </data>
   <data name="StartupGuardDesc" xml:space="preserve">
-    <value>更新後も自動起動はオフのままです。</value>
+    <value>更新後もスタートアップはオフのままです。</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
-    <value>これらのプログラムは、更新で自動起動が再びオンになっても、オフのままに保たれます。</value>
+    <value>これらのプログラムは、更新でスタートアップが再びオンになっても、オフのままに保たれます。</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
     <value>プログラムはありません。スタートアップ ウィンドウで「常にオフにする」を選んで追加します。</value>
@@ -4845,10 +4845,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>無効</value>
   </data>
   <data name="UninstallerResidueOpenAutostart" xml:space="preserve">
-    <value>スタートアップ画面を開く</value>
+    <value>スタートアップ ウィンドウを開く</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
-    <value>これらは削除されたファイルをまだ起動します。スタートアップ画面でオフにしてください。</value>
+    <value>これらは削除されたファイルをまだ起動します。スタートアップ ウィンドウでオフにしてください。</value>
   </data>
   <data name="CleanupMinAgeHours" xml:space="preserve">
     <value>時間</value>

@@ -4788,7 +4788,7 @@ Continuați cu drepturi de administrator?</value>
     <value>La aceste programe pornirea automată rămâne oprită, chiar dacă o actualizare o pornește la loc.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
-    <value>Niciun program. Alege-le în fereastra de pornire cu Păstrează mereu oprit.</value>
+    <value>Niciun program. Alege-le în fereastra Pornire automată cu Păstrează mereu oprit.</value>
   </data>
   <data name="StartupGuardRelease" xml:space="preserve">
     <value>Eliberează</value>
