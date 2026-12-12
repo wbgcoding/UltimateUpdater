@@ -10,7 +10,9 @@ namespace UltimateUpdater.Services.Cleanup;
 /// When Windows last optimised a drive, read from the Application event log (provider
 /// <c>Microsoft-Windows-Defrag</c>, event 258, "the storage optimizer successfully completed ... on (C:)").
 /// A plain read of a public log: no elevation, nothing written. The message wording follows the display
-/// language of Windows, so the drive is taken from the "(X:)" part only, which every language keeps.
+/// language of Windows, so the drive is taken from the "(X:)" part only, which every language keeps. Some
+/// events name the volume by its label instead ("Windows", no "(C:)"): those count for the drive whose label it
+/// is, when that label belongs to one fixed drive only.
 /// </summary>
 internal static partial class DriveOptimizationHistory
 {
@@ -46,7 +48,7 @@ internal static partial class DriveOptimizationHistory
                 records.Add((time, RecordText(record)));
             }
 
-            return Newest(records, driveLetter);
+            return Newest(records, driveLetter, UniqueLabelOf(driveLetter));
         }
         catch (Exception ex) when (ex is EventLogException or UnauthorizedAccessException or InvalidOperationException or IOException)
         {
@@ -77,13 +79,24 @@ internal static partial class DriveOptimizationHistory
         }
     }
 
-    /// <summary>Newest time among the records whose text names the drive; null when none does.</summary>
-    internal static DateTime? Newest(IEnumerable<(DateTime Time, string Text)> records, char driveLetter)
+    /// <summary>Newest time among the records whose text names the drive by its letter; null when none does.</summary>
+    internal static DateTime? Newest(IEnumerable<(DateTime Time, string Text)> records, char driveLetter) =>
+        Newest(records, driveLetter, volumeLabel: null);
+
+    /// <summary>
+    /// Newest time among the records that name the drive by its "(X:)" letter or, when the text carries no letter
+    /// at all, by <paramref name="volumeLabel"/> as a whole word. A text with a letter is decided by the letter
+    /// alone, so a label never claims an event that names another drive.
+    /// </summary>
+    internal static DateTime? Newest(IEnumerable<(DateTime Time, string Text)> records, char driveLetter, string? volumeLabel)
     {
         DateTime? best = null;
         foreach (var (time, text) in records)
         {
-            if (DriveOf(text) is not { } letter || char.ToUpperInvariant(letter) != char.ToUpperInvariant(driveLetter))
+            var named = DriveOf(text) is { } letter
+                ? char.ToUpperInvariant(letter) == char.ToUpperInvariant(driveLetter)
+                : NamesLabel(text, volumeLabel);
+            if (!named)
                 continue;
 
             if (best is null || time > best)
@@ -91,6 +104,47 @@ internal static partial class DriveOptimizationHistory
         }
 
         return best;
+    }
+
+    /// <summary>True when <paramref name="text"/> holds the label as a whole word (case ignored): "Windows" in
+    /// "... retrim on Windows." but not in "Windows7" or "MyWindows".</summary>
+    internal static bool NamesLabel(string text, string? volumeLabel)
+    {
+        if (string.IsNullOrWhiteSpace(volumeLabel))
+            return false;
+
+        var label = volumeLabel.Trim();
+        for (var at = text.IndexOf(label, StringComparison.OrdinalIgnoreCase); at >= 0;
+             at = text.IndexOf(label, at + 1, StringComparison.OrdinalIgnoreCase))
+        {
+            var before = at == 0 || !char.IsLetterOrDigit(text[at - 1]);
+            var end = at + label.Length;
+            var after = end >= text.Length || !char.IsLetterOrDigit(text[end]);
+            if (before && after)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>The label of the drive when it has one and no other fixed drive carries the same; null otherwise
+    /// (an unreadable drive, no label, or a label two drives share cannot tell them apart).</summary>
+    private static string? UniqueLabelOf(char driveLetter)
+    {
+        try
+        {
+            var fixedDrives = DriveInfo.GetDrives().Where(d => d.DriveType == DriveType.Fixed && d.IsReady).ToList();
+            var drive = fixedDrives.FirstOrDefault(d => char.ToUpperInvariant(d.Name[0]) == char.ToUpperInvariant(driveLetter));
+            var label = drive?.VolumeLabel;
+            if (string.IsNullOrWhiteSpace(label))
+                return null;
+
+            return fixedDrives.Count(d => string.Equals(d.VolumeLabel, label, StringComparison.OrdinalIgnoreCase)) == 1 ? label : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     /// <summary>The drive an event names, read from its "(C:)" part only (the surrounding words are localised); null when it names none.</summary>
