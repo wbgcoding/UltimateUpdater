@@ -609,6 +609,9 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="ServiceInstallFailed" xml:space="preserve">
     <value>Nie udało się skonfigurować usługi w tle. Zaplanowane uruchomienia korzystają zamiast niej z Harmonogramu zadań systemu Windows.</value>
   </data>
+  <data name="ServiceInstallRootUntrusted" xml:space="preserve">
+    <value>Nie udało się skonfigurować usługi w tle: folder C:\ProgramData\UltimateUpdater utworzyło inne konto albo jest on łączem. Administrator musi go usunąć lub zmienić jego nazwę, a potem spróbuj ponownie. Zaplanowane uruchomienia korzystają zamiast niej z Harmonogramu zadań systemu Windows.</value>
+  </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Nie udało się usunąć usługi w tle. Pozostaje włączona.</value>
   </data>

@@ -609,6 +609,9 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="ServiceInstallFailed" xml:space="preserve">
     <value>Não foi possível configurar o serviço em segundo plano. As execuções agendadas usam, em vez disso, o Agendador de Tarefas do Windows.</value>
   </data>
+  <data name="ServiceInstallRootUntrusted" xml:space="preserve">
+    <value>Não foi possível configurar o serviço em segundo plano: a pasta C:\ProgramData\UltimateUpdater foi criada por outra conta ou é um link. Um administrador precisa removê-la ou renomeá-la e, depois, tentar de novo. As execuções agendadas usam, em vez disso, o Agendador de Tarefas do Windows.</value>
+  </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Não foi possível remover o serviço em segundo plano. Continua ativado.</value>
   </data>

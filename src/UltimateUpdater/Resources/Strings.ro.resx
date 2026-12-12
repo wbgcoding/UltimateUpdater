@@ -609,6 +609,9 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="ServiceInstallFailed" xml:space="preserve">
     <value>Serviciul din fundal nu a putut fi configurat. Rulările programate folosesc în schimb Windows Task Scheduler.</value>
   </data>
+  <data name="ServiceInstallRootUntrusted" xml:space="preserve">
+    <value>Serviciul din fundal nu a putut fi configurat: folderul C:\ProgramData\UltimateUpdater a fost creat de alt cont sau este o legătură. Un administrator trebuie să îl șteargă sau să îl redenumească, apoi încearcă din nou. Rulările programate folosesc în schimb Windows Task Scheduler.</value>
+  </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Serviciul din fundal nu a putut fi eliminat. Rămâne activat.</value>
   </data>

@@ -88,6 +88,61 @@ public sealed class ServiceFolderTrustTests : IDisposable
     }
 
     [Fact]
+    public void An_install_finds_a_missing_root_or_one_the_service_made_itself_usable()
+    {
+        var folders = ServiceFolders.Default();
+        Assert.True(ServiceWorker.ProgramDataRootIsUsable(folders));
+
+        Assert.True(folders.EnsureRoot());
+        Assert.True(ServiceWorker.ProgramDataRootIsUsable(folders));
+    }
+
+    [Fact]
+    public void An_install_reports_a_root_another_account_made_and_creates_nothing_in_it()
+    {
+        var appRoot = Path.Combine(_root, "UltimateUpdater");
+        Directory.CreateDirectory(appRoot);
+
+        var owner = new DirectoryInfo(appRoot).GetAccessControl().GetOwner(typeof(SecurityIdentifier));
+        if (owner is null || owner.Equals(AdminsSid) || owner.Equals(SystemSid))
+            return;
+
+        DriverBackupStaging.TokenOwnerOverride = UsersSid;
+
+        Assert.False(ServiceWorker.ProgramDataRootIsUsable(ServiceFolders.Default()));
+        Assert.Empty(Directory.GetFileSystemEntries(appRoot));
+    }
+
+    [Fact]
+    public void An_install_reports_a_junction_in_place_of_the_root()
+    {
+        var elsewhere = Path.Combine(TestTempRun.Shared.Root, "wu-servicefolders-target-" + Guid.NewGuid());
+        Directory.CreateDirectory(elsewhere);
+        var appRoot = Path.Combine(_root, "UltimateUpdater");
+        TestLinks.CreateJunction(appRoot, elsewhere);
+
+        try
+        {
+            Assert.False(ServiceWorker.ProgramDataRootIsUsable(ServiceFolders.Default()));
+            Assert.Empty(Directory.GetFileSystemEntries(elsewhere));
+        }
+        finally
+        {
+            try { Directory.Delete(appRoot); } catch { }
+            try { Directory.Delete(elsewhere, recursive: true); } catch { }
+        }
+    }
+
+    [Theory]
+    [InlineData(ServiceWorker.UntrustedRootError, "ServiceInstallRootUntrusted")]
+    [InlineData("the app is not installed under Program Files", "ServiceInstallFailed")]
+    [InlineData(null, "ServiceInstallFailed")]
+    public void A_failed_install_shows_the_named_message_only_for_the_untrusted_root(string? error, string key)
+    {
+        Assert.Equal(key, ServiceSetup.InstallFailureKey(error));
+    }
+
+    [Fact]
     public void The_state_is_written_atomically_read_back_and_an_oversized_file_counts_as_empty()
     {
         var folders = ServiceFolders.Default();

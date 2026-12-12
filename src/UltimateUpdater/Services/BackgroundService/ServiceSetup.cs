@@ -19,6 +19,7 @@ internal sealed class ServiceSetup(
 
     private int _busy;
     private volatile bool _failedThisRun;
+    private volatile string? _lastError;
 
     /// <summary>
     /// Called after a settings save. Asks (once) when the service is needed and missing, then sets it up. Never
@@ -51,7 +52,7 @@ internal sealed class ServiceSetup(
             }
 
             _failedThisRun = true;
-            await ShowAsync("ServiceInstallFailed");
+            await ShowAsync(InstallFailureKey(_lastError));
             routeChanged();
         }
         finally
@@ -77,6 +78,11 @@ internal sealed class ServiceSetup(
         return removed;
     }
 
+    /// <summary>The message for a failed install: a named reason when the worker gave one the user can act on, the
+    /// general text otherwise (raw worker text never reaches the UI).</summary>
+    internal static string InstallFailureKey(string? error) =>
+        error == ServiceWorker.UntrustedRootError ? "ServiceInstallRootUntrusted" : "ServiceInstallFailed";
+
     private static Task<bool> AskAsync()
     {
         var loc = LocalizationService.Instance;
@@ -95,6 +101,7 @@ internal sealed class ServiceSetup(
     {
         var success = false;
         var reachedDone = false;
+        _lastError = null;
 
         bool OnLine(string line)
         {
@@ -118,6 +125,7 @@ internal sealed class ServiceSetup(
                     break;
                 case "result":
                     success = message.Success;
+                    _lastError = message.Error;
                     break;
             }
 

@@ -609,6 +609,9 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="ServiceInstallFailed" xml:space="preserve">
     <value>No se pudo configurar el servicio en segundo plano. Las ejecuciones programadas usan en su lugar el Programador de tareas de Windows.</value>
   </data>
+  <data name="ServiceInstallRootUntrusted" xml:space="preserve">
+    <value>No se pudo configurar el servicio en segundo plano: la carpeta C:\ProgramData\UltimateUpdater la creó otra cuenta o es un vínculo. Un administrador debe eliminarla o cambiarle el nombre; después, inténtalo de nuevo. Las ejecuciones programadas usan en su lugar el Programador de tareas de Windows.</value>
+  </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>No se pudo quitar el servicio en segundo plano. Sigue activado.</value>
   </data>
