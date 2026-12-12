@@ -574,14 +574,8 @@ public static class InstallWorker
         };
 
     /// <summary>Hands everything logged so far to the app, which is the only side that writes files.</summary>
-    private static void DrainLog(StreamWriter writer, string jobId)
-    {
-        while (ElevatedWorker.TryDequeueLog(out var line))
-        {
-            if (!Send(writer, jobId, new InstallProgressMessage { Type = "log", Status = line }))
-                return;
-        }
-    }
+    private static void DrainLog(StreamWriter writer, string jobId) =>
+        ElevatedWorker.DrainLog(writer, jobId, line => new InstallProgressMessage { Type = "log", Status = line });
 
     private static bool Send(StreamWriter writer, string jobId, InstallProgressMessage message) =>
         ElevatedWorker.Send(writer, jobId, message);

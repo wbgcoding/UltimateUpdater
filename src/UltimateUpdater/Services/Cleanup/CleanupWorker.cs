@@ -665,11 +665,8 @@ public static class CleanupWorker
         return workerDefault;
     }
 
-    private static void DrainLog(StreamWriter writer, string jobId)
-    {
-        while (ElevatedWorker.TryDequeueLog(out var line))
-            Send(writer, jobId, new CleanupWorkerMessage { Type = "log", Text = line });
-    }
+    private static void DrainLog(StreamWriter writer, string jobId) =>
+        ElevatedWorker.DrainLog(writer, jobId, line => new CleanupWorkerMessage { Type = "log", Text = line });
 
     /// <summary>Every reply goes through the worker's single write lock; jobs run concurrently.</summary>
     private static bool Send(StreamWriter writer, string jobId, CleanupWorkerMessage message) =>

@@ -240,6 +240,35 @@ public class ServiceConfigStoreTests
     }
 
     [Fact]
+    public async Task A_refused_config_sends_the_reason_as_a_log_line_before_the_result()
+    {
+        var config = Valid();
+        config.Jobs[0].Schedule = new AutomationSchedule { Kind = ScheduleKind.Daily, IntervalHours = 0, TimeOfDay = "08:00" };
+        var payload = JsonSerializer.SerializeToElement(config, ServiceConfigValidator.Json);
+        var folders = new ServiceFolders(Path.Combine(Path.GetTempPath(), "never-created-" + Guid.NewGuid()));
+        var buffer = new MemoryStream();
+        var writer = new StreamWriter(buffer, new UTF8Encoding(false), leaveOpen: true) { AutoFlush = true };
+
+        await UltimateUpdater.Services.Elevation.ElevatedWorker.RunWithJobLogAsync(() =>
+        {
+            ServiceConfigWorker.RunJob(
+                payload, writer, "job1",
+                new LoggingService(UltimateUpdater.Services.Elevation.ElevatedWorker.CollectLog),
+                folders, "S-1-5-21-1-2-3-1001", Rows);
+            return Task.CompletedTask;
+        });
+
+        buffer.Position = 0;
+        var lines = new StreamReader(buffer).ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        var log = Array.FindIndex(lines, l => l.Contains("\"type\":\"log\"") && l.Contains("refused or failed"));
+        var result = Array.FindIndex(lines, l => l.Contains("\"type\":\"result\""));
+        Assert.True(log >= 0, "the reason reaches the app as a log line");
+        Assert.True(result > log, "the log line comes before the result");
+        Assert.Contains("\"success\":false", lines[result]);
+        Assert.False(Directory.Exists(folders.AppRoot));
+    }
+
+    [Fact]
     public void The_worker_knows_the_config_kind_and_no_look_alike()
     {
         Assert.True(UltimateUpdater.Services.Elevation.ElevatedWorker.IsRecognizedKind("service-config"));

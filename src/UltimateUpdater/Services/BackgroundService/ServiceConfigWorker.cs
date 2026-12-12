@@ -25,6 +25,8 @@ internal static class ServiceConfigWorker
         if (!ok)
             logging.Warn($"Elevated job '{ServiceWorker.ConfigKind}' refused or failed: {error}");
 
+        // Before the result: the app stops reading at the job's "done", and this is where a refusal's reason reaches its log.
+        ElevatedWorker.DrainLog(writer, jobId, line => new InstallProgressMessage { Type = "log", Status = line });
         ElevatedWorker.Send(writer, jobId, new InstallProgressMessage
         {
             Type = "result", SourceId = "service", Success = ok, Error = ok ? null : error,

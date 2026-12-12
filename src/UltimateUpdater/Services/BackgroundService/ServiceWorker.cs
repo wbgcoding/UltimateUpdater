@@ -59,6 +59,7 @@ internal static class ServiceWorker
         if (!ok)
             logging.Warn($"Elevated job '{kind}' refused or failed: {error}");
 
+        ElevatedWorker.DrainLog(writer, jobId, line => new InstallProgressMessage { Type = "log", Status = line });
         ElevatedWorker.Send(writer, jobId, new InstallProgressMessage
         {
             Type = "result", SourceId = "service", Success = ok, Error = ok ? null : error,

@@ -107,6 +107,17 @@ public static partial class ElevatedWorker
         return PendingLog.TryDequeue(out line!);
     }
 
+    /// <summary>Hands every log line held for the running job to the app (the only side that writes files), each wrapped by
+    /// <paramref name="toMessage"/> in the shape its job kind uses. Stops once the app has stopped listening.</summary>
+    internal static void DrainLog(StreamWriter writer, string jobId, Func<string, object> toMessage)
+    {
+        while (TryDequeueLog(out var line))
+        {
+            if (!Send(writer, jobId, toMessage(line)))
+                return;
+        }
+    }
+
     /// <summary>
     /// Writes one reply for <paramref name="jobId"/>. Returns false once the app has stopped listening.
     /// Synchronous and locked: this is called from IProgress callbacks on several threads.

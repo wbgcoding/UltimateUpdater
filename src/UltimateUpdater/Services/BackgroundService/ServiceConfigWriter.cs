@@ -100,6 +100,7 @@ internal sealed class ServiceConfigWriter(
     {
         var success = false;
         var reachedDone = false;
+        string? error = null;
 
         bool OnLine(string line)
         {
@@ -123,6 +124,7 @@ internal sealed class ServiceConfigWriter(
                     break;
                 case "result":
                     success = message.Success;
+                    error = message.Error;
                     break;
             }
 
@@ -131,6 +133,11 @@ internal sealed class ServiceConfigWriter(
 
         var ran = await elevated!.RunAsync(
             ServiceWorker.ConfigKind, JsonSerializer.SerializeToElement(config, ServiceConfigValidator.Json), OnLine, CancellationToken.None);
+
+        // The worker's own short reason (never an echo of the payload); without it a refusal only reads "not updated".
+        if (ran && reachedDone && !success && !string.IsNullOrEmpty(error))
+            logging.Warn($"The service config was refused: {error}");
+
         return ran && reachedDone && success;
     }
 

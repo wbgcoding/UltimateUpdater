@@ -145,7 +145,9 @@ internal sealed class ServiceSetup(
         var ran = await elevated!.RunAsync(kind, new { }, OnLine, CancellationToken.None);
         if (!ran || !reachedDone || !success)
         {
-            logging.Warn($"The elevated '{kind}' did not succeed.");
+            logging.Warn(string.IsNullOrEmpty(_lastError)
+                ? $"The elevated '{kind}' did not succeed."
+                : $"The elevated '{kind}' did not succeed: {_lastError}");
             return false;
         }
 
