@@ -51,7 +51,7 @@
     <value>Die Tabelle</value>
   </data>
   <data name="HelpTableBody" xml:space="preserve">
-    <value>Ein Schild kennzeichnet ein Update, das Administratorrechte braucht; alle zusammen teilen sich eine Windows-Abfrage. Zeilen mit Selbst öffnen stammen aus einem Store, einem Launcher oder von einer Webseite: ihr Knopf öffnet sie dort. Ein Rechtsklick auf eine Zeile zeigt mehr: Versionshinweise, Ignorieren, Später erinnern, Kopieren.</value>
+    <value>Ein Schild kennzeichnet ein Update, das Admin-Rechte braucht; alle zusammen teilen sich eine Windows-Abfrage. Zeilen mit Selbst öffnen stammen aus einem Store, einem Launcher oder von einer Webseite: ihr Knopf öffnet sie dort. Ein Rechtsklick auf eine Zeile zeigt mehr: Versionshinweise, Ignorieren, Später erinnern, Kopieren.</value>
   </data>
   <data name="HelpSourcesTitle" xml:space="preserve">
     <value>Quellen</value>

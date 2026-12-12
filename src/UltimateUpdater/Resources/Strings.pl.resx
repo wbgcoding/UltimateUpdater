@@ -598,7 +598,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Skonfiguruj usługę w tle</value>
   </data>
   <data name="ServiceConsentBody" xml:space="preserve">
-    <value>Zaplanowane aktualizacje i czyszczenia działają przez małą usługę systemu Windows, także gdy Ultimate Updater jest zamknięty. System Windows raz poprosi o prawa administratora, aby ją skonfigurować. Dotyczy wszystkich kont na tym komputerze. Możesz ją wyłączyć w dowolnej chwili w Ustawienia &gt; Automatyzacja.</value>
+    <value>Zaplanowane aktualizacje i czyszczenia działają przez małą usługę systemu Windows, także gdy Ultimate Updater jest zamknięty. System Windows raz poprosi o uprawnienia administratora, aby ją skonfigurować. Dotyczy wszystkich kont na tym komputerze. Możesz ją wyłączyć w dowolnej chwili w Ustawienia &gt; Automatyzacja.</value>
   </data>
   <data name="ServiceConsentOk" xml:space="preserve">
     <value>Skonfiguruj</value>
@@ -4731,7 +4731,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Usuń</value>
   </data>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
-    <value>Aktualizacje wymagające praw administratora instaluje usługa w tle. Bez niej są pomijane, a komunikat pozwala nadać prawa administratora jednym kliknięciem.</value>
+    <value>Aktualizacje wymagające praw administratora instaluje usługa w tle. Bez niej są pomijane, a komunikat pozwala nadać uprawnienia administratora jednym kliknięciem.</value>
   </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Czyść automatycznie</value>

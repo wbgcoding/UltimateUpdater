@@ -2904,7 +2904,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Nichts wiederherzustellen: Die Reste sind schon zurückgeholt oder nicht mehr gespeichert.</value>
   </data>
   <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
-    <value>Die Elemente für alle Benutzer wurden nicht wiederhergestellt, weil die Administratorabfrage abgelehnt wurde oder fehlschlug.</value>
+    <value>Die Elemente für alle Benutzer wurden nicht wiederhergestellt, weil die Admin-Abfrage abgelehnt wurde oder fehlschlug.</value>
   </data>
   <data name="HistoryRestoreFailed" xml:space="preserve">
     <value>Die Reste konnten nicht wiederhergestellt werden.</value>
@@ -4062,7 +4062,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Startauswirkung ermitteln</value>
   </data>
   <data name="StartupMeasureTip" xml:space="preserve">
-    <value>Liest dieselben Werte wie der Task-Manager. Windows stellt sie nur Administratoren bereit, deshalb fragt das einmal nach Administratorrechten.</value>
+    <value>Liest dieselben Werte wie der Task-Manager. Windows stellt sie nur Administratoren bereit, deshalb fragt das einmal nach Admin-Rechten.</value>
   </data>
   <data name="StartupHideSystem" xml:space="preserve">
     <value>Systemeinträge ausblenden</value>
@@ -4152,7 +4152,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Diese Liste konnte nicht gelesen werden: {0}</value>
   </data>
   <data name="StartupUnreadableTasks" xml:space="preserve">
-    <value>{0} Aufgaben ließen sich ohne Administratorrechte nicht lesen.</value>
+    <value>{0} Aufgaben ließen sich ohne Admin-Rechte nicht lesen.</value>
   </data>
   <data name="StartupMenuEnable" xml:space="preserve">
     <value>Aktivieren</value>
@@ -4257,7 +4257,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Entfernen</value>
   </data>
   <data name="StartupNeedsAdminCancelled" xml:space="preserve">
-    <value>Administratorrechte wurden nicht erteilt, nichts wurde geändert.</value>
+    <value>Admin-Rechte wurden nicht erteilt, nichts wurde geändert.</value>
   </data>
   <data name="StartupChangeFailed" xml:space="preserve">
     <value>{0} konnte nicht geändert werden: {1}</value>

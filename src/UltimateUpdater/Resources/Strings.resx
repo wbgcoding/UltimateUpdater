@@ -2904,7 +2904,7 @@ Continue with admin rights?</value>
     <value>Nothing to restore: the leftovers were restored already or are no longer stored.</value>
   </data>
   <data name="HistoryRestoreMachineSkipped" xml:space="preserve">
-    <value>The machine-wide items were not restored because the administrator prompt was declined or failed.</value>
+    <value>The machine-wide items were not restored because the admin prompt was declined or failed.</value>
   </data>
   <data name="HistoryRestoreFailed" xml:space="preserve">
     <value>The leftovers could not be restored.</value>

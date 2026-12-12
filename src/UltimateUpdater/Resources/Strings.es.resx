@@ -387,7 +387,7 @@
     <value>{0}, posición {1} de {2}</value>
   </data>
   <data name="InstallQueueNeedsAdminTooltip" xml:space="preserve">
-    <value>Requiere permisos de administrador</value>
+    <value>Requiere derechos de administrador</value>
   </data>
   <data name="InstallQueueItemRemoved" xml:space="preserve">
     <value>Quitado de la cola</value>
@@ -1058,7 +1058,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>{0} encontrados</value>
   </data>
   <data name="CleanupNeedsAdmin" xml:space="preserve">
-    <value>requiere permisos de administrador</value>
+    <value>requiere derechos de administrador</value>
   </data>
   <data name="CleanupStateWaiting" xml:space="preserve">
     <value>en espera</value>
@@ -1190,7 +1190,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Archivos temporales de todos los usuarios</value>
   </data>
   <data name="CleanupAllUsersTempDesc" xml:space="preserve">
-    <value>Carpetas temporales de las demás cuentas de este PC. Sin permisos de administrador, sus archivos se omiten.</value>
+    <value>Carpetas temporales de las demás cuentas de este PC. Sin derechos de administrador, sus archivos se omiten.</value>
   </data>
   <data name="CleanupWindowsTemp" xml:space="preserve">
     <value>Archivos temporales de Windows</value>
@@ -1521,22 +1521,22 @@ Esto no se puede deshacer.</value>
     <value>Se desconoce la última conexión</value>
   </data>
   <data name="CleanupAdminHeadline" xml:space="preserve">
-    <value>Algunas áreas requieren permisos de administrador</value>
+    <value>Algunas áreas requieren derechos de administrador</value>
   </data>
   <data name="CleanupAdminBody" xml:space="preserve">
-    <value>Estas áreas marcadas necesitan permisos de administrador para medirse y limpiarse por completo:
+    <value>Estas áreas marcadas necesitan derechos de administrador para medirse y limpiarse por completo:
 {0}
 
-¿Continuar con permisos de administrador?</value>
+¿Continuar con derechos de administrador?</value>
   </data>
   <data name="CleanupAdminConfirm" xml:space="preserve">
-    <value>Con permisos de administrador</value>
+    <value>Con derechos de administrador</value>
   </data>
   <data name="CleanupAdminDecline" xml:space="preserve">
     <value>Continuar sin ellos</value>
   </data>
   <data name="CleanupAdminMissing" xml:space="preserve">
-    <value>Sin permisos de administrador, esta área solo se mide y se limpia en parte.</value>
+    <value>Sin derechos de administrador, esta área solo se mide y se limpia en parte.</value>
   </data>
   <data name="CleanupSkippedFilesSize" xml:space="preserve">
     <value>{0} archivos ({1}) estaban en uso y se omitieron.</value>
@@ -3852,16 +3852,16 @@ Esto no se puede deshacer.</value>
     <value>No actualizar nunca automáticamente</value>
   </data>
   <data name="PromptAdminSkippedTitle" xml:space="preserve">
-    <value>Algunos pasos necesitan permisos de administrador</value>
+    <value>Algunos pasos necesitan derechos de administrador</value>
   </data>
   <data name="PromptAdminSkippedText" xml:space="preserve">
-    <value>Se omitieron {0} pasos porque necesitan permisos de administrador. Windows pregunta una vez y se ejecutan enseguida.</value>
+    <value>Se omitieron {0} pasos porque necesitan derechos de administrador. Windows pregunta una vez y se ejecutan enseguida.</value>
   </data>
   <data name="PromptAdminSkippedTextOne" xml:space="preserve">
-    <value>Se omitió 1 paso porque necesita permisos de administrador. Windows pregunta una vez y se ejecuta enseguida.</value>
+    <value>Se omitió 1 paso porque necesita derechos de administrador. Windows pregunta una vez y se ejecuta enseguida.</value>
   </data>
   <data name="PromptGrantAdmin" xml:space="preserve">
-    <value>Dar permisos de administrador ahora</value>
+    <value>Dar derechos de administrador ahora</value>
   </data>
   <data name="PromptDismiss" xml:space="preserve">
     <value>Descartar</value>
@@ -4023,7 +4023,7 @@ Esto no se puede deshacer.</value>
     <value>1 cambio de inicio automático</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
-    <value>El cambio necesita permisos de administrador y se canceló.</value>
+    <value>El cambio necesita derechos de administrador y se canceló.</value>
   </data>
   <data name="AutostartChangeFailed" xml:space="preserve">
     <value>No se pudo aplicar el cambio.</value>

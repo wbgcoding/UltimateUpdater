@@ -51,7 +51,7 @@
     <value>The table</value>
   </data>
   <data name="HelpTableBody" xml:space="preserve">
-    <value>A shield marks an update that needs administrator rights; all of them share one Windows prompt. Rows marked Open yourself come from a store, a launcher or a web page: their button opens it there. Right-click a row for more: release notes, ignore, remind me later, copy.</value>
+    <value>A shield marks an update that needs admin rights; all of them share one Windows prompt. Rows marked Open yourself come from a store, a launcher or a web page: their button opens it there. Right-click a row for more: release notes, ignore, remind me later, copy.</value>
   </data>
   <data name="HelpSourcesTitle" xml:space="preserve">
     <value>Sources</value>

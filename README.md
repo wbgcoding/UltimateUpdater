@@ -87,7 +87,7 @@ open their own window instead of running silently say so; drivers and Windows up
 for them.
 
 Tick what should go and press Uninstall. The confirmation lists every program with its size and risk level and
-says whether a restore point comes first; by default it is created when a removal needs administrator
+says whether a restore point comes first; by default it is created when a removal needs admin
 rights or is rated risky. After a program's own uninstaller has run, the app looks for leftover files and registry keys; you
 choose which of them go, and they move to a quarantine first, so Restore leftovers in the history brings them back for
 14 days.
@@ -141,7 +141,7 @@ checks against the public key built into it.
 
 ## Security model
 
-An updater starts other people's installers with administrator rights. How the app keeps that safe:
+An updater starts other people's installers with admin rights. How the app keeps that safe:
 
 - The main app never runs elevated. Admin work goes to one elevated helper over a named pipe that
   authenticates both ends; no job file is written to disk that could be swapped in between.
