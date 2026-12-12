@@ -1,3 +1,4 @@
+using UltimateUpdater.Services.Formatting;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.ViewModels.Cleanup;
 
@@ -235,5 +236,39 @@ public partial class CleanupViewModelTests
 
         Assert.True(CleanupViewModel.IsInRunScope(row));
         Assert.False(viewModel.HasHiddenTickedRows);
+    }
+
+    [Fact]
+    public void A_search_on_a_recycle_bin_drive_with_omitted_items_drops_them_from_the_figure_and_the_note()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var row = Find(viewModel, "recycle-bin");
+        var now = DateTimeOffset.UtcNow;
+        row.Bytes = 1000;
+        row.Files = 5;
+        row.SetEntries(
+            [
+                new CleanupEntry(@"C:\$Recycle.Bin\S\$R1", "Alpha", 100, 1, now, now, CleanupEntryType.Cache, @"C:\Docs\Alpha.txt"),
+                new CleanupEntry(@"C:\$Recycle.Bin\S\$R2", "Beta", 200, 1, now, now, CleanupEntryType.Cache, @"C:\Docs\Beta.txt"),
+            ],
+            3, 700,
+            [new RecycleBinDriveSummary(@"C:\", @"C:\", 5, 2, 1000, 300, DetailsAvailable: true)]);
+        SelectOnly(viewModel, row);
+        Assert.Equal(1000, row.SelectedEntryBytes);
+        Assert.All(row.Entries, e => Assert.Equal(string.Format(LocalizationService.Instance["CleanupMoreEntries"], 3, ByteSize.Format(700)), e.GroupNoteText));
+
+        viewModel.SearchText = "Alpha";
+
+        // Beta is hidden, so the drive is cleaned from the listed rows only: the omitted items stay in the bin.
+        Assert.Equal(100, row.SelectedEntryBytes);
+        Assert.Equal(1, row.SelectedEntryFiles);
+        Assert.All(row.Entries, e => Assert.Contains("not removed", e.GroupNoteText));
+
+        viewModel.SearchText = string.Empty;
+
+        Assert.Equal(1000, row.SelectedEntryBytes);
+        Assert.Equal(5, row.SelectedEntryFiles);
+        Assert.All(row.Entries, e => Assert.DoesNotContain("not removed", e.GroupNoteText));
     }
 }

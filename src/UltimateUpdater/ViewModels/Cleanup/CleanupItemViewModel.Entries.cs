@@ -103,7 +103,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
             if (rows.Count == 0)
                 continue;
 
-            var key = rows.Any(row => !row.IsSelected) ? "CleanupMoreEntriesNotCleaned" : "CleanupMoreEntries";
+            var key = rows.Any(row => !row.IsSelected || IsEntryHiddenByFilter(row)) ? "CleanupMoreEntriesNotCleaned" : "CleanupMoreEntries";
             var note = string.Format(
                 LocalizationService.Instance[key], drive.OmittedCount, ByteSize.Format(drive.OmittedBytes));
 

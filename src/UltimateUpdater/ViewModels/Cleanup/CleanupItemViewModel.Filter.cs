@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Scan;
 
 namespace UltimateUpdater.ViewModels.Cleanup;
@@ -55,6 +56,33 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         return (bytes, files);
     }
 
+    /// <summary>
+    /// What the per-drive "and N more" items add to the figures although a run will not touch them: on a recycle-bin drive where the
+    /// search hides a row, the run is limited to the listed, visible, ticked rows (like an unticked row), so the items the list
+    /// left out of that drive stay in the bin.
+    /// </summary>
+    private (long Bytes, int Files) OmittedHeldBackByFilter()
+    {
+        if (_entryQuery is null || !GroupsByDrive)
+            return (0, 0);
+
+        long bytes = 0;
+        var files = 0;
+        foreach (var drive in _recycleBinDrives)
+        {
+            if (drive.OmittedCount <= 0 || !DriveHasHiddenRow(drive))
+                continue;
+
+            bytes += drive.OmittedBytes;
+            files += drive.OmittedCount;
+        }
+
+        return (bytes, files);
+    }
+
+    private bool DriveHasHiddenRow(RecycleBinDriveSummary drive) =>
+        Entries.Any(e => string.Equals(e.DriveLabel, drive.Label, StringComparison.Ordinal) && IsEntryHiddenByFilter(e));
+
     /// <summary>Narrows the detail list to the rows that match the search, or shows all of them again for a null query. What a run would clean follows: the figures drop the hidden ticked rows.</summary>
     internal void FilterEntries(string? query)
     {
@@ -62,6 +90,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         _entryQuery = query;
         EntriesView.Filter = query is null ? null : entry => entry is CleanupEntryViewModel row && EntryMatches(query, row);
         if (changed)
+        {
             RaiseSelectedEntryFigures();
+            ApplyDriveNotes();
+        }
     }
 }
