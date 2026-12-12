@@ -39,10 +39,24 @@ public partial class UninstallerWindow
             }
         };
 
+        void OnTaskbarFlash() { if (!IsActive) Behaviors.TaskbarProgress.Flash(this); }
+        viewModel.TaskbarFlashRequested += OnTaskbarFlash;
+        Closed += (_, _) => viewModel.TaskbarFlashRequested -= OnTaskbarFlash;
+
         viewModel.RowsRevealRequested += OnRowsReveal;
         Closed += (_, _) => viewModel.RowsRevealRequested -= OnRowsReveal;
         Closed += (_, _) => viewModel.DetachFromBackend();
         Closed += (_, _) => viewModel.StopWaitingForChange();
+
+        // A run speaks through its progress window while that is open, so a screen reader does not hear it twice.
+        void OnAnnouncement(string text, bool important)
+        {
+            if (!Application.Current.Windows.OfType<UninstallProgressWindow>().Any(w => w.IsLoaded && w.Source == viewModel))
+                Announcer.Announce(this, text, important);
+        }
+
+        viewModel.Announcement += OnAnnouncement;
+        Closed += (_, _) => viewModel.Announcement -= OnAnnouncement;
 
         DialogKeyboard.CloseOnEscape(this, viewModel.TryClearSearchOnEscape);
         TitleBarHelp.BindF1(this, HelpTopic.Uninstaller);

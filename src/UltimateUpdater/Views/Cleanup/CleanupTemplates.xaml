@@ -186,14 +186,14 @@
                             Background="{DynamicResource ControlFillColorSecondaryBrush}"
                             ToolTip="{Binding ElevationTooltip}"
                             Visibility="{Binding ShowsElevationCapsule, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{Binding ElevationHint}" FontSize="10"
+                        <TextBlock Text="{Binding ElevationHint}" FontSize="12"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                     </Border>
                     <!-- A drive optimised within the last week: nothing to do right now, the row stays tickable. -->
                     <Border x:Name="DefragNotNeededCapsule" Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
                             Background="{DynamicResource ControlFillColorSecondaryBrush}"
                             Visibility="{Binding ShowsDefragNotNeeded, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{Binding DefragNotNeededText}" FontSize="10"
+                        <TextBlock Text="{Binding DefragNotNeededText}" FontSize="12"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                     </Border>
                     <!-- Where this target stands in the run, in one word, in the same quiet capsule shape as
@@ -203,7 +203,7 @@
                     <Border Margin="8,0,0,0" Padding="6,1" CornerRadius="4"
                             Background="{DynamicResource ControlFillColorSecondaryBrush}"
                             Visibility="{Binding ShowsRunState, Converter={StaticResource BoolToVisibility}}">
-                        <TextBlock Text="{Binding RunStateText}" FontSize="10">
+                        <TextBlock Text="{Binding RunStateText}" FontSize="12">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}"/>
@@ -227,7 +227,7 @@
                     <!-- A row that needs admin rights and was not measured (no helper runs): one click asks for the
                          rights and measures this row only. -->
                     <ui:Button x:Name="MeasureWithAdminButton" Appearance="Transparent" Padding="6,1" MinWidth="0" MinHeight="0"
-                               Margin="8,0,0,0" VerticalAlignment="Center" FontSize="11"
+                               Margin="8,0,0,0" VerticalAlignment="Center" FontSize="12"
                                Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                                Content="{Binding MeasureWithAdminText}"
                                Command="{Binding MeasureWithAdminCommand}"
@@ -250,9 +250,13 @@
                                     <DataTrigger Binding="{Binding IsMouseOver, ElementName=ItemCard}" Value="True">
                                         <Setter Property="Opacity" Value="1"/>
                                     </DataTrigger>
-                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <MultiTrigger>
+                                        <MultiTrigger.Conditions>
+                                            <Condition Property="IsKeyboardFocused" Value="True"/>
+                                            <Condition Property="behaviors:KeyboardFocusCue.IsActive" Value="True"/>
+                                        </MultiTrigger.Conditions>
                                         <Setter Property="Opacity" Value="1"/>
-                                    </Trigger>
+                                    </MultiTrigger>
                                 </Style.Triggers>
                             </Style>
                         </ui:Button.Style>
@@ -277,12 +281,12 @@
                            HorizontalAlignment="Right"
                            Visibility="{Binding ShowsSize, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                <TextBlock Text="{Binding NothingText}" FontSize="11"
+                <TextBlock Text="{Binding NothingText}" FontSize="12"
                            HorizontalAlignment="Right" Opacity="0.75"
                            Visibility="{Binding ShowsNothingFound, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 <!-- Not measured for lack of admin rights: said in words, so the empty cell is not read as "nothing found". -->
-                <TextBlock Text="{Binding NotMeasuredAdminText}" FontSize="11"
+                <TextBlock Text="{Binding NotMeasuredAdminText}" FontSize="12"
                            HorizontalAlignment="Right" Opacity="0.75"
                            Visibility="{Binding ShowsAdminUnmeasured, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
@@ -306,18 +310,18 @@
             <!-- Row 1 spans under the checkbox, everything below the title indents by the checkbox's
                  width, which makes the grouping visible, so column 0 stays empty here on purpose. -->
             <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
-                <TextBlock Text="{Binding Description}" FontSize="11" TextWrapping="Wrap"
+                <TextBlock Text="{Binding Description}" FontSize="12" TextWrapping="Wrap"
                            Margin="0,2,12,0"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
                 <!-- A custom task row only: why it cannot run (a folder the safety rules refuse), or that it runs with administrator rights. -->
-                <TextBlock x:Name="CustomTaskNote" Text="{Binding CustomNoteText, Mode=OneWay}" FontSize="11" TextWrapping="Wrap"
+                <TextBlock x:Name="CustomTaskNote" Text="{Binding CustomNoteText, Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
                            Margin="0,2,12,0"
                            Foreground="{DynamicResource SystemFillColorCautionBrush}"
                            Visibility="{Binding ShowsCustomNote, Converter={StaticResource BoolToVisibility}}"/>
 
                 <!-- A drive optimisation row: when Windows last optimised the drive. -->
-                <TextBlock x:Name="DefragLastRunLine" Text="{Binding DefragLastRunText, Mode=OneWay}" FontSize="11" TextWrapping="Wrap"
+                <TextBlock x:Name="DefragLastRunLine" Text="{Binding DefragLastRunText, Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
                            Margin="0,2,12,0"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                            Visibility="{Binding ShowsDefragLine, Converter={StaticResource BoolToVisibility}}"/>
@@ -333,7 +337,7 @@
                                Command="{Binding DataContext.ToggleHibernationCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                CommandParameter="{Binding}"
                                IsEnabled="{Binding IsHibernationIdle}"/>
-                    <TextBlock Text="{Binding HibernationFailedText}" FontSize="11" VerticalAlignment="Center" Margin="12,0,0,0"
+                    <TextBlock Text="{Binding HibernationFailedText}" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0"
                                Visibility="{Binding HibernationFailed, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
                 </StackPanel>
@@ -360,25 +364,25 @@
                         </Border.Style>
                     </Border>
                     <TextBlock x:Name="ConsequenceLine" Grid.Column="1" Text="{Binding ConsequenceText}"
-                               FontSize="11" TextWrapping="Wrap"
+                               FontSize="12" TextWrapping="Wrap"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </Grid>
 
                 <!-- A manual-only row that is ticked: the tick counts for a cleanup you start yourself. -->
                 <TextBlock x:Name="NotAutomaticDetailLine" Margin="0,4,12,0" Text="{Binding NotAutomaticDetail, Mode=OneWay}"
-                           FontSize="11" TextWrapping="Wrap"
+                           FontSize="12" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                            Visibility="{Binding ShowsNotAutomaticDetail, Converter={StaticResource BoolToVisibility}}"/>
 
                 <!-- A long step is ticked while the PC runs on its battery alone. -->
                 <TextBlock x:Name="BatteryHintLine" Margin="0,4,12,0" Text="{Binding BatteryHintText, Mode=OneWay}"
-                           FontSize="11" TextWrapping="Wrap"
+                           FontSize="12" TextWrapping="Wrap"
                            Foreground="{DynamicResource SystemFillColorCautionBrush}"
                            Visibility="{Binding ShowsBatteryHint, Converter={StaticResource BoolToVisibility}}"/>
 
                 <!-- How long the area took on this PC's last runs (the median of the latest few). -->
                 <TextBlock x:Name="LastDurationLine" Margin="0,4,12,0" Text="{Binding LastDurationText, Mode=OneWay}"
-                           FontSize="11" TextWrapping="Wrap"
+                           FontSize="12" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                            Visibility="{Binding ShowsLastDuration, Converter={StaticResource BoolToVisibility}}"/>
 
@@ -416,7 +420,7 @@
                                   Value="{Binding RecycleBinMinAgeDays, Mode=TwoWay}"
                                   IsEnabled="{Binding RecycleBinAgeFilterEnabled}"
                                   AutomationProperties.Name="{Binding RecycleAgeLabelText}"/>
-                    <TextBlock Text="{Binding RecycleAgeDaysText}" Margin="6,0,0,0" FontSize="11"
+                    <TextBlock Text="{Binding RecycleAgeDaysText}" Margin="6,0,0,0" FontSize="12"
                                VerticalAlignment="Center"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
@@ -432,7 +436,7 @@
                                   VerticalAlignment="Center"
                                   Value="{Binding MinAgeNumber, Mode=TwoWay}"
                                   AutomationProperties.Name="{Binding MinAgeLabelText}"/>
-                    <TextBlock Text="{Binding MinAgeUnitText}" Margin="6,0,0,0" FontSize="11"
+                    <TextBlock Text="{Binding MinAgeUnitText}" Margin="6,0,0,0" FontSize="12"
                                VerticalAlignment="Center"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 </StackPanel>
@@ -447,11 +451,11 @@
                             Background="{DynamicResource SystemFillColorCautionBackgroundBrush}"
                             Visibility="{Binding ShowsSize, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock Text="{Binding LeftoverWarningText}"
-                                   FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap"
+                                   FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"
                                    Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
                     </Border>
 
-                    <TextBlock Text="{Binding NothingText}" FontSize="11" Opacity="0.75"
+                    <TextBlock Text="{Binding NothingText}" FontSize="12" Opacity="0.75"
                                Visibility="{Binding ShowsNoLeftoversFound, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
@@ -471,11 +475,11 @@
                      by a newer version start checked; devices and unused packages never do. -->
                 <StackPanel Margin="0,6,12,0"
                             Visibility="{Binding IsDriverCleanup, Converter={StaticResource BoolToVisibility}}">
-                    <TextBlock Text="{Binding NothingText}" FontSize="11" Opacity="0.75"
+                    <TextBlock Text="{Binding NothingText}" FontSize="12" Opacity="0.75"
                                Visibility="{Binding ShowsNoDriverFindings, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
-                    <TextBlock Text="{Binding DriverGroupDisconnectedText}" FontSize="11" FontWeight="SemiBold"
+                    <TextBlock Text="{Binding DriverGroupDisconnectedText}" FontSize="12" FontWeight="SemiBold"
                                Margin="0,4,0,2" Opacity="0.8"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                Visibility="{Binding HasDriverDeviceCandidates, Converter={StaticResource BoolToVisibility}}"/>
@@ -486,7 +490,7 @@
                         </ItemsControl>
                     </ScrollViewer>
 
-                    <TextBlock Text="{Binding DriverGroupOldPackagesText}" FontSize="11" FontWeight="SemiBold"
+                    <TextBlock Text="{Binding DriverGroupOldPackagesText}" FontSize="12" FontWeight="SemiBold"
                                Margin="0,8,0,2" Opacity="0.8"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                Visibility="{Binding HasDriverPackageCandidates, Converter={StaticResource BoolToVisibility}}"/>
@@ -502,7 +506,7 @@
                      same rule as the leftover-installs list above. -->
                 <StackPanel Margin="0,6,12,0"
                             Visibility="{Binding IsOldPythonVersions, Converter={StaticResource BoolToVisibility}}">
-                    <TextBlock Text="{Binding NothingText}" FontSize="11" Opacity="0.75"
+                    <TextBlock Text="{Binding NothingText}" FontSize="12" Opacity="0.75"
                                Visibility="{Binding ShowsNoOldPythonVersionsFound, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
@@ -523,7 +527,7 @@
                         <!-- A fixed width keeps the bar from stretching with the window. -->
                         <controls:PillProgressBar Width="240" Height="6" VerticalAlignment="Center"
                                                Value="{Binding Percent}"/>
-                        <TextBlock Margin="10,0,0,0" FontSize="11"
+                        <TextBlock Margin="10,0,0,0" FontSize="12"
                                    VerticalAlignment="Center"
                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}">
                             <Run Text="{Binding PercentText, Mode=OneWay}"/>
@@ -536,7 +540,7 @@
                          deleted with its full path, or the repair command and the step
                          it is on. Monospaced so a path stays readable;
                          the full text is one hover away when it does not fit. -->
-                    <TextBlock Text="{Binding DetailText}" FontSize="11" Margin="0,5,0,0"
+                    <TextBlock Text="{Binding DetailText}" FontSize="12" Margin="0,5,0,0"
                                FontFamily="{StaticResource MonoFontFamily}"
                                TextTrimming="CharacterEllipsis"
                                ToolTip="{Binding DetailText}"
@@ -545,7 +549,7 @@
                 </StackPanel>
 
                 <!-- Why a finished target freed nothing: admin rights missing, the time limit, or a failure. -->
-                <TextBlock Text="{Binding DetailText}" FontSize="11" Margin="0,4,12,0"
+                <TextBlock Text="{Binding DetailText}" FontSize="12" Margin="0,4,12,0"
                            AutomationProperties.AutomationId="CleanupRowRunNote"
                            TextWrapping="Wrap"
                            Visibility="{Binding ShowsRunNote, Converter={StaticResource BoolToVisibility}}"
@@ -553,7 +557,7 @@
 
                 <!-- What this target could NOT remove because it was in use, so the
                      row's figures add up. -->
-                <TextBlock Text="{Binding SkippedText}" FontSize="11" Margin="0,4,12,0"
+                <TextBlock Text="{Binding SkippedText}" FontSize="12" Margin="0,4,12,0"
                            Visibility="{Binding HasSkipped, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
@@ -574,7 +578,7 @@
                         <!-- The same warning dot as the category header, from this list's ticked
                              rows only; hidden while they are all Safe. -->
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding DetailsHeaderText}" FontSize="11"
+                            <TextBlock Text="{Binding DetailsHeaderText}" FontSize="12"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                             <Border x:Name="DetailsRiskDot" Width="8" Height="8" CornerRadius="4"
                                     Margin="8,0,0,0" VerticalAlignment="Center"
@@ -609,7 +613,7 @@
                                       IsEnabled="{Binding DataContext.CanEditDetails, RelativeSource={RelativeSource AncestorType=Window}}"
                                       AutomationProperties.Name="{Binding SelectAllEntriesText}"/>
                             <TextBlock Text="{Binding SelectAllEntriesText}"
-                                       FontSize="11" VerticalAlignment="Center"
+                                       FontSize="12" VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                         </StackPanel>
                         <!-- Right margin keeps every row (and the group headers below) clear of the
@@ -655,7 +659,7 @@
                                 <GroupStyle HeaderTemplate="{StaticResource CleanupEntryGroupHeaderTemplate}"/>
                             </ItemsControl.GroupStyle>
                         </ItemsControl>
-                        <TextBlock Text="{Binding OmittedEntriesText}" FontSize="10" Margin="0,3,0,0"
+                        <TextBlock Text="{Binding OmittedEntriesText}" FontSize="12" Margin="0,3,0,0"
                                    Visibility="{Binding HasOmittedEntries, Converter={StaticResource BoolToVisibility}}"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                     </StackPanel>

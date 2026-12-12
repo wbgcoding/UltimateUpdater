@@ -10,6 +10,9 @@
         WindowStartupLocation="CenterScreen"
         ExtendsContentIntoTitleBar="True"
         Background="{DynamicResource ApplicationBackgroundBrush}">
+    <ui:FluentWindow.TaskbarItemInfo>
+        <TaskbarItemInfo ProgressState="{Binding TaskbarState, Mode=OneWay}" ProgressValue="{Binding TaskbarValue, Mode=OneWay}"/>
+    </ui:FluentWindow.TaskbarItemInfo>
     <ui:FluentWindow.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -189,7 +192,7 @@
                         MinWidth="180" MaxWidth="260" Margin="0,17,20,0">
                 <!-- Both side blocks open with the same small caption (the style of CleanupLargestLabel), so
                      the three parts read as: what is selected, the ring, what the drive looks like. -->
-                <TextBlock Text="{Binding Loc[CleanupHeaderSelection]}" FontSize="11" Margin="0,0,0,6"
+                <TextBlock Text="{Binding Loc[CleanupHeaderSelection]}" FontSize="12" Margin="0,0,0,6"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 <TextBlock Text="{Binding SelectedCountText}" FontSize="13" FontWeight="SemiBold"
                            TextWrapping="Wrap"
@@ -212,7 +215,7 @@
 
                 <!-- A small bar list of the top three areas, each bar scaled against the biggest of the
                      three so a modest selection still reads. -->
-                <TextBlock Text="{Binding Loc[CleanupLargestLabel]}" FontSize="11" Margin="0,14,0,0"
+                <TextBlock Text="{Binding Loc[CleanupLargestLabel]}" FontSize="12" Margin="0,14,0,0"
                            Visibility="{Binding HasTopAreas, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 <ItemsControl ItemsSource="{Binding TopAreas}"
@@ -240,7 +243,7 @@
                                     <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Title}" ToolTip="{Binding Title, Converter={StaticResource EmptyToNull}}" FontSize="12"
                                                TextTrimming="CharacterEllipsis"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SizeText}" FontSize="11"
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SizeText}" FontSize="12"
                                                Margin="8,0,0,0" Style="{StaticResource TabularNumberText}"
                                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
@@ -264,7 +267,7 @@
             <!-- RIGHT: the drive facts while choosing, the run card once a run exists. -->
             <StackPanel Grid.Column="2" VerticalAlignment="Top" HorizontalAlignment="Left"
                         MinWidth="180" MaxWidth="260" Margin="20,17,0,0">
-                <TextBlock Text="{Binding DriveCaptionText}" FontSize="11" Margin="0,0,0,6"
+                <TextBlock Text="{Binding DriveCaptionText}" FontSize="12" Margin="0,0,0,6"
                            Visibility="{Binding IsChoosing, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 <!-- Free space and the last run fill this side while choosing, gone the moment cleaning
@@ -286,11 +289,11 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <TextBlock Text="{Binding MoreDrivesText}" FontSize="11" Margin="0,2,0,0"
+                <TextBlock Text="{Binding MoreDrivesText}" FontSize="12" Margin="0,2,0,0"
                            Visibility="{Binding HasMoreDrives, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
-                <TextBlock Text="{Binding Loc[CleanupLastRunLabel]}" FontSize="11" Margin="0,14,0,0"
+                <TextBlock Text="{Binding Loc[CleanupLastRunLabel]}" FontSize="12" Margin="0,14,0,0"
                            Visibility="{Binding HasLastCleanup, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 <TextBlock Text="{Binding LastCleanupText}" FontSize="12" TextWrapping="Wrap"
@@ -341,7 +344,7 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <TextBlock x:Name="CleanupStatusCaption" Grid.Column="0" Text="{Binding StatusCaptionText}" ToolTip="{Binding StatusCaptionText, Converter={StaticResource EmptyToNull}}"
-                                   FontSize="11" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                   FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                     </Grid>
 
@@ -392,7 +395,7 @@
                     <!-- The file or command, one line, shortened in the middle so both its start and its end
                          stay readable; the tooltip carries the whole text. -->
                     <TextBlock x:Name="CleanupStatusPath" Grid.Row="3" Margin="0,5,0,0"
-                               Text="{Binding CurrentPathText}" FontSize="11"
+                               Text="{Binding CurrentPathText}" FontSize="12"
                                FontFamily="{StaticResource MonoFontFamily}"
                                TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
                                ToolTip="{Binding CurrentDetailText, Converter={StaticResource EmptyToNull}}"
@@ -401,7 +404,7 @@
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
                     <TextBlock x:Name="CleanupStatusLastDone" Grid.Row="4" Margin="0,3,0,0"
-                               Text="{Binding LastDoneText}" FontSize="11" TextTrimming="CharacterEllipsis"
+                               Text="{Binding LastDoneText}" FontSize="12" TextTrimming="CharacterEllipsis"
                                ToolTip="{Binding LastDoneText, Converter={StaticResource EmptyToNull}}"
                                AutomationProperties.Name="{Binding LastDoneText}"
                                Visibility="{Binding IsCleaning, Converter={StaticResource BoolToVisibility}}"
@@ -414,14 +417,14 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="{Binding Loc[CleanupStatFreed]}" FontSize="11"
+                            <TextBlock Text="{Binding Loc[CleanupStatFreed]}" FontSize="12"
                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                             <TextBlock x:Name="CleanupStatusFreed" Text="{Binding StatusFreedText}" FontSize="13"
                                        FontWeight="SemiBold" Margin="0,1,0,0" Style="{StaticResource TabularNumberText}"
                                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1">
-                            <TextBlock Text="{Binding Loc[CleanupStatElapsed]}" FontSize="11"
+                            <TextBlock Text="{Binding Loc[CleanupStatElapsed]}" FontSize="12"
                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                             <TextBlock x:Name="CleanupStatusElapsed" Text="{Binding ElapsedText}" FontSize="13"
                                        FontWeight="SemiBold" Margin="0,1,0,0" Style="{StaticResource TabularNumberText}"
@@ -450,7 +453,7 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <TextBlock x:Name="RealGainExplain" Text="{Binding RealGainExplainText}" FontSize="11"
+                    <TextBlock x:Name="RealGainExplain" Text="{Binding RealGainExplainText}" FontSize="12"
                                TextWrapping="Wrap" Margin="0,4,0,0"
                                Visibility="{Binding ShowsRealGainExplanation, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
@@ -491,16 +494,16 @@
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                     <!-- A window opened on the startup prescan's result says when that was measured. Quiet, and
                          gone as soon as the user rescans. -->
-                    <TextBlock x:Name="MeasuredAtLabel" Text="{Binding MeasuredAtText}" FontSize="11"
+                    <TextBlock x:Name="MeasuredAtLabel" Text="{Binding MeasuredAtText}" FontSize="12"
                                HorizontalAlignment="Center" Margin="0,4,0,0"
                                Visibility="{Binding HasMeasuredAt, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
-                    <TextBlock Text="{Binding Loc[CleanupScanning]}" FontSize="11" HorizontalAlignment="Center"
+                    <TextBlock Text="{Binding Loc[CleanupScanning]}" FontSize="12" HorizontalAlignment="Center"
                                Margin="0,6,0,0"
                                Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                     <!-- What the Windows admin prompt is for, only while that prompt is up. -->
-                    <TextBlock x:Name="CleanupElevationPromptLine" Text="{Binding ElevationPromptText, Mode=OneWay}" FontSize="11"
+                    <TextBlock x:Name="CleanupElevationPromptLine" Text="{Binding ElevationPromptText, Mode=OneWay}" FontSize="12"
                                HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="236" Margin="0,6,0,0"
                                Visibility="{Binding HasElevationPromptText, Converter={StaticResource BoolToVisibility}}"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
@@ -530,7 +533,7 @@
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
                     <!-- What is gone so far, climbing while the run works. -->
-                    <TextBlock x:Name="LiveFreedText" Text="{Binding LiveFreedText}" FontSize="11"
+                    <TextBlock x:Name="LiveFreedText" Text="{Binding LiveFreedText}" FontSize="12"
                                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,136,0,0"
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
@@ -831,23 +834,23 @@
 
                                         <StackPanel x:Name="CleanupGroupMetaPanel" Grid.Column="4" Orientation="Horizontal"
                                                     VerticalAlignment="Center" Margin="16,0,0,0">
-                                            <TextBlock Text="{Binding ChosenSizeText}" FontSize="11"
+                                            <TextBlock Text="{Binding ChosenSizeText}" FontSize="12"
                                                        FontWeight="SemiBold"
                                                        Style="{StaticResource TabularNumberText}"
                                                        Visibility="{Binding ShowsSize, Converter={StaticResource BoolToVisibility}}"
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                            <TextBlock Text="  ·  " FontSize="11"
+                                            <TextBlock Text="  ·  " FontSize="12"
                                                        Visibility="{Binding ShowsSize, Converter={StaticResource BoolToVisibility}}"
                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
-                                            <TextBlock Text="{Binding SelectedCountText}" FontSize="11"
+                                            <TextBlock Text="{Binding SelectedCountText}" FontSize="12"
                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
                                             <!-- After the run each section reports its own result, so
                                                  the outcome can be read where the work was chosen. -->
-                                            <TextBlock Text="  ·  " FontSize="11"
+                                            <TextBlock Text="  ·  " FontSize="12"
                                                        Visibility="{Binding ShowsFreed, Converter={StaticResource BoolToVisibility}}"
                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
-                                            <TextBlock Text="{Binding FreedText}" FontSize="11"
+                                            <TextBlock Text="{Binding FreedText}" FontSize="12"
                                                        FontWeight="SemiBold"
                                                        Style="{StaticResource TabularNumberText}"
                                                        Visibility="{Binding ShowsFreed, Converter={StaticResource BoolToVisibility}}"
@@ -862,7 +865,7 @@
                                                Visibility="{Binding IsRegistryGroup, Converter={StaticResource BoolToVisibility}}">
                                         <TextBlock x:Name="RegistryBackupNoteText" DockPanel.Dock="Left"
                                                    Text="{Binding RegistryBackupNoteText}"
-                                                   FontSize="11" TextWrapping="Wrap" VerticalAlignment="Center"
+                                                   FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"
                                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                                         <ui:Button x:Name="RegistryBackupFolderButton" DockPanel.Dock="Left"
                                                    Margin="8,0,0,0" Padding="6,2" Appearance="Secondary"
@@ -876,7 +879,7 @@
                                     <!-- The maintenance and repair section frees no space: the line says so. -->
                                     <TextBlock x:Name="NoSpaceHintText" Margin="28,4,0,0"
                                                Text="{Binding NoSpaceHintText}"
-                                               FontSize="11" TextWrapping="Wrap"
+                                               FontSize="12" TextWrapping="Wrap"
                                                Visibility="{Binding ShowsNoSpaceHint, Converter={StaticResource BoolToVisibility}}"
                                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
@@ -888,7 +891,7 @@
                                                 VerticalAlignment="Top"
                                                 Background="{DynamicResource SystemFillColorCautionBrush}"/>
                                         <TextBlock x:Name="BrowserWarningText" Text="{Binding BrowserWarningText}"
-                                                   FontSize="11" TextWrapping="Wrap"
+                                                   FontSize="12" TextWrapping="Wrap"
                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                     </StackPanel>
 
@@ -904,7 +907,7 @@
                                             <ui:Button.Icon><ui:SymbolIcon Symbol="Add24" FontSize="14"/></ui:Button.Icon>
                                         </ui:Button>
                                         <TextBlock x:Name="CustomTasksEmptyHint" Margin="12,0,0,0" VerticalAlignment="Center"
-                                                   Text="{Binding EmptyHintText}" FontSize="11" TextWrapping="Wrap"
+                                                   Text="{Binding EmptyHintText}" FontSize="12" TextWrapping="Wrap"
                                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                                    Visibility="{Binding ShowsEmptyHint, Converter={StaticResource BoolToVisibility}}"/>
                                     </DockPanel>

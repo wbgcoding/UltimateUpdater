@@ -5210,4 +5210,34 @@ Continuați cu drepturi de administrator?</value>
   <data name="SettingsUpdateManual" xml:space="preserve">
     <value>Versiune nouă disponibilă, descarcă programul de instalare</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} din {1} terminate</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Terminat: {0} actualizate, {1} eșuate</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Căutare terminată: {0} actualizări</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Dezinstalare terminată: {0} eliminate, {1} eșuate</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Curățare terminată: {0} eliberați</value>
+  </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Minimizare</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Maximizare sau restabilire</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Detaliile rezultatului</value>
+  </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Curățare terminată: {0} eliberați</value>
+  </data>
 </root>

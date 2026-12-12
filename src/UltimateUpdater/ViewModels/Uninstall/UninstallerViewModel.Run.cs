@@ -60,7 +60,11 @@ public sealed partial class UninstallerViewModel
     [ObservableProperty]
     private bool isRunning;
 
-    partial void OnIsRunningChanged(bool value) => OnBusyChanged();
+    partial void OnIsRunningChanged(bool value)
+    {
+        OnBusyChanged();
+        NoteTaskbarRunChange(value);
+    }
 
     /// <summary>True from the end of the removals until the cache is saved and the leftover scan is over: the window is still busy then, so it is never rebuilt over the run's result.</summary>
     [ObservableProperty]
@@ -198,6 +202,7 @@ public sealed partial class UninstallerViewModel
         }
 
         _removalsStarted = true;
+        _progressThrottle.Reset();
         var stopped = false;
         var startedAt = new System.Collections.Concurrent.ConcurrentDictionary<InstalledProgramEntry, long>();
         try
@@ -208,7 +213,11 @@ public sealed partial class UninstallerViewModel
                     update =>
                     {
                         LogUpdate(byEntry, startedAt, update);
-                        Post(() => ApplyUpdate(byEntry, update));
+                        Post(() =>
+                        {
+                            ApplyUpdate(byEntry, update);
+                            AnnounceUninstallProgress(rows);
+                        });
                     },
                     cts.Token));
 
@@ -246,6 +255,7 @@ public sealed partial class UninstallerViewModel
             _runner = null;
             _runCts = null;
             stopped = IsStopping;
+            AnnounceUninstallFinished(rows);
             IsStopping = false;
 
             // Finishing is raised before the run flag drops, so the window is busy without a gap until the leftover scan is over.

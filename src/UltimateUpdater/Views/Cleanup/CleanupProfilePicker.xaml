@@ -1,7 +1,8 @@
 <UserControl x:Class="UltimateUpdater.Views.Cleanup.CleanupProfilePicker"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:behaviors="clr-namespace:UltimateUpdater.Views.Behaviors">
     <!-- The profile picker of the cleanup window's toolbar row: which areas are ticked. Shown while the user
          is choosing and the catalogue exists; otherwise hidden but not collapsed, so the toolbar row keeps its
          height and the list below never moves between the faces. The save button appears only once the ticks
@@ -66,6 +67,7 @@
                                             <MultiDataTrigger.Conditions>
                                                 <Condition Binding="{Binding IsBuiltIn}" Value="False"/>
                                                 <Condition Binding="{Binding IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="True"/>
+                                                <Condition Binding="{Binding Path=(behaviors:KeyboardFocusCue.IsActive), RelativeSource={RelativeSource AncestorType=ComboBoxItem}}" Value="True"/>
                                             </MultiDataTrigger.Conditions>
                                             <Setter Property="Visibility" Value="Visible"/>
                                         </MultiDataTrigger>

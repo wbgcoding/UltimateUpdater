@@ -70,7 +70,8 @@
                     <Expander Header="{Binding Loc[UninstallProgressDetails]}" Padding="0" Margin="0,4,0,0"
                               Visibility="{Binding HasResultDetail, Converter={StaticResource BoolToVisibility}}">
                         <TextBox Text="{Binding ResultDetail, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="110"
-                                 VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="11" Margin="0,4,0,0"/>
+                                 VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" Margin="0,4,0,0"
+                                 AutomationProperties.Name="{Binding Loc[UninstallProgressResultDetailName]}"/>
                     </Expander>
                 </StackPanel>
 
@@ -216,7 +217,7 @@
                                                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                                     <!-- Why the item is listed, wrapped so the whole sentence is readable at the narrowest window. -->
                                                     <TextBlock x:Name="LeftoverReasonLine" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3"
-                                                               Text="{Binding ReasonText, Mode=OneWay}" FontSize="11" TextWrapping="Wrap"
+                                                               Text="{Binding ReasonText, Mode=OneWay}" FontSize="12" TextWrapping="Wrap"
                                                                Margin="0,0,10,6" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                     <TextBlock Grid.Column="3" Text="{Binding SizeText}" FontSize="12" VerticalAlignment="Center"
                                                                HorizontalAlignment="Right" Style="{StaticResource TabularNumberText}"
@@ -244,7 +245,7 @@
                                         </StackPanel.Style>
                                         <TextBlock x:Name="ResidueTitle" Text="{Binding Loc[UninstallerResidueTitle]}" FontSize="12" FontWeight="SemiBold" Margin="0,2,0,0"
                                                    TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                        <TextBlock x:Name="ResidueHint" Text="{Binding Loc[UninstallerResidueHint]}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,4"
+                                        <TextBlock x:Name="ResidueHint" Text="{Binding Loc[UninstallerResidueHint]}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,4"
                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                         <ItemsControl ItemsSource="{Binding Residue}" IsTabStop="False" Focusable="False">
                                             <ItemsControl.ItemTemplate>
@@ -266,7 +267,7 @@
                                                                    ToolTip="{Binding Name}" Margin="0,0,10,0" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                                         <TextBlock x:Name="ResidueStateLine" Grid.Column="2" Text="{Binding StateText}" FontSize="12" HorizontalAlignment="Right"
                                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                                        <TextBlock x:Name="ResiduePathLine" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Path}" FontSize="11"
+                                                        <TextBlock x:Name="ResiduePathLine" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Path}" FontSize="12"
                                                                    TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                                         <ui:Button x:Name="ResidueOpenButton" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Appearance="Transparent" Padding="0,4"
                                                                    HorizontalAlignment="Left" Command="{Binding OpenStartupCommand}" Content="{Binding Loc[UninstallerResidueOpenAutostart]}"

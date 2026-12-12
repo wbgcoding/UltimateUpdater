@@ -5210,4 +5210,34 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SettingsUpdateManual" xml:space="preserve">
     <value>新しいバージョンがあります。セットアップを入手してください</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{1} 件中 {0} 件完了</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>完了: {0} 件更新、{1} 件失敗</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>検索が完了しました: {0} 件の更新</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>アンインストールが完了しました: {0} 件削除、{1} 件失敗</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>クリーンアップが完了しました: {0} 解放</value>
+  </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>最大化または元に戻す</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>結果の詳細</value>
+  </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>クリーンアップ完了: {0} を解放しました</value>
+  </data>
 </root>

@@ -35,7 +35,7 @@
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
             <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                       Text="{Binding LastTouchedText}" FontSize="10"
+                       Text="{Binding LastTouchedText}" FontSize="12"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
         </Grid>
     </DataTemplate>
@@ -63,13 +63,13 @@
                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
 
             <TextBlock Grid.Row="1" Grid.Column="1"
-                       Text="{Binding LastConnectedText}" FontSize="10"
+                       Text="{Binding LastConnectedText}" FontSize="12"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
             <!-- Same empty-line guard as the run-state capsule: a version/date
                  line with nothing in it must never render at all. -->
             <TextBlock Grid.Row="2" Grid.Column="1"
-                       Text="{Binding VersionDateText}" FontSize="10"
+                       Text="{Binding VersionDateText}" FontSize="12"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                        Visibility="{Binding HasVersionDateText, Converter={StaticResource BoolToVisibility}}"/>
         </Grid>
@@ -105,13 +105,13 @@
             <!-- Why this package is offered: replaced by a newer version (the
                  only rows that start checked) or used by no device. -->
             <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                       Text="{Binding ReasonText}" FontSize="10"
+                       Text="{Binding ReasonText}" FontSize="12"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
             <!-- Same empty-line guard as the run-state capsule: a version/date
                  line with nothing in it must never render at all. -->
             <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
-                       Text="{Binding VersionDateText}" FontSize="10"
+                       Text="{Binding VersionDateText}" FontSize="12"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                        Visibility="{Binding HasVersionDateText, Converter={StaticResource BoolToVisibility}}"/>
         </Grid>
@@ -145,11 +145,11 @@
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
             <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                       Text="{Binding DetailText}" FontSize="10"
+                       Text="{Binding DetailText}" FontSize="12"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
             <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
-                       Text="{Binding VenvUseText}" FontSize="10"
+                       Text="{Binding VenvUseText}" FontSize="12"
                        ToolTip="{Binding VenvUseTip}"
                        Visibility="{Binding HasVenvUses, Converter={StaticResource BoolToVisibility}}"
                        Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
@@ -159,13 +159,13 @@
     <!-- A group heading of the entries list (the recycle bin, by drive). -->
     <DataTemplate x:Key="CleanupEntryGroupHeaderTemplate">
         <StackPanel Margin="0,6,0,2">
-            <TextBlock Text="{Binding Name}" FontSize="10" FontWeight="SemiBold"
+            <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
             <!-- What this drive's bin holds beyond the rows shown for
                  it. Read off the group's first row: WPF builds the
                  group itself and gives it nowhere else to keep it,
                  and every row of a drive carries the same note. -->
-            <TextBlock Text="{Binding Items[0].GroupNoteText}" FontSize="10"
+            <TextBlock Text="{Binding Items[0].GroupNoteText}" FontSize="12"
                        TextWrapping="Wrap"
                        Visibility="{Binding Items[0].HasGroupNote, Converter={StaticResource BoolToVisibility}}"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
@@ -317,13 +317,13 @@
             <!-- The folder a recycled file was deleted from: trimmed to the row's
                  width, the whole path is on the row's own tooltip. -->
             <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-                       Text="{Binding OriginalFolder}" FontSize="10"
+                       Text="{Binding OriginalFolder}" FontSize="12"
                        TextTrimming="CharacterEllipsis"
                        Visibility="{Binding HasOriginalFolder, Converter={StaticResource BoolToVisibility}}"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
 
             <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
-                       Text="{Binding DateText}" FontSize="10"
+                       Text="{Binding DateText}" FontSize="12"
                        Visibility="{Binding HasDate, Converter={StaticResource BoolToVisibility}}"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
         </Grid>

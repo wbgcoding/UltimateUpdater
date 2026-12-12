@@ -299,6 +299,7 @@ public partial class CleanupViewModel
         StepItems = _runItems;
         WasStopped = false;
         StartRunClock();
+        _progressThrottle.Reset();
         foreach (var item in _runItems)
         {
             item.IsWaiting = true;
@@ -400,6 +401,7 @@ public partial class CleanupViewModel
 
             RecordRun(selected, cancelled);
             RaiseRunCompleted(selected, cancelled, runTime.Elapsed);
+            AnnounceCleanFinished();
         }
     }
 

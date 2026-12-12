@@ -5210,4 +5210,34 @@ Esto no se puede deshacer.</value>
   <data name="SettingsUpdateManual" xml:space="preserve">
     <value>Nueva versión disponible, descarga el instalador</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} de {1} listos</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Terminado: {0} actualizados, {1} con error</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Búsqueda terminada: {0} actualizaciones</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Desinstalación terminada: {0} eliminados, {1} con error</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Limpieza terminada: {0} liberados</value>
+  </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Minimizar</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Maximizar o restaurar</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Detalles del resultado</value>
+  </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Limpieza terminada: {0} liberados</value>
+  </data>
 </root>

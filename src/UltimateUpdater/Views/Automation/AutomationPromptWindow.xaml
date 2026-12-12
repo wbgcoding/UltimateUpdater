@@ -60,7 +60,7 @@
                             <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Detail}" FontSize="12" Margin="0,4,0,0"
                                        TextTrimming="CharacterEllipsis" MaxWidth="130"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                            <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,3"
+                            <TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,3"
                                        Text="{Binding DataContext.NeedsAdminText, RelativeSource={RelativeSource AncestorType=ItemsControl}, Mode=OneWay}"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                        Visibility="{Binding NeedsAdmin, Converter={StaticResource BoolToVisibility}}"/>
@@ -93,7 +93,7 @@
             </ui:Button>
         </Grid>
 
-        <TextBlock x:Name="PromptAutoCloseText" Grid.Row="4" Text="{Binding AutoCloseText}" FontSize="11" TextWrapping="Wrap"
+        <TextBlock x:Name="PromptAutoCloseText" Grid.Row="4" Text="{Binding AutoCloseText}" FontSize="12" TextWrapping="Wrap"
                    Margin="20,10,20,16"
                    Visibility="{Binding ShowAutoClose, Converter={StaticResource BoolToVisibility}}"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>

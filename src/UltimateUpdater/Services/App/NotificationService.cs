@@ -1,6 +1,7 @@
 using System.Runtime.Versioning;
 using System.Windows;
 using UltimateUpdater.Services.Automation;
+using UltimateUpdater.Services.Formatting;
 
 namespace UltimateUpdater.Services.App;
 
@@ -216,6 +217,17 @@ public sealed class NotificationService
     /// tied to the "notify when updates are found" switch, and held back like every other message while the user is busy.
     /// </summary>
     public void NotifyMessage(string title, string message) => Raise(title, message);
+
+    /// <summary>
+    /// "Clean up finished: 3.4 GB freed": the one balloon at the end of a cleanup the user started and then minimised
+    /// the window of. No visibility check in here, the caller decides whether anybody is watching. A scheduled plan
+    /// tells the same fact through its own balloon (it names the plan), so it does not call this.
+    /// </summary>
+    public void NotifyCleanupFinished(long freedBytes)
+    {
+        var strings = LocalizationService.Instance;
+        Raise(strings["AppTitle"], string.Format(strings["NotifyCleanupFinished"], ByteSize.Format(freedBytes)));
+    }
 
     /// <summary>
     /// A batch that finished while the window was hidden to tray never opens the restart dialog

@@ -70,16 +70,22 @@ public partial class App : Application
         };
     }
 
+    private bool _titleBarStyled;
+
     /// <summary>
     /// Makes the window buttons (minimise / maximise / close) light up under the mouse. WPF-UI drives that
     /// highlight only from a win32 message hook that may never be installed here. Done in code because a XAML
     /// style deriving from the implicit TitleBarButton style is a self-reference that strips the template.
     /// The trigger sets the button's own MouseOverBackground, so the close button stays red.
+    /// The same style names the three buttons for screen readers: WPF-UI gives them no name of their own.
     /// </summary>
-    private void AddTitleBarHover()
+    internal void StyleTitleBarButtons()
     {
         try
         {
+            if (_titleBarStyled)
+                return;
+
             var key = typeof(Wpf.Ui.Controls.TitleBarButton);
             if (Resources[key] is not Style existing)
                 return;
@@ -99,8 +105,19 @@ public partial class App : Application
                 }));
 
             style.Triggers.Add(trigger);
+
+            foreach (var (part, nameKey) in new[] { ("PART_MinimizeButton", "TitleBarMinimize"), ("PART_MaximizeButton", "TitleBarMaximize"), ("PART_CloseButton", "TitleBarClose") })
+            {
+                var named = new System.Windows.Trigger { Property = FrameworkElement.NameProperty, Value = part };
+                named.Setters.Add(new Setter(
+                    System.Windows.Automation.AutomationProperties.NameProperty,
+                    new System.Windows.Data.Binding($"[{nameKey}]") { Source = LocalizationService.Instance, Mode = System.Windows.Data.BindingMode.OneWay }));
+                style.Triggers.Add(named);
+            }
+
             style.Seal();
             Resources[key] = style;
+            _titleBarStyled = true;
         }
         catch (Exception ex) when (ex is InvalidOperationException or ArgumentException)
         {
@@ -164,11 +181,13 @@ public partial class App : Application
         if (SuppressRealStartupForTests)
             return;
 
+        Views.Behaviors.KeyboardFocusCue.Register();
+
 #if DEBUG
         // Review harness: opens every window and state with fake data and shoots it. Debug builds only.
         if (Review.ReviewMode.IsRequested(e.Args))
         {
-            AddTitleBarHover();
+            StyleTitleBarButtons();
             await Review.ReviewMode.RunAsync(this, e.Args);
             return;
         }
@@ -198,7 +217,7 @@ public partial class App : Application
         InstallCrashHandlers(logging);
 
         if (!_isWorker)
-            AddTitleBarHover();
+            StyleTitleBarButtons();
 
         try
         {

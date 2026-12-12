@@ -147,6 +147,10 @@ public partial class CleanupWindow
         viewModel.ScrollToItemRequested += OnScrollToItemRequested;
         Closed += (_, _) => viewModel.ScrollToItemRequested -= OnScrollToItemRequested;
 
+        void OnAnnouncement(string text, bool important) => Announcer.Announce(this, text, important);
+        viewModel.Announcement += OnAnnouncement;
+        Closed += (_, _) => viewModel.Announcement -= OnAnnouncement;
+
         // Deliberately no DismissOnDeactivate: this is a window of its own beside the main one (see MainViewModel.ShowCleanup), so working in the main window, a new scan included, leaves it open.
         // Escape clears a search first (a held key must not then close the window), Ctrl+F jumps into the box.
         DialogKeyboard.CloseOnEscape(this, () =>
@@ -273,6 +277,13 @@ public partial class CleanupWindow
 
             if (ended && _viewModel.IsFinished && MotionPreference.AnimationsEnabled)
                 PlayFinish();
+
+            // Out of sight: the taskbar button flashes until the window is back in front, and a minimised window gets the notice too.
+            if (ended && _viewModel.IsFinished && !IsActive)
+            {
+                Behaviors.TaskbarProgress.Flash(this);
+                _viewModel.NoteRunEndedOutOfSight(WindowState == WindowState.Minimized);
+            }
 
             return;
         }

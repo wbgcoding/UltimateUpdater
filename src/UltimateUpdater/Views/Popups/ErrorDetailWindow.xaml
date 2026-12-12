@@ -106,7 +106,7 @@
                  output (HistoryWindow.xaml.cs's three-tier fallback), a live row from the main table
                  never sets this, so its header looks exactly as it always has. -->
             <TextBlock Text="{Binding DetailSourceText}" Margin="26,2,0,0"
-                       FontSize="11" FontStyle="Italic" TextWrapping="Wrap"
+                       FontSize="12" FontStyle="Italic" TextWrapping="Wrap"
                        Visibility="{Binding HasDetailSource, Converter={StaticResource BoolToVisibility}}"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
         </StackPanel>
@@ -152,7 +152,7 @@
             <!-- Retrying interactively is offered only from the row's context menu (one visible place per
                  action); shown only for a failure the app's explainer classified as possibly fixable
                  interactively, see InstallErrorExplainer.AllowsInteractiveRetry. -->
-            <TextBlock Grid.Row="0" HorizontalAlignment="Right" TextWrapping="Wrap" Margin="0,0,0,8" FontSize="11"
+            <TextBlock Grid.Row="0" HorizontalAlignment="Right" TextWrapping="Wrap" Margin="0,0,0,8" FontSize="12"
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                        Text="{Binding Loc[ErrorDetailRetryInMenu]}"
                        Visibility="{Binding CanRetryInteractive, Converter={StaticResource BoolToVisibility}}"/>

@@ -5210,4 +5210,34 @@ Continuare con privilegi di amministratore?</value>
   <data name="SettingsUpdateManual" xml:space="preserve">
     <value>Nuova versione disponibile, scarica il programma di installazione</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} di {1} completati</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Completato: {0} aggiornati, {1} non riusciti</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Ricerca completata: {0} aggiornamenti</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Disinstallazione completata: {0} rimossi, {1} non riusciti</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Pulizia completata: {0} liberati</value>
+  </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Riduci a icona</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Ingrandisci o ripristina</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Dettagli del risultato</value>
+  </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Pulizia completata: {0} liberati</value>
+  </data>
 </root>

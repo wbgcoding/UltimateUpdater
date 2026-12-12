@@ -5210,4 +5210,34 @@ Continuer avec les droits administrateur ?</value>
   <data name="SettingsUpdateManual" xml:space="preserve">
     <value>Nouvelle version disponible, récupérez le programme d'installation</value>
   </data>
+  <data name="AnnounceProgress" xml:space="preserve">
+    <value>{0} sur {1} terminé(s)</value>
+  </data>
+  <data name="AnnounceInstallFinished" xml:space="preserve">
+    <value>Terminé : {0} mis à jour, {1} en échec</value>
+  </data>
+  <data name="AnnounceScanFinished" xml:space="preserve">
+    <value>Recherche terminée : {0} mises à jour</value>
+  </data>
+  <data name="AnnounceUninstallFinished" xml:space="preserve">
+    <value>Désinstallation terminée : {0} supprimé(s), {1} en échec</value>
+  </data>
+  <data name="AnnounceCleanupFinished" xml:space="preserve">
+    <value>Nettoyage terminé : {0} libérés</value>
+  </data>
+  <data name="TitleBarMinimize" xml:space="preserve">
+    <value>Réduire</value>
+  </data>
+  <data name="TitleBarMaximize" xml:space="preserve">
+    <value>Agrandir ou restaurer</value>
+  </data>
+  <data name="TitleBarClose" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="UninstallProgressResultDetailName" xml:space="preserve">
+    <value>Détails du résultat</value>
+  </data>
+  <data name="NotifyCleanupFinished" xml:space="preserve">
+    <value>Nettoyage terminé : {0} libérés</value>
+  </data>
 </root>

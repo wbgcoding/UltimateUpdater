@@ -228,6 +228,7 @@ public partial class MainViewModel
             customTasks: withCustomTasks ? CustomCleanupTasks : null)
         {
             Clock = () => CleanupClock(),
+            FinishedNotifier = _notifications.NotifyCleanupFinished,
         };
 
         // Only the window gets the automation button; the unattended runner has no window to put it in.
