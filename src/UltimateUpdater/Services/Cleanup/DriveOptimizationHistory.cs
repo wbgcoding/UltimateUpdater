@@ -106,26 +106,36 @@ internal static partial class DriveOptimizationHistory
         return best;
     }
 
-    /// <summary>True when <paramref name="text"/> holds the label as a whole word (case ignored): "Windows" in
-    /// "... retrim on Windows." but not in "Windows7" or "MyWindows".</summary>
+    /// <summary>True when a line of <paramref name="text"/> names the volume by exactly this label (case ignored):
+    /// a line that is the label alone (an EventData value holds the volume name), or a line that ends with the label
+    /// as a whole word followed only by whitespace or punctuation ("... retrim on Windows."). A longer name that
+    /// merely starts with the label ("Windows RE tools"), "Windows7" and "MyWindows" do not match.</summary>
     internal static bool NamesLabel(string text, string? volumeLabel)
     {
         if (string.IsNullOrWhiteSpace(volumeLabel))
             return false;
 
         var label = volumeLabel.Trim();
-        for (var at = text.IndexOf(label, StringComparison.OrdinalIgnoreCase); at >= 0;
-             at = text.IndexOf(label, at + 1, StringComparison.OrdinalIgnoreCase))
+        foreach (var line in text.Split('\n'))
         {
-            var before = at == 0 || !char.IsLetterOrDigit(text[at - 1]);
-            var end = at + label.Length;
-            var after = end >= text.Length || !char.IsLetterOrDigit(text[end]);
-            if (before && after)
+            if (string.Equals(line.Trim(), label, StringComparison.OrdinalIgnoreCase))
                 return true;
+
+            for (var at = line.IndexOf(label, StringComparison.OrdinalIgnoreCase); at >= 0;
+                 at = line.IndexOf(label, at + 1, StringComparison.OrdinalIgnoreCase))
+            {
+                var before = at == 0 || !char.IsLetterOrDigit(line[at - 1]);
+                var end = at + label.Length;
+                if (before && line.AsSpan(end).IndexOfAnyExcept(TrailingFiller) < 0)
+                    return true;
+            }
         }
 
         return false;
     }
+
+    private static readonly System.Buffers.SearchValues<char> TrailingFiller =
+        System.Buffers.SearchValues.Create(" \t\r.,;:!?()[]'\"-");
 
     /// <summary>The label of the drive when it has one and no other fixed drive carries the same; null otherwise
     /// (an unreadable drive, no label, or a label two drives share cannot tell them apart).</summary>
