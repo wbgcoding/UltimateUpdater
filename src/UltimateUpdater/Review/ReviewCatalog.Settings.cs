@@ -123,8 +123,9 @@ internal static partial class ReviewCatalog
             }
             else
             {
-                var entry = window.SettingsNav.Items.OfType<ListBoxItem>().First(i => (string)i.Tag == sectionTag);
-                window.ScrollToSection(entry);
+                // Selects the entry as a click on it does; scrolling alone leaves the highlight where it was, because
+                // the position only drives the highlight once a section list click has arrived.
+                window.ScrollToSection(sectionTag);
             }
 
             await ReviewPump.SettleAsync(900);
