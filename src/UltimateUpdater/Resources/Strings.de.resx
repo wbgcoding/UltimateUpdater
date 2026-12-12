@@ -2556,7 +2556,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Automatisch nach neuen Versionen suchen</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Fragt GitHub beim Start und bei jeder Suche im Intervall.</value>
+    <value>Fragt GitHub beim Start und je Suche im Intervall.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Dieses Programm lässt sich nicht automatisch entfernen. Entferne es in den Windows-Einstellungen unter Apps.</value>
