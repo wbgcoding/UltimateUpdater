@@ -56,6 +56,9 @@ public sealed class RustupSource(LoggingService logging, HttpClient httpClient) 
 
     protected override IReadOnlyList<string> InstallArguments(UpdateItem item) => ["update"];
 
+    /// <summary>`rustup update` moves every toolchain, whichever row was chosen.</summary>
+    public override bool InstallsWholeSource => true;
+
     /// <summary>rustup replaces its own executable while it runs; when that file is read at the wrong moment
     /// (a virus scanner holding it, a half finished swap) the update stops with a metadata error. The same
     /// command a moment later normally goes through, so the failure is retried once before it is reported.</summary>

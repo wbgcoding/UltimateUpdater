@@ -37,6 +37,9 @@ public sealed class VcpkgSource(LoggingService logging) : CliUpdateSource(loggin
     /// </summary>
     protected override IReadOnlyList<string> InstallArguments(UpdateItem item) => ["upgrade", "--no-dry-run"];
 
+    /// <summary>`vcpkg upgrade` rebuilds every outdated port, whichever row was chosen.</summary>
+    public override bool InstallsWholeSource => true;
+
     /// <summary>Unlike `upgrade`, `remove` takes a specific port, there is nothing else it could mean.</summary>
     protected override IReadOnlyList<string>? UninstallArguments(UpdateItem item) => ["remove", item.Id];
 }

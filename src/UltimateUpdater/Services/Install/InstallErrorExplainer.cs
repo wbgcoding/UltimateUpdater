@@ -219,7 +219,8 @@ public static class InstallErrorExplainer
         var isWindowsUpdate = string.Equals(sourceId, "windowsupdate", StringComparison.OrdinalIgnoreCase);
         if (isWindowsUpdate)
         {
-            if (outputText.Contains("Windows Update is still busy", StringComparison.Ordinal))
+            if (outputText.Contains("Windows Update is still busy", StringComparison.Ordinal)
+                || outputText.Contains("Windows Update did not answer within", StringComparison.Ordinal))
                 return WuBusyExplanation;
             if (outputText.Contains("A restart is pending before this update", StringComparison.Ordinal))
                 return WuRebootPendingExplanation;

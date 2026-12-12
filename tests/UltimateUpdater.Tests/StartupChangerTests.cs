@@ -181,11 +181,20 @@ public sealed class StartupChangerTests : IDisposable
     {
         var changer = Changer();
 
-        Assert.Equal(StartupChangeOutcome.Refused, changer.SetEnabled(TaskEntry(@"\UltimateUpdater Scan", own: true), false));
-        Assert.Equal(StartupChangeOutcome.Refused, changer.SetEnabled(TaskEntry(@"\Folder\UltimateUpdater Logon"), false));
+        Assert.Equal(StartupChangeOutcome.Refused, changer.SetEnabled(TaskEntry(@"\UltimateUpdater Scan S-1-5-21-1-2-3-1001"), false));
+        Assert.Equal(StartupChangeOutcome.Refused, changer.SetEnabled(TaskEntry(@"\UltimateUpdater Scan S-1-5-21-1-2-3-1001", own: true), false));
         Assert.Equal(StartupChangeOutcome.Refused, changer.SetEnabled(TaskEntry(@"\..\Evil"), false));
         Assert.Equal(StartupChangeOutcome.NeedsElevation, changer.SetEnabled(TaskEntry(@"\Microsoft\Windows\X\Y"), false));
         Assert.Empty(_tasks.Enabled);
+    }
+
+    [Fact]
+    public void A_foreign_task_that_borrows_the_app_name_is_switched_like_any_other()
+    {
+        var changer = Changer();
+
+        Assert.Equal(StartupChangeOutcome.Done, changer.SetEnabled(TaskEntry(@"\Folder\UltimateUpdater Logon"), false));
+        Assert.Equal([@"\Folder\UltimateUpdater Logon=False"], _tasks.Enabled);
     }
 
     [Fact]

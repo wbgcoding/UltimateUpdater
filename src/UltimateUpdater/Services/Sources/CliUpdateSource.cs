@@ -128,6 +128,9 @@ public abstract class CliUpdateSource : IUpdateSource
 
     public bool DescribesCommand => true;
 
+    /// <summary>True for a source whose one install command ignores the row and moves every row (see <see cref="IUpdateSource.InstallsWholeSource"/>).</summary>
+    public virtual bool InstallsWholeSource => false;
+
     /// <summary>
     /// Extra environment variables an install or removal runs with, for a tool that only works with the
     /// same environment its scan was given (sdkmanager.bat needs the JAVA_HOME the scan resolved). Null:

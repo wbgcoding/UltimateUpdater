@@ -20,7 +20,8 @@ public sealed record AutoUpdateCandidate(
     bool IsSnoozed,
     bool NeedsAdmin,
     bool IsOwnApp,
-    IReadOnlyList<string> ExecutablePaths);
+    IReadOnlyList<string> ExecutablePaths,
+    bool InstallsWholeSource = false);
 
 /// <summary>What the filters made of the rows: what installs, what waits for the admin decision, what was left out.</summary>
 public sealed record AutoUpdateSelection(
@@ -61,16 +62,26 @@ public static class AutoUpdateSelector
         var running = new List<AutoUpdateCandidate>();
         var other = new List<AutoUpdateCandidate>();
 
-        foreach (var row in rows)
+        bool FilteredOut(AutoUpdateCandidate row) =>
+            excluded.Contains(row.Key)
+            || (settings.OnlyListed && !listed.Contains(row.Key))
+            || (settings.OnlyCritical && !row.IsCritical)
+            || (sources.Count > 0 && !sources.Contains(row.SourceId));
+
+        // A source whose one install command moves every row cannot honour a per-row filter: when the user held
+        // back (or ignored, or snoozed) any row of it, none of its rows may run by itself.
+        var rowList = rows as IReadOnlyCollection<AutoUpdateCandidate> ?? rows.ToList();
+        var heldWholeSources = new HashSet<string>(
+            rowList.Where(r => r.InstallsWholeSource && (r.IsIgnored || r.IsSnoozed || FilteredOut(r))).Select(r => r.SourceId),
+            StringComparer.OrdinalIgnoreCase);
+
+        foreach (var row in rowList)
         {
             if (row.IsIgnored || row.IsSnoozed || row.IsManualOnly || row.IsOwnApp
                 || row.Tier != SourceTier.A || !row.CanInstall)
                 continue;
 
-            if (excluded.Contains(row.Key)
-                || (settings.OnlyListed && !listed.Contains(row.Key))
-                || (settings.OnlyCritical && !row.IsCritical)
-                || (sources.Count > 0 && !sources.Contains(row.SourceId)))
+            if (FilteredOut(row) || (row.InstallsWholeSource && heldWholeSources.Contains(row.SourceId)))
             {
                 other.Add(row);
                 continue;
