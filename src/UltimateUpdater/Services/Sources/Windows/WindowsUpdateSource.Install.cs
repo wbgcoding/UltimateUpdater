@@ -21,6 +21,9 @@ public sealed partial class WindowsUpdateSource
     /// <summary>The install search kept for the next item of the batch, with the moment it was made.</summary>
     private (DateTimeOffset At, IWuSearchResult Result)? _searchCache;
 
+    /// <summary>An install search given up on (limit or Stop) that is still blocked inside Windows Update.</summary>
+    private volatile Task<IWuSearchResult>? _abandonedInstallSearch;
+
     public Task InstallAsync(UpdateItem item, IProgress<Models.InstallProgress> progress, CancellationToken cancellationToken)
     {
         if (!ElevationService.IsElevated)
@@ -148,13 +151,54 @@ public sealed partial class WindowsUpdateSource
             return cached.Result;
         }
 
-        var fresh = _api.Search(SearchCriteria, cancellationToken);
+        var fresh = BoundedInstallSearch(cancellationToken);
         var previous = _searchCache;
         _searchCache = (now, fresh);
         previous?.Result.Dispose();
 
         fromCache = false;
         return fresh;
+    }
+
+    /// <summary>
+    /// The install search with the scan's limit: the COM call cannot be interrupted and hangs while Windows is
+    /// servicing itself, so it runs on its own task and the wait ends on <see cref="SearchTimeout"/> or Stop.
+    /// A search given up on keeps running in Windows; it is remembered (its result released when it returns) and
+    /// no second one starts beside it, the install answers "busy" instead. The search cache is not touched.
+    /// </summary>
+    private IWuSearchResult BoundedInstallSearch(CancellationToken cancellationToken)
+    {
+        if (_abandonedInstallSearch is { IsCompleted: false })
+        {
+            _logging.Warn("windowsupdate: the previous install search is still waiting on Windows; not starting another.");
+            throw new WindowsUpdateBusyException(SearchTimeout);
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        var search = Task.Run(() => _api.Search(SearchCriteria, cancellationToken), CancellationToken.None);
+        try
+        {
+            return search.WaitAsync(SearchTimeout, cancellationToken).GetAwaiter().GetResult();
+        }
+        catch (Exception ex) when (ex is TimeoutException || (ex is OperationCanceledException && !search.IsCompleted))
+        {
+            _abandonedInstallSearch = search;
+            _ = search.ContinueWith(t =>
+            {
+                if (t.IsCompletedSuccessfully)
+                    t.Result.Dispose();
+                else
+                    _ = t.Exception;
+            }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+
+            if (ex is TimeoutException)
+            {
+                _logging.Warn($"windowsupdate: the install search got no answer after {SearchTimeout.TotalMinutes:0} min; Windows is probably busy servicing. Given up.");
+                throw new WindowsUpdateBusyException(SearchTimeout);
+            }
+
+            throw;
+        }
     }
 
     /// <summary>Whether Windows Update itself lists the update as installed at the wanted revision or a newer one

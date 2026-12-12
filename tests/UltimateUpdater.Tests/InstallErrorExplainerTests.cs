@@ -172,6 +172,7 @@ public class InstallErrorExplainerTests
     /// </summary>
     [Theory]
     [InlineData("windowsupdate", "Windows Update is still busy with something else.", true)]
+    [InlineData("windowsupdate", "Windows Update did not answer within 10 minutes.", true)]
     [InlineData("npm", "npm: install timed out for 'eslint'.", true)]
     [InlineData("winget", "Installer failed with exit code: 1602", false)]
     [InlineData("winget", "Installer failed with exit code: 99999", false)]
