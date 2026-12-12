@@ -258,6 +258,50 @@ public class CleanupGroupsTests
         Assert.Contains(nameof(CleanupGroupViewModel.SelectedCountText), changed);
     }
 
+    /// <summary>The confirmation lists every ticked row of the group, so a header that counts none of them (a ticked
+    /// row skipped for missing admin rights, or one outside the group toggle) must not read plain "off".</summary>
+    [Fact]
+    public void A_group_whose_only_ticked_rows_are_not_counted_shows_indeterminate_not_off()
+    {
+        var temp = Item("user-temp");
+        var cache = new CleanupItemViewModel(
+            new CleanupTarget(
+                "update-cache", "x", "y", CleanupKind.Directories, DefaultEnabled: true,
+                RiskLevel: CleanupRiskLevel.Safe, ConsequenceKey: "x", NeedsElevation: true)
+            { AdminOnlyDelete = true },
+            () => { });
+        var defrag = Item("defrag-C", CleanupKind.Defragmentation);
+        var elevated = false;
+        var group = new CleanupGroupViewModel(
+            CleanupGroupKey.WindowsMaintenance, [temp, cache, defrag],
+            skipsForMissingAdmin: item => CleanupService.SkipsWithoutAdmin(item.Target, elevated));
+        temp.IsSelected = false;
+        cache.IsSelected = false;
+        defrag.IsSelected = false;
+        Assert.Equal(false, group.IsSelected);
+
+        var changed = new List<string?>();
+        group.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        cache.IsSelected = true;
+        Assert.Equal(0, group.SelectedCount);
+        Assert.Null(group.IsSelected);
+        Assert.Contains(nameof(CleanupGroupViewModel.IsSelected), changed);
+
+        cache.IsSelected = false;
+        defrag.IsSelected = true;
+        Assert.Null(group.IsSelected);
+
+        defrag.IsSelected = false;
+        Assert.Equal(false, group.IsSelected);
+
+        // With admin rights the skipped row counts again and the header agrees with it.
+        cache.IsSelected = true;
+        elevated = true;
+        group.RefreshAdminDependentTotals();
+        Assert.Equal(1, group.SelectedCount);
+        Assert.NotEqual(false, group.IsSelected);
+    }
+
     /// <summary>Every group actually named in the dialog order has at least one real catalogue entry,
     /// an empty group would be a header over nothing.</summary>
     [Fact]
