@@ -2865,7 +2865,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Comandă rapidă</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Copie de siguranță înainte de dezinstalare</value>
+    <value>Punct de restaurare înainte de dezinstalare</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automat doar pentru programele care necesită drepturi de administrator.</value>

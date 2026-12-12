@@ -2865,7 +2865,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Raccourci</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Sauvegarde avant la désinstallation</value>
+    <value>Point de restauration avant la désinstallation</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automatique uniquement pour les programmes qui nécessitent des droits d'administrateur.</value>

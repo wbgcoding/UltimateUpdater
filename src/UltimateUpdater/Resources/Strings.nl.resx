@@ -2865,7 +2865,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Snelkoppeling</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Back-up vóór het verwijderen</value>
+    <value>Herstelpunt vóór het verwijderen</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automatisch alleen voor programma's die beheerdersrechten nodig hebben.</value>

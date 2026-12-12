@@ -2865,7 +2865,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Kısayol</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Kaldırmadan önce yedekleme</value>
+    <value>Kaldırmadan önce geri yükleme noktası</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Otomatik yalnızca yönetici hakları gerektiren programlar için.</value>

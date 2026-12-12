@@ -2865,7 +2865,7 @@ Continue with admin rights?</value>
     <value>Shortcut</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Backup before uninstalling</value>
+    <value>Restore point before uninstalling</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automatic only for programs that need admin rights.</value>

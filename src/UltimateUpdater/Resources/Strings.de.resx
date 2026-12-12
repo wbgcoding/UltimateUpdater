@@ -2865,7 +2865,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Verknüpfung</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Sicherung vor dem Deinstallieren</value>
+    <value>Wiederherstellungspunkt vor dem Deinstallieren</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automatisch nur bei Programmen mit Admin-Rechten.</value>

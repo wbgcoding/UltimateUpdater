@@ -91,7 +91,7 @@ ProgramData or HKLM need admin rights and are removed by the elevated helper. Th
 start a new run while the removals or the leftover step are still working, and closing it mid-run does
 not stop them.
 
-Before the removals start, the window can create a system restore point. Settings, Install, Backup before
+Before the removals start, the window can create a system restore point. Settings, Install, Restore point before
 uninstalling decides when: Automatic (the default) creates one when a program that needs admin
 rights is among the ticked rows or a row rated Risky is, Always creates one for every run, Off never does.
 At most one restore point is made per 24 hours, shared with the install restore point: a run within that

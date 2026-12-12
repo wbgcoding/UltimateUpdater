@@ -2865,7 +2865,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Collegamento</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Backup prima della disinstallazione</value>
+    <value>Punto di ripristino prima della disinstallazione</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automatico solo per i programmi che richiedono i diritti di amministratore.</value>

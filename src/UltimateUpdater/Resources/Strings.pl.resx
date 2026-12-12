@@ -2865,7 +2865,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Skrót</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Kopia zapasowa przed odinstalowaniem</value>
+    <value>Punkt przywracania przed odinstalowaniem</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automatycznie tylko dla programów wymagających uprawnień administratora.</value>

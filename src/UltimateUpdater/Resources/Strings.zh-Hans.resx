@@ -2865,7 +2865,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>快捷方式</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>卸载前备份</value>
+    <value>卸载前的还原点</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>自动：仅针对需要管理员权限的程序。</value>

@@ -2865,7 +2865,7 @@ Esto no se puede deshacer.</value>
     <value>Acceso directo</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Copia de seguridad antes de desinstalar</value>
+    <value>Punto de restauración antes de desinstalar</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automático solo para programas que necesitan derechos de administrador.</value>

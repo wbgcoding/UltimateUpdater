@@ -2865,7 +2865,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>ショートカット</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>アンインストール前のバックアップ</value>
+    <value>アンインストール前の復元ポイント</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>自動は、管理者権限が必要なプログラムの場合のみ作成します。</value>

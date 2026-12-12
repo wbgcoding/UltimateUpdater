@@ -2865,7 +2865,7 @@ Continuar com direitos de administrador?</value>
     <value>Atalho</value>
   </data>
   <data name="SettingsUninstallBackup" xml:space="preserve">
-    <value>Cópia de segurança antes de desinstalar</value>
+    <value>Ponto de restauro antes de desinstalar</value>
   </data>
   <data name="SettingsUninstallBackupDesc" xml:space="preserve">
     <value>Automático apenas para programas que precisam de direitos de administrador.</value>
