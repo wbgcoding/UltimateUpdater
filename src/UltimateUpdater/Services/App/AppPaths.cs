@@ -1,4 +1,6 @@
 using System.IO;
+using UltimateUpdater.Services.BackgroundService;
+using UltimateUpdater.Services.Platform;
 
 namespace UltimateUpdater.Services.App;
 
@@ -251,9 +253,7 @@ public static partial class AppPaths
             }
         }
 
-        var candidates = IsInstalled
-            ? new[] { roaming }
-            : [Path.Combine(AppContext.BaseDirectory, "data"), roaming];
+        var candidates = PickDataCandidates(IsInstalled, AppContext.BaseDirectory, roaming, ProgramFilesPaths.Roots());
 
         foreach (var candidate in candidates)
         {
@@ -266,6 +266,22 @@ public static partial class AppPaths
         var fallback = Path.Combine(Path.GetTempPath(), "UltimateUpdater");
         TryPrepare(fallback);
         return fallback;
+    }
+
+    /// <summary>
+    /// The folders tried for the data folder, in order. A portable copy prefers <c>data</c> beside the exe, except
+    /// below a Program Files root: only an installed copy lives there, and an elevated process (the worker, a
+    /// helper started by the service) that took itself for portable, because it started while the installer's
+    /// marker was missing, could write there and would leave a <c>data</c> folder in the install folder. Such a
+    /// copy uses the roaming folder, like an installed one.
+    /// </summary>
+    internal static string[] PickDataCandidates(
+        bool installed, string baseDirectory, string roaming, IReadOnlyList<string> programFilesRoots)
+    {
+        if (installed || programFilesRoots.Any(root => ServiceRegistration.IsImageInsideProgramFiles(baseDirectory, root)))
+            return [roaming];
+
+        return [Path.Combine(baseDirectory, "data"), roaming];
     }
 
     /// <summary>Existing but read-only directories are common, so writability is proven, not assumed.</summary>

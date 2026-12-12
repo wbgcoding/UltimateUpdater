@@ -97,6 +97,43 @@ public class AppPathsTests
     public void A_pointer_target_is_accepted_only_as_a_dedicated_subfolder(string target, bool expected) =>
         Assert.Equal(expected, AppPaths.IsDedicatedDataFolder(target));
 
+    private const string Roaming = @"C:\Users\User\AppData\Roaming\UltimateUpdater";
+    private static readonly string[] ProgramRoots = [@"C:\Program Files", @"C:\Program Files (x86)"];
+
+    /// <summary>Every process of a per-machine install (app, elevated worker, service helper) sees the marker
+    /// and takes only the roaming folder, never a folder beside the exe.</summary>
+    [Theory]
+    [InlineData(@"C:\Program Files\Ultimate Updater\")]
+    [InlineData(@"C:\Program Files (x86)\Ultimate Updater\")]
+    [InlineData(@"D:\Tools\UU\")]
+    public void An_installed_copy_never_offers_a_folder_beside_the_exe(string baseDirectory) =>
+        Assert.Equal([Roaming], AppPaths.PickDataCandidates(true, baseDirectory, Roaming, ProgramRoots));
+
+    /// <summary>A process that took itself for portable (marker missing at its start) must still not write
+    /// under the install folder of a per-machine copy.</summary>
+    [Theory]
+    [InlineData(@"C:\Program Files\Ultimate Updater\")]
+    [InlineData(@"c:\program files\Ultimate Updater")]
+    [InlineData(@"C:\Program Files (x86)\Ultimate Updater\")]
+    public void A_copy_without_the_marker_below_Program_Files_still_uses_the_roaming_folder(string baseDirectory) =>
+        Assert.Equal([Roaming], AppPaths.PickDataCandidates(false, baseDirectory, Roaming, ProgramRoots));
+
+    [Fact]
+    public void A_portable_copy_elsewhere_prefers_its_own_data_folder()
+    {
+        var candidates = AppPaths.PickDataCandidates(false, @"D:\Stick\UU\", Roaming, ProgramRoots);
+
+        Assert.Equal([Path.Combine(@"D:\Stick\UU\", "data"), Roaming], candidates);
+    }
+
+    [Fact]
+    public void A_folder_that_only_starts_like_Program_Files_is_portable()
+    {
+        var candidates = AppPaths.PickDataCandidates(false, @"C:\Program Files Extra\UU\", Roaming, ProgramRoots);
+
+        Assert.Equal(2, candidates.Length);
+    }
+
     [Theory]
     [InlineData(@"C:\Roam\UltimateUpdater", true)]
     [InlineData(@"C:\Apps\UU\data", true)]
