@@ -2231,6 +2231,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>I file vanno nel Cestino e possono essere ripristinati finché non viene svuotato. Le voci del registro, i driver e le riparazioni non possono essere annullati.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Le cartelle dei programmi rimossi restano 14 giorni in quarantena e in questo periodo si possono ripristinare.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Non ancora controllato</value>
   </data>

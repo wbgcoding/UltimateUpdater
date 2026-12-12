@@ -2231,6 +2231,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Dateien kommen in den Papierkorb und lassen sich wiederherstellen, bis er geleert wird. Registry-Einträge, Treiber und Reparaturen lassen sich nicht rückgängig machen.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Ordner entfernter Programme kommen 14 Tage in die Quarantäne und lassen sich in dieser Zeit wiederherstellen.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Noch nicht gesucht</value>
   </data>

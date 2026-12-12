@@ -2231,6 +2231,9 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Pliki trafiają do kosza i można je przywrócić, dopóki nie zostanie opróżniony. Wpisów rejestru, sterowników i napraw nie można cofnąć.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Foldery usuniętych programów trafiają na 14 dni do kwarantanny i w tym czasie można je przywrócić.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Jeszcze nie sprawdzono</value>
   </data>

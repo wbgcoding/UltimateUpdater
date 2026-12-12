@@ -2231,6 +2231,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Bestanden gaan naar de prullenbak en kunnen worden hersteld totdat deze wordt geleegd. Registervermeldingen, stuurprogramma's en herstelacties kunnen niet ongedaan worden gemaakt.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Mappen van verwijderde programma's gaan 14 dagen in quarantaine en kunnen in die tijd worden hersteld.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Nog niet gecontroleerd</value>
   </data>

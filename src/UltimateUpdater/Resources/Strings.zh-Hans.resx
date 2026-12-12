@@ -2231,6 +2231,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>文件会移入回收站，在清空回收站之前可以恢复。注册表项、驱动程序和修复无法撤销。</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>已移除程序的文件夹会隔离保存14天,这段时间内可以恢复。</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>尚未检查</value>
   </data>

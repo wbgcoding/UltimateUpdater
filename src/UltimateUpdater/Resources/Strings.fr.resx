@@ -2231,6 +2231,9 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Les fichiers vont dans la corbeille et peuvent être restaurés jusqu'à son vidage. Les entrées du Registre, les pilotes et les réparations sont irréversibles.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Les dossiers des programmes supprimés restent 14 jours en quarantaine et peuvent être restaurés pendant ce temps.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Pas encore vérifié</value>
   </data>

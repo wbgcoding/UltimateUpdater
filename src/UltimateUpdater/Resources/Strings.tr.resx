@@ -2231,6 +2231,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Dosyalar geri dönüşüm kutusuna gider ve kutu boşaltılana kadar geri yüklenebilir. Kayıt defteri girdileri, sürücüler ve onarımlar geri alınamaz.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Kaldırılan programların klasörleri 14 gün karantinaya alınır ve bu sürede geri yüklenebilir.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Henüz denetlenmedi</value>
   </data>

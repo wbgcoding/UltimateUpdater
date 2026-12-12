@@ -2231,6 +2231,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Fișierele merg în coșul de reciclare și pot fi restaurate până când acesta este golit. Intrările din registru, driverele și reparațiile nu pot fi anulate.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Folderele programelor eliminate merg 14 zile în carantină și pot fi restaurate în acest timp.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Neverificat încă</value>
   </data>

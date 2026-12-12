@@ -2231,6 +2231,9 @@ Continue with admin rights?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Files go to the recycle bin and can be restored until it is emptied. Registry entries, drivers and repairs cannot be undone.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Folders of removed programs go into quarantine for 14 days and can be restored in that time.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Not checked yet</value>
   </data>

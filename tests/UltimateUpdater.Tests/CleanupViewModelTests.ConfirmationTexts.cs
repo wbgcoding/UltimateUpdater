@@ -129,6 +129,72 @@ public partial class CleanupViewModelTests
         Assert.Equal(LocalizationService.Instance["CleanupConfirmWarning"], warning);
     }
 
+    private static CleanupItemViewModel LeftoverRow(CleanupViewModel viewModel) =>
+        viewModel.Items.First(i => i.Target.Kind == CleanupKind.LeftoverInstalls);
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void A_selection_of_only_the_leftover_programs_row_says_the_folders_can_be_restored(bool recycleSetting)
+    {
+        var settings = CreateSettings();
+        settings.Current.CleanupRecycleInsteadOfDelete = recycleSetting;
+        var viewModel = Create(settings);
+        SelectOnly(viewModel, LeftoverRow(viewModel));
+
+        var (headline, warning) = viewModel.BuildConfirmationTexts();
+
+        var loc = LocalizationService.Instance;
+        Assert.Equal(loc["CleanupConfirmWarningQuarantine"], warning);
+        Assert.DoesNotContain(loc["CleanupConfirmWarning"], warning);
+        Assert.Equal(string.Format(loc["CleanupConfirmHeadlineRecycle"], viewModel.SelectedText), headline);
+    }
+
+    [Fact]
+    public void A_selection_that_adds_a_permanent_delete_to_the_leftover_row_still_warns_about_it()
+    {
+        var settings = CreateSettings();
+        settings.Current.CleanupRecycleInsteadOfDelete = false;
+        var viewModel = Create(settings);
+        SelectOnly(viewModel, LeftoverRow(viewModel), RecyclableFileTarget(viewModel));
+
+        var (headline, warning) = viewModel.BuildConfirmationTexts();
+
+        var loc = LocalizationService.Instance;
+        Assert.StartsWith(loc["CleanupConfirmWarning"], warning);
+        Assert.EndsWith(loc["CleanupConfirmWarningQuarantine"], warning);
+        Assert.Equal(string.Format(loc["CleanupConfirmHeadline"], viewModel.SelectedText), headline);
+    }
+
+    [Fact]
+    public void A_permanent_row_beside_the_leftover_row_keeps_the_permanent_warning_even_with_the_recycle_setting_on()
+    {
+        var settings = CreateSettings();
+        settings.Current.CleanupRecycleInsteadOfDelete = true;
+        var viewModel = Create(settings);
+        SelectOnly(viewModel, LeftoverRow(viewModel), Find(viewModel, "recycle-bin"));
+
+        var (_, warning) = viewModel.BuildConfirmationTexts();
+
+        Assert.StartsWith(LocalizationService.Instance["CleanupConfirmWarning"], warning);
+        Assert.EndsWith(LocalizationService.Instance["CleanupConfirmWarningQuarantine"], warning);
+    }
+
+    [Fact]
+    public void Recycle_rows_beside_the_leftover_row_keep_the_recycle_warning_and_add_the_quarantine_note()
+    {
+        var settings = CreateSettings();
+        settings.Current.CleanupRecycleInsteadOfDelete = true;
+        var viewModel = Create(settings);
+        SelectOnly(viewModel, LeftoverRow(viewModel), RecyclableFileTarget(viewModel));
+
+        var (_, warning) = viewModel.BuildConfirmationTexts();
+
+        var loc = LocalizationService.Instance;
+        Assert.StartsWith(loc["CleanupConfirmWarningRecycle"], warning);
+        Assert.EndsWith(loc["CleanupConfirmWarningQuarantine"], warning);
+    }
+
     [Fact]
     public void The_confirmation_detail_names_a_selected_driver_cleanup()
     {

@@ -2231,6 +2231,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>ファイルはごみ箱に移動され、ごみ箱を空にするまで復元できます。レジストリエントリ、ドライバー、修復は元に戻せません。</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>削除されたプログラムのフォルダーは14日間隔離され、その間は元に戻せます。</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>まだ確認していません</value>
   </data>

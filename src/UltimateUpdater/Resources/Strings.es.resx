@@ -2231,6 +2231,9 @@ Esto no se puede deshacer.</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Los archivos van a la papelera de reciclaje y se pueden restaurar hasta que se vacíe. Las entradas del registro, los controladores y las reparaciones no se pueden deshacer.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>Las carpetas de programas eliminados pasan 14 días en cuarentena y se pueden restaurar en ese tiempo.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Aún sin comprobar</value>
   </data>

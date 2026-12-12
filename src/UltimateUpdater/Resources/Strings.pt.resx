@@ -2231,6 +2231,9 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupConfirmWarningRecycle" xml:space="preserve">
     <value>Os arquivos vão para a Lixeira e podem ser restaurados até que ela seja esvaziada. Entradas do registro, drivers e reparos não podem ser desfeitos.</value>
   </data>
+  <data name="CleanupConfirmWarningQuarantine" xml:space="preserve">
+    <value>As pastas de programas removidos ficam 14 dias em quarentena e podem ser restauradas nesse período.</value>
+  </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
     <value>Ainda não verificado</value>
   </data>
