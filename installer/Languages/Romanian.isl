@@ -65,7 +65,7 @@ SetupAppRunningError=Instalatorul a detectat că %1 rulează în acest moment.%n
 UninstallAppRunningError=Dezinstalatorul a detectat că %1 rulează în acest moment.%n%nÎnchide toate instanţele programului respectiv, apoi clichează OK pentru a continua sau Anulează pentru a abandona dezinstalarea.
 
 ; *** Startup questions
-PrivilegesRequiredOverrideTitle=Select Modul de Instalare al Instalatorului
+PrivilegesRequiredOverrideTitle=Selectare mod de instalare
 PrivilegesRequiredOverrideInstruction=Selectează modul de instalare
 PrivilegesRequiredOverrideText1=%1 poate fi instalat pentru toţi utilizatorii (necesită calitatea de administrator), sau doar pentru tine.
 PrivilegesRequiredOverrideText2=%1 poate fi instalat doar pentru tine, sau pentru toţi utilizatorii (necesită calitatea de administrator).
