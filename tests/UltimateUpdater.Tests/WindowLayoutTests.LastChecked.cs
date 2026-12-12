@@ -24,7 +24,7 @@ public partial class WindowLayoutTests
 
             var line = FindByName<TextBlock>(content, "LastCheckedLine")!;
             Assert.Equal(Visibility.Visible, line.Visibility);
-            Assert.StartsWith("Geprüft heute um ", line.Text);
+            Assert.StartsWith("Zuletzt gesucht: heute um ", line.Text);
             Assert.True(line.ActualWidth > 0 && line.ActualHeight > 0);
 
             // The cached-result banner already speaks for the table: the line steps aside.

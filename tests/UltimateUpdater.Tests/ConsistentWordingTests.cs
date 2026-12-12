@@ -18,10 +18,10 @@ public class ConsistentWordingTests
     [InlineData("Strings.de.resx", "SettingsStartupGroup", "Start und Beenden")]
     [InlineData("Strings.de.resx", "CleanupRescan", "Neu prüfen")]
     [InlineData("Strings.resx", "TrayScan", "Check for updates")]
-    [InlineData("Strings.de.resx", "SettingsCheckNow", "Jetzt prüfen")]
+    [InlineData("Strings.de.resx", "SettingsCheckNow", "Jetzt suchen")]
     [InlineData("Strings.de.resx", "SettingsResetDesc", "Die App auf den Werkszustand zurücksetzen.")]
     [InlineData("Strings.de.resx", "SettingsResetDoneBody", "Die App ist wieder im Werkszustand.")]
-    [InlineData("Strings.resx", "SettingsMeteredTitle", "Don't search automatically on a metered connection")]
+    [InlineData("Strings.resx", "SettingsMeteredTitle", "Don't check automatically on a metered connection")]
     [InlineData("Strings.de.resx", "SettingsMeteredTitle", "Bei getakteter Verbindung nicht automatisch suchen")]
     public void Unified_values_are_exact(string file, string key, string expected) =>
         Assert.Equal(expected, Read(file)[key]);
