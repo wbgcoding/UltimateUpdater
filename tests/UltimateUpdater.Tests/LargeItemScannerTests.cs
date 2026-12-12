@@ -11,14 +11,16 @@ public sealed class LargeItemScannerTests : IDisposable
     private const int MiB = 1024 * 1024;
     private readonly string _root = Path.Combine(Path.GetTempPath(), "uu-large-" + Guid.NewGuid().ToString("N"));
 
+    private readonly List<string> _locked = [];
+
     public LargeItemScannerTests() => Directory.CreateDirectory(_root);
 
     public void Dispose()
     {
+        foreach (var dir in _locked)
+            Unlock(dir);
         try
         {
-            foreach (var dir in Directory.EnumerateDirectories(_root, "*", SearchOption.AllDirectories))
-                ResetAcl(dir);
             Directory.Delete(_root, recursive: true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -26,13 +28,32 @@ public sealed class LargeItemScannerTests : IDisposable
         }
     }
 
-    private static void ResetAcl(string dir)
+    /// <summary>Refuses listing <paramref name="dir"/> for the current user. Every lock is undone in
+    /// <see cref="Dispose"/>; a run killed before that is cleaned by the owner resetting the ACL (the owner may always
+    /// change it), which is what the bgtest prune of the test queue does.</summary>
+    private void Lock(string dir)
+    {
+        var info = new DirectoryInfo(dir);
+        var security = info.GetAccessControl();
+        security.AddAccessRule(new FileSystemAccessRule(
+            WindowsIdentity.GetCurrent().User!, FileSystemRights.ListDirectory, AccessControlType.Deny));
+        info.SetAccessControl(security);
+        _locked.Add(dir);
+    }
+
+    /// <summary>Removes the deny rules that name the current user (an inheritance reset would keep them).</summary>
+    private static void Unlock(string dir)
     {
         try
         {
             var info = new DirectoryInfo(dir);
             var security = info.GetAccessControl();
-            security.SetAccessRuleProtection(false, false);
+            var me = WindowsIdentity.GetCurrent().User!;
+            foreach (FileSystemAccessRule rule in security.GetAccessRules(true, false, typeof(SecurityIdentifier)))
+            {
+                if (rule.AccessControlType == AccessControlType.Deny && rule.IdentityReference.Equals(me))
+                    security.RemoveAccessRuleSpecific(rule);
+            }
             info.SetAccessControl(security);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
@@ -140,16 +161,32 @@ public sealed class LargeItemScannerTests : IDisposable
         var locked = Path.Combine(_root, "locked");
         Directory.CreateDirectory(locked);
         File.WriteAllBytes(Path.Combine(locked, "hidden.bin"), new byte[MiB]);
-        var me = WindowsIdentity.GetCurrent().User!;
-        var info = new DirectoryInfo(locked);
-        var security = info.GetAccessControl();
-        security.AddAccessRule(new FileSystemAccessRule(me, FileSystemRights.ListDirectory, AccessControlType.Deny));
-        info.SetAccessControl(security);
+        Lock(locked);
 
         var report = await ScanAsync(_root);
 
         Assert.Equal(1, report.Unreadable);
         Assert.DoesNotContain(report.Files, item => item.Path.Contains("hidden.bin"));
+    }
+
+    [Fact]
+    public void Disposing_the_fixture_frees_a_locked_folder_and_deletes_the_whole_root()
+    {
+        var fixture = new LargeItemScannerTests();
+        var locked = Path.Combine(fixture._root, "a", "locked");
+        Directory.CreateDirectory(locked);
+        File.WriteAllBytes(Path.Combine(locked, "hidden.bin"), new byte[16]);
+        try
+        {
+            fixture.Lock(locked);
+            Assert.Throws<UnauthorizedAccessException>(() => Directory.GetFiles(locked));
+        }
+        finally
+        {
+            fixture.Dispose();
+        }
+
+        Assert.False(Directory.Exists(fixture._root));
     }
 
     [Fact]
