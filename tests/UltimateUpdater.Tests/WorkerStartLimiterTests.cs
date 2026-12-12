@@ -50,6 +50,26 @@ public sealed class WorkerStartLimiterTests
     }
 
     [Fact]
+    public void A_wall_clock_set_back_or_forward_does_not_change_a_cooldown()
+    {
+        var wall = _now;
+        var monotonic = TimeSpan.FromHours(5);
+        var limiter = new WorkerStartLimiter(() => wall, () => monotonic, (pid, _) => _alive.Contains(pid));
+        Assert.True(limiter.TryReserve(Sid));
+        limiter.Complete(Sid, Started(100));
+
+        // The user sets the clock a day forward: the cooldown is not over.
+        wall += TimeSpan.FromDays(1);
+        monotonic += WorkerStartLimiter.Cooldown - TimeSpan.FromSeconds(1);
+        Assert.False(limiter.TryReserve(Sid));
+
+        // And back: real time passing is what ends it.
+        wall -= TimeSpan.FromDays(3);
+        monotonic += TimeSpan.FromSeconds(2);
+        Assert.True(limiter.TryReserve(Sid));
+    }
+
+    [Fact]
     public void Two_requests_at_once_cannot_both_start()
     {
         var limiter = Limiter();
