@@ -247,7 +247,7 @@ public partial class MainViewModel : ObservableObject, IRowActions
     public void RefreshLocalizedText()
     {
         OnPropertyChanged(nameof(ToolbarCleanupText));
-        OnPropertyChanged(nameof(ToolbarUninstallerText));
+        NotifyToolbarUninstaller();
         OnPropertyChanged(nameof(LastCheckedText));
         OnPropertyChanged(nameof(HeadlineText));
         OnPropertyChanged(nameof(HeadlineCriticalText));
