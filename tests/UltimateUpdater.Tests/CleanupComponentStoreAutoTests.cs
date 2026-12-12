@@ -197,6 +197,24 @@ public class CleanupComponentStoreAutoTests
     }
 
     [Fact]
+    public async Task An_unattended_run_never_sends_the_analysis_job()
+    {
+        using var rig = CreateRig(helperRunning: true);
+        OnUi(() =>
+        {
+            rig.ViewModel.Unattended = true;
+            rig.ViewModel.UnattendedElevation = CleanupElevationPolicy.PromptAllowed;
+        });
+
+        await OnUi(() => rig.ViewModel.PrescanAsync());
+        await Task.Delay(300);
+
+        Assert.True(rig.Worker.Saw("scan"), "the run itself still reaches the helper");
+        Assert.False(rig.Worker.Saw("analyze"));
+        Assert.Null(rig.ViewModel.ComponentStoreResult);
+    }
+
+    [Fact]
     public async Task The_prescan_does_not_analyze_again_when_there_is_a_result()
     {
         using var rig = CreateRig(helperRunning: true);

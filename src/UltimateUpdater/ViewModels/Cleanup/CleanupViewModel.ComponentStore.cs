@@ -41,10 +41,10 @@ public partial class CleanupViewModel
 
     public bool ShowComponentStoreRecommended => ComponentStoreResult?.CleanupRecommended == true;
 
-    /// <summary>Starts the analysis only where it costs nothing to ask: the process is elevated or the helper already runs. Never prompts and never starts the helper. A present result is not measured again and one in flight is not doubled.</summary>
+    /// <summary>Starts the analysis only where it costs nothing to ask: the process is elevated or the helper already runs. Never prompts and never starts the helper. A present result is not measured again and one in flight is not doubled. An unattended run never asks: nothing reads the figure there, and the service worker refuses the job.</summary>
     private void StartQuietComponentStoreAnalysis()
     {
-        if (ComponentStoreResult is not null || IsAnalyzingComponentStore || !HasElevationAvailable())
+        if (Unattended || ComponentStoreResult is not null || IsAnalyzingComponentStore || !HasElevationAvailable())
             return;
 
         _ = AnalyzeComponentStoreAsync();
