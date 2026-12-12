@@ -81,8 +81,11 @@ public partial class CleanupViewModel
         if (!confirmed)
             return string.Empty;
 
-        var outcome = await (RestoreQuarantineOverride?.Invoke(area.QuarantineUser, area.QuarantineMachine)
-            ?? new UninstallRestoreService(_logging, _elevated).RestoreAsync(area.QuarantineUser, area.QuarantineMachine, CancellationToken.None));
+        // The history file is user-writable: a malformed half is dropped here rather than reported as a failed restore.
+        var user = QuarantineStore.IsFolderName(area.QuarantineUser) ? area.QuarantineUser : null;
+        var machine = QuarantineStore.IsFolderName(area.QuarantineMachine) ? area.QuarantineMachine : null;
+        var outcome = await (RestoreQuarantineOverride?.Invoke(user, machine)
+            ?? new UninstallRestoreService(_logging, _elevated).RestoreAsync(user, machine, CancellationToken.None));
         _logging.Info($"Cleanup restore (leftovers): {outcome.Result.Restored} restored, {outcome.Result.AlreadyPresent} present, {outcome.Result.Failed} failed.");
         return outcome.Describe();
     }
