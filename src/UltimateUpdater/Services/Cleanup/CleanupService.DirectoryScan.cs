@@ -135,7 +135,7 @@ public partial class CleanupService
                 }
 
                 // The space the file takes up on the drive, the unit the clean reports as freed (the listing
-                // carries it, so no handle per file; a hardlinked second name counts 0).
+                // carries it, so no handle per file; a file with a second name elsewhere counts in full, the clean then frees less).
                 bytes += found.Length;
                 files++;
 
@@ -285,13 +285,14 @@ public partial class CleanupService
     /// Lists every file below a folder, lazily, tolerating an unreadable subtree (which a plain recursive call
     /// cannot) and never entering a link. Each file arrives with its length and times taken from the listing, so
     /// measuring needs no second call per file. <paramref name="measureAllocation"/> swaps the length for the space
-    /// the file takes up on the drive (a second name counts 0), the unit a clean reports as freed.
+    /// the file takes up on the drive, the unit a clean reports as freed (a second name is not told apart here: that
+    /// needs a handle per file, so such a file counts in full).
     /// </summary>
     private IEnumerable<ListedFile> EnumerateFileDetails(
         string directory, IReadOnlyList<string> excluded, CancellationToken cancellationToken, bool measureAllocation = false)
     {
         EnumerateFilesHookForTest.Value?.Invoke(directory);
-        var allocation = measureAllocation ? new AllocatedSizeLookup() : null;
+        var allocation = measureAllocation ? new AllocatedSizeLookup(linkAware: false) : null;
 
         var options = new EnumerationOptions
         {
