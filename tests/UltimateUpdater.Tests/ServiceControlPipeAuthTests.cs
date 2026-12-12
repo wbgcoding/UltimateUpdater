@@ -53,8 +53,9 @@ public sealed class ServiceControlPipeAuthTests
         return new ServiceControlServer(hooks, ServiceLog.Silent, pipe, CurrentUserOnly());
     }
 
+    /// <summary>The service entry the SCM holds always runs <see cref="OwnImage"/> here (the in-process server).</summary>
     private static ServiceControlClient Client(string pipe, int servicePid, string ownImage) =>
-        new(() => servicePid, ProcessImage.TryGetPath, ownImage, Logging, pipe);
+        new(() => servicePid, () => ServiceRegistration.BuildBinaryPath(OwnImage), ownImage, Logging, pipe);
 
     [Fact]
     public async Task A_client_that_is_this_program_gets_its_answers_from_a_service_that_is_this_program()

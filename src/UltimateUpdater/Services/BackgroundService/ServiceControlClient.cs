@@ -3,7 +3,6 @@ using System.IO.Pipes;
 using System.Security.Principal;
 using System.Text;
 using UltimateUpdater.Models;
-using UltimateUpdater.Services.Processes;
 
 namespace UltimateUpdater.Services.BackgroundService;
 
@@ -12,17 +11,29 @@ namespace UltimateUpdater.Services.BackgroundService;
 /// the pipe must be the one the Service Control Manager reports for the service, and it must run this very exe, so a
 /// process that squatted the name is never handed a request. Used only by an unattended <c>--background</c> copy.
 /// </summary>
+/// <remarks>
+/// The image of the service is read from the Service Control Manager's configuration of the service, not from the
+/// process: a standard token may not open a LocalSystem process at all (access denied), which would refuse the genuine
+/// service for exactly the unattended copy this check serves. The pid match ties the pipe to that service entry.
+/// </remarks>
 internal sealed class ServiceControlClient(
-    Func<int?> servicePid, Func<int, string?> imageOf, string ownImage, LoggingService logging,
+    Func<int?> servicePid, Func<string?> serviceBinaryPath, string ownImage, LoggingService logging,
     string pipeName = ServiceControlProtocol.PipeName)
 {
     private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan AnswerTimeout = TimeSpan.FromSeconds(60);
 
-    /// <summary>The client of the installed service: the pid comes from the SCM, the images from Windows.</summary>
+    /// <summary>The client of the installed service: the pid and the binary path both come from the SCM.</summary>
     internal static ServiceControlClient Default(LoggingService logging) => new(
-        () => new ScmServiceManager().RunningProcessId(AutomationService.Name), ProcessImage.TryGetPath,
+        () => new ScmServiceManager().RunningProcessId(AutomationService.Name), ScmBinaryPath,
         Environment.ProcessPath ?? string.Empty, logging);
+
+    /// <summary>The binary path the SCM holds for the service (readable with a standard token), or null.</summary>
+    private static string? ScmBinaryPath()
+    {
+        var info = new ScmServiceManager().Query(AutomationService.Name);
+        return info.Lookup == ServiceLookup.Found ? info.BinaryPath : null;
+    }
 
     /// <summary>
     /// The route an <see cref="Elevation.ElevatedHost"/> uses for an automatic job: ask the service to start the elevated
@@ -101,15 +112,17 @@ internal sealed class ServiceControlClient(
         }
     }
 
-    /// <summary>The server of the pipe is the running service and runs this same exe.</summary>
-    private bool IsGenuineService(NamedPipeClientStream pipe)
-    {
-        if (!ServicePipeNative.GetNamedPipeServerProcessId(pipe.SafePipeHandle, out var serverPid)
-            || servicePid() is not { } expected || expected != (int)serverPid)
-        {
-            return false;
-        }
+    /// <summary>The server of the pipe is the running service and the service is this same exe.</summary>
+    private bool IsGenuineService(NamedPipeClientStream pipe) =>
+        ServicePipeNative.GetNamedPipeServerProcessId(pipe.SafePipeHandle, out var serverPid)
+        && IsGenuine((int)serverPid, servicePid, serviceBinaryPath, ownImage);
 
-        return string.Equals(imageOf((int)serverPid), ownImage, StringComparison.OrdinalIgnoreCase);
-    }
+    /// <summary>
+    /// True only when the pipe's server pid equals the pid the SCM reports for the running service AND the SCM's binary
+    /// path for that service is exactly this program's image started as the service host. Any value that cannot be read
+    /// (service not running, configuration unreadable) refuses.
+    /// </summary>
+    internal static bool IsGenuine(int serverPid, Func<int?> servicePid, Func<string?> serviceBinaryPath, string ownImage) =>
+        servicePid() is { } expected && expected == serverPid
+        && ServiceRegistration.RunsImage(serviceBinaryPath(), ownImage);
 }
