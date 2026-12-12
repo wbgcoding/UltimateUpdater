@@ -91,6 +91,9 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
             return _promptHost ??= PromptHostForTest?.Invoke() ?? new ElevatedHost(logging);
     }
 
+    // Accepted: the prompt host's own StateChanged, BeforePrompt and WasDeclined are not forwarded. It runs only the rare
+    // service-* jobs, which pass no prompt summary, and nothing in the UI follows its state.
+
     /// <summary>Test seam: replaces the host that runs a service-* job.</summary>
     internal Func<ElevatedHost>? PromptHostForTest { get; set; }
 
@@ -451,8 +454,11 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     {
         if (NeedsPromptWorker(kind, IsRunning, _sessionViaService, ServiceRoute is not null))
         {
+            // With a route set an unattended run is going on: its contract is no consent prompt, so the prompt host is only
+            // used when it already runs and never starts its worker then.
             return await PromptHost().RunAsync(
-                kind, payload, onLine, cancellationToken, exclusive, handle, allowStart, stopWhenIdle, background, summary);
+                kind, payload, onLine, cancellationToken, exclusive, handle, allowStart && ServiceRoute is null, stopWhenIdle,
+                background, summary);
         }
 
         // A job that may not start the helper never enters the start sequence: if the helper ended right after
@@ -607,6 +613,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// </summary>
     public async ValueTask DisposeAsync()
     {
+        // Shutdown: the prompt host goes too. A run that only lets go of the worker it started uses EndSessionAsync.
         ElevatedHost? promptHost;
         lock (_promptHostGate)
         {
@@ -619,6 +626,12 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
 
         await ReleaseAsync();
     }
+
+    /// <summary>
+    /// Ends this host's own helper session and nothing else: the prompt host that runs a service-* job (and a user's setup
+    /// in progress on it) stays. For an automatic run that lets go of the worker it started; shutdown uses <see cref="DisposeAsync"/>.
+    /// </summary>
+    public Task EndSessionAsync() => ReleaseAsync();
 
     /// <summary>
     /// Lets go of one helper session. Never throws, since it runs on shutdown and restart alike. Disposing a

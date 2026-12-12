@@ -328,7 +328,7 @@ public partial class MainViewModel
                 await WaitUntilInstallIdleAsync(cancellationToken);
 
                 if (!IsInstalling)
-                    await _elevated.DisposeAsync();
+                    await _elevated.EndSessionAsync();
             }
         }
         finally

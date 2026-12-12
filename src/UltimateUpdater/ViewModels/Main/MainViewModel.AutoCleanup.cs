@@ -177,7 +177,7 @@ public partial class MainViewModel
             {
                 // A helper this run started for the service is not left behind for a later prompt-started action to find.
                 if (request.Elevation == CleanupElevationPolicy.ServiceOnly && !wasRunning && elevated.IsRunning && !owner.WorkIsRunning)
-                    await elevated.DisposeAsync();
+                    await elevated.EndSessionAsync();
 
                 elevated.ServiceRoute = previous;
             }

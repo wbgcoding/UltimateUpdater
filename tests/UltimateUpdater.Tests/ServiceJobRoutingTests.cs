@@ -75,4 +75,54 @@ public sealed class ServiceJobRoutingTests
         Assert.False(ran);
         Assert.Equal(1, routeCalls);
     }
+
+    [Fact]
+    public async Task Letting_go_of_the_own_session_keeps_the_prompt_host_and_shutdown_ends_it()
+    {
+        await using var prompt = new ElevatedHost(new LoggingService()) { EnsureStartedOverrideForTest = _ => Task.FromResult(false) };
+        prompt.SetRunningForTest(true);
+        var shared = new ElevatedHost(new LoggingService())
+        {
+            ServiceRoute = (_, _) => Task.FromResult<int?>(null),
+            PromptHostForTest = () => prompt,
+        };
+        await shared.RunAsync("service-config", new { }, _ => false, CancellationToken.None);
+
+        await shared.EndSessionAsync();
+        Assert.True(prompt.IsRunning);
+
+        await shared.DisposeAsync();
+        Assert.False(prompt.IsRunning);
+    }
+
+    [Fact]
+    public async Task A_service_job_during_an_unattended_run_never_raises_the_consent_prompt()
+    {
+        var prompts = 0;
+        await using var prompt = new ElevatedHost(new LoggingService())
+        {
+            StartWorkerForTest = _ => { prompts++; return null; },
+        };
+        await using var shared = new ElevatedHost(new LoggingService())
+        {
+            ServiceRoute = (_, _) => Task.FromResult<int?>(null),
+            PromptHostForTest = () => prompt,
+        };
+
+        Assert.False(await shared.RunAsync("service-remove", new { }, _ => false, CancellationToken.None));
+        Assert.Equal(0, prompts);
+    }
+
+    [Fact]
+    public async Task A_service_job_without_a_route_may_raise_the_consent_prompt()
+    {
+        var prompts = 0;
+        await using var shared = new ElevatedHost(new LoggingService())
+        {
+            StartWorkerForTest = _ => { prompts++; return null; },
+        };
+
+        Assert.False(await shared.RunAsync("service-remove", new { }, _ => false, CancellationToken.None));
+        Assert.Equal(1, prompts);
+    }
 }
