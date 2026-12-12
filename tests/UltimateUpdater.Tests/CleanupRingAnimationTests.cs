@@ -104,6 +104,9 @@ public class CleanupRingAnimationTests : IDisposable
     {
         WpfHarness.OnUiThread(() =>
         {
+            // A theme left behind by an earlier test (high contrast maps both brushes to the same system
+            // colour) would make the two colours equal; the light palette keeps them apart.
+            WpfHarness.ApplyTheme(Wpf.Ui.Appearance.ApplicationTheme.Light);
             var (window, viewModel) = CreateCleaningWindow();
 
             viewModel.FreedBytes = freed;
@@ -114,8 +117,10 @@ public class CleanupRingAnimationTests : IDisposable
 
             window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
             var success = ((SolidColorBrush)window.FindResource("SystemFillColorSuccessBrush")).Color;
+            var neutral = ((SolidColorBrush)window.FindResource("TextFillColorPrimaryBrush")).Color;
+            Assert.NotEqual(success, neutral);
             var shown = ((SolidColorBrush)window.FreedNumber.Foreground).Color;
-            Assert.Equal(green, shown == success);
+            Assert.Equal(green ? success : neutral, shown);
 
             window.CleaningBroom.Halt();
         });
