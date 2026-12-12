@@ -9,14 +9,20 @@ namespace UltimateUpdater.Services.BackgroundService;
 /// <summary>
 /// The app's side of the protected service config: builds what the settings call for, compares its hash with the one
 /// last written, and when the service is the route and the two differ sends ONE "service-config" job to the elevated
-/// helper (one Windows prompt). Called when the settings window or an editor is done and after the service was set
-/// up, never at app start without a change. A declined or failed prompt pushes nothing: the service keeps its old
-/// config and <see cref="Pending"/> stays true until a later try works.
+/// helper (one Windows prompt). Called when the settings window or an editor is done, after the service was set
+/// up, and when the edits in an open settings window pause (<see cref="PushAfterEditAsync"/>), never at app start
+/// without a change. A declined or failed prompt pushes nothing: the service keeps its old config and
+/// <see cref="Pending"/> stays true until a later explicit try works (edits do not ask again meanwhile).
 /// </summary>
 internal sealed class ServiceConfigWriter(
     SettingsService settings, ElevatedHost? elevated, LoggingService logging, Func<bool> serviceRouteActive,
-    Func<ServiceConfig>? build = null)
+    Func<ServiceConfig>? build = null, Func<ServiceConfig, Task<bool>>? send = null, TimeSpan? editQuietPeriod = null,
+    Func<bool>? unattended = null)
 {
+    /// <summary>How long the settings must stay unchanged before an edit is pushed, so the Windows prompt does not
+    /// open while the user is still choosing a day, a time and a profile.</summary>
+    internal static readonly TimeSpan DefaultEditQuietPeriod = TimeSpan.FromSeconds(4);
+
     /// <summary>Message shown beside the service switch while changes wait for the Windows prompt.</summary>
     internal const string PendingTextKey = "ServiceConfigPending";
 
@@ -34,10 +40,56 @@ internal sealed class ServiceConfigWriter(
     /// <summary>Raised after <see cref="Pending"/> changed, on a pool thread.</summary>
     internal event Action? PendingChanged;
 
-    /// <summary>Pushes when needed; a call during a push runs once more afterwards so a late change is not lost.</summary>
-    internal async Task PushIfChangedAsync()
+    private CancellationTokenSource? _editWait;
+
+    /// <summary>Set when a push that the edit path started failed (prompt declined): further edits do not ask again,
+    /// only an explicit push (window closed, the apply button, the service set up) does.</summary>
+    private volatile bool _editPushBlocked;
+
+    private bool Unattended => (unattended ?? (() => UltimateUpdater.App.IsUnattended))();
+
+    /// <summary>
+    /// Called on every settings change: after the edits stop for <see cref="DefaultEditQuietPeriod"/> the config is
+    /// pushed if it differs from what the service holds, so a plan added in the settings window reaches the service
+    /// then and not only when the window closes or the app starts again. A settings change that leaves the config as it
+    /// is costs one comparison and no prompt.
+    /// </summary>
+    internal Task PushAfterEditAsync()
     {
-        if (elevated is null || UltimateUpdater.App.IsUnattended)
+        if ((elevated is null && send is null) || Unattended || _editPushBlocked)
+            return Task.CompletedTask;
+
+        var wait = new CancellationTokenSource();
+        Interlocked.Exchange(ref _editWait, wait)?.Cancel();
+        return PushAfterQuietAsync(wait.Token);
+    }
+
+    private async Task PushAfterQuietAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(editQuietPeriod ?? DefaultEditQuietPeriod, token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        if (!_editPushBlocked)
+            await PushGuardedAsync();
+    }
+
+    /// <summary>An explicit push (window closed, apply button, service set up): asks again even after a declined prompt.</summary>
+    internal Task PushIfChangedAsync()
+    {
+        _editPushBlocked = false;
+        return PushGuardedAsync();
+    }
+
+    /// <summary>Pushes when needed; a call during a push runs once more afterwards so a late change is not lost.</summary>
+    private async Task PushGuardedAsync()
+    {
+        if ((elevated is null && send is null) || Unattended)
             return;
 
         if (Interlocked.Exchange(ref _busy, 1) == 1)
@@ -87,10 +139,12 @@ internal sealed class ServiceConfigWriter(
         if (!await SendAsync(config))
         {
             logging.Warn("The service config was not updated; the service keeps the old one.");
+            _editPushBlocked = true;
             SetPending(true);
             return;
         }
 
+        _editPushBlocked = false;
         settings.Current.Automation.ServiceConfigHash = hash;
         settings.Save();
         SetPending(false);
@@ -98,6 +152,9 @@ internal sealed class ServiceConfigWriter(
 
     private async Task<bool> SendAsync(ServiceConfig config)
     {
+        if (send is not null)
+            return await send(config);
+
         var success = false;
         var reachedDone = false;
 
