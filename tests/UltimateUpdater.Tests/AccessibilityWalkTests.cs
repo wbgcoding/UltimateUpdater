@@ -368,6 +368,14 @@ public class AccessibilityWalkTests
         var cleanupViewModel = new CleanupViewModel(new CleanupService(logging), logging, cleanupSettings);
         WpfHarness.WaitForCleanupCatalog(cleanupViewModel);
         yield return ("CleanupWindow", new CleanupWindow(cleanupViewModel) { DisplayPercent = 0 });
+        // One stored run, so the row template (and its header toggle) is part of the walk whatever the
+        // history file on this machine holds.
+        cleanupViewModel.History.Insert(0, new CleanupHistoryRowViewModel(new CleanupHistoryEntry
+        {
+            Timestamp = DateTimeOffset.UtcNow,
+            FreedBytes = 10,
+            Areas = [new CleanupHistoryArea { Id = "temp-files", TitleKey = "CleanupGroupTempFiles", FreedBytes = 10 }],
+        }));
         yield return ("CleanupHistoryWindow", new CleanupHistoryWindow(cleanupViewModel));
 
         yield return ("ErrorDetailWindow", new ErrorDetailWindow(new ErrorDetailViewModel(

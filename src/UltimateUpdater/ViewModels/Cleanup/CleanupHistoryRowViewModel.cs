@@ -184,7 +184,10 @@ public sealed partial class CleanupHistoryRowViewModel : ObservableObject
     [ObservableProperty]
     private bool isExpanded;
 
-    public override string ToString() => $"{WhenText}, {FreedText}";
+    /// <summary>What a screen reader says for the row's header toggle: date and freed size.</summary>
+    public string AccessibleName => $"{WhenText}, {FreedText}";
+
+    public override string ToString() => AccessibleName;
 
     /// <summary>The stored run, for the overview's arithmetic.</summary>
     public CleanupHistoryEntry Entry => _entry;
