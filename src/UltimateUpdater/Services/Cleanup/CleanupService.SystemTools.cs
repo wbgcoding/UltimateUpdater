@@ -200,7 +200,11 @@ public partial class CleanupService
                 {
                     var waited = await WaitForDiskCleanupAsync(process, DiskCleanupLimit, cancellationToken);
                     if (waited is { } early)
-                        return AfterEarlyEnd(early, before, previous ? MeasureWindowsOld : null, measureAgain: !(previous && early.WasStopped));
+                        return AfterEarlyEnd(
+                            early, before, previous ? MeasureWindowsOld : null,
+                            measureAgain: !(previous && early.WasStopped),
+                            // Walking Windows.old after the time limit stays stoppable; the small parts are measured to the end.
+                            previous ? cancellationToken : CancellationToken.None);
                 }
 
                 // cleanmgr reports nothing about what it freed. The parts that sit in a known folder are measured
@@ -286,18 +290,23 @@ public partial class CleanupService
 
     /// <summary>
     /// A run that was stopped or hit the time limit has still removed whatever cleanmgr got to before it was
-    /// ended: the parts are measured again (no cancellation, the run is already over) so the row reports that
-    /// instead of 0 B. After a Stop, Windows.old is not measured again: walking a large old installation would
-    /// hold the stop for minutes.
+    /// ended: the parts are measured again so the row reports that instead of 0 B. After a Stop, Windows.old is
+    /// not measured again: walking a large old installation would hold the stop for minutes. After the time
+    /// limit it is, but under <paramref name="cancellationToken"/>, so a Stop during that walk still ends it
+    /// (the row then keeps the early outcome).
     /// </summary>
     internal CleanupOutcome AfterEarlyEnd(
         CleanupOutcome early, IReadOnlyList<CleanupEntry> before,
-        Func<CancellationToken, IReadOnlyList<CleanupEntry>>? measure, bool measureAgain)
+        Func<CancellationToken, IReadOnlyList<CleanupEntry>>? measure, bool measureAgain,
+        CancellationToken cancellationToken = default)
     {
-        if (!measureAgain)
+        if (!measureAgain || cancellationToken.IsCancellationRequested)
             return early;
 
-        var parts = FreedByParts(before, CancellationToken.None, measure);
+        var parts = FreedByParts(before, cancellationToken, measure);
+        if (cancellationToken.IsCancellationRequested)
+            return early;
+
         return early with { FreedBytes = parts.FreedBytes, DeletedFiles = parts.DeletedFiles };
     }
 

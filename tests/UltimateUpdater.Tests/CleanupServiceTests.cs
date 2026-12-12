@@ -1270,6 +1270,29 @@ public class CleanupServiceTests : IDisposable
     }
 
     [Fact]
+    public void A_stop_during_the_measure_after_the_time_limit_keeps_the_early_outcome()
+    {
+        var delivery = PartFolder("do-cancel");
+        var reports = PartFolder("wer-cancel", ("r.wer", 400));
+        var service = new CleanupService(_logging)
+        {
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [delivery] : [reports],
+        };
+        var before = service.MeasureDiskCleanupParts(CancellationToken.None);
+        File.Delete(Path.Combine(reports, "r.wer"));
+        var early = new CleanupOutcome(0, 0, 0, WasStopped: false, TimedOut: true);
+        var walked = false;
+
+        var outcome = service.AfterEarlyEnd(
+            early, before, _ => { walked = true; return []; }, measureAgain: true, new CancellationToken(canceled: true));
+
+        Assert.False(walked);
+        Assert.Equal(0, outcome.FreedBytes);
+        Assert.True(outcome.TimedOut);
+    }
+
+    [Fact]
     public void Disk_cleanup_freed_is_before_minus_after()
     {
         var delivery = PartFolder("do2", ("a.bin", 1000), ("b.bin", 500));
