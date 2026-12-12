@@ -164,11 +164,25 @@ public partial class CleanupService
                     continue;
 
                 if (entry.IsFolder)
-                    CleanBrowserFolder(path, tally, progress, cancellationToken, pause);
+                {
+                    CleanBrowserFolder(
+                        path, tally, progress, cancellationToken, pause,
+                        () => running(spec.Browser.ProcessNames), $"Cleanup: '{target.Id}' stopped, {spec.Browser.DisplayName} was opened during a pause.");
+                    if (tally.OpenedMeanwhile)
+                        break;
+                }
                 else
+                {
                     DeleteBrowserFile(rootFinalPath, path, tally);
+                }
 
                 progress?.Report(new CleanupProgress(path, 0, tally.Freed));
+            }
+
+            if (tally.OpenedMeanwhile)
+            {
+                openedMeanwhile = true;
+                break;
             }
         }
 
@@ -186,6 +200,9 @@ public partial class CleanupService
         public long SkippedBytes;
         public int Protected;
         public long ProtectedBytes;
+
+        /// <summary>The browser was found open again after a pause: the profile in hand is left as it is.</summary>
+        public bool OpenedMeanwhile;
     }
 
     /// <summary>Deletes one allowed file, proven to lie inside the locked folder it sits below.</summary>
@@ -229,7 +246,7 @@ public partial class CleanupService
     /// then its empty subfolders deepest first. The folder itself is kept.</summary>
     private void CleanBrowserFolder(
         string folder, BrowserTally tally, IProgress<CleanupProgress>? progress, CancellationToken cancellationToken,
-        PauseGate? pause)
+        PauseGate? pause, Func<bool> browserIsOpen, string openedMessage)
     {
         if (!Directory.Exists(folder))
             return;
@@ -244,7 +261,14 @@ public partial class CleanupService
         var lastReport = System.Diagnostics.Stopwatch.GetTimestamp();
         foreach (var listed in EnumerateFileDetails(folder, [], cancellationToken).ToList())
         {
-            pause?.Wait(cancellationToken);
+            // The user may have opened the browser while the run was paused: look again before the next delete.
+            if (pause?.WaitReportingPause(cancellationToken) == true && browserIsOpen())
+            {
+                logging.Info(openedMessage);
+                tally.OpenedMeanwhile = true;
+                return;
+            }
+
             cancellationToken.ThrowIfCancellationRequested();
 
             DeleteBrowserFile(folderFinalPath, listed.Path, tally);

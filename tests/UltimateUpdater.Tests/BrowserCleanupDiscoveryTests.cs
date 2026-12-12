@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using UltimateUpdater.Services;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Services.Install;
 
 namespace UltimateUpdater.Tests;
 
@@ -254,6 +255,72 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
         Assert.True(File.Exists(secondHistory));
         Assert.False(outcome.BrowserRunning, "the first profile was cleaned, so the run is a partial success");
         Assert.Equal(1, outcome.DeletedFiles);
+    }
+
+    [Fact]
+    public async Task A_browser_opened_during_a_pause_stops_the_profile_before_the_next_delete()
+    {
+        var profile = EdgeProfile("Default");
+        var files = Enumerable.Range(0, 5)
+            .Select(i => Write(Path.Combine(profile, "Cache", "Cache_Data", $"f_{i:D6}")))
+            .ToList();
+        var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
+        var gate = new PauseGate();
+        var opened = false;
+        var probes = 0;
+        var service = NewService();
+        // The run is paused right after the per-profile check; the browser is opened while it waits.
+        service.BrowserRunningProbe = _ =>
+        {
+            if (++probes == 2)
+                gate.Pause();
+
+            return opened;
+        };
+
+        var run = Task.Run(() => service.CleanAsync(
+            TargetFor(edge, BrowserDataKind.Cache), null, CancellationToken.None, pause: gate));
+        await Task.Delay(500);
+        Assert.False(run.IsCompleted, "the run should be waiting at the pause");
+        opened = true;
+        gate.Resume();
+
+        var outcome = await run.WaitAsync(TimeSpan.FromSeconds(30));
+
+        Assert.True(outcome.BrowserRunning);
+        Assert.Equal(0, outcome.DeletedFiles);
+        Assert.All(files, f => Assert.True(File.Exists(f), f));
+    }
+
+    [Fact]
+    public async Task A_pause_that_ends_with_the_browser_still_closed_goes_on_cleaning()
+    {
+        var profile = EdgeProfile("Default");
+        var files = Enumerable.Range(0, 3)
+            .Select(i => Write(Path.Combine(profile, "Cache", "Cache_Data", $"f_{i:D6}")))
+            .ToList();
+        var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
+        var gate = new PauseGate();
+        var probes = 0;
+        var service = NewService();
+        service.BrowserRunningProbe = _=>
+        {
+            if (++probes == 2)
+                gate.Pause();
+
+            return false;
+        };
+
+        var run = Task.Run(() => service.CleanAsync(
+            TargetFor(edge, BrowserDataKind.Cache), null, CancellationToken.None, pause: gate));
+        await Task.Delay(300);
+        gate.Resume();
+
+        var outcome = await run.WaitAsync(TimeSpan.FromSeconds(30));
+
+        Assert.False(outcome.BrowserRunning);
+        Assert.Equal(3, outcome.DeletedFiles);
+        Assert.All(files, f => Assert.False(File.Exists(f), f));
     }
 
     [Fact]
