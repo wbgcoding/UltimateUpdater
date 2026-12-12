@@ -149,11 +149,18 @@ public sealed partial class HelpViewModel : ObservableObject, IDisposable
 public sealed partial class HelpShortcutSectionViewModel(ShortcutSection section) : ObservableObject
 {
     /// <summary>One shortcut as shown: the keys and what they do.</summary>
-    public sealed record Line(string Keys, string Description);
+    public sealed record Line(string Keys, string Description)
+    {
+        /// <summary>What a screen reader announces for the list item.</summary>
+        public override string ToString() => $"{Keys}: {Description}";
+    }
 
     public HelpTopic Topic => section.Topic;
 
     public string Title => LocalizationService.Instance[section.TitleKey];
+
+    /// <summary>What a screen reader announces for the expander item.</summary>
+    public override string ToString() => Title;
 
     public IReadOnlyList<Line> Lines =>
         [.. section.Lines.Select(line => new Line(line.Keys, LocalizationService.Instance[line.DescriptionKey]))];

@@ -30,7 +30,11 @@ public enum PromptChoice
 }
 
 /// <summary>One line of the prompt's list: what it is, a short detail (the version step, the size) and whether it needs admin rights.</summary>
-public sealed record PromptLine(string Name, string Detail, bool NeedsAdmin);
+public sealed record PromptLine(string Name, string Detail, bool NeedsAdmin)
+{
+    /// <summary>What a screen reader announces for the list item: the program name, not the record dump.</summary>
+    public override string ToString() => Name;
+}
 
 /// <summary>
 /// One step an automatic run skipped for want of administrator rights. <paramref name="SourceKey"/> names the part of the

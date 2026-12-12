@@ -32,7 +32,14 @@
 
         <!-- Each tab is the exact text of one file in the zip. The text box is read-only and selectable; its own
              scrollbars are the framework's (Style x:Null), so a long log scrolls inside the tab. -->
-        <TabControl x:Name="DiagnosticsTabs" Grid.Row="2" Margin="20,0,20,0" ItemsSource="{Binding Parts}" SelectedIndex="0">
+        <TabControl x:Name="DiagnosticsTabs" Grid.Row="2" Margin="20,0,20,0" ItemsSource="{Binding Parts}" SelectedIndex="0"
+                    AutomationProperties.Name="{Binding Loc[DiagnosticsTitle]}">
+            <!-- The tab item's UIA name is the part's heading, not the view model's type name. -->
+            <TabControl.ItemContainerStyle>
+                <Style TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding Header}"/>
+                </Style>
+            </TabControl.ItemContainerStyle>
             <TabControl.ItemTemplate>
                 <DataTemplate>
                     <TextBlock Text="{Binding Header}"/>

@@ -18,6 +18,9 @@ public sealed class DiagnosticsPartViewModel(string headerKey, DiagnosticsPart p
 
     public string Header => LocalizationService.Instance[headerKey];
 
+    /// <summary>What a screen reader announces for the tab item.</summary>
+    public override string ToString() => Header;
+
     internal void Refresh() => OnPropertyChanged(nameof(Header));
 }
 

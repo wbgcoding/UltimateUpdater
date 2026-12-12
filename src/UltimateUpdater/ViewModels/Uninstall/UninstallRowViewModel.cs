@@ -57,6 +57,9 @@ public sealed partial class UninstallRowViewModel : ObservableObject
 
     public string Name => Entry.Name;
 
+    /// <summary>What a screen reader announces for the list item: the program name, never the type name.</summary>
+    public override string ToString() => Name;
+
     /// <summary>The app's own icon once the background read resolved it; null until then or when the entry has none (the row then shows <see cref="KindSymbol"/>).</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasIcon))]
