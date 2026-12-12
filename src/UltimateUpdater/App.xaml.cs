@@ -570,9 +570,6 @@ public partial class App : Application
             settings, _elevated, logging, () => ServiceAvailability.Current(settings.Current.Automation).Route == BackgroundRoute.Service);
         settings.EditingFinished += () => _ = Background.Run(configWriter.PushIfChangedAsync(), logging, "service config push");
 
-        // An edit in the open settings window reaches the service once the edits pause, not only when the window closes.
-        settings.SaveRequested += () => _ = Background.Run(configWriter.PushAfterEditAsync(), logging, "service config push after edit");
-
         var serviceSetup = _serviceSetup = new ServiceSetup(settings, _elevated, logging, () =>
         {
             sync.RequestSync();
