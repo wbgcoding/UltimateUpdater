@@ -80,7 +80,7 @@ public class DriveOptimizationHistoryTests
             EventXml("2026-11-10T10:00:00Z", "The storage optimizer successfully completed retrim on Windows."),
             EventXml("2026-11-08T10:00:00Z", "The storage optimizer successfully completed retrim on Windows (C:)."),
             EventXml("2026-11-11T10:00:00Z", "The storage optimizer successfully completed retrim on Daten (D:)."),
-            EventXml("2026-11-12T10:00:00Z", "Der Speicheroptimierer hat Windows erfolgreich optimiert."),
+            EventXml("2026-11-12T10:00:00Z", "Der Speicheroptimierer hat die Optimierung abgeschlossen auf Windows"),
         }.Select(x => DriveOptimizationHistory.ParseEventXml(x)!.Value).ToList();
 
         // Letter and label forms both count; the event of the other drive never does.
@@ -96,13 +96,16 @@ public class DriveOptimizationHistoryTests
     [Theory]
     [InlineData("completed retrim on Windows.", "Windows", true)]
     [InlineData("completed retrim on WINDOWS", "windows", true)]
-    [InlineData("auf Windows erfolgreich", "Windows", true)]
+    [InlineData("Speicheroptimierer abgeschlossen auf Windows", "Windows", true)]
+    [InlineData("completed retrim on\nWindows", "Windows", true)]
+    [InlineData("completed retrim on Windows RE tools", "Windows", false)]
+    [InlineData("completed retrim on Windows (recovery)", "Windows", false)]
     [InlineData("completed retrim on Windows7", "Windows", false)]
     [InlineData("completed retrim on MyWindows", "Windows", false)]
     [InlineData("completed retrim on Daten", "Windows", false)]
     [InlineData("completed retrim on Windows", "", false)]
     [InlineData("completed retrim on Windows", null, false)]
-    public void A_label_matches_as_a_whole_word_only(string text, string? label, bool expected) =>
+    public void A_label_matches_as_the_whole_volume_name_only(string text, string? label, bool expected) =>
         Assert.Equal(expected, DriveOptimizationHistory.NamesLabel(text, label));
 
     [Fact]
