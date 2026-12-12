@@ -63,6 +63,56 @@ public sealed class ServiceSessionRoutingTests
     }
 
     [Fact]
+    public async Task An_unattended_job_moved_off_a_lingering_service_worker_never_raises_the_prompt()
+    {
+        var prompts = 0;
+        await using var prompt = new ElevatedHost(new LoggingService())
+        {
+            StartWorkerForTest = _ => { prompts++; return null; },
+        };
+        var host = new ElevatedHost(new LoggingService()) { PromptHostForTest = () => prompt };
+        using var workerToApp = new AnonymousPipeServerStream(PipeDirection.In);
+        using var appToWorker = new MemoryStream();
+        host.AttachSessionForTest(
+            new StreamReader(workerToApp, Encoding.UTF8),
+            new StreamWriter(appToWorker, new UTF8Encoding(false)) { AutoFlush = true },
+            viaService: true);
+        Assert.Null(host.ServiceRoute);
+
+        bool ran;
+        using (BackgroundScope.Enter())
+            ran = await host.RunAsync("install", new { }, _ => false, CancellationToken.None);
+
+        Assert.False(ran);
+        Assert.Equal(0, prompts);
+        Assert.Equal(0, appToWorker.Length);
+        await host.DisposeAsync();
+    }
+
+    [Fact]
+    public async Task A_user_job_in_the_same_state_may_still_raise_the_prompt()
+    {
+        var prompts = 0;
+        await using var prompt = new ElevatedHost(new LoggingService())
+        {
+            StartWorkerForTest = _ => { prompts++; return null; },
+        };
+        var host = new ElevatedHost(new LoggingService()) { PromptHostForTest = () => prompt };
+        using var workerToApp = new AnonymousPipeServerStream(PipeDirection.In);
+        using var appToWorker = new MemoryStream();
+        host.AttachSessionForTest(
+            new StreamReader(workerToApp, Encoding.UTF8),
+            new StreamWriter(appToWorker, new UTF8Encoding(false)) { AutoFlush = true },
+            viaService: true);
+
+        var ran = await host.RunAsync("install", new { }, _ => false, CancellationToken.None);
+
+        Assert.False(ran);
+        Assert.Equal(1, prompts);
+        await host.DisposeAsync();
+    }
+
+    [Fact]
     public async Task An_automatic_job_with_its_route_set_still_uses_the_service_worker()
     {
         var host = new ElevatedHost(new LoggingService())

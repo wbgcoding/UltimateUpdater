@@ -187,6 +187,31 @@ public partial class MainViewModelTests
         });
     }
 
+    /// <summary>A service worker that outlived an earlier run is no worker for a run without the service route: the admin row is handed over, nothing is queued to it and no prompt can follow.</summary>
+    [Fact]
+    public void A_lingering_service_worker_is_not_used_by_a_run_without_the_service_route()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var rig = CreateAutoRig(
+                AutomationMode.Automatic, BackgroundRoute.InProcess,
+                new OneShotSource("winget", Item("Vendor.Admin", "Admin tool", "winget")));
+            using var workerToApp = new System.IO.Pipes.AnonymousPipeServerStream(System.IO.Pipes.PipeDirection.In);
+            using var appToWorker = new MemoryStream();
+            rig.Host.AttachSessionForTest(
+                new StreamReader(workerToApp, System.Text.Encoding.UTF8),
+                new StreamWriter(appToWorker, new System.Text.UTF8Encoding(false)) { AutoFlush = true },
+                viaService: true);
+
+            RunAutoUpdate(rig);
+
+            Assert.Equal(["Vendor.Admin"], rig.AdminSkipped);
+            Assert.Equal(RowInstallState.Idle, AutoRow(rig, "Vendor.Admin").InstallState);
+            Assert.Equal(0, appToWorker.Length);
+            rig.Host.DisposeAsync().AsTask().GetAwaiter().GetResult();
+        });
+    }
+
     /// <summary>Ask mode shows one window; "Not now" changes nothing.</summary>
     [Fact]
     public void Ask_mode_not_now_installs_nothing()

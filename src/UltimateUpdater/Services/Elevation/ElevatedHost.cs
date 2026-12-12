@@ -81,6 +81,9 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// <summary>True while the live session's worker is one the background service started (limited, never a service-* job).</summary>
     private bool _sessionViaService;
 
+    /// <summary>True while the live session is a worker the background service started (it may outlive the run's route).</summary>
+    internal bool IsServiceSession => IsRunning && _sessionViaService;
+
     /// <summary>The host that runs the service-* jobs on a consent-prompt worker; created on first need, ended with this host.</summary>
     private ElevatedHost? _promptHost;
 
@@ -471,11 +474,13 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         var userInitiated = IsUserInitiated(background);
         if (NeedsPromptWorker(kind, IsRunning, _sessionViaService, ServiceRoute is not null, userInitiated))
         {
-            // An unattended job with a route set belongs to a run whose contract is no consent prompt, so the prompt host is
-            // only used when it already runs and never starts its worker then. A job the user started may always raise the
-            // prompt, also while a route or a service worker lingers from an automatic run.
+            // An unattended job belongs to a run whose contract is no consent prompt, so the prompt host is only used when it
+            // already runs and never starts its worker then: not with a route set, and not when the job was moved off a
+            // service worker that outlived its route (the run that started it is over, but its job is still unattended).
+            // A job the user started may always raise the prompt, also while a route or a service worker lingers.
+            var mayPrompt = userInitiated || (ServiceRoute is null && !(IsRunning && _sessionViaService));
             return await PromptHost().RunAsync(
-                kind, payload, onLine, cancellationToken, exclusive, handle, allowStart && (userInitiated || ServiceRoute is null),
+                kind, payload, onLine, cancellationToken, exclusive, handle, allowStart && mayPrompt,
                 stopWhenIdle, background, summary);
         }
 
