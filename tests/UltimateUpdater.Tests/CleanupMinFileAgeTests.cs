@@ -47,7 +47,7 @@ public class CleanupMinFileAgeTests : IDisposable
 
         var scan = await service.ScanAsync(target, CancellationToken.None);
         Assert.Equal(1, scan.Files);
-        Assert.Equal(100, scan.Bytes);
+        Assert.Equal(TestSizes.Allocated(old), scan.Bytes);
 
         var oldOnDisk = OnDiskSize.Of(old);
         var outcome = await service.CleanAsync(target, progress: null, CancellationToken.None);

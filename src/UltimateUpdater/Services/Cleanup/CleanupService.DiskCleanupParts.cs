@@ -87,7 +87,7 @@ public partial class CleanupService
                     continue;
 
                 folderRead = true;
-                foreach (var file in EnumerateFileDetails(folder, [], cancellationToken))
+                foreach (var file in EnumerateFileDetails(folder, [], cancellationToken, measureAllocation: true))
                 {
                     bytes += file.Length;
                     files++;

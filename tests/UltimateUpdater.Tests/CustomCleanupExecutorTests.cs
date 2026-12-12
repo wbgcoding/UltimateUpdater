@@ -251,7 +251,7 @@ public partial class CustomCleanupExecutorTests : IDisposable
         Assert.Null(result.RefusedReasonKey);
         Assert.Equal(1, result.Files);
         Assert.Equal(1, result.SkippedFiles);
-        Assert.Equal(42L, result.SkippedBytes);
+        Assert.Equal(TestSizes.Allocated(locked), result.SkippedBytes);
         Assert.True(File.Exists(locked));
         using var archive = ZipFile.OpenRead(Path.Combine(task.DestinationFolder!, "output.zip"));
         Assert.Equal("free.bin", Assert.Single(archive.Entries).FullName);
@@ -298,7 +298,7 @@ public partial class CustomCleanupExecutorTests : IDisposable
             Assert.Null(result.RefusedReasonKey);
             Assert.Equal(1, result.Files);
             Assert.Equal(1, result.SkippedFiles);
-            Assert.Equal(42L, result.SkippedBytes);
+            Assert.Equal(TestSizes.Allocated(busy), result.SkippedBytes);
             Assert.True(File.Exists(busy));
         }
         finally
@@ -531,7 +531,7 @@ public partial class CustomCleanupExecutorTests : IDisposable
             var result = await run.WaitAsync(TimeSpan.FromSeconds(30));
 
             Assert.Equal(1, result.SkippedFiles);
-            Assert.Equal(140L, result.SkippedBytes);
+            Assert.Equal(TestSizes.Allocated(path), result.SkippedBytes);
         }
         finally
         {

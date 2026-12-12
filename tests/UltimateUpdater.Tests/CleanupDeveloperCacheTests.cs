@@ -293,12 +293,12 @@ public partial class CleanupDeveloperCacheTests : IDisposable
     public async Task The_uv_folder_is_measured_like_the_others()
     {
         var uv = Folder(_local, "uv", "cache");
-        AgedFile(uv, "a.bin", TimeSpan.FromDays(3), 500);
+        var planted = AgedFile(uv, "a.bin", TimeSpan.FromDays(3), 500);
 
         var scan = await ServiceWith(new FakeTool(), null).ScanAsync(UvTarget(uv), CancellationToken.None);
 
         Assert.Equal(1, scan.Files);
-        Assert.Equal(500, scan.Bytes);
+        Assert.Equal(TestSizes.Allocated(planted), scan.Bytes);
     }
 
     [Fact]
@@ -306,6 +306,7 @@ public partial class CleanupDeveloperCacheTests : IDisposable
     {
         var uv = Folder(_local, "uv", "cache");
         var file = AgedFile(uv, "a.bin", TimeSpan.FromDays(3), 700);
+        var allocated = TestSizes.Allocated(file);
         var tool = new FakeTool
         {
             Behaviour = (_, args) =>
@@ -322,7 +323,7 @@ public partial class CleanupDeveloperCacheTests : IDisposable
         var call = Assert.Single(tool.Calls);
         Assert.Equal(@"C:\tools\uv.exe", call.Exe);
         Assert.Equal(["cache", "clean", "--cache-dir", uv], call.Args);
-        Assert.Equal(700, outcome.FreedBytes);
+        Assert.Equal(allocated, outcome.FreedBytes);
         Assert.Equal(1, outcome.DeletedFiles);
         Assert.False(File.Exists(file));
     }
@@ -336,7 +337,7 @@ public partial class CleanupDeveloperCacheTests : IDisposable
     {
         var uv = Folder(_local, "uv", "cache");
         var linked = AgedFile(uv, "linked.bin", TimeSpan.FromDays(3), 500);
-        AgedFile(uv, "alone.bin", TimeSpan.FromDays(3), 300);
+        var aloneAllocated = TestSizes.Allocated(AgedFile(uv, "alone.bin", TimeSpan.FromDays(3), 300));
         var venvName = Path.Combine(Folder(_root, "venv"), "linked.bin");
         Assert.True(CreateHardLinkW(venvName, linked, IntPtr.Zero));
         var tool = new FakeTool
@@ -352,7 +353,7 @@ public partial class CleanupDeveloperCacheTests : IDisposable
         var outcome = await ServiceWith(tool, @"C:\tools\uv.exe")
             .CleanAsync(UvTarget(uv), progress: null, CancellationToken.None);
 
-        Assert.Equal(300, outcome.FreedBytes);
+        Assert.Equal(aloneAllocated, outcome.FreedBytes);
         Assert.Equal(2, outcome.DeletedFiles);
         Assert.Equal(0, outcome.SkippedFiles);
         Assert.True(File.Exists(venvName));
@@ -372,7 +373,7 @@ public partial class CleanupDeveloperCacheTests : IDisposable
         Assert.Equal(0, outcome.FreedBytes);
         Assert.Equal(0, outcome.DeletedFiles);
         Assert.Equal(1, outcome.SkippedFiles);
-        Assert.Equal(700, outcome.SkippedBytes);
+        Assert.Equal(TestSizes.Allocated(file), outcome.SkippedBytes);
         Assert.True(File.Exists(file));
     }
 
@@ -413,7 +414,7 @@ public partial class CleanupDeveloperCacheTests : IDisposable
             Assert.Equal(0, child.KillCalls);
             Assert.Equal(0, outcome.FreedBytes);
             Assert.Equal(1, outcome.SkippedFiles);
-            Assert.Equal(700, outcome.SkippedBytes);
+            Assert.Equal(TestSizes.Allocated(file), outcome.SkippedBytes);
             Assert.True(File.Exists(file));
 
             child.Exit();

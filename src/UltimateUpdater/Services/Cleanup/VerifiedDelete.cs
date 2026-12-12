@@ -132,10 +132,29 @@ internal static class VerifiedDelete
     /// <summary>What deleting the file behind the handle gives back: the space it occupies on disk (a
     /// compressed or sparse file occupies less than its length), and nothing while another name still
     /// keeps the data reachable.</summary>
-    private static long FreedBytes(SafeFileHandle handle) =>
+    internal static long FreedBytes(SafeFileHandle handle) =>
         GetFileInformationByHandleEx(handle, FileStandardInfoClass, out FileStandardInfo standard, (uint)Marshal.SizeOf<FileStandardInfo>())
             ? standard.NumberOfLinks > 1 ? 0 : standard.AllocationSize
             : 0;
+
+    /// <summary>What deleting the named file would give back (<see cref="FreedBytes"/>: allocation, 0 with a
+    /// second name), for a single file that is not part of a folder listing. 0 when it cannot be read.</summary>
+    internal static long FreedBytesOf(string file)
+    {
+        string extended;
+        try
+        {
+            extended = ToExtendedPath(file);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return 0;
+        }
+
+        using var handle = CreateFileW(extended, FileReadAttributes, ShareAll, IntPtr.Zero, OpenExisting,
+            FlagOpenReparsePoint | FlagBackupSemantics, IntPtr.Zero);
+        return handle.IsInvalid ? 0 : FreedBytes(handle);
+    }
 
     /// <summary>True when no other name keeps the file's data, by the same rule <see cref="FreedBytes"/>
     /// applies. False when the file cannot be read, so an unknown file is never credited.</summary>

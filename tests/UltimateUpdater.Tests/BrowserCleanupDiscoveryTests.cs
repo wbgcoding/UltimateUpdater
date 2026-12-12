@@ -183,7 +183,7 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
         var target = TargetFor(edge, BrowserDataKind.History);
 
         var scan = await service.ScanAsync(target, CancellationToken.None);
-        Assert.Equal(400, scan.Bytes);
+        Assert.Equal(gone.Sum(TestSizes.Allocated), scan.Bytes);
         Assert.Equal(4, scan.Files);
         Assert.Equal("Default", Assert.Single(scan.Entries!).DisplayName);
 
@@ -214,6 +214,26 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
         Assert.Empty(Directory.GetFileSystemEntries(Path.Combine(profile, "Cache", "Cache_Data")));
         Assert.Empty(Directory.GetFileSystemEntries(Path.Combine(profile, "GPUCache")));
         Assert.True(File.Exists(untouched));
+    }
+
+    [Fact]
+    public async Task The_browser_scan_lists_the_allocation_the_clean_then_frees()
+    {
+        var profile = EdgeProfile("Default");
+        for (var i = 0; i < 10; i++)
+            Write(Path.Combine(profile, "Cache", "Cache_Data", $"f_{i:D6}"), new string('x', 1_500 + i * 811));
+        Write(Path.Combine(profile, "Code Cache", "js", "index"), new string('y', 90_001));
+        var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
+        var expected = TestSizes.AllocatedUnder(Path.Combine(profile, "Cache"))
+            + TestSizes.AllocatedUnder(Path.Combine(profile, "Code Cache"));
+        var service = NewService();
+        var target = TargetFor(edge, BrowserDataKind.Cache);
+
+        var scan = await service.ScanAsync(target, CancellationToken.None);
+        var outcome = await service.CleanAsync(target, null, CancellationToken.None);
+
+        Assert.Equal(expected, scan.Bytes);
+        Assert.Equal(scan.Bytes, outcome.FreedBytes);
     }
 
     [Fact]

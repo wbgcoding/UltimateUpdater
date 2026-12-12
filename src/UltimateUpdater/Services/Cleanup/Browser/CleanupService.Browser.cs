@@ -69,13 +69,13 @@ public partial class CleanupService
                         if (!Directory.Exists(path))
                             continue;
 
-                        foreach (var listed in EnumerateFileDetails(path, [], cancellationToken))
+                        foreach (var listed in EnumerateFileDetails(path, [], cancellationToken, measureAllocation: true))
                             Count(listed.Length, listed.LastWriteUtc);
                     }
                     else if (File.Exists(path))
                     {
                         var info = new FileInfo(path);
-                        Count(info.Length, info.LastWriteTimeUtc);
+                        Count(VerifiedDelete.FreedBytesOf(path), info.LastWriteTimeUtc);
                     }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
