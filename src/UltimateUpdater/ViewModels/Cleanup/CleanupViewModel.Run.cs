@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IO;
 using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -44,7 +45,7 @@ public partial class CleanupViewModel
     public string FreedText => FormatFreed(FreedBytes);
 
     /// <summary>The result figure, formatted. Shared with the dialog, which counts the number up to it at the end of a run.</summary>
-    public static string FormatFreed(long bytes) => $"+{ByteSize.Format(bytes)}";
+    public static string FormatFreed(long bytes) => $"+{ByteSize.Format(bytes, Resources.Strings.Culture ?? CultureInfo.CurrentUICulture)}";
 
     /// <summary>The overall percentage, shown under the broom so the number is never lost behind it.</summary>
     public string CleanPercentText => PercentFormat.Format(CleanPercent);

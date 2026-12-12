@@ -23,7 +23,8 @@ public static class ByteSize
 
     public static string FormatInvariant(long bytes) => Format(bytes, CultureInfo.InvariantCulture);
 
-    private static string Format(long bytes, CultureInfo culture)
+    /// <summary>The size in an explicit culture, for text a callback writes outside the binding engine (an animation tick), where the calling thread may still carry the Windows language.</summary>
+    public static string Format(long bytes, CultureInfo culture)
     {
         double value = bytes;
         var unit = 0;
