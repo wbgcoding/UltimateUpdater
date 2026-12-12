@@ -43,7 +43,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     internal void RefreshFilter(bool filterActive = false)
     {
         IsVisibleUnderFilter = Items.Any(i => i.IsVisibleUnderFilter) || (KeepsWhenEmpty && !filterActive);
-        OnPropertyChanged(nameof(IsSelected));
+        RaiseHeaderState();
         OnPropertyChanged(nameof(ShowsBrowserWarning));
         OnPropertyChanged(nameof(SelectedCount));
         OnPropertyChanged(nameof(SelectedCountText));
@@ -85,7 +85,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         OnPropertyChanged(nameof(Items));
         OnPropertyChanged(nameof(ItemsView));
         OnPropertyChanged(nameof(ShowsEmptyHint));
-        OnPropertyChanged(nameof(IsSelected));
+        RaiseHeaderState();
         OnPropertyChanged(nameof(ShowsBrowserWarning));
         OnPropertyChanged(nameof(SelectedCount));
         OnPropertyChanged(nameof(SelectedCountText));
@@ -261,11 +261,29 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         _ => null,
     };
 
-    /// <summary>Ticks every eligible row when fewer than all are selected, clears them when all are, so one click always resolves to a definite state. A drive optimisation row and a Risky row are left as they were.</summary>
-    [RelayCommand]
+    /// <summary>The header box has something to act on: a row it can tick or clear, or a ticked row outside the count that a click unticks. Without either the box is disabled.</summary>
+    private bool CanToggleSelection() => TogglableCount > 0 || HasTickedRowOutsideTheCount;
+
+    /// <summary>The header box's state and whether a click does anything are read again together.</summary>
+    private void RaiseHeaderState()
+    {
+        OnPropertyChanged(nameof(IsSelected));
+        ToggleSelectionCommand.NotifyCanExecuteChanged();
+    }
+
+    /// <summary>Ticks every eligible row when fewer than all are selected, clears them when all are, so one click always resolves to a definite state. A drive optimisation row and a Risky row are left as they were. A group with no row the box can tick, whose only ticked rows are outside the count (indeterminate), clears those rows instead, so the box can always be cleared.</summary>
+    [RelayCommand(CanExecute = nameof(CanToggleSelection))]
     private void ToggleSelection()
     {
         var eligible = Items.Where(i => IsEligibleForGroupToggle(i) && i.IsVisibleUnderFilter && !_skipsForMissingAdmin(i)).ToList();
+        if (eligible.Count == 0)
+        {
+            foreach (var item in Items.Where(i => CleanupViewModel.IsInRunScope(i)).ToList())
+                item.IsSelected = false;
+
+            return;
+        }
+
         var turnOn = eligible.Count(i => i.IsSelected) != eligible.Count;
         foreach (var item in eligible)
             item.IsSelected = turnOn;
@@ -280,7 +298,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         switch (e.PropertyName)
         {
             case nameof(CleanupItemViewModel.IsSelected):
-                OnPropertyChanged(nameof(IsSelected));
+                RaiseHeaderState();
                 OnPropertyChanged(nameof(ShowsBrowserWarning));
                 OnPropertyChanged(nameof(SelectedCount));
                 OnPropertyChanged(nameof(SelectedCountText));
@@ -322,7 +340,7 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
     /// <summary>Admin rights appeared or went away, which changes which rows a run would skip, so the figures that leave those rows out are read again.</summary>
     public void RefreshAdminDependentTotals()
     {
-        OnPropertyChanged(nameof(IsSelected));
+        RaiseHeaderState();
         OnPropertyChanged(nameof(SelectedCount));
         OnPropertyChanged(nameof(SelectedCountText));
         OnPropertyChanged(nameof(SelectedBytes));
