@@ -45,6 +45,9 @@ public partial class CleanupViewModel
                     RepairResult = i.RepairResult,
                     NotDone = i.RunState != CleanupTargetState.Done,
                     BackupReference = i.RunState == CleanupTargetState.Done ? BackupReferenceFor(i.Target.Id, i.BackupReference) : null,
+                    // Kept for a stopped or failed row too: what moved before the stop sits in the quarantine and can be put back.
+                    QuarantineUser = i.Target.Kind == CleanupKind.LeftoverInstalls ? i.QuarantineUserFolder : null,
+                    QuarantineMachine = i.Target.Kind == CleanupKind.LeftoverInstalls ? i.QuarantineMachineFolder : null,
                     NoteKey = i.SkipReason?.Key
                         ?? (i.Target.Kind == CleanupKind.LeftoverInstalls && i.RunState == CleanupTargetState.Done && i.QuarantinedBytes > 0
                             ? "CleanupLeftoversQuarantined"
@@ -59,6 +62,7 @@ public partial class CleanupViewModel
             };
 
             _cleanupHistory.Append(entry);
+            RecordQuarantineInAppHistory(ran);
             History.Insert(0, new CleanupHistoryRowViewModel(entry, RemoveHistoryEntry, RestoreFromHistoryAsync, RestoreBackupExists));
             OnPropertyChanged(nameof(HasHistory));
             OnPropertyChanged(nameof(HasNoHistory));

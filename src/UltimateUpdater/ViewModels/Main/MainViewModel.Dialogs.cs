@@ -225,7 +225,7 @@ public partial class MainViewModel
     {
         var viewModel = new CleanupViewModel(
             CleanupServiceOverride?.Invoke() ?? new Services.Cleanup.CleanupService(_logging), _logging, _settings, _elevated,
-            customTasks: withCustomTasks ? CustomCleanupTasks : null)
+            customTasks: withCustomTasks ? CustomCleanupTasks : null, appHistory: _history)
         {
             Clock = () => CleanupClock(),
             FinishedNotifier = _notifications.NotifyCleanupFinished,

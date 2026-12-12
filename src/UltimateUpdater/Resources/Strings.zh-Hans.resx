@@ -4907,6 +4907,12 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>现已重新存在的条目将保持不变。</value>
   </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>要放回这些文件夹吗?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>文件夹会放回原来的位置。原位置上现已存在的内容保持不变。</value>
+  </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>已还原 {0} 项,{1} 项已存在。</value>
   </data>

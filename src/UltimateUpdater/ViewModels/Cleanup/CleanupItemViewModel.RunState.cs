@@ -141,6 +141,11 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     /// <summary>The name of the backup the row's last run made before it removed things (registry backup file, driver backup folder); null when none.</summary>
     public string? BackupReference { get; set; }
 
+    /// <summary>The names (never paths) of the user and machine quarantine folders the leftover programs row's last run moved into; null when that lane moved nothing.</summary>
+    internal string? QuarantineUserFolder { get; set; }
+
+    internal string? QuarantineMachineFolder { get; set; }
+
     /// <summary>Why this row was not done in the last run; null when it was done or no reason is known. Recorded in the history.</summary>
     internal CleanupSkipReason? SkipReason { get; set; }
 

@@ -64,6 +64,12 @@ public sealed class CleanupHistoryArea
 
     /// <summary>The NAME (never a path) of the backup this run made before it removed things: a registry backup file name, or a driver backup folder name. Set only for the areas that have a restore; null for every other area and for entries written before this existed.</summary>
     public string? BackupReference { get; set; }
+
+    /// <summary>The leftover programs area only: the NAME (never a path) of the user quarantine folder the run moved folders into, so the history can put them back within the 14 days. Null for every other area and for entries written before this existed.</summary>
+    public string? QuarantineUser { get; set; }
+
+    /// <summary>The same for the machine quarantine folder (Program Files, ProgramData picks).</summary>
+    public string? QuarantineMachine { get; set; }
 }
 
 /// <summary>One cleanup run.</summary>

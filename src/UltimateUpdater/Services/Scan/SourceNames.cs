@@ -63,6 +63,7 @@ internal static class SourceNames
         ["docker-desktop"] = "Docker Desktop",
         ["unity-hub"] = "Unity Hub",
         ["uninstaller"] = "Uninstaller",
+        ["cleanup"] = "Clean up",
     };
 
     /// <summary>
@@ -79,6 +80,7 @@ internal static class SourceNames
         ["uv-tool"] = "SourceNameUvTool",
         ["ollama"] = "SourceNameOllama",
         ["github-release"] = "SourceNameGitHubRelease",
+        ["cleanup"] = "ToolbarCleanupLabel",
     };
 
     /// <summary>Falls back to the id, so a source added later is readable rather than missing. Display

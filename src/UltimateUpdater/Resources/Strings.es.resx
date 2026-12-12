@@ -4907,6 +4907,12 @@ Esto no se puede deshacer.</value>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>Las entradas que hoy vuelven a existir se dejan como están.</value>
   </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>¿Devolver las carpetas?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>Las carpetas vuelven a su sitio. Lo que hoy vuelva a estar allí se deja como está.</value>
+  </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>{0} restauradas, {1} ya existentes.</value>
   </data>

@@ -308,6 +308,8 @@ public partial class CleanupViewModel
             item.Percent = 0;
             item.FreedBytes = 0;
             item.QuarantinedBytes = 0;
+            item.QuarantineUserFolder = null;
+            item.QuarantineMachineFolder = null;
             item.SkippedBytes = 0;
             item.ProtectedBytes = 0;
             item.RepairResult = null;
@@ -533,6 +535,8 @@ public partial class CleanupViewModel
             ProtectedBytes += outcome.ProtectedBytes;
             item.FreedBytes = outcome.FreedBytes;
             item.QuarantinedBytes = outcome.QuarantinedBytes;
+            item.QuarantineUserFolder = outcome.QuarantineUserFolder;
+            item.QuarantineMachineFolder = outcome.QuarantineMachineFolder;
             item.ProtectedBytes = outcome.ProtectedBytes;
             item.SkippedBytes = outcome.SkippedBytes;
             item.RepairResult = outcome.RepairResult;

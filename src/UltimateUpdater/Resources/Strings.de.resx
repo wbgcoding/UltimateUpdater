@@ -4907,6 +4907,12 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>Einträge, die es heute wieder gibt, bleiben unverändert.</value>
   </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>Ordner zurücklegen?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>Die Ordner kommen an ihren alten Platz zurück. Was dort inzwischen wieder liegt, bleibt unverändert.</value>
+  </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>{0} wiederhergestellt, {1} schon vorhanden.</value>
   </data>

@@ -4907,6 +4907,12 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>Items die vandaag weer bestaan, blijven ongewijzigd.</value>
   </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>De mappen terugzetten?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>De mappen gaan terug naar hun oude plek. Wat daar nu weer staat, blijft zoals het is.</value>
+  </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>{0} hersteld, {1} al aanwezig.</value>
   </data>

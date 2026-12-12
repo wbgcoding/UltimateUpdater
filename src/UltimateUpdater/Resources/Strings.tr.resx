@@ -4907,6 +4907,12 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>Bugün yeniden var olan girdilere dokunulmaz.</value>
   </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>Klasörler geri konsun mu?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>Klasörler eski yerlerine döner. Orada yeniden var olan her şey olduğu gibi kalır.</value>
+  </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>{0} geri yüklendi, {1} zaten var.</value>
   </data>

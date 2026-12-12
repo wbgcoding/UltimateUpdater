@@ -4907,6 +4907,12 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>Le voci che oggi esistono di nuovo restano come sono.</value>
   </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>Rimettere le cartelle?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>Le cartelle tornano al loro posto. Ciò che oggi è di nuovo lì resta com'è.</value>
+  </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>{0} ripristinate, {1} già presenti.</value>
   </data>

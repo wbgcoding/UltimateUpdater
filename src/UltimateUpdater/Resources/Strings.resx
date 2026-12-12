@@ -4907,6 +4907,12 @@ Continue with admin rights?</value>
   <data name="CleanupRestoreConfirmBody" xml:space="preserve">
     <value>Entries that exist again today are left as they are.</value>
   </data>
+  <data name="CleanupRestoreQuarantineHeadline" xml:space="preserve">
+    <value>Put the folders back?</value>
+  </data>
+  <data name="CleanupRestoreQuarantineBody" xml:space="preserve">
+    <value>The folders go back to where they were. Anything that is there again today is left as it is.</value>
+  </data>
   <data name="CleanupRestoreDone" xml:space="preserve">
     <value>{0} restored, {1} already present.</value>
   </data>
