@@ -45,7 +45,8 @@ internal sealed class LeftoverRemover
         _logging = logging;
         _recycle = recycle ?? (path => RecycleBinDeleter.DeleteToRecycleBin(path, logging));
         _backup = backup ?? ((keys, folder, retention, ct) =>
-            RegistryBackupService.BackupRootsBeforeWriteAsync(keys, folder, retention, logging, ct));
+            RegistryBackupService.BackupRootsBeforeWriteAsync(
+                keys, folder, retention, logging, ct, filePrefix: RegistryBackupService.ChangeFilePrefix));
         _deleteKey = deleteKey ?? (keyPath => DeleteKeyTree(keyPath, logging));
     }
 
