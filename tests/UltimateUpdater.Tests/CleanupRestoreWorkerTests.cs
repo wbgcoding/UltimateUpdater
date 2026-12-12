@@ -971,9 +971,10 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
                     return Task.FromResult(0);
 
                 // The first package exports fine; the second one writes its INF and then runs into the limit.
-                using var grant = RestoreTestData.GrantWrite(staging.BackupRoot);
-                var folder = Path.Combine(staging.BackupRoot, args[1]);
-                Directory.CreateDirectory(folder);
+                // pnputil is handed the package's own folder (args[2]) and writes its files flat into it.
+                var folder = args[2];
+                Assert.Equal(Path.Combine(staging.BackupRoot, args[1]), folder);
+                _ = RestoreTestData.GrantWrite(folder);   // kept: the discard of a failed export must be able to empty the folder
                 File.WriteAllText(Path.Combine(folder, args[1]), "[Version]");
                 File.WriteAllText(Path.Combine(folder, Path.ChangeExtension(args[1], ".cat")), "cat");
                 return Task.FromResult(args[1] == "oem8.inf" ? 5 : 0);
@@ -994,6 +995,51 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
         var files = DriverBackupHashes.PackageFiles(staging.BackupRoot);
         Assert.Equal(2, files.Count);
         Assert.All(files, f => Assert.Null(manifest!.Check(f)));
+    }
+
+    [Fact]
+    public async Task Two_packages_with_same_named_files_are_exported_into_their_own_folders_and_both_restore()
+    {
+        using var staging = DriverBackupStaging.PrepareStagingRoot(_logging, folderName: DriverBackupName);
+        Assert.NotNull(staging);
+        DriverBackupHashes.OpenForWriteForTest = RestoreTestData.GrantWrite;
+        try
+        {
+            DriverCleanupExecutor.PnputilForTest.Value = args =>
+            {
+                if (args[0] == "/export-driver")
+                {
+                    // Both packages ship a file with the same name; pnputil writes it flat into the folder it is given.
+                    using var grant = RestoreTestData.GrantWrite(args[2]);
+                    File.WriteAllText(Path.Combine(args[2], args[1]), "[Version] " + args[1]);
+                    File.WriteAllText(Path.Combine(args[2], "shared.cat"), "catalog of " + args[1]);
+                }
+
+                return Task.FromResult(0);
+            };
+
+            Assert.True(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem7.inf", staging, _logging, CancellationToken.None));
+            Assert.True(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem8.inf", staging, _logging, CancellationToken.None));
+        }
+        finally
+        {
+            DriverBackupHashes.OpenForWriteForTest = null;
+        }
+
+        Assert.Equal("catalog of oem7.inf", File.ReadAllText(Path.Combine(staging.BackupRoot, "oem7.inf", "shared.cat")));
+        Assert.Equal("catalog of oem8.inf", File.ReadAllText(Path.Combine(staging.BackupRoot, "oem8.inf", "shared.cat")));
+        Assert.False(File.Exists(Path.Combine(staging.BackupRoot, "shared.cat")));
+        var manifest = DriverBackupHashes.Manifest.Load(staging.BackupRoot);
+        Assert.NotNull(manifest);
+        var files = DriverBackupHashes.PackageFiles(staging.BackupRoot);
+        Assert.Equal(4, files.Count);
+        Assert.All(files, f => Assert.Null(manifest!.Check(f)));
+
+        // The restore finds the INF of each package in its subfolder.
+        staging.Dispose();
+        var (result, calls) = await RestoreDriverBackup();
+        Assert.Equal(2, result.Restored);
+        Assert.Equal(2, calls.Count);
     }
 
     [Fact]
@@ -1045,16 +1091,26 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
         {
             if (args[0] == "/export-driver")
             {
-                using var grant = RestoreTestData.GrantWrite(staging.BackupRoot);
-                Directory.CreateDirectory(Path.Combine(staging.BackupRoot, "oem7.inf"));
-                File.WriteAllText(Path.Combine(staging.BackupRoot, "oem7.inf", "oem7.inf"), "[Version]");
+                _ = RestoreTestData.GrantWrite(args[2]);   // kept: the discard of a failed export must be able to empty the folder
+                File.WriteAllText(Path.Combine(args[2], "oem7.inf"), "[Version]");
             }
 
             return Task.FromResult(0);
         };
 
-        // The test user cannot write into the protected folder, so the list is not written: no backup to rely on.
-        Assert.False(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem7.inf", staging, _logging, CancellationToken.None));
+        // The package folder may be made (and cleaned up again), but the list (the second write) cannot be written: no backup to rely on.
+        var grants = 0;
+        DriverBackupHashes.OpenForWriteForTest = folder => grants++ == 1 ? null : RestoreTestData.GrantWrite(folder);
+        try
+        {
+            Assert.False(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem7.inf", staging, _logging, CancellationToken.None));
+        }
+        finally
+        {
+            DriverBackupHashes.OpenForWriteForTest = null;
+        }
+
+        Assert.False(Directory.Exists(Path.Combine(staging.BackupRoot, "oem7.inf")));
 
         DriverBackupHashes.OpenForWriteForTest = RestoreTestData.GrantWrite;
         try

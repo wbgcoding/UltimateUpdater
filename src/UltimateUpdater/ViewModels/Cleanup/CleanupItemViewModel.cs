@@ -32,7 +32,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         ? LeftoverCandidates.Where(c => c.IsSelected).Sum(c => c.SizeBytes)
         : IsOldPythonVersions
             ? OldPythonVersionCandidates.Where(c => c.IsSelected).Sum(c => c.SizeBytes)
-            : Math.Max(0, Bytes - _unselectedEntryBytes - HiddenTickedEntryFigures().Bytes);
+            : Math.Max(0, Bytes - _unselectedEntryBytes - HiddenTickedEntryFigures().Bytes - OmittedHeldBackByFilter().Bytes);
 
     public int SelectedEntryFiles => IsLeftoverInstalls
         ? LeftoverCandidates.Count(c => c.IsSelected)
@@ -40,7 +40,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
             ? OldPythonVersionCandidates.Count(c => c.IsSelected)
             : IsDriverCleanup
                 ? DriverDeviceCandidates.Count(c => c.IsSelected) + DriverPackageCandidates.Count(c => c.IsSelected)
-                : Math.Max(0, Files - _unselectedEntryFiles - HiddenTickedEntryFigures().Files);
+                : Math.Max(0, Files - _unselectedEntryFiles - HiddenTickedEntryFigures().Files - OmittedHeldBackByFilter().Files);
 
     private readonly Action<string>? _onPermanentlyExcludePath;
 

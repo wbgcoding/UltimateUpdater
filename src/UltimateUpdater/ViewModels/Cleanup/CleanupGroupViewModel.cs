@@ -249,10 +249,14 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
 
     private static bool IsEligibleForGroupToggle(CleanupItemViewModel item) => CleanupHeadlessRules.AllowsBulkSelection(item.Target);
 
-    /// <summary>Tri-state for the header checkbox, bound one-way; the toggle is <see cref="ToggleSelectionCommand"/>.</summary>
+    /// <summary>A row that is ticked and will be part of a run but is not in <see cref="SelectedCount"/>: outside the group toggle (drive optimisation, restore points, a Risky row) or skipped for missing admin rights. With nothing else ticked the header must not read plain "off" while the confirmation lists such a row.</summary>
+    private bool HasTickedRowOutsideTheCount => Items.Any(i =>
+        CleanupViewModel.IsInRunScope(i) && !(IsEligibleForGroupToggle(i) && !_skipsForMissingAdmin(i)));
+
+    /// <summary>Tri-state for the header checkbox, bound one-way; the toggle is <see cref="ToggleSelectionCommand"/>. Indeterminate also when only rows outside the count are ticked.</summary>
     public bool? IsSelected => SelectedCount switch
     {
-        0 => false,
+        0 => HasTickedRowOutsideTheCount ? null : false,
         var selected when selected == TogglableCount => true,
         _ => null,
     };

@@ -75,6 +75,43 @@ internal static class DriverBackupStaging
             return ResolvesTo(pin, BackupRoot);
         }
 
+        /// <summary>
+        /// Makes the folder one package is exported into: a fresh subfolder named after the published package (<c>oemNN.inf</c>),
+        /// born with the staging folder's protected ACL and verified like it (real directory, protected owner and ACL). Two packages
+        /// that ship same-named files (<c>.cat</c>, <c>.sys</c>) therefore never write over each other. Null when the name is no
+        /// published package name, the staging folder no longer verifies, or the subfolder already exists or is not the one just made.
+        /// </summary>
+        public string? CreatePackageFolder(string packageName, LoggingService logging)
+        {
+            if (!DriverCleanupDiscovery.IsOemPackageName(packageName) || !IsStillSafe())
+                return null;
+
+            var path = Path.Combine(BackupRoot, packageName);
+            if (CleanupSafety.AncestryLeadsThroughLink(path) || PathExists(path))
+            {
+                logging.Error($"Driver cleanup: the backup subfolder for '{packageName}' already exists or lies behind a link; it was not used.");
+                return null;
+            }
+
+            try
+            {
+                using var grant = DriverBackupHashes.OpenForWriteForTest?.Invoke(BackupRoot);
+                ExpectedSecurity().CreateDirectory(path);
+                using var pin = CleanupSafety.TryLockForUse(path);
+                if (pin is not null && IsOurOwnNewFolder(pin, path))
+                    return path;
+
+                logging.Error($"Driver cleanup: the backup subfolder for '{packageName}' is not the one just created.");
+                return null;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException
+                                           or InvalidOperationException)
+            {
+                logging.Error($"Driver cleanup: could not create the backup subfolder for '{packageName}': {ex.Message}");
+                return null;
+            }
+        }
+
         /// <summary>One entry of the folder as it was seen: a file by length and write time, a folder by its write time.</summary>
         internal readonly record struct EntryStamp(bool IsDirectory, long Length, DateTime LastWriteUtc);
 

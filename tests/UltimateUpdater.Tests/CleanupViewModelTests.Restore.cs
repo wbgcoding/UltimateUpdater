@@ -112,6 +112,38 @@ public partial class CleanupViewModelTests
     }
 
     [Fact]
+    public async Task Restore_is_refused_while_an_automatic_run_holds_the_cleanup_gate_and_holds_it_itself_meanwhile()
+    {
+        var folder = PlantBackup();
+        var viewModel = Create(CreateSettings());
+        viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
+        viewModel.RestoreKeyExistsOverride = _ => false;
+        var asked = 0;
+        string? ownerDuringQuestion = null;
+        viewModel.ConfirmRestoreOverride = (_, _) =>
+        {
+            asked++;
+            ownerDuringQuestion = CleanupRunGate.Owner;
+            return false;
+        };
+
+        using (CleanupRunGate.TryEnter("headless:test"))
+        {
+            var line = await viewModel.RestoreFromHistoryAsync(RegistryArea());
+
+            Assert.Equal(LocText("CleanupBusyAutomatic"), line);
+            Assert.Equal(0, asked);
+        }
+
+        await viewModel.RestoreFromHistoryAsync(RegistryArea());
+
+        Assert.Equal(1, asked);
+        Assert.Equal("restore", ownerDuringQuestion);
+        Assert.False(CleanupRunGate.IsHeld);
+    }
+
+    [Fact]
     public async Task The_confirmation_shows_the_hive_and_uninstall_command_of_each_entry_and_the_machine_count()
     {
         var folder = TestTempRun.Create("wu-restore-vm-");
