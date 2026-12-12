@@ -199,6 +199,12 @@ public static partial class RegistryBackupService
         for (var attempt = 1; attempt <= 20; attempt++)
         {
             var backupPath = BuildBackupPath(backupFolder, collisionSuffix: attempt > 1 ? attempt : null, filePrefix: prefix);
+
+            // A name whose protected machine copy still exists (its backup file was pruned) is never reused: a
+            // restore of the new backup would otherwise read the old backup's copy.
+            if (RegistryMachineBackup.FolderExists(Path.GetFileName(backupPath)))
+                continue;
+
             try
             {
                 // Opened with DELETE access so a file that landed in the wrong place is removed through THIS

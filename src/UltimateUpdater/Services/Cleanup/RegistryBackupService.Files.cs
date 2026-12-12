@@ -29,7 +29,8 @@ public static partial class RegistryBackupService
         // The plain name sorts first, so reusing it after a prune freed it would hand the newest backup of the
         // day to the next prune. It is only used while the day has no backup at all.
         var basePath = Path.Combine(backupFolder, $"{prefix}{date}.reg");
-        if (!File.Exists(basePath) && !HasBackupForDate(backupFolder, date, prefix))
+        if (!File.Exists(basePath) && !HasBackupForDate(backupFolder, date, prefix)
+            && !RegistryMachineBackup.FolderExists(Path.GetFileName(basePath)))
             return basePath;
 
         var timeOnly = moment.ToString("HH-mm", CultureInfo.InvariantCulture);

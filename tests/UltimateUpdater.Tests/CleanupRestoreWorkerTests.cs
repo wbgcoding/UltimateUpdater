@@ -464,17 +464,54 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     }
 
     [Fact]
-    public void A_copy_of_the_same_name_is_replaced_only_when_it_is_still_the_protected_folder()
+    public void A_copy_of_the_same_name_is_never_replaced()
     {
-        var text = RestoreTestData.RegText(Key($@"{Machine}\A", Text("DisplayName", "A")));
-        Assert.True(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
-        Assert.True(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
+        var first = RestoreTestData.RegText(Key($@"{Machine}\FirstBackup", Text("DisplayName", "First")));
+        var second = RestoreTestData.RegText(Key($@"{Machine}\SecondBackup", Text("DisplayName", "Second")));
+        Assert.True(RegistryMachineBackup.Keep(Backup, first, 5, _logging));
 
-        // Swapped for a plain folder, it is not ours any more: no copy is written into it.
+        Assert.False(RegistryMachineBackup.Keep(Backup, second, 5, _logging));
+
         var folder = Path.Combine(RegistryMachineBackup.Root(), RegistryMachineBackup.FolderNameFor(Backup)!);
-        GrantFullControl(folder);
+        var kept = File.ReadAllText(Path.Combine(folder, RegistryMachineBackup.FileName), Encoding.Unicode);
+        Assert.Contains("FirstBackup", kept);
+        Assert.DoesNotContain("SecondBackup", kept);
+    }
 
-        Assert.False(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
+    [Fact]
+    public async Task A_new_backup_never_takes_the_name_of_an_existing_protected_copy()
+    {
+        var folder = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "wu-machinecopy-" + Guid.NewGuid());
+        try
+        {
+            // The copy of an earlier backup whose file is gone: it sits under the name today's backup would get.
+            var taken = Path.GetFileName(RegistryBackupService.BuildBackupPath(folder));
+            var old = RestoreTestData.RegText(Key($@"{Machine}\EarlierBackup", Text("DisplayName", "Earlier")));
+            Assert.True(RegistryMachineBackup.Keep(taken, old, 5, _logging));
+
+            var result = await RegistryBackupService.BackupRootsBeforeWriteAsync(
+                [WindowsRegistryRoots.Uninstall[0]], folder, 5, _logging, CancellationToken.None, keepMachineUninstallText: true);
+
+            Assert.NotNull(result);
+            var name = Path.GetFileName(result.Path);
+            Assert.NotEqual(taken, name, StringComparer.OrdinalIgnoreCase);
+            Assert.False(RegistryMachineBackup.FolderExists(name));
+            Assert.True(RegistryMachineBackup.Keep(name, result.MachineUninstallText!, 5, _logging));
+
+            var oldFile = Path.Combine(RegistryMachineBackup.Root(), RegistryMachineBackup.FolderNameFor(taken)!, RegistryMachineBackup.FileName);
+            Assert.Contains("EarlierBackup", File.ReadAllText(oldFile, Encoding.Unicode));
+        }
+        finally
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (IOException)
+            {
+            }
+        }
     }
 
     [Fact]
