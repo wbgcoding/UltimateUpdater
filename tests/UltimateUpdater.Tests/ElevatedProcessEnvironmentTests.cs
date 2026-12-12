@@ -60,7 +60,7 @@ public class ElevatedProcessEnvironmentTests
         {
             ["ProgramFiles"] = @"C:\evil\pf", ["ProgramFiles(x86)"] = @"C:\evil\pf86", ["ProgramW6432"] = @"C:\evil\pf64",
             ["CommonProgramFiles"] = @"C:\evil\cf", ["CommonProgramFiles(x86)"] = @"C:\evil\cf86", ["CommonProgramW6432"] = @"C:\evil\cf64",
-            ["ProgramData"] = @"C:\evil\pd", ["ALLUSERSPROFILE"] = @"C:\evil\all", ["PUBLIC"] = @"C:\evil\pub",
+            ["ProgramData"] = @"C:\evil\pd", ["ALLUSERSPROFILE"] = @"C:\evil\all", ["PUBLIC"] = @"C:\evil\pub", ["SystemDrive"] = @"Z:",
         };
         using var tool = Pinned(Path.Combine(System32, "cmd.exe"));
 
@@ -76,6 +76,7 @@ public class ElevatedProcessEnvironmentTests
         Assert.Equal(Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFilesX86), elevated.Environment["CommonProgramFiles(x86)"]);
         Assert.Equal(programData, elevated.Environment["ProgramData"]);
         Assert.Equal(programData, elevated.Environment["ALLUSERSPROFILE"]);
+        Assert.Equal(Path.GetPathRoot(Environment.SystemDirectory)!.TrimEnd('\\'), elevated.Environment["SystemDrive"]);
         Assert.EndsWith(@"\Public", elevated.Environment["PUBLIC"], StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("evil", elevated.Environment["PUBLIC"]);
     }

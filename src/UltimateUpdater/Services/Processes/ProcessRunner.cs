@@ -481,6 +481,9 @@ public static partial class ProcessRunner
         Pin("ProgramData", programData);
         Pin("ALLUSERSPROFILE", programData);
 
+        // "C:" without the backslash, the shape Windows itself sets; scripts join paths onto it.
+        Pin("SystemDrive", Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows))?.TrimEnd('\\'));
+
         if (KnownFolderPaths.UserProfiles() is { Length: > 0 } profiles)
             Pin("PUBLIC", Path.Combine(profiles, "Public"));
 
