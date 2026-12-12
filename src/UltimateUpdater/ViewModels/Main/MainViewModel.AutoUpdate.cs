@@ -132,7 +132,9 @@ public partial class MainViewModel
                 if (_elevated is not null)
                     _elevated.ServiceRoute = null;
 
-                await EnqueueInstallCoreAsync(LiveRows(keys), automaticRun: false);
+                // The user's own click: not background work, whatever scope the run is still in.
+                using (BackgroundScope.Suppress())
+                    await EnqueueInstallCoreAsync(LiveRows(keys), automaticRun: false);
                 break;
 
             case PromptChoice.OpenApp:
