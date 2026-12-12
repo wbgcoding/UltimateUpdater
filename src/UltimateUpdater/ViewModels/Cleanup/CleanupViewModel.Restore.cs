@@ -61,13 +61,20 @@ public partial class CleanupViewModel
     /// <summary>True while one restore is running (its question, the helper's job): a second click on any Restore button does nothing until it ends.</summary>
     private bool _restoreInFlight;
 
+    /// <summary>A restore rewrites registry keys and driver packages; a cleanup started beside it would race that, so Clean waits for it (see <see cref="CanClean"/>).</summary>
+    private void SetRestoreInFlight(bool value)
+    {
+        _restoreInFlight = value;
+        OnPropertyChanged(nameof(CanClean));
+    }
+
     /// <summary>Restores one history area and answers the line the row shows under it.</summary>
     internal async Task<string> RestoreFromHistoryAsync(CleanupHistoryArea area)
     {
         if (!HasRestore(area.Id) || area.BackupReference is null || _runClaimed || _restoreInFlight)
             return string.Empty;
 
-        _restoreInFlight = true;
+        SetRestoreInFlight(true);
         try
         {
             return area.Id == "driver-cleanup"
@@ -81,7 +88,7 @@ public partial class CleanupViewModel
         }
         finally
         {
-            _restoreInFlight = false;
+            SetRestoreInFlight(false);
         }
     }
 

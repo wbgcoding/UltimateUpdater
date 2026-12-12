@@ -77,6 +77,41 @@ public partial class CleanupViewModelTests
     }
 
     [Fact]
+    public async Task Clean_is_refused_while_a_restore_is_running()
+    {
+        var folder = PlantBackup();
+        var viewModel = Create(CreateSettings());
+        viewModel.RestoreBackupFoldersOverride = () => [folder];
+        viewModel.RestoreMachineCopyOverride = MachineCopyOf(folder);
+        viewModel.RestoreKeyExistsOverride = _ => false;
+        var row = Find(viewModel, "thumbnail-cache");
+        Give(row, 500);
+        SelectOnly(viewModel, row);
+        Assert.True(viewModel.CanClean);
+
+        var canCleanChanges = 0;
+        viewModel.PropertyChanged += (_, e) => canCleanChanges += e.PropertyName == nameof(CleanupViewModel.CanClean) ? 1 : 0;
+        var canCleanDuring = true;
+        Task? runDuring = null;
+        viewModel.ConfirmRestoreOverride = (_, _) =>
+        {
+            // The restore is waiting on its question: Clean must not start beside it.
+            canCleanDuring = viewModel.CanClean;
+            runDuring = viewModel.RunCleanupAsync();
+            return false;
+        };
+
+        await viewModel.RestoreFromHistoryAsync(RegistryArea());
+
+        Assert.False(canCleanDuring);
+        Assert.True(runDuring!.IsCompletedSuccessfully);
+        Assert.Equal(CleanupPhase.Choosing, viewModel.Phase);
+        Assert.False(viewModel.IsBusy);
+        Assert.True(canCleanChanges >= 2, "CanClean is raised when the restore starts and when it ends.");
+        Assert.True(viewModel.CanClean);
+    }
+
+    [Fact]
     public async Task The_confirmation_shows_the_hive_and_uninstall_command_of_each_entry_and_the_machine_count()
     {
         var folder = TestTempRun.Create("wu-restore-vm-");

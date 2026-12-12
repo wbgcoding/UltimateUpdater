@@ -147,6 +147,7 @@ public partial class CleanupViewModel
     /// <summary>Something is ticked that actually has something to free (or is Disk Cleanup).</summary>
     public bool CanClean =>
         Phase == CleanupPhase.Choosing
+        && !_restoreInFlight
         && Items.Any(i => IsInRunScope(i) && (i.SelectedEntryBytes > 0 || i.IsAdminUnmeasured || i.Target.Kind != CleanupKind.Directories))
         // While a ticked recycle bin is re-measured for a new age filter, Clean waits for the new figure.
         && !(!IsScanning && Items.Any(i => IsInRunScope(i) && i.IsRecycleBin && i.IsScanning));
@@ -155,7 +156,7 @@ public partial class CleanupViewModel
     public async Task RunCleanupAsync()
     {
         // Phase turns to Cleaning only after the scan unwinds, so the claim is taken before the first await and held until the run is over.
-        if (Phase != CleanupPhase.Choosing || _runClaimed)
+        if (Phase != CleanupPhase.Choosing || _runClaimed || _restoreInFlight)
             return;
 
         // One cleanup at a time in the whole process. An unattended runner already holds the gate and passes its lease on; the window takes its own and says so when an automatic run holds it.
