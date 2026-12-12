@@ -216,6 +216,27 @@ public class HistoryViewModelTests : IDisposable
         Assert.Equal("8.6", second[2]);
     }
 
+    /// <summary>An uninstaller entry carries a registry display name any installer wrote: a formula start is defused and tabs and line breaks are flattened, so a paste into a spreadsheet runs nothing and keeps its columns.</summary>
+    [Fact]
+    public void A_name_that_looks_like_a_formula_is_defused_and_tabs_and_line_breaks_are_flattened()
+    {
+        var rows = new[]
+        {
+            Row("=1+1\tx", "-", "@SUM(1)", "winget"),
+            Row("Two\r\nlines", "1.0", "2.0", "winget"),
+        };
+
+        var lines = HistoryViewModel.BuildClipboardText(rows).Split("\r\n");
+
+        Assert.Equal(3, lines.Length);
+        var first = lines[1].Split('\t');
+        Assert.Equal("'=1+1 x", first[0]);
+        Assert.Equal("-", first[1]);
+        Assert.Equal("'@SUM(1)", first[2]);
+        Assert.Equal(lines[0].Split('\t').Length, first.Length);
+        Assert.Equal("Two  lines", lines[2].Split('\t')[0]);
+    }
+
     /// <summary>A row the user stopped is neither a success nor a failure: it reads as cancelled, takes the
     /// caution styling and stays out of the "show only failed" filter.</summary>
     [Fact]
