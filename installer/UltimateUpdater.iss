@@ -1347,20 +1347,110 @@ begin
   end;
 end;
 
-{ Only the service's own folder (its protected config, state and logs). Nothing else below the app's ProgramData
-  root goes: the machine quarantine and the driver backups stay. A folder that is a junction or a link is left. }
-procedure RemoveServiceFolder;
+const
+  FILE_READ_ATTRIBUTES = $80;
+  READ_CONTROL = $20000;
+  FILE_SHARE_ALL = 7;
+  FILE_FLAG_BACKUP_SEMANTICS = $02000000;
+  FILE_FLAG_OPEN_REPARSE_POINT = $00200000;
+  SE_FILE_OBJECT = 1;
+  OWNER_SECURITY_INFORMATION = 1;
+  WinLocalSystemSid = 22;
+  WinBuiltinAdministratorsSid = 26;
+  FinalPathBufferSize = 1024;
+
+function GetFinalPathNameByHandleW(Handle: Integer; Path: String; PathLength, Flags: Cardinal): Cardinal;
+  external 'GetFinalPathNameByHandleW@kernel32.dll stdcall';
+
+function GetSecurityInfo(Handle: Integer; ObjectType, SecurityInfo: Cardinal; var Owner: Cardinal;
+  Group, Dacl, Sacl: Cardinal; var Descriptor: Cardinal): Cardinal;
+  external 'GetSecurityInfo@advapi32.dll stdcall';
+
+function IsWellKnownSid(Sid, WellKnownSidType: Cardinal): Integer;
+  external 'IsWellKnownSid@advapi32.dll stdcall';
+
+function LocalFree(Memory: Cardinal): Cardinal;
+  external 'LocalFree@kernel32.dll stdcall';
+
+{ The folder as the object manager really reached it: opened without following a link in its last component and
+  with backup semantics (a directory), then named by the handle (\\?\C:\...). A junction or symlink in any parent
+  level, also the object-manager symlink that is no NTFS reparse point, shows up as a different final path. With
+  RequireAdminOwner the owner must be Administrators or SYSTEM: ProgramData hands every user CREATOR OWNER rights
+  on a folder he creates, so a user-made level is owned by that user. '' when the folder cannot be opened, the
+  owner is not trusted or the name cannot be read: every caller treats that as "do not touch". }
+function FolderFinalPath(const Path: String; RequireAdminOwner: Boolean): String;
 var
-  Folder: String;
+  Handle, Len: Integer;
+  Buffer: String;
+  Owner, Descriptor: Cardinal;
+begin
+  Result := '';
+  Handle := CreateFileW(Path, FILE_READ_ATTRIBUTES or READ_CONTROL, FILE_SHARE_ALL, 0, OPEN_EXISTING,
+    FILE_FLAG_BACKUP_SEMANTICS or FILE_FLAG_OPEN_REPARSE_POINT, 0);
+  if Handle = -1 then Exit;
+  try
+    if RequireAdminOwner then
+    begin
+      Owner := 0;
+      Descriptor := 0;
+      if GetSecurityInfo(Handle, SE_FILE_OBJECT, OWNER_SECURITY_INFORMATION, Owner, 0, 0, 0, Descriptor) <> 0 then
+        Exit;
+      try
+        if (Owner = 0) or ((IsWellKnownSid(Owner, WinBuiltinAdministratorsSid) = 0) and
+           (IsWellKnownSid(Owner, WinLocalSystemSid) = 0)) then
+          Exit;
+      finally
+        LocalFree(Descriptor);
+      end;
+    end;
+    SetLength(Buffer, FinalPathBufferSize);
+    Len := GetFinalPathNameByHandleW(Handle, Buffer, FinalPathBufferSize, 0);
+    if (Len > 0) and (Len < FinalPathBufferSize) then
+      Result := Copy(Buffer, 1, Len);
+  finally
+    CloseHandle(Handle);
+  end;
+end;
+
+{ True for a real directory that is no link in its last component. }
+function IsPlainFolder(const Path: String): Boolean;
+var
   Attributes: DWORD;
 begin
-  Folder := ExpandConstant('{commonappdata}\UltimateUpdater\service');
-  Attributes := GetPurgeAttributes(Folder);
-  if (Attributes <> $FFFFFFFF) and ((Attributes and $10) <> 0) and ((Attributes and $400) = 0) then
+  Attributes := GetPurgeAttributes(Path);
+  Result := (Attributes <> $FFFFFFFF) and ((Attributes and $10) <> 0) and ((Attributes and $400) = 0);
+end;
+
+{ One level of the service's folder tree: a plain directory, owned by Administrators or SYSTEM, whose final path is
+  exactly Expected (the final path of the level above plus the level's name). }
+function FolderLevelIsTrusted(const Path, Expected: String): Boolean;
+begin
+  Result := IsPlainFolder(Path) and (CompareText(FolderFinalPath(Path, True), Expected) = 0);
+end;
+
+{ Only the service's own folder (its protected config, state and logs). Nothing else below the app's ProgramData
+  root goes: the machine quarantine and the driver backups stay. Setup runs elevated and ProgramData lets any user
+  create a folder there, so BOTH levels (%ProgramData%\UltimateUpdater and its service folder) must pass
+  FolderLevelIsTrusted before anything is deleted: a junction, a symlink or a user-owned level anywhere on the way
+  is left alone and logged, like the same rule the app keeps through AdminOnlyDirectory. }
+procedure RemoveServiceFolder;
+var
+  Base, Root, Folder, FinalBase: String;
+begin
+  Base := ExpandConstant('{commonappdata}');
+  Root := Base + '\UltimateUpdater';
+  Folder := Root + '\service';
+  { Nothing there (the service was never set up): nothing to do and nothing to log. }
+  if (GetPurgeAttributes(Root) = $FFFFFFFF) or (GetPurgeAttributes(Folder) = $FFFFFFFF) then Exit;
+  FinalBase := FolderFinalPath(Base, False);
+  if (FinalBase = '') or (not FolderLevelIsTrusted(Root, FinalBase + '\UltimateUpdater')) or
+     (not FolderLevelIsTrusted(Folder, FinalBase + '\UltimateUpdater\service')) then
   begin
-    if not DelTree(Folder, True, True, True) then
-      Log('The service folder could not be removed completely.');
+    Log('The service folder was left alone: it or its parent is a link, is not owned by Administrators or SYSTEM, or resolves to another path.');
+    Exit;
   end;
+  if not DelTree(Folder, True, True, True) then
+    Log('The service folder could not be removed completely.');
 end;
 
 procedure RemoveOwnService;
