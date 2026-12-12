@@ -211,6 +211,18 @@ public static partial class CleanupSafety
         return paths.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
     }
 
+    /// <summary>
+    /// The program's own folder as a whole blocked root for path validation, or null when it is too broad for that
+    /// (an exe started from the profile root, a drive root, Downloads or Desktop): blocking such a folder would put
+    /// everything below it out of reach, every file of the user's profile included. The exe and its portable
+    /// <c>data</c> folder stay protected either way, through <see cref="IsOwnPath"/>.
+    /// </summary>
+    internal static string? InstallFolderToBlock() =>
+        InstallFolderToBlock(AppContext.BaseDirectory, ResolveProtectedFolders());
+
+    internal static string? InstallFolderToBlock(string? baseDirectory, IReadOnlyList<string> protectedPaths) =>
+        string.IsNullOrWhiteSpace(baseDirectory) || IsTooBroadToProtect(baseDirectory, protectedPaths) ? null : baseDirectory;
+
     /// <summary>True for a drive root, a protected known folder itself, or a folder that holds one (the profile
     /// root, the AppData folder): protecting that as a whole would refuse the Temp below it.</summary>
     private static bool IsTooBroadToProtect(string baseDirectory, IReadOnlyList<string> protectedPaths)
