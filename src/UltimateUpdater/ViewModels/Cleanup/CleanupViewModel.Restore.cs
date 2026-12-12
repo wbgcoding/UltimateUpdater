@@ -74,6 +74,11 @@ public partial class CleanupViewModel
         if (!HasRestore(area.Id) || area.BackupReference is null || _runClaimed || _restoreInFlight)
             return string.Empty;
 
+        // The same process-wide gate as a cleanup run: an automatic run holding it must not overlap the restore's writes.
+        var lease = CleanupRunGate.TryEnter("restore");
+        if (lease is null)
+            return Loc["CleanupBusyAutomatic"];
+
         SetRestoreInFlight(true);
         try
         {
@@ -89,6 +94,7 @@ public partial class CleanupViewModel
         finally
         {
             SetRestoreInFlight(false);
+            lease.Dispose();
         }
     }
 
