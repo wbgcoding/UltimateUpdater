@@ -541,7 +541,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Aktualizacje aplikacji</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Sprawdź, czy jest dostępna nowa wersja Ultimate Updater.</value>
+    <value>Sprawdź, czy jest dostępna nowa wersja Ultimate Updater</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>Sprawdź teraz</value>

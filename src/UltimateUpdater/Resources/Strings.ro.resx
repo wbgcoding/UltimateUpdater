@@ -541,7 +541,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Actualizări ale aplicației</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Verifică dacă există o versiune nouă de Ultimate Updater.</value>
+    <value>Verifică dacă există o versiune nouă de Ultimate Updater</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>Verifică acum</value>

@@ -541,7 +541,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Mises à jour de l'application</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Rechercher une nouvelle version d'Ultimate Updater.</value>
+    <value>Rechercher une nouvelle version d'Ultimate Updater</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>Rechercher maintenant</value>

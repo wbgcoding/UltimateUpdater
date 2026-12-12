@@ -541,7 +541,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>App updates</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Check for a new version of Ultimate Updater.</value>
+    <value>Check for a new version of Ultimate Updater</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>Check now</value>

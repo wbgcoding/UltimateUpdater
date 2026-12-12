@@ -541,7 +541,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>App-updates</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Controleren op een nieuwe versie van Ultimate Updater.</value>
+    <value>Controleren op een nieuwe versie van Ultimate Updater</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>Nu controleren</value>

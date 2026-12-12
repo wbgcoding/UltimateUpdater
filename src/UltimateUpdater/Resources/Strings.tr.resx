@@ -541,7 +541,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Uygulama güncellemeleri</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Ultimate Updater'ın yeni bir sürümünü kontrol et.</value>
+    <value>Ultimate Updater'ın yeni bir sürümünü kontrol et</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
     <value>Şimdi kontrol et</value>
