@@ -150,7 +150,7 @@
     <value>Ignorado</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Ocultas y aplazadas</value>
+    <value>Ignoradas y pospuestas</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>todas las versiones</value>
@@ -309,7 +309,7 @@
     <value>Segundo intento</value>
   </data>
   <data name="AlreadyRunning" xml:space="preserve">
-    <value>Ultimate Updater ya se está ejecutando. Busca su icono en el área de notificación.</value>
+    <value>Ultimate Updater ya se está ejecutando. Busca su icono en la bandeja.</value>
   </data>
   <data name="SettingsNotifyGroup" xml:space="preserve">
     <value>Notificaciones</value>
@@ -4359,7 +4359,7 @@ Esto no se puede deshacer.</value>
     <value>Paquetes ignorados</value>
   </data>
   <data name="IgnoreGroupSnoozed" xml:space="preserve">
-    <value>Aplazadas</value>
+    <value>Pospuestas</value>
   </data>
   <data name="IgnoreGroupAlways" xml:space="preserve">
     <value>Siempre marcadas</value>
@@ -4692,7 +4692,7 @@ Esto no se puede deshacer.</value>
     <value>Instala las actualizaciones que cumplen tus filtros.</value>
   </data>
   <data name="AutoUpdateTip" xml:space="preserve">
-    <value>Busca según esta programación e instala las actualizaciones que cumplen los filtros de abajo. Las ignoradas y aplazadas se omiten.</value>
+    <value>Busca según esta programación e instala las actualizaciones que cumplen los filtros de abajo. Las ignoradas y pospuestas se omiten.</value>
   </data>
   <data name="AutoUpdateWhichTitle" xml:space="preserve">
     <value>Qué actualizaciones</value>

@@ -150,7 +150,7 @@
     <value>Genegeerd</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Verborgen en uitgesteld</value>
+    <value>Genegeerd en uitgesteld</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>alle versies</value>

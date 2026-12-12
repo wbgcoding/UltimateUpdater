@@ -236,7 +236,7 @@ public sealed class CliInstallTests : IDisposable
         Assert.Equal(CliRunner.ExitSkipped, code);
         Assert.Equal(["plain"], npm.Installed);
         Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped npm:ignored: it is on your ignore list", StringComparison.Ordinal));
-        Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped npm:snoozed: it is snoozed", StringComparison.Ordinal));
+        Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped npm:snoozed: it is postponed", StringComparison.Ordinal));
         Assert.Contains(_kit.Output.Lines, l => l.StartsWith("skipped npm:fresh: it is held back", StringComparison.Ordinal));
         Assert.Equal("1 updated, 0 failed", _kit.Output.Lines[^1]);
     }

@@ -150,7 +150,7 @@
     <value>Ignoré</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Masquées et reportées</value>
+    <value>Ignorées et reportées</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>toutes les versions</value>

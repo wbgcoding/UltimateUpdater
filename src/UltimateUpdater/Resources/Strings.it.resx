@@ -150,7 +150,7 @@
     <value>Ignorato</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Nascosti e rimandati</value>
+    <value>Ignorati e rimandati</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>tutte le versioni</value>
@@ -177,7 +177,7 @@
     <value>Mostra di nuovo ora</value>
   </data>
   <data name="SnoozedBadge" xml:space="preserve">
-    <value>Posticipato fino al {0}</value>
+    <value>Rimandato fino al {0}</value>
   </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Continua a fallire ({0})</value>

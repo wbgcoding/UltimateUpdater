@@ -150,7 +150,7 @@
     <value>Ignored</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Hidden and postponed</value>
+    <value>Ignored and postponed</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>all versions</value>
@@ -177,7 +177,7 @@
     <value>Show again now</value>
   </data>
   <data name="SnoozedBadge" xml:space="preserve">
-    <value>Snoozed until {0}</value>
+    <value>Postponed until {0}</value>
   </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Keeps failing ({0})</value>
@@ -309,7 +309,7 @@
     <value>Second attempt</value>
   </data>
   <data name="AlreadyRunning" xml:space="preserve">
-    <value>Ultimate Updater is already running. Look for it in the notification area.</value>
+    <value>Ultimate Updater is already running. Look for it in the tray.</value>
   </data>
   <data name="SettingsNotifyGroup" xml:space="preserve">
     <value>Notifications</value>
@@ -4017,10 +4017,10 @@ Continue with admin rights?</value>
     <value>1 cleanup task</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
-    <value>{0} autostart changes</value>
+    <value>{0} startup changes</value>
   </data>
   <data name="ElevationSummaryAutostartOne" xml:space="preserve">
-    <value>1 autostart change</value>
+    <value>1 startup change</value>
   </data>
   <data name="AutostartNeedsAdminCancelled" xml:space="preserve">
     <value>The change needs admin rights and was cancelled.</value>
@@ -4782,10 +4782,10 @@ Continue with admin rights?</value>
     <value>Kept off at startup</value>
   </data>
   <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Autostart stays off, even after updates.</value>
+    <value>Startup stays off, even after updates.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
-    <value>These programs keep their autostart switched off, even when an update turns it back on.</value>
+    <value>These programs keep their startup entry switched off, even when an update turns it back on.</value>
   </data>
   <data name="StartupGuardEmpty" xml:space="preserve">
     <value>No programs. Choose them in the Startup window with Always keep off.</value>
@@ -4836,7 +4836,7 @@ Continue with admin rights?</value>
     <value>Scheduled task</value>
   </data>
   <data name="UninstallerResidueAutostart" xml:space="preserve">
-    <value>Autostart entry</value>
+    <value>Startup entry</value>
   </data>
   <data name="UninstallerResidueEnabled" xml:space="preserve">
     <value>active</value>
@@ -4845,10 +4845,10 @@ Continue with admin rights?</value>
     <value>off</value>
   </data>
   <data name="UninstallerResidueOpenAutostart" xml:space="preserve">
-    <value>Open Autostart window</value>
+    <value>Open Startup window</value>
   </data>
   <data name="UninstallerResidueHint" xml:space="preserve">
-    <value>These still start files that were removed. Turn them off in the Autostart window.</value>
+    <value>These still start files that were removed. Turn them off in the Startup window.</value>
   </data>
   <data name="CleanupMinAgeHours" xml:space="preserve">
     <value>hours</value>

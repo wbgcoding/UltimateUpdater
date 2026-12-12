@@ -150,7 +150,7 @@
     <value>無視済み</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>非表示と後で通知</value>
+    <value>無視と延期</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>すべてのバージョン</value>
@@ -309,7 +309,7 @@
     <value>2 回目の試行</value>
   </data>
   <data name="AlreadyRunning" xml:space="preserve">
-    <value>Ultimate Updater はすでに実行中です。通知領域を確認してください。</value>
+    <value>Ultimate Updater はすでに実行中です。トレイを確認してください。</value>
   </data>
   <data name="SettingsNotifyGroup" xml:space="preserve">
     <value>通知</value>
@@ -3333,10 +3333,10 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>{0} 件の更新を無視しました。</value>
   </data>
   <data name="UndoSnoozedOne" xml:space="preserve">
-    <value>{0} {1} を後回しにしました。</value>
+    <value>{0} {1} を延期しました。</value>
   </data>
   <data name="UndoSnoozedMany" xml:space="preserve">
-    <value>{0} 件の更新を後回しにしました。</value>
+    <value>{0} 件の更新を延期しました。</value>
   </data>
   <data name="UndoButton" xml:space="preserve">
     <value>元に戻す</value>
@@ -4359,7 +4359,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>無視したパッケージ</value>
   </data>
   <data name="IgnoreGroupSnoozed" xml:space="preserve">
-    <value>後で通知</value>
+    <value>延期中</value>
   </data>
   <data name="IgnoreGroupAlways" xml:space="preserve">
     <value>常にオン</value>

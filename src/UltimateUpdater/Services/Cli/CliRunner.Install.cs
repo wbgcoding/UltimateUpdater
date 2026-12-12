@@ -172,7 +172,7 @@ internal sealed partial class CliRunner
             return "it is on your ignore list, add --force to install it anyway";
 
         if (row.Snoozed)
-            return "it is snoozed, add --force to install it anyway";
+            return "it is postponed, add --force to install it anyway";
 
         if (row.HeldBack)
             return "it is held back, add --force to install it anyway";

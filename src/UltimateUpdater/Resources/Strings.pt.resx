@@ -150,7 +150,7 @@
     <value>Ignorado</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Ocultas e adiadas</value>
+    <value>Ignoradas e adiadas</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>todas as versões</value>
@@ -309,7 +309,7 @@
     <value>Segunda tentativa</value>
   </data>
   <data name="AlreadyRunning" xml:space="preserve">
-    <value>Ultimate Updater já está em execução. Procure-o na área de notificação.</value>
+    <value>Ultimate Updater já está em execução. Procure-o na bandeja.</value>
   </data>
   <data name="SettingsNotifyGroup" xml:space="preserve">
     <value>Notificações</value>

@@ -150,7 +150,7 @@
     <value>已忽略</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>已隐藏和已推迟</value>
+    <value>已忽略和已推迟</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>所有版本</value>
@@ -177,7 +177,7 @@
     <value>立即重新显示</value>
   </data>
   <data name="SnoozedBadge" xml:space="preserve">
-    <value>已延后至 {0}</value>
+    <value>已推迟至 {0}</value>
   </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>持续失败（{0}）</value>
@@ -309,7 +309,7 @@
     <value>第二次尝试</value>
   </data>
   <data name="AlreadyRunning" xml:space="preserve">
-    <value>Ultimate Updater 已在运行。请在通知区域查找它。</value>
+    <value>Ultimate Updater 已在运行。请在系统托盘查找它。</value>
   </data>
   <data name="SettingsNotifyGroup" xml:space="preserve">
     <value>通知</value>
@@ -4617,7 +4617,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>即使应用已关闭，计划运行也会进行。由一个小型 Windows 服务或 Windows 任务计划程序启动。</value>
   </data>
   <data name="AutomationBackgroundOffHint" xml:space="preserve">
-    <value>关闭：计划运行仅在应用打开或位于托盘时进行。</value>
+    <value>关闭：计划运行仅在应用打开或位于系统托盘时进行。</value>
   </data>
   <data name="AutomationBackgroundFailed" xml:space="preserve">
     <value>Windows 未接受该后台任务。计划运行仅在应用打开时进行。</value>

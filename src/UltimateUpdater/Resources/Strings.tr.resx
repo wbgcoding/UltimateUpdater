@@ -150,7 +150,7 @@
     <value>Yoksayıldı</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Gizlenen ve ertelenen</value>
+    <value>Yoksayılan ve ertelenen</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>tüm sürümler</value>
@@ -4617,7 +4617,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Zamanlanmış çalışmalar uygulama kapalıyken de yapılır. Bunları küçük bir Windows hizmeti veya Windows Görev Zamanlayıcı başlatır.</value>
   </data>
   <data name="AutomationBackgroundOffHint" xml:space="preserve">
-    <value>Kapalı: zamanlanmış çalışmalar yalnızca uygulama açıkken veya tepsideyken yapılır.</value>
+    <value>Kapalı: zamanlanmış çalışmalar yalnızca uygulama açıkken veya bildirim alanındayken yapılır.</value>
   </data>
   <data name="AutomationBackgroundFailed" xml:space="preserve">
     <value>Windows arka plan görevini kabul etmedi. Zamanlanmış çalışmalar yalnızca uygulama açıkken yapılır.</value>

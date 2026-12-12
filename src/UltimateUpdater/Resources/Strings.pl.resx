@@ -150,7 +150,7 @@
     <value>Zignorowano</value>
   </data>
   <data name="IgnoreListTitle" xml:space="preserve">
-    <value>Ukryte i odłożone</value>
+    <value>Zignorowane i odłożone</value>
   </data>
   <data name="IgnoreListAllVersions" xml:space="preserve">
     <value>wszystkie wersje</value>
@@ -177,7 +177,7 @@
     <value>Pokaż ponownie teraz</value>
   </data>
   <data name="SnoozedBadge" xml:space="preserve">
-    <value>Odroczono do {0}</value>
+    <value>Odłożono do {0}</value>
   </data>
   <data name="FilterPersistentFailures" xml:space="preserve">
     <value>Wciąż się nie udaje ({0})</value>
@@ -309,7 +309,7 @@
     <value>Druga próba</value>
   </data>
   <data name="AlreadyRunning" xml:space="preserve">
-    <value>Ultimate Updater jest już uruchomiony. Poszukaj go w obszarze powiadomień.</value>
+    <value>Ultimate Updater jest już uruchomiony. Poszukaj go w zasobniku.</value>
   </data>
   <data name="SettingsNotifyGroup" xml:space="preserve">
     <value>Powiadomienia</value>
