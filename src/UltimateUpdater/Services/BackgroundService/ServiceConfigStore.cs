@@ -95,6 +95,11 @@ internal sealed class ServiceConfigStore(
         try
         {
             var info = new FileInfo(file);
+
+            // No file is no config, not a link: the attributes of a missing file read as -1, every flag set.
+            if (!info.Exists && info.LinkTarget is null)
+                return null;
+
             if (info.Attributes.HasFlag(FileAttributes.ReparsePoint) || info.LinkTarget is not null)
             {
                 log.Warn($"Skipped the config of {sid}: it is a link.");

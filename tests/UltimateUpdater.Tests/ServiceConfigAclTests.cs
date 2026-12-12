@@ -73,6 +73,19 @@ public sealed class ServiceConfigAclTests : IDisposable
         Assert.Null(Store().LoadOneReadOnly(SidTwo));
     }
 
+    /// <summary>An account without a config file has no config; the log must not call the missing file a link.</summary>
+    [Fact]
+    public void A_missing_config_reads_as_none_without_a_warning()
+    {
+        Assert.True(Store().Write(SidOne, Config(), out var error), error);
+        var lines = new List<string>();
+        var store = new ServiceConfigStore(_folders, new ServiceLog(new LoggingService(lines.Add)), AdminRows);
+
+        Assert.Null(store.LoadOneReadOnly(SidTwo));
+
+        Assert.DoesNotContain(lines, line => line.Contains(SidTwo, StringComparison.Ordinal));
+    }
+
     [Fact]
     public void A_rewrite_replaces_the_file_and_leaves_no_temp_file_behind()
     {
