@@ -168,15 +168,18 @@ internal sealed class StartMenuShortcuts
     internal const uint FlagHasExpSz = 0x200;
     internal const uint FlagHasDarwinId = 0x1000;
     internal const uint FlagRunAsUser = 0x2000;
+    internal const uint FlagRunWithShimLayer = 0x20000;
     internal const uint ExpSzLinkSignature = 0xA0000001;
     internal const uint DarwinIdSignature = 0xA0000006;
+    internal const uint ShimSignature = 0xA0000008;
 
     /// <summary>
     /// Writes a shortcut file. With <paramref name="keepExisting"/> the file is loaded first, so its icon, window
     /// state and description stay and only the target, the arguments and the working folder change; the data of the
     /// old link that would still decide what runs (an environment-variable target, an installer-advertised identity)
     /// is dropped, so the new target is what starts. <paramref name="dropRunAs"/> also clears the "run as
-    /// administrator" flag, which a link of an all-users folder must not carry. The caller has validated every
+    /// administrator" flag and the compatibility shim layer (a link can demand elevation through a RUNASADMIN layer
+    /// too), which a link of an all-users folder must not carry. The caller has validated every
     /// value; nothing here starts the target.
     /// </summary>
     internal static void WriteLink(string linkPath, string target, string? arguments, bool keepExisting, bool dropRunAs = false)
@@ -215,7 +218,10 @@ internal sealed class StartMenuShortcuts
         if ((flags & FlagHasDarwinId) != 0)
             data.RemoveDataBlock(DarwinIdSignature);
 
-        var cleared = flags & ~(FlagHasExpSz | FlagHasDarwinId | (dropRunAs ? FlagRunAsUser : 0u));
+        if (dropRunAs)
+            data.RemoveDataBlock(ShimSignature);
+
+        var cleared = flags & ~(FlagHasExpSz | FlagHasDarwinId | (dropRunAs ? FlagRunAsUser | FlagRunWithShimLayer : 0u));
         if (cleared != flags)
             data.SetFlags(cleared);
     }
