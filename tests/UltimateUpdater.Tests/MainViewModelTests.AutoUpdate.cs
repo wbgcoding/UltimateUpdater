@@ -198,6 +198,7 @@ public partial class MainViewModelTests
                 new OneShotSource("winget", Item("Vendor.Admin", "Admin tool", "winget")));
             using var workerToApp = new System.IO.Pipes.AnonymousPipeServerStream(System.IO.Pipes.PipeDirection.In);
             using var appToWorker = new MemoryStream();
+            using var workerEnd = new System.IO.Pipes.AnonymousPipeClientStream(System.IO.Pipes.PipeDirection.Out, workerToApp.ClientSafePipeHandle);
             rig.Host.AttachSessionForTest(
                 new StreamReader(workerToApp, System.Text.Encoding.UTF8),
                 new StreamWriter(appToWorker, new System.Text.UTF8Encoding(false)) { AutoFlush = true },
@@ -208,7 +209,11 @@ public partial class MainViewModelTests
             Assert.Equal(["Vendor.Admin"], rig.AdminSkipped);
             Assert.Equal(RowInstallState.Idle, AutoRow(rig, "Vendor.Admin").InstallState);
             Assert.Equal(0, appToWorker.Length);
-            rig.Host.DisposeAsync().AsTask().GetAwaiter().GetResult();
+
+            // The worker goes away first so the pump reads end-of-stream; the dispose is pumped, never
+            // blocked on, because its cleanup may hop back to this dispatcher.
+            workerEnd.Dispose();
+            Pump(rig.Host.DisposeAsync().AsTask());
         });
     }
 
