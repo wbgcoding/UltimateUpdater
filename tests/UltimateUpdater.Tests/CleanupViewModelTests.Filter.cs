@@ -176,4 +176,35 @@ public partial class CleanupViewModelTests
         Assert.False(rows[0].IsVisibleUnderFilter);
         Assert.True(rows[1].IsVisibleUnderFilter);
     }
+
+    [Fact]
+    public void A_search_that_matches_only_some_disk_cleanup_parts_takes_the_row_out_of_the_run()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var row = viewModel.Items.First(i => i.Target.Kind == CleanupKind.DiskCleanup);
+        var now = DateTimeOffset.UtcNow;
+        row.Bytes = 700;
+        row.Files = 3;
+        row.SetEntries(
+        [
+            new CleanupEntry(@"C:\Fake\Alpha", "Alpha", 300, 1, now, now, CleanupEntryType.Cache),
+            new CleanupEntry(@"C:\Fake\Xqzvwkpart", "Xqzvwkpart", 400, 1, now, now, CleanupEntryType.Cache),
+        ]);
+        SelectOnly(viewModel, row);
+        Assert.True(CleanupViewModel.IsInRunScope(row));
+        Assert.False(viewModel.HasHiddenTickedRows);
+
+        viewModel.SearchText = "Xqzvwkpart";
+
+        // The row shows (a part matches), yet Windows' cleanup would clean every part: so it is not run, and the hint says so.
+        Assert.True(row.IsVisibleUnderFilter);
+        Assert.False(CleanupViewModel.IsInRunScope(row));
+        Assert.True(viewModel.HasHiddenTickedRows);
+
+        viewModel.SearchText = string.Empty;
+
+        Assert.True(CleanupViewModel.IsInRunScope(row));
+        Assert.False(viewModel.HasHiddenTickedRows);
+    }
 }

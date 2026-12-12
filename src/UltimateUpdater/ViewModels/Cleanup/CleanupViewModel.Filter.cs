@@ -34,10 +34,10 @@ public partial class CleanupViewModel
     public bool IsFilterActive => SearchQuery.Length > 0 || OnlyTicked || OnlyFound;
 
     /// <summary>Whether a run started now would clean this row: ticked and not hidden by the filter. Every figure, the confirmation and the run snapshot read this one rule.</summary>
-    internal static bool IsInRunScope(CleanupItemViewModel item) => item.IsSelected && item.IsVisibleUnderFilter;
+    internal static bool IsInRunScope(CleanupItemViewModel item) => item.IsSelected && item.IsVisibleUnderFilter && !item.IsOutOfRunScopeByEntryFilter;
 
     /// <summary>A ticked row the filter hides: the reason for the hint beside the Clean button.</summary>
-    public bool HasHiddenTickedRows => IsFilterActive && Items.Any(i => i.IsSelected && !i.IsVisibleUnderFilter);
+    public bool HasHiddenTickedRows => IsFilterActive && Items.Any(i => i.IsSelected && (!i.IsVisibleUnderFilter || i.IsOutOfRunScopeByEntryFilter));
 
     /// <summary>The filter leaves no area on screen.</summary>
     public bool ShowsNoFilterMatch => IsFilterActive && Items.Count > 0 && Items.All(i => !i.IsVisibleUnderFilter);

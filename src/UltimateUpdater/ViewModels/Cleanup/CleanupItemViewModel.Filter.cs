@@ -22,6 +22,13 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     /// <summary>The search the detail list is narrowed to, null while every detail row shows.</summary>
     private string? _entryQuery;
 
+    /// <summary>
+    /// True while the search narrows this row to some of its detail rows but a run cannot honour that: a Disk Cleanup row cleans all
+    /// its parts (they are not selectable), so no exclusion can name the hidden ones. Such a row is left out of the run, every figure
+    /// and the confirmation, like a hidden card, rather than cleaning what the search hid.
+    /// </summary>
+    internal bool IsOutOfRunScopeByEntryFilter => _entryQuery is not null && !EntriesSelectable;
+
     /// <summary>True for a detail row the search hides. Such a row keeps its tick but is left out of this row's figures, the confirmation and the run, like a hidden card (see <see cref="CleanupViewModel.IsInRunScope"/>).</summary>
     internal bool IsEntryHiddenByFilter(CleanupEntryViewModel entry) =>
         _entryQuery is { } query && !EntryMatches(query, entry);
