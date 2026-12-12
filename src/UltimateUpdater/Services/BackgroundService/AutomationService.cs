@@ -36,16 +36,10 @@ internal sealed class AutomationService : ServiceBase
     protected override void OnStart(string[] args)
     {
         // Low CPU and I/O priority for everything the service does; a run in a user's session has its own.
-        try
-        {
-            Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.BelowNormal;
-        }
-        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or NotSupportedException)
-        {
-            _log.Warn("The priority could not be lowered.");
-        }
-
-        ProcessPowerThrottling.EnterProcessBackgroundMode();
+        LowerPriority(
+            ProcessPowerThrottling.EnterProcessBackgroundMode,
+            () => Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.BelowNormal,
+            () => _log.Warn("The priority could not be lowered."));
 
         if (_scheduler is null)
         {
@@ -60,6 +54,25 @@ internal sealed class AutomationService : ServiceBase
         _cancellation = new CancellationTokenSource();
         _loop = Task.Run(() => _scheduler.RunAsync(_cancellation.Token));
         _log.Info("Started.");
+    }
+
+    /// <summary>
+    /// Background mode first, the class after it: beginning background mode resets the reported priority class to Normal
+    /// (while the low CPU, memory and I/O priority stay in force), so a class set before it would never show in Task
+    /// Manager. Setting BelowNormal afterwards keeps the background I/O priority and reports the class that was meant.
+    /// </summary>
+    internal static void LowerPriority(Func<bool> enterBackgroundMode, Action setBelowNormal, Action onFailure)
+    {
+        enterBackgroundMode();
+
+        try
+        {
+            setBelowNormal();
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or NotSupportedException)
+        {
+            onFailure();
+        }
     }
 
     protected override void OnStop() => Halt("Stopped.");
