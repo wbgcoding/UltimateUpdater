@@ -173,6 +173,15 @@ public partial class CleanupService
                 }
                 else
                 {
+                    // A file entry gets the same look as a folder file: a pause may have outlasted the browser being closed.
+                    if (pause?.WaitReportingPause(cancellationToken) == true && running(spec.Browser.ProcessNames))
+                    {
+                        logging.Info($"Cleanup: '{target.Id}' stopped, {spec.Browser.DisplayName} was opened during a pause.");
+                        tally.OpenedMeanwhile = true;
+                        break;
+                    }
+
+                    cancellationToken.ThrowIfCancellationRequested();
                     DeleteBrowserFile(rootFinalPath, path, tally);
                 }
 
