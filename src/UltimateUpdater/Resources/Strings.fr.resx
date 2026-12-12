@@ -2664,7 +2664,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Désinstaller</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Rechercher par nom, ?diteur, dossier ou commande</value>
+    <value>Rechercher par nom, éditeur, dossier ou commande</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Tout désélectionner</value>

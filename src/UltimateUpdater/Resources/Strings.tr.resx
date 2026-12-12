@@ -2664,7 +2664,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Kaldır</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Ada, yay?mc?ya, klas?re veya komuta g?re ara</value>
+    <value>Ada, yayımcıya, klasöre veya komuta göre ara</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Seçimi kaldır</value>
