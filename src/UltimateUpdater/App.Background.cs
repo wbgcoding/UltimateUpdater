@@ -122,8 +122,9 @@ public partial class App : Application
                 return;
             }
 
+            // Read per tick: a balloon that arrives after the job extends the wait from that moment on.
             var idle = DateTime.UtcNow - new DateTime(Interlocked.Read(ref _backgroundActivityTicks), DateTimeKind.Utc);
-            if (idle < linger)
+            if (idle < BackgroundLaunch.LingerAfterJob(linger, _backgroundBalloonShown))
                 return;
 
             timer.Stop();
