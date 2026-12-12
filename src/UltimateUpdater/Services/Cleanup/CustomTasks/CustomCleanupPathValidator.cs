@@ -9,6 +9,9 @@ internal sealed record CustomBlockedRoot(string Path, bool IncludeChildren = fal
 
 public static class CustomCleanupPathValidator
 {
+    /// <summary>Resource key of the refusal for a source folder this account cannot list and delete in (a task without administrator rights).</summary>
+    internal const string PathNeedsAdminReasonKey = "CustomTaskPathNeedsAdmin";
+
     private static readonly string[] DriveProtectedNames =
     [
         "$Recycle.Bin", "System Volume Information", "Recovery", "Boot", "EFI", "PerfLogs",
@@ -183,7 +186,7 @@ public static class CustomCleanupPathValidator
                     return Refuse("CustomTaskDestinationInsideSource");
             }
             if (role == CustomPathRole.Source && !runElevated && !probe.CanListAndDelete(full))
-                return Refuse("CustomTaskPathNeedsAdmin");
+                return Refuse(PathNeedsAdminReasonKey);
             return new(true, null, full);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException

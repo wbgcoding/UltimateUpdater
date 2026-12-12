@@ -73,6 +73,16 @@ public sealed partial class CleanupHeadlessRunner
         try
         {
             var result = await executor.MeasureAsync(task, cancellationToken);
+
+            // This process cannot list an administrator-only folder, but the run of a task with administrator rights
+            // can: the preview says so instead of refusing a task that runs fine.
+            if (task.RunElevated && result.RefusedReasonKey == CustomCleanupPathValidator.PathNeedsAdminReasonKey)
+            {
+                logging.Info($"Custom task preview ('{taskId}'): the folder needs administrator rights, so it is measured on the run.");
+                return new CustomTaskRunReport(
+                    CleanupRunOutcome.Completed, taskId, 0, 0, 0, 0, null, clock.Elapsed, MeasuredOnRun: true);
+            }
+
             return CustomReport(CustomOutcome(result), taskId, result, clock);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)

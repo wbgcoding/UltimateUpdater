@@ -619,9 +619,66 @@ public class CleanupHeadlessRunnerTests : IDisposable
 
         Assert.Equal(CleanupRunOutcome.Completed, preview.Outcome);
         Assert.Equal(3, preview.Files);
-        Assert.Equal(30, preview.Bytes);
+        Assert.Equal(TestSizes.AllocatedUnder(source), preview.Bytes);
         Assert.Equal(3, Directory.GetFiles(source).Length);
         Assert.False(File.Exists(rig.HistoryPath));
+    }
+
+    [Fact]
+    public async Task PreviewCustomTaskAsync_of_a_RunElevated_task_on_an_admin_only_folder_is_measured_on_the_run()
+    {
+        var rig = CreateRig();
+        var (task, source) = SaveCustomTask(rig, "Admin preview", files: 2, runElevated: true);
+
+        using var deny = DenyListing(source);
+        var preview = await OnUi(() => rig.Runner.PreviewCustomTaskAsync(task.Id, CancellationToken.None))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        Assert.Null(preview.RefusedReasonKey);
+        Assert.Equal(CleanupRunOutcome.Completed, preview.Outcome);
+        Assert.True(preview.MeasuredOnRun);
+        Assert.Equal(0, preview.Files);
+    }
+
+    [Fact]
+    public async Task PreviewCustomTaskAsync_of_an_unelevated_task_on_an_admin_only_folder_stays_refused()
+    {
+        var rig = CreateRig();
+        var (task, source) = SaveCustomTask(rig, "User preview", files: 2);
+
+        using var deny = DenyListing(source);
+        var preview = await OnUi(() => rig.Runner.PreviewCustomTaskAsync(task.Id, CancellationToken.None))
+            .WaitAsync(TimeSpan.FromSeconds(60));
+
+        Assert.Equal("CustomTaskPathNeedsAdmin", preview.RefusedReasonKey);
+        Assert.False(preview.MeasuredOnRun);
+    }
+
+    /// <summary>Denies the current user listing the folder and removing its children; disposing restores access.</summary>
+    private static IDisposable DenyListing(string folder)
+    {
+        var user = System.Security.Principal.WindowsIdentity.GetCurrent().User!;
+        var rule = new System.Security.AccessControl.FileSystemAccessRule(
+            user,
+            System.Security.AccessControl.FileSystemRights.ListDirectory
+                | System.Security.AccessControl.FileSystemRights.DeleteSubdirectoriesAndFiles,
+            System.Security.AccessControl.AccessControlType.Deny);
+        var info = new DirectoryInfo(folder);
+        var security = info.GetAccessControl();
+        security.AddAccessRule(rule);
+        info.SetAccessControl(security);
+        return new DenyScope(folder, rule);
+    }
+
+    private sealed class DenyScope(string folder, System.Security.AccessControl.FileSystemAccessRule rule) : IDisposable
+    {
+        public void Dispose()
+        {
+            var info = new DirectoryInfo(folder);
+            var security = info.GetAccessControl();
+            security.RemoveAccessRule(rule);
+            info.SetAccessControl(security);
+        }
     }
 
     [Fact]

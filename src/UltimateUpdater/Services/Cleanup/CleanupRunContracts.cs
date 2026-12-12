@@ -106,6 +106,7 @@ public sealed record CleanupPreview(
 /// <param name="SkippedBytes">The size of those files.</param>
 /// <param name="RefusedReasonKey">Resource key of why the task did not run, or null when it ran.</param>
 /// <param name="Duration">How long it took.</param>
+/// <param name="MeasuredOnRun">A preview of a task with administrator rights on a folder only an administrator can list: nothing was measured, the run itself does.</param>
 public sealed record CustomTaskRunReport(
     CleanupRunOutcome Outcome,
     Guid TaskId,
@@ -114,4 +115,5 @@ public sealed record CustomTaskRunReport(
     int SkippedFiles,
     long SkippedBytes,
     string? RefusedReasonKey,
-    TimeSpan Duration);
+    TimeSpan Duration,
+    bool MeasuredOnRun = false);

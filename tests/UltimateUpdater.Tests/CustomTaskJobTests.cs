@@ -115,6 +115,19 @@ public sealed class CustomTaskJobTests
     }
 
     [Fact]
+    public async Task Ask_mode_asks_when_the_preview_could_only_say_the_run_measures_itself()
+    {
+        var harness = new Harness();
+        harness.Runner.TaskPreview = FakeHeadlessCleanupRunner.TaskReport(CleanupRunOutcome.Completed, measuredOnRun: true);
+        harness.Runner.TaskReportToReturn = FakeHeadlessCleanupRunner.TaskReport(CleanupRunOutcome.Completed, files: 2, bytes: 50);
+
+        Assert.True(await harness.Job(AutomationMode.Ask).RunAsync(CancellationToken.None));
+
+        Assert.Equal(1, harness.Asked);
+        Assert.Single(harness.Runner.TaskRuns);
+    }
+
+    [Fact]
     public async Task Ask_mode_does_not_ask_when_there_is_nothing_to_do()
     {
         var harness = new Harness();
