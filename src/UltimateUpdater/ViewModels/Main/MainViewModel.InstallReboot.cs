@@ -103,9 +103,19 @@ public partial class MainViewModel
         var reported = batch.Where(row => !_automaticRunRows.Remove(row)).ToList();
         var updated = reported.Count(r => r.InstallState == RowInstallState.Succeeded);
         var failed = reported.Count(r => r.InstallState == RowInstallState.Failed);
-        if (updated + failed == 0 || !IsMainWindowHiddenOrMinimized())
+        if (updated + failed == 0)
+        {
+            _logging.Info($"Run-end notice skipped: no row finished ({batch.Count} in the run, {batch.Count - reported.Count} reported by an automatic run).");
             return;
+        }
 
+        if (!IsMainWindowHiddenOrMinimized())
+        {
+            _logging.Info($"Run-end notice skipped: the main window is visible ({updated} updated, {failed} failed).");
+            return;
+        }
+
+        _logging.Info($"Run-end notice raised: {updated} updated, {failed} failed, the main window is hidden or minimised.");
         _notifications.NotifyRunFinished(updated, failed);
     }
 

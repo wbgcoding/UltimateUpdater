@@ -113,8 +113,9 @@ public sealed class TrayIconService : IDisposable
         {
             _notifyIcon.Visible = true;
             _notifyIcon.ShowBalloonTip(10_000, title, message, ToolTipIcon.Info);
+            _logging.Info("Tray balloon handed to the shell.");
         }
-        catch (InvalidOperationException ex)
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
         {
             _logging.Warn($"Could not show notification: {ex.Message}");
         }

@@ -15,6 +15,9 @@ public sealed partial class PillsSummaryViewModel : ObservableObject
     [ObservableProperty]
     private bool isVisible;
 
+    /// <summary>What a screen reader announces for the pill.</summary>
+    public override string ToString() => Text;
+
     /// <summary>True while every pill is shown, so the pill is the way back.</summary>
     [ObservableProperty]
     private bool isExpanded;

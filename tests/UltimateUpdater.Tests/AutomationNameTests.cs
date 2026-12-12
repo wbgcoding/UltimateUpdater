@@ -51,6 +51,106 @@ public class AutomationNameTests
         Assert.True(violations.Count == 0, string.Join(Environment.NewLine, violations.Distinct()));
     }
 
+    /// <summary>
+    /// A list whose items are view models is announced item by item: the item peer (a DataItem) and its container
+    /// take their name from the container's automation name and fall back to the item's type name, which a screen
+    /// reader would read out as "UltimateUpdater.ViewModels...". Every realized item of every list must be named
+    /// by what the user sees, never by its type.
+    /// </summary>
+    [Fact]
+    public void No_list_item_in_any_window_is_announced_by_its_type_name()
+    {
+        var violations = new List<string>();
+        var lists = 0;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply("en");
+            ((App)Application.Current).StyleTitleBarButtons();
+            foreach (var (name, window) in BuildWindows())
+                lists += WalkLists(name, Arrange(window), violations, ancestorCollapsed: false);
+        });
+
+        Assert.True(lists >= 20, $"only {lists} lists were inspected");
+        Assert.True(violations.Count == 0, string.Join(Environment.NewLine, violations.Distinct()));
+    }
+
+    /// <summary>Positive control for the list walk: a view model without a name binding is reported, a named one is not.</summary>
+    [Fact]
+    public void The_list_walk_reports_an_item_named_by_its_type_and_accepts_a_named_one()
+    {
+        var violations = new List<string>();
+
+        WpfHarness.OnUiThread(() =>
+        {
+            var bare = new ListBox { ItemsSource = new[] { new NamelessRow() } };
+            var named = new ListBox { ItemsSource = new[] { new NamelessRow() } };
+            var style = new Style(typeof(ListBoxItem));
+            style.Setters.Add(new Setter(AutomationProperties.NameProperty, new System.Windows.Data.Binding(nameof(NamelessRow.Title))));
+            named.ItemContainerStyle = style;
+            var host = new StackPanel { Children = { bare, named } };
+            host.Measure(new Size(300, 300));
+            host.Arrange(new Rect(0, 0, 300, 300));
+            host.UpdateLayout();
+
+            Assert.Equal(1, WalkLists("bare", bare, violations, ancestorCollapsed: false));
+            Assert.NotEmpty(violations);
+            violations.Clear();
+            WalkLists("named", named, violations, ancestorCollapsed: false);
+            Assert.Empty(violations);
+        });
+    }
+
+    private sealed class NamelessRow
+    {
+        public string Title => "Row title";
+    }
+
+    private static int WalkLists(string windowName, DependencyObject node, List<string> violations, bool ancestorCollapsed)
+    {
+        var collapsed = ancestorCollapsed || node is UIElement { Visibility: Visibility.Collapsed };
+        var count = 0;
+
+        if (!collapsed && node is ItemsControl list && list.HasItems)
+        {
+            count++;
+            var listPeer = UIElementAutomationPeer.CreatePeerForElement(list);
+            var itemPeers = (listPeer?.GetChildren() ?? []).OfType<ItemAutomationPeer>().ToList();
+            for (var i = 0; i < list.Items.Count; i++)
+            {
+                var item = list.Items[i];
+                if (item is null or string or DependencyObject)
+                    continue;
+
+                var names = new List<(string Kind, string? Name)>();
+                if (list.ItemContainerGenerator.ContainerFromIndex(i) is UIElement container)
+                    names.Add(("container", UIElementAutomationPeer.CreatePeerForElement(container)?.GetName()));
+                foreach (var itemPeer in itemPeers.Where(peer => ReferenceEquals(peer.Item, item)))
+                    names.Add(("item peer", itemPeer.GetName()));
+
+                foreach (var (kind, name) in names)
+                    if (IsTypeName(name, item))
+                        violations.Add($"{windowName}: {Describe(list)} {kind} of {item.GetType().Name} is announced as '{name}'");
+            }
+        }
+
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
+            count += WalkLists(windowName, VisualTreeHelper.GetChild(node, i), violations, collapsed);
+        return count;
+    }
+
+    private static bool IsTypeName(string? name, object item)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            return false;
+
+        var type = item.GetType();
+        return name.Contains("ViewModel", StringComparison.Ordinal)
+            || name == type.FullName
+            || name == type.Name
+            || name.StartsWith(type.Name + " {", StringComparison.Ordinal);
+    }
+
     /// <summary>Positive control: without it a green walk could only mean the walk saw nothing.</summary>
     [Fact]
     public void The_walk_reports_a_text_box_without_a_name_and_accepts_a_named_one()
@@ -85,7 +185,7 @@ public class AutomationNameTests
 
     private static bool NeedsName(UIElement element)
     {
-        if (element is not (ButtonBase or ComboBox or TextBox or Slider or ListBox))
+        if (element is not (ButtonBase or ComboBox or TextBox or Slider or ListBox or TabControl))
             return false;
 
         // Decoration: cannot be reached by keyboard or screen reader focus, so nobody lands on it unnamed.
@@ -118,24 +218,26 @@ public class AutomationNameTests
     }
 
     /// <summary>
-    /// Lays the window out where it is, never shown: bindings that look for the owning Window (the cleanup
-    /// rows bind their command and label through it) only resolve while the content stays attached.
+    /// Lays the window's content out where it is, never shown: bindings that look for the owning Window (the
+    /// cleanup rows bind their command and label through it) only resolve while the content stays attached.
+    /// The content is measured itself: a window that was never shown reports itself collapsed and measures to
+    /// nothing, so laying out the Window would leave an empty visual tree for the walk.
     /// </summary>
-    private static Window Arrange(Window window)
+    private static FrameworkElement Arrange(Window window)
     {
-        window.WindowStartupLocation = WindowStartupLocation.Manual;
+        var root = (FrameworkElement)window.Content;
         var width = double.IsNaN(window.Width) ? 900 : Math.Max(window.Width, 600);
         var height = double.IsNaN(window.Height) ? 1400 : Math.Max(window.Height, 900);
         for (var pass = 0; pass < 2; pass++)
         {
-            window.Measure(new Size(width, height));
-            window.Arrange(new Rect(0, 0, width, height));
-            window.UpdateLayout();
+            root.Measure(new Size(width, height));
+            root.Arrange(new Rect(0, 0, width, height));
+            root.UpdateLayout();
         }
 
         // Names a window sets once its title bar has loaded (the help button) are applied by queued work.
         window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
-        return window;
+        return root;
     }
 
     private sealed class StartupFixture : StartupViewModelFixture

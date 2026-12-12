@@ -45,6 +45,9 @@ public sealed partial class StartupSectionViewModel : ObservableObject
 
     public string Header => HasLoaded ? $"{Title} ({Rows.Count})" : Title;
 
+    /// <summary>What a screen reader announces for the tab item.</summary>
+    public override string ToString() => Header;
+
     /// <summary>True for the tab on show. Set through the owner's <see cref="StartupViewModel.ActiveSection"/>; the tab's radio button writes it too.</summary>
     [ObservableProperty]
     private bool isActive;

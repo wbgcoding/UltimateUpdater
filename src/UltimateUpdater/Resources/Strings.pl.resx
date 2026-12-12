@@ -2667,7 +2667,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Odinstaluj</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Szukaj wed?ug nazwy, wydawcy, folderu lub polecenia</value>
+    <value>Szukaj wg nazwy, wydawcy, folderu lub polecenia</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Odznacz wszystko</value>

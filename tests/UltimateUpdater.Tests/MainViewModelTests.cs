@@ -1269,9 +1269,11 @@ public partial class MainViewModelTests
         WingetBootstrapService? wingetBootstrap = null,
         Func<bool>? canShowWingetOffer = null,
         Action<UltimateUpdater.Models.Settings.AppSettings>? configureSettings = null,
-        TimeProvider? timeProvider = null)
+        TimeProvider? timeProvider = null,
+        Func<SettingsService, LoggingService, NotificationService>? notificationsFactory = null,
+        Action<string>? logSink = null)
     {
-        var logging = new LoggingService();
+        var logging = logSink is null ? new LoggingService() : new LoggingService(logSink);
         var settings = new SettingsService(logging, Path.Combine(
             Directory.CreateDirectory(Path.Combine(AppPaths.DataDirectory, "wu-vm-test-" + Guid.NewGuid().ToString("N"))).FullName, "settings.json"));
         settings.Current.Ui.Language = "en";
@@ -1283,7 +1285,7 @@ public partial class MainViewModelTests
         return new MainViewModel(
             settings, logging, new ThemeService(), new ScanOrchestrator(allSources, logging, timeProvider: timeProvider),
             new IconCacheService(logging), new InstallQueue(allSources, settings, history, logging), history,
-            new AutostartService(logging), new NotificationService(settings, logging),
+            new AutostartService(logging), notificationsFactory?.Invoke(settings, logging) ?? new NotificationService(settings, logging),
             selfUpdate ?? new SelfUpdateService(new HttpClient(), logging, new PublicUpdateChannel(logging)), allSources,
             changelogFetcher: changelogFetcher, npmChangelogLookup: npmChangelogLookup, wingetBootstrap: wingetBootstrap,
             installBlockers: installBlockers, canShowWingetOffer: canShowWingetOffer, timeProvider: timeProvider);

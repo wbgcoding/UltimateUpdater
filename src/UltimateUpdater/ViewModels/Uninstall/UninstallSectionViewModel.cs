@@ -66,6 +66,9 @@ public sealed partial class UninstallSectionViewModel : ObservableObject
     /// <summary>The tab's accessible name: title and count.</summary>
     public string Header => $"{Title} ({Rows.Count})";
 
+    /// <summary>What a screen reader announces for the tab item.</summary>
+    public override string ToString() => Header;
+
     /// <summary>The space the shown rows take together; empty when no row has a known size.</summary>
     public string TotalSizeText
     {

@@ -49,6 +49,7 @@
         <Thickness x:Key="PagePadding">24,0,24,0</Thickness>
 
         <converters:ShortcutTooltipConverter x:Key="ShortcutTooltip"/>
+        <converters:ReserveWidthConverter x:Key="ReserveWidth"/>
 
         <!-- Source pill: a contained chip that filters the table to its source on a click (a second click
              clears it). Switching the source off or on lives in its right-click menu. The bottom margin keeps
@@ -223,10 +224,13 @@
              an Auto button column: a Grid measures an Auto column at infinite width, so a long selection summary
              plus three buttons overflowed the window at 200% text scale and minimum width. The bounded side (the
              fixed set of buttons) is docked and the variable side (the pill list, zero to a dozen sources) fills,
-             so it wraps against the real remaining width. -->
-        <Border Grid.Row="7" Margin="24,16,24,20">
+             so it wraps against the real remaining width. The docked side is capped so the pills always keep a
+             room of 220 px: a long selection summary (German at the minimum width) would otherwise take the whole
+             row, leave the pills a sliver and cut every one of them; capped, the summary and buttons wrap instead. -->
+        <Border x:Name="ActionBar" Grid.Row="7" Margin="24,16,24,20">
             <DockPanel LastChildFill="True">
-                <WrapPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <WrapPanel x:Name="ActionButtons" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                           MaxWidth="{Binding ActualWidth, ElementName=ActionBar, Converter={StaticResource ReserveWidth}, ConverterParameter=236}">
                     <!-- Only the "x selected · N MB" part; the text hides entirely when nothing is picked. -->
                     <TextBlock Text="{Binding SelectionSummary}" VerticalAlignment="Center"
                                Margin="0,0,16,0"

@@ -2667,7 +2667,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Dezinstalează</value>
   </data>
   <data name="UninstallerSearchPlaceholder" xml:space="preserve">
-    <value>Caut? dup? nume, editor, folder sau comand?</value>
+    <value>Caută după nume, editor, folder sau comandă</value>
   </data>
   <data name="UninstallerSelectNone" xml:space="preserve">
     <value>Anulează selecția</value>
