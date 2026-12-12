@@ -137,12 +137,12 @@ internal static partial class ReviewCatalog
         {
             PromptLine[] lines =
             [
-                new("Git", "2.53.0 to 2.54.0", false),
-                new("Discord", "1.0.9240 to 1.0.9248", false),
-                new("Microsoft.VisualStudio.2022.BuildTools.Preview.WithAllWorkloadsAndComponents", "17.9 to 17.10", false),
-                new("Visual Studio Code", "1.88 to 1.89", false),
-                new("7-Zip", "23.01 to 24.05", true),
-                new("typescript", "5.4.2 to 5.5.0", false),
+                new("Git", "2.53.0 → 2.54.0", false),
+                new("Discord", "1.0.9240 → 1.0.9248", false),
+                new("Microsoft.VisualStudio.2022.BuildTools.Preview.WithAllWorkloadsAndComponents", "17.9 → 17.10", false),
+                new("Visual Studio Code", "1.88 → 1.89", false),
+                new("7-Zip", "23.01 → 24.05", true),
+                new("typescript", "5.4.2 → 5.5.0", false),
             ];
             var viewModel = AutomationPromptViewModel.ForUpdates(lines, new FrozenTimeProvider(DateTimeOffset.UnixEpoch));
             return Task.FromResult(new ReviewScene { Window = new AutomationPromptWindow(viewModel) });
@@ -165,8 +165,8 @@ internal static partial class ReviewCatalog
         {
             AdminSkippedEntry[] entries =
             [
-                new("7-Zip", "23.01 to 24.05", "updates"),
-                new("Visual C++ Redistributable", "14.38 to 14.40", "updates"),
+                new("7-Zip", "23.01 → 24.05", "updates"),
+                new("Visual C++ Redistributable", "14.38 → 14.40", "updates"),
                 new("Windows Update leftovers", "3.4 GB", "cleanup"),
             ];
             var viewModel = AutomationPromptViewModel.ForAdminSkipped(
