@@ -92,11 +92,24 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     private ElevatedHost PromptHost()
     {
         lock (_promptHostGate)
-            return _promptHost ??= PromptHostForTest?.Invoke() ?? new ElevatedHost(logging);
-    }
+        {
+            if (_promptHost is null)
+            {
+                var created = PromptHostForTest?.Invoke() ?? new ElevatedHost(logging);
 
-    // Accepted: the prompt host's own StateChanged, BeforePrompt and WasDeclined are not forwarded. It runs only the rare
-    // service-* jobs, which pass no prompt summary, and nothing in the UI follows its state.
+                // The prompt host runs ordinary user jobs too (an uninstall while a service worker lingers), so what the
+                // window follows on this host (the prompt line, the helper state, going idle) has to come through, and a
+                // declined prompt there must read as declined here (see WasDeclined).
+                created.BeforePrompt += summary => RaisePromptEvent(() => BeforePrompt?.Invoke(summary));
+                created.PromptEnded += () => RaisePromptEvent(() => PromptEnded?.Invoke());
+                created.StateChanged += () => RaisePromptEvent(() => StateChanged?.Invoke());
+                created.BecameIdle += () => RaisePromptEvent(() => BecameIdle?.Invoke());
+                _promptHost = created;
+            }
+
+            return _promptHost;
+        }
+    }
 
     /// <summary>Test seam: replaces the host that runs a service-* job.</summary>
     internal Func<ElevatedHost>? PromptHostForTest { get; set; }
@@ -188,8 +201,20 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// <summary>Test-only seam: replaces the whole start sequence so a launch failure can be simulated.</summary>
     internal Func<CancellationToken, Task<bool>>? EnsureStartedOverrideForTest { get; set; }
 
-    /// <summary>True once the user has turned down the prompt in this session.</summary>
-    public bool WasDeclined { get; private set; }
+    private bool _declined;
+
+    /// <summary>True once the user has turned down the prompt in this session, on this host or on the prompt host it hands jobs to.</summary>
+    public bool WasDeclined
+    {
+        get
+        {
+            if (_declined)
+                return true;
+
+            lock (_promptHostGate)
+                return _promptHost?.WasDeclined == true;
+        }
+    }
 
     /// <summary>
     /// Makes sure the elevated worker is running, raising the prompt only the first time. Returns false when
@@ -213,7 +238,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         if (IsRunning)
             return true;
 
-        if (WasDeclined && !force)
+        if (_declined && !force)
             return false;
 
         await _startGate.WaitAsync(cancellationToken);
@@ -223,10 +248,10 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
             if (IsRunning)
                 return true;
 
-            if (WasDeclined && !force)
+            if (_declined && !force)
                 return false;
 
-            WasDeclined = false;
+            _declined = false;
             return await StartAsync(cancellationToken, summary);
         }
         finally
@@ -313,7 +338,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
 
                 if (worker is null)
                 {
-                    WasDeclined = true;
+                    _declined = true;
                     return false;
                 }
 

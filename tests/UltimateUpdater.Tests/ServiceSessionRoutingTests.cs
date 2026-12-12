@@ -113,6 +113,59 @@ public sealed class ServiceSessionRoutingTests
     }
 
     [Fact]
+    public async Task A_declined_prompt_on_the_prompt_host_is_seen_on_the_main_host_with_its_prompt_line_and_state()
+    {
+        await using var prompt = new ElevatedHost(new LoggingService())
+        {
+            StartWorkerForTest = _ => null,   // the user declines
+        };
+        var host = new ElevatedHost(new LoggingService()) { PromptHostForTest = () => prompt };
+        using var workerToApp = new AnonymousPipeServerStream(PipeDirection.In);
+        using var appToWorker = new MemoryStream();
+        host.AttachSessionForTest(
+            new StreamReader(workerToApp, Encoding.UTF8),
+            new StreamWriter(appToWorker, new UTF8Encoding(false)) { AutoFlush = true },
+            viaService: true);
+
+        var events = new List<string>();
+        host.BeforePrompt += summary => events.Add($"before:{summary.Uninstalls}");
+        host.PromptEnded += () => events.Add("ended");
+        Assert.False(host.WasDeclined);
+
+        var ran = await host.RunAsync(
+            "uninstall-program", new { }, _ => false, CancellationToken.None, summary: new ElevationSummary(0, 1, 0, 0));
+
+        Assert.False(ran);
+        Assert.True(host.WasDeclined);
+        Assert.Equal(["before:1", "ended"], events);
+        await host.DisposeAsync();
+    }
+
+    [Fact]
+    public async Task The_prompt_hosts_state_changes_reach_the_main_hosts_listeners()
+    {
+        await using var prompt = new ElevatedHost(new LoggingService());
+        var host = new ElevatedHost(new LoggingService()) { PromptHostForTest = () => prompt };
+        var states = 0;
+        host.StateChanged += () => states++;
+        using var workerToApp = new AnonymousPipeServerStream(PipeDirection.In);
+        using var appToWorker = new MemoryStream();
+        host.AttachSessionForTest(
+            new StreamReader(workerToApp, Encoding.UTF8),
+            new StreamWriter(appToWorker, new UTF8Encoding(false)) { AutoFlush = true },
+            viaService: true);
+        var afterAttach = states;
+
+        // A user job on the lingering service session goes to the prompt host; its session flips are announced here too.
+        _ = await host.RunAsync("uninstall-program", new { }, _ => false, CancellationToken.None, allowStart: false);
+        prompt.SetRunningForTest(true);
+        prompt.SetRunningForTest(false);
+
+        Assert.Equal(afterAttach + 2, states);
+        await host.DisposeAsync();
+    }
+
+    [Fact]
     public async Task An_automatic_job_with_its_route_set_still_uses_the_service_worker()
     {
         var host = new ElevatedHost(new LoggingService())
