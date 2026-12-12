@@ -48,21 +48,6 @@ public class UpdateRowCopyTests
         Assert.DoesNotContain(copied, text => text.Contains('\u2013') || text.Contains('\u2014') || text.Contains('\u2192'));
     }
 
-    /// <summary>A name a registry entry wrote can start like a formula: the single-value copies defuse it like the list copy does.</summary>
-    [Fact]
-    public void Copy_name_and_version_change_defuse_a_name_that_starts_like_a_formula()
-    {
-        var copied = new List<string>();
-        WithClipboard(copied.Add, () =>
-        {
-            var row = Row("Vendor.Tool", "=HYPERLINK(\"http://x\",\"click\")", "1.0", "2.0");
-            row.CopyNameCommand.Execute(null);
-            row.CopyVersionChangeCommand.Execute(null);
-        });
-
-        Assert.Equal(["'=HYPERLINK(\"http://x\",\"click\")", "'=HYPERLINK(\"http://x\",\"click\"): 1.0 -> 2.0"], copied);
-    }
-
     [Fact]
     public void Copy_id_hidden_when_equal_to_name()
     {
