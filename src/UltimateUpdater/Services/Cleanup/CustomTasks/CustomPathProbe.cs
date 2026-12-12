@@ -120,7 +120,7 @@ internal sealed class CustomPathProbe : ICustomPathProbe
         CustomProtectedFolder.Videos => KnownFolderPaths.Videos(),
         CustomProtectedFolder.Downloads => KnownFolderPaths.Downloads(),
         CustomProtectedFolder.OneDrive => KnownFolderPaths.OneDrive(),
-        CustomProtectedFolder.Install => AppContext.BaseDirectory,
+        CustomProtectedFolder.Install => CleanupSafety.InstallFolderToBlock(),
         CustomProtectedFolder.AppData => _workerMode
             ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "UltimateUpdater")
             : AppPaths.DataDirectory,

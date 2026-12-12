@@ -228,4 +228,55 @@ public sealed class AppDataLeftoverDiscoveryTests : IDisposable
 
         Assert.False(candidate.IsSelected);
     }
+
+    [Fact]
+    public void A_folder_that_starts_with_a_word_of_a_program_on_the_machine_is_explained_by_that_word()
+    {
+        // A test rig's own folder ("uu3f-drv") gives the word "uu3f"; a planted "uu3fLeftoverApp" starts with it,
+        // so it looks like that program's folder and is never offered. A plant needs a name no installed program,
+        // service, task, shortcut or running process shares a word or a four-letter part with.
+        var plant = OldFolder(_tree.AppData, "uu3fLeftoverApp");
+        var evidence = new LeftoverEvidence();
+        evidence.AddPath(Path.Combine(_tree.ProgramFiles, "uu3f-drv", "UltimateUpdater.exe"));
+
+        Assert.Equal("explained by word uu3f", VerdictOf(plant, evidence).Reason);
+
+        var proper = OldFolder(_tree.AppData, "Zorblax Draftsman");
+        Assert.Null(VerdictOf(proper, evidence).Reason);
+    }
+
+    [Fact]
+    public void A_folder_whose_files_are_old_but_whose_own_time_is_new_is_not_offered()
+    {
+        // Putting files into a folder stamps the folder itself: a plant must reset the folder's time as well.
+        var folder = OldFolder(_tree.AppData, "Zorblax Draftsman");
+        Directory.SetLastWriteTimeUtc(folder, DateTime.UtcNow);
+
+        Assert.Equal("touched within the minimum age", VerdictOf(folder, new LeftoverEvidence()).Reason);
+    }
+
+#if DEBUG
+    [Fact]
+    public void Every_judged_folder_is_logged_with_its_name_and_reason_but_no_path()
+    {
+        OldFolder(_tree.AppData, "Zorblax Draftsman");
+        OldFolder(_tree.AppData, "ContosoNotes");
+        OldFolder(_tree.AppData, "Litware");
+        var evidence = new LeftoverEvidence();
+        evidence.AddName("Contoso Notes");
+        evidence.AddPath(Path.Combine(_tree.AppData, "Litware", "Data"));
+        var verdicts = AppDataLeftoverDiscovery.Judge(_tree.Roots, evidence, Now, CancellationToken.None);
+
+        var lines = new List<string>();
+        var logging = new UltimateUpdater.Services.App.LoggingService(lines.Add);
+        AppDataLeftoverDiscovery.LogVerdicts(logging, verdicts);
+        logging.Flush();
+
+        Assert.Contains(lines, l => l.Contains("Leftover judged: Zorblax Draftsman: offered", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.Contains("Leftover judged: ContosoNotes: not offered, explained by name contosonotes", StringComparison.Ordinal));
+        Assert.Contains(lines, l => l.Contains("Leftover judged: Litware: not offered, explained by folder Data", StringComparison.Ordinal));
+        Assert.DoesNotContain(lines, l => l.Contains(_tree.AppData, StringComparison.OrdinalIgnoreCase));
+        Assert.Equal(verdicts.Count, lines.Count);
+    }
+#endif
 }

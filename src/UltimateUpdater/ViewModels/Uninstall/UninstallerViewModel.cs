@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Uninstall;
 using UltimateUpdater.ViewModels.Main;
 
@@ -30,6 +31,7 @@ public sealed partial class UninstallerViewModel : ObservableObject
     {
         _backend = backend;
         _logging = logging;
+        LeftoverDiscovery = (now, token) => AppDataLeftoverDiscovery.DiscoverCandidates(now, logging, token);
         Sections =
         [
             new(UninstallSection.Programs, "UninstallerSectionPrograms"),

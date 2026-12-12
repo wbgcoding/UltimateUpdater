@@ -73,6 +73,39 @@ public class DriveOptimizationHistoryTests
     }
 
     [Fact]
+    public void An_event_that_names_the_volume_by_its_label_counts_for_that_drive()
+    {
+        var records = new[]
+        {
+            EventXml("2026-11-10T10:00:00Z", "The storage optimizer successfully completed retrim on Windows."),
+            EventXml("2026-11-08T10:00:00Z", "The storage optimizer successfully completed retrim on Windows (C:)."),
+            EventXml("2026-11-11T10:00:00Z", "The storage optimizer successfully completed retrim on Daten (D:)."),
+            EventXml("2026-11-12T10:00:00Z", "Der Speicheroptimierer hat Windows erfolgreich optimiert."),
+        }.Select(x => DriveOptimizationHistory.ParseEventXml(x)!.Value).ToList();
+
+        // Letter and label forms both count; the event of the other drive never does.
+        Assert.Equal(new DateTime(2026, 11, 12, 10, 0, 0, DateTimeKind.Utc).ToLocalTime(),
+            DriveOptimizationHistory.Newest(records, 'C', "Windows"));
+        Assert.Equal(new DateTime(2026, 11, 11, 10, 0, 0, DateTimeKind.Utc).ToLocalTime(),
+            DriveOptimizationHistory.Newest(records, 'D', "Daten"));
+        // Without a usable label only the letter form is read, as before.
+        Assert.Equal(new DateTime(2026, 11, 8, 10, 0, 0, DateTimeKind.Utc).ToLocalTime(),
+            DriveOptimizationHistory.Newest(records, 'C', null));
+    }
+
+    [Theory]
+    [InlineData("completed retrim on Windows.", "Windows", true)]
+    [InlineData("completed retrim on WINDOWS", "windows", true)]
+    [InlineData("auf Windows erfolgreich", "Windows", true)]
+    [InlineData("completed retrim on Windows7", "Windows", false)]
+    [InlineData("completed retrim on MyWindows", "Windows", false)]
+    [InlineData("completed retrim on Daten", "Windows", false)]
+    [InlineData("completed retrim on Windows", "", false)]
+    [InlineData("completed retrim on Windows", null, false)]
+    public void A_label_matches_as_a_whole_word_only(string text, string? label, bool expected) =>
+        Assert.Equal(expected, DriveOptimizationHistory.NamesLabel(text, label));
+
+    [Fact]
     public void No_records_give_no_time() =>
         Assert.Null(DriveOptimizationHistory.Newest([], 'C'));
 

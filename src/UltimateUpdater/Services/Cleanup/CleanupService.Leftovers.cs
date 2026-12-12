@@ -9,7 +9,7 @@ public partial class CleanupService
     /// actual list the UI must show individually.</summary>
     private CleanupScanResult ScanLeftovers(CancellationToken cancellationToken)
     {
-        var candidates = AppDataLeftoverDiscovery.DiscoverCandidates(DateTimeOffset.UtcNow, cancellationToken);
+        var candidates = AppDataLeftoverDiscovery.DiscoverCandidates(DateTimeOffset.UtcNow, logging, cancellationToken);
         var bytes = candidates.Sum(c => c.SizeBytes);
 
         return new CleanupScanResult(bytes, candidates.Count, 0) { Candidates = candidates };

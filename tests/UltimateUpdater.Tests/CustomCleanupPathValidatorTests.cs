@@ -1,5 +1,6 @@
 using System.IO;
 using UltimateUpdater.Services.Cleanup.CustomTasks;
+using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Tests;
 
@@ -191,7 +192,64 @@ public class CustomCleanupPathValidatorTests
     private static CustomPathVerdict Check(string? path) => CustomCleanupPathValidator.Validate(path,
         CustomPathRole.Source, CustomTaskFilterKind.All, CustomTaskAction.Delete, Probe);
 
-    internal sealed class FakeProbe : ICustomPathProbe
+    private static readonly string[] KnownUserFolders =
+    [
+        @"C:\Users\Person\Documents", @"C:\Users\Person\Pictures", @"C:\Users\Person\Music", @"C:\Users\Person\Videos"
+    ];
+
+    [Theory]
+    [InlineData(@"C:\")]
+    [InlineData(@"C:\Users\Person")]
+    [InlineData(@"C:\Users\Person\Documents")]
+    public void A_program_folder_too_broad_to_protect_is_no_blocked_root(string baseDirectory) =>
+        Assert.Null(CleanupSafety.InstallFolderToBlock(baseDirectory, KnownUserFolders));
+
+    [Theory]
+    [InlineData(@"D:\Tools\UltimateUpdater")]
+    [InlineData(@"C:\Program Files\Ultimate Updater")]
+    [InlineData(@"C:\Users\Person\Documents\Portable\UltimateUpdater")]
+    public void A_program_folder_of_its_own_stays_a_blocked_root(string baseDirectory) =>
+        Assert.Equal(baseDirectory, CleanupSafety.InstallFolderToBlock(baseDirectory, KnownUserFolders));
+
+    /// <summary>The app started from the profile root (a portable copy dropped there, a test rig that pushes the exe
+    /// there): the files of the profile must still be offered, while the exe and its data stay protected.</summary>
+    [Theory]
+    [InlineData(@"C:\Users\Person\Documents\big.iso")]
+    [InlineData(@"C:\Users\Person\Documents\Projects\Render\scene.exr")]
+    [InlineData(@"C:\Users\Person\Downloads\setup.exe")]
+    [InlineData(@"C:\Users\Person\Videos\holiday.mp4")]
+    [InlineData(@"C:\LargeStuff\disk.img")]
+    public void A_file_of_the_profile_is_offered_while_the_program_runs_from_the_profile_root(string file)
+    {
+        var verdict = CustomCleanupPathValidator.Validate(Path.GetDirectoryName(file), CustomPathRole.Source,
+            CustomTaskFilterKind.LargerThan, CustomTaskAction.Delete, new ProfileRootProbe());
+
+        Assert.True(verdict.Allowed, verdict.ReasonKey);
+    }
+
+    [Theory]
+    [InlineData(@"C:\Windows\Installer\setup.msi")]
+    [InlineData(@"C:\Program Files\App\app.dll")]
+    [InlineData(@"C:\Users\Person\data\app.log")]
+    [InlineData(@"C:\Users\Person\pagefile.sys")]
+    public void System_and_own_places_stay_protected_while_the_program_runs_from_the_profile_root(string file)
+    {
+        var verdict = CustomCleanupPathValidator.Validate(Path.GetDirectoryName(file), CustomPathRole.Source,
+            CustomTaskFilterKind.LargerThan, CustomTaskAction.Delete, new ProfileRootProbe());
+
+        Assert.False(verdict.Allowed);
+    }
+
+    private sealed class ProfileRootProbe : FakeProbe
+    {
+        public override string? GetFolder(CustomProtectedFolder folder) => folder == CustomProtectedFolder.Install
+            ? CleanupSafety.InstallFolderToBlock(@"C:\Users\Person", KnownUserFolders)
+            : base.GetFolder(folder);
+
+        public override bool IsOwnPath(string path) => path.StartsWith(@"C:\Users\Person\data", StringComparison.OrdinalIgnoreCase);
+    }
+
+    internal class FakeProbe : ICustomPathProbe
     {
         public FileAttributes? ReadAttributes(string path) => path switch
         {
@@ -216,11 +274,11 @@ public class CustomCleanupPathValidatorTests
         public bool HasLink(string path) => path.StartsWith(@"D:\Linked", StringComparison.OrdinalIgnoreCase);
         public bool CanListAndDelete(string path) => path != @"D:\Admin";
         public bool CanCreateDirectory(string path) => path != @"D:\Admin";
-        public bool IsOwnPath(string path) => path is @"D:\OwnParent" or @"D:\OwnParent\Own";
+        public virtual bool IsOwnPath(string path) => path is @"D:\OwnParent" or @"D:\OwnParent\Own";
         public IReadOnlyList<string> ReadProfileRoots(string windows) => [@"D:\Profiles\MovedProfile"];
         public IReadOnlyList<string> ReadOtherAccountProfileRoots(string windows) => [@"C:\Users\Other", @"D:\Profiles\MovedProfile"];
 
-        public string GetFolder(CustomProtectedFolder folder) => folder switch
+        public virtual string? GetFolder(CustomProtectedFolder folder) => folder switch
         {
             CustomProtectedFolder.Windows => @"C:\Windows",
             CustomProtectedFolder.ProgramFiles => @"C:\Program Files",

@@ -25,6 +25,8 @@ public static class AppDataLeftoverDiscovery
     /// far more often than this, and the goal is to under-detect, never to over-detect.</summary>
     public static readonly TimeSpan MinimumAge = TimeSpan.FromDays(180);
 
+    private const string ExplainedBy = "explained by ";
+    private const string ExplainedByFolder = ExplainedBy + "folder ";
     private const int MaxFilesScannedPerCandidate = 2000;
     private const int MaxScanDepth = 3;
 
@@ -62,17 +64,48 @@ public static class AppDataLeftoverDiscovery
     public static IReadOnlyList<LeftoverCandidate> DiscoverCandidates(DateTimeOffset now, CancellationToken cancellationToken = default) =>
         Discover(now, cancellationToken, timing: null);
 
-    /// <summary><see cref="DiscoverCandidates"/> with the time of each phase collected into <paramref name="timing"/>.</summary>
+    /// <summary><see cref="DiscoverCandidates(DateTimeOffset, CancellationToken)"/> that also writes what it decided
+    /// into <paramref name="logging"/>: a summary line, and in a Debug build one line per judged folder with the reason.</summary>
+    public static IReadOnlyList<LeftoverCandidate> DiscoverCandidates(
+        DateTimeOffset now, LoggingService? logging, CancellationToken cancellationToken = default) =>
+        Discover(now, cancellationToken, timing: null, logging);
+
+    /// <summary><see cref="DiscoverCandidates(DateTimeOffset, CancellationToken)"/> with the time of each phase collected into <paramref name="timing"/>.</summary>
     internal static IReadOnlyList<LeftoverCandidate> Discover(
-        DateTimeOffset now, CancellationToken cancellationToken, ScanPhaseTimes? timing)
+        DateTimeOffset now, CancellationToken cancellationToken, ScanPhaseTimes? timing, LoggingService? logging = null)
     {
         var roots = LeftoverRoots.Current();
         var evidence = LeftoverEvidenceReader.Read(roots, cancellationToken, timing);
         if (evidence is null)
+        {
+            logging?.EventFailed("clean", "Leftover scan: a source of evidence could not be read in full, nothing is offered");
             return [];
+        }
 
         var verdicts = Judge(roots, evidence, now, cancellationToken, timing);
-        return ScanPhaseTimes.Run(timing, "sizes of the offers", () => Offers(verdicts, cancellationToken));
+        LogVerdicts(logging, verdicts);
+        var offers = ScanPhaseTimes.Run(timing, "sizes of the offers", () => Offers(verdicts, cancellationToken));
+        logging?.Event("clean", $"Leftover scan: {verdicts.Count} folders judged, {offers.Count} offered");
+        return offers;
+    }
+
+    /// <summary>One line per judged folder (its name only) with the reason it was not offered. Debug builds only: a
+    /// release log would list the folder names of the user's profile on every scan.</summary>
+    [System.Diagnostics.Conditional("DEBUG")]
+    internal static void LogVerdicts(LoggingService? logging, IEnumerable<Verdict> verdicts)
+    {
+        if (logging is null)
+            return;
+
+        foreach (var verdict in verdicts)
+        {
+            // "explained by folder <path>" is cut to the claimed folder's name: no path goes into the log.
+            var reason = verdict.Reason is { } text && text.StartsWith(ExplainedByFolder, StringComparison.Ordinal)
+                ? ExplainedByFolder + Path.GetFileName(text[ExplainedByFolder.Length..])
+                : verdict.Reason;
+            logging.Event("clean", $"Leftover judged: {Path.GetFileName(verdict.Path)}: "
+                + (reason is null ? "offered" : "not offered, " + reason));
+        }
     }
 
     /// <summary>The offers of a judged list, each with its size.</summary>
@@ -140,7 +173,7 @@ public static class AppDataLeftoverDiscovery
 
         var explanation = ScanPhaseTimes.Run(timing, "judge: evidence match", () => evidence.Explain(full, roots));
         if (explanation is not null)
-            return No("explained by " + explanation);
+            return No(ExplainedBy + explanation);
 
         var newest = ScanPhaseTimes.Run(timing, "judge: newest write time walk", () => NewestWriteTime(full, cancellationToken, now - MinimumAge));
         if (now - newest < MinimumAge)

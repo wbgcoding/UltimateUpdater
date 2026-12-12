@@ -25,7 +25,7 @@ internal static class CleanupLeftoverQuarantine
         IReadOnlyCollection<string> selectedPaths, LeftoverLane lane, LoggingService logging, CancellationToken ct) =>
         Move(
             selectedPaths, lane, logging, ct,
-            () => AppDataLeftoverDiscovery.DiscoverCandidates(DateTimeOffset.UtcNow, ct),
+            () => AppDataLeftoverDiscovery.DiscoverCandidates(DateTimeOffset.UtcNow, logging, ct),
             LeftoverRoots.Current(),
             () => lane == LeftoverLane.User
                 ? QuarantineSession.OpenUser(ProgramName, logging)
