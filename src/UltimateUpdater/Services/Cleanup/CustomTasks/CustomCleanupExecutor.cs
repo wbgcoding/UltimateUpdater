@@ -258,8 +258,8 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
     private static bool ListMatches(string root, string rootFinal, bool recurse, TaskFilter filter,
         List<ListedFile> files, List<string> subfolders, CancellationToken ct)
     {
-        var frames = new Stack<(SafeFileHandle? Pin, IEnumerator<ListedFile> Entries)>();
-        var allocation = new AllocatedSizeLookup();
+        var frames = new Stack<(SafeFileHandle? Pin, IEnumerator<ListedFile> Entries, string Directory)>();
+        var allocation = new AllocatedSizeLookup(maxCachedFolders: 64);
         static IEnumerator<ListedFile> OpenListing(string directory) =>
             new FileSystemEnumerable<ListedFile>(directory,
                 static (ref FileSystemEntry entry) => new(entry.ToFullPath(), entry.FileName.ToString(),
@@ -269,13 +269,14 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         void CloseListing()
         {
             var frame = frames.Pop();
+            allocation.Forget(frame.Directory);
             using (frame.Pin)
                 frame.Entries.Dispose();
         }
 
         try
         {
-            frames.Push((null, OpenListing(root)));
+            frames.Push((null, OpenListing(root), root));
             // Hold each parent until its children are listed. A path swap cannot redirect a walk.
             while (frames.TryPeek(out var frame))
             {
@@ -318,7 +319,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
                     if (pin is null || VerifiedDelete.FinalPathOf(pin) is not { } final ||
                         !VerifiedDelete.IsInsideRoot(rootFinal, final))
                         continue;
-                    frames.Push((pin, OpenListing(entry.Path)));
+                    frames.Push((pin, OpenListing(entry.Path), entry.Path));
                     pin = null;
                     subfolders.Add(entry.Path);
                 }
