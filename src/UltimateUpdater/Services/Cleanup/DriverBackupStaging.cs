@@ -75,17 +75,31 @@ internal static class DriverBackupStaging
             return ResolvesTo(pin, BackupRoot);
         }
 
-        /// <summary>The names directly inside the folder right now (what a later export added is everything not listed).</summary>
-        public HashSet<string> EntryNames() =>
-            Directory.EnumerateFileSystemEntries(BackupRoot).Select(Path.GetFileName).OfType<string>()
-                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        /// <summary>One entry of the folder as it was seen: a file by length and write time, a folder by its write time.</summary>
+        internal readonly record struct EntryStamp(bool IsDirectory, long Length, DateTime LastWriteUtc);
+
+        /// <summary>What sits directly inside the folder right now, by name. What a later export added or rewrote is everything the snapshot does not hold unchanged.</summary>
+        public Dictionary<string, EntryStamp> Snapshot()
+        {
+            var stamps = new Dictionary<string, EntryStamp>(StringComparer.OrdinalIgnoreCase);
+            foreach (var info in new DirectoryInfo(BackupRoot).EnumerateFileSystemInfos())
+            {
+                stamps[info.Name] = info is FileInfo file
+                    ? new EntryStamp(false, file.Length, file.LastWriteTimeUtc)
+                    : new EntryStamp(true, 0, info.LastWriteTimeUtc);
+            }
+
+            return stamps;
+        }
 
         /// <summary>
         /// Removes what a failed export left behind: every entry directly inside the folder that is not in
-        /// <paramref name="keep"/>. Such files were never listed by the hash list, so one of them would make a
-        /// restore refuse the whole folder. Only after the pin is verified again; a link is never followed.
+        /// <paramref name="keep"/>, or is in it under another size or write time (a same-named entry the failed
+        /// export rewrote; leaving it would let a half-written file be hashed as part of the backup). Such files
+        /// were never listed by the hash list, so one of them would make a restore refuse the whole folder. Only
+        /// after the pin is verified again; a link is never followed.
         /// </summary>
-        public void DiscardEntriesNotIn(HashSet<string> keep, LoggingService logging)
+        public void DiscardChangesSince(Dictionary<string, EntryStamp> keep, LoggingService logging)
         {
             if (!IsStillSafe())
             {
@@ -99,17 +113,23 @@ internal static class DriverBackupStaging
                 foreach (var entry in Directory.EnumerateFileSystemEntries(BackupRoot).ToList())
                 {
                     var name = Path.GetFileName(entry);
-                    if (keep.Contains(name))
-                        continue;
-
                     var attributes = File.GetAttributes(entry);
                     if (attributes.HasFlag(FileAttributes.ReparsePoint))
                     {
-                        logging.Warn($"Driver cleanup: '{name}' in the backup folder is a link and was left alone.");
+                        if (!keep.ContainsKey(name))
+                            logging.Warn($"Driver cleanup: '{name}' in the backup folder is a link and was left alone.");
+
                         continue;
                     }
 
-                    if (attributes.HasFlag(FileAttributes.Directory))
+                    var isDirectory = attributes.HasFlag(FileAttributes.Directory);
+                    var now = isDirectory
+                        ? new EntryStamp(true, 0, Directory.GetLastWriteTimeUtc(entry))
+                        : new EntryStamp(false, new FileInfo(entry).Length, File.GetLastWriteTimeUtc(entry));
+                    if (keep.TryGetValue(name, out var before) && before == now)
+                        continue;
+
+                    if (isDirectory)
                         Directory.Delete(entry, recursive: true);
                     else
                         File.Delete(entry);

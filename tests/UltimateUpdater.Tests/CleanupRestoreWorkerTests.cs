@@ -997,6 +997,46 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     }
 
     [Fact]
+    public async Task A_failed_export_removes_a_same_named_file_it_rewrote_and_keeps_an_untouched_one()
+    {
+        using var staging = DriverBackupStaging.PrepareStagingRoot(_logging, folderName: DriverBackupName);
+        Assert.NotNull(staging);
+        var rewritten = Path.Combine(staging.BackupRoot, "shared.cat");
+        var untouched = Path.Combine(staging.BackupRoot, "other.cat");
+        using (RestoreTestData.GrantWrite(staging.BackupRoot))
+        {
+            File.WriteAllText(rewritten, "first export");
+            File.WriteAllText(untouched, "first export");
+        }
+
+        DriverCleanupExecutor.PnputilForTest.Value = args =>
+        {
+            if (args[0] == "/export-driver")
+            {
+                // The second export writes over the same name, then runs into the limit.
+                using var grant = RestoreTestData.GrantWrite(staging.BackupRoot);
+                File.WriteAllText(rewritten, "half written second export");
+                return Task.FromResult(5);
+            }
+
+            return Task.FromResult(0);
+        };
+
+        DriverBackupHashes.OpenForWriteForTest = RestoreTestData.GrantWrite;
+        try
+        {
+            Assert.False(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem8.inf", staging, _logging, CancellationToken.None));
+        }
+        finally
+        {
+            DriverBackupHashes.OpenForWriteForTest = null;
+        }
+
+        Assert.False(File.Exists(rewritten));
+        Assert.True(File.Exists(untouched));
+    }
+
+    [Fact]
     public async Task A_package_is_not_removed_when_the_hash_list_of_its_export_cannot_be_written()
     {
         using var staging = DriverBackupStaging.PrepareStagingRoot(_logging, folderName: DriverBackupName);
