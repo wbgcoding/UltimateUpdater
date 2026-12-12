@@ -95,8 +95,12 @@ public partial class CleanupViewModel
 
             OnPropertyChanged(nameof(StatusKind));
             OnPropertyChanged(nameof(StatusCaptionText));
+            OnPropertyChanged(nameof(FinishedFigureIsNeutral));
         }
     }
+
+    /// <summary>A run the user stopped before it freed anything has no success to show: the ring's figure drops the success colour and reads like the idle one. A stopped run that did free bytes keeps it.</summary>
+    public bool FinishedFigureIsNeutral => WasStopped && FreedBytes <= 0;
 
     public CleanupStatusKind StatusKind => Phase switch
     {

@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Windows;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using UltimateUpdater.Services.Cleanup;
 
@@ -86,6 +87,35 @@ public class CleanupRingAnimationTests : IDisposable
 
             Assert.Equal(CleanupViewModel.FormatFreed(0), window.FreedNumber.Text);
             Assert.False(string.IsNullOrEmpty(window.FreedNumber.Text));
+
+            window.CleaningBroom.Halt();
+        });
+    }
+
+    /// <summary>
+    /// The finished figure is success green, except for a run stopped before it freed anything: that one would
+    /// otherwise read as a success with "+0.0 B". A stopped run that freed something keeps the green.
+    /// </summary>
+    [Theory]
+    [InlineData(true, 0, false)]
+    [InlineData(true, 800_000, true)]
+    [InlineData(false, 0, true)]
+    public void The_finished_figure_drops_the_success_colour_for_a_run_stopped_with_nothing_freed(bool stopped, long freed, bool green)
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (window, viewModel) = CreateCleaningWindow();
+
+            viewModel.FreedBytes = freed;
+            viewModel.WasStopped = stopped;
+            viewModel.Phase = CleanupPhase.Finished;
+            Call(window, "StopFinish");
+            WpfClock.Tick();
+
+            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+            var success = ((SolidColorBrush)window.FindResource("SystemFillColorSuccessBrush")).Color;
+            var shown = ((SolidColorBrush)window.FreedNumber.Foreground).Color;
+            Assert.Equal(green, shown == success);
 
             window.CleaningBroom.Halt();
         });

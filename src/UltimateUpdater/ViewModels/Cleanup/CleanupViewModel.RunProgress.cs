@@ -114,6 +114,7 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(FreedText));
         OnPropertyChanged(nameof(LiveFreedText));
         OnPropertyChanged(nameof(StatusFreedText));
+        OnPropertyChanged(nameof(FinishedFigureIsNeutral));
     }
 
     private long _liveFreedShown;
