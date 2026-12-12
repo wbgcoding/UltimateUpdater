@@ -224,6 +224,33 @@ public class StartupAppReaderTests : IDisposable
         written.Task.GetAwaiter().GetResult();
     }
 
+    [Fact]
+    public void A_store_app_named_by_a_resource_reference_shows_the_resolved_name()
+    {
+        var package = new UltimateUpdater.Services.Platform.PackagedApps.Package(
+            "ms-resource:AppStoreName", @"C:\Program Files\WindowsApps\Contoso.Chat_1.2.0.0_x64__abc123\", "Contoso.Chat_abc123");
+        var asked = new List<string>();
+
+        var name = StartupAppReader.ReadableName(package, "Contoso.Chat_abc123", source =>
+        {
+            asked.Add(source);
+            return source.Contains("ms-resource://Contoso.Chat/resources/AppStoreName", StringComparison.Ordinal) ? "Contoso Chat" : null;
+        });
+
+        Assert.Equal("Contoso Chat", name);
+        Assert.All(asked, source => Assert.StartsWith("@{Contoso.Chat_1.2.0.0_x64__abc123?", source, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void A_store_app_whose_resource_does_not_resolve_has_no_readable_name()
+    {
+        var package = new UltimateUpdater.Services.Platform.PackagedApps.Package(
+            "ms-resource:AppStoreName", @"C:\Program Files\WindowsApps\Contoso.Chat_1.2.0.0_x64__abc123", "Contoso.Chat_abc123");
+
+        Assert.Null(StartupAppReader.ReadableName(package, "Contoso.Chat_abc123", _ => null));
+        Assert.Equal("Contoso", StartupAppReader.ReadableName(package with { Name = "Contoso" }, "Contoso.Chat_abc123", _ => null));
+    }
+
     private sealed class RegistryTable : IStartupAppRegistry, IRegistryView
     {
         private readonly Dictionary<(RegistryHive, RegistryView, string, string), object> _values = new();

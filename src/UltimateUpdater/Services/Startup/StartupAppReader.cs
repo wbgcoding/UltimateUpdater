@@ -153,7 +153,8 @@ internal sealed class StartupAppReader
 
                     if (displayName is null)
                     {
-                        var packageName = _packages.FindAllByFamily(family).FirstOrDefault()?.Name;
+                        var package = _packages.FindAllByFamily(family).FirstOrDefault();
+                        var packageName = package is null ? null : ReadableName(package, family);
                         displayName = packageName is not null && IsName(packageName) ? packageName : family;
                     }
 
@@ -355,6 +356,17 @@ internal sealed class StartupAppReader
 
     private static bool IsName(string value) =>
         value.Length is > 0 and <= MaxValueLength && !value.Any(char.IsControl);
+
+    /// <summary>
+    /// The package's name as people read it: a manifest name like "ms-resource:AppStoreName" goes through the package's
+    /// resources (the install folder is named after the package's full name), null when it does not resolve.
+    /// </summary>
+    internal static string? ReadableName(PackagedApps.Package package, string family, Func<string, string?>? resolveIndirect = null)
+    {
+        var identity = family.Split('_')[0];
+        var fullName = Path.GetFileName(Path.TrimEndingDirectorySeparator(package.Root));
+        return AppxPackageReader.ResolveText(package.Name, identity, fullName, resolveIndirect ?? IndirectString.Load);
+    }
 
     private static bool IsKeySegment(string value) => IsName(value) && !value.Contains('\\');
 
