@@ -42,6 +42,7 @@ internal enum CustomProtectedFolder
 internal sealed class CustomPathProbe : ICustomPathProbe
 {
     private readonly bool _workerMode;
+    private readonly (string Roaming, string Local, string Base)? _workerRoots;
 
     public CustomPathProbe() : this(Elevation.ElevationService.IsElevatedWorkerProcess)
     {
@@ -49,6 +50,9 @@ internal sealed class CustomPathProbe : ICustomPathProbe
 
     /// <summary>In worker mode the own data folders never go through <c>AppPaths</c> (see <see cref="CustomOwnDataRoots"/>).</summary>
     internal CustomPathProbe(bool workerMode) => _workerMode = workerMode;
+
+    internal CustomPathProbe(bool workerMode, string roaming, string local, string baseDirectory)
+        : this(workerMode) => _workerRoots = (roaming, local, baseDirectory);
 
     private const uint ListDirectory = 0x00000001;
     private const uint AddSubdirectory = 0x00000004;
@@ -136,6 +140,9 @@ internal sealed class CustomPathProbe : ICustomPathProbe
     {
         if (!_workerMode)
             return new[] { AppPaths.DataDirectory, AppPaths.LocalDirectory };
+
+        if (_workerRoots is { } roots)
+            return CustomOwnDataRoots.Read(roots.Roaming, roots.Local, roots.Base);
 
         return CustomOwnDataRoots.Read(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

@@ -86,7 +86,7 @@ public sealed class CustomWorkerOwnDataTests : IDisposable
     [Fact]
     public void The_worker_probe_never_touches_AppPaths_for_Check_or_its_own_folders()
     {
-        var probe = new CustomPathProbe(workerMode: true);
+        var probe = new CustomPathProbe(workerMode: true, Folder("roaming"), Folder("local"), Folder("app"));
         var source = Folder("source");
         var task = new CustomCleanupTask
         {
@@ -109,8 +109,12 @@ public sealed class CustomWorkerOwnDataTests : IDisposable
     [Fact]
     public void The_worker_probe_still_blocks_the_default_data_folders()
     {
-        var probe = new CustomPathProbe(workerMode: true);
-        var roaming = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "UltimateUpdater", "logs");
+        var roamingRoot = Folder("roaming");
+        var probe = new CustomPathProbe(workerMode: true, roamingRoot, Folder("local"), Folder("app"));
+        var roaming = Path.Combine(roamingRoot, "UltimateUpdater", "logs");
+        Directory.CreateDirectory(roaming);
+
+        Assert.Contains(Path.Combine(roamingRoot, "UltimateUpdater"), probe.GetOwnDataRoots());
 
         var verdict = CustomCleanupPathValidator.Validate(roaming, CustomPathRole.Source,
             CustomTaskFilterKind.All, CustomTaskAction.Delete, probe, runElevated: true);

@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using UltimateUpdater.Services.App;
 using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Services.Uninstall;
@@ -63,8 +64,10 @@ internal static class QuarantineStore
     };
 
     /// <summary>The user's quarantine root: below the local app data folder, which only this account writes.</summary>
-    internal static string UserRoot(string? localAppData = null) => Path.Combine(
-        localAppData ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UltimateUpdater", "Quarantine");
+    internal static string UserRoot(string? localAppData = null) =>
+        localAppData is null && AppPathsTestOverride.DataDirectory is { Length: > 0 } testRoot
+            ? Path.Combine(testRoot, "Quarantine")
+            : Path.Combine(localAppData ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UltimateUpdater", "Quarantine");
 
     /// <summary>The machine quarantine root, resolved through the known-folder API like the driver backups (never
     /// <see cref="AppPaths"/>, never an environment variable).</summary>

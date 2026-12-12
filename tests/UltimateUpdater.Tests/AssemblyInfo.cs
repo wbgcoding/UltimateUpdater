@@ -25,7 +25,7 @@ internal static class TestDataFolder
             if (_path is not null)
                 return;
 
-            _path = Path.Combine(Path.GetTempPath(), "uu-tests-" + Guid.NewGuid().ToString("N"));
+            _path = Path.Combine(Path.GetTempPath(), "uu-tests-" + Environment.ProcessId + "-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(_path);
             AppPathsTestOverride.DataDirectory = _path;
 

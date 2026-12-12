@@ -161,7 +161,9 @@ public static partial class AppPaths
     /// anything knows where the real data folder is. Portable: beside the executable. Installed: the default
     /// roaming folder, kept as the stable address even after the real folder moves out of it.
     /// </summary>
-    private static string PointerFilePath => IsInstalled
+    private static string PointerFilePath => AppPathsTestOverride.DataDirectory is { Length: > 0 } testRoot
+        ? Path.Combine(testRoot, PointerFileName)
+        : IsInstalled
         ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "UltimateUpdater", PointerFileName)
         : Path.Combine(AppContext.BaseDirectory, PointerFileName);
 
