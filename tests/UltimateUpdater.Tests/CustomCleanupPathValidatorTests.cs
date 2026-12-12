@@ -194,15 +194,31 @@ public class CustomCleanupPathValidatorTests
 
     private static readonly string[] KnownUserFolders =
     [
-        @"C:\Users\Person\Documents", @"C:\Users\Person\Pictures", @"C:\Users\Person\Music", @"C:\Users\Person\Videos"
+        @"C:\Users\Person\Documents", @"C:\Users\Person\Pictures", @"C:\Users\Person\Music", @"C:\Users\Person\Videos",
+        @"C:\Users\Person\Downloads"
     ];
 
     [Theory]
     [InlineData(@"C:\")]
     [InlineData(@"C:\Users\Person")]
     [InlineData(@"C:\Users\Person\Documents")]
+    [InlineData(@"C:\Users\Person\Downloads")]
     public void A_program_folder_too_broad_to_protect_is_no_blocked_root(string baseDirectory) =>
         Assert.Null(CleanupSafety.InstallFolderToBlock(baseDirectory, KnownUserFolders));
+
+    /// <summary>The folders the program-folder check is fed hold the user's Downloads next to the protected
+    /// known folders, so an exe run from Downloads is judged too broad in the real call too.</summary>
+    [Fact]
+    public void The_folders_judging_the_program_folder_include_the_downloads_folder()
+    {
+        if (KnownFolderPaths.Downloads() is not { } downloads)
+            return; // the shell reports no Downloads folder on this machine
+
+        var folders = CleanupSafety.ResolveBroadFolders();
+
+        Assert.Contains(folders, f => string.Equals(f, Path.TrimEndingDirectorySeparator(downloads), StringComparison.OrdinalIgnoreCase));
+        Assert.Null(CleanupSafety.InstallFolderToBlock(downloads, folders));
+    }
 
     [Theory]
     [InlineData(@"D:\Tools\UltimateUpdater")]

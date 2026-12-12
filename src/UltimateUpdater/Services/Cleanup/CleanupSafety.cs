@@ -48,6 +48,22 @@ public static partial class CleanupSafety
     ];
 
     /// <summary>
+    /// The user's own folders, below which NOTHING may be emptied, whatever a segment of the path is called: a
+    /// project's own <c>Logs</c> or <c>tmp</c> folder inside Documents looks like a cache to the name rule but
+    /// is the user's work. (The folders in <see cref="ProtectedFolders"/> are only refused as themselves or as a
+    /// parent of one.)
+    /// </summary>
+    private static readonly Environment.SpecialFolder[] UserDataFolders =
+    [
+        Environment.SpecialFolder.MyDocuments,
+        Environment.SpecialFolder.MyPictures,
+        Environment.SpecialFolder.MyMusic,
+        Environment.SpecialFolder.MyVideos,
+        Environment.SpecialFolder.Desktop,
+        Environment.SpecialFolder.DesktopDirectory,
+    ];
+
+    /// <summary>
     /// Directories that belong to a RUNNING program and happen to live inside a temp folder, deleting
     /// them takes the program down with it. Paths are spelled out here rather than read from
     /// <c>AppPaths</c> ON PURPOSE: this type also runs inside the ELEVATED cleanup worker, and merely
@@ -55,7 +71,7 @@ public static partial class CleanupSafety
     /// probe file in locations the unelevated user controls.
     /// </summary>
     private static readonly string[] OwnPaths = BuildOwnPaths(
-        AppContext.BaseDirectory, Environment.ProcessPath, OwnTempRoots(), ResolveProtectedFolders());
+        AppContext.BaseDirectory, Environment.ProcessPath, OwnTempRoots(), ResolveBroadFolders());
 
     /// <summary>Where the extraction root can sit: the process's temp path and the profile's Local\Temp (the
     /// two differ when the TEMP variable points elsewhere), each as spelled and as its long form, since a
@@ -95,21 +111,9 @@ public static partial class CleanupSafety
     private static List<string> ResolveProtectedFolders() =>
         ProtectedFolders.Select(SafeFolderPath).OfType<string>().ToList();
 
-    /// <summary>
-    /// The user's own folders, below which NOTHING may be emptied, whatever a segment of the path is called: a
-    /// project's own <c>Logs</c> or <c>tmp</c> folder inside Documents looks like a cache to the name rule but
-    /// is the user's work. (The folders in <see cref="ProtectedFolders"/> are only refused as themselves or as a
-    /// parent of one.)
-    /// </summary>
-    private static readonly Environment.SpecialFolder[] UserDataFolders =
-    [
-        Environment.SpecialFolder.MyDocuments,
-        Environment.SpecialFolder.MyPictures,
-        Environment.SpecialFolder.MyMusic,
-        Environment.SpecialFolder.MyVideos,
-        Environment.SpecialFolder.Desktop,
-        Environment.SpecialFolder.DesktopDirectory,
-    ];
+    /// <summary>The folders a program folder must not be, or hold, to be protected as a whole: the protected known
+    /// folders plus the user data folders (Downloads, Documents, Desktop and the like).</summary>
+    internal static List<string> ResolveBroadFolders() => [.. ResolveProtectedFolders(), .. ResolveUserDataFolders()];
 
     private static List<string> ResolveUserDataFolders()
     {
@@ -218,7 +222,7 @@ public static partial class CleanupSafety
     /// <c>data</c> folder stay protected either way, through <see cref="IsOwnPath"/>.
     /// </summary>
     internal static string? InstallFolderToBlock() =>
-        InstallFolderToBlock(AppContext.BaseDirectory, ResolveProtectedFolders());
+        InstallFolderToBlock(AppContext.BaseDirectory, ResolveBroadFolders());
 
     internal static string? InstallFolderToBlock(string? baseDirectory, IReadOnlyList<string> protectedPaths) =>
         string.IsNullOrWhiteSpace(baseDirectory) || IsTooBroadToProtect(baseDirectory, protectedPaths) ? null : baseDirectory;
