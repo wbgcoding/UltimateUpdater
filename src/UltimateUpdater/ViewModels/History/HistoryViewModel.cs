@@ -5,6 +5,7 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UltimateUpdater.Models.Settings;
+using UltimateUpdater.Services.App;
 using UltimateUpdater.Services.Uninstall;
 using UltimateUpdater.ViewModels.Main;
 
@@ -639,7 +640,7 @@ public partial class HistoryViewModel : ObservableObject
         }
     }
 
-    /// <summary>Pure and testable on its own: a header line followed by one line per row in the order given; an empty list yields only the header. Cells come from the same formatted properties the table shows, so a copy matches the window in shape and culture.</summary>
+    /// <summary>Pure and testable on its own (a cell is flattened and formula-defused like the update list copy, since an uninstaller entry carries a name any installer wrote): a header line followed by one line per row in the order given; an empty list yields only the header. Cells come from the same formatted properties the table shows, so a copy matches the window in shape and culture.</summary>
     internal static string BuildClipboardText(IEnumerable<HistoryRowViewModel> rows)
     {
         var loc = LocalizationService.Instance;
@@ -651,8 +652,12 @@ public partial class HistoryViewModel : ObservableObject
         };
 
         lines.AddRange(rows.Select(row => string.Join('\t',
-            row.Name, row.FromVersionText, row.ToVersionText, row.SourceDisplay, row.When, row.Result)));
+            ClipboardCell(row.Name), ClipboardCell(row.FromVersionText), ClipboardCell(row.ToVersionText),
+            ClipboardCell(row.SourceDisplay), ClipboardCell(row.When), ClipboardCell(row.Result))));
 
         return string.Join("\r\n", lines);
     }
+
+    /// <summary>One clipboard cell: flattened and formula-defused like the update list copy; the table's own lone hyphen placeholder stays as it is (a lone hyphen is no formula).</summary>
+    private static string ClipboardCell(string? value) => value == "-" ? value : UpdateListExport.Plain(value);
 }

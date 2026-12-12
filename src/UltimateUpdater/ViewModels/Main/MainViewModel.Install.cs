@@ -472,6 +472,9 @@ public partial class MainViewModel
             return;
         }
 
+        // The loop outlives the call that started it and serves manual rows too: it must not inherit the mark of the automatic run that happened to start it. Only the turns of automatic rows enter it below.
+        using var unmarked = BackgroundScope.Suppress();
+
         _ownerEnded = false;
         _installActivityRunning = true;
         _installCts?.Dispose();
@@ -498,11 +501,9 @@ public partial class MainViewModel
 
                 if (snapshot.Count > 0)
                 {
-                    // One call per turn: InstallQueue.RunAsync splits by elevation itself, starts both halves together and runs its automatic retry once after both. Admin rows of one turn go out in one elevated batch.
-                    var adminBatch = snapshot.Where(r => InstallQueue.NeedsElevation(r.SourceId));
-                    var userScope = snapshot.Where(r => !InstallQueue.NeedsElevation(r.SourceId));
-                    var items = userScope.Select(r => r.Item).Concat(adminBatch.Select(r => r.Item)).ToList();
-                    running.Add(_installQueue.RunAsync(items, _installCts.Token, runId: InstallRunId()));
+                    // One call per group of a turn (the rows of an automatic run, the rows the user queued): only the first is marked background work.
+                    foreach (var group in snapshot.GroupBy(r => _automaticRunRows.Contains(r)).OrderBy(g => g.Key))
+                        running.Add(StartInstallTurn(group.ToList(), automatic: group.Key, _installCts.Token));
                 }
 
                 if (running.Count == 0)
@@ -576,6 +577,20 @@ public partial class MainViewModel
             if (stopped && released)
                 HandOffPendingInstalls();
         }
+    }
+
+    /// <summary>
+    /// InstallQueue.RunAsync splits by elevation itself, starts both halves together and runs its automatic retry once after both. Admin rows of one turn go out in one elevated batch.
+    /// The run captures the mark when it is called, so it holds for everything the run starts later.
+    /// </summary>
+    private Task StartInstallTurn(IReadOnlyList<UpdateRowViewModel> rows, bool automatic, CancellationToken cancellationToken)
+    {
+        var adminBatch = rows.Where(r => InstallQueue.NeedsElevation(r.SourceId));
+        var userScope = rows.Where(r => !InstallQueue.NeedsElevation(r.SourceId));
+        var items = userScope.Select(r => r.Item).Concat(adminBatch.Select(r => r.Item)).ToList();
+
+        using var background = automatic ? BackgroundScope.Enter() : null;
+        return _installQueue.RunAsync(items, cancellationToken, runId: InstallRunId());
     }
 
     /// <summary>Stops the batch. Rows still waiting are settled here as cancelled: the loop only sees the token at its next turn, and rows queued while the batch unwinds (an installer being killed, the elevated worker shutting down) belong to a new batch.</summary>

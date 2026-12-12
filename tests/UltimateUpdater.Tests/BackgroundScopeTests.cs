@@ -44,6 +44,21 @@ public class BackgroundScopeTests
     }
 
     [Fact]
+    public async Task Suppress_ends_the_mark_for_the_work_started_inside_it_and_restores_it_after()
+    {
+        using (BackgroundScope.Enter())
+        {
+            using (BackgroundScope.Suppress())
+            {
+                Assert.False(BackgroundScope.IsActive);
+                Assert.False(await Task.Run(() => BackgroundScope.IsActive));
+            }
+
+            Assert.True(BackgroundScope.IsActive);
+        }
+    }
+
+    [Fact]
     public async Task A_scope_entered_inside_an_async_method_does_not_leak_to_its_caller()
     {
         await EnterAndAwaitAsync();
