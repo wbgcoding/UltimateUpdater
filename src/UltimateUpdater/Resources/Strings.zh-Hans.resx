@@ -75,7 +75,7 @@
     <value>检查更新</value>
   </data>
   <data name="ScanningButton" xml:space="preserve">
-    <value>正在扫描…</value>
+    <value>正在检查…</value>
   </data>
   <data name="ColumnName" xml:space="preserve">
     <value>名称</value>
@@ -288,10 +288,10 @@
     <value>设置</value>
   </data>
   <data name="SettingsScanGroup" xml:space="preserve">
-    <value>扫描</value>
+    <value>更新检查</value>
   </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
-    <value>启动时扫描</value>
+    <value>启动时检查</value>
   </data>
   <data name="SettingsInstallGroup" xml:space="preserve">
     <value>安装</value>
@@ -430,7 +430,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>安装旧版本？</value>
   </data>
   <data name="DowngradeConfirmBody" xml:space="preserve">
-    <value>{0} 将从 {1} 回退到 {2}。下次扫描时会再次提供更新版本。</value>
+    <value>{0} 将从 {1} 回退到 {2}。下次检查时会再次提供更新版本。</value>
   </data>
   <data name="DowngradeBlockedByActivity" xml:space="preserve">
     <value>现在无法回退：有安装正在进行。请等其完成后再试。</value>
@@ -442,7 +442,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>此应用尚无还原点</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>每次应用启动时扫描一次。</value>
+    <value>每次应用启动时检查一次。</value>
   </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>自动勾选与安全相关的更新。</value>
@@ -559,7 +559,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>来源</value>
   </data>
   <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>已关闭的来源不会被扫描。</value>
+    <value>已关闭的来源不会被检查。</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>所有来源</value>
@@ -661,7 +661,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>正在检查每个已配置的来源。</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>未找到更新。请运行扫描再次检查。</value>
+    <value>未找到更新。请再次检查更新。</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>请自行打开：此应用无法为您运行此更新</value>
@@ -1881,7 +1881,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>Windows 取消了此更新的安装。</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>这通常发生在 Windows 更新同时自行安装或电脑正在关机时。请稍后重试；如果 Windows 已安装此更新，该行会在下次扫描时消失。</value>
+    <value>这通常发生在 Windows 更新同时自行安装或电脑正在关机时。请稍后重试；如果 Windows 已安装此更新，该行会在下次检查时消失。</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Windows 更新自身的服务未按此应用预期的方式响应。</value>
@@ -1905,7 +1905,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>该行在安装开始前丢失了要安装的版本信息。</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>请重新扫描后再试；版本列表会在每次扫描时刷新。</value>
+    <value>请重新检查后再试；版本列表会在每次检查时刷新。</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>pip 自身的安装已损坏；此应用已自动修复。</value>
@@ -1947,7 +1947,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>此应用停止等待时，NVIDIA 安装程序仍在运行。</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>安装程序仍在后台运行，不会显示窗口。请几分钟后重新扫描；下一次扫描会显示驱动程序是否已更新。</value>
+    <value>安装程序仍在后台运行，不会显示窗口。请几分钟后重新检查；下一次检查会显示驱动程序是否已更新。</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>该工具未能在此应用允许的时间内完成。</value>
@@ -2001,7 +2001,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>打开清理</value>
   </data>
   <data name="SettingsMeteredTitle" xml:space="preserve">
-    <value>在按流量计费的连接上不自动扫描</value>
+    <value>在按流量计费的连接上不自动检查</value>
   </data>
   <data name="InstallMeteredWarn" xml:space="preserve">
     <value>按流量计费的网络：将下载约 {0}。</value>
@@ -2190,7 +2190,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>驱动器 {0}</value>
   </data>
   <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>自动扫描</value>
+    <value>自动检查</value>
   </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>已回退</value>
@@ -2556,7 +2556,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>自动检查新版本</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>启动时和每次定期扫描时向 GitHub 查询。</value>
+    <value>启动时和每次定期检查时向 GitHub 查询。</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>无法自动卸载此程序。请在 Windows 设置的“应用”中卸载。</value>
@@ -2988,7 +2988,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>Windows 更新丢失了对此更新的跟踪。</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
-    <value>请重新搜索，然后再安装。</value>
+    <value>请重新检查，然后再安装。</value>
   </data>
   <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
     <value>这里只有游戏，而它们已被隐藏。</value>
@@ -3549,7 +3549,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>始终勾选</value>
   </data>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
-    <value>每次搜索后都勾选此软件包。只有点击“更新所选”后才会安装。</value>
+    <value>每次检查后都勾选此软件包。只有点击“更新所选”后才会安装。</value>
   </data>
   <data name="WhatRunsTitle" xml:space="preserve">
     <value>执行内容</value>
@@ -3891,7 +3891,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>开启此来源</value>
   </data>
   <data name="PillDisableTooltip" xml:space="preserve">
-    <value>此来源在以后的搜索中保持关闭，直到你再次开启。</value>
+    <value>此来源在以后的检查中保持关闭，直到你再次开启。</value>
   </data>
   <data name="PillCopyError" xml:space="preserve">
     <value>复制原因</value>
@@ -4641,7 +4641,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>使用电池时，计划运行会等待接通电源。</value>
   </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
-    <value>使用电池时，计划的搜索、更新和清理会等到接通电源后再进行。</value>
+    <value>使用电池时，计划的检查、更新和清理会等到接通电源后再进行。</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>游戏和演示期间等待</value>
@@ -4659,7 +4659,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>先让 Windows 稳定下来。</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
-    <value>登录时的搜索和运行会延后这么久开始，让 Windows 先稳定下来。</value>
+    <value>登录时的检查和运行会延后这么久开始，让 Windows 先稳定下来。</value>
   </data>
   <data name="AutomationDelayNone" xml:space="preserve">
     <value>不等待</value>
@@ -4668,7 +4668,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>{0} 分钟</value>
   </data>
   <data name="AutomationScanTitle" xml:space="preserve">
-    <value>搜索更新</value>
+    <value>检查更新</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
     <value>检查所有来源，不安装任何内容。</value>
@@ -4692,7 +4692,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>安装符合筛选条件的更新。</value>
   </data>
   <data name="AutoUpdateTip" xml:space="preserve">
-    <value>按此计划搜索，并安装符合下方筛选条件的更新。已忽略和已推迟的更新会被跳过。</value>
+    <value>按此计划检查，并安装符合下方筛选条件的更新。已忽略和已推迟的更新会被跳过。</value>
   </data>
   <data name="AutoUpdateWhichTitle" xml:space="preserve">
     <value>哪些更新</value>
@@ -4800,7 +4800,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>在后台继续检查吗？</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
-    <value>关闭后，Ultimate Updater 仍可继续执行计划的搜索，让你及时了解新更新。</value>
+    <value>关闭后，Ultimate Updater 仍可继续执行计划的检查，让你及时了解新更新。</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
     <value>在后台检查</value>
@@ -5229,7 +5229,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>已完成:{0} 项已更新,{1} 项失败</value>
   </data>
   <data name="AnnounceScanFinished" xml:space="preserve">
-    <value>搜索完成:{0} 个更新</value>
+    <value>检查完成:{0} 个更新</value>
   </data>
   <data name="AnnounceUninstallFinished" xml:space="preserve">
     <value>卸载完成:已移除 {0} 项,{1} 项失败</value>

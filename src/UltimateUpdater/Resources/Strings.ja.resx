@@ -75,7 +75,7 @@
     <value>更新を確認</value>
   </data>
   <data name="ScanningButton" xml:space="preserve">
-    <value>スキャン中…</value>
+    <value>確認中…</value>
   </data>
   <data name="ColumnName" xml:space="preserve">
     <value>名前</value>
@@ -288,10 +288,10 @@
     <value>設定</value>
   </data>
   <data name="SettingsScanGroup" xml:space="preserve">
-    <value>スキャン</value>
+    <value>更新の確認</value>
   </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
-    <value>起動時にスキャン</value>
+    <value>起動時に確認</value>
   </data>
   <data name="SettingsInstallGroup" xml:space="preserve">
     <value>インストール</value>
@@ -430,7 +430,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>古いバージョンをインストールしますか？</value>
   </data>
   <data name="DowngradeConfirmBody" xml:space="preserve">
-    <value>{0} は {1} から {2} に戻されます。新しいバージョンは次回のスキャン時に再度提供されます。</value>
+    <value>{0} は {1} から {2} に戻されます。新しいバージョンは次回の確認時に再度提供されます。</value>
   </data>
   <data name="DowngradeBlockedByActivity" xml:space="preserve">
     <value>現在ロールバックできません：インストールが進行中です。完了後にもう一度お試しください。</value>
@@ -442,7 +442,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>このアプリによる復元ポイントはまだありません</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>アプリ起動のたびに 1 回スキャンします。</value>
+    <value>アプリ起動のたびに 1 回確認します。</value>
   </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>セキュリティに関連する更新を自動的にチェックします。</value>
@@ -559,7 +559,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>ソース</value>
   </data>
   <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>オフにしたソースはスキャンされません。</value>
+    <value>オフにしたソースは確認されません。</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>すべてのソース</value>
@@ -661,7 +661,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>設定済みの各ソースに問い合わせています。</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>更新は見つかりませんでした。もう一度確認するにはスキャンを実行してください。</value>
+    <value>更新は見つかりませんでした。もう一度確認するには更新を確認してください。</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>手動で開く項目：このアプリで実行できない更新</value>
@@ -1881,7 +1881,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>Windows がこの更新プログラムのインストールを取り消しました。</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>Windows Update が同時に独自にインストールしているときや、PC がシャットダウン中のときによく起こります。後でもう一度試してください。Windows がすでに更新プログラムをインストールしていれば、次回の検索でこの行は消えます。</value>
+    <value>Windows Update が同時に独自にインストールしているときや、PC がシャットダウン中のときによく起こります。後でもう一度試してください。Windows がすでに更新プログラムをインストールしていれば、次回の確認でこの行は消えます。</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Windows Update 自体のサービスがこのアプリの想定どおりに応答しませんでした。</value>
@@ -1905,7 +1905,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>この行は、インストールを開始する前にインストールするバージョンの情報を見失いました。</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>再スキャンしてから再試行してください。バージョン一覧はスキャンのたびに更新されます。</value>
+    <value>もう一度確認してから再試行してください。バージョン一覧は確認のたびに更新されます。</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>pip 自体のインストールが壊れていましたが、このアプリが自動的に修復しました。</value>
@@ -1947,7 +1947,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>このアプリが待機を終了した時点で、NVIDIA インストーラーはまだ実行中でした。</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>インストーラーはウィンドウを表示せずバックグラウンドで実行を続けています。数分後にもう一度スキャンすると、ドライバーが更新されたかどうかが分かります。</value>
+    <value>インストーラーはウィンドウを表示せずバックグラウンドで実行を続けています。数分後にもう一度確認すると、ドライバーが更新されたかどうかが分かります。</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>このツールはこのアプリが許容する時間内に完了しませんでした。</value>
@@ -2001,7 +2001,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>クリーンアップを開く</value>
   </data>
   <data name="SettingsMeteredTitle" xml:space="preserve">
-    <value>従量制課金接続では自動スキャンしない</value>
+    <value>従量制課金接続では自動で確認しない</value>
   </data>
   <data name="InstallMeteredWarn" xml:space="preserve">
     <value>従量制接続：約 {0} がダウンロードされます。</value>
@@ -2190,7 +2190,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>ドライブ {0}</value>
   </data>
   <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>自動スキャン</value>
+    <value>自動確認</value>
   </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>ロールバック済み</value>
@@ -2556,7 +2556,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>新しいバージョンを自動で確認する</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>起動時と定期スキャンのたびに GitHub に問い合わせます。</value>
+    <value>起動時と定期確認のたびに GitHub に問い合わせます。</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>このプログラムは自動で削除できません。Windows の設定の「アプリ」から削除してください。</value>
@@ -2988,7 +2988,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>Windows Update がこの更新プログラムを見失いました。</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
-    <value>もう一度検索してから、インストールしてください。</value>
+    <value>もう一度確認してから、インストールしてください。</value>
   </data>
   <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
     <value>ここにはゲームしかなく、非表示になっています。</value>
@@ -3549,7 +3549,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>常にチェック</value>
   </data>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
-    <value>検索のたびにこのパッケージにチェックを入れます。インストールされるのは、「選択項目を更新」を押したときだけです。</value>
+    <value>確認のたびにこのパッケージにチェックを入れます。インストールされるのは、「選択項目を更新」を押したときだけです。</value>
   </data>
   <data name="WhatRunsTitle" xml:space="preserve">
     <value>実行内容</value>
@@ -3891,7 +3891,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>このソースをオンにする</value>
   </data>
   <data name="PillDisableTooltip" xml:space="preserve">
-    <value>再びオンにするまで、今後の検索でもこのソースはオフのままです。</value>
+    <value>再びオンにするまで、今後の確認でもこのソースはオフのままです。</value>
   </data>
   <data name="PillCopyError" xml:space="preserve">
     <value>原因をコピー</value>
@@ -4641,7 +4641,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>バッテリー駆動中は充電器の接続を待ちます。</value>
   </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
-    <value>バッテリー駆動中は、予定された検索、更新、クリーンアップは充電器が接続されるまで待ちます。</value>
+    <value>バッテリー駆動中は、予定された確認、更新、クリーンアップは充電器が接続されるまで待ちます。</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>ゲームやプレゼン中は待つ</value>
@@ -4659,7 +4659,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>先に Windows が落ち着くのを待ちます。</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
-    <value>サインイン時の検索と実行はこの時間だけ遅れて始まり、先に Windows が落ち着きます。</value>
+    <value>サインイン時の確認と実行はこの時間だけ遅れて始まり、先に Windows が落ち着きます。</value>
   </data>
   <data name="AutomationDelayNone" xml:space="preserve">
     <value>待たない</value>
@@ -4668,7 +4668,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>{0} 分</value>
   </data>
   <data name="AutomationScanTitle" xml:space="preserve">
-    <value>更新プログラムを検索</value>
+    <value>更新を確認</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
     <value>すべてのソースを確認します。何もインストールしません。</value>
@@ -4692,7 +4692,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>フィルターに合う更新プログラムをインストールします。</value>
   </data>
   <data name="AutoUpdateTip" xml:space="preserve">
-    <value>このスケジュールで検索し、下のフィルターに合う更新プログラムをインストールします。無視した更新と延期した更新は対象外です。</value>
+    <value>このスケジュールで確認し、下のフィルターに合う更新プログラムをインストールします。無視した更新と延期した更新は対象外です。</value>
   </data>
   <data name="AutoUpdateWhichTitle" xml:space="preserve">
     <value>対象の更新</value>
@@ -4800,7 +4800,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>バックグラウンドで確認を続けますか？</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
-    <value>閉じた後も Ultimate Updater が予定された検索を続けるので、新しい更新を見逃しません。</value>
+    <value>閉じた後も Ultimate Updater が予定された確認を続けるので、新しい更新を見逃しません。</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
     <value>バックグラウンドで確認</value>
@@ -5229,7 +5229,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>完了: {0} 件更新、{1} 件失敗</value>
   </data>
   <data name="AnnounceScanFinished" xml:space="preserve">
-    <value>検索が完了しました: {0} 件の更新</value>
+    <value>確認が完了しました: {0} 件の更新</value>
   </data>
   <data name="AnnounceUninstallFinished" xml:space="preserve">
     <value>アンインストールが完了しました: {0} 件削除、{1} 件失敗</value>

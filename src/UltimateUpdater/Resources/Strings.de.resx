@@ -454,7 +454,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Mehr auf einmal geht schneller. Manche Installationsprogramme laufen nicht neben einem anderen, die werden danach einzeln wiederholt.</value>
   </data>
   <data name="SettingsParallelScans" xml:space="preserve">
-    <value>Gleichzeitig geprüfte Quellen</value>
+    <value>Gleichzeitig durchsuchte Quellen</value>
   </data>
   <data name="SettingsParallelAuto" xml:space="preserve">
     <value>Für diesen Rechner automatisch gesetzt</value>
@@ -544,7 +544,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Nach einer neuen Version von Ultimate Updater suchen</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
-    <value>Jetzt prüfen</value>
+    <value>Jetzt suchen</value>
   </data>
   <data name="SettingsUpToDate" xml:space="preserve">
     <value>Du nutzt die neueste Version.</value>
@@ -661,7 +661,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Alle eingerichteten Quellen werden gefragt.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>Keine Updates gefunden. Suche starten, um erneut zu prüfen.</value>
+    <value>Keine Updates gefunden. Neue Suche starten.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>Selbst öffnen: hierfür kann diese App kein Update ausführen</value>
@@ -700,13 +700,13 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Fehlgeschlagen</value>
   </data>
   <data name="SubheadlineScanningProgress" xml:space="preserve">
-    <value>{0} von {1} Quellen geprüft</value>
+    <value>{0} von {1} Quellen durchsucht</value>
   </data>
   <data name="SubheadlineScanningProgressOne" xml:space="preserve">
-    <value>{0} von {1} Quelle geprüft</value>
+    <value>{0} von {1} Quelle durchsucht</value>
   </data>
   <data name="SubheadlineScanningSources" xml:space="preserve">
-    <value>Wird geprüft: {0}</value>
+    <value>Wird durchsucht: {0}</value>
   </data>
   <data name="SourceDescWinget" xml:space="preserve">
     <value>Microsofts offizieller Windows-Paketmanager. Listet und aktualisiert lautlos die darüber installierten Apps.</value>
@@ -800,10 +800,10 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>{0} kritisch</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
-    <value>Diese Quelle konnte nicht geprüft werden. Die Details zeigen den Grund.</value>
+    <value>Diese Quelle konnte nicht durchsucht werden. Die Details zeigen den Grund.</value>
   </data>
   <data name="ScanSourceStillBusy" xml:space="preserve">
-    <value>Noch mit der vorherigen Prüfung beschäftigt.</value>
+    <value>Noch mit der vorherigen Suche beschäftigt.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>Wartet…</value>
@@ -818,7 +818,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Abgebrochen</value>
   </data>
   <data name="CancelSourceScanTooltip" xml:space="preserve">
-    <value>Prüfung dieser Quelle abbrechen</value>
+    <value>Suche in dieser Quelle abbrechen</value>
   </data>
   <data name="EmptyStateFiltered" xml:space="preserve">
     <value>Nichts passt zur aktuellen Suche oder Filterung.</value>
@@ -1881,7 +1881,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Windows hat die Installation dieses Updates abgebrochen.</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>Das passiert meist, wenn Windows Update gleichzeitig selbst installiert oder der PC herunterfährt. Später erneut versuchen; hat Windows das Update schon installiert, verschwindet die Zeile beim nächsten Suchlauf.</value>
+    <value>Das passiert meist, wenn Windows Update gleichzeitig selbst installiert oder der PC herunterfährt. Später erneut versuchen; hat Windows das Update schon installiert, verschwindet die Zeile bei der nächsten Suche.</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Der Windows-Update-Dienst hat nicht so reagiert, wie diese App es erwartet hat.</value>
@@ -1947,7 +1947,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Das NVIDIA-Installationsprogramm lief noch, als diese App aufgehört hat, darauf zu warten.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Das Installationsprogramm läuft im Hintergrund weiter und zeigt kein Fenster. Suche in einigen Minuten erneut; der nächste Suchlauf zeigt, ob der Treiber aktualisiert wurde.</value>
+    <value>Das Installationsprogramm läuft im Hintergrund weiter und zeigt kein Fenster. Suche in einigen Minuten erneut; der nächste Suche zeigt, ob der Treiber aktualisiert wurde.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Das Tool ist innerhalb der von dieser App vorgesehenen Zeit nicht fertig geworden.</value>
@@ -2058,7 +2058,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Hersteller</value>
   </data>
   <data name="ScanCachedAge" xml:space="preserve">
-    <value>Ergebnis von {0}, wird neu geprüft</value>
+    <value>Ergebnis von {0}, wird neu gesucht</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Seit {0} Sekunden keine Antwort</value>
@@ -2067,7 +2067,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Windows ist mit Wartungsarbeiten beschäftigt, später erneut versuchen</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
-    <value>Keine Internetverbindung. Es wurden nur lokale Quellen geprüft.</value>
+    <value>Keine Internetverbindung. Es wurden nur lokale Quellen durchsucht.</value>
   </data>
   <data name="ScanNoConnectionBanner" xml:space="preserve">
     <value>Keine Verbindung ins Netz: alle Online-Quellen sind gescheitert. Firewall oder Netzwerk prüfen.</value>
@@ -2253,7 +2253,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Es erscheint bei der nächsten Suche wieder in der Liste.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
-    <value>Keine Quelle konnte geprüft werden</value>
+    <value>Keine Quelle konnte durchsucht werden</value>
   </data>
   <data name="InstallErrorAndroidLockedWhat" xml:space="preserve">
     <value>Dateien dieses Pakets sind in Benutzung, meist durch einen laufenden Emulator oder Android Studio.</value>
@@ -2556,7 +2556,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Automatisch nach neuen Versionen suchen</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Fragt GitHub beim Start und bei jedem Intervall-Scan.</value>
+    <value>Fragt GitHub beim Start und bei jeder Suche im Intervall.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Dieses Programm lässt sich nicht automatisch entfernen. Entferne es in den Windows-Einstellungen unter Apps.</value>
@@ -2964,7 +2964,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Installierte Windows-Updates lassen sich danach nicht mehr deinstallieren.</value>
   </data>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
-    <value>Wie viele Quellen gleichzeitig geprüft werden. Mehr geht schneller, braucht aber mehr Prozessor und Netzwerk.</value>
+    <value>Wie viele Quellen gleichzeitig durchsucht werden. Mehr geht schneller, braucht aber mehr Prozessor und Netzwerk.</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Für diesen Eintrag gibt es keinen automatischen Weg zum Entfernen</value>
@@ -3777,7 +3777,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Alles aktuell</value>
   </data>
   <data name="TrayCountNotChecked" xml:space="preserve">
-    <value>Noch nicht geprüft</value>
+    <value>Noch nicht gesucht</value>
   </data>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>Installiere {0} von {1}</value>
@@ -3909,16 +3909,16 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Quelle: {0}</value>
   </data>
   <data name="LastCheckedToday" xml:space="preserve">
-    <value>Geprüft heute um {0}</value>
+    <value>Zuletzt gesucht: heute um {0}</value>
   </data>
   <data name="LastCheckedYesterday" xml:space="preserve">
-    <value>Geprüft gestern um {0}</value>
+    <value>Zuletzt gesucht: gestern um {0}</value>
   </data>
   <data name="LastCheckedDate" xml:space="preserve">
-    <value>Geprüft am {0}</value>
+    <value>Zuletzt gesucht: am {0}</value>
   </data>
   <data name="PillCheckedAt" xml:space="preserve">
-    <value>Geprüft um {0}</value>
+    <value>Gesucht um {0}</value>
   </data>
   <data name="PillDuration" xml:space="preserve">
     <value>Dauerte {0}</value>
@@ -3930,13 +3930,13 @@ Mit Admin-Rechten fortfahren?</value>
     <value>{0} min {1} s</value>
   </data>
   <data name="PillRescan" xml:space="preserve">
-    <value>Erneut prüfen</value>
+    <value>Erneut suchen</value>
   </data>
   <data name="PillsSummary" xml:space="preserve">
-    <value>{0} Quellen geprüft</value>
+    <value>{0} Quellen durchsucht</value>
   </data>
   <data name="PillsSummaryProblems" xml:space="preserve">
-    <value>{0} Quellen geprüft, {1} mit Problem</value>
+    <value>{0} Quellen durchsucht, {1} mit Problem</value>
   </data>
   <data name="PillsExpandTooltip" xml:space="preserve">
     <value>Alle Quellen zeigen</value>
@@ -4671,10 +4671,10 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Nach Updates suchen</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
-    <value>Prüft alle Quellen, installiert nichts.</value>
+    <value>Durchsucht alle Quellen, installiert nichts.</value>
   </data>
   <data name="AutomationScanTip" xml:space="preserve">
-    <value>Prüft alle Quellen und meldet, was neu ist. Installiert nichts.</value>
+    <value>Durchsucht alle Quellen und meldet, was neu ist. Installiert nichts.</value>
   </data>
   <data name="AutomationScanNotRunningHint" xml:space="preserve">
     <value>Die App läuft nicht im Hintergrund, deshalb passiert das nur, solange sie offen ist.</value>
@@ -4797,13 +4797,13 @@ Mit Admin-Rechten fortfahren?</value>
     <value>{0}-mal wieder ausgeschaltet</value>
   </data>
   <data name="BackgroundAskTitle" xml:space="preserve">
-    <value>Im Hintergrund weiter prüfen?</value>
+    <value>Im Hintergrund weiter suchen?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
     <value>Ultimate Updater kann geplante Suchen auch nach dem Schließen ausführen, damit du weiter von neuen Updates erfährst.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
-    <value>Im Hintergrund prüfen</value>
+    <value>Im Hintergrund suchen</value>
   </data>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Nur bei offener App</value>

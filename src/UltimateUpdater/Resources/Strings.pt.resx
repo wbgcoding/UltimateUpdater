@@ -661,7 +661,7 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
     <value>Consultando todas as fontes configuradas.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>Nenhuma atualização encontrada. Execute uma verificação para consultar novamente.</value>
+    <value>Nenhuma atualização encontrada. Verifique as atualizações novamente.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>Abra estes manualmente: este aplicativo não pode atualizá-los</value>
@@ -1905,7 +1905,7 @@ Continuar com direitos de administrador?</value>
     <value>A linha deixou de saber qual versão instalar antes de a instalação poder começar.</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>Volte a analisar e tente novamente; a lista de versões é atualizada em cada análise.</value>
+    <value>Verifique novamente e tente de novo; a lista de versões é atualizada em cada verificação.</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>A instalação do próprio pip estava danificada; este aplicativo a reparou automaticamente.</value>
@@ -1947,7 +1947,7 @@ Continuar com direitos de administrador?</value>
     <value>O instalador NVIDIA ainda estava em execução quando este aplicativo deixou de esperar por ele.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>O instalador continua em execução em segundo plano e não mostra nenhuma janela. Faça uma nova busca em alguns minutos; ela mostrará se o driver foi atualizado.</value>
+    <value>O instalador continua em execução em segundo plano e não mostra nenhuma janela. Verifique novamente em alguns minutos; a próxima verificação mostrará se o driver foi atualizado.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>A ferramenta não terminou dentro do tempo que este aplicativo permite.</value>
@@ -2238,7 +2238,7 @@ Continuar com direitos de administrador?</value>
     <value>Ainda não verificado</value>
   </data>
   <data name="EmptyStateNotChecked" xml:space="preserve">
-    <value>Procure atualizações para ver o que há de novo.</value>
+    <value>Verifique atualizações para ver o que há de novo.</value>
   </data>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>Mostrar novamente todas as {0} atualizações ignoradas?</value>
@@ -2553,7 +2553,7 @@ Continuar com direitos de administrador?</value>
     <value>Mostrar itens para abrir manualmente</value>
   </data>
   <data name="SettingsAutoUpdateCheck" xml:space="preserve">
-    <value>Procurar novas versões automaticamente</value>
+    <value>Verificar novas versões automaticamente</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
     <value>Consulta o GitHub ao iniciar e em cada verificação periódica.</value>
@@ -2988,7 +2988,7 @@ Continuar com direitos de administrador?</value>
     <value>O Windows Update perdeu o rastro desta atualização.</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
-    <value>Pesquise novamente e depois instale.</value>
+    <value>Verifique novamente e depois instale.</value>
   </data>
   <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
     <value>Aqui só há jogos, e eles estão ocultos.</value>
@@ -3405,7 +3405,7 @@ Continuar com direitos de administrador?</value>
     <value>Entendido</value>
   </data>
   <data name="SelfUpdateOfferText" xml:space="preserve">
-    <value>Procurar novas versões deste aplicativo de vez em quando?</value>
+    <value>Verificar novas versões deste aplicativo de vez em quando?</value>
   </data>
   <data name="SelfUpdateOfferYes" xml:space="preserve">
     <value>Sim</value>
@@ -3549,7 +3549,7 @@ Continuar com direitos de administrador?</value>
     <value>Marcar sempre</value>
   </data>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
-    <value>Marca este pacote após cada pesquisa. Ele só é instalado quando você clica em Atualizar selecionados.</value>
+    <value>Marca este pacote após cada verificação. Ele só é instalado quando você clica em Atualizar selecionados.</value>
   </data>
   <data name="WhatRunsTitle" xml:space="preserve">
     <value>Executa</value>
@@ -3891,7 +3891,7 @@ Continuar com direitos de administrador?</value>
     <value>Ativar esta fonte</value>
   </data>
   <data name="PillDisableTooltip" xml:space="preserve">
-    <value>A fonte continua desativada nas próximas pesquisas até você ativá-la novamente.</value>
+    <value>A fonte continua desativada nas próximas verificações até você ativá-la novamente.</value>
   </data>
   <data name="PillCopyError" xml:space="preserve">
     <value>Copiar o motivo</value>
@@ -4641,7 +4641,7 @@ Continuar com direitos de administrador?</value>
     <value>Com bateria, as execuções esperam pelo carregador.</value>
   </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
-    <value>Com bateria, as pesquisas, atualizações e limpezas agendadas esperam até o carregador ser ligado.</value>
+    <value>Com bateria, as verificações, atualizações e limpezas agendadas esperam até o carregador ser ligado.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Esperar durante jogos e apresentações</value>
@@ -4659,7 +4659,7 @@ Continuar com direitos de administrador?</value>
     <value>Dá tempo ao Windows para estabilizar.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
-    <value>As pesquisas e execuções ao iniciar sessão começam este tempo mais tarde, para o Windows estabilizar primeiro.</value>
+    <value>As verificações e execuções ao iniciar sessão começam este tempo mais tarde, para o Windows estabilizar primeiro.</value>
   </data>
   <data name="AutomationDelayNone" xml:space="preserve">
     <value>Não esperar</value>
@@ -4668,7 +4668,7 @@ Continuar com direitos de administrador?</value>
     <value>{0} minutos</value>
   </data>
   <data name="AutomationScanTitle" xml:space="preserve">
-    <value>Procurar atualizações</value>
+    <value>Verificar atualizações</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
     <value>Verifica todas as fontes. Não instala nada.</value>
@@ -4692,7 +4692,7 @@ Continuar com direitos de administrador?</value>
     <value>Instala as atualizações que correspondem aos filtros.</value>
   </data>
   <data name="AutoUpdateTip" xml:space="preserve">
-    <value>Pesquisa segundo este agendamento e instala as atualizações que correspondem aos filtros abaixo. As ignoradas e adiadas ficam de fora.</value>
+    <value>Verifica segundo este agendamento e instala as atualizações que correspondem aos filtros abaixo. As ignoradas e adiadas ficam de fora.</value>
   </data>
   <data name="AutoUpdateWhichTitle" xml:space="preserve">
     <value>Que atualizações</value>
@@ -4800,7 +4800,7 @@ Continuar com direitos de administrador?</value>
     <value>Continuar a verificar em segundo plano?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
-    <value>O Ultimate Updater pode continuar a executar as pesquisas agendadas depois de o fechar, para que continue a saber das novas atualizações.</value>
+    <value>O Ultimate Updater pode continuar a executar as verificações agendadas depois de o fechar, para que continue a saber das novas atualizações.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
     <value>Verificar em segundo plano</value>
@@ -5229,7 +5229,7 @@ Continuar com direitos de administrador?</value>
     <value>Concluído: {0} atualizados, {1} com falha</value>
   </data>
   <data name="AnnounceScanFinished" xml:space="preserve">
-    <value>Pesquisa concluída: {0} atualizações</value>
+    <value>Verificação concluída: {0} atualizações</value>
   </data>
   <data name="AnnounceUninstallFinished" xml:space="preserve">
     <value>Desinstalação concluída: {0} removidos, {1} com falha</value>

@@ -454,7 +454,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Plus d'installations à la fois, c'est plus rapide. Certains programmes d'installation refusent de s'exécuter à côté d'un autre ; ils sont relancés automatiquement.</value>
   </data>
   <data name="SettingsParallelScans" xml:space="preserve">
-    <value>Sources vérifiées simultanément</value>
+    <value>Sources en recherche simultanée</value>
   </data>
   <data name="SettingsParallelAuto" xml:space="preserve">
     <value>Défini automatiquement pour cet ordinateur</value>
@@ -559,7 +559,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Sources</value>
   </data>
   <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Les sources désactivées ne sont pas vérifiées.</value>
+    <value>La recherche ignore les sources désactivées.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Toutes les sources</value>
@@ -661,7 +661,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Interrogation de chaque source configurée.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>Aucune mise à jour trouvée. Lancez une recherche pour revérifier.</value>
+    <value>Aucune mise à jour trouvée. Relancez une recherche.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>À ouvrir manuellement : cette application ne peut pas exécuter ces mises à jour pour vous</value>
@@ -700,13 +700,13 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Échec</value>
   </data>
   <data name="SubheadlineScanningProgress" xml:space="preserve">
-    <value>{0} sources vérifiées sur {1}</value>
+    <value>Recherche faite dans {0} sources sur {1}</value>
   </data>
   <data name="SubheadlineScanningProgressOne" xml:space="preserve">
-    <value>{0} source vérifiée sur {1}</value>
+    <value>Recherche faite dans {0} source sur {1}</value>
   </data>
   <data name="SubheadlineScanningSources" xml:space="preserve">
-    <value>Vérification : {0}</value>
+    <value>Recherche dans : {0}</value>
   </data>
   <data name="SourceDescWinget" xml:space="preserve">
     <value>Gestionnaire de paquets officiel de Windows par Microsoft. Liste et met à jour en silence les applications installées avec lui.</value>
@@ -800,10 +800,10 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>critiques : {0}</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
-    <value>Cette source n'a pas pu être vérifiée. Ouvrez les détails pour en connaître la raison.</value>
+    <value>La recherche dans cette source a échoué. Ouvrez les détails pour en connaître la raison.</value>
   </data>
   <data name="ScanSourceStillBusy" xml:space="preserve">
-    <value>Encore occupée par la vérification précédente.</value>
+    <value>Encore occupée par la recherche précédente.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>En attente…</value>
@@ -818,7 +818,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Annulé</value>
   </data>
   <data name="CancelSourceScanTooltip" xml:space="preserve">
-    <value>Arrêter la vérification de cette source</value>
+    <value>Arrêter la recherche dans cette source</value>
   </data>
   <data name="EmptyStateFiltered" xml:space="preserve">
     <value>Rien ne correspond à la recherche ou au filtre actuel.</value>
@@ -1881,7 +1881,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Windows a annulé l'installation de cette mise à jour.</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>Cela arrive surtout quand Windows Update installe de lui-même au même moment ou que le PC s'arrête. Réessayez plus tard ; si Windows a déjà installé la mise à jour, la ligne disparaît à la prochaine analyse.</value>
+    <value>Cela arrive surtout quand Windows Update installe de lui-même au même moment ou que le PC s'arrête. Réessayez plus tard ; si Windows a déjà installé la mise à jour, la ligne disparaît à la prochaine recherche.</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Le service propre à Windows Update n'a pas répondu comme cette application l'attendait.</value>
@@ -2058,7 +2058,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Éditeur</value>
   </data>
   <data name="ScanCachedAge" xml:space="preserve">
-    <value>Résultat de {0}, nouvelle vérification en cours</value>
+    <value>Résultat de {0}, nouvelle recherche en cours</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Aucune réponse depuis {0} secondes</value>
@@ -2067,7 +2067,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Windows est occupé par la maintenance, réessayez plus tard</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
-    <value>Pas de connexion Internet. Seules les sources locales ont été vérifiées.</value>
+    <value>Pas de connexion Internet. La recherche n'a porté que sur les sources locales.</value>
   </data>
   <data name="ScanNoConnectionBanner" xml:space="preserve">
     <value>Pas de connexion à Internet : toutes les sources en ligne ont échoué. Vérifiez le pare-feu ou le réseau.</value>
@@ -2235,7 +2235,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Les dossiers des programmes supprimés restent 14 jours en quarantaine et peuvent être restaurés pendant ce temps.</value>
   </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
-    <value>Pas encore vérifié</value>
+    <value>Pas encore recherché</value>
   </data>
   <data name="EmptyStateNotChecked" xml:space="preserve">
     <value>Recherchez des mises à jour pour voir les nouveautés.</value>
@@ -2253,7 +2253,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Elle revient dans la liste des mises à jour à la prochaine recherche.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
-    <value>Aucune source n'a pu être vérifiée</value>
+    <value>La recherche n'a abouti dans aucune source</value>
   </data>
   <data name="InstallErrorAndroidLockedWhat" xml:space="preserve">
     <value>Des fichiers de ce paquet sont utilisés, généralement par un émulateur ou Android Studio en cours d'exécution.</value>
@@ -2556,7 +2556,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Rechercher automatiquement les nouvelles versions</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Interroge GitHub au démarrage et à chaque analyse périodique.</value>
+    <value>Interroge GitHub au démarrage et à chaque recherche périodique.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Ce programme ne peut pas être supprimé automatiquement. Supprimez-le dans les Paramètres Windows, sous Applications.</value>
@@ -2964,7 +2964,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Les mises à jour Windows installées ne pourront ensuite plus être désinstallées.</value>
   </data>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
-    <value>Nombre de sources vérifiées en même temps. Plus de sources va plus vite mais sollicite davantage le processeur et le réseau.</value>
+    <value>Nombre de sources dans lesquelles la recherche se fait en même temps. Plus de sources va plus vite mais sollicite davantage le processeur et le réseau.</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Il n'existe aucun moyen automatique de supprimer cette entrée</value>
@@ -3777,7 +3777,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Tout est à jour</value>
   </data>
   <data name="TrayCountNotChecked" xml:space="preserve">
-    <value>Pas encore vérifié</value>
+    <value>Pas encore recherché</value>
   </data>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>Installation de {0} sur {1}</value>
@@ -3909,16 +3909,16 @@ Continuer avec les droits administrateur ?</value>
     <value>Source : {0}</value>
   </data>
   <data name="LastCheckedToday" xml:space="preserve">
-    <value>Vérifié aujourd'hui à {0}</value>
+    <value>Dernière recherche : aujourd'hui à {0}</value>
   </data>
   <data name="LastCheckedYesterday" xml:space="preserve">
-    <value>Vérifié hier à {0}</value>
+    <value>Dernière recherche : hier à {0}</value>
   </data>
   <data name="LastCheckedDate" xml:space="preserve">
-    <value>Vérifié le {0}</value>
+    <value>Dernière recherche : le {0}</value>
   </data>
   <data name="PillCheckedAt" xml:space="preserve">
-    <value>Vérifié à {0}</value>
+    <value>Recherche à {0}</value>
   </data>
   <data name="PillDuration" xml:space="preserve">
     <value>Durée : {0}</value>
@@ -3930,13 +3930,13 @@ Continuer avec les droits administrateur ?</value>
     <value>{0} min {1} s</value>
   </data>
   <data name="PillRescan" xml:space="preserve">
-    <value>Vérifier à nouveau</value>
+    <value>Rechercher à nouveau</value>
   </data>
   <data name="PillsSummary" xml:space="preserve">
-    <value>{0} sources vérifiées</value>
+    <value>Recherche dans {0} sources</value>
   </data>
   <data name="PillsSummaryProblems" xml:space="preserve">
-    <value>{0} sources vérifiées, {1} avec un problème</value>
+    <value>Recherche dans {0} sources, {1} avec un problème</value>
   </data>
   <data name="PillsExpandTooltip" xml:space="preserve">
     <value>Afficher toutes les sources</value>
@@ -4671,10 +4671,10 @@ Continuer avec les droits administrateur ?</value>
     <value>Rechercher des mises à jour</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
-    <value>Vérifie toutes les sources. N'installe rien.</value>
+    <value>Recherche dans toutes les sources. N'installe rien.</value>
   </data>
   <data name="AutomationScanTip" xml:space="preserve">
-    <value>Vérifie toutes les sources et vous signale les nouveautés. N'installe rien.</value>
+    <value>Recherche dans toutes les sources et vous signale les nouveautés. N'installe rien.</value>
   </data>
   <data name="AutomationScanNotRunningHint" xml:space="preserve">
     <value>L'application ne tourne pas en arrière-plan, donc cela n'arrive que tant qu'elle est ouverte.</value>
@@ -4797,13 +4797,13 @@ Continuer avec les droits administrateur ?</value>
     <value>Désactivé à nouveau {0} fois</value>
   </data>
   <data name="BackgroundAskTitle" xml:space="preserve">
-    <value>Continuer la vérification en arrière-plan ?</value>
+    <value>Continuer la recherche en arrière-plan ?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
     <value>Ultimate Updater peut continuer à lancer ses recherches planifiées après sa fermeture, pour que vous soyez toujours informé des nouvelles mises à jour.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
-    <value>Vérifier en arrière-plan</value>
+    <value>Rechercher en arrière-plan</value>
   </data>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Seulement quand l'app est ouverte</value>

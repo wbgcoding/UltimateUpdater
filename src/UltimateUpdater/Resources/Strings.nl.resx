@@ -75,7 +75,7 @@
     <value>Controleren op updates</value>
   </data>
   <data name="ScanningButton" xml:space="preserve">
-    <value>Bezig met scannen…</value>
+    <value>Bezig met controleren…</value>
   </data>
   <data name="ColumnName" xml:space="preserve">
     <value>Naam</value>
@@ -288,10 +288,10 @@
     <value>Instellingen</value>
   </data>
   <data name="SettingsScanGroup" xml:space="preserve">
-    <value>Scannen</value>
+    <value>Updatecontrole</value>
   </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
-    <value>Scannen bij opstarten</value>
+    <value>Controleren bij opstarten</value>
   </data>
   <data name="SettingsInstallGroup" xml:space="preserve">
     <value>Installatie</value>
@@ -430,7 +430,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>De oudere versie installeren?</value>
   </data>
   <data name="DowngradeConfirmBody" xml:space="preserve">
-    <value>{0} wordt teruggezet van {1} naar {2}. De nieuwere versie wordt bij de volgende scan opnieuw aangeboden.</value>
+    <value>{0} wordt teruggezet van {1} naar {2}. De nieuwere versie wordt bij de volgende controle opnieuw aangeboden.</value>
   </data>
   <data name="DowngradeBlockedByActivity" xml:space="preserve">
     <value>Nu niet mogelijk om terug te zetten: er loopt een installatie. Probeer het opnieuw zodra deze is voltooid.</value>
@@ -442,7 +442,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Nog geen herstelpunt van deze app</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Eenmalig scannen bij elke start van de app.</value>
+    <value>Eenmalig controleren bij elke start van de app.</value>
   </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Vink beveiligingsrelevante updates automatisch aan.</value>
@@ -559,7 +559,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Bronnen</value>
   </data>
   <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Uitgeschakelde bronnen worden niet gescand.</value>
+    <value>Uitgeschakelde bronnen worden niet gecontroleerd.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Alle bronnen</value>
@@ -661,7 +661,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Elke geconfigureerde bron wordt geraadpleegd.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>Geen updates gevonden. Voer een scan uit om opnieuw te controleren.</value>
+    <value>Geen updates gevonden. Controleer opnieuw op updates.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>Open deze zelf: deze app kan hiervoor geen update uitvoeren</value>
@@ -1881,7 +1881,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Windows heeft de installatie van deze update geannuleerd.</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>Dit gebeurt meestal als Windows Update tegelijk zelf installeert of de pc wordt afgesloten. Probeer het later opnieuw; heeft Windows de update al geïnstalleerd, dan verdwijnt de rij bij de volgende scan.</value>
+    <value>Dit gebeurt meestal als Windows Update tegelijk zelf installeert of de pc wordt afgesloten. Probeer het later opnieuw; heeft Windows de update al geïnstalleerd, dan verdwijnt de rij bij de volgende controle.</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>De eigen service van Windows Update reageerde niet zoals deze app verwachtte.</value>
@@ -1905,7 +1905,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>De rij raakte kwijt welke versie moest worden geïnstalleerd voordat de installatie kon beginnen.</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>Scan opnieuw en probeer het nogmaals; de versielijst wordt bij elke scan vernieuwd.</value>
+    <value>Controleer opnieuw en probeer het nogmaals; de versielijst wordt bij elke controle vernieuwd.</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>De eigen installatie van pip was beschadigd; deze app heeft dit automatisch gerepareerd.</value>
@@ -1947,7 +1947,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Het NVIDIA-installatieprogramma draaide nog toen deze app stopte met wachten.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Het installatieprogramma blijft op de achtergrond draaien en toont geen venster. Zoek over een paar minuten opnieuw; de volgende scan toont of het stuurprogramma is bijgewerkt.</value>
+    <value>Het installatieprogramma blijft op de achtergrond draaien en toont geen venster. Controleer over een paar minuten opnieuw; de volgende controle toont of het stuurprogramma is bijgewerkt.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>De tool is niet binnen de tijd voltooid die deze app ervoor toestaat.</value>
@@ -2001,7 +2001,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Opruimen openen</value>
   </data>
   <data name="SettingsMeteredTitle" xml:space="preserve">
-    <value>Niet automatisch scannen bij een verbinding met datalimiet</value>
+    <value>Niet automatisch controleren bij een verbinding met datalimiet</value>
   </data>
   <data name="InstallMeteredWarn" xml:space="preserve">
     <value>Verbinding met datalimiet: ongeveer {0} wordt gedownload.</value>
@@ -2190,7 +2190,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Schijf {0}</value>
   </data>
   <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Automatische scans</value>
+    <value>Automatische controles</value>
   </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Teruggezet</value>
@@ -2211,7 +2211,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>De app wordt opnieuw gestart om haar eigen update af te ronden. Start deze updates opnieuw nadat de app is herstart.</value>
   </data>
   <data name="SettingsCheckFailed" xml:space="preserve">
-    <value>Zoeken naar updates mislukt. Controleer de verbinding.</value>
+    <value>Controleren op updates mislukt. Controleer de verbinding.</value>
   </data>
   <data name="RetryBlockedByActivity" xml:space="preserve">
     <value>Opnieuw proberen kan nu niet: er loopt een installatie. Wacht tot die klaar is.</value>
@@ -2238,7 +2238,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Nog niet gecontroleerd</value>
   </data>
   <data name="EmptyStateNotChecked" xml:space="preserve">
-    <value>Zoek naar updates om te zien wat er nieuw is.</value>
+    <value>Controleer op updates om te zien wat er nieuw is.</value>
   </data>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>Alle {0} genegeerde updates weer tonen?</value>
@@ -2553,10 +2553,10 @@ Doorgaan met beheerdersrechten?</value>
     <value>Zelf te openen items tonen</value>
   </data>
   <data name="SettingsAutoUpdateCheck" xml:space="preserve">
-    <value>Automatisch naar nieuwe versies zoeken</value>
+    <value>Automatisch op nieuwe versies controleren</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Vraagt GitHub bij het starten en bij elke periodieke scan.</value>
+    <value>Vraagt GitHub bij het starten en bij elke periodieke controle.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Dit programma kan niet automatisch worden verwijderd. Verwijder het in Windows-instellingen onder Apps.</value>
@@ -2988,7 +2988,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Windows Update is deze update kwijtgeraakt.</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
-    <value>Zoek opnieuw en installeer hem daarna.</value>
+    <value>Controleer opnieuw en installeer hem daarna.</value>
   </data>
   <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
     <value>Hier staan alleen games, en die zijn verborgen.</value>
@@ -3549,7 +3549,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Altijd aanvinken</value>
   </data>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
-    <value>Vink dit pakket na elke zoekopdracht aan. Het wordt nog steeds pas geïnstalleerd als je op Selectie bijwerken drukt.</value>
+    <value>Vink dit pakket na elke controle aan. Het wordt nog steeds pas geïnstalleerd als je op Selectie bijwerken drukt.</value>
   </data>
   <data name="WhatRunsTitle" xml:space="preserve">
     <value>Uitgevoerd</value>
@@ -3891,7 +3891,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Deze bron inschakelen</value>
   </data>
   <data name="PillDisableTooltip" xml:space="preserve">
-    <value>De bron blijft uit bij toekomstige zoekopdrachten tot je hem weer inschakelt.</value>
+    <value>De bron blijft uit bij toekomstige controles tot je hem weer inschakelt.</value>
   </data>
   <data name="PillCopyError" xml:space="preserve">
     <value>Reden kopiëren</value>
@@ -4641,7 +4641,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Op de accu wachten geplande runs op de lader.</value>
   </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
-    <value>Op de accu wachten geplande zoekopdrachten, updates en opruimingen tot de lader is aangesloten.</value>
+    <value>Op de accu wachten geplande controles, updates en opruimingen tot de lader is aangesloten.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Wachten tijdens games en presentaties</value>
@@ -4659,7 +4659,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Geeft Windows eerst de tijd om op te starten.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
-    <value>Zoekopdrachten en runs bij het aanmelden starten zoveel later, zodat Windows eerst rustig kan opstarten.</value>
+    <value>Controles en runs bij het aanmelden starten zoveel later, zodat Windows eerst rustig kan opstarten.</value>
   </data>
   <data name="AutomationDelayNone" xml:space="preserve">
     <value>Niet wachten</value>
@@ -4668,7 +4668,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>{0} minuten</value>
   </data>
   <data name="AutomationScanTitle" xml:space="preserve">
-    <value>Naar updates zoeken</value>
+    <value>Controleren op updates</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
     <value>Controleert alle bronnen. Installeert niets.</value>
@@ -4692,7 +4692,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Installeert de updates die bij je filters passen.</value>
   </data>
   <data name="AutoUpdateTip" xml:space="preserve">
-    <value>Zoekt volgens dit schema en installeert de updates die bij de filters hieronder passen. Genegeerde en uitgestelde updates blijven buiten beschouwing.</value>
+    <value>Controleert volgens dit schema en installeert de updates die bij de filters hieronder passen. Genegeerde en uitgestelde updates blijven buiten beschouwing.</value>
   </data>
   <data name="AutoUpdateWhichTitle" xml:space="preserve">
     <value>Welke updates</value>
@@ -4800,7 +4800,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Op de achtergrond blijven controleren?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
-    <value>Ultimate Updater kan zijn geplande zoekacties blijven uitvoeren nadat je het hebt gesloten, zodat je nieuwe updates blijft zien.</value>
+    <value>Ultimate Updater kan zijn geplande controles blijven uitvoeren nadat je het hebt gesloten, zodat je nieuwe updates blijft zien.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
     <value>Op de achtergrond controleren</value>
@@ -5229,7 +5229,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Klaar: {0} bijgewerkt, {1} mislukt</value>
   </data>
   <data name="AnnounceScanFinished" xml:space="preserve">
-    <value>Zoeken klaar: {0} updates</value>
+    <value>Controle klaar: {0} updates</value>
   </data>
   <data name="AnnounceUninstallFinished" xml:space="preserve">
     <value>Verwijderen klaar: {0} verwijderd, {1} mislukt</value>

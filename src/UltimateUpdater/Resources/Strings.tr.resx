@@ -75,7 +75,7 @@
     <value>Güncellemeleri denetle</value>
   </data>
   <data name="ScanningButton" xml:space="preserve">
-    <value>Taranıyor…</value>
+    <value>Denetleniyor…</value>
   </data>
   <data name="ColumnName" xml:space="preserve">
     <value>Ad</value>
@@ -288,10 +288,10 @@
     <value>Ayarlar</value>
   </data>
   <data name="SettingsScanGroup" xml:space="preserve">
-    <value>Tarama</value>
+    <value>Güncelleme denetimi</value>
   </data>
   <data name="SettingsScanOnStart" xml:space="preserve">
-    <value>Başlangıçta tara</value>
+    <value>Başlangıçta denetle</value>
   </data>
   <data name="SettingsInstallGroup" xml:space="preserve">
     <value>Yükleme</value>
@@ -430,7 +430,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Eski sürüm yüklensin mi?</value>
   </data>
   <data name="DowngradeConfirmBody" xml:space="preserve">
-    <value>{0}, {1} sürümünden {2} sürümüne geri alınacak. Yeni sürüm bir sonraki taramada tekrar sunulacak.</value>
+    <value>{0}, {1} sürümünden {2} sürümüne geri alınacak. Yeni sürüm bir sonraki denetimde tekrar sunulacak.</value>
   </data>
   <data name="DowngradeBlockedByActivity" xml:space="preserve">
     <value>Şu anda geri alma yapılamıyor: bir yükleme devam ediyor. Tamamlandıktan sonra tekrar deneyin.</value>
@@ -442,7 +442,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Bu uygulama henüz geri yükleme noktası oluşturmadı</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Uygulama her başladığında bir kez tara.</value>
+    <value>Uygulama her başladığında bir kez denetle.</value>
   </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Güvenlikle ilgili güncellemeleri otomatik olarak işaretle.</value>
@@ -454,7 +454,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Aynı anda daha fazlası daha hızlıdır. Bazı yükleyiciler başka bir yükleyicinin yanında çalışmayı reddeder; bunlar kendi başlarına yeniden denenir.</value>
   </data>
   <data name="SettingsParallelScans" xml:space="preserve">
-    <value>Aynı anda kontrol edilen kaynaklar</value>
+    <value>Aynı anda denetlenen kaynaklar</value>
   </data>
   <data name="SettingsParallelAuto" xml:space="preserve">
     <value>Bu bilgisayar için otomatik ayarla</value>
@@ -541,10 +541,10 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Uygulama güncellemeleri</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Ultimate Updater'ın yeni bir sürümünü kontrol et</value>
+    <value>Ultimate Updater'ın yeni bir sürümünü denetle</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
-    <value>Şimdi kontrol et</value>
+    <value>Şimdi denetle</value>
   </data>
   <data name="SettingsUpToDate" xml:space="preserve">
     <value>En güncel sürümü kullanıyorsunuz.</value>
@@ -553,13 +553,13 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Sürüm {0}</value>
   </data>
   <data name="SettingsCheckingUpdates" xml:space="preserve">
-    <value>Kontrol ediliyor…</value>
+    <value>Denetleniyor…</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Kaynaklar</value>
   </data>
   <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Kapatılan kaynaklar taranmaz.</value>
+    <value>Kapatılan kaynaklar denetlenmez.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Tüm kaynaklar</value>
@@ -649,7 +649,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Güncelleme doğrulanamadı ve silindi.</value>
   </data>
   <data name="HeadlineScanning" xml:space="preserve">
-    <value>Güncellemeler kontrol ediliyor…</value>
+    <value>Güncellemeler denetleniyor…</value>
   </data>
   <data name="HeadlineUpToDate" xml:space="preserve">
     <value>Her şey güncel</value>
@@ -661,7 +661,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Yapılandırılan her kaynağa soruluyor.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>Güncelleme bulunamadı. Tekrar kontrol etmek için bir tarama çalıştırın.</value>
+    <value>Güncelleme bulunamadı. Güncellemeleri yeniden denetleyin.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>Bunları kendiniz açın: bu uygulamanın sizin için çalıştırabileceği bir güncelleme yok</value>
@@ -700,13 +700,13 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Başarısız</value>
   </data>
   <data name="SubheadlineScanningProgress" xml:space="preserve">
-    <value>{0}/{1} kaynak kontrol edildi</value>
+    <value>{0}/{1} kaynak denetlendi</value>
   </data>
   <data name="SubheadlineScanningProgressOne" xml:space="preserve">
-    <value>{0}/{1} kaynak kontrol edildi</value>
+    <value>{0}/{1} kaynak denetlendi</value>
   </data>
   <data name="SubheadlineScanningSources" xml:space="preserve">
-    <value>Kontrol ediliyor: {0}</value>
+    <value>Denetleniyor: {0}</value>
   </data>
   <data name="SourceDescWinget" xml:space="preserve">
     <value>Microsoft'un resmi Windows paket yöneticisi. Bunun üzerinden yüklenen uygulamaları listeler ve sessizce günceller.</value>
@@ -800,10 +800,10 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>{0} kritik</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
-    <value>Bu kaynak kontrol edilemedi. Nedeni için ayrıntıları açın.</value>
+    <value>Bu kaynak denetlenemedi. Nedeni için ayrıntıları açın.</value>
   </data>
   <data name="ScanSourceStillBusy" xml:space="preserve">
-    <value>Önceki kontrol hâlâ sürüyor.</value>
+    <value>Önceki denetim hâlâ sürüyor.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>Bekleniyor…</value>
@@ -818,7 +818,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>İptal edildi</value>
   </data>
   <data name="CancelSourceScanTooltip" xml:space="preserve">
-    <value>Bu kaynağın kontrolünü durdur</value>
+    <value>Bu kaynağın denetimini durdur</value>
   </data>
   <data name="EmptyStateFiltered" xml:space="preserve">
     <value>Geçerli arama veya filtreyle eşleşen bir şey yok.</value>
@@ -1881,7 +1881,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Windows bu güncelleştirmenin yüklenmesini iptal etti.</value>
   </data>
   <data name="InstallErrorWuHresult800704C7Now" xml:space="preserve">
-    <value>Bu genellikle Windows Update aynı anda kendi yüklemesini yaparken veya bilgisayar kapanırken olur. Daha sonra tekrar deneyin; Windows güncelleştirmeyi zaten yüklediyse satır bir sonraki taramada kaybolur.</value>
+    <value>Bu genellikle Windows Update aynı anda kendi yüklemesini yaparken veya bilgisayar kapanırken olur. Daha sonra tekrar deneyin; Windows güncelleştirmeyi zaten yüklediyse satır bir sonraki denetimde kaybolur.</value>
   </data>
   <data name="InstallErrorWuInternalWhat" xml:space="preserve">
     <value>Windows Update'in kendi hizmeti bu uygulamanın beklediği şekilde yanıt vermedi.</value>
@@ -1905,7 +1905,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yükleme başlamadan önce satır, hangi sürümün yükleneceğinin izini kaybetti.</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>Yeniden tarayın ve tekrar deneyin; sürüm listesi her taramada yenilenir.</value>
+    <value>Yeniden denetleyin ve tekrar deneyin; sürüm listesi her denetimde yenilenir.</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>pip'in kendi kurulumu bozulmuştu; bu uygulama onu otomatik olarak onardı.</value>
@@ -1947,7 +1947,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Bu uygulama beklemeyi bıraktığında NVIDIA yükleyicisi hâlâ çalışıyordu.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Yükleyici arka planda çalışmaya devam ediyor ve pencere göstermiyor. Birkaç dakika sonra yeniden tarayın; sonraki tarama sürücünün güncellenip güncellenmediğini gösterir.</value>
+    <value>Yükleyici arka planda çalışmaya devam ediyor ve pencere göstermiyor. Birkaç dakika sonra yeniden denetleyin; sonraki denetim sürücünün güncellenip güncellenmediğini gösterir.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Araç, bu uygulamanın kendisine izin verdiği süre içinde tamamlanmadı.</value>
@@ -2001,7 +2001,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Temizliği aç</value>
   </data>
   <data name="SettingsMeteredTitle" xml:space="preserve">
-    <value>Ölçülü bağlantıda otomatik tarama yapma</value>
+    <value>Ölçülü bağlantıda otomatik denetim yapma</value>
   </data>
   <data name="InstallMeteredWarn" xml:space="preserve">
     <value>Ölçülü bağlantı: yaklaşık {0} indirilecek.</value>
@@ -2058,7 +2058,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Yayımcı</value>
   </data>
   <data name="ScanCachedAge" xml:space="preserve">
-    <value>{0} tarihli sonuç, yeniden kontrol ediliyor</value>
+    <value>{0} tarihli sonuç, yeniden denetleniyor</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>{0} saniyedir yanıt yok</value>
@@ -2067,7 +2067,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Windows bakım işlemiyle meşgul, daha sonra yeniden deneyin</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
-    <value>İnternet bağlantısı yok. Yalnızca yerel kaynaklar kontrol edildi.</value>
+    <value>İnternet bağlantısı yok. Yalnızca yerel kaynaklar denetlendi.</value>
   </data>
   <data name="ScanNoConnectionBanner" xml:space="preserve">
     <value>İnternete bağlantı yok: her çevrimiçi kaynak başarısız oldu. Güvenlik duvarını veya ağı kontrol edin.</value>
@@ -2190,7 +2190,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Sürücü {0}</value>
   </data>
   <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Otomatik taramalar</value>
+    <value>Otomatik denetimler</value>
   </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Geri alındı</value>
@@ -2238,7 +2238,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Henüz denetlenmedi</value>
   </data>
   <data name="EmptyStateNotChecked" xml:space="preserve">
-    <value>Nelerin yeni olduğunu görmek için güncellemeleri arayın.</value>
+    <value>Nelerin yeni olduğunu görmek için güncellemeleri denetleyin.</value>
   </data>
   <data name="IgnoreListRemoveAllHeadline" xml:space="preserve">
     <value>Yoksayılan {0} güncellemenin tümü yeniden gösterilsin mi?</value>
@@ -2553,10 +2553,10 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Elle açılacak girişleri göster</value>
   </data>
   <data name="SettingsAutoUpdateCheck" xml:space="preserve">
-    <value>Yeni sürümleri otomatik olarak ara</value>
+    <value>Yeni sürümleri otomatik olarak denetle</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Başlangıçta ve her aralıklı taramada GitHub'a sorar.</value>
+    <value>Başlangıçta ve her aralıklı denetimde GitHub'a sorar.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Bu program otomatik olarak kaldırılamıyor. Windows Ayarları'nda Uygulamalar bölümünden kaldırın.</value>
@@ -2988,7 +2988,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Windows Update bu güncellemeyi gözden kaçırdı.</value>
   </data>
   <data name="InstallErrorWuLostTrackNow" xml:space="preserve">
-    <value>Yeniden arayın, sonra yükleyin.</value>
+    <value>Yeniden denetleyin, sonra yükleyin.</value>
   </data>
   <data name="UninstallerOnlyGamesHidden" xml:space="preserve">
     <value>Burada yalnızca oyunlar var ve gizlendiler.</value>
@@ -3549,7 +3549,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Her zaman işaretle</value>
   </data>
   <data name="AlwaysSelectTooltip" xml:space="preserve">
-    <value>Bu paketi her aramadan sonra işaretler. Yine de yalnızca Seçilenleri güncelle düğmesine bastığınızda yüklenir.</value>
+    <value>Bu paketi her denetimden sonra işaretler. Yine de yalnızca Seçilenleri güncelle düğmesine bastığınızda yüklenir.</value>
   </data>
   <data name="WhatRunsTitle" xml:space="preserve">
     <value>Çalıştırılan</value>
@@ -3891,7 +3891,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Bu kaynağı aç</value>
   </data>
   <data name="PillDisableTooltip" xml:space="preserve">
-    <value>Kaynak, yeniden açana kadar sonraki aramalarda kapalı kalır.</value>
+    <value>Kaynak, yeniden açana kadar sonraki denetimlerde kapalı kalır.</value>
   </data>
   <data name="PillCopyError" xml:space="preserve">
     <value>Nedeni kopyala</value>
@@ -4641,7 +4641,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Pildeyken çalışmalar şarj cihazını bekler.</value>
   </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
-    <value>Pildeyken zamanlanmış aramalar, güncellemeler ve temizlikler şarj cihazı takılana kadar bekler.</value>
+    <value>Pildeyken zamanlanmış denetimler, güncellemeler ve temizlikler şarj cihazı takılana kadar bekler.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Oyunlar ve sunumlar sırasında bekle</value>
@@ -4659,7 +4659,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Windows'a önce yerleşme süresi verir.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
-    <value>Oturum açılışındaki aramalar ve çalışmalar bu kadar geç başlar, böylece Windows önce yerleşir.</value>
+    <value>Oturum açılışındaki denetimler ve çalışmalar bu kadar geç başlar, böylece Windows önce yerleşir.</value>
   </data>
   <data name="AutomationDelayNone" xml:space="preserve">
     <value>Bekleme</value>
@@ -4668,7 +4668,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>{0} dakika</value>
   </data>
   <data name="AutomationScanTitle" xml:space="preserve">
-    <value>Güncellemeleri ara</value>
+    <value>Güncellemeleri denetle</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
     <value>Tüm kaynakları denetler. Hiçbir şey yüklemez.</value>
@@ -4692,7 +4692,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Filtrelere uyan güncellemeleri yükler.</value>
   </data>
   <data name="AutoUpdateTip" xml:space="preserve">
-    <value>Bu zamanlamaya göre arar ve aşağıdaki filtrelere uyan güncellemeleri yükler. Yok sayılan ve ertelenen güncellemeler dışarıda bırakılır.</value>
+    <value>Bu zamanlamaya göre denetler ve aşağıdaki filtrelere uyan güncellemeleri yükler. Yok sayılan ve ertelenen güncellemeler dışarıda bırakılır.</value>
   </data>
   <data name="AutoUpdateWhichTitle" xml:space="preserve">
     <value>Hangi güncellemeler</value>
@@ -4800,7 +4800,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Arka planda denetlemeye devam edilsin mi?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
-    <value>Ultimate Updater kapattıktan sonra da planlanmış taramalarını sürdürebilir, böylece yeni güncellemelerden haberdar olursun.</value>
+    <value>Ultimate Updater kapattıktan sonra da planlanmış denetimlerini sürdürebilir, böylece yeni güncellemelerden haberdar olursun.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
     <value>Arka planda denetle</value>
@@ -5229,7 +5229,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Bitti: {0} güncellendi, {1} başarısız</value>
   </data>
   <data name="AnnounceScanFinished" xml:space="preserve">
-    <value>Arama bitti: {0} güncelleme</value>
+    <value>Denetim bitti: {0} güncelleme</value>
   </data>
   <data name="AnnounceUninstallFinished" xml:space="preserve">
     <value>Kaldırma bitti: {0} kaldırıldı, {1} başarısız</value>

@@ -430,7 +430,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Installare la versione precedente?</value>
   </data>
   <data name="DowngradeConfirmBody" xml:space="preserve">
-    <value>{0} tornerà da {1} a {2}. La versione più recente sarà riproposta alla prossima scansione.</value>
+    <value>{0} tornerà da {1} a {2}. La versione più recente sarà riproposta alla prossima ricerca.</value>
   </data>
   <data name="DowngradeBlockedByActivity" xml:space="preserve">
     <value>Impossibile tornare indietro ora: un'installazione è in corso. Riprova quando sarà terminata.</value>
@@ -454,7 +454,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Farne di più insieme è più veloce. Alcuni programmi di installazione rifiutano di girare insieme a un altro; quelli vengono ritentati da soli.</value>
   </data>
   <data name="SettingsParallelScans" xml:space="preserve">
-    <value>Fonti controllate simultaneamente</value>
+    <value>Fonti con ricerca simultanea</value>
   </data>
   <data name="SettingsParallelAuto" xml:space="preserve">
     <value>Imposta automaticamente per questo computer</value>
@@ -541,10 +541,10 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Aggiornamenti dell'app</value>
   </data>
   <data name="SettingsCheckUpdatesDesc" xml:space="preserve">
-    <value>Controlla la disponibilità di una nuova versione di Ultimate Updater</value>
+    <value>Cerca una nuova versione di Ultimate Updater</value>
   </data>
   <data name="SettingsCheckNow" xml:space="preserve">
-    <value>Controlla ora</value>
+    <value>Cerca ora</value>
   </data>
   <data name="SettingsUpToDate" xml:space="preserve">
     <value>Stai usando la versione più recente.</value>
@@ -553,13 +553,13 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Versione {0}</value>
   </data>
   <data name="SettingsCheckingUpdates" xml:space="preserve">
-    <value>Controllo in corso…</value>
+    <value>Ricerca in corso…</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Fonti</value>
   </data>
   <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Le fonti disattivate non vengono analizzate.</value>
+    <value>Nelle fonti disattivate non si cerca.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Tutte le fonti</value>
@@ -661,7 +661,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Consultazione di ogni fonte configurata.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>Nessun aggiornamento trovato. Esegui un'analisi per controllare di nuovo.</value>
+    <value>Nessun aggiornamento trovato. Cerca di nuovo.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>Apri personalmente questi elementi: questa app non può aggiornarli</value>
@@ -700,13 +700,13 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Non riuscito</value>
   </data>
   <data name="SubheadlineScanningProgress" xml:space="preserve">
-    <value>controllate {0} di {1} fonti</value>
+    <value>Ricerca fatta in {0} di {1} fonti</value>
   </data>
   <data name="SubheadlineScanningProgressOne" xml:space="preserve">
-    <value>controllata {0} di {1} fonte</value>
+    <value>Ricerca fatta in {0} di {1} fonte</value>
   </data>
   <data name="SubheadlineScanningSources" xml:space="preserve">
-    <value>Controllo: {0}</value>
+    <value>Ricerca in: {0}</value>
   </data>
   <data name="SourceDescWinget" xml:space="preserve">
     <value>Il gestore di pacchetti ufficiale di Microsoft per Windows. Elenca e aggiorna silenziosamente le app installate tramite esso.</value>
@@ -800,10 +800,10 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>{0} critici</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
-    <value>Impossibile controllare questa fonte. Apri i dettagli per conoscere il motivo.</value>
+    <value>Impossibile cercare in questa fonte. Apri i dettagli per conoscere il motivo.</value>
   </data>
   <data name="ScanSourceStillBusy" xml:space="preserve">
-    <value>Ancora occupata con il controllo precedente.</value>
+    <value>Ancora occupata con la ricerca precedente.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>In attesa…</value>
@@ -818,7 +818,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Annullato</value>
   </data>
   <data name="CancelSourceScanTooltip" xml:space="preserve">
-    <value>Interrompi il controllo di questa fonte</value>
+    <value>Interrompi la ricerca in questa fonte</value>
   </data>
   <data name="EmptyStateFiltered" xml:space="preserve">
     <value>Nessun elemento corrisponde alla ricerca o al filtro corrente.</value>
@@ -1905,7 +1905,7 @@ Continuare con privilegi di amministratore?</value>
     <value>La riga ha perso il riferimento alla versione da installare prima che l'installazione potesse iniziare.</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>Eseguire di nuovo la scansione e riprovare; l'elenco delle versioni viene aggiornato a ogni scansione.</value>
+    <value>Cerca di nuovo e riprova; l'elenco delle versioni viene aggiornato a ogni ricerca.</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>L'installazione di pip era danneggiata; questa app l'ha riparata automaticamente.</value>
@@ -2001,7 +2001,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Apri pulizia</value>
   </data>
   <data name="SettingsMeteredTitle" xml:space="preserve">
-    <value>Non eseguire scansioni automatiche su una connessione a consumo</value>
+    <value>Non cercare automaticamente su una connessione a consumo</value>
   </data>
   <data name="InstallMeteredWarn" xml:space="preserve">
     <value>Connessione a consumo: verranno scaricati circa {0}.</value>
@@ -2058,7 +2058,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Editore</value>
   </data>
   <data name="ScanCachedAge" xml:space="preserve">
-    <value>Risultato di {0}, nuova verifica in corso</value>
+    <value>Risultato di {0}, nuova ricerca in corso</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Nessuna risposta da {0} secondi</value>
@@ -2067,7 +2067,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Windows è occupato con la manutenzione, riprova più tardi</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
-    <value>Nessuna connessione a internet. Sono state controllate solo le fonti locali.</value>
+    <value>Nessuna connessione a internet. La ricerca ha riguardato solo le fonti locali.</value>
   </data>
   <data name="ScanNoConnectionBanner" xml:space="preserve">
     <value>Nessuna connessione a internet: tutte le fonti online sono fallite. Controlla il firewall o la rete.</value>
@@ -2190,7 +2190,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Unità {0}</value>
   </data>
   <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Scansioni automatiche</value>
+    <value>Ricerche automatiche</value>
   </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Ripristinato</value>
@@ -2235,7 +2235,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Le cartelle dei programmi rimossi restano 14 giorni in quarantena e in questo periodo si possono ripristinare.</value>
   </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
-    <value>Non ancora controllato</value>
+    <value>Non ancora cercato</value>
   </data>
   <data name="EmptyStateNotChecked" xml:space="preserve">
     <value>Cerca aggiornamenti per vedere le novità.</value>
@@ -2253,7 +2253,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Tornerà nell'elenco degli aggiornamenti alla prossima ricerca.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
-    <value>Impossibile controllare alcuna fonte</value>
+    <value>Impossibile cercare in alcuna fonte</value>
   </data>
   <data name="InstallErrorAndroidLockedWhat" xml:space="preserve">
     <value>Alcuni file di questo pacchetto sono in uso, di solito da un emulatore in esecuzione o da Android Studio.</value>
@@ -2556,7 +2556,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Cerca automaticamente nuove versioni</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Chiede a GitHub all'avvio e a ogni analisi periodica.</value>
+    <value>Chiede a GitHub all'avvio e a ogni ricerca periodica.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Questo programma non può essere rimosso automaticamente. Rimuovilo da Impostazioni di Windows, in App.</value>
@@ -2964,7 +2964,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Gli aggiornamenti di Windows installati non potranno più essere disinstallati.</value>
   </data>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
-    <value>Quante fonti vengono controllate contemporaneamente. Più fonti è più veloce, ma usa più processore e rete.</value>
+    <value>In quante fonti si cerca contemporaneamente. Più fonti è più veloce, ma usa più processore e rete.</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>Non esiste un modo automatico per rimuovere questa voce</value>
@@ -3777,7 +3777,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Tutto aggiornato</value>
   </data>
   <data name="TrayCountNotChecked" xml:space="preserve">
-    <value>Non ancora controllato</value>
+    <value>Non ancora cercato</value>
   </data>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>Installazione di {0} su {1}</value>
@@ -3909,16 +3909,16 @@ Continuare con privilegi di amministratore?</value>
     <value>Fonte: {0}</value>
   </data>
   <data name="LastCheckedToday" xml:space="preserve">
-    <value>Controllato oggi alle {0}</value>
+    <value>Ultima ricerca: oggi alle {0}</value>
   </data>
   <data name="LastCheckedYesterday" xml:space="preserve">
-    <value>Controllato ieri alle {0}</value>
+    <value>Ultima ricerca: ieri alle {0}</value>
   </data>
   <data name="LastCheckedDate" xml:space="preserve">
-    <value>Controllato il {0}</value>
+    <value>Ultima ricerca: il {0}</value>
   </data>
   <data name="PillCheckedAt" xml:space="preserve">
-    <value>Controllato alle {0}</value>
+    <value>Ricerca alle {0}</value>
   </data>
   <data name="PillDuration" xml:space="preserve">
     <value>Durata: {0}</value>
@@ -3930,13 +3930,13 @@ Continuare con privilegi di amministratore?</value>
     <value>{0} min {1} s</value>
   </data>
   <data name="PillRescan" xml:space="preserve">
-    <value>Controlla di nuovo</value>
+    <value>Cerca di nuovo</value>
   </data>
   <data name="PillsSummary" xml:space="preserve">
-    <value>{0} fonti controllate</value>
+    <value>Ricerca in {0} fonti</value>
   </data>
   <data name="PillsSummaryProblems" xml:space="preserve">
-    <value>{0} fonti controllate, {1} con un problema</value>
+    <value>Ricerca in {0} fonti, {1} con un problema</value>
   </data>
   <data name="PillsExpandTooltip" xml:space="preserve">
     <value>Mostra tutte le fonti</value>
@@ -4671,10 +4671,10 @@ Continuare con privilegi di amministratore?</value>
     <value>Cerca aggiornamenti</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
-    <value>Controlla tutte le fonti. Non installa nulla.</value>
+    <value>Cerca in tutte le fonti. Non installa nulla.</value>
   </data>
   <data name="AutomationScanTip" xml:space="preserve">
-    <value>Controlla tutte le fonti e ti segnala le novità. Non installa nulla.</value>
+    <value>Cerca in tutte le fonti e ti segnala le novità. Non installa nulla.</value>
   </data>
   <data name="AutomationScanNotRunningHint" xml:space="preserve">
     <value>L'app non resta in esecuzione in background, quindi questo avviene solo finché è aperta.</value>
@@ -4797,13 +4797,13 @@ Continuare con privilegi di amministratore?</value>
     <value>Disattivato di nuovo {0} volte</value>
   </data>
   <data name="BackgroundAskTitle" xml:space="preserve">
-    <value>Continuare a controllare in background?</value>
+    <value>Continuare a cercare in background?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
     <value>Ultimate Updater può continuare a eseguire le ricerche programmate anche dopo la chiusura, così sei sempre informato sui nuovi aggiornamenti.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
-    <value>Controlla in background</value>
+    <value>Cerca in background</value>
   </data>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Solo ad app aperta</value>

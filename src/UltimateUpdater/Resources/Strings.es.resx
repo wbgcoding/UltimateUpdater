@@ -430,7 +430,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>¿Instalar la versión anterior?</value>
   </data>
   <data name="DowngradeConfirmBody" xml:space="preserve">
-    <value>{0} volverá de {1} a {2}. La versión más reciente se ofrecerá de nuevo en el próximo análisis.</value>
+    <value>{0} volverá de {1} a {2}. La versión más reciente se ofrecerá de nuevo en la próxima búsqueda.</value>
   </data>
   <data name="DowngradeBlockedByActivity" xml:space="preserve">
     <value>No se puede revertir ahora: hay una instalación en curso. Inténtalo de nuevo cuando termine.</value>
@@ -454,7 +454,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Más a la vez es más rápido. Algunos instaladores se niegan a ejecutarse junto a otro; esos se reintentan por separado.</value>
   </data>
   <data name="SettingsParallelScans" xml:space="preserve">
-    <value>Fuentes comprobadas a la vez</value>
+    <value>Fuentes con búsqueda simultánea</value>
   </data>
   <data name="SettingsParallelAuto" xml:space="preserve">
     <value>Ajustar automáticamente para este equipo</value>
@@ -559,7 +559,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Fuentes</value>
   </data>
   <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Las fuentes desactivadas no se analizan.</value>
+    <value>En las fuentes desactivadas no se busca.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Todas las fuentes</value>
@@ -661,7 +661,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Consultando todas las fuentes configuradas.</value>
   </data>
   <data name="EmptyState" xml:space="preserve">
-    <value>No se encontraron actualizaciones. Ejecuta un análisis para volver a comprobarlo.</value>
+    <value>No se encontraron actualizaciones. Vuelve a buscar actualizaciones.</value>
   </data>
   <data name="ManualUpdatesSectionTitle" xml:space="preserve">
     <value>Ábrelas tú mismo: esta aplicación no puede actualizarlas</value>
@@ -700,13 +700,13 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Fallida</value>
   </data>
   <data name="SubheadlineScanningProgress" xml:space="preserve">
-    <value>{0} de {1} fuentes comprobadas</value>
+    <value>Búsqueda hecha en {0} de {1} fuentes</value>
   </data>
   <data name="SubheadlineScanningProgressOne" xml:space="preserve">
-    <value>{0} de {1} fuente comprobada</value>
+    <value>Búsqueda hecha en {0} de {1} fuente</value>
   </data>
   <data name="SubheadlineScanningSources" xml:space="preserve">
-    <value>Comprobando: {0}</value>
+    <value>Buscando en: {0}</value>
   </data>
   <data name="SourceDescWinget" xml:space="preserve">
     <value>El administrador oficial de paquetes de Microsoft para Windows. Enumera y actualiza silenciosamente las aplicaciones instaladas mediante él.</value>
@@ -800,10 +800,10 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>{0} críticas</value>
   </data>
   <data name="ScanFailed" xml:space="preserve">
-    <value>No se pudo comprobar esta fuente. Abre los detalles para conocer el motivo.</value>
+    <value>No se pudo buscar en esta fuente. Abre los detalles para conocer el motivo.</value>
   </data>
   <data name="ScanSourceStillBusy" xml:space="preserve">
-    <value>Aún ocupada con la comprobación anterior.</value>
+    <value>Aún ocupada con la búsqueda anterior.</value>
   </data>
   <data name="ScanStateWaiting" xml:space="preserve">
     <value>En espera…</value>
@@ -818,7 +818,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Cancelado</value>
   </data>
   <data name="CancelSourceScanTooltip" xml:space="preserve">
-    <value>Dejar de comprobar esta fuente</value>
+    <value>Dejar de buscar en esta fuente</value>
   </data>
   <data name="EmptyStateFiltered" xml:space="preserve">
     <value>Nada coincide con la búsqueda o el filtro actuales.</value>
@@ -1905,7 +1905,7 @@ Esto no se puede deshacer.</value>
     <value>La fila perdió el seguimiento de la versión que debía instalar antes de que pudiera comenzar la instalación.</value>
   </data>
   <data name="InstallErrorMissingTargetNow" xml:space="preserve">
-    <value>Vuelve a analizar e inténtalo de nuevo; la lista de versiones se actualiza en cada análisis.</value>
+    <value>Busca de nuevo e inténtalo otra vez; la lista de versiones se actualiza en cada búsqueda.</value>
   </data>
   <data name="InstallErrorPipRepairedWhat" xml:space="preserve">
     <value>La propia instalación de pip estaba dañada; esta aplicación la reparó automáticamente.</value>
@@ -2001,7 +2001,7 @@ Esto no se puede deshacer.</value>
     <value>Abrir limpieza</value>
   </data>
   <data name="SettingsMeteredTitle" xml:space="preserve">
-    <value>No analizar automáticamente en una conexión de uso medido</value>
+    <value>No buscar automáticamente en una conexión de uso medido</value>
   </data>
   <data name="InstallMeteredWarn" xml:space="preserve">
     <value>Conexión de uso medido: se descargarán unos {0}.</value>
@@ -2058,7 +2058,7 @@ Esto no se puede deshacer.</value>
     <value>Editor</value>
   </data>
   <data name="ScanCachedAge" xml:space="preserve">
-    <value>Resultado de {0}, comprobando de nuevo</value>
+    <value>Resultado de {0}, buscando de nuevo</value>
   </data>
   <data name="ScanSourceTooSlow" xml:space="preserve">
     <value>Sin respuesta durante {0} segundos</value>
@@ -2067,7 +2067,7 @@ Esto no se puede deshacer.</value>
     <value>Windows está ocupado con tareas de mantenimiento, inténtalo más tarde</value>
   </data>
   <data name="ScanOfflineBanner" xml:space="preserve">
-    <value>Sin conexión a internet. Solo se comprobaron las fuentes locales.</value>
+    <value>Sin conexión a internet. Solo se buscó en las fuentes locales.</value>
   </data>
   <data name="ScanNoConnectionBanner" xml:space="preserve">
     <value>Sin conexión a internet: fallaron todas las fuentes en línea. Comprueba el firewall o la red.</value>
@@ -2190,7 +2190,7 @@ Esto no se puede deshacer.</value>
     <value>Unidad {0}</value>
   </data>
   <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Análisis automáticos</value>
+    <value>Búsquedas automáticas</value>
   </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Revertido</value>
@@ -2235,7 +2235,7 @@ Esto no se puede deshacer.</value>
     <value>Las carpetas de programas eliminados pasan 14 días en cuarentena y se pueden restaurar en ese tiempo.</value>
   </data>
   <data name="HeadlineNotChecked" xml:space="preserve">
-    <value>Aún sin comprobar</value>
+    <value>Aún sin buscar</value>
   </data>
   <data name="EmptyStateNotChecked" xml:space="preserve">
     <value>Busca actualizaciones para ver las novedades.</value>
@@ -2253,7 +2253,7 @@ Esto no se puede deshacer.</value>
     <value>Volverá a la lista de actualizaciones en la próxima búsqueda.</value>
   </data>
   <data name="HeadlineNoSourceChecked" xml:space="preserve">
-    <value>No se pudo comprobar ninguna fuente</value>
+    <value>No se pudo buscar en ninguna fuente</value>
   </data>
   <data name="InstallErrorAndroidLockedWhat" xml:space="preserve">
     <value>Hay archivos de este paquete en uso, normalmente por un emulador en ejecución o por Android Studio.</value>
@@ -2556,7 +2556,7 @@ Esto no se puede deshacer.</value>
     <value>Buscar nuevas versiones automáticamente</value>
   </data>
   <data name="SettingsAutoUpdateCheckDesc" xml:space="preserve">
-    <value>Consulta GitHub al iniciar y en cada análisis periódico.</value>
+    <value>Consulta GitHub al iniciar y en cada búsqueda periódica.</value>
   </data>
   <data name="UninstallNotRemovable" xml:space="preserve">
     <value>Este programa no se puede quitar automáticamente. Quítalo en Configuración de Windows, en Aplicaciones.</value>
@@ -2964,7 +2964,7 @@ Esto no se puede deshacer.</value>
     <value>Las actualizaciones de Windows instaladas ya no se podrán desinstalar después.</value>
   </data>
   <data name="SettingsParallelScansDesc" xml:space="preserve">
-    <value>Cuántas fuentes se comprueban a la vez. Más es más rápido, pero usa más procesador y red.</value>
+    <value>En cuántas fuentes se busca a la vez. Más es más rápido, pero usa más procesador y red.</value>
   </data>
   <data name="UninstallerUnavailableNoMethod" xml:space="preserve">
     <value>No hay una forma automática de quitar esta entrada</value>
@@ -3777,7 +3777,7 @@ Esto no se puede deshacer.</value>
     <value>Todo está actualizado</value>
   </data>
   <data name="TrayCountNotChecked" xml:space="preserve">
-    <value>Aún no comprobado</value>
+    <value>Aún sin buscar</value>
   </data>
   <data name="TrayTooltipInstalling" xml:space="preserve">
     <value>Instalando {0} de {1}</value>
@@ -3909,16 +3909,16 @@ Esto no se puede deshacer.</value>
     <value>Fuente: {0}</value>
   </data>
   <data name="LastCheckedToday" xml:space="preserve">
-    <value>Comprobado hoy a las {0}</value>
+    <value>Última búsqueda: hoy a las {0}</value>
   </data>
   <data name="LastCheckedYesterday" xml:space="preserve">
-    <value>Comprobado ayer a las {0}</value>
+    <value>Última búsqueda: ayer a las {0}</value>
   </data>
   <data name="LastCheckedDate" xml:space="preserve">
-    <value>Comprobado el {0}</value>
+    <value>Última búsqueda: el {0}</value>
   </data>
   <data name="PillCheckedAt" xml:space="preserve">
-    <value>Comprobado a las {0}</value>
+    <value>Búsqueda a las {0}</value>
   </data>
   <data name="PillDuration" xml:space="preserve">
     <value>Duró {0}</value>
@@ -3930,13 +3930,13 @@ Esto no se puede deshacer.</value>
     <value>{0} min {1} s</value>
   </data>
   <data name="PillRescan" xml:space="preserve">
-    <value>Comprobar de nuevo</value>
+    <value>Buscar de nuevo</value>
   </data>
   <data name="PillsSummary" xml:space="preserve">
-    <value>{0} fuentes comprobadas</value>
+    <value>Búsqueda en {0} fuentes</value>
   </data>
   <data name="PillsSummaryProblems" xml:space="preserve">
-    <value>{0} fuentes comprobadas, {1} con problemas</value>
+    <value>Búsqueda en {0} fuentes, {1} con problemas</value>
   </data>
   <data name="PillsExpandTooltip" xml:space="preserve">
     <value>Mostrar todas las fuentes</value>
@@ -4671,10 +4671,10 @@ Esto no se puede deshacer.</value>
     <value>Buscar actualizaciones</value>
   </data>
   <data name="AutomationScanDesc" xml:space="preserve">
-    <value>Revisa todas las fuentes. No instala nada.</value>
+    <value>Busca en todas las fuentes. No instala nada.</value>
   </data>
   <data name="AutomationScanTip" xml:space="preserve">
-    <value>Revisa todas las fuentes y te avisa de lo nuevo. No instala nada.</value>
+    <value>Busca en todas las fuentes y te avisa de lo nuevo. No instala nada.</value>
   </data>
   <data name="AutomationScanNotRunningHint" xml:space="preserve">
     <value>La app no se ejecuta en segundo plano, así que esto solo ocurre mientras está abierta.</value>
@@ -4797,13 +4797,13 @@ Esto no se puede deshacer.</value>
     <value>Desactivado de nuevo {0} veces</value>
   </data>
   <data name="BackgroundAskTitle" xml:space="preserve">
-    <value>¿Seguir comprobando en segundo plano?</value>
+    <value>¿Seguir buscando en segundo plano?</value>
   </data>
   <data name="BackgroundAskText" xml:space="preserve">
     <value>Ultimate Updater puede seguir ejecutando sus búsquedas programadas después de cerrarlo, para que sigas enterándote de las novedades.</value>
   </data>
   <data name="BackgroundAskYes" xml:space="preserve">
-    <value>Comprobar en segundo plano</value>
+    <value>Buscar en segundo plano</value>
   </data>
   <data name="BackgroundAskNo" xml:space="preserve">
     <value>Solo con la app abierta</value>

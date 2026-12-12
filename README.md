@@ -37,7 +37,7 @@ it in one go. A separate cleanup window frees disk space and runs Windows' own m
   of a row to read its release notes.
 - Uses each source's own install mechanism, so winget's manifest hashes, Windows Update's signatures and
   each package manager's checks still apply.
-- Scheduled scans only notify: nothing is installed until you click. The one exception is Scoop, which
+- Scheduled checks only notify: nothing is installed until you click. The one exception is Scoop, which
   refreshes its buckets before listing; that refresh can also update Scoop itself.
 - Never invents a version number. Game launchers and the Store get an "Open" button that takes you to
   their own update page.
@@ -161,7 +161,7 @@ No account, no ads. Nothing about you or your PC is sent to the author. The app 
 - the download hosts those sources name, with a header-only request to show the download size,
 - NVIDIA's driver lookup, which receives your GPU model and Windows version, when an NVIDIA GPU is present,
 - GitHub, for the app's own update check (automatic only when turned on in Settings, off by default), to
-  repair winget when you ask for it, and on every scan to look up the newest release of installed programs
+  repair winget when you ask for it, and on every check to look up the newest release of installed programs
   that publish their releases there: it receives their repository names (owner and project), taken from
   the program's own uninstall entry, plus the names of a few tools such as the gh extensions, deno, bun and
   uv, and GitLab, when you open the changelog of an update whose notes are published there (it receives
