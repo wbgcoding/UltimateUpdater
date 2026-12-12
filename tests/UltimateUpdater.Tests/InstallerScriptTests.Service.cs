@@ -181,4 +181,27 @@ public partial class InstallerScriptTests
         Assert.Contains("if ServiceInScope and OwnServiceExists then", Procedure(script, "procedure StopOwnServiceForFiles"));
         Assert.Contains("if not ServiceInScope then Exit;", Procedure(script, "procedure RemoveOwnService"));
     }
+
+    [Fact]
+    public void A_service_folder_level_must_also_have_an_admin_only_write_list()
+    {
+        var script = Script();
+
+        // FolderFinalPath refuses a level whose DACL lets anyone but the trusted principals change it,
+        // read from the same handle as the owner and the final path.
+        var final = Procedure(script, "function FolderFinalPath");
+        Assert.Matches(@"if not DaclIsAdminOnly\(Handle\) then\s+Exit;", final);
+
+        var dacl = Procedure(script, "function DaclIsAdminOnly");
+        Assert.Contains("GetSecurityInfoDacl", dacl);
+        Assert.Contains("GetAclInformation", dacl);
+        Assert.Contains("ReadAceHead", dacl);
+        // A missing DACL grants everyone full control.
+        Assert.Contains("if Dacl = 0 then Exit;", dacl);
+
+        // Same rights and principals as AdminOnlyDirectory.OnlyTrustedCanChange.
+        Assert.Contains("$500D0046", script);
+        foreach (var sid in new[] { "S-1-5-32-544", "S-1-5-18", "S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464", "S-1-3-0" })
+            Assert.Contains("'" + sid + "'", script);
+    }
 }
