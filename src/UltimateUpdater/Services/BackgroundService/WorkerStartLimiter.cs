@@ -5,11 +5,15 @@ namespace UltimateUpdater.Services.BackgroundService;
 /// <summary>
 /// Keeps the service from being used as an endless source of elevated processes: per account (SID) at most one worker
 /// is alive, and after a start the next one waits <see cref="Cooldown"/>. A start is reserved before it is made, so two
-/// requests at once cannot both pass; a start that fails gives the reservation back (nothing ran, nothing to wait for).
+/// requests at once cannot both pass; a start that fails holds the account only for the short <see cref="FailureCooldown"/>
+/// (nothing ran, so no worker to wait for), so a refused start cannot be retried in a tight loop.
 /// </summary>
 internal sealed class WorkerStartLimiter(Func<DateTimeOffset> clock, Func<int, DateTimeOffset, bool> isAlive)
 {
     internal static readonly TimeSpan Cooldown = TimeSpan.FromSeconds(60);
+
+    /// <summary>The wait after a start that failed or was refused: short, because no process came of it.</summary>
+    internal static readonly TimeSpan FailureCooldown = TimeSpan.FromSeconds(10);
 
     /// <summary>A pid counts as the worker only while its process began no later than the start was recorded (a reused pid begins later).</summary>
     private static readonly TimeSpan StartTolerance = TimeSpan.FromSeconds(2);
@@ -17,7 +21,7 @@ internal sealed class WorkerStartLimiter(Func<DateTimeOffset> clock, Func<int, D
     private readonly Lock _gate = new();
     private readonly Dictionary<string, Entry> _bySid = new(StringComparer.OrdinalIgnoreCase);
 
-    private sealed record Entry(int ProcessId, DateTimeOffset At);
+    private sealed record Entry(int ProcessId, DateTimeOffset At, bool Failed = false);
 
     internal WorkerStartLimiter()
         : this(() => DateTimeOffset.UtcNow, IsProcessOfStart)
@@ -36,8 +40,15 @@ internal sealed class WorkerStartLimiter(Func<DateTimeOffset> clock, Func<int, D
                 if (last.ProcessId == 0)
                     return false;
 
-                if (now - last.At < Cooldown || isAlive(last.ProcessId, last.At))
+                if (last.Failed)
+                {
+                    if (now - last.At < FailureCooldown)
+                        return false;
+                }
+                else if (now - last.At < Cooldown || isAlive(last.ProcessId, last.At))
+                {
                     return false;
+                }
             }
 
             _bySid[sid] = new Entry(0, now);
@@ -53,7 +64,7 @@ internal sealed class WorkerStartLimiter(Func<DateTimeOffset> clock, Func<int, D
             if (result.Started)
                 _bySid[sid] = new Entry(result.ProcessId, clock());
             else
-                _bySid.Remove(sid);
+                _bySid[sid] = new Entry(-1, clock(), Failed: true);
         }
     }
 

@@ -59,13 +59,40 @@ public sealed class WorkerStartLimiterTests
     }
 
     [Fact]
-    public void A_start_that_failed_gives_the_slot_back()
+    public void A_start_that_failed_gives_the_slot_back_after_the_short_cooldown()
+    {
+        var limiter = Limiter();
+        limiter.TryReserve(Sid);
+        limiter.Complete(Sid, LaunchResult.Refused(NotStarted.NoSession));
+        _now += WorkerStartLimiter.FailureCooldown;
+
+        Assert.True(limiter.TryReserve(Sid));
+    }
+
+    [Fact]
+    public void A_refused_start_still_blocks_the_next_one_for_the_cooldown()
+    {
+        var limiter = Limiter();
+        Assert.True(limiter.TryReserve(Sid));
+        limiter.Complete(Sid, LaunchResult.Refused(NotStarted.NoSession));
+
+        Assert.False(limiter.TryReserve(Sid));
+
+        _now += WorkerStartLimiter.FailureCooldown - TimeSpan.FromSeconds(1);
+        Assert.False(limiter.TryReserve(Sid));
+
+        _now += TimeSpan.FromSeconds(1);
+        Assert.True(limiter.TryReserve(Sid));
+    }
+
+    [Fact]
+    public void A_refused_start_does_not_block_another_account()
     {
         var limiter = Limiter();
         limiter.TryReserve(Sid);
         limiter.Complete(Sid, LaunchResult.Refused(NotStarted.NoSession));
 
-        Assert.True(limiter.TryReserve(Sid));
+        Assert.True(limiter.TryReserve(Other));
     }
 
     [Fact]
