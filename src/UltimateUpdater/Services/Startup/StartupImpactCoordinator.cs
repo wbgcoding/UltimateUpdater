@@ -20,6 +20,9 @@ internal interface IStartupImpactHost
 
     bool WasDeclined { get; }
 
+    /// <summary>True when the running worker was started by the background service: it runs only what the protected config allows, so a read-along job would be refused.</summary>
+    bool IsServiceSession { get; }
+
     /// <summary>Runs the "autostart-impact" job with an empty payload; <paramref name="allowStart"/> false never raises a prompt.</summary>
     Task<bool> RunAsync(object payload, Func<string, bool> onLine, bool allowStart, CancellationToken cancellationToken);
 }
@@ -30,6 +33,8 @@ internal sealed class ElevatedStartupImpactHost(ElevatedHost host) : IStartupImp
     public bool IsRunning => host.IsRunning;
 
     public bool WasDeclined => host.WasDeclined;
+
+    public bool IsServiceSession => host.IsServiceSession;
 
     public Task<bool> RunAsync(object payload, Func<string, bool> onLine, bool allowStart, CancellationToken cancellationToken) =>
         host.RunAsync(StartupImpactWorker.JobKind, payload, onLine, cancellationToken, exclusive: false, allowStart: allowStart);
@@ -119,13 +124,14 @@ internal sealed class StartupImpactCoordinator(
 
     /// <summary>
     /// Reads along in a session that is already elevated: only when the helper runs, only when the stored figures are
-    /// older than this boot, and at most once per run of the app. Never raises a prompt, never throws.
+    /// older than this boot, and at most once per run of the app. Never raises a prompt, never throws. A service-started
+    /// session is skipped without using up the attempt (the service refuses the job; a later prompt session may read along).
     /// </summary>
     internal async Task PiggybackAsync(IStartupImpactHost host, CancellationToken cancellationToken)
     {
         lock (_gate)
         {
-            if (_piggybackTried || !host.IsRunning)
+            if (_piggybackTried || !host.IsRunning || host.IsServiceSession)
                 return;
 
             _piggybackTried = true;

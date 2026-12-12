@@ -285,9 +285,10 @@ public sealed class StartupImpactTests : IDisposable
 
     // ---- coordinator ----
 
-    private sealed class FakeHost(StartupImpactSnapshot? snapshot, bool running = true, bool ran = true, bool declined = false) : IStartupImpactHost
+    private sealed class FakeHost(StartupImpactSnapshot? snapshot, bool running = true, bool ran = true, bool declined = false, bool serviceSession = false) : IStartupImpactHost
     {
         public int Runs { get; private set; }
+        public bool IsServiceSession { get; set; } = serviceSession;
         public bool? AllowStart { get; private set; }
         public object? Payload { get; private set; }
         public bool IsRunning => running;
@@ -400,6 +401,20 @@ public sealed class StartupImpactTests : IDisposable
         var running = new FakeHost(Snapshot());
         await coordinator.PiggybackAsync(running, CancellationToken.None);
         Assert.Equal(1, running.Runs);
+    }
+
+    [Fact]
+    public async Task The_read_along_skips_a_service_session_and_keeps_the_attempt_for_a_later_one()
+    {
+        var coordinator = Coordinator();
+        var host = new FakeHost(Snapshot(), serviceSession: true);
+
+        await coordinator.PiggybackAsync(host, CancellationToken.None);
+        Assert.Equal(0, host.Runs);
+
+        host.IsServiceSession = false;
+        await coordinator.PiggybackAsync(host, CancellationToken.None);
+        Assert.Equal(1, host.Runs);
     }
 
     [Fact]
