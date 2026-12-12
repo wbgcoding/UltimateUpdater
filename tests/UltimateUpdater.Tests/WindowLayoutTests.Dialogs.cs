@@ -1149,7 +1149,7 @@ public partial class WindowLayoutTests
         AssertRendered(result);
     }
 
-    /// <summary>The restart/shutdown countdown with a very long reason: the reason stops at six lines, nothing is clipped, in both themes and the longest language.</summary>
+    /// <summary>The restart/shutdown countdown with a very long reason: the reason shows six lines and scrolls for the rest, nothing is cut, in both themes and the longest language.</summary>
     [Theory]
     [InlineData("light")]
     [InlineData("dark")]
@@ -1171,7 +1171,12 @@ public partial class WindowLayoutTests
             result = WpfHarness.RenderWindow(window, $"power-action-{theme}-de", (int)window.Width, (int)window.MaxHeight);
 
             var reason = (System.Windows.Controls.TextBlock)window.FindName("ReasonBlock");
-            Assert.True(reason.ActualHeight <= 108.5, $"The reason grew to {reason.ActualHeight}px, past six lines.");
+            var scroll = window.FindName("ReasonScroll") as System.Windows.Controls.ScrollViewer;
+            Assert.NotNull(scroll);
+            Assert.True(scroll!.ActualHeight <= 108.5, $"The reason viewport grew to {scroll.ActualHeight}px, past six lines.");
+            Assert.Equal(System.Windows.TextTrimming.None, reason.TextTrimming);
+            Assert.True(reason.ActualHeight > 108.5, "The long reason should wrap fully, not be cut at six lines.");
+            Assert.True(scroll.ScrollableHeight >= reason.ActualHeight - scroll.ViewportHeight - 0.5, "The whole reason must be reachable by scrolling.");
             Assert.Equal("0:59", ((System.Windows.Controls.TextBlock)window.FindName("CountdownText")).Text);
 
             window.Close();

@@ -40,12 +40,13 @@
                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                 <TextBlock Text="{Binding BodyText}" FontSize="13" TextWrapping="Wrap" Margin="0,6,0,0"
                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                <!-- Six lines at 18 px, then an ellipsis; the full text stays in the tooltip. -->
-                <TextBlock x:Name="ReasonBlock" Text="{Binding ReasonText}" FontSize="12" TextWrapping="Wrap"
-                           TextTrimming="CharacterEllipsis" LineHeight="18" LineStackingStrategy="BlockLineHeight"
-                           MaxHeight="108" Margin="0,10,0,0"
-                           ToolTip="{Binding ReasonText}"
-                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                <!-- Six lines at 18 px visible; a longer reason wraps fully and scrolls, so none of it is cut. -->
+                <ScrollViewer x:Name="ReasonScroll" MaxHeight="108" Margin="0,10,0,0"
+                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <TextBlock x:Name="ReasonBlock" Text="{Binding ReasonText}" FontSize="12" TextWrapping="Wrap"
+                               LineHeight="18" LineStackingStrategy="BlockLineHeight"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </ScrollViewer>
             </StackPanel>
         </Grid>
 
