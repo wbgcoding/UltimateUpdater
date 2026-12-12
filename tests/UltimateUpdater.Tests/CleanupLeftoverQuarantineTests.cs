@@ -376,6 +376,41 @@ public sealed class CleanupLeftoverQuarantineTests
     }
 
     [Fact]
+    public async Task Old_program_folders_removed_in_the_uninstaller_get_a_history_row_that_restores_them()
+    {
+        using var tree = new LeftoverTree();
+        var folder = tree.Folder("AppData", "Roaming", "OldTool");
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+        var outcome = MoveUser(tree, [folder], [Candidate(folder)], root, out _);
+        Assert.False(Directory.Exists(folder));
+
+        var entry = UninstallerBackend.HistoryForOldProgramFolders(outcome, "Leftover programs");
+
+        Assert.NotNull(entry);
+        Assert.Equal("uninstaller", entry!.SourceId);
+        Assert.Equal("leftovers", entry.Action);
+        Assert.Equal(outcome.QuarantineUserFolder, entry.QuarantineUser);
+        var asked = new List<HistoryEntry>();
+        var row = new ViewModels.History.HistoryRowViewModel(entry, onRestoreLeftovers: e => { asked.Add(e); return Task.CompletedTask; });
+        Assert.True(row.CanRestoreLeftovers);
+        row.RestoreLeftoversCommand.Execute(null);
+        var asked1 = Assert.Single(asked);
+
+        var restored = await new QuarantineRestorer(new LoggingService(), tree.Roots).RestoreAsync(
+            QuarantineStore.ResolveFolder(root, asked1.QuarantineUser)!, LeftoverLane.User, CancellationToken.None);
+        Assert.Equal(new QuarantineRestoreResult(1, 0, 0), restored);
+        Assert.True(File.Exists(Path.Combine(folder, "data.txt")));
+    }
+
+    [Fact]
+    public void Old_program_folders_that_were_not_quarantined_leave_no_history_row()
+    {
+        Assert.Null(UninstallerBackend.HistoryForOldProgramFolders(new CleanupOutcome(0, 0, 1), "Leftover programs"));
+        Assert.Null(UninstallerBackend.HistoryForOldProgramFolders(
+            new CleanupOutcome(0, 1, 0, QuarantineUserFolder: @"..\evil"), "Leftover programs"));
+    }
+
+    [Fact]
     public void The_quarantine_folder_of_the_helper_travels_in_its_reply_and_reaches_the_outcome()
     {
         var command = new CleanupCommand
