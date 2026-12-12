@@ -3,6 +3,7 @@ using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
 using UltimateUpdater.Services.BackgroundService;
+using UltimateUpdater.Services.Support;
 
 namespace UltimateUpdater.Services.Elevation;
 
@@ -103,9 +104,23 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// the service never changes itself through its own worker. With a session running, that session decides (a prompt
     /// worker is reused, a service worker is bypassed); without one, a set service route would start the service's.
     /// Holds whatever the app's own elevation.
+    /// A job the user started (<paramref name="userInitiated"/>: not inside an automatic run) never uses the service
+    /// route or a service worker either: the limited worker refuses what is outside the automatic scope with a bare
+    /// "done", so an uninstall, restore or startup change made while a service worker lingers (an automatic run ended
+    /// but other work kept the session) would fail unexplained. And a lingering service worker with no route set is
+    /// no worker for any job: only a run that set the route may use it.
     /// </summary>
-    internal static bool NeedsPromptWorker(string kind, bool sessionRunning, bool sessionViaService, bool serviceRouteSet) =>
-        ServiceWorker.IsServiceKind(kind) && (sessionRunning ? sessionViaService : serviceRouteSet);
+    internal static bool NeedsPromptWorker(
+        string kind, bool sessionRunning, bool sessionViaService, bool serviceRouteSet, bool userInitiated = false)
+    {
+        var serviceOnly = ServiceWorker.IsServiceKind(kind) || userInitiated;
+        return sessionRunning
+            ? sessionViaService && (serviceOnly || !serviceRouteSet)
+            : serviceRouteSet && serviceOnly;
+    }
+
+    /// <summary>True for work the user started: neither flagged background by the caller nor inside an automatic run.</summary>
+    private static bool IsUserInitiated(bool background) => !background && !BackgroundScope.IsActive;
 
     /// <summary>
     /// Raised right before the consent prompt, only when no worker runs yet and the caller passed an
@@ -155,10 +170,11 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
 
     /// <summary>Test-only seam: adopts a ready-made pair of streams as the live session, as the end of a real
     /// start does, so the pump and its cleanup can be driven without an elevated process.</summary>
-    internal void AttachSessionForTest(StreamReader reader, StreamWriter writer)
+    internal void AttachSessionForTest(StreamReader reader, StreamWriter writer, bool viaService = false)
     {
         _reader = reader;
         _writer = writer;
+        _sessionViaService = viaService;
         var generation = ++_generation;
         var sessionEnded = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _sessionEnded = sessionEnded;
@@ -452,13 +468,15 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         bool exclusive = true, ElevatedJobHandle? handle = null, bool allowStart = true,
         CancellationToken stopWhenIdle = default, bool background = false, ElevationSummary? summary = null)
     {
-        if (NeedsPromptWorker(kind, IsRunning, _sessionViaService, ServiceRoute is not null))
+        var userInitiated = IsUserInitiated(background);
+        if (NeedsPromptWorker(kind, IsRunning, _sessionViaService, ServiceRoute is not null, userInitiated))
         {
-            // With a route set an unattended run is going on: its contract is no consent prompt, so the prompt host is only
-            // used when it already runs and never starts its worker then.
+            // An unattended job with a route set belongs to a run whose contract is no consent prompt, so the prompt host is
+            // only used when it already runs and never starts its worker then. A job the user started may always raise the
+            // prompt, also while a route or a service worker lingers from an automatic run.
             return await PromptHost().RunAsync(
-                kind, payload, onLine, cancellationToken, exclusive, handle, allowStart && ServiceRoute is null, stopWhenIdle,
-                background, summary);
+                kind, payload, onLine, cancellationToken, exclusive, handle, allowStart && (userInitiated || ServiceRoute is null),
+                stopWhenIdle, background, summary);
         }
 
         // A job that may not start the helper never enters the start sequence: if the helper ended right after

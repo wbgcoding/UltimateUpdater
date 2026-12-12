@@ -1,5 +1,6 @@
 using UltimateUpdater.Services.BackgroundService;
 using UltimateUpdater.Services.Elevation;
+using UltimateUpdater.Services.Support;
 
 namespace UltimateUpdater.Tests;
 
@@ -70,7 +71,10 @@ public sealed class ServiceJobRoutingTests
             ServiceRoute = (_, _) => { routeCalls++; return Task.FromResult<int?>(null); },
         };
 
-        var ran = await shared.RunAsync("cleanup", new { }, _ => false, CancellationToken.None);
+        // Inside an automatic run (background scope): that job keeps the service route.
+        bool ran;
+        using (BackgroundScope.Enter())
+            ran = await shared.RunAsync("cleanup", new { }, _ => false, CancellationToken.None);
 
         Assert.False(ran);
         Assert.Equal(1, routeCalls);
@@ -109,8 +113,29 @@ public sealed class ServiceJobRoutingTests
             PromptHostForTest = () => prompt,
         };
 
-        Assert.False(await shared.RunAsync("service-remove", new { }, _ => false, CancellationToken.None));
+        // The unattended run marks its work as background; only that kind of job is refused a prompt.
+        using (BackgroundScope.Enter())
+            Assert.False(await shared.RunAsync("service-remove", new { }, _ => false, CancellationToken.None));
+
         Assert.Equal(0, prompts);
+    }
+
+    [Fact]
+    public async Task A_service_job_the_user_starts_raises_the_prompt_even_while_a_route_lingers_from_an_automatic_run()
+    {
+        var prompts = 0;
+        await using var prompt = new ElevatedHost(new LoggingService())
+        {
+            StartWorkerForTest = _ => { prompts++; return null; },
+        };
+        await using var shared = new ElevatedHost(new LoggingService())
+        {
+            ServiceRoute = (_, _) => Task.FromResult<int?>(null),
+            PromptHostForTest = () => prompt,
+        };
+
+        Assert.False(await shared.RunAsync("service-remove", new { }, _ => false, CancellationToken.None));
+        Assert.Equal(1, prompts);
     }
 
     [Fact]
