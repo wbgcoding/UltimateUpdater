@@ -224,7 +224,7 @@ public class AutomationNameTests
     /// The content is measured itself: a window that was never shown reports itself collapsed and measures to
     /// nothing, so laying out the Window would leave an empty visual tree for the walk.
     /// </summary>
-    private static FrameworkElement Arrange(Window window)
+    internal static FrameworkElement Arrange(Window window)
     {
         var root = (FrameworkElement)window.Content;
         var width = double.IsNaN(window.Width) ? 900 : Math.Max(window.Width, 600);
@@ -258,7 +258,7 @@ public class AutomationNameTests
         }
     }
 
-    private static IEnumerable<(string Name, Window Window)> BuildWindows()
+    internal static IEnumerable<(string Name, Window Window)> BuildWindows()
     {
         foreach (var built in AccessibilityWalkTests.BuildWindows())
             yield return built;
