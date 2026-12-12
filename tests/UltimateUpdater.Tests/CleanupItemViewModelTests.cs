@@ -75,6 +75,32 @@ public class CleanupItemViewModelTests
         });
     }
 
+    /// <summary>A completed measure whose only part is an empty folder (0 B) makes the row measured: "nothing found", never an empty or "not measured" cell.</summary>
+    [Fact]
+    public void Disk_cleanup_with_a_measured_empty_part_is_measured_and_says_nothing_found()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var target = CleanupCatalog.Build().First(t => t.Kind == CleanupKind.DiskCleanup);
+            var item = new CleanupItemViewModel(target, () => { });
+            Assert.False(item.ShowsNothingFound);
+
+            item.IsAdminUnmeasured = false;
+            item.SetEntries(
+            [
+                new CleanupEntry(@"C:\\x\\DO", "Delivery Optimization files", 0, 0, DateTimeOffset.MinValue, DateTimeOffset.MinValue, CleanupEntryType.Cache),
+            ]);
+            item.Bytes = 0;
+            item.Files = 0;
+            item.IsScanning = false;
+
+            Assert.False(item.HasUnknownSize);
+            Assert.True(item.ShowsNothingFound);
+            Assert.False(item.ShowsAdminUnmeasured);
+            Assert.True(item.HasSizeCell);
+        });
+    }
+
     /// <summary>Disk Cleanup has a size once a part is measured; its parts are information only and cannot be left out.</summary>
     [Fact]
     public void Disk_cleanup_shows_a_size_once_a_part_is_measured_and_its_parts_cannot_be_unticked()

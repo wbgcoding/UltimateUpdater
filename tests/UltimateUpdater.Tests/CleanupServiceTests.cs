@@ -1155,6 +1155,33 @@ public class CleanupServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task Disk_cleanup_part_with_an_empty_folder_is_measured_as_zero_and_a_missing_one_is_not()
+    {
+        var emptyDelivery = PartFolder("do-empty");
+        var missing = Path.Combine(_root, "parts", "do-gone");
+
+        var service = new CleanupService(_logging)
+        {
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [emptyDelivery] : [missing],
+        };
+
+        var scan = await service.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+
+        // The empty folder is a real measurement (0 B), the missing one gives no entry.
+        var entry = Assert.Single(scan.Entries!);
+        Assert.Equal(CleanupEntryType.Cache, entry.Type);
+        Assert.Equal(0, entry.Bytes);
+        Assert.Equal(0, entry.Files);
+        Assert.Equal(0, scan.Bytes);
+
+        // Nothing freed by an empty part, and no failure.
+        var outcome = service.FreedByParts(scan.Entries!, CancellationToken.None);
+        Assert.Equal(0, outcome.FreedBytes);
+        Assert.False(outcome.Failed);
+    }
+
+    [Fact]
     public void Disk_cleanup_freed_is_before_minus_after()
     {
         var delivery = PartFolder("do2", ("a.bin", 1000), ("b.bin", 500));

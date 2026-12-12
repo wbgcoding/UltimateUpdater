@@ -80,11 +80,13 @@ public partial class CleanupService
             var files = 0;
             var oldest = DateTimeOffset.MaxValue;
             var newest = DateTimeOffset.MinValue;
+            var folderRead = false;
             foreach (var folder in DiskCleanupFolders?.Invoke(part) ?? part.Folders())
             {
                 if (!Path.IsPathFullyQualified(folder) || !Directory.Exists(folder) || !CleanupSafety.IsLocalPathWithoutLinks(folder))
                     continue;
 
+                folderRead = true;
                 foreach (var file in EnumerateFileDetails(folder, [], cancellationToken))
                 {
                     bytes += file.Length;
@@ -97,8 +99,13 @@ public partial class CleanupService
                 }
             }
 
-            if (files == 0)
+            // A folder that was read and is empty IS a measurement (0 B): the row then counts as measured and
+            // says "nothing found". Only a part without any readable folder stays unmeasured.
+            if (!folderRead)
                 continue;
+
+            if (files == 0)
+                oldest = newest = DateTimeOffset.MinValue;
 
             entries.Add(new CleanupEntry(
                 part.EntryPath(), LocalizationService.Instance[part.NameKey], bytes, files, oldest, newest, part.Type));
