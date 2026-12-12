@@ -99,7 +99,8 @@ public partial class MainViewModel
                 row.IsSnoozed,
                 _installQueue.RequiresElevation(row.Item, InstallAction.Install),
                 AutoUpdateSelector.IsOwnApp(row.Item.Id, row.Name),
-                _installBlockers.Detect(row.Item, snapshot)?.ProcessNames ?? []));
+                _installBlockers.Detect(row.Item, snapshot)?.ProcessNames ?? [],
+                InstallsWholeSource: _sources.FirstOrDefault(s => s.Id == row.SourceId)?.InstallsWholeSource ?? false));
         }
 
         // The candidates carry the running programs themselves; the selector only asks whether there are any.
