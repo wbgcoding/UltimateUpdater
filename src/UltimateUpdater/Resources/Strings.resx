@@ -610,7 +610,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>The background service could not be set up. Scheduled runs use the Windows Task Scheduler instead.</value>
   </data>
   <data name="ServiceInstallRootUntrusted" xml:space="preserve">
-    <value>The background service could not be set up: the folder C:\ProgramData\UltimateUpdater was created by another account or is a link. Have an administrator remove or rename it, then try again. Scheduled runs use the Windows Task Scheduler instead.</value>
+    <value>The background service could not be set up: the folder {0} was created by another account or is a link. Have an administrator remove or rename it, then try again. Scheduled runs use the Windows Task Scheduler instead.</value>
   </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>The background service could not be removed. It stays on.</value>

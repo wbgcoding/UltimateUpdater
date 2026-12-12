@@ -610,7 +610,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Arka plan hizmeti kurulamadı. Zamanlanmış çalıştırmalar bunun yerine Windows Görev Zamanlayıcı'yı kullanır.</value>
   </data>
   <data name="ServiceInstallRootUntrusted" xml:space="preserve">
-    <value>Arka plan hizmeti kurulamadı: C:\ProgramData\UltimateUpdater klasörü başka bir hesap tarafından oluşturulmuş ya da bir bağlantı. Bir yönetici klasörü silmeli veya yeniden adlandırmalı, ardından yeniden deneyin. Zamanlanmış çalıştırmalar bunun yerine Windows Görev Zamanlayıcı'yı kullanır.</value>
+    <value>Arka plan hizmeti kurulamadı: {0} klasörü başka bir hesap tarafından oluşturulmuş ya da bir bağlantı. Bir yönetici klasörü silmeli veya yeniden adlandırmalı, ardından yeniden deneyin. Zamanlanmış çalıştırmalar bunun yerine Windows Görev Zamanlayıcı'yı kullanır.</value>
   </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Arka plan hizmeti kaldırılamadı. Açık kalır.</value>

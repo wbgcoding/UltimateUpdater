@@ -52,7 +52,8 @@ internal sealed class ServiceSetup(
             }
 
             _failedThisRun = true;
-            await ShowAsync(InstallFailureKey(_lastError));
+            var failureKey = InstallFailureKey(_lastError);
+            await (failureKey == "ServiceInstallRootUntrusted" ? ShowAsync(failureKey, UntrustedRootFolder()) : ShowAsync(failureKey));
             routeChanged();
         }
         finally
@@ -91,11 +92,20 @@ internal sealed class ServiceSetup(
             loc["ServiceConsentTitle"], loc["ServiceConsentBody"], loc["ServiceConsentOk"], loc["ServiceConsentNo"])).Task;
     }
 
-    private static Task ShowAsync(string key)
+    private static Task ShowAsync(string key, params object[] arguments)
     {
         var dispatcher = Application.Current.Dispatcher;
-        return dispatcher.InvokeAsync(() => Dialogs.Warn(LocalizationService.Instance[key])).Task;
+        return dispatcher.InvokeAsync(() => Dialogs.Warn(FormatMessage(key, arguments))).Task;
     }
+
+    /// <summary>The localized text with its arguments; a text without placeholders is returned as it is.</summary>
+    internal static string FormatMessage(string key, params object[] arguments) =>
+        arguments.Length == 0
+            ? LocalizationService.Instance[key]
+            : string.Format(System.Globalization.CultureInfo.CurrentCulture, LocalizationService.Instance[key], arguments);
+
+    /// <summary>The folder the untrusted-root message names: the real one on this machine, never a fixed drive letter.</summary>
+    internal static string UntrustedRootFolder() => ServiceFolders.Default().AppRoot;
 
     private async Task<bool> RunAsync(string kind)
     {

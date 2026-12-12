@@ -610,7 +610,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>无法设置后台服务。计划运行改用 Windows 任务计划程序。</value>
   </data>
   <data name="ServiceInstallRootUntrusted" xml:space="preserve">
-    <value>无法设置后台服务：文件夹 C:\ProgramData\UltimateUpdater 由其他账户创建，或是一个链接。请让管理员删除或重命名它，然后重试。计划运行改用 Windows 任务计划程序。</value>
+    <value>无法设置后台服务：文件夹 {0} 由其他账户创建，或是一个链接。请让管理员删除或重命名它，然后重试。计划运行改用 Windows 任务计划程序。</value>
   </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>无法移除后台服务。它保持开启。</value>

@@ -610,7 +610,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>バックグラウンドサービスを設定できませんでした。予定された実行は代わりに Windows のタスク スケジューラを使います。</value>
   </data>
   <data name="ServiceInstallRootUntrusted" xml:space="preserve">
-    <value>バックグラウンドサービスを設定できませんでした。フォルダー C:\ProgramData\UltimateUpdater が別のアカウントによって作られたか、リンクになっています。管理者が削除または名前変更してから、もう一度お試しください。予定された実行は代わりに Windows のタスク スケジューラを使います。</value>
+    <value>バックグラウンドサービスを設定できませんでした。フォルダー {0} が別のアカウントによって作られたか、リンクになっています。管理者が削除または名前変更してから、もう一度お試しください。予定された実行は代わりに Windows のタスク スケジューラを使います。</value>
   </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>バックグラウンドサービスを削除できませんでした。オンのままです。</value>

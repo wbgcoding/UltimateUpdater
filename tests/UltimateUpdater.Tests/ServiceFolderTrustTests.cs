@@ -143,6 +143,29 @@ public sealed class ServiceFolderTrustTests : IDisposable
     }
 
     [Fact]
+    public void The_untrusted_root_message_names_the_real_folder_in_every_language()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "UltimateUpdater.slnx")))
+            directory = directory.Parent;
+        Assert.NotNull(directory);
+
+        var files = Directory.GetFiles(Path.Combine(directory!.FullName, "src", "UltimateUpdater", "Resources"), "Strings*.resx");
+        Assert.NotEmpty(files);
+        foreach (var file in files)
+        {
+            var value = System.Xml.Linq.XDocument.Load(file).Root!.Elements("data")
+                .Single(e => e.Attribute("name")!.Value == "ServiceInstallRootUntrusted").Element("value")!.Value;
+            Assert.Contains("{0}", value);
+            Assert.DoesNotContain("ProgramData", value);
+        }
+
+        var folder = ServiceSetup.UntrustedRootFolder();
+        Assert.True(Path.IsPathRooted(folder));
+        Assert.EndsWith("UltimateUpdater", folder);
+    }
+
+    [Fact]
     public void The_state_is_written_atomically_read_back_and_an_oversized_file_counts_as_empty()
     {
         var folders = ServiceFolders.Default();
