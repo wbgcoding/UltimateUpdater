@@ -4457,6 +4457,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker çalışmıyor, bu yüzden derleme önbelleği ölçülemiyor.</value>
   </data>
+  <data name="CleanupDiskCleanupAlreadyRunning" xml:space="preserve">
+    <value>Disk Temizleme zaten çalışıyor. Bittikten sonra yeniden deneyin.</value>
+  </data>
   <data name="CleanupOldDotnet" xml:space="preserve">
     <value>Eski .NET sürümleri</value>
   </data>

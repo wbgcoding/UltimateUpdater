@@ -4457,6 +4457,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker が実行されていないため、ビルドキャッシュのサイズを測定できません。</value>
   </data>
+  <data name="CleanupDiskCleanupAlreadyRunning" xml:space="preserve">
+    <value>ディスク クリーンアップはすでに実行中です。終わってからもう一度お試しください。</value>
+  </data>
   <data name="CleanupOldDotnet" xml:space="preserve">
     <value>古い .NET バージョン</value>
   </data>

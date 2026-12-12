@@ -50,6 +50,9 @@ public partial class CleanupViewModel
         }
     }
 
+    private static bool IsSkipKeyShape(string? key) =>
+        key is { Length: > 7 and < 80 } && key.StartsWith("Cleanup", StringComparison.Ordinal) && key.All(char.IsAsciiLetterOrDigit);
+
     /// <summary>One target's small state machine: "progress" updates the ring until "result" arrives, after which further "progress" is dropped. The handler serves one target at a time, so a plain sequence of calls reproduces the race without an elevated worker.</summary>
     internal static (SingleTargetCleanupState State, CleanupProgress? ProgressToApply) ApplySingleTargetMessage(
         SingleTargetCleanupState state, CleanupWorkerMessage message)
@@ -62,6 +65,8 @@ public partial class CleanupViewModel
                 TimedOut: message.TimedOut, ProtectedFiles: message.ProtectedFiles, ProtectedBytes: message.ProtectedBytes,
                 RepairResult: message.RepairResult, Failed: message.Failed, ExitCode: message.ExitCode,
                 QuarantinedBytes: message.QuarantinedBytes,
+                // The reason text key is only looked up in this app's own strings, so a key from the pipe must look like one.
+                SkipKey: IsSkipKeyShape(message.SkipKey) ? message.SkipKey : null,
                 // A name from the pipe is only kept in the shape this app gives its folders; the restore resolves it again.
                 QuarantineMachineFolder: Services.Uninstall.QuarantineStore.IsFolderName(message.QuarantineFolder) ? message.QuarantineFolder : null);
             return (state with { Finished = true, Outcome = outcome }, null);

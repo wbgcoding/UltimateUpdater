@@ -4457,6 +4457,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker draait niet, daarom kan de buildcache niet worden gemeten.</value>
   </data>
+  <data name="CleanupDiskCleanupAlreadyRunning" xml:space="preserve">
+    <value>Schijfopruiming loopt al. Probeer het opnieuw als ze klaar is.</value>
+  </data>
   <data name="CleanupOldDotnet" xml:space="preserve">
     <value>Oudere .NET-versies</value>
   </data>

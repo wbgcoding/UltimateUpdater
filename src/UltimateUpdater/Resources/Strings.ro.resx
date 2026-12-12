@@ -4457,6 +4457,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker nu rulează, de aceea cache-ul de build nu poate fi măsurat.</value>
   </data>
+  <data name="CleanupDiskCleanupAlreadyRunning" xml:space="preserve">
+    <value>Curățarea discului rulează deja. Încearcă din nou după ce se termină.</value>
+  </data>
   <data name="CleanupOldDotnet" xml:space="preserve">
     <value>Versiuni .NET mai vechi</value>
   </data>

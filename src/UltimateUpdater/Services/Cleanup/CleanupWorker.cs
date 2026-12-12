@@ -605,6 +605,7 @@ public static class CleanupWorker
             ProtectedBytes = outcome.ProtectedBytes,
             Stopped = outcome.WasStopped,
             TimedOut = outcome.TimedOut,
+            SkipKey = outcome.SkipKey,
             Failed = outcome.Failed,
             ExitCode = outcome.ExitCode,
             RepairResult = outcome.RepairResult,

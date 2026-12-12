@@ -4457,6 +4457,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker 未运行,因此无法测量其构建缓存。</value>
   </data>
+  <data name="CleanupDiskCleanupAlreadyRunning" xml:space="preserve">
+    <value>磁盘清理已在运行。请在其完成后再试。</value>
+  </data>
   <data name="CleanupOldDotnet" xml:space="preserve">
     <value>旧版 .NET</value>
   </data>

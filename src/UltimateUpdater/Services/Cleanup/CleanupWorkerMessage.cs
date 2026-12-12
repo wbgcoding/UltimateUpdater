@@ -44,6 +44,10 @@ public sealed class CleanupWorkerMessage
     /// (see <see cref="CleanupOutcome.TimedOut"/>).</summary>
     public bool TimedOut { get; set; }
 
+    /// <summary>Set only on a "result" message: the text key of the reason the row was left as it is without
+    /// being a failure (see <see cref="CleanupOutcome.SkipKey"/>).</summary>
+    public string? SkipKey { get; set; }
+
     /// <summary>Set only on a "result" message: a tool the target runs failed or could not be started
     /// (see <see cref="CleanupOutcome.Failed"/>).</summary>
     public bool Failed { get; set; }

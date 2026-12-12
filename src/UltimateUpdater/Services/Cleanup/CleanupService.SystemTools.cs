@@ -94,6 +94,25 @@ public partial class CleanupService
 
     internal Func<bool>? SagesetProfileWriter { get; init; }
 
+    /// <summary>Test seam: whether a cleanmgr process is already running. Null = look at the process list.</summary>
+    internal Func<bool>? CleanmgrRunning { get; init; }
+
+    private bool IsCleanmgrRunning()
+    {
+        if (CleanmgrRunning is { } seam)
+            return seam();
+        var found = System.Diagnostics.Process.GetProcessesByName("cleanmgr");
+        try
+        {
+            return found.Length > 0;
+        }
+        finally
+        {
+            foreach (var process in found)
+                process.Dispose();
+        }
+    }
+
     /// <summary>Test seam: what the unattended profile wrote and removed, as (sageset number, handlers). Null = the registry.</summary>
     internal Func<int, IReadOnlyList<string>, bool>? SagesetProfileWriterFor { get; init; }
 
@@ -135,6 +154,14 @@ public partial class CleanupService
         {
             logging.Warn($"Cleanup: previous Windows installations not removed: '{untrusted}' is not owned by the system.");
             return CleanupOutcome.Failure();
+        }
+
+        // A cleanmgr from an earlier run is still going (it can outlive the dialog that started it). A second
+        // one would exit at once and the row would claim "done, 0 B freed" for a run that never happened.
+        if (IsCleanmgrRunning())
+        {
+            logging.Warn("Cleanup: Disk Cleanup was not started: cleanmgr.exe is already running.");
+            return new CleanupOutcome(0, 0, 0, SkipKey: "CleanupDiskCleanupAlreadyRunning");
         }
 
         // Without admin the profile cannot be written, and starting cleanmgr with its OWN dialogs would

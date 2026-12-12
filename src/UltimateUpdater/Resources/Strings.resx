@@ -4457,6 +4457,9 @@ Continue with admin rights?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker is not running, so its build cache cannot be measured.</value>
   </data>
+  <data name="CleanupDiskCleanupAlreadyRunning" xml:space="preserve">
+    <value>Disk Cleanup is already running. Try again once it has finished.</value>
+  </data>
   <data name="CleanupOldDotnet" xml:space="preserve">
     <value>Older .NET versions</value>
   </data>

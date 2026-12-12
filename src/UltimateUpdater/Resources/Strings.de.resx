@@ -4457,6 +4457,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker läuft nicht, deshalb lässt sich sein Build-Cache nicht messen.</value>
   </data>
+  <data name="CleanupDiskCleanupAlreadyRunning" xml:space="preserve">
+    <value>Die Datenträgerbereinigung läuft bereits. Bitte erneut versuchen, wenn sie fertig ist.</value>
+  </data>
   <data name="CleanupOldDotnet" xml:space="preserve">
     <value>Ältere .NET-Versionen</value>
   </data>

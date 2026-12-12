@@ -4457,6 +4457,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupDockerNotRunning" xml:space="preserve">
     <value>Docker non è in esecuzione, quindi la sua cache di build non può essere misurata.</value>
   </data>
+  <data name="CleanupDiskCleanupAlreadyRunning" xml:space="preserve">
+    <value>La Pulizia disco è già in corso. Riprova quando ha finito.</value>
+  </data>
   <data name="CleanupOldDotnet" xml:space="preserve">
     <value>Versioni precedenti di .NET</value>
   </data>
