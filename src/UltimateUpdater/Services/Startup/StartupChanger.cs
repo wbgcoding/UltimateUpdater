@@ -96,9 +96,11 @@ internal sealed partial class StartupChanger
         var folder = registryBackup?.BackupFolder ?? RegistryCleanupSettings.DefaultBackupFolder;
         var retention = registryBackup?.RetentionCount ?? 5;
         _backup = options.Backup ?? ((roots, token) =>
-            RegistryBackupService.BackupRootsBeforeWriteAsync(roots, folder, retention, logging, token));
+            RegistryBackupService.BackupRootsBeforeWriteAsync(
+                roots, folder, retention, logging, token, filePrefix: RegistryBackupService.ChangeFilePrefix));
         _backupValues = options.BackupValues ?? ((roots, token) =>
-            RegistryBackupService.BackupRootsBeforeWriteAsync(roots, folder, retention, logging, token, valuesOnly: true));
+            RegistryBackupService.BackupRootsBeforeWriteAsync(
+                roots, folder, retention, logging, token, valuesOnly: true, filePrefix: RegistryBackupService.ChangeFilePrefix));
         _recycle = options.Recycle ?? (path => RecycleBinDeleter.DeleteToRecycleBin(path, logging));
         _launch = options.Launch ?? ((target, arguments) => UriLauncher.LaunchDetached(target, logging, arguments: arguments));
         _openFolder = options.OpenFolder ?? (path => UriLauncher.LaunchFolderDetached(path, logging));

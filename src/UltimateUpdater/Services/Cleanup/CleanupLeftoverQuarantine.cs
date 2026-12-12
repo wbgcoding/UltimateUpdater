@@ -32,10 +32,12 @@ internal static class CleanupLeftoverQuarantine
                 : QuarantineSession.OpenMachine(ProgramName, logging),
             () => Prune(lane, logging));
 
-    /// <summary>The same with the discovery, the roots, the quarantine session and the prune supplied (a test points them at a temp tree).</summary>
+    /// <summary>The same with the discovery, the roots, the quarantine session and the prune supplied (a test points
+    /// them at a temp tree). <paramref name="afterMove"/> runs after each pick was handled (a test stops the run there).</summary>
     internal static CleanupOutcome Move(
         IReadOnlyCollection<string> selectedPaths, LeftoverLane lane, LoggingService logging, CancellationToken ct,
-        Func<IReadOnlyList<LeftoverCandidate>> discover, LeftoverRoots roots, Func<QuarantineSession?> openSession, Action prune)
+        Func<IReadOnlyList<LeftoverCandidate>> discover, LeftoverRoots roots, Func<QuarantineSession?> openSession, Action prune,
+        Action<int>? afterMove = null)
     {
         if (selectedPaths is not { Count: > 0 })
             return new CleanupOutcome(0, 0, 0);
@@ -60,6 +62,8 @@ internal static class CleanupLeftoverQuarantine
 
         long quarantined = 0;
         var moved = 0;
+        var stopped = false;
+        var failed = false;
         if (picks.Count > 0)
         {
             using var session = openSession();
@@ -70,20 +74,49 @@ internal static class CleanupLeftoverQuarantine
             }
             else
             {
+                // Picks not yet handled: whatever a stop or a failure leaves behind was never tried and counts as skipped.
+                var pending = picks.Count;
                 foreach (var pick in picks)
                 {
-                    ct.ThrowIfCancellationRequested();
-                    var item = new LeftoverItem(LeftoverKind.Folder, lane, pick.Path, pick.DisplayName, true, pick.SizeBytes);
-                    if (session.TryMove(item))
+                    // A stop part-way keeps what already moved: those folders sit in the quarantine, so the
+                    // outcome has to name them (and the prune below still runs).
+                    if (ct.IsCancellationRequested)
                     {
-                        quarantined += pick.SizeBytes;
-                        moved++;
+                        stopped = true;
+                        break;
                     }
-                    else
+
+                    var item = new LeftoverItem(LeftoverKind.Folder, lane, pick.Path, pick.DisplayName, true, pick.SizeBytes);
+                    try
                     {
-                        skipped++;
+                        if (session.TryMove(item))
+                        {
+                            quarantined += pick.SizeBytes;
+                            moved++;
+                        }
+                        else
+                        {
+                            skipped++;
+                        }
+
+                        pending--;
+                        afterMove?.Invoke(moved);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        stopped = true;
+                        break;
+                    }
+                    catch (Exception ex)
+                    {
+                        // What already moved sits in the quarantine: the outcome names it, flagged as failed.
+                        logging.Error("Cleanup leftovers: the quarantine failed part-way", ex);
+                        failed = true;
+                        break;
                     }
                 }
+
+                skipped += pending;
             }
         }
 
@@ -91,7 +124,7 @@ internal static class CleanupLeftoverQuarantine
         prune();
 
         // A same-drive move frees nothing on the drive for 14 days: the figure is reported as quarantined, never as freed.
-        return new CleanupOutcome(0, moved, skipped, QuarantinedBytes: quarantined);
+        return new CleanupOutcome(0, moved, skipped, WasStopped: stopped, QuarantinedBytes: quarantined, Failed: failed);
     }
 
     private static void Prune(LeftoverLane lane, LoggingService logging)

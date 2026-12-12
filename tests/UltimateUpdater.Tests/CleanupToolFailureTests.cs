@@ -228,6 +228,7 @@ public class CleanupToolFailureTests : IDisposable
         File.WriteAllBytes(Path.Combine(folder, "a.bin"), new byte[1000]);
         File.WriteAllBytes(Path.Combine(folder, "b.bin"), new byte[500]);
         var script = Script("cleanmgr-del.cmd", $"del \"{Path.Combine(folder, "b.bin")}\"");
+        var lostAllocated = TestSizes.Allocated(Path.Combine(folder, "b.bin"));
 
         var outcome = await new CleanupService(_logging)
         {
@@ -238,7 +239,7 @@ public class CleanupToolFailureTests : IDisposable
         }.CleanAsync(DiskCleanupTarget(), null, CancellationToken.None);
 
         Assert.False(outcome.Failed);
-        Assert.Equal(500, outcome.FreedBytes);
+        Assert.Equal(lostAllocated, outcome.FreedBytes);
     }
 
     [Fact]

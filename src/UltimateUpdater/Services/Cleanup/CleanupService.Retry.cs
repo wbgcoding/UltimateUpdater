@@ -38,15 +38,16 @@ public partial class CleanupService
     /// file goes through the same gates as the first pass (the target's folder is safe and locked, the file
     /// is inside that folder by its final path, the age rule and the detail-list exclusions hold, no link,
     /// no own data). A path under none of the target's folders is refused and changes nothing.
+    /// <paramref name="pause"/> is held between two files, like in the first pass: a paused run stops deleting here too.
     /// </summary>
     public virtual Task<CleanupRetryResult> RetryInUseAsync(
         CleanupTarget target, IReadOnlyList<string> paths, CancellationToken cancellationToken,
-        IReadOnlyCollection<string>? excludedEntryPaths = null, bool recycleInsteadOfDelete = false) =>
-        Task.Run(() => RetryInUse(target, paths, excludedEntryPaths, recycleInsteadOfDelete, cancellationToken), cancellationToken);
+        IReadOnlyCollection<string>? excludedEntryPaths = null, bool recycleInsteadOfDelete = false, PauseGate? pause = null) =>
+        Task.Run(() => RetryInUse(target, paths, excludedEntryPaths, recycleInsteadOfDelete, pause, cancellationToken), cancellationToken);
 
     private CleanupRetryResult RetryInUse(
         CleanupTarget target, IReadOnlyList<string> paths, IReadOnlyCollection<string>? excludedEntryPaths,
-        bool recycleInsteadOfDelete, CancellationToken cancellationToken)
+        bool recycleInsteadOfDelete, PauseGate? pause, CancellationToken cancellationToken)
     {
         if (paths.Count == 0 || target.Kind is not (CleanupKind.Directories or CleanupKind.AppCacheSweep))
             return default;
@@ -96,6 +97,7 @@ public partial class CleanupService
 
             foreach (var file in inside)
             {
+                pause?.Wait(cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
 
                 if (!CleanupSafety.IsDeletableFile(directory, file)
@@ -140,14 +142,14 @@ public partial class CleanupService
     /// folds the gain into the outcome, or returns it unchanged when there is nothing to retry.</summary>
     internal async Task<CleanupOutcome> RetryInUseOnceAsync(
         CleanupTarget target, CleanupOutcome outcome, IReadOnlyCollection<string>? excludedEntryPaths,
-        bool recycleInsteadOfDelete, CancellationToken cancellationToken)
+        bool recycleInsteadOfDelete, CancellationToken cancellationToken, PauseGate? pause = null)
     {
         if (outcome.InUsePaths is not { Count: > 0 } paths || outcome.WasStopped)
             return outcome;
 
         await Task.Delay(RetryDelay, cancellationToken);
         BeforeRetryForTest.Value?.Invoke();
-        var result = await RetryInUseAsync(target, paths, cancellationToken, excludedEntryPaths, recycleInsteadOfDelete);
+        var result = await RetryInUseAsync(target, paths, cancellationToken, excludedEntryPaths, recycleInsteadOfDelete, pause);
         return result.ApplyTo(outcome);
     }
 }

@@ -122,6 +122,43 @@ public partial class CleanupViewModelTests
     }
 
     [Fact]
+    public void A_search_that_matches_one_detail_row_cuts_the_run_down_to_that_row()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var row = Find(viewModel, "thumbnail-cache");
+        var now = DateTimeOffset.UtcNow;
+        row.Bytes = 700;
+        row.Files = 3;
+        row.SetEntries(
+        [
+            new CleanupEntry(@"C:\Fake\Alpha", "Alpha", 100, 1, now, now, CleanupEntryType.Cache),
+            new CleanupEntry(@"C:\Fake\Xqzvwkfolder", "Xqzvwkfolder", 400, 1, now, now, CleanupEntryType.Cache),
+            new CleanupEntry(@"C:\Fake\Beta", "Beta", 200, 1, now, now, CleanupEntryType.Cache),
+        ]);
+        SelectOnly(viewModel, row);
+        Assert.Equal(700, viewModel.SelectedBytes);
+        Assert.Empty(row.ExcludedEntryPaths);
+
+        viewModel.SearchText = "Xqzvwkfolder";
+
+        Assert.True(row.IsVisibleUnderFilter);
+        Assert.Equal(400, row.SelectedEntryBytes);
+        Assert.Equal(1, row.SelectedEntryFiles);
+        Assert.Equal(400, viewModel.SelectedBytes);
+        Assert.Equal([@"C:\Fake\Alpha", @"C:\Fake\Beta"], viewModel.ExcludedPathsForRun(row).OrderBy(p => p, StringComparer.Ordinal));
+
+        // The hidden rows keep their tick: the search only narrows this run.
+        Assert.All(row.Entries, e => Assert.True(e.IsSelected));
+
+        viewModel.SearchText = string.Empty;
+
+        Assert.Equal(700, row.SelectedEntryBytes);
+        Assert.Equal(700, viewModel.SelectedBytes);
+        Assert.Empty(row.ExcludedEntryPaths);
+    }
+
+    [Fact]
     public void Only_found_hides_rows_with_nothing_found()
     {
         LocalizationService.Instance.Apply("en");
@@ -138,5 +175,65 @@ public partial class CleanupViewModelTests
         Assert.True(rows[0].ShowsNothingFound);
         Assert.False(rows[0].IsVisibleUnderFilter);
         Assert.True(rows[1].IsVisibleUnderFilter);
+    }
+
+    [Fact]
+    public void A_search_that_matches_only_some_disk_cleanup_parts_takes_the_row_out_of_the_run()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var row = viewModel.Items.First(i => i.Target.Kind == CleanupKind.DiskCleanup);
+        var now = DateTimeOffset.UtcNow;
+        row.Bytes = 700;
+        row.Files = 3;
+        row.SetEntries(
+        [
+            new CleanupEntry(@"C:\Fake\Alpha", "Alpha", 300, 1, now, now, CleanupEntryType.Cache),
+            new CleanupEntry(@"C:\Fake\Xqzvwkpart", "Xqzvwkpart", 400, 1, now, now, CleanupEntryType.Cache),
+        ]);
+        SelectOnly(viewModel, row);
+        Assert.True(CleanupViewModel.IsInRunScope(row));
+        Assert.False(viewModel.HasHiddenTickedRows);
+
+        viewModel.SearchText = "Xqzvwkpart";
+
+        // The row shows (a part matches), yet Windows' cleanup would clean every part: so it is not run, and the hint says so.
+        Assert.True(row.IsVisibleUnderFilter);
+        Assert.False(CleanupViewModel.IsInRunScope(row));
+        Assert.True(viewModel.HasHiddenTickedRows);
+
+        viewModel.SearchText = string.Empty;
+
+        Assert.True(CleanupViewModel.IsInRunScope(row));
+        Assert.False(viewModel.HasHiddenTickedRows);
+    }
+
+    [Fact]
+    public void A_search_on_a_row_with_entries_past_the_cap_takes_the_row_out_of_the_run()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var row = Find(viewModel, "thumbnail-cache");
+        var now = DateTimeOffset.UtcNow;
+        row.Bytes = 900;
+        row.Files = 4;
+        row.SetEntries(
+        [
+            new CleanupEntry(@"C:\Fake\Alpha", "Alpha", 100, 1, now, now, CleanupEntryType.Cache),
+            new CleanupEntry(@"C:\Fake\Xqzvwkfolder", "Xqzvwkfolder", 400, 1, now, now, CleanupEntryType.Cache),
+        ], omittedCount: 2, omittedBytes: 400);
+        SelectOnly(viewModel, row);
+
+        viewModel.SearchText = "Xqzvwkfolder";
+
+        // The omitted rows are not in the list, so no exclusion could keep them out: the row is not run, and the hint says so.
+        Assert.True(row.IsVisibleUnderFilter);
+        Assert.False(CleanupViewModel.IsInRunScope(row));
+        Assert.True(viewModel.HasHiddenTickedRows);
+
+        viewModel.SearchText = string.Empty;
+
+        Assert.True(CleanupViewModel.IsInRunScope(row));
+        Assert.False(viewModel.HasHiddenTickedRows);
     }
 }

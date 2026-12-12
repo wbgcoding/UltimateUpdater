@@ -38,7 +38,7 @@ public partial class CleanupViewModel
             {
                 var result = await _service.RetryInUseAsync(
                     candidate.Item.Target, candidate.Paths, cancellationToken, candidate.Selection.ExcludedPaths,
-                    _recycleInsteadOfDeleteForRun);
+                    _recycleInsteadOfDeleteForRun, _pause);
 
                 FreedBytes += result.FreedBytes;
                 SkippedFiles = Math.Max(0, SkippedFiles - result.ClearedSkippedFiles);

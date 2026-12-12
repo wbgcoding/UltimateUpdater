@@ -123,7 +123,7 @@ public sealed partial class CustomCleanupExecutor
                 ct.ThrowIfCancellationRequested();
                 // A failed entry can leave a partly written ZIP. Keep every source if publication fails.
                 foreach (var source in included)
-                    tally.Skip(source.Length);
+                    tally.Skip(source.Allocated);
                 for (; next < files.Count; next++)
                     tally.Skip(files[next].Length);
                 return;
@@ -134,12 +134,12 @@ public sealed partial class CustomCleanupExecutor
                 ct.ThrowIfCancellationRequested();
                 try
                 {
-                    if (DeletePinned(rootFinal, source, countLogicalSize: true, tally))
+                    if (DeletePinned(rootFinal, source, tally))
                         deleted++;
                 }
                 catch (Exception ex) when (IsFileFailure(ex))
                 {
-                    tally.Skip(source.Length);
+                    tally.Skip(source.Allocated);
                 }
                 tally.Advance(Path.GetFileName(source.Path), afterArchive: true);
             }
@@ -291,6 +291,9 @@ public sealed partial class CustomCleanupExecutor
         public string Path => path;
         public SafeFileHandle Handle => handle;
         public long Length => length;
+        /// <summary>What the file takes up on the drive (0 with a second name), read when it was pinned; the
+        /// unit every figure of a custom task counts in.</summary>
+        public long Allocated { get; private init; }
         public DateTime? LastWriteUtc => lastWriteUtc;
 
         public static PinnedFile? Open(string rootFinal, string path, bool readData)
@@ -320,7 +323,7 @@ public sealed partial class CustomCleanupExecutor
 
                 var size = ((long)info.FileSizeHigh << 32) | info.FileSizeLow;
                 var stamp = ((long)info.LastWriteTimeHigh << 32) | info.LastWriteTimeLow;
-                var file = new PinnedFile(path, handle, size, ReadTimestamp(stamp));
+                var file = new PinnedFile(path, handle, size, ReadTimestamp(stamp)) { Allocated = VerifiedDelete.FreedBytes(handle) };
                 keep = true;
                 return file;
             }

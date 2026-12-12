@@ -119,14 +119,14 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     public string DetailsHeaderText =>
         string.Format(LocalizationService.Instance["CleanupShowDetails"], Entries.Count);
 
-    /// <summary>What Clean must leave untouched: every entry the user unchecked. Empty means clean everything the scan found.</summary>
+    /// <summary>What Clean must leave untouched: every entry the user unchecked, and every one the search hides (it stays ticked, but a run only works on what is on screen). Empty means clean everything the scan found.</summary>
     public IReadOnlyCollection<string> ExcludedEntryPaths =>
-        Entries.Where(e => !e.IsSelected).Select(e => e.Model.Path).ToList();
+        Entries.Where(e => !e.IsSelected || IsEntryHiddenByFilter(e)).Select(e => e.Model.Path).ToList();
 
-    /// <summary>The rows the user saw and left ticked, handed to a recycle-bin clean so it deletes nothing that reached the bin after the scan, and to the old .NET versions, which remove only what was ticked. Null for every other kind.</summary>
+    /// <summary>The rows the user saw and left ticked, handed to a recycle-bin clean so it deletes nothing that reached the bin after the scan, and to the old .NET versions, which remove only what was ticked. A row the search hides is not among them. Null for every other kind.</summary>
     public IReadOnlyCollection<string>? ConfirmedEntryPathsForRun =>
         Target.Kind is CleanupKind.RecycleBin or CleanupKind.OldDotnetVersions
-            ? Entries.Where(e => e.IsSelected).Select(e => e.Model.Path).ToList()
+            ? Entries.Where(e => e.IsSelected && !IsEntryHiddenByFilter(e)).Select(e => e.Model.Path).ToList()
             : null;
 
     /// <summary>The row the last applied report landed on, so the next one can retire it.</summary>
@@ -136,7 +136,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     private long _freedWhenEntryStarted;
     private long _freedAtLastReport;
 
-    /// <summary>Every row back to the start of a run. A row the user unticked is settled before the run begins, since it goes to Clean as an exclusion.</summary>
+    /// <summary>Every row back to the start of a run. A row the user unticked, or the search hides, is settled before the run begins, since it goes to Clean as an exclusion.</summary>
     public void ResetEntryStates()
     {
         _runningEntry = null;
@@ -145,7 +145,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
         foreach (var entry in Entries)
         {
-            entry.State = entry.IsSelected ? EntryState.Pending : EntryState.Skipped;
+            entry.State = entry.IsSelected && !IsEntryHiddenByFilter(entry) ? EntryState.Pending : EntryState.Skipped;
             entry.FreedBytes = 0;
         }
     }

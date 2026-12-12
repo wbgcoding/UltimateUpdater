@@ -19,7 +19,7 @@ internal static class DriverBackupHashes
 
     private const int MaxFiles = 4000;
 
-    /// <summary>Test seam: opens the protected folder for the (non-administrator) test user around the list write.</summary>
+    /// <summary>Test seam: opens the protected folder for the (non-administrator) test user around a write into it (the list, or the removal of a failed export's files).</summary>
     internal static Func<string, IDisposable?>? OpenForWriteForTest { get; set; }
 
     private static readonly EnumerationOptions Walk = new()

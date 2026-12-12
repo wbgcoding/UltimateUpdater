@@ -69,13 +69,13 @@ public partial class CleanupService
                         if (!Directory.Exists(path))
                             continue;
 
-                        foreach (var listed in EnumerateFileDetails(path, [], cancellationToken))
+                        foreach (var listed in EnumerateFileDetails(path, [], cancellationToken, measureAllocation: true))
                             Count(listed.Length, listed.LastWriteUtc);
                     }
                     else if (File.Exists(path))
                     {
                         var info = new FileInfo(path);
-                        Count(info.Length, info.LastWriteTimeUtc);
+                        Count(VerifiedDelete.FreedBytesOf(path), info.LastWriteTimeUtc);
                     }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -164,11 +164,34 @@ public partial class CleanupService
                     continue;
 
                 if (entry.IsFolder)
-                    CleanBrowserFolder(path, tally, progress, cancellationToken, pause);
+                {
+                    CleanBrowserFolder(
+                        path, tally, progress, cancellationToken, pause,
+                        () => running(spec.Browser.ProcessNames), $"Cleanup: '{target.Id}' stopped, {spec.Browser.DisplayName} was opened during a pause.");
+                    if (tally.OpenedMeanwhile)
+                        break;
+                }
                 else
+                {
+                    // A file entry gets the same look as a folder file: a pause may have outlasted the browser being closed.
+                    if (pause?.WaitReportingPause(cancellationToken) == true && running(spec.Browser.ProcessNames))
+                    {
+                        logging.Info($"Cleanup: '{target.Id}' stopped, {spec.Browser.DisplayName} was opened during a pause.");
+                        tally.OpenedMeanwhile = true;
+                        break;
+                    }
+
+                    cancellationToken.ThrowIfCancellationRequested();
                     DeleteBrowserFile(rootFinalPath, path, tally);
+                }
 
                 progress?.Report(new CleanupProgress(path, 0, tally.Freed));
+            }
+
+            if (tally.OpenedMeanwhile)
+            {
+                openedMeanwhile = true;
+                break;
             }
         }
 
@@ -186,6 +209,9 @@ public partial class CleanupService
         public long SkippedBytes;
         public int Protected;
         public long ProtectedBytes;
+
+        /// <summary>The browser was found open again after a pause: the profile in hand is left as it is.</summary>
+        public bool OpenedMeanwhile;
     }
 
     /// <summary>Deletes one allowed file, proven to lie inside the locked folder it sits below.</summary>
@@ -229,7 +255,7 @@ public partial class CleanupService
     /// then its empty subfolders deepest first. The folder itself is kept.</summary>
     private void CleanBrowserFolder(
         string folder, BrowserTally tally, IProgress<CleanupProgress>? progress, CancellationToken cancellationToken,
-        PauseGate? pause)
+        PauseGate? pause, Func<bool> browserIsOpen, string openedMessage)
     {
         if (!Directory.Exists(folder))
             return;
@@ -244,7 +270,14 @@ public partial class CleanupService
         var lastReport = System.Diagnostics.Stopwatch.GetTimestamp();
         foreach (var listed in EnumerateFileDetails(folder, [], cancellationToken).ToList())
         {
-            pause?.Wait(cancellationToken);
+            // The user may have opened the browser while the run was paused: look again before the next delete.
+            if (pause?.WaitReportingPause(cancellationToken) == true && browserIsOpen())
+            {
+                logging.Info(openedMessage);
+                tally.OpenedMeanwhile = true;
+                return;
+            }
+
             cancellationToken.ThrowIfCancellationRequested();
 
             DeleteBrowserFile(folderFinalPath, listed.Path, tally);

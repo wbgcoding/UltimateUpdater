@@ -62,4 +62,18 @@ public sealed class PauseGate
 
         _open.Wait(cancellationToken);
     }
+
+    /// <summary>Like <see cref="Wait"/>, and tells whether it really had to wait: a caller that must look at the world
+    /// again after a pause (a browser that may have been opened meanwhile) does so only then.</summary>
+    public bool WaitReportingPause(CancellationToken cancellationToken)
+    {
+        if (_open.IsSet)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return false;
+        }
+
+        _open.Wait(cancellationToken);
+        return true;
+    }
 }

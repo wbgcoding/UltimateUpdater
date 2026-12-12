@@ -118,7 +118,8 @@ public partial class CleanupService
 
             // Size and write time come out of the directory listing itself; asking each file again
             // (a FileInfo per file) was one more disk round trip per file on a tree of hundreds of thousands.
-            foreach (var found in EnumerateFileDetails(directory, target.ExcludedBelow(directory), cancellationToken))
+            foreach (var found in EnumerateFileDetails(
+                         directory, target.ExcludedBelow(directory), cancellationToken, measureAllocation: true))
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -133,9 +134,8 @@ public partial class CleanupService
                     continue;
                 }
 
-                // Logical length on purpose: the clean routes know the space a file occupies from the handle
-                // they hold anyway, but opening every file here would make the scan far slower. Hardlinked,
-                // compressed and sparse files can therefore free less than this figure promises.
+                // The space the file takes up on the drive, the unit the clean reports as freed (the listing
+                // carries it, so no handle per file; a hardlinked second name counts 0).
                 bytes += found.Length;
                 files++;
 
@@ -170,11 +170,12 @@ public partial class CleanupService
                     continue;
                 }
 
-                bytes += info.Length;
+                var allocated = VerifiedDelete.FreedBytesOf(file);
+                bytes += allocated;
                 files++;
                 if (!buckets.TryGetValue(file, out var accumulator))
                     accumulator = buckets[file] = new EntryAccumulator();
-                accumulator.Add(info.Length, info.LastWriteTimeUtc, Path.GetExtension(file));
+                accumulator.Add(allocated, info.LastWriteTimeUtc, Path.GetExtension(file));
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -263,7 +264,7 @@ public partial class CleanupService
         if (!Directory.Exists(directory))
             return (bytes, files, young);
 
-        foreach (var found in EnumerateFileDetails(directory, [], cancellationToken))
+        foreach (var found in EnumerateFileDetails(directory, [], cancellationToken, measureAllocation: true))
         {
             bytes += found.Length;
             files++;
@@ -283,12 +284,14 @@ public partial class CleanupService
     /// <summary>
     /// Lists every file below a folder, lazily, tolerating an unreadable subtree (which a plain recursive call
     /// cannot) and never entering a link. Each file arrives with its length and times taken from the listing, so
-    /// measuring needs no second call per file.
+    /// measuring needs no second call per file. <paramref name="measureAllocation"/> swaps the length for the space
+    /// the file takes up on the drive (a second name counts 0), the unit a clean reports as freed.
     /// </summary>
     private IEnumerable<ListedFile> EnumerateFileDetails(
-        string directory, IReadOnlyList<string> excluded, CancellationToken cancellationToken)
+        string directory, IReadOnlyList<string> excluded, CancellationToken cancellationToken, bool measureAllocation = false)
     {
         EnumerateFilesHookForTest.Value?.Invoke(directory);
+        var allocation = measureAllocation ? new AllocatedSizeLookup() : null;
 
         var options = new EnumerationOptions
         {
@@ -341,7 +344,9 @@ public partial class CleanupService
                 if (excluded.Count > 0 && IsExcluded(current.Path, excluded))
                     continue;
 
-                yield return current;
+                yield return allocation is null
+                    ? current
+                    : current with { Length = allocation.Allocated(current.Path, current.Length) };
             }
         }
     }

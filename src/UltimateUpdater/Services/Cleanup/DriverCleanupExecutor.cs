@@ -202,18 +202,36 @@ public static class DriverCleanupExecutor
             return false;
         }
 
+        // What is in the folder before this export: a failed export's own files are removed again, so they never
+        // sit in the backup without a hash and never make a restore refuse the packages that were backed up fine.
+        Dictionary<string, DriverBackupStaging.StagingFolder.EntryStamp> before;
+        try
+        {
+            before = staging.Snapshot();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Without the snapshot a failed export's files could not be told apart again: no export, so no removal.
+            logging.Error($"Driver cleanup: the backup folder could not be read; '{packageName}' was not backed up and not removed: {ex.Message}");
+            return false;
+        }
+
         var exported = await RunPnputilAsync(
             pnputil, ["/export-driver", packageName, staging.BackupRoot], logging, cancellationToken,
             failureMessage: $"Driver cleanup: could not back up '{packageName}'; it was not removed.",
             timeout: ExportTimeout(sizeBytes));
         if (!exported)
+        {
+            staging.DiscardChangesSince(before, logging);
             return false;
+        }
 
         // The hashes of the INF and CAT files are kept next to the export: a later restore installs only what still
         // matches them. Without the list the backup could not be trusted, so the package is not removed.
         if (!DriverBackupHashes.Record(staging.BackupRoot, logging))
         {
             logging.Error($"Driver cleanup: could not record the backup of '{packageName}'; it was not removed.");
+            staging.DiscardChangesSince(before, logging);
             return false;
         }
 

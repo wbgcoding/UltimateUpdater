@@ -76,7 +76,8 @@ internal sealed class CustomTaskJob(
             return true;
         }
 
-        if (preview.Outcome is not (CleanupRunOutcome.Completed or CleanupRunOutcome.CompletedWithSkips) || preview.Files == 0)
+        if (preview.Outcome is not (CleanupRunOutcome.Completed or CleanupRunOutcome.CompletedWithSkips)
+            || (preview.Files == 0 && !preview.MeasuredOnRun))
         {
             context.Logging.Info($"Own task {taskId}: nothing to ask about ({preview.Outcome}).");
             return true;

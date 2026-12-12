@@ -66,7 +66,7 @@ public class CleanupUvRunPolicyTests : IDisposable
         Assert.Empty(calls);
         Assert.Equal(0, outcome.FreedBytes);
         Assert.Equal(1, outcome.SkippedFiles);
-        Assert.Equal(700, outcome.SkippedBytes);
+        Assert.Equal(TestSizes.Allocated(file), outcome.SkippedBytes);
         Assert.True(File.Exists(file));
     }
 
@@ -74,7 +74,8 @@ public class CleanupUvRunPolicyTests : IDisposable
     public async Task A_cache_root_the_tool_removed_is_measured_as_empty_without_a_warning()
     {
         ElevationService.IsElevatedForTest.Value = false;
-        var uv = UvFolderWithOneFile(700, out _);
+        var uv = UvFolderWithOneFile(700, out var file);
+        var allocated = TestSizes.Allocated(file);
         var calls = new List<string>();
 
         var outcome = await Service((_, args) =>
@@ -84,7 +85,7 @@ public class CleanupUvRunPolicyTests : IDisposable
         }, calls).CleanAsync(Target(uv), progress: null, CancellationToken.None);
 
         Assert.Single(calls);
-        Assert.Equal(700, outcome.FreedBytes);
+        Assert.Equal(allocated, outcome.FreedBytes);
         Assert.Equal(1, outcome.DeletedFiles);
         Assert.Equal(0, outcome.SkippedFiles);
         Assert.DoesNotContain(_log, line => line.Contains("Cleanup:", StringComparison.Ordinal) && line.Contains("enumerate", StringComparison.OrdinalIgnoreCase));

@@ -294,6 +294,44 @@ public class CleanupReportingFixesTests : IDisposable
         Assert.Equal(new[] { names[2], names[3] }.Order(StringComparer.Ordinal), left);
     }
 
+    [Fact]
+    public void Five_change_backups_after_one_cleanup_backup_leave_the_cleanup_backup_in_place()
+    {
+        var folder = Path.Combine(_root, "series");
+        Directory.CreateDirectory(folder);
+        var cleanup = "Ultimate Updater Registry Backup 01.01.2026.reg";
+        File.WriteAllText(Path.Combine(folder, cleanup), "x");
+
+        var changes = Enumerable.Range(2, 6)
+            .Select(day => $"Ultimate Updater Registry Change Backup {day:00}.01.2026.reg").ToList();
+        foreach (var name in changes)
+            File.WriteAllText(Path.Combine(folder, name), "x");
+
+        RegistryBackupService.PruneOldBackups(folder, 5, new LoggingService(), RegistryBackupService.ChangeFilePrefix);
+
+        Assert.True(File.Exists(Path.Combine(folder, cleanup)));
+        var left = Directory.GetFiles(folder).Select(Path.GetFileName).Where(n => n != cleanup).Order(StringComparer.Ordinal).ToArray();
+        Assert.Equal(changes.Skip(1).Order(StringComparer.Ordinal), left);
+
+        // and the other way round: a cleanup prune never touches the change series
+        RegistryBackupService.PruneOldBackups(folder, 1, new LoggingService());
+        Assert.Equal(6, Directory.GetFiles(folder).Length);
+    }
+
+    [Fact]
+    public void A_change_backup_name_has_its_own_series_and_is_still_a_readable_backup_name()
+    {
+        var folder = Path.Combine(_root, "series-names");
+        var path = RegistryBackupService.BuildBackupPath(
+            folder, new DateTime(2026, 3, 5, 14, 30, 0), collisionSuffix: 2, filePrefix: RegistryBackupService.ChangeFilePrefix);
+
+        var name = Path.GetFileName(path);
+        Assert.StartsWith("ultimate updater registry change backup ", name);
+        Assert.NotNull(RegistryBackupService.BackupMoment(name));
+        Assert.True(CleanupRestoreService.IsRegistryBackupName(name));
+        Assert.True(CleanupRestoreService.IsRegistryBackupName("ultimate updater registry backup 05.03.2026 14-30.reg"));
+    }
+
     // e: other users' Temp folders come from the profile list
 
     [Fact]

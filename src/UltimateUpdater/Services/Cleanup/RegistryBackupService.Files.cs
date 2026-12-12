@@ -13,33 +13,36 @@ public static partial class RegistryBackupService
     /// same name in the same minute, the caller supplies it only after
     /// <see cref="FileMode.CreateNew"/> has already proven the un-suffixed name is taken.
     /// </summary>
-    internal static string BuildBackupPath(string backupFolder, DateTime? now = null, int? collisionSuffix = null)
+    internal static string BuildBackupPath(
+        string backupFolder, DateTime? now = null, int? collisionSuffix = null, string? filePrefix = null)
     {
+        var prefix = filePrefix ?? FilePrefix;
         var moment = now ?? DateTime.Now;
         var date = moment.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
 
         if (collisionSuffix is { } n)
         {
             var time = moment.ToString("HH-mm", CultureInfo.InvariantCulture);
-            return Path.Combine(backupFolder, $"{FilePrefix}{date} {time} ({n}).reg");
+            return Path.Combine(backupFolder, $"{prefix}{date} {time} ({n}).reg");
         }
 
         // The plain name sorts first, so reusing it after a prune freed it would hand the newest backup of the
         // day to the next prune. It is only used while the day has no backup at all.
-        var basePath = Path.Combine(backupFolder, $"{FilePrefix}{date}.reg");
-        if (!File.Exists(basePath) && !HasBackupForDate(backupFolder, date))
+        var basePath = Path.Combine(backupFolder, $"{prefix}{date}.reg");
+        if (!File.Exists(basePath) && !HasBackupForDate(backupFolder, date, prefix)
+            && !RegistryMachineBackup.FolderExists(Path.GetFileName(basePath)))
             return basePath;
 
         var timeOnly = moment.ToString("HH-mm", CultureInfo.InvariantCulture);
-        return Path.Combine(backupFolder, $"{FilePrefix}{date} {timeOnly}.reg");
+        return Path.Combine(backupFolder, $"{prefix}{date} {timeOnly}.reg");
     }
 
-    private static bool HasBackupForDate(string backupFolder, string date)
+    private static bool HasBackupForDate(string backupFolder, string date, string prefix)
     {
         try
         {
             return Directory.Exists(backupFolder)
-                && Directory.EnumerateFiles(backupFolder, $"{FilePrefix}{date}*.reg").Any();
+                && Directory.EnumerateFiles(backupFolder, $"{prefix}{date}*.reg").Any();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -49,7 +52,8 @@ public static partial class RegistryBackupService
 
     /// <summary>The moment a backup file name stands for: its date, the time when the name carries one
     /// (a day's first backup has none and sorts before the later ones of that day), and the collision
-    /// suffix. Null when the name does not follow <see cref="BuildBackupPath"/>'s shapes.</summary>
+    /// suffix. Null when the name does not follow <see cref="BuildBackupPath"/>'s shapes. Both series (the registry
+    /// cleanup's and the change backups') are read.</summary>
     internal static (DateTime Moment, int Suffix)? BackupMoment(string fileName)
     {
         var match = BackupNamePattern().Match(fileName);
@@ -69,11 +73,14 @@ public static partial class RegistryBackupService
     }
 
     [System.Text.RegularExpressions.GeneratedRegex(
-        @"^ultimate updater registry backup (?<date>\d{2}\.\d{2}\.\d{4})(?: (?<time>\d{2}-\d{2}))?(?: \((?<n>\d{1,4})\))?\.reg$",
+        @"^ultimate updater registry (?:change )?backup (?<date>\d{2}\.\d{2}\.\d{4})(?: (?<time>\d{2}-\d{2}))?(?: \((?<n>\d{1,4})\))?\.reg$",
         System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant)]
     private static partial System.Text.RegularExpressions.Regex BackupNamePattern();
 
-    internal static void PruneOldBackups(string backupFolder, int retentionCount, LoggingService logging)
+    /// <summary>Prunes one series only: the files that start with <paramref name="filePrefix"/> (the registry
+    /// cleanup's when null). The other series keeps its own count.</summary>
+    internal static void PruneOldBackups(
+        string backupFolder, int retentionCount, LoggingService logging, string? filePrefix = null)
     {
         if (retentionCount <= 0)
             return;
@@ -83,7 +90,7 @@ public static partial class RegistryBackupService
             // Newest first by the moment in the file name, never by file times: a copied or restored backup
             // folder resets creation times and would make the newest backup look like the oldest. A name
             // that carries no readable moment counts as newest, so it is never pruned first.
-            var backups = Directory.EnumerateFiles(backupFolder, $"{FilePrefix}*.reg")
+            var backups = Directory.EnumerateFiles(backupFolder, $"{filePrefix ?? FilePrefix}*.reg")
                 .Select(path => new FileInfo(path))
                 .OrderByDescending(f => BackupMoment(f.Name) ?? (DateTime.MaxValue, int.MaxValue))
                 .ToList();

@@ -16,8 +16,8 @@ internal sealed class FakeHeadlessCleanupRunner : IHeadlessCleanupRunner
     public List<(Guid TaskId, bool BackgroundPriority, CleanupElevationPolicy Elevation)> TaskRuns { get; } = [];
 
     public static CustomTaskRunReport TaskReport(
-        CleanupRunOutcome outcome, int files = 0, long bytes = 0, string? refused = null) =>
-        new(outcome, Guid.Empty, files, bytes, 0, 0, refused, TimeSpan.Zero);
+        CleanupRunOutcome outcome, int files = 0, long bytes = 0, string? refused = null, bool measuredOnRun = false) =>
+        new(outcome, Guid.Empty, files, bytes, 0, 0, refused, TimeSpan.Zero, measuredOnRun);
 
     public Task<CleanupPreview> PreviewAsync(CleanupRunRequest request, CancellationToken cancellationToken)
     {

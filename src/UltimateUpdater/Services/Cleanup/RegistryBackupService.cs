@@ -17,6 +17,11 @@ namespace UltimateUpdater.Services.Cleanup;
 public static partial class RegistryBackupService
 {
     private const string FilePrefix = "ultimate updater registry backup ";
+
+    /// <summary>The name prefix of the backups the startup, startup-folder and leftover changes write. A series of
+    /// its own, so their retention never prunes the backup a registry cleanup just made (and the other way round).
+    /// Old backups under <see cref="FilePrefix"/> stay readable for a restore.</summary>
+    internal const string ChangeFilePrefix = "ultimate updater registry change backup ";
     private const string RegHeader = "Windows Registry Editor Version 5.00";
 
     // Win32 registry value type ids (winnt.h REG_*), for reading and writing the RAW type + bytes rather
@@ -62,7 +67,8 @@ public static partial class RegistryBackupService
 
     /// <summary>
     /// Exports every root key into one backup file under <paramref name="backupFolder"/>, then prunes old
-    /// backups beyond <paramref name="retentionCount"/>. Returns the backup file path with the roots it
+    /// backups of the same series (<paramref name="filePrefix"/>, the registry cleanup's own when null) beyond
+    /// <paramref name="retentionCount"/>. Returns the backup file path with the roots it
     /// holds, or null when there was nothing to back up (none of the keys exist) OR when a key that DOES
     /// exist could not be exported, the caller must not delete anything in the latter case, and there is
     /// nothing to delete in the former either way. The folder must lie inside the user profile, or inside
@@ -71,7 +77,7 @@ public static partial class RegistryBackupService
     internal static async Task<RegistryBackupResult?> BackupRootsBeforeWriteAsync(
         IReadOnlyList<string> rootKeys, string backupFolder, int retentionCount, LoggingService logging,
         CancellationToken cancellationToken, string? allowedRoot = null, int maxValueBytes = MaxValueBytes,
-        bool valuesOnly = false, bool keepMachineUninstallText = false)
+        bool valuesOnly = false, bool keepMachineUninstallText = false, string? filePrefix = null)
     {
         if (rootKeys.Count == 0)
             return null;
@@ -189,9 +195,16 @@ public static partial class RegistryBackupService
         // Two categories backed up in the same minute would otherwise build the same date+time name.
         // FileMode.CreateNew refuses to open an existing file at all (never silently overwrites a sibling
         // category's backup), and a collision retries under a counted suffix rather than failing the run.
+        var prefix = filePrefix ?? FilePrefix;
         for (var attempt = 1; attempt <= 20; attempt++)
         {
-            var backupPath = BuildBackupPath(backupFolder, collisionSuffix: attempt > 1 ? attempt : null);
+            var backupPath = BuildBackupPath(backupFolder, collisionSuffix: attempt > 1 ? attempt : null, filePrefix: prefix);
+
+            // A name whose protected machine copy still exists (its backup file was pruned) is never reused: a
+            // restore of the new backup would otherwise read the old backup's copy.
+            if (RegistryMachineBackup.FolderExists(Path.GetFileName(backupPath)))
+                continue;
+
             try
             {
                 // Opened with DELETE access so a file that landed in the wrong place is removed through THIS
@@ -235,7 +248,7 @@ public static partial class RegistryBackupService
                 if (!SetDeleteOnClose(handle, false))
                     throw new IOException($"Keeping the finished backup file failed with Win32 error {Marshal.GetLastWin32Error()}.");
 
-                PruneOldBackups(backupFolder, retentionCount, logging);
+                PruneOldBackups(backupFolder, retentionCount, logging, prefix);
                 return new RegistryBackupResult(backupPath, exportedRoots, machineText?.ToString());
             }
             // A real name collision never reaches here, it is answered by CreateNew's own error above. Any

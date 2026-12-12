@@ -92,7 +92,8 @@ internal sealed class StartupFolderEditor
         var folder = registryBackup?.BackupFolder ?? RegistryCleanupSettings.DefaultBackupFolder;
         var retention = registryBackup?.RetentionCount ?? 5;
         _backup = options.Backup ?? ((roots, token) =>
-            RegistryBackupService.BackupRootsBeforeWriteAsync(roots, folder, retention, logging, token));
+            RegistryBackupService.BackupRootsBeforeWriteAsync(
+                roots, folder, retention, logging, token, filePrefix: RegistryBackupService.ChangeFilePrefix));
         _recycle = options.Recycle ?? (path => RecycleBinDeleter.DeleteToRecycleBin(path, logging));
     }
 

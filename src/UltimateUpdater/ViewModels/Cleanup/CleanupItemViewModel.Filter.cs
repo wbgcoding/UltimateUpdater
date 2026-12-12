@@ -19,7 +19,49 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
     internal bool AnyEntryMatches(string query) => Entries.Any(entry => EntryMatches(query, entry));
 
-    /// <summary>Narrows the detail list to the rows that match the search, or shows all of them again for a null query.</summary>
-    internal void FilterEntries(string? query) =>
+    /// <summary>The search the detail list is narrowed to, null while every detail row shows.</summary>
+    private string? _entryQuery;
+
+    /// <summary>
+    /// True while the search narrows this row to some of its detail rows but a run cannot honour that: a Disk Cleanup row cleans all
+    /// its parts (they are not selectable), and a row past the entry cap keeps the rows it left out of the list (they are cleaned too),
+    /// so no exclusion can name them. Such a row is left out of the run, every figure and the confirmation, like a hidden card, rather
+    /// than cleaning what the search hid. The recycle bin and the old .NET versions run on the listed, ticked rows only, so they are fine.
+    /// </summary>
+    internal bool IsOutOfRunScopeByEntryFilter =>
+        _entryQuery is not null && (!EntriesSelectable || (_omittedEntryCount > 0 && ConfirmedEntryPathsForRun is null));
+
+    /// <summary>True for a detail row the search hides. Such a row keeps its tick but is left out of this row's figures, the confirmation and the run, like a hidden card (see <see cref="CleanupViewModel.IsInRunScope"/>).</summary>
+    internal bool IsEntryHiddenByFilter(CleanupEntryViewModel entry) =>
+        _entryQuery is { } query && !EntryMatches(query, entry);
+
+    /// <summary>The bytes and files of the ticked detail rows the search hides: they come off <see cref="SelectedEntryBytes"/> and <see cref="SelectedEntryFiles"/>.</summary>
+    private (long Bytes, int Files) HiddenTickedEntryFigures()
+    {
+        if (_entryQuery is null || Entries.Count == 0)
+            return (0, 0);
+
+        long bytes = 0;
+        var files = 0;
+        foreach (var entry in Entries)
+        {
+            if (!entry.IsSelected || !IsEntryHiddenByFilter(entry))
+                continue;
+
+            bytes += entry.Model.Bytes;
+            files += entry.Model.Files;
+        }
+
+        return (bytes, files);
+    }
+
+    /// <summary>Narrows the detail list to the rows that match the search, or shows all of them again for a null query. What a run would clean follows: the figures drop the hidden ticked rows.</summary>
+    internal void FilterEntries(string? query)
+    {
+        var changed = !string.Equals(_entryQuery, query, StringComparison.Ordinal);
+        _entryQuery = query;
         EntriesView.Filter = query is null ? null : entry => entry is CleanupEntryViewModel row && EntryMatches(query, row);
+        if (changed)
+            RaiseSelectedEntryFigures();
+    }
 }

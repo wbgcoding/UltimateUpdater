@@ -30,7 +30,7 @@ public partial class CleanupViewModelTests
 
         public override Task<CleanupRetryResult> RetryInUseAsync(
             CleanupTarget target, IReadOnlyList<string> paths, CancellationToken cancellationToken,
-            IReadOnlyCollection<string>? excludedEntryPaths = null, bool recycleInsteadOfDelete = false)
+            IReadOnlyCollection<string>? excludedEntryPaths = null, bool recycleInsteadOfDelete = false, PauseGate? pause = null)
         {
             Retries++;
             return Task.FromResult(retry);

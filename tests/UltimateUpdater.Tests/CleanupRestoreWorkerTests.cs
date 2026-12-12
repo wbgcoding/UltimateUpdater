@@ -464,17 +464,54 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
     }
 
     [Fact]
-    public void A_copy_of_the_same_name_is_replaced_only_when_it_is_still_the_protected_folder()
+    public void A_copy_of_the_same_name_is_never_replaced()
     {
-        var text = RestoreTestData.RegText(Key($@"{Machine}\A", Text("DisplayName", "A")));
-        Assert.True(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
-        Assert.True(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
+        var first = RestoreTestData.RegText(Key($@"{Machine}\FirstBackup", Text("DisplayName", "First")));
+        var second = RestoreTestData.RegText(Key($@"{Machine}\SecondBackup", Text("DisplayName", "Second")));
+        Assert.True(RegistryMachineBackup.Keep(Backup, first, 5, _logging));
 
-        // Swapped for a plain folder, it is not ours any more: no copy is written into it.
+        Assert.False(RegistryMachineBackup.Keep(Backup, second, 5, _logging));
+
         var folder = Path.Combine(RegistryMachineBackup.Root(), RegistryMachineBackup.FolderNameFor(Backup)!);
-        GrantFullControl(folder);
+        var kept = File.ReadAllText(Path.Combine(folder, RegistryMachineBackup.FileName), Encoding.Unicode);
+        Assert.Contains("FirstBackup", kept);
+        Assert.DoesNotContain("SecondBackup", kept);
+    }
 
-        Assert.False(RegistryMachineBackup.Keep(Backup, text, 5, _logging));
+    [Fact]
+    public async Task A_new_backup_never_takes_the_name_of_an_existing_protected_copy()
+    {
+        var folder = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "wu-machinecopy-" + Guid.NewGuid());
+        try
+        {
+            // The copy of an earlier backup whose file is gone: it sits under the name today's backup would get.
+            var taken = Path.GetFileName(RegistryBackupService.BuildBackupPath(folder));
+            var old = RestoreTestData.RegText(Key($@"{Machine}\EarlierBackup", Text("DisplayName", "Earlier")));
+            Assert.True(RegistryMachineBackup.Keep(taken, old, 5, _logging));
+
+            var result = await RegistryBackupService.BackupRootsBeforeWriteAsync(
+                [WindowsRegistryRoots.Uninstall[0]], folder, 5, _logging, CancellationToken.None, keepMachineUninstallText: true);
+
+            Assert.NotNull(result);
+            var name = Path.GetFileName(result.Path);
+            Assert.NotEqual(taken, name, StringComparer.OrdinalIgnoreCase);
+            Assert.False(RegistryMachineBackup.FolderExists(name));
+            Assert.True(RegistryMachineBackup.Keep(name, result.MachineUninstallText!, 5, _logging));
+
+            var oldFile = Path.Combine(RegistryMachineBackup.Root(), RegistryMachineBackup.FolderNameFor(taken)!, RegistryMachineBackup.FileName);
+            Assert.Contains("EarlierBackup", File.ReadAllText(oldFile, Encoding.Unicode));
+        }
+        finally
+        {
+            try
+            {
+                Directory.Delete(folder, recursive: true);
+            }
+            catch (IOException)
+            {
+            }
+        }
     }
 
     [Fact]
@@ -918,6 +955,85 @@ public sealed class CleanupRestoreWorkerTests : IDisposable
         var lines = File.ReadAllLines(Path.Combine(folder, DriverBackupHashes.ManifestName));
         Assert.Equal(2, lines.Length);
         Assert.All(lines, l => Assert.Matches("^[0-9a-f]{64}  oem9\\.inf\\\\oem9\\.(inf|cat)$", l));
+    }
+
+    [Fact]
+    public async Task A_failed_export_leaves_no_unlisted_files_so_the_earlier_packages_still_restore()
+    {
+        using var staging = DriverBackupStaging.PrepareStagingRoot(_logging, folderName: DriverBackupName);
+        Assert.NotNull(staging);
+        DriverBackupHashes.OpenForWriteForTest = RestoreTestData.GrantWrite;
+        try
+        {
+            DriverCleanupExecutor.PnputilForTest.Value = args =>
+            {
+                if (args[0] != "/export-driver")
+                    return Task.FromResult(0);
+
+                // The first package exports fine; the second one writes its INF and then runs into the limit.
+                using var grant = RestoreTestData.GrantWrite(staging.BackupRoot);
+                var folder = Path.Combine(staging.BackupRoot, args[1]);
+                Directory.CreateDirectory(folder);
+                File.WriteAllText(Path.Combine(folder, args[1]), "[Version]");
+                File.WriteAllText(Path.Combine(folder, Path.ChangeExtension(args[1], ".cat")), "cat");
+                return Task.FromResult(args[1] == "oem8.inf" ? 5 : 0);
+            };
+
+            Assert.True(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem7.inf", staging, _logging, CancellationToken.None));
+            Assert.False(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem8.inf", staging, _logging, CancellationToken.None));
+        }
+        finally
+        {
+            DriverBackupHashes.OpenForWriteForTest = null;
+        }
+
+        Assert.True(Directory.Exists(Path.Combine(staging.BackupRoot, "oem7.inf")));
+        Assert.False(Directory.Exists(Path.Combine(staging.BackupRoot, "oem8.inf")));
+        var manifest = DriverBackupHashes.Manifest.Load(staging.BackupRoot);
+        Assert.NotNull(manifest);
+        var files = DriverBackupHashes.PackageFiles(staging.BackupRoot);
+        Assert.Equal(2, files.Count);
+        Assert.All(files, f => Assert.Null(manifest!.Check(f)));
+    }
+
+    [Fact]
+    public async Task A_failed_export_removes_a_same_named_file_it_rewrote_and_keeps_an_untouched_one()
+    {
+        using var staging = DriverBackupStaging.PrepareStagingRoot(_logging, folderName: DriverBackupName);
+        Assert.NotNull(staging);
+        var rewritten = Path.Combine(staging.BackupRoot, "shared.cat");
+        var untouched = Path.Combine(staging.BackupRoot, "other.cat");
+        using (RestoreTestData.GrantWrite(staging.BackupRoot))
+        {
+            File.WriteAllText(rewritten, "first export");
+            File.WriteAllText(untouched, "first export");
+        }
+
+        DriverCleanupExecutor.PnputilForTest.Value = args =>
+        {
+            if (args[0] == "/export-driver")
+            {
+                // The second export writes over the same name, then runs into the limit.
+                using var grant = RestoreTestData.GrantWrite(staging.BackupRoot);
+                File.WriteAllText(rewritten, "half written second export");
+                return Task.FromResult(5);
+            }
+
+            return Task.FromResult(0);
+        };
+
+        DriverBackupHashes.OpenForWriteForTest = RestoreTestData.GrantWrite;
+        try
+        {
+            Assert.False(await DriverCleanupExecutor.ExportPackageAsync("pnputil.exe", "oem8.inf", staging, _logging, CancellationToken.None));
+        }
+        finally
+        {
+            DriverBackupHashes.OpenForWriteForTest = null;
+        }
+
+        Assert.False(File.Exists(rewritten));
+        Assert.True(File.Exists(untouched));
     }
 
     [Fact]

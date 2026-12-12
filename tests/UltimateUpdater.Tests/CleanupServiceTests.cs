@@ -206,9 +206,9 @@ public class CleanupServiceTests : IDisposable
         Assert.NotNull(result.Entries);
         var byPath = result.Entries!.ToDictionary(e => e.Path);
         Assert.Equal(2, byPath[appA].Files);
-        Assert.Equal(4, byPath[appA].Bytes);
+        Assert.Equal(TestSizes.AllocatedUnder(appA), byPath[appA].Bytes);
         Assert.Equal(1, byPath[appB].Files);
-        Assert.Equal(1, byPath[appB].Bytes);
+        Assert.Equal(TestSizes.AllocatedUnder(appB), byPath[appB].Bytes);
     }
 
     /// <summary>A file sitting directly in the configured root (no vendor subfolder at all, %TEMP% itself
@@ -311,7 +311,7 @@ public class CleanupServiceTests : IDisposable
         Assert.NotNull(result.Entries);
         Assert.Equal(500, result.Entries!.Count);
         Assert.Equal(subfolderCount - 500, result.OmittedEntryCount);
-        Assert.Equal(subfolderCount - 500, result.OmittedEntryBytes); // one byte ("x") per omitted entry
+        Assert.Equal((subfolderCount - 500) * TestSizes.Allocated(Path.Combine(_root, "v000", "f.tmp")), result.OmittedEntryBytes); // every omitted entry holds one equal file
         Assert.Equal(subfolderCount, result.Files); // the true total is unaffected by the cap
     }
 
@@ -1119,12 +1119,12 @@ public class CleanupServiceTests : IDisposable
 
             Assert.Equal(2, scan.Entries!.Count);
             var deliveryEntry = scan.Entries.Single(e => e.Type == CleanupEntryType.Cache);
-            Assert.Equal(1500, deliveryEntry.Bytes);
+            Assert.Equal(TestSizes.AllocatedUnder(delivery), deliveryEntry.Bytes);
             Assert.Equal(2, deliveryEntry.Files);
             var reports = scan.Entries.Single(e => e.Type == CleanupEntryType.Other);
-            Assert.Equal(500, reports.Bytes);
+            Assert.Equal(TestSizes.AllocatedUnder(archive) + TestSizes.AllocatedUnder(queue), reports.Bytes);
             Assert.Equal(2, reports.Files);
-            Assert.Equal(2000, scan.Bytes);
+            Assert.Equal(TestSizes.AllocatedUnder(delivery) + TestSizes.AllocatedUnder(archive) + TestSizes.AllocatedUnder(queue), scan.Bytes);
             Assert.Equal(4, scan.Files);
             Assert.All(scan.Entries, e => Assert.False(string.IsNullOrWhiteSpace(e.DisplayName)));
 
@@ -1155,6 +1155,28 @@ public class CleanupServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task Disk_cleanup_part_with_a_folder_that_cannot_be_listed_stays_unmeasured()
+    {
+        var archive = PartFolder("wer-archive-ok", ("report1.wer", 200));
+        var locked = PartFolder("wer-queue-locked", ("report2.wer", 300));
+        var delivery = PartFolder("do-ok", ("a.bin", 1000));
+
+        var service = new CleanupService(_logging)
+        {
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [delivery] : [archive, locked],
+            DiskCleanupFolderListable = folder => !string.Equals(folder, locked, StringComparison.OrdinalIgnoreCase),
+        };
+
+        var scan = await service.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+
+        // The part with an unlistable folder gives no partial figure; the other part is unaffected.
+        var entry = Assert.Single(scan.Entries!);
+        Assert.Equal(CleanupEntryType.Cache, entry.Type);
+        Assert.Equal(TestSizes.AllocatedUnder(delivery), entry.Bytes);
+    }
+
+    [Fact]
     public async Task Disk_cleanup_part_with_an_empty_folder_is_measured_as_zero_and_a_missing_one_is_not()
     {
         var emptyDelivery = PartFolder("do-empty");
@@ -1182,6 +1204,47 @@ public class CleanupServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task Disk_cleanup_part_whose_folder_cannot_be_listed_is_not_measured_as_zero()
+    {
+        var denied = PartFolder("do-denied", ("a.bin", 1000));
+        var emptyReadable = PartFolder("wer-empty");
+        var user = System.Security.Principal.WindowsIdentity.GetCurrent().User!;
+        var rule = new System.Security.AccessControl.FileSystemAccessRule(
+            user, System.Security.AccessControl.FileSystemRights.ListDirectory,
+            System.Security.AccessControl.AccessControlType.Deny);
+        var info = new DirectoryInfo(denied);
+        var security = info.GetAccessControl();
+        security.AddAccessRule(rule);
+        info.SetAccessControl(security);
+        try
+        {
+            var service = new CleanupService(_logging)
+            {
+                DiskCleanupHandlerPresent = _ => true,
+                DiskCleanupFolders = part => part.Handler switch
+                {
+                    "Delivery Optimization Files" => [denied],
+                    "Windows Error Reporting Files" => [emptyReadable],
+                    _ => [],
+                },
+            };
+
+            var scan = await service.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+
+            // The folder this account cannot list gives no entry; the empty readable one is still a real 0 B.
+            var entry = Assert.Single(scan.Entries!);
+            Assert.Equal(CleanupEntryType.Other, entry.Type);
+            Assert.Equal(0, entry.Bytes);
+        }
+        finally
+        {
+            security = info.GetAccessControl();
+            security.RemoveAccessRule(rule);
+            info.SetAccessControl(security);
+        }
+    }
+
+    [Fact]
     public void Disk_cleanup_freed_is_before_minus_after()
     {
         var delivery = PartFolder("do2", ("a.bin", 1000), ("b.bin", 500));
@@ -1193,7 +1256,8 @@ public class CleanupServiceTests : IDisposable
         };
 
         var before = service.MeasureDiskCleanupParts(CancellationToken.None);
-        Assert.Equal(1900, before.Sum(e => e.Bytes));
+        Assert.Equal(TestSizes.AllocatedUnder(delivery) + TestSizes.AllocatedUnder(reports), before.Sum(e => e.Bytes));
+        var expectedFreed = TestSizes.Allocated(Path.Combine(delivery, "b.bin")) + TestSizes.Allocated(Path.Combine(reports, "r.wer"));
 
         // cleanmgr removes one file of the first part and everything of the second; a third thing it cleans
         // elsewhere is not in any part and so is not in the figure.
@@ -1202,7 +1266,7 @@ public class CleanupServiceTests : IDisposable
 
         var outcome = service.FreedByParts(before, CancellationToken.None);
 
-        Assert.Equal(900, outcome.FreedBytes);
+        Assert.Equal(expectedFreed, outcome.FreedBytes);
         Assert.Equal(2, outcome.DeletedFiles);
         Assert.False(outcome.Failed);
         Assert.Equal(0, outcome.SkippedFiles);

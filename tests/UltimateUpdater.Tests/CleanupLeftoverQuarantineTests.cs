@@ -69,6 +69,65 @@ public sealed class CleanupLeftoverQuarantineTests
     }
 
     [Fact]
+    public void A_stop_part_way_keeps_the_figures_of_what_already_moved_and_still_prunes()
+    {
+        using var tree = new LeftoverTree();
+        var folders = Enumerable.Range(0, 4).Select(i => tree.Folder("AppData", "Roaming", "OldTool" + i)).ToList();
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+        using var cts = new CancellationTokenSource();
+        var pruned = 0;
+
+        var outcome = CleanupLeftoverQuarantine.Move(
+            folders, LeftoverLane.User, new LoggingService(), cts.Token,
+            () => folders.Select(f => Candidate(f)).ToList(), tree.Roots,
+            () => QuarantineSession.OpenUser(CleanupLeftoverQuarantine.ProgramName, new LoggingService(), root),
+            () => pruned++,
+            afterMove: moved =>
+            {
+                if (moved == 2)
+                    cts.Cancel();
+            });
+
+        Assert.True(outcome.WasStopped);
+        Assert.Equal(2, outcome.DeletedFiles);
+        Assert.Equal(2, outcome.SkippedFiles);
+        Assert.Equal(2 * 4096, outcome.QuarantinedBytes);
+        Assert.Equal(1, pruned);
+        Assert.False(Directory.Exists(folders[0]));
+        Assert.False(Directory.Exists(folders[1]));
+        Assert.True(Directory.Exists(folders[2]));
+        Assert.True(Directory.Exists(folders[3]));
+    }
+
+    [Fact]
+    public void A_failure_part_way_keeps_the_figures_of_what_already_moved_and_flags_the_outcome_failed()
+    {
+        using var tree = new LeftoverTree();
+        var folders = Enumerable.Range(0, 4).Select(i => tree.Folder("AppData", "Roaming", "OldTool" + i)).ToList();
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+        var pruned = 0;
+
+        var outcome = CleanupLeftoverQuarantine.Move(
+            folders, LeftoverLane.User, new LoggingService(), CancellationToken.None,
+            () => folders.Select(f => Candidate(f)).ToList(), tree.Roots,
+            () => QuarantineSession.OpenUser(CleanupLeftoverQuarantine.ProgramName, new LoggingService(), root),
+            () => pruned++,
+            afterMove: moved =>
+            {
+                if (moved == 2)
+                    throw new InvalidOperationException("the third folder broke the move");
+            });
+
+        Assert.True(outcome.Failed);
+        Assert.False(outcome.WasStopped);
+        Assert.Equal(2, outcome.DeletedFiles);
+        Assert.Equal(2, outcome.SkippedFiles);
+        Assert.Equal(2 * 4096, outcome.QuarantinedBytes);
+        Assert.Equal(1, pruned);
+        Assert.True(Directory.Exists(folders[2]));
+    }
+
+    [Fact]
     public void A_pick_that_discovery_no_longer_offers_stays_in_place_and_counts_as_skipped()
     {
         using var tree = new LeftoverTree();
@@ -209,5 +268,92 @@ public sealed class CleanupLeftoverQuarantineTests
         Assert.True(state.Finished);
         Assert.Equal(0, state.Outcome!.Value.FreedBytes);
         Assert.Equal(5000, state.Outcome.Value.QuarantinedBytes);
+    }
+
+    [Fact]
+    public void The_helper_reply_of_a_failed_quarantine_still_carries_what_moved()
+    {
+        var command = new CleanupCommand
+        {
+            Command = CleanupWorker.LeftoverQuarantineCommand,
+            CallerSid = "S-1-5-21-1-2-3-1001",
+            SelectedLeftoverPaths = [@"C:\ProgramData\Old"],
+        };
+
+        var message = CleanupWorker.LeftoverQuarantineResult(
+            command, "S-1-5-21-1-2-3-1001", _ => new CleanupOutcome(0, 4, 1, WasStopped: true, QuarantinedBytes: 900, Failed: true));
+
+        Assert.True(message.Failed);
+        Assert.True(message.Stopped);
+        Assert.Equal(4, message.Files);
+        Assert.Equal(900, message.QuarantinedBytes);
+    }
+
+    [Fact]
+    public void A_failed_machine_reply_credits_the_folders_that_moved_and_skips_the_rest()
+    {
+        var reply = new CleanupWorkerMessage { Type = "result", Id = "leftover-programs", Files = 4, QuarantinedBytes = 900, Failed = true };
+        var (state, _) = CleanupViewModel.ApplySingleTargetMessage(CleanupViewModel.SingleTargetCleanupState.Initial, reply);
+
+        var machine = CleanupViewModel.MachineLeftoverOutcome(state.Outcome!.Value, machineCount: 10);
+
+        Assert.False(machine.Failed);
+        Assert.Equal(4, machine.DeletedFiles);
+        Assert.Equal(6, machine.SkippedFiles);
+        Assert.Equal(900, machine.QuarantinedBytes);
+    }
+
+    [Fact]
+    public void A_failed_machine_reply_without_figures_counts_every_pick_as_skipped()
+    {
+        var machine = CleanupViewModel.MachineLeftoverOutcome(new CleanupOutcome(0, 0, 0, Failed: true), machineCount: 3);
+
+        Assert.Equal(0, machine.DeletedFiles);
+        Assert.Equal(3, machine.SkippedFiles);
+        Assert.Equal(0, machine.QuarantinedBytes);
+    }
+
+    [Fact]
+    public void A_stopped_machine_lane_makes_the_combined_outcome_stopped()
+    {
+        var user = new CleanupOutcome(0, 2, 0, QuarantinedBytes: 100);
+        var machine = CleanupViewModel.MachineLeftoverOutcome(new CleanupOutcome(0, 1, 0, WasStopped: true, QuarantinedBytes: 50), machineCount: 3);
+
+        var combined = CleanupViewModel.CombineLeftoverOutcomes(user, machine);
+
+        Assert.True(combined.WasStopped);
+        Assert.Equal(3, combined.DeletedFiles);
+        Assert.Equal(150, combined.QuarantinedBytes);
+    }
+
+    [Fact]
+    public void A_stopped_machine_reply_that_also_failed_keeps_its_stop_flag()
+    {
+        var machine = CleanupViewModel.MachineLeftoverOutcome(new CleanupOutcome(0, 1, 0, WasStopped: true, Failed: true), machineCount: 3);
+
+        Assert.True(machine.WasStopped);
+        Assert.Equal(2, machine.SkippedFiles);
+    }
+
+    [Fact]
+    public void A_failed_user_lane_makes_the_combined_outcome_failed()
+    {
+        var user = new CleanupOutcome(0, 1, 2, QuarantinedBytes: 40, Failed: true);
+        var machine = new CleanupOutcome(0, 2, 0, QuarantinedBytes: 60);
+
+        var combined = CleanupViewModel.CombineLeftoverOutcomes(user, machine);
+
+        Assert.True(combined.Failed);
+        Assert.False(combined.WasStopped);
+        Assert.Equal(3, combined.DeletedFiles);
+        Assert.Equal(2, combined.SkippedFiles);
+    }
+
+    [Fact]
+    public void A_clean_machine_reply_is_taken_as_it_is()
+    {
+        var reported = new CleanupOutcome(0, 2, 1, QuarantinedBytes: 50);
+
+        Assert.Equal(reported, CleanupViewModel.MachineLeftoverOutcome(reported, machineCount: 3));
     }
 }

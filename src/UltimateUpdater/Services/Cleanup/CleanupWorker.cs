@@ -289,6 +289,8 @@ public static class CleanupWorker
             QuarantinedBytes = outcome.QuarantinedBytes,
             Files = outcome.DeletedFiles,
             Skipped = outcome.SkippedFiles,
+            Stopped = outcome.WasStopped,
+            Failed = outcome.Failed,
         };
     }
 
@@ -588,7 +590,7 @@ public static class CleanupWorker
 
         // The files this pass found in use get one more try on this side, with the same checks; the list never leaves the worker. A worker pass is never a recycle-bin pass.
         if (retryInUseOnce)
-            outcome = await service.RetryInUseOnceAsync(target, outcome, excludedEntryPaths, recycleInsteadOfDelete: false, cancellationToken);
+            outcome = await service.RetryInUseOnceAsync(target, outcome, excludedEntryPaths, recycleInsteadOfDelete: false, cancellationToken, pause);
 
         Send(writer, jobId, new CleanupWorkerMessage
         {

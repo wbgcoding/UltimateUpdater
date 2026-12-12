@@ -193,8 +193,9 @@ public class AutomationNameTests
             return false;
 
         // Parts of a stock control's own template (drop-down toggle, edit box, scroll and slider buttons):
-        // the control they belong to is the one a screen reader announces, and it is checked itself.
-        return element is not FrameworkElement { TemplatedParent: ComboBox or Slider or ScrollBar or ScrollViewer or TabControl or Calendar or Expander };
+        // the control they belong to is the one a screen reader announces, and it is checked itself. An Expander's
+        // header toggle is not exempt: the template must hand the Expander's name on to it.
+        return element is not FrameworkElement { TemplatedParent: ComboBox or Slider or ScrollBar or ScrollViewer or TabControl or Calendar };
     }
 
     private static bool HasName(UIElement element)

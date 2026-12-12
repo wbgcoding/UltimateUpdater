@@ -49,11 +49,11 @@ internal static class RegistryMachineBackup
         CleanupRestoreService.IsRegistryBackupName(backupName) ? Path.GetFileNameWithoutExtension(backupName) : null;
 
     /// <summary>
-    /// Writes the protected copy for <paramref name="backupName"/> (elevated side). A stale folder of the same name,
-    /// left by an older backup whose file was pruned, is replaced, but only when it is still the protected folder
-    /// this code makes. False, with the reason logged, when no protected copy could be made: the restore of machine
-    /// keys is then refused for that backup, nothing else changes. Older copies beyond <paramref name="retention"/>
-    /// are pruned.
+    /// Writes the protected copy for <paramref name="backupName"/> (elevated side). A folder of the same name is
+    /// never replaced or deleted: it belongs to an earlier backup (whose file may be gone), and the writer picks a
+    /// free name for a new backup (<see cref="FolderExists"/>). False, with the reason logged, when no protected copy
+    /// could be made: the restore of machine keys is then refused for that backup, nothing else changes. Older copies
+    /// beyond <paramref name="retention"/> are pruned.
     /// </summary>
     internal static bool Keep(string backupName, string text, int retention, LoggingService logging)
     {
@@ -66,14 +66,8 @@ internal static class RegistryMachineBackup
             var target = Path.Combine(Root(), folder);
             if (Directory.Exists(target))
             {
-                if (CleanupSafety.AncestryLeadsThroughLink(target) || !DriverBackupStaging.IsStillOurProtectedFolder(target))
-                {
-                    logging.Warn("Registry cleanup: a folder of that name already exists in the protected backups and is not ours; no machine copy kept.");
-                    return false;
-                }
-
-                using (OpenForWriteForTest?.Invoke(target))
-                    Directory.Delete(target, recursive: true);
+                logging.Warn("Registry cleanup: a folder of that name already exists in the protected backups; it was left as it is and no machine copy kept.");
+                return false;
             }
 
             using var staging = DriverBackupStaging.PrepareStagingRoot(
@@ -98,6 +92,11 @@ internal static class RegistryMachineBackup
             return false;
         }
     }
+
+    /// <summary>True when the protected backups already hold a folder under the name of this backup file, whatever
+    /// is in it. A new backup must not take such a name: its restore would find the other backup's copy.</summary>
+    internal static bool FolderExists(string? backupName) =>
+        FolderNameFor(backupName) is { } folder && Directory.Exists(Path.Combine(Root(), folder));
 
     /// <summary>True when a protected copy exists for the backup (looked at without elevation; display only).</summary>
     internal static bool Exists(string backupName) =>

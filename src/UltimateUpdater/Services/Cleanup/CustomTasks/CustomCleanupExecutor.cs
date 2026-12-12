@@ -196,7 +196,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
             {
                 ct.ThrowIfCancellationRequested();
                 RenameToFreeName(pinned.Handle, destination.Path, file.Name, zip: false, ct);
-                tally.Done(pinned.Length);
+                tally.Done(pinned.Allocated);
                 return;
             }
 
@@ -204,7 +204,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
             var removed = false;
             try
             {
-                removed = DeletePinned(rootFinal, pinned, countLogicalSize: true, tally);
+                removed = DeletePinned(rootFinal, pinned, tally);
             }
             finally
             {
@@ -226,12 +226,12 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
             else if (check != VerifiedDelete.Outcome.Vanished)
             {
                 ct.ThrowIfCancellationRequested();
-                tally.Skip(pinned.Length);
+                tally.Skip(pinned.Allocated);
             }
             return;
         }
 
-        DeletePinned(rootFinal, pinned, countLogicalSize: false, tally);
+        DeletePinned(rootFinal, pinned, tally);
     }
 
     private static readonly LoggingService QuietRecycleLog = new(static _ => { });
@@ -239,25 +239,27 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
     /// <summary>Test seam: a result other than null stands in for the delete of a pinned file (nothing is deleted).</summary>
     internal static readonly AsyncLocal<Func<string, VerifiedDelete.Outcome?>?> DeleteOutcomeForTest = new();
 
-    private static bool DeletePinned(string rootFinal, PinnedFile pinned, bool countLogicalSize, RunTally tally)
+    private static bool DeletePinned(string rootFinal, PinnedFile pinned, RunTally tally)
     {
         var bytes = 0L;
         var outcome = DeleteOutcomeForTest.Value?.Invoke(pinned.Path)
             ?? VerifiedDelete.TryDeletePinnedFile(rootFinal, pinned.Path, pinned.Handle, out bytes);
         if (outcome == VerifiedDelete.Outcome.Deleted)
         {
-            tally.Done(countLogicalSize ? pinned.Length : bytes);
+            // The same unit on every route: what the file takes up on the drive, as the measure counted it.
+            tally.Done(bytes);
             return true;
         }
 
-        tally.Skip(pinned.Length);
+        tally.Skip(pinned.Allocated);
         return false;
     }
 
     private static bool ListMatches(string root, string rootFinal, bool recurse, TaskFilter filter,
         List<ListedFile> files, List<string> subfolders, CancellationToken ct)
     {
-        var frames = new Stack<(SafeFileHandle? Pin, IEnumerator<ListedFile> Entries)>();
+        var frames = new Stack<(SafeFileHandle? Pin, IEnumerator<ListedFile> Entries, string Directory)>();
+        var allocation = new AllocatedSizeLookup(maxCachedFolders: 64);
         static IEnumerator<ListedFile> OpenListing(string directory) =>
             new FileSystemEnumerable<ListedFile>(directory,
                 static (ref FileSystemEntry entry) => new(entry.ToFullPath(), entry.FileName.ToString(),
@@ -267,13 +269,14 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         void CloseListing()
         {
             var frame = frames.Pop();
+            allocation.Forget(frame.Directory);
             using (frame.Pin)
                 frame.Entries.Dispose();
         }
 
         try
         {
-            frames.Push((null, OpenListing(root)));
+            frames.Push((null, OpenListing(root), root));
             // Hold each parent until its children are listed. A path swap cannot redirect a walk.
             while (frames.TryPeek(out var frame))
             {
@@ -300,8 +303,10 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
                     continue;
                 if (!entry.IsDirectory)
                 {
+                    // Matched on the content length (a size filter means what the user sees in Explorer), counted
+                    // by what the file takes up on the drive, the unit the delete and move routes report.
                     if (filter.Matches(entry.Name, entry.Length, entry.LastWriteUtc))
-                        files.Add(entry);
+                        files.Add(entry with { Length = allocation.Allocated(entry.Path, entry.Length) });
                     continue;
                 }
                 if (!recurse)
@@ -314,7 +319,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
                     if (pin is null || VerifiedDelete.FinalPathOf(pin) is not { } final ||
                         !VerifiedDelete.IsInsideRoot(rootFinal, final))
                         continue;
-                    frames.Push((pin, OpenListing(entry.Path)));
+                    frames.Push((pin, OpenListing(entry.Path), entry.Path));
                     pin = null;
                     subfolders.Add(entry.Path);
                 }
