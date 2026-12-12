@@ -1,4 +1,5 @@
 using UltimateUpdater.Services.App;
+using UltimateUpdater.Services.Formatting;
 
 namespace UltimateUpdater.Tests;
 
@@ -42,7 +43,7 @@ public partial class MainViewModelTests
                 Assert.Matches(@"^updates-\d{4}-\d{2}-\d{2}\.csv$", asked);
                 var lines = File.ReadAllText(path).TrimStart('\uFEFF').Split("\r\n", StringSplitOptions.RemoveEmptyEntries);
                 Assert.Equal(2, lines.Length);
-                Assert.StartsWith("Echo,e,1.0,2.0,npm", lines[1]);
+                Assert.StartsWith(string.Join(CsvWriter.CurrentSeparator(), "Echo", "e", "1.0", "2.0", "npm"), lines[1]);
                 Assert.Equal(["Saved 1 rows."], infos);
             }
             finally
