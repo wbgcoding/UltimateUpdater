@@ -27,12 +27,12 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     private long _unselectedEntryBytes;
     private int _unselectedEntryFiles;
 
-    /// <summary>What a run would clean from this target: <see cref="Bytes"/> without the unticked detail entries. The leftover and old-Python rows start with every candidate unticked, so there it is the sum of the ticked ones.</summary>
+    /// <summary>What a run would clean from this target: <see cref="Bytes"/> without the unticked detail entries, and without the omitted "and N more" items of a recycle-bin drive on which any listed row is unticked or hidden by the search. The leftover and old-Python rows start with every candidate unticked, so there it is the sum of the ticked ones.</summary>
     public long SelectedEntryBytes => IsLeftoverInstalls
         ? LeftoverCandidates.Where(c => c.IsSelected).Sum(c => c.SizeBytes)
         : IsOldPythonVersions
             ? OldPythonVersionCandidates.Where(c => c.IsSelected).Sum(c => c.SizeBytes)
-            : Math.Max(0, Bytes - _unselectedEntryBytes - HiddenTickedEntryFigures().Bytes - OmittedHeldBackByFilter().Bytes);
+            : Math.Max(0, Bytes - _unselectedEntryBytes - HiddenTickedEntryFigures().Bytes - OmittedHeldBack().Bytes);
 
     public int SelectedEntryFiles => IsLeftoverInstalls
         ? LeftoverCandidates.Count(c => c.IsSelected)
@@ -40,7 +40,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
             ? OldPythonVersionCandidates.Count(c => c.IsSelected)
             : IsDriverCleanup
                 ? DriverDeviceCandidates.Count(c => c.IsSelected) + DriverPackageCandidates.Count(c => c.IsSelected)
-                : Math.Max(0, Files - _unselectedEntryFiles - HiddenTickedEntryFigures().Files - OmittedHeldBackByFilter().Files);
+                : Math.Max(0, Files - _unselectedEntryFiles - HiddenTickedEntryFigures().Files - OmittedHeldBack().Files);
 
     private readonly Action<string>? _onPermanentlyExcludePath;
 

@@ -271,4 +271,37 @@ public partial class CleanupViewModelTests
         Assert.Equal(5, row.SelectedEntryFiles);
         Assert.All(row.Entries, e => Assert.DoesNotContain("not removed", e.GroupNoteText));
     }
+
+    [Fact]
+    public void Unticking_a_recycle_bin_row_drops_its_bytes_and_the_drives_omitted_items_from_the_figure()
+    {
+        LocalizationService.Instance.Apply("en");
+        var viewModel = Create(CreateSettings());
+        var row = Find(viewModel, "recycle-bin");
+        var now = DateTimeOffset.UtcNow;
+        row.Bytes = 1000;
+        row.Files = 5;
+        row.SetEntries(
+            [
+                new CleanupEntry(@"C:\$Recycle.Bin\S\$R1", "Alpha", 100, 1, now, now, CleanupEntryType.Cache, @"C:\Docs\Alpha.txt"),
+                new CleanupEntry(@"C:\$Recycle.Bin\S\$R2", "Beta", 200, 1, now, now, CleanupEntryType.Cache, @"C:\Docs\Beta.txt"),
+            ],
+            3, 700,
+            [new RecycleBinDriveSummary(@"C:\", @"C:\", 5, 2, 1000, 300, DetailsAvailable: true)]);
+        SelectOnly(viewModel, row);
+        Assert.Equal(1000, row.SelectedEntryBytes);
+
+        row.Entries[0].IsSelected = false;
+
+        // The drive is cleaned from the ticked listed rows only: the unticked row and the omitted items stay in the bin.
+        Assert.Equal(200, row.SelectedEntryBytes);
+        Assert.Equal(1, row.SelectedEntryFiles);
+        Assert.All(row.Entries, e => Assert.Contains("not removed", e.GroupNoteText));
+
+        row.Entries[0].IsSelected = true;
+
+        Assert.Equal(1000, row.SelectedEntryBytes);
+        Assert.Equal(5, row.SelectedEntryFiles);
+        Assert.All(row.Entries, e => Assert.DoesNotContain("not removed", e.GroupNoteText));
+    }
 }

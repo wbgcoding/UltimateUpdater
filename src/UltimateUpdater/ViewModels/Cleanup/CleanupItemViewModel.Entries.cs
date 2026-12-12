@@ -60,9 +60,8 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
         _unselectedEntryBytes += deltaBytes;
         _unselectedEntryFiles += deltaFiles;
-        RaiseSelectedEntryFigures();
+        RefreshEntryFiguresAndDriveNotes();
         RefreshSelectedEntryRisk();
-        ApplyDriveNotes();
         OnPropertyChanged(nameof(AllEntriesSelected));
         _onSelectionChanged();
     }
@@ -103,7 +102,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
             if (rows.Count == 0)
                 continue;
 
-            var key = rows.Any(row => !row.IsSelected || IsEntryHiddenByFilter(row)) ? "CleanupMoreEntriesNotCleaned" : "CleanupMoreEntries";
+            var key = DriveKeepsOmittedItems(drive) ? "CleanupMoreEntriesNotCleaned" : "CleanupMoreEntries";
             var note = string.Format(
                 LocalizationService.Instance[key], drive.OmittedCount, ByteSize.Format(drive.OmittedBytes));
 
@@ -347,11 +346,10 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         var sign = entry.IsSelected ? -1 : 1;
         _unselectedEntryBytes += sign * entry.Model.Bytes;
         _unselectedEntryFiles += sign * entry.Model.Files;
-        RaiseSelectedEntryFigures();
-        RefreshSelectedEntryRisk();
 
-        // The drive's own note depends on whether anything on it is unticked.
-        ApplyDriveNotes();
+        // The figure and the drive's own note both depend on whether anything on that drive is unticked.
+        RefreshEntryFiguresAndDriveNotes();
+        RefreshSelectedEntryRisk();
         OnPropertyChanged(nameof(AllEntriesSelected));
         _onSelectionChanged();
     }
