@@ -6,19 +6,22 @@ namespace UltimateUpdater.Services.Cleanup;
 /// The on-drive allocation of files that arrive one by one from a recursive walk. A walk visits the files of a
 /// folder together, so the folder is listed once through <see cref="AllocatedSizeListing"/> and each file is
 /// answered from that listing (a file with a second name counts 0, the rule <see cref="VerifiedDelete"/> frees
-/// by). By default one folder is cached at a time, right for a walk that visits a folder's files together. A
+/// by) unless <c>linkAware</c> is false: then the plain allocation, for a walk over a big tree where a handle
+/// per file is too slow. By default one folder is cached at a time, right for a walk that visits a folder's files together. A
 /// depth-first walk interleaves a folder's files with those of its subfolders: it asks for more folders to stay
 /// cached (<paramref name="maxCachedFolders"/>, the walk's depth) and says when it is done with one
 /// (<see cref="Forget"/>), so a parent is not listed again after every subfolder. A walk that jumps between folders
 /// past the cap just lists again, never wrongly. A folder that cannot be listed this way answers with the length
 /// the walk itself saw.
 /// </summary>
-internal sealed class AllocatedSizeLookup(Func<string, Action, IEnumerable<ListedEntry>>? listing = null, int maxCachedFolders = 1)
+internal sealed class AllocatedSizeLookup(
+    Func<string, Action, IEnumerable<ListedEntry>>? listing = null, int maxCachedFolders = 1, bool linkAware = true)
 {
     /// <summary>What one folder's listing held; <paramref name="Complete"/> false when it broke part-way, so a file it lacks may only be unlisted.</summary>
     private sealed record FolderSizes(Dictionary<string, long> Sizes, bool Complete);
 
-    private readonly Func<string, Action, IEnumerable<ListedEntry>> _listing = listing ?? AllocatedSizeListing.Entries;
+    private readonly Func<string, Action, IEnumerable<ListedEntry>> _listing =
+        listing ?? ((folder, onError) => AllocatedSizeListing.Entries(folder, onError, linkAware));
     private readonly Dictionary<string, FolderSizes?> _folders = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>How many folders were listed so far (a test reads it).</summary>

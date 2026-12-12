@@ -15,8 +15,10 @@ internal readonly record struct ListedEntry(string Name, long Allocated, long Lo
 
 /// <summary>
 /// The files of one folder with their allocated size, read from the folder's own listing: the folder is opened
-/// once and <c>FileFullDirectoryInfo</c> hands back <c>AllocationSize</c> and <c>EndOfFile</c> for every entry,
-/// no handle per file. Only a file that occupies space gets one more handle, for its link count: a file with a
+/// no handle per file. By default a file that occupies space gets one more handle, for its link count: a file with a
+/// second name frees nothing when one name goes, so it counts 0, exactly as <see cref="VerifiedDelete"/> does. A
+/// caller walking a big tree passes <c>linkAware: false</c> and gets the plain allocation: that handle per file made
+/// a scan of hundreds of thousands of cache files many times slower than the listing itself.
 /// second name frees nothing when one name goes, so it counts 0, exactly as <see cref="VerifiedDelete"/> does.
 /// The folder is opened as itself (a link is not followed), and a folder that cannot be opened lists nothing.
 /// </summary>
@@ -51,8 +53,9 @@ internal static class AllocatedSizeListing
 
     /// <summary>The same listing with each file's name and last write time. <paramref name="onError"/> runs when
     /// the folder cannot be opened or the listing breaks part-way, for a caller that counts unreadable folders;
-    /// what was listed before the break is kept.</summary>
-    internal static IEnumerable<ListedEntry> Entries(string directory, Action? onError)
+    /// what was listed before the break is kept. <paramref name="linkAware"/> false skips the per-file link check
+    /// (a file with a second name then counts its full allocation).</summary>
+    internal static IEnumerable<ListedEntry> Entries(string directory, Action? onError, bool linkAware = true)
     {
         SafeFileHandle? handle = null;
 
@@ -102,7 +105,7 @@ internal static class AllocatedSizeListing
                     // A file that holds no space (a small one kept in the folder record, a cloud placeholder)
                     // frees nothing and needs no link check.
                     yield return new ListedEntry(
-                        name, allocated > 0 && VerifiedDelete.IsHardLinked(prefix + name) ? 0 : allocated, logical,
+                        name, linkAware && allocated > 0 && VerifiedDelete.IsHardLinked(prefix + name) ? 0 : allocated, logical,
                         FromFileTime(writeTime));
                 }
 

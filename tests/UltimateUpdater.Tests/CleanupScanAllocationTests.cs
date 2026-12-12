@@ -3,7 +3,8 @@ using UltimateUpdater.Services.Cleanup;
 namespace UltimateUpdater.Tests;
 
 /// <summary>A size listed before a clean is the space the files take up on the drive, the unit the clean then
-/// reports as freed: many small files, a file with a second name outside the folder, a single named file.</summary>
+/// reports as freed: many small files, a single named file. A file with a second name outside the folder counts in
+/// full in the scan (the listing carries no link count), while the clean frees only what no other name keeps.</summary>
 [Trait("Layer", "Integration")]
 public sealed class CleanupScanAllocationTests : IDisposable
 {
@@ -31,7 +32,7 @@ public sealed class CleanupScanAllocationTests : IDisposable
         };
 
     [Fact]
-    public async Task A_directory_scan_lists_the_allocation_the_clean_then_frees()
+    public async Task A_directory_scan_lists_the_allocation_and_the_clean_frees_what_no_other_name_keeps()
     {
         var cache = Path.Combine(_root, "cache");
         for (var i = 0; i < 12; i++)
@@ -48,8 +49,8 @@ public sealed class CleanupScanAllocationTests : IDisposable
         var scan = await service.ScanAsync(target, CancellationToken.None);
         var outcome = await service.CleanAsync(target, null, CancellationToken.None);
 
-        Assert.Equal(expected, scan.Bytes);
-        Assert.Equal(scan.Bytes, outcome.FreedBytes);
+        Assert.Equal(expected + TestSizes.Allocated(original), scan.Bytes);
+        Assert.Equal(expected, outcome.FreedBytes);
     }
 
     [Fact]
@@ -61,5 +62,19 @@ public sealed class CleanupScanAllocationTests : IDisposable
         var scan = await new CleanupService(new LoggingService()).ScanAsync(TargetFor(cache, file), CancellationToken.None);
 
         Assert.Equal(TestSizes.Allocated(file), scan.Bytes);
+    }
+
+    [Fact]
+    public void A_listing_without_link_awareness_counts_a_second_name_in_full()
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(_root, "cache")).FullName;
+        var original = Plant("outside.dat", 40_000);
+        TestLinks.CreateHardLink(Path.Combine(folder, "alias.tmp"), original);
+        var full = TestSizes.Allocated(original);
+        Assert.True(full > 0);
+
+        Assert.Equal(0, AllocatedSizeListing.Entries(folder, null).Single().Allocated);
+        Assert.Equal(full, AllocatedSizeListing.Entries(folder, null, linkAware: false).Single().Allocated);
+        Assert.Equal(full, new AllocatedSizeLookup(linkAware: false).Allocated(Path.Combine(folder, "alias.tmp"), 1));
     }
 }
