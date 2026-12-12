@@ -3,6 +3,7 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Win32.SafeHandles;
+using UltimateUpdater.Services.Cleanup;
 
 namespace UltimateUpdater.Services.Processes;
 
@@ -431,6 +432,8 @@ public static partial class ProcessRunner
 
             startInfo.Environment["ComSpec"] = Path.Combine(Environment.SystemDirectory, "cmd.exe");
 
+            PinLocationVariables(startInfo.Environment, machineVariable ?? ElevatedPathTrust.ReadMachineVariable);
+
             // PSModulePath also comes from HKCU\Environment, so it is pinned to the Windows default (the
             // all-users module folder and the one inside the Windows PowerShell folder). This is only a
             // partial pin: Windows PowerShell 5.1 still appends the user's Documents\WindowsPowerShell\Modules
@@ -448,6 +451,59 @@ public static partial class ProcessRunner
         }
 
         return startInfo;
+    }
+
+    /// <summary>
+    /// The location variables an elevated child also takes from HKCU\Environment, which the unelevated user can
+    /// write: a package script that runs <c>"$env:ProgramFiles\Vendor\tool.exe"</c> or joins a path onto
+    /// <c>$env:ProgramData</c> would run what the user planted. They are set from the known folders, never from
+    /// the environment, and PATHEXT from the machine value cut to plain extensions.
+    /// </summary>
+    internal static void PinLocationVariables(IDictionary<string, string?> environment, Func<string, string?> machineVariable)
+    {
+        void Pin(string name, string? value)
+        {
+            if (!string.IsNullOrEmpty(value))
+                environment[name] = value;
+        }
+
+        // The app is 64-bit native (x64 or ARM64), so its Program Files is the 64-bit one.
+        var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+        var commonFiles = Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFiles);
+        var programData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+
+        Pin("ProgramFiles", programFiles);
+        Pin("ProgramW6432", programFiles);
+        Pin("ProgramFiles(x86)", Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86));
+        Pin("CommonProgramFiles", commonFiles);
+        Pin("CommonProgramW6432", commonFiles);
+        Pin("CommonProgramFiles(x86)", Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFilesX86));
+        Pin("ProgramData", programData);
+        Pin("ALLUSERSPROFILE", programData);
+
+        // "C:" without the backslash, the shape Windows itself sets; scripts join paths onto it.
+        Pin("SystemDrive", Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows))?.TrimEnd('\\'));
+
+        if (KnownFolderPaths.UserProfiles() is { Length: > 0 } profiles)
+            Pin("PUBLIC", Path.Combine(profiles, "Public"));
+
+        environment["PATHEXT"] = PlainPathExtensions(machineVariable("PATHEXT"));
+    }
+
+    private static readonly Regex PlainExtension = new(
+        @"^\.[A-Za-z0-9]{1,8}$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private const string DefaultPathExtensions = ".COM;.EXE;.BAT;.CMD";
+
+    /// <summary>The entries of a PATHEXT value that are a dot and up to eight letters or digits; the Windows default
+    /// when nothing is left.</summary>
+    internal static string PlainPathExtensions(string? machineValue)
+    {
+        var plain = (machineValue ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Where(entry => PlainExtension.IsMatch(entry))
+            .ToList();
+
+        return plain.Count > 0 ? string.Join(';', plain) : DefaultPathExtensions;
     }
 
     /// <summary>The Windows default PSModulePath, expanded from the known folders:
@@ -480,13 +536,47 @@ public static partial class ProcessRunner
 
     /// <summary>
     /// The arguments of a Python interpreter start with <c>-I</c> in front (isolated mode: no user site, no PYTHON*
-    /// variables, no current directory on the module path). Any other program, or arguments that already isolate,
-    /// come back unchanged.
+    /// variables, no current directory on the module path). Any other program, or interpreter options that already
+    /// isolate, come back unchanged. Only the interpreter's own options count: an <c>-I</c> after the module, the
+    /// <c>-c</c> code or the script is that program's argument (<c>pip install -I x</c> is pip's ignore-installed), so
+    /// it must not stop the interpreter from being isolated.
     /// </summary>
     internal static IReadOnlyList<string> IsolatePython(string executablePath, IReadOnlyList<string> arguments) =>
-        PythonInterpreterName.IsMatch(Path.GetFileName(executablePath)) && !arguments.Contains("-I", StringComparer.Ordinal)
+        PythonInterpreterName.IsMatch(Path.GetFileName(executablePath)) && !InterpreterIsIsolated(arguments)
             ? ["-I", .. arguments]
             : arguments;
+
+    /// <summary>True when an option cluster before the first <c>-m</c>, <c>-c</c> or script argument holds <c>-I</c>.</summary>
+    private static bool InterpreterIsIsolated(IReadOnlyList<string> arguments)
+    {
+        for (var i = 0; i < arguments.Count; i++)
+        {
+            var argument = arguments[i];
+
+            // a script, "-" (stdin) or "--": everything after is the program's
+            if (argument.Length < 2 || argument[0] != '-' || argument[1] == '-')
+                return false;
+
+            for (var c = 1; c < argument.Length; c++)
+            {
+                switch (argument[c])
+                {
+                    case 'I':
+                        return true;
+                    case 'm' or 'c':
+                        return false;
+                    case 'W' or 'X' or 'Q':
+                        // the rest of the cluster, or the next argument, is this option's value
+                        if (c == argument.Length - 1)
+                            i++;
+                        c = argument.Length;
+                        break;
+                }
+            }
+        }
+
+        return false;
+    }
 
     internal static void RemoveCodeLoadingVariables(IDictionary<string, string?> environment)
     {

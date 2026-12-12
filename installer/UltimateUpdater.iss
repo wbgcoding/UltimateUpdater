@@ -1347,20 +1347,240 @@ begin
   end;
 end;
 
-{ Only the service's own folder (its protected config, state and logs). Nothing else below the app's ProgramData
-  root goes: the machine quarantine and the driver backups stay. A folder that is a junction or a link is left. }
-procedure RemoveServiceFolder;
+const
+  FILE_READ_ATTRIBUTES = $80;
+  READ_CONTROL = $20000;
+  FILE_SHARE_ALL = 7;
+  FILE_FLAG_BACKUP_SEMANTICS = $02000000;
+  FILE_FLAG_OPEN_REPARSE_POINT = $00200000;
+  SE_FILE_OBJECT = 1;
+  OWNER_SECURITY_INFORMATION = 1;
+  WinLocalSystemSid = 22;
+  WinBuiltinAdministratorsSid = 26;
+  FinalPathBufferSize = 1024;
+
+function GetFinalPathNameByHandleW(Handle: Integer; Path: String; PathLength, Flags: Cardinal): Cardinal;
+  external 'GetFinalPathNameByHandleW@kernel32.dll stdcall';
+
+function GetSecurityInfo(Handle: Integer; ObjectType, SecurityInfo: Cardinal; var Owner: Cardinal;
+  Group, Dacl, Sacl: Cardinal; var Descriptor: Cardinal): Cardinal;
+  external 'GetSecurityInfo@advapi32.dll stdcall';
+
+function IsWellKnownSid(Sid, WellKnownSidType: Cardinal): Integer;
+  external 'IsWellKnownSid@advapi32.dll stdcall';
+
+function LocalFree(Memory: Cardinal): Cardinal;
+  external 'LocalFree@kernel32.dll stdcall';
+
+const
+  DACL_SECURITY_INFORMATION = 4;
+  ACL_SIZE_INFORMATION = 2;
+  { Everything that lets an account change what a folder holds or who may: add a file (2), add a subfolder (4),
+    delete a child (40), delete (10000), change the permissions (40000), take the owner (80000) and the raw generic
+    bits GenericAll (10000000) and GenericWrite (40000000), which stand unexpanded in a stored entry for all of it. }
+  ChangingRights = $500D0046;
+  ACE_ALLOWED = 0;
+  ACE_ALLOWED_COMPOUND = 4;
+  ACE_ALLOWED_OBJECT = 5;
+  ACE_ALLOWED_CALLBACK = 9;
+  ACE_ALLOWED_CALLBACK_OBJECT = 11;
+
+type
+  { The first eight bytes of every allow entry: type, flags, size, access mask. The account's SID follows. }
+  TAceHead = record
+    AceType: Byte;
+    AceFlags: Byte;
+    AceSize: Word;
+    Mask: Cardinal;
+  end;
+
+  TAclSizeInformation = record
+    AceCount: Integer;
+    AclBytesInUse: Cardinal;
+    AclBytesFree: Cardinal;
+  end;
+
+function GetSecurityInfoDacl(Handle: Integer; ObjectType, SecurityInfo: Cardinal; Owner, Group: Cardinal;
+  var Dacl: Cardinal; Sacl: Cardinal; var Descriptor: Cardinal): Cardinal;
+  external 'GetSecurityInfo@advapi32.dll stdcall';
+
+function GetAclInformation(Acl: Cardinal; var Info: TAclSizeInformation; InfoLength, InfoClass: Cardinal): Integer;
+  external 'GetAclInformation@advapi32.dll stdcall';
+
+function GetAce(Acl: Cardinal; AceIndex: Integer; var Ace: Cardinal): Integer;
+  external 'GetAce@advapi32.dll stdcall';
+
+function ConvertStringSidToSidW(StringSid: String; var Sid: Cardinal): Integer;
+  external 'ConvertStringSidToSidW@advapi32.dll stdcall';
+
+function EqualSid(Sid1, Sid2: Cardinal): Integer;
+  external 'EqualSid@advapi32.dll stdcall';
+
+procedure ReadAceHead(var Head: TAceHead; Source, Count: Cardinal);
+  external 'RtlMoveMemory@kernel32.dll stdcall';
+
+{ True when the SID is the one the text names (an unreadable text or SID never matches). }
+function SidIsText(Sid: Cardinal; const Text: String): Boolean;
 var
-  Folder: String;
+  Known: Cardinal;
+begin
+  Result := False;
+  Known := 0;
+  if ConvertStringSidToSidW(Text, Known) = 0 then Exit;
+  try
+    Result := EqualSid(Sid, Known) <> 0;
+  finally
+    LocalFree(Known);
+  end;
+end;
+
+{ Administrators, SYSTEM, TrustedInstaller and CREATOR OWNER (an entry for the creator counts as the owner, which
+  is checked on its own): the same four accounts the app trusts on a folder it keeps (AdminOnlyDirectory). }
+function SidIsTrustedPrincipal(Sid: Cardinal): Boolean;
+begin
+  Result := SidIsText(Sid, 'S-1-5-32-544') or SidIsText(Sid, 'S-1-5-18') or
+    SidIsText(Sid, 'S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464') or
+    SidIsText(Sid, 'S-1-3-0');
+end;
+
+{ True only when no allow entry of the folder's DACL gives any account but the four above a right that changes what
+  the folder holds or who may (ChangingRights). Inherit-only entries count too: they are the rights of every child
+  made later. Deny entries are not subtracted, so a mixed list errs towards refusing; a folder without a DACL (open
+  to everyone), an unreadable entry and an entry type whose account cannot be told count as not trusted. The same
+  rule the app applies through AdminOnlyDirectory.OnlyTrustedCanChange. }
+function DaclIsAdminOnly(Handle: Integer): Boolean;
+var
+  Dacl, Descriptor, Ace: Cardinal;
+  Info: TAclSizeInformation;
+  Head: TAceHead;
+  I: Integer;
+begin
+  Result := False;
+  Dacl := 0;
+  Descriptor := 0;
+  if GetSecurityInfoDacl(Handle, SE_FILE_OBJECT, DACL_SECURITY_INFORMATION, 0, 0, Dacl, 0, Descriptor) <> 0 then Exit;
+  try
+    if Dacl = 0 then Exit;
+    Info.AceCount := 0;
+    if GetAclInformation(Dacl, Info, 12, ACL_SIZE_INFORMATION) = 0 then Exit;
+    Result := True;
+    for I := 0 to Info.AceCount - 1 do
+    begin
+      Ace := 0;
+      if (GetAce(Dacl, I, Ace) = 0) or (Ace = 0) then
+      begin
+        Result := False;
+        Break;
+      end;
+      ReadAceHead(Head, Ace, 8);
+      if (Head.Mask and ChangingRights) = 0 then
+        Continue;
+      if (Head.AceType = ACE_ALLOWED) or (Head.AceType = ACE_ALLOWED_CALLBACK) then
+      begin
+        { The SID starts right after the mask. }
+        if not SidIsTrustedPrincipal(Ace + 8) then
+        begin
+          Result := False;
+          Break;
+        end;
+      end
+      else if (Head.AceType = ACE_ALLOWED_COMPOUND) or (Head.AceType = ACE_ALLOWED_OBJECT) or
+              (Head.AceType = ACE_ALLOWED_CALLBACK_OBJECT) then
+      begin
+        { Their SID sits behind variable parts this script does not parse: never trusted. }
+        Result := False;
+        Break;
+      end;
+    end;
+  finally
+    LocalFree(Descriptor);
+  end;
+end;
+
+{ The folder as the object manager really reached it: opened without following a link in its last component and
+  with backup semantics (a directory), then named by the handle (\\?\C:\...). A junction or symlink in any parent
+  level, also the object-manager symlink that is no NTFS reparse point, shows up as a different final path. With
+  RequireAdminOwner the owner must be Administrators or SYSTEM (ProgramData hands every user CREATOR OWNER rights
+  on a folder he creates, so a user-made level is owned by that user) AND the DACL must give no other account a
+  right to change the folder (DaclIsAdminOnly), both read from the one handle the final path comes from. '' when the
+  folder cannot be opened, the owner or the DACL is not trusted or the name cannot be read: every caller treats
+  that as "do not touch". }
+function FolderFinalPath(const Path: String; RequireAdminOwner: Boolean): String;
+var
+  Handle, Len: Integer;
+  Buffer: String;
+  Owner, Descriptor: Cardinal;
+begin
+  Result := '';
+  Handle := CreateFileW(Path, FILE_READ_ATTRIBUTES or READ_CONTROL, FILE_SHARE_ALL, 0, OPEN_EXISTING,
+    FILE_FLAG_BACKUP_SEMANTICS or FILE_FLAG_OPEN_REPARSE_POINT, 0);
+  if Handle = -1 then Exit;
+  try
+    if RequireAdminOwner then
+    begin
+      Owner := 0;
+      Descriptor := 0;
+      if GetSecurityInfo(Handle, SE_FILE_OBJECT, OWNER_SECURITY_INFORMATION, Owner, 0, 0, 0, Descriptor) <> 0 then
+        Exit;
+      try
+        if (Owner = 0) or ((IsWellKnownSid(Owner, WinBuiltinAdministratorsSid) = 0) and
+           (IsWellKnownSid(Owner, WinLocalSystemSid) = 0)) then
+          Exit;
+      finally
+        LocalFree(Descriptor);
+      end;
+      if not DaclIsAdminOnly(Handle) then
+        Exit;
+    end;
+    SetLength(Buffer, FinalPathBufferSize);
+    Len := GetFinalPathNameByHandleW(Handle, Buffer, FinalPathBufferSize, 0);
+    if (Len > 0) and (Len < FinalPathBufferSize) then
+      Result := Copy(Buffer, 1, Len);
+  finally
+    CloseHandle(Handle);
+  end;
+end;
+
+{ True for a real directory that is no link in its last component. }
+function IsPlainFolder(const Path: String): Boolean;
+var
   Attributes: DWORD;
 begin
-  Folder := ExpandConstant('{commonappdata}\UltimateUpdater\service');
-  Attributes := GetPurgeAttributes(Folder);
-  if (Attributes <> $FFFFFFFF) and ((Attributes and $10) <> 0) and ((Attributes and $400) = 0) then
+  Attributes := GetPurgeAttributes(Path);
+  Result := (Attributes <> $FFFFFFFF) and ((Attributes and $10) <> 0) and ((Attributes and $400) = 0);
+end;
+
+{ One level of the service's folder tree: a plain directory, owned by Administrators or SYSTEM, whose DACL lets no
+  other account change it, and whose final path is exactly Expected (the final path of the level above plus the
+  level's name). }
+function FolderLevelIsTrusted(const Path, Expected: String): Boolean;
+begin
+  Result := IsPlainFolder(Path) and (CompareText(FolderFinalPath(Path, True), Expected) = 0);
+end;
+
+{ Only the service's own folder (its protected config, state and logs). Nothing else below the app's ProgramData
+  root goes: the machine quarantine and the driver backups stay. Setup runs elevated and ProgramData lets any user
+  create a folder there, so BOTH levels (%ProgramData%\UltimateUpdater and its service folder) must pass
+  FolderLevelIsTrusted before anything is deleted: a junction, a symlink or a user-owned level anywhere on the way
+  is left alone and logged, like the same rule the app keeps through AdminOnlyDirectory. }
+procedure RemoveServiceFolder;
+var
+  Base, Root, Folder, FinalBase: String;
+begin
+  Base := ExpandConstant('{commonappdata}');
+  Root := Base + '\UltimateUpdater';
+  Folder := Root + '\service';
+  { Nothing there (the service was never set up): nothing to do and nothing to log. }
+  if (GetPurgeAttributes(Root) = $FFFFFFFF) or (GetPurgeAttributes(Folder) = $FFFFFFFF) then Exit;
+  FinalBase := FolderFinalPath(Base, False);
+  if (FinalBase = '') or (not FolderLevelIsTrusted(Root, FinalBase + '\UltimateUpdater')) or
+     (not FolderLevelIsTrusted(Folder, FinalBase + '\UltimateUpdater\service')) then
   begin
-    if not DelTree(Folder, True, True, True) then
-      Log('The service folder could not be removed completely.');
+    Log('The service folder was left alone: it or its parent is a link, is not owned by Administrators or SYSTEM, or resolves to another path.');
+    Exit;
   end;
+  if not DelTree(Folder, True, True, True) then
+    Log('The service folder could not be removed completely.');
 end;
 
 procedure RemoveOwnService;

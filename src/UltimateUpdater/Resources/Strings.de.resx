@@ -609,6 +609,9 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="ServiceInstallFailed" xml:space="preserve">
     <value>Der Hintergrunddienst ließ sich nicht einrichten. Geplante Läufe nutzen stattdessen die Windows-Aufgabenplanung.</value>
   </data>
+  <data name="ServiceInstallRootUntrusted" xml:space="preserve">
+    <value>Der Hintergrunddienst ließ sich nicht einrichten: Der Ordner {0} stammt von einem anderen Konto oder ist eine Verknüpfung. Ein Administrator muss ihn entfernen oder umbenennen, dann geht es erneut. Geplante Läufe nutzen stattdessen die Windows-Aufgabenplanung.</value>
+  </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Der Hintergrunddienst ließ sich nicht entfernen. Er bleibt eingeschaltet.</value>
   </data>

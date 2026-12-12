@@ -3,6 +3,7 @@ using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
 using UltimateUpdater.Services.BackgroundService;
+using UltimateUpdater.Services.Support;
 
 namespace UltimateUpdater.Services.Elevation;
 
@@ -80,6 +81,9 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// <summary>True while the live session's worker is one the background service started (limited, never a service-* job).</summary>
     private bool _sessionViaService;
 
+    /// <summary>True while the live session is a worker the background service started (it may outlive the run's route).</summary>
+    internal bool IsServiceSession => IsRunning && _sessionViaService;
+
     /// <summary>The host that runs the service-* jobs on a consent-prompt worker; created on first need, ended with this host.</summary>
     private ElevatedHost? _promptHost;
 
@@ -88,11 +92,24 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     private ElevatedHost PromptHost()
     {
         lock (_promptHostGate)
-            return _promptHost ??= PromptHostForTest?.Invoke() ?? new ElevatedHost(logging);
-    }
+        {
+            if (_promptHost is null)
+            {
+                var created = PromptHostForTest?.Invoke() ?? new ElevatedHost(logging);
 
-    // Accepted: the prompt host's own StateChanged, BeforePrompt and WasDeclined are not forwarded. It runs only the rare
-    // service-* jobs, which pass no prompt summary, and nothing in the UI follows its state.
+                // The prompt host runs ordinary user jobs too (an uninstall while a service worker lingers), so what the
+                // window follows on this host (the prompt line, the helper state, going idle) has to come through, and a
+                // declined prompt there must read as declined here (see WasDeclined).
+                created.BeforePrompt += summary => RaisePromptEvent(() => BeforePrompt?.Invoke(summary));
+                created.PromptEnded += () => RaisePromptEvent(() => PromptEnded?.Invoke());
+                created.StateChanged += () => RaisePromptEvent(() => StateChanged?.Invoke());
+                created.BecameIdle += () => RaisePromptEvent(() => BecameIdle?.Invoke());
+                _promptHost = created;
+            }
+
+            return _promptHost;
+        }
+    }
 
     /// <summary>Test seam: replaces the host that runs a service-* job.</summary>
     internal Func<ElevatedHost>? PromptHostForTest { get; set; }
@@ -103,9 +120,23 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// the service never changes itself through its own worker. With a session running, that session decides (a prompt
     /// worker is reused, a service worker is bypassed); without one, a set service route would start the service's.
     /// Holds whatever the app's own elevation.
+    /// A job the user started (<paramref name="userInitiated"/>: not inside an automatic run) never uses the service
+    /// route or a service worker either: the limited worker refuses what is outside the automatic scope with a bare
+    /// "done", so an uninstall, restore or startup change made while a service worker lingers (an automatic run ended
+    /// but other work kept the session) would fail unexplained. And a lingering service worker with no route set is
+    /// no worker for any job: only a run that set the route may use it.
     /// </summary>
-    internal static bool NeedsPromptWorker(string kind, bool sessionRunning, bool sessionViaService, bool serviceRouteSet) =>
-        ServiceWorker.IsServiceKind(kind) && (sessionRunning ? sessionViaService : serviceRouteSet);
+    internal static bool NeedsPromptWorker(
+        string kind, bool sessionRunning, bool sessionViaService, bool serviceRouteSet, bool userInitiated = false)
+    {
+        var serviceOnly = ServiceWorker.IsServiceKind(kind) || userInitiated;
+        return sessionRunning
+            ? sessionViaService && (serviceOnly || !serviceRouteSet)
+            : serviceRouteSet && serviceOnly;
+    }
+
+    /// <summary>True for work the user started: neither flagged background by the caller nor inside an automatic run.</summary>
+    private static bool IsUserInitiated(bool background) => !background && !BackgroundScope.IsActive;
 
     /// <summary>
     /// Raised right before the consent prompt, only when no worker runs yet and the caller passed an
@@ -155,10 +186,11 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
 
     /// <summary>Test-only seam: adopts a ready-made pair of streams as the live session, as the end of a real
     /// start does, so the pump and its cleanup can be driven without an elevated process.</summary>
-    internal void AttachSessionForTest(StreamReader reader, StreamWriter writer)
+    internal void AttachSessionForTest(StreamReader reader, StreamWriter writer, bool viaService = false)
     {
         _reader = reader;
         _writer = writer;
+        _sessionViaService = viaService;
         var generation = ++_generation;
         var sessionEnded = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _sessionEnded = sessionEnded;
@@ -169,8 +201,20 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
     /// <summary>Test-only seam: replaces the whole start sequence so a launch failure can be simulated.</summary>
     internal Func<CancellationToken, Task<bool>>? EnsureStartedOverrideForTest { get; set; }
 
-    /// <summary>True once the user has turned down the prompt in this session.</summary>
-    public bool WasDeclined { get; private set; }
+    private bool _declined;
+
+    /// <summary>True once the user has turned down the prompt in this session, on this host or on the prompt host it hands jobs to.</summary>
+    public bool WasDeclined
+    {
+        get
+        {
+            if (_declined)
+                return true;
+
+            lock (_promptHostGate)
+                return _promptHost?.WasDeclined == true;
+        }
+    }
 
     /// <summary>
     /// Makes sure the elevated worker is running, raising the prompt only the first time. Returns false when
@@ -194,7 +238,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         if (IsRunning)
             return true;
 
-        if (WasDeclined && !force)
+        if (_declined && !force)
             return false;
 
         await _startGate.WaitAsync(cancellationToken);
@@ -204,10 +248,10 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
             if (IsRunning)
                 return true;
 
-            if (WasDeclined && !force)
+            if (_declined && !force)
                 return false;
 
-            WasDeclined = false;
+            _declined = false;
             return await StartAsync(cancellationToken, summary);
         }
         finally
@@ -294,7 +338,7 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
 
                 if (worker is null)
                 {
-                    WasDeclined = true;
+                    _declined = true;
                     return false;
                 }
 
@@ -452,13 +496,17 @@ public sealed class ElevatedHost(LoggingService logging) : IAsyncDisposable
         bool exclusive = true, ElevatedJobHandle? handle = null, bool allowStart = true,
         CancellationToken stopWhenIdle = default, bool background = false, ElevationSummary? summary = null)
     {
-        if (NeedsPromptWorker(kind, IsRunning, _sessionViaService, ServiceRoute is not null))
+        var userInitiated = IsUserInitiated(background);
+        if (NeedsPromptWorker(kind, IsRunning, _sessionViaService, ServiceRoute is not null, userInitiated))
         {
-            // With a route set an unattended run is going on: its contract is no consent prompt, so the prompt host is only
-            // used when it already runs and never starts its worker then.
+            // An unattended job belongs to a run whose contract is no consent prompt, so the prompt host is only used when it
+            // already runs and never starts its worker then: not with a route set, and not when the job was moved off a
+            // service worker that outlived its route (the run that started it is over, but its job is still unattended).
+            // A job the user started may always raise the prompt, also while a route or a service worker lingers.
+            var mayPrompt = userInitiated || (ServiceRoute is null && !(IsRunning && _sessionViaService));
             return await PromptHost().RunAsync(
-                kind, payload, onLine, cancellationToken, exclusive, handle, allowStart && ServiceRoute is null, stopWhenIdle,
-                background, summary);
+                kind, payload, onLine, cancellationToken, exclusive, handle, allowStart && mayPrompt,
+                stopWhenIdle, background, summary);
         }
 
         // A job that may not start the helper never enters the start sequence: if the helper ended right after

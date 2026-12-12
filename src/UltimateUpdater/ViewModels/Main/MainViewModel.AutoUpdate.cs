@@ -285,19 +285,24 @@ public partial class MainViewModel
         if (_elevated is null)
             return false;
 
-        if (_elevated.IsRunning)
-            return true;
+        var viaService = AutomaticRoute() == BackgroundRoute.Service;
 
-        if (AutomaticRoute() != BackgroundRoute.Service)
-        {
-            _logging.Info("Automatic update run: no background service, so updates that need admin rights are not run.");
-            return false;
-        }
-
-        if (_elevated.ServiceRoute is null)
+        // The route is borrowed before anything else: a service worker that outlived an earlier run is only usable for this
+        // run while its route is set (without it the job would be sent to the consent prompt), and a worker the user's own
+        // prompt started needs no route.
+        if (viaService && _elevated.ServiceRoute is null)
         {
             _elevated.ServiceRoute = ServiceControlClient.RouteFor("update", _logging);
             lease.BorrowedRoute = true;
+        }
+
+        if (_elevated.IsRunning && (!_elevated.IsServiceSession || _elevated.ServiceRoute is not null))
+            return true;
+
+        if (!viaService)
+        {
+            _logging.Info("Automatic update run: no background service, so updates that need admin rights are not run.");
+            return false;
         }
 
         try

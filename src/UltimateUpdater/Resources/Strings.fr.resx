@@ -609,6 +609,9 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="ServiceInstallFailed" xml:space="preserve">
     <value>Le service en arrière-plan n'a pas pu être configuré. Les exécutions planifiées utilisent à la place le Planificateur de tâches Windows.</value>
   </data>
+  <data name="ServiceInstallRootUntrusted" xml:space="preserve">
+    <value>Le service en arrière-plan n'a pas pu être configuré : le dossier {0} a été créé par un autre compte ou est un lien. Un administrateur doit le supprimer ou le renommer, puis réessayer. Les exécutions planifiées utilisent à la place le Planificateur de tâches Windows.</value>
+  </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Le service en arrière-plan n'a pas pu être supprimé. Il reste activé.</value>
   </data>

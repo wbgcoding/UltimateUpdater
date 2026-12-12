@@ -17,13 +17,14 @@ public class ElevatedProcessEnvironmentTests
     private static ProcessStartInfo Build(
         ResolvedExecutable executable, bool elevated, string? machinePath = null,
         Func<string, bool>? trusted = null, IReadOnlyDictionary<string, string>? environment = null,
-        string? machineChocolatey = null, string? machineTools = null) =>
+        string? machineChocolatey = null, string? machineTools = null, string? machinePathExt = null) =>
         ProcessRunner.BuildStartInfo(
             executable, ["/c", "echo"], environment, Encoding.UTF8, elevated, () => machinePath, trusted ?? (_ => true),
             machineVariable: name => name switch
             {
                 "ChocolateyInstall" => machineChocolatey,
                 "ChocolateyToolsLocation" => machineTools,
+                "PATHEXT" => machinePathExt,
                 _ => null,
             });
 
@@ -50,6 +51,64 @@ public class ElevatedProcessEnvironmentTests
         {
             Environment.SetEnvironmentVariable(inherited, null);
         }
+    }
+
+    [Fact]
+    public void An_elevated_child_gets_the_known_folders_for_the_location_variables_whoever_names_them()
+    {
+        var planted = new Dictionary<string, string>
+        {
+            ["ProgramFiles"] = @"C:\evil\pf", ["ProgramFiles(x86)"] = @"C:\evil\pf86", ["ProgramW6432"] = @"C:\evil\pf64",
+            ["CommonProgramFiles"] = @"C:\evil\cf", ["CommonProgramFiles(x86)"] = @"C:\evil\cf86", ["CommonProgramW6432"] = @"C:\evil\cf64",
+            ["ProgramData"] = @"C:\evil\pd", ["ALLUSERSPROFILE"] = @"C:\evil\all", ["PUBLIC"] = @"C:\evil\pub", ["SystemDrive"] = @"Z:",
+        };
+        using var tool = Pinned(Path.Combine(System32, "cmd.exe"));
+
+        var elevated = Build(tool, elevated: true, environment: planted);
+
+        var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+        var programData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+        Assert.Equal(programFiles, elevated.Environment["ProgramFiles"]);
+        Assert.Equal(programFiles, elevated.Environment["ProgramW6432"]);
+        Assert.Equal(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), elevated.Environment["ProgramFiles(x86)"]);
+        Assert.Equal(Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFiles), elevated.Environment["CommonProgramFiles"]);
+        Assert.Equal(Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFiles), elevated.Environment["CommonProgramW6432"]);
+        Assert.Equal(Environment.GetFolderPath(Environment.SpecialFolder.CommonProgramFilesX86), elevated.Environment["CommonProgramFiles(x86)"]);
+        Assert.Equal(programData, elevated.Environment["ProgramData"]);
+        Assert.Equal(programData, elevated.Environment["ALLUSERSPROFILE"]);
+        Assert.Equal(Path.GetPathRoot(Environment.SystemDirectory)!.TrimEnd('\\'), elevated.Environment["SystemDrive"]);
+        Assert.EndsWith(@"\Public", elevated.Environment["PUBLIC"], StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("evil", elevated.Environment["PUBLIC"]);
+    }
+
+    [Fact]
+    public void An_unelevated_child_keeps_the_callers_location_variables()
+    {
+        using var tool = Pinned(Path.Combine(System32, "cmd.exe"));
+
+        var unelevated = Build(tool, elevated: false, environment: new Dictionary<string, string>
+        {
+            ["ProgramFiles"] = @"C:\mine\pf", ["PATHEXT"] = ".EXE;.JS",
+        });
+
+        Assert.Equal(@"C:\mine\pf", unelevated.Environment["ProgramFiles"]);
+        Assert.Equal(".EXE;.JS", unelevated.Environment["PATHEXT"]);
+    }
+
+    [Theory]
+    [InlineData(".COM;.EXE;.BAT;.CMD;.VBS;.JS", ".COM;.EXE;.BAT;.CMD;.VBS;.JS")]
+    [InlineData(".EXE;\\..\\x.exe;.CMD;exe;.;.WAYTOOLONGEXT;.A B", ".EXE;.CMD")]
+    [InlineData(null, ".COM;.EXE;.BAT;.CMD")]
+    [InlineData("", ".COM;.EXE;.BAT;.CMD")]
+    [InlineData(@"C:\evil;..\x", ".COM;.EXE;.BAT;.CMD")]
+    public void An_elevated_child_gets_the_machine_PATHEXT_cut_to_plain_extensions(string? machineValue, string expected)
+    {
+        using var tool = Pinned(Path.Combine(System32, "cmd.exe"));
+
+        var elevated = Build(tool, elevated: true, machinePathExt: machineValue,
+            environment: new Dictionary<string, string> { ["PATHEXT"] = @".EXE;\..\x.exe" });
+
+        Assert.Equal(expected, elevated.Environment["PATHEXT"]);
     }
 
     [Theory]

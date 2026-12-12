@@ -609,6 +609,9 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="ServiceInstallFailed" xml:space="preserve">
     <value>Non è stato possibile configurare il servizio in background. Le esecuzioni pianificate usano invece l'Utilità di pianificazione di Windows.</value>
   </data>
+  <data name="ServiceInstallRootUntrusted" xml:space="preserve">
+    <value>Non è stato possibile configurare il servizio in background: la cartella {0} è stata creata da un altro account o è un collegamento. Un amministratore deve rimuoverla o rinominarla, poi riprova. Le esecuzioni pianificate usano invece l'Utilità di pianificazione di Windows.</value>
+  </data>
   <data name="ServiceRemoveFailed" xml:space="preserve">
     <value>Non è stato possibile rimuovere il servizio in background. Resta attivo.</value>
   </data>

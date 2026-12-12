@@ -19,6 +19,7 @@ internal sealed class ServiceSetup(
 
     private int _busy;
     private volatile bool _failedThisRun;
+    private volatile string? _lastError;
 
     /// <summary>
     /// Called after a settings save. Asks (once) when the service is needed and missing, then sets it up. Never
@@ -51,7 +52,8 @@ internal sealed class ServiceSetup(
             }
 
             _failedThisRun = true;
-            await ShowAsync("ServiceInstallFailed");
+            var failureKey = InstallFailureKey(_lastError);
+            await (failureKey == "ServiceInstallRootUntrusted" ? ShowAsync(failureKey, UntrustedRootFolder()) : ShowAsync(failureKey));
             routeChanged();
         }
         finally
@@ -77,6 +79,11 @@ internal sealed class ServiceSetup(
         return removed;
     }
 
+    /// <summary>The message for a failed install: a named reason when the worker gave one the user can act on, the
+    /// general text otherwise (raw worker text never reaches the UI).</summary>
+    internal static string InstallFailureKey(string? error) =>
+        error == ServiceWorker.UntrustedRootError ? "ServiceInstallRootUntrusted" : "ServiceInstallFailed";
+
     private static Task<bool> AskAsync()
     {
         var loc = LocalizationService.Instance;
@@ -85,16 +92,26 @@ internal sealed class ServiceSetup(
             loc["ServiceConsentTitle"], loc["ServiceConsentBody"], loc["ServiceConsentOk"], loc["ServiceConsentNo"])).Task;
     }
 
-    private static Task ShowAsync(string key)
+    private static Task ShowAsync(string key, params object[] arguments)
     {
         var dispatcher = Application.Current.Dispatcher;
-        return dispatcher.InvokeAsync(() => Dialogs.Warn(LocalizationService.Instance[key])).Task;
+        return dispatcher.InvokeAsync(() => Dialogs.Warn(FormatMessage(key, arguments))).Task;
     }
+
+    /// <summary>The localized text with its arguments; a text without placeholders is returned as it is.</summary>
+    internal static string FormatMessage(string key, params object[] arguments) =>
+        arguments.Length == 0
+            ? LocalizationService.Instance[key]
+            : string.Format(System.Globalization.CultureInfo.CurrentCulture, LocalizationService.Instance[key], arguments);
+
+    /// <summary>The folder the untrusted-root message names: the real one on this machine, never a fixed drive letter.</summary>
+    internal static string UntrustedRootFolder() => ServiceFolders.Default().AppRoot;
 
     private async Task<bool> RunAsync(string kind)
     {
         var success = false;
         var reachedDone = false;
+        _lastError = null;
 
         bool OnLine(string line)
         {
@@ -118,6 +135,7 @@ internal sealed class ServiceSetup(
                     break;
                 case "result":
                     success = message.Success;
+                    _lastError = message.Error;
                     break;
             }
 

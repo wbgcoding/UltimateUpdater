@@ -1,8 +1,10 @@
 using System.IO;
 using System.Text.Json;
 using UltimateUpdater.Models;
+using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Elevation;
 using UltimateUpdater.Services.Platform;
+using UltimateUpdater.Services.Security;
 
 namespace UltimateUpdater.Services.BackgroundService;
 
@@ -17,6 +19,10 @@ internal static class ServiceWorker
     internal const string InstallKind = "service-install";
     internal const string RemoveKind = "service-remove";
     internal const string ConfigKind = "service-config";
+
+    /// <summary>The error text of a refused install whose ProgramData folder was made by someone else; the app
+    /// side matches it to show its own message.</summary>
+    internal const string UntrustedRootError = "untrusted-program-data-root";
 
     internal static bool IsServiceKind(string kind) => kind is InstallKind or RemoveKind or ConfigKind;
 
@@ -96,7 +102,34 @@ internal static class ServiceWorker
                 return false;
             }
 
+            if (!ProgramDataRootIsUsable(ServiceFolders.Default()))
+            {
+                error = UntrustedRootError;
+                return false;
+            }
+
             return ServiceRegistration.Install(manager, image, logging, out error);
         }
+    }
+
+    /// <summary>
+    /// False when <c>%ProgramData%\UltimateUpdater</c> or its <c>service</c> folder already exists but is not what
+    /// the service would trust: a reparse point (checked first), a folder owned by an ordinary account, or one other
+    /// accounts may change. The service would refuse such a level for good and sit idle, so the install says so now.
+    /// A missing level is fine, the service makes it itself. Nothing is taken over or reset here: a folder a user
+    /// made may hold what that user can still swap.
+    /// </summary>
+    internal static bool ProgramDataRootIsUsable(ServiceFolders folders)
+    {
+        foreach (var level in folders.RootLevels)
+        {
+            if (!DriverBackupStaging.PathExists(level))
+                return true;
+
+            if (!AdminOnlyDirectory.IsTrustedExisting(level))
+                return false;
+        }
+
+        return true;
     }
 }

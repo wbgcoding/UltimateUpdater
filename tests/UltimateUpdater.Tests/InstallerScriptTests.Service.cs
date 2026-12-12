@@ -82,11 +82,68 @@ public partial class InstallerScriptTests
     {
         var script = Script();
         var remove = Procedure(script, "procedure RemoveServiceFolder");
-        Assert.Contains("ExpandConstant('{commonappdata}\\UltimateUpdater\\service')", remove);
+        Assert.Contains("Root := Base + '\\UltimateUpdater';", remove);
+        Assert.Contains("Folder := Root + '\\service';", remove);
         Assert.Equal(1, Regex.Matches(remove, @"DelTree\(").Count);
         Assert.Contains("DelTree(Folder, True, True, True)", remove);
-        Assert.Contains("(Attributes and $400) = 0", remove);
         Assert.Single(Regex.Matches(script, @"ExpandConstant\('\{commonappdata\}"));
+    }
+
+    [Fact]
+    public void Both_levels_of_the_service_folder_pass_the_link_owner_and_final_path_checks_before_any_delete()
+    {
+        var script = Script();
+        var remove = Procedure(script, "procedure RemoveServiceFolder");
+
+        // Both levels, the parent first, and the delete only after both checks (an early Exit leaves it alone).
+        var rootCheck = remove.IndexOf("FolderLevelIsTrusted(Root, FinalBase + '\\UltimateUpdater')", StringComparison.Ordinal);
+        var folderCheck = remove.IndexOf("FolderLevelIsTrusted(Folder, FinalBase + '\\UltimateUpdater\\service')", StringComparison.Ordinal);
+        var delete = remove.IndexOf("DelTree(", StringComparison.Ordinal);
+        Assert.True(rootCheck >= 0 && folderCheck > rootCheck && delete > folderCheck);
+        Assert.Matches(@"(?s)FolderLevelIsTrusted\(Folder.*?begin\s+Log\([^\r\n]*\r?\n\s+Exit;\s+end;\s+if not DelTree\(", remove);
+        Assert.Contains("FolderFinalPath(Base, False)", remove);
+
+        var level = Procedure(script, "function FolderLevelIsTrusted");
+        Assert.Contains("IsPlainFolder(Path)", level);
+        Assert.Contains("FolderFinalPath(Path, True)", level);
+        Assert.Contains("CompareText(", level);
+
+        var plain = Procedure(script, "function IsPlainFolder");
+        Assert.Contains("(Attributes and $400) = 0", plain);
+
+        // The final path comes from a handle opened on the link itself (never through it), as a directory, and the
+        // owner must be Administrators or SYSTEM.
+        var final = Procedure(script, "function FolderFinalPath");
+        Assert.Contains("FILE_FLAG_BACKUP_SEMANTICS or FILE_FLAG_OPEN_REPARSE_POINT", final);
+        Assert.Contains("GetFinalPathNameByHandleW(", final);
+        Assert.Contains("GetSecurityInfo(", final);
+        Assert.Contains("WinBuiltinAdministratorsSid", final);
+        Assert.Contains("WinLocalSystemSid", final);
+        Assert.Contains("FILE_FLAG_OPEN_REPARSE_POINT = $00200000;", script);
+        Assert.Contains("FILE_FLAG_BACKUP_SEMANTICS = $02000000;", script);
+    }
+
+    [Fact]
+    public void Every_delete_of_a_folder_tree_is_either_the_checked_service_folder_or_the_per_user_data_purge()
+    {
+        var script = Script();
+        var calls = Regex.Matches(script, @"\bDelTree\(").Select(m => m.Index).ToList();
+        Assert.Equal(3, calls.Count);
+
+        var remove = Procedure(script, "procedure RemoveServiceFolder");
+        var step = Procedure(script, "procedure CurUninstallStepChanged");
+        var removeStart = script.IndexOf(remove, StringComparison.Ordinal);
+        var stepStart = script.IndexOf(step, StringComparison.Ordinal);
+        foreach (var call in calls)
+        {
+            var inRemove = call >= removeStart && call < removeStart + remove.Length;
+            var inStep = call >= stepStart && call < stepStart + step.Length;
+            Assert.True(inRemove || inStep, "a DelTree outside RemoveServiceFolder and the user data purge");
+        }
+
+        // The purge runs only for a per-user (non elevated) install and only on a checked per-user folder.
+        Assert.Contains("(not IsAdminInstallMode)", step);
+        Assert.Equal(2, Regex.Matches(step, @"if SafeUserDataPath\((?:SettingsPath|LogsPath)\) then DelTree\(").Count);
     }
 
     [Fact]
@@ -123,5 +180,28 @@ public partial class InstallerScriptTests
         Assert.Contains("IsAdminInstallMode and (not IsPortableMode)", scope);
         Assert.Contains("if ServiceInScope and OwnServiceExists then", Procedure(script, "procedure StopOwnServiceForFiles"));
         Assert.Contains("if not ServiceInScope then Exit;", Procedure(script, "procedure RemoveOwnService"));
+    }
+
+    [Fact]
+    public void A_service_folder_level_must_also_have_an_admin_only_write_list()
+    {
+        var script = Script();
+
+        // FolderFinalPath refuses a level whose DACL lets anyone but the trusted principals change it,
+        // read from the same handle as the owner and the final path.
+        var final = Procedure(script, "function FolderFinalPath");
+        Assert.Matches(@"if not DaclIsAdminOnly\(Handle\) then\s+Exit;", final);
+
+        var dacl = Procedure(script, "function DaclIsAdminOnly");
+        Assert.Contains("GetSecurityInfoDacl", dacl);
+        Assert.Contains("GetAclInformation", dacl);
+        Assert.Contains("ReadAceHead", dacl);
+        // A missing DACL grants everyone full control.
+        Assert.Contains("if Dacl = 0 then Exit;", dacl);
+
+        // Same rights and principals as AdminOnlyDirectory.OnlyTrustedCanChange.
+        Assert.Contains("$500D0046", script);
+        foreach (var sid in new[] { "S-1-5-32-544", "S-1-5-18", "S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464", "S-1-3-0" })
+            Assert.Contains("'" + sid + "'", script);
     }
 }
