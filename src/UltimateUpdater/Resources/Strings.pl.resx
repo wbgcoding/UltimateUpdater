@@ -3276,7 +3276,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Sugerowane ({0})</value>
   </data>
   <data name="UninstallerSuggestCleanups" xml:space="preserve">
-    <value>Sugerowane porządki</value>
+    <value>Sugerowane czyszczenia</value>
   </data>
   <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
     <value>Program dwa razy ({0})</value>

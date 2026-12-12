@@ -1437,7 +1437,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>sfc /scannow で破損した Windows ファイルを置き換えます。削除ではなく修復で、時間がかかります。</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
-    <value>コンポーネント ストアを整理</value>
+    <value>コンポーネント ストアをクリーンアップ</value>
   </data>
   <data name="CleanupComponentCleanupDesc" xml:space="preserve">
     <value>更新プログラムが残した古いバージョンの Windows コンポーネントを削除します。</value>
@@ -3276,7 +3276,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>おすすめ ({0})</value>
   </data>
   <data name="UninstallerSuggestCleanups" xml:space="preserve">
-    <value>おすすめの整理</value>
+    <value>おすすめのクリーンアップ</value>
   </data>
   <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
     <value>同じプログラムが2つ ({0})</value>
@@ -4440,7 +4440,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>その他の開発者向けキャッシュ</value>
   </data>
   <data name="CleanupDevCachesExtraDesc" xml:space="preserve">
-    <value>Gradle と Maven のダウンロード、および conda のパッケージキャッシュです。conda は独自のコマンドで整理されます。</value>
+    <value>Gradle と Maven のダウンロード、および conda のパッケージキャッシュです。conda は独自のコマンドでクリーンアップされます。</value>
   </data>
   <data name="CleanupDevCachesExtraConsequence" xml:space="preserve">
     <value>次回のビルドではライブラリを再ダウンロードするため、時間がかかりインターネット接続が必要です。</value>
@@ -4449,7 +4449,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>Docker のビルドキャッシュ</value>
   </data>
   <data name="CleanupDockerBuildCacheDesc" xml:space="preserve">
-    <value>Docker のビルドキャッシュです。イメージ、コンテナー、ボリュームには触れません。Docker は独自のコマンドで整理されます。</value>
+    <value>Docker のビルドキャッシュです。イメージ、コンテナー、ボリュームには触れません。Docker は独自のコマンドでクリーンアップされます。</value>
   </data>
   <data name="CleanupDockerBuildCacheConsequence" xml:space="preserve">
     <value>次回のイメージビルドではキャッシュを再利用せず各手順をやり直すため、時間がかかります。</value>
@@ -5070,7 +5070,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>管理者権限で実行</value>
   </data>
   <data name="CustomTaskEmpty" xml:space="preserve">
-    <value>タスクはまだありません。整理しておきたいフォルダー用に追加してください。</value>
+    <value>タスクはまだありません。クリーンアップしておきたいフォルダー用に追加してください。</value>
   </data>
   <data name="CustomTaskConsequenceDelete" xml:space="preserve">
     <value>該当するファイルは完全に削除され、後から復元することはできません。</value>
@@ -5172,7 +5172,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>管理者権限で実行</value>
   </data>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
-    <value>管理者権限では、Windows が保護しているフォルダーも整理できます。フォルダーと条件をよく確認してください。バックグラウンドサービスが実行する場合を除き、実行のたびに Windows が許可を求めます。ごみ箱は選べません。</value>
+    <value>管理者権限では、Windows が保護しているフォルダーもクリーンアップできます。フォルダーと条件をよく確認してください。バックグラウンドサービスが実行する場合を除き、実行のたびに Windows が許可を求めます。ごみ箱は選べません。</value>
   </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>テスト</value>
@@ -5181,7 +5181,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>{0} 個のファイル、{1} が対象になります。</value>
   </data>
   <data name="CustomTaskFolderTooltip" xml:space="preserve">
-    <value>このタスクが整理するフォルダーです。Windows やプログラムのフォルダーは使えません。</value>
+    <value>このタスクがクリーンアップするフォルダーです。Windows やプログラムのフォルダーは使えません。</value>
   </data>
   <data name="CustomTaskWhatTooltip" xml:space="preserve">
     <value>フォルダー内の対象にするファイルを選びます。</value>

@@ -3276,7 +3276,7 @@ Continue with admin rights?</value>
     <value>Suggested ({0})</value>
   </data>
   <data name="UninstallerSuggestCleanups" xml:space="preserve">
-    <value>Suggested clean-ups</value>
+    <value>Suggested cleanups</value>
   </data>
   <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
     <value>Same program twice ({0})</value>
@@ -4011,10 +4011,10 @@ Continue with admin rights?</value>
     <value>1 uninstall</value>
   </data>
   <data name="ElevationSummaryCleanup" xml:space="preserve">
-    <value>{0} clean up tasks</value>
+    <value>{0} cleanup tasks</value>
   </data>
   <data name="ElevationSummaryCleanupOne" xml:space="preserve">
-    <value>1 clean up task</value>
+    <value>1 cleanup task</value>
   </data>
   <data name="ElevationSummaryAutostart" xml:space="preserve">
     <value>{0} autostart changes</value>
@@ -5235,7 +5235,7 @@ Continue with admin rights?</value>
     <value>Uninstall finished: {0} removed, {1} failed</value>
   </data>
   <data name="AnnounceCleanupFinished" xml:space="preserve">
-    <value>Clean up finished: {0} freed</value>
+    <value>Cleanup finished: {0} freed</value>
   </data>
   <data name="TitleBarMinimize" xml:space="preserve">
     <value>Minimize</value>
@@ -5250,6 +5250,6 @@ Continue with admin rights?</value>
     <value>Details of the result</value>
   </data>
   <data name="NotifyCleanupFinished" xml:space="preserve">
-    <value>Clean up finished: {0} freed</value>
+    <value>Cleanup finished: {0} freed</value>
   </data>
 </root>

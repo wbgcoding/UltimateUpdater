@@ -189,7 +189,7 @@
     <value>Version unverändert</value>
   </data>
   <data name="InstallVersionUnchangedDetail" xml:space="preserve">
-    <value>Der Installer meldet Erfolg, aber Windows zeigt noch die alte Version. Oft wird das Update erst fertig, wenn das Programm geschlossen ist; schließ es und versuch es erneut.</value>
+    <value>Das Installationsprogramm meldet Erfolg, aber Windows zeigt noch die alte Version. Oft wird das Update erst fertig, wenn das Programm geschlossen ist; schließ es und versuch es erneut.</value>
   </data>
   <data name="InstallVersionUnchangedRepeat" xml:space="preserve">
     <value>Schon {0}-mal so: der Hersteller nutzt vermutlich eine andere Versionsnummer als winget.</value>
@@ -1196,7 +1196,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Temporäre Windows-Dateien</value>
   </data>
   <data name="CleanupWindowsTempDesc" xml:space="preserve">
-    <value>Der System-Temp-Ordner, in den Windows und Installer schreiben.</value>
+    <value>Der System-Temp-Ordner, in den Windows und Installationsprogramme schreiben.</value>
   </data>
   <data name="CleanupUpdateCache" xml:space="preserve">
     <value>Windows-Update-Cache</value>
@@ -1437,7 +1437,7 @@ Das kann nicht rückgängig gemacht werden.</value>
     <value>Ersetzt beschädigte Windows-Dateien per sfc /scannow. Repariert statt zu löschen und dauert eine Weile.</value>
   </data>
   <data name="CleanupComponentCleanup" xml:space="preserve">
-    <value>Komponentenspeicher aufräumen</value>
+    <value>Komponentenspeicher bereinigen</value>
   </data>
   <data name="CleanupComponentCleanupDesc" xml:space="preserve">
     <value>Entfernt alte Versionen von Windows-Komponenten, die Updates zurückgelassen haben.</value>
@@ -1926,28 +1926,28 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Den Treiber stattdessen direkt von der NVIDIA-Webseite herunterladen.</value>
   </data>
   <data name="InstallErrorNvidiaSizeLimitWhat" xml:space="preserve">
-    <value>Der Download war größer, als diese App für einen Treiber-Installer zulässt, deshalb wurde er abgebrochen.</value>
+    <value>Der Download war größer, als diese App für einen Treiber-Installationsprogramm zulässt, deshalb wurde er abgebrochen.</value>
   </data>
   <data name="InstallErrorNvidiaSizeLimitNow" xml:space="preserve">
     <value>Den Treiber stattdessen direkt von der NVIDIA-Webseite herunterladen.</value>
   </data>
   <data name="InstallErrorNvidiaElevationDeclinedWhat" xml:space="preserve">
-    <value>Die Windows-Berechtigungsabfrage für den NVIDIA-Installer wurde geschlossen oder abgelehnt.</value>
+    <value>Die Windows-Berechtigungsabfrage für das NVIDIA-Installationsprogramm wurde geschlossen oder abgelehnt.</value>
   </data>
   <data name="InstallErrorNvidiaElevationDeclinedNow" xml:space="preserve">
     <value>Einfach erneut versuchen und die Abfrage diesmal bestätigen.</value>
   </data>
   <data name="InstallErrorNvidiaDidNotStartWhat" xml:space="preserve">
-    <value>Der NVIDIA-Installer ließ sich nicht starten.</value>
+    <value>Das NVIDIA-Installationsprogramm ließ sich nicht starten.</value>
   </data>
   <data name="InstallErrorNvidiaDidNotStartNow" xml:space="preserve">
     <value>Einfach erneut versuchen; falls es weiter passiert, den Treiber direkt von der NVIDIA-Webseite installieren.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningWhat" xml:space="preserve">
-    <value>Der NVIDIA-Installer lief noch, als diese App aufgehört hat, auf ihn zu warten.</value>
+    <value>Das NVIDIA-Installationsprogramm lief noch, als diese App aufgehört hat, darauf zu warten.</value>
   </data>
   <data name="InstallErrorNvidiaStillRunningNow" xml:space="preserve">
-    <value>Der Installer läuft im Hintergrund weiter und zeigt kein Fenster. Suche in einigen Minuten erneut; der nächste Suchlauf zeigt, ob der Treiber aktualisiert wurde.</value>
+    <value>Das Installationsprogramm läuft im Hintergrund weiter und zeigt kein Fenster. Suche in einigen Minuten erneut; der nächste Suchlauf zeigt, ob der Treiber aktualisiert wurde.</value>
   </data>
   <data name="InstallErrorTimeoutWhat" xml:space="preserve">
     <value>Das Tool ist innerhalb der von dieser App vorgesehenen Zeit nicht fertig geworden.</value>
@@ -2307,7 +2307,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Git wird gerade benutzt ({0}), nächster Versuch beim nächsten Lauf.</value>
   </data>
   <data name="InstallStalled" xml:space="preserve">
-    <value>Der Installer reagiert nicht mehr und wurde abgebrochen.</value>
+    <value>Das Installationsprogramm reagiert nicht mehr und wurde abgebrochen.</value>
   </data>
   <data name="InstallPackageSourceStale" xml:space="preserve">
     <value>Die Paketquelle ist noch nicht aktuell, versuch es später erneut.</value>
@@ -2592,7 +2592,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Nicht gestartet.</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>Dieses Programm: es schließt sich und startet seinen Deinstaller.</value>
+    <value>Diese App: sie schließt sich und startet ihr Deinstallationsprogramm.</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>Treiber: das Entfernen kann ein Gerät lahmlegen.</value>
@@ -2652,7 +2652,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Store-App: ihre Daten auf diesem PC werden mit gelöscht.</value>
   </data>
   <data name="UninstallRiskInteractive" xml:space="preserve">
-    <value>Zeigt einen eigenen Deinstaller, der Rückfragen stellen kann.</value>
+    <value>Zeigt ein eigenes Deinstallationsprogramm, der Rückfragen stellen kann.</value>
   </data>
   <data name="UninstallRiskUnknown" xml:space="preserve">
     <value>Unbekannter Herausgeber, für alle Benutzer installiert.</value>
@@ -3093,7 +3093,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Die gefundenen Reste bleiben, wo sie sind.</value>
   </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
-    <value>Ultimate Updater wird jetzt geschlossen und sein Deinstaller gestartet.</value>
+    <value>Ultimate Updater wird jetzt geschlossen und sein Deinstallationsprogramm gestartet.</value>
   </data>
   <data name="UninstallSelfBusyWork" xml:space="preserve">
     <value>Es laufen noch Updates oder Entfernungen. Warte, bis sie fertig sind, und versuche es dann noch einmal.</value>
@@ -3105,7 +3105,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Eine Laufwerksoptimierung läuft noch. Warte, bis sie fertig ist, und versuche es dann noch einmal.</value>
   </data>
   <data name="UninstallSelfFailed" xml:space="preserve">
-    <value>Der Deinstaller von Ultimate Updater konnte nicht gestartet werden.</value>
+    <value>Das Deinstallationsprogramm von Ultimate Updater konnte nicht gestartet werden.</value>
   </data>
   <data name="CleanupProfileStandard" xml:space="preserve">
     <value>Standard</value>
@@ -3276,7 +3276,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Vorgeschlagen ({0})</value>
   </data>
   <data name="UninstallerSuggestCleanups" xml:space="preserve">
-    <value>Vorgeschlagene Aufräumaktionen</value>
+    <value>Vorgeschlagene Bereinigungen</value>
   </data>
   <data name="UninstallerSuggestKindDuplicate" xml:space="preserve">
     <value>Programm doppelt ({0})</value>

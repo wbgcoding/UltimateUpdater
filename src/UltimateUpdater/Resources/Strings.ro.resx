@@ -2592,7 +2592,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Neînceput.</value>
   </data>
   <data name="UninstallRiskOwn" xml:space="preserve">
-    <value>Această aplicație: se închide și pornește propriul dezinstalator.</value>
+    <value>Această aplicație: se închide și pornește propriul program de dezinstalare.</value>
   </data>
   <data name="UninstallRiskDriver" xml:space="preserve">
     <value>Driver: eliminarea lui poate dezactiva un dispozitiv.</value>
@@ -2652,7 +2652,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Aplicație din Store: datele ei de pe acest PC sunt șterse odată cu ea.</value>
   </data>
   <data name="UninstallRiskInteractive" xml:space="preserve">
-    <value>Afișează propriul dezinstalator, care poate pune întrebări.</value>
+    <value>Afișează propriul program de dezinstalare, care poate pune întrebări.</value>
   </data>
   <data name="UninstallRiskUnknown" xml:space="preserve">
     <value>Editor necunoscut, instalat pentru toți utilizatorii.</value>
@@ -3093,7 +3093,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Resturile găsite rămân unde sunt.</value>
   </data>
   <data name="UninstallSelfConfirm" xml:space="preserve">
-    <value>Ultimate Updater se va închide acum și va porni dezinstalatorul propriu.</value>
+    <value>Ultimate Updater se va închide acum și va porni programul de dezinstalare propriu.</value>
   </data>
   <data name="UninstallSelfBusyWork" xml:space="preserve">
     <value>Încă rulează actualizări sau eliminări. Așteaptă să se termine, apoi încearcă din nou.</value>
@@ -3105,7 +3105,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Încă rulează o optimizare de unitate. Așteaptă să se termine, apoi încearcă din nou.</value>
   </data>
   <data name="UninstallSelfFailed" xml:space="preserve">
-    <value>Dezinstalatorul Ultimate Updater nu a putut fi pornit.</value>
+    <value>Programul de dezinstalare al Ultimate Updater nu a putut fi pornit.</value>
   </data>
   <data name="CleanupProfileStandard" xml:space="preserve">
     <value>Standard</value>
