@@ -1155,6 +1155,28 @@ public class CleanupServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task Disk_cleanup_part_with_a_folder_that_cannot_be_listed_stays_unmeasured()
+    {
+        var archive = PartFolder("wer-archive-ok", ("report1.wer", 200));
+        var locked = PartFolder("wer-queue-locked", ("report2.wer", 300));
+        var delivery = PartFolder("do-ok", ("a.bin", 1000));
+
+        var service = new CleanupService(_logging)
+        {
+            DiskCleanupHandlerPresent = _ => true,
+            DiskCleanupFolders = part => part.Handler == "Delivery Optimization Files" ? [delivery] : [archive, locked],
+            DiskCleanupFolderListable = folder => !string.Equals(folder, locked, StringComparison.OrdinalIgnoreCase),
+        };
+
+        var scan = await service.ScanAsync(DiskCleanupRow(), CancellationToken.None);
+
+        // The part with an unlistable folder gives no partial figure; the other part is unaffected.
+        var entry = Assert.Single(scan.Entries!);
+        Assert.Equal(CleanupEntryType.Cache, entry.Type);
+        Assert.Equal(TestSizes.AllocatedUnder(delivery), entry.Bytes);
+    }
+
+    [Fact]
     public async Task Disk_cleanup_part_with_an_empty_folder_is_measured_as_zero_and_a_missing_one_is_not()
     {
         var emptyDelivery = PartFolder("do-empty");

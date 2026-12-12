@@ -44,6 +44,9 @@ public partial class CleanupService
     /// <summary>Test seam: the folders of a part. Null = the known folders.</summary>
     internal Func<DiskCleanupPart, IReadOnlyList<string>>? DiskCleanupFolders { get; init; }
 
+    /// <summary>Test seam: whether a folder can be listed by this account. Null = try it.</summary>
+    internal Func<string, bool>? DiskCleanupFolderListable { get; init; }
+
     private bool HandlerExists(string handler)
     {
         if (DiskCleanupHandlerPresent is { } seam)
@@ -81,15 +84,20 @@ public partial class CleanupService
             var oldest = DateTimeOffset.MaxValue;
             var newest = DateTimeOffset.MinValue;
             var folderRead = false;
+            var folderUnreadable = false;
             foreach (var folder in DiskCleanupFolders?.Invoke(part) ?? part.Folders())
             {
                 if (!Path.IsPathFullyQualified(folder) || !Directory.Exists(folder) || !CleanupSafety.IsLocalPathWithoutLinks(folder))
                     continue;
 
                 // The listing below skips what it cannot open, so an unlistable folder would read as an empty one
-                // (a measured 0 B). Only a folder this account can really list counts as read.
-                if (!CanListFolder(folder))
+                // (a measured 0 B). Only a folder this account can really list counts as read, and a part with one
+                // it cannot list stays unmeasured: a figure for the rest would understate what Windows then cleans.
+                if (!(DiskCleanupFolderListable ?? CanListFolder)(folder))
+                {
+                    folderUnreadable = true;
                     continue;
+                }
 
                 folderRead = true;
                 foreach (var file in EnumerateFileDetails(folder, [], cancellationToken, measureAllocation: true))
@@ -105,8 +113,8 @@ public partial class CleanupService
             }
 
             // A folder that was read and is empty IS a measurement (0 B): the row then counts as measured and
-            // says "nothing found". Only a part without any readable folder stays unmeasured.
-            if (!folderRead)
+            // says "nothing found". A part without any readable folder, or with one it could not read, stays unmeasured.
+            if (!folderRead || folderUnreadable)
                 continue;
 
             if (files == 0)
