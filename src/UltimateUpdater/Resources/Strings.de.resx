@@ -3390,7 +3390,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Hake die gewünschten Updates an und drücke dann auf Auswahl aktualisieren.</value>
   </data>
   <data name="TutorialStep2" xml:space="preserve">
-    <value>Zeilen mit Selbst öffnen öffnen sich in ihrem Store, Launcher oder auf ihrer Webseite.</value>
+    <value>Zeilen mit „Selbst öffnen“ führen zu ihrem Store, Launcher oder ihrer Webseite.</value>
   </data>
   <data name="TutorialStep3" xml:space="preserve">
     <value>Die Pillen unter der Tabelle sind die Quellen. Ein Klick auf eine zeigt nur ihre Zeilen.</value>
