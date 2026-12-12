@@ -439,7 +439,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>上次还原点：{0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>此程序尚无还原点</value>
+    <value>此应用尚无还原点</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>每次应用启动时扫描一次。</value>
@@ -965,7 +965,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>此操作可能需要数小时</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>对大容量机械硬盘进行碎片整理需要较长时间。您可以关闭此窗口，操作会继续进行。退出程序会停止它。</value>
+    <value>对大容量机械硬盘进行碎片整理需要较长时间。您可以关闭此窗口，操作会继续进行。退出应用会停止它。</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>驱动器优化仍在运行</value>
@@ -1352,7 +1352,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>数据文件夹</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>此程序联系的服务器</value>
+    <value>此应用联系的服务器</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>移动</value>
@@ -1370,7 +1370,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>这是一个 Windows 系统文件夹。请选择其他文件夹。</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>此文件夹位于程序自身的文件夹内。请选择其他文件夹。</value>
+    <value>此文件夹位于应用自身的文件夹内。请选择其他文件夹。</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>此文件夹无法写入。请选择其他文件夹。</value>
@@ -2175,7 +2175,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>错误</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>便携模式：设置和数据保存在程序旁边。</value>
+    <value>便携模式：设置和数据保存在应用旁边。</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>按{0}排序</value>
@@ -2406,7 +2406,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>在清理中右键排除</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>便携版：数据在程序旁边</value>
+    <value>便携版：数据在应用旁边</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>独立项目。商标归其各自所有者所有。</value>

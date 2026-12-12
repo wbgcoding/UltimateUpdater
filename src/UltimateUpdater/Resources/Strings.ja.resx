@@ -439,7 +439,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>前回の復元ポイント：{0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>このプログラムによる復元ポイントはまだありません</value>
+    <value>このアプリによる復元ポイントはまだありません</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>アプリ起動のたびに 1 回スキャンします。</value>
@@ -965,7 +965,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>数時間かかる場合があります</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>大容量のハードディスクのデフラグには長時間かかります。このウィンドウを閉じても処理は継続されます。プログラムを終了すると停止します。</value>
+    <value>大容量のハードディスクのデフラグには長時間かかります。このウィンドウを閉じても処理は継続されます。アプリを終了すると停止します。</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>ドライブの最適化がまだ実行中です</value>
@@ -1352,7 +1352,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>データフォルダー</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>このプログラムが通信するサーバー</value>
+    <value>このアプリが通信するサーバー</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>移動</value>
@@ -1370,7 +1370,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>これは Windows のシステムフォルダーです。別のフォルダーを選んでください。</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>このフォルダーはプログラム自体のフォルダー内にあります。別のフォルダーを選んでください。</value>
+    <value>このフォルダーはアプリ自体のフォルダー内にあります。別のフォルダーを選んでください。</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>このフォルダーには書き込みできません。別のフォルダーを選んでください。</value>
@@ -2175,7 +2175,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>エラー</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>ポータブルモード: 設定とデータはプログラムと同じ場所に保存されます。</value>
+    <value>ポータブルモード: 設定とデータはアプリと同じ場所に保存されます。</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>{0}で並べ替え</value>
@@ -2406,7 +2406,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>クリーンアップで右クリックして除外</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>ポータブル: データはプログラムの隣</value>
+    <value>ポータブル: データはアプリの隣</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>独立したプロジェクトです。商標は各所有者に帰属します。</value>

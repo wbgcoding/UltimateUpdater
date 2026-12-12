@@ -439,7 +439,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Laatste herstelpunt: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Nog geen herstelpunt van dit programma</value>
+    <value>Nog geen herstelpunt van deze app</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Eenmalig scannen bij elke start van de app.</value>
@@ -965,7 +965,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Dit kan uren duren</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Het defragmenteren van een grote harde schijf duurt lang. U kunt dit venster sluiten, het proces gaat door. Het programma afsluiten stopt het.</value>
+    <value>Het defragmenteren van een grote harde schijf duurt lang. U kunt dit venster sluiten, het proces gaat door. De app afsluiten stopt het.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>Er loopt nog een stationsoptimalisatie</value>
@@ -1352,7 +1352,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Gegevensmap</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Servers waarmee dit programma contact opneemt</value>
+    <value>Servers waarmee deze app contact opneemt</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Verplaatsen</value>
@@ -1370,7 +1370,7 @@ Dit kan niet ongedaan worden gemaakt door Ultimate Updater.</value>
     <value>Dit is een Windows-systeemmap. Kies een andere map.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Deze map bevindt zich in de eigen map van het programma. Kies een andere map.</value>
+    <value>Deze map bevindt zich in de eigen map van de app. Kies een andere map.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>Naar deze map kan niet worden geschreven. Kies een andere map.</value>
@@ -2175,7 +2175,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Fout</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Draagbare modus: instellingen en gegevens staan naast het programma.</value>
+    <value>Draagbare modus: instellingen en gegevens staan naast de app.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Sorteren op {0}</value>
@@ -2406,7 +2406,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Uitgesloten via rechtsklik in Opruimen</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Draagbaar: gegevens naast het programma</value>
+    <value>Draagbaar: gegevens naast de app</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Onafhankelijk project. Merken zijn eigendom van hun eigenaren.</value>

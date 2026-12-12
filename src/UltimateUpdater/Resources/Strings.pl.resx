@@ -439,7 +439,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Ostatni punkt przywracania: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Jeszcze nie ma punktu przywracania od tego programu</value>
+    <value>Jeszcze nie ma punktu przywracania od tej aplikacji</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Skanuj raz przy każdym uruchomieniu aplikacji.</value>
@@ -965,7 +965,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>To może potrwać godzinami</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Defragmentacja dużego dysku twardego trwa długo. Możesz zamknąć to okno, proces będzie kontynuowany. Zamknięcie programu go zatrzyma.</value>
+    <value>Defragmentacja dużego dysku twardego trwa długo. Możesz zamknąć to okno, proces będzie kontynuowany. Zamknięcie aplikacji go zatrzyma.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>Optymalizacja dysku wciąż trwa</value>
@@ -1352,7 +1352,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>Folder danych</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Serwery, z którymi łączy się ten program</value>
+    <value>Serwery, z którymi łączy się ta aplikacja</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Przenieś</value>
@@ -1370,7 +1370,7 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
     <value>To jest folder systemowy Windows. Wybierz inny folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Ten folder znajduje się wewnątrz folderu samego programu. Wybierz inny folder.</value>
+    <value>Ten folder znajduje się wewnątrz folderu samej aplikacji. Wybierz inny folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>Nie można zapisywać w tym folderze. Wybierz inny folder.</value>
@@ -2175,7 +2175,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Błąd</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Tryb przenośny: ustawienia i dane są przechowywane obok programu.</value>
+    <value>Tryb przenośny: ustawienia i dane są przechowywane obok aplikacji.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Sortuj według: {0}</value>
@@ -2406,7 +2406,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Wykluczone prawym przyciskiem w Czyszczeniu</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Przenośny: dane obok programu</value>
+    <value>Przenośny: dane obok aplikacji</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Niezależny projekt. Znaki towarowe należą do ich właścicieli.</value>

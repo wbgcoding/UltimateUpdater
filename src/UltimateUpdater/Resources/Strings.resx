@@ -439,7 +439,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Last restore point: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>No restore point from this program yet</value>
+    <value>No restore point from this app yet</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Scan once each time the app starts.</value>
@@ -965,7 +965,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>This can take hours</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Defragmenting a large hard disk runs for a long time. You can close this window, it keeps going. Quitting the program stops it.</value>
+    <value>Defragmenting a large hard disk runs for a long time. You can close this window, it keeps going. Quitting the app stops it.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>A drive optimisation is still running</value>
@@ -1352,7 +1352,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>Data folder</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Servers this program contacts</value>
+    <value>Servers this app contacts</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Move</value>
@@ -1370,7 +1370,7 @@ This cannot be undone by Ultimate Updater.</value>
     <value>This is a Windows system folder. Please choose another folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>This folder is inside the program's own folder. Please choose another folder.</value>
+    <value>This folder is inside the app's own folder. Please choose another folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>This folder cannot be written to. Please choose another folder.</value>
@@ -2175,7 +2175,7 @@ Continue with admin rights?</value>
     <value>Error</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Portable mode: settings and data live next to the program.</value>
+    <value>Portable mode: settings and data live next to the app.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Sort by {0}</value>
@@ -2406,7 +2406,7 @@ Continue with admin rights?</value>
     <value>Excluded via right-click in Cleanup</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Portable: data next to the program</value>
+    <value>Portable: data next to the app</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Independent project. Trademarks belong to their owners.</value>

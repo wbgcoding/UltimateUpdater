@@ -264,14 +264,14 @@ exe) and already redacts paths and credentials.
 
 ## Disclaimer
 
-This software only lists updates and starts them through each source's own
+This app only lists updates and starts them through each source's own
 mechanism (for example winget, Windows Update, package managers, game
 launchers and vendor tools). It does not create, host, check or modify the
 packages, installers, drivers or other content those sources deliver. The
 authors and copyright holders are not responsible for that content or for any
 damage, data loss, downtime or other harm caused by updates, installs,
-removals or cleanup actions carried out with this software. You decide what to
-install or remove and use the software at your own risk.
+removals or cleanup actions carried out with this app. You decide what to
+install or remove and use the app at your own risk.
 
 See [`LICENSE`](LICENSE) for the licence itself.
 

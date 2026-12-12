@@ -439,7 +439,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Ultimo punto di ripristino: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Nessun punto di ripristino di questo programma ancora</value>
+    <value>Nessun punto di ripristino di questa app ancora</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Esegui una ricerca a ogni avvio dell'app.</value>
@@ -965,7 +965,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Può richiedere ore</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Deframmentare un disco rigido grande richiede molto tempo. Puoi chiudere questa finestra, continuerà a funzionare. Uscire dal programma lo interrompe.</value>
+    <value>Deframmentare un disco rigido grande richiede molto tempo. Puoi chiudere questa finestra, continuerà a funzionare. Uscire dall'app lo interrompe.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>Un'ottimizzazione dell'unità è ancora in corso</value>
@@ -1352,7 +1352,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Cartella dati</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Server contattati da questo programma</value>
+    <value>Server contattati da questa app</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Sposta</value>
@@ -1370,7 +1370,7 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
     <value>Questa è una cartella di sistema di Windows. Scegli un'altra cartella.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Questa cartella si trova dentro la cartella del programma stesso. Scegli un'altra cartella.</value>
+    <value>Questa cartella si trova dentro la cartella dell'app stessa. Scegli un'altra cartella.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>Non è possibile scrivere in questa cartella. Scegli un'altra cartella.</value>
@@ -2175,7 +2175,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Errore</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Modalità portatile: impostazioni e dati si trovano accanto al programma.</value>
+    <value>Modalità portatile: impostazioni e dati si trovano accanto all'app.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Ordina per {0}</value>
@@ -2406,7 +2406,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Esclusi con clic destro in Pulizia</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Portatile: dati accanto al programma</value>
+    <value>Portatile: dati accanto all'app</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Progetto indipendente. I marchi appartengono ai rispettivi proprietari.</value>

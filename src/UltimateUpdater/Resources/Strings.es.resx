@@ -439,7 +439,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Último punto de restauración: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Todavía no hay ningún punto de restauración de este programa</value>
+    <value>Todavía no hay ningún punto de restauración de esta aplicación</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Buscar una vez cada vez que se inicie la aplicación.</value>
@@ -965,7 +965,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Esto puede tardar horas</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Desfragmentar un disco duro grande tarda mucho tiempo. Puedes cerrar esta ventana; seguirá en curso. Salir del programa lo detiene.</value>
+    <value>Desfragmentar un disco duro grande tarda mucho tiempo. Puedes cerrar esta ventana; seguirá en curso. Salir de la aplicación lo detiene.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>Todavía hay una optimización de unidad en curso</value>
@@ -1352,7 +1352,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Carpeta de datos</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Servidores con los que contacta este programa</value>
+    <value>Servidores con los que contacta esta aplicación</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Mover</value>
@@ -1370,7 +1370,7 @@ Esto no se puede deshacer con Ultimate Updater.</value>
     <value>Esta es una carpeta de sistema de Windows. Elige otra carpeta.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Esta carpeta está dentro de la propia carpeta del programa. Elige otra carpeta.</value>
+    <value>Esta carpeta está dentro de la propia carpeta de la aplicación. Elige otra carpeta.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>No se puede escribir en esta carpeta. Elige otra carpeta.</value>
@@ -2175,7 +2175,7 @@ Esto no se puede deshacer.</value>
     <value>Error</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Modo portátil: los ajustes y los datos se guardan junto al programa.</value>
+    <value>Modo portátil: los ajustes y los datos se guardan junto a la aplicación.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Ordenar por {0}</value>
@@ -2406,7 +2406,7 @@ Esto no se puede deshacer.</value>
     <value>Excluidas con clic derecho en Limpieza</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Portable: datos junto al programa</value>
+    <value>Portable: datos junto a la aplicación</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Proyecto independiente. Las marcas pertenecen a sus propietarios.</value>

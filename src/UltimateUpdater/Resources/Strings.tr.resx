@@ -439,7 +439,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Son geri yükleme noktası: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Bu program henüz geri yükleme noktası oluşturmadı</value>
+    <value>Bu uygulama henüz geri yükleme noktası oluşturmadı</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Uygulama her başladığında bir kez tara.</value>
@@ -965,7 +965,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Bu saatler sürebilir</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Büyük bir sabit diski birleştirmek uzun sürer. Bu pencereyi kapatabilirsiniz, işlem devam eder. Programdan çıkmak işlemi durdurur.</value>
+    <value>Büyük bir sabit diski birleştirmek uzun sürer. Bu pencereyi kapatabilirsiniz, işlem devam eder. Uygulamadan çıkmak işlemi durdurur.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>Bir sürücü optimizasyonu hâlâ çalışıyor</value>
@@ -1352,7 +1352,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Veri klasörü</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Bu programın iletişim kurduğu sunucular</value>
+    <value>Bu uygulamanın iletişim kurduğu sunucular</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Taşı</value>
@@ -1370,7 +1370,7 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
     <value>Bu bir Windows sistem klasörü. Lütfen başka bir klasör seçin.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Bu klasör programın kendi klasörünün içinde. Lütfen başka bir klasör seçin.</value>
+    <value>Bu klasör uygulamanın kendi klasörünün içinde. Lütfen başka bir klasör seçin.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>Bu klasöre yazılamıyor. Lütfen başka bir klasör seçin.</value>
@@ -2175,7 +2175,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Hata</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Taşınabilir mod: ayarlar ve veriler programın yanında saklanır.</value>
+    <value>Taşınabilir mod: ayarlar ve veriler uygulamanın yanında saklanır.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>{0} sütununa göre sırala</value>
@@ -2406,7 +2406,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Temizlik'te sağ tıklayarak hariç tutuldu</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Taşınabilir: veriler programın yanında</value>
+    <value>Taşınabilir: veriler uygulamanın yanında</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Bağımsız bir proje. Ticari markalar sahiplerine aittir.</value>

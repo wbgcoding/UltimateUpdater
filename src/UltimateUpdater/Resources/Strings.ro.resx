@@ -439,7 +439,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Ultimul punct de restaurare: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Niciun punct de restaurare de la acest program încă</value>
+    <value>Niciun punct de restaurare de la această aplicație încă</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Scanează o dată la fiecare pornire a aplicației.</value>
@@ -965,7 +965,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Aceasta poate dura ore</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Defragmentarea unui hard disk mare durează mult. Puteți închide această fereastră, procesul continuă. Ieșirea din program îl oprește.</value>
+    <value>Defragmentarea unui hard disk mare durează mult. Puteți închide această fereastră, procesul continuă. Ieșirea din aplicație îl oprește.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>O optimizare a unității încă rulează</value>
@@ -1352,7 +1352,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Folder de date</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Servere contactate de acest program</value>
+    <value>Servere contactate de această aplicație</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Mută</value>
@@ -1370,7 +1370,7 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
     <value>Acesta este un folder de sistem Windows. Alegeți alt folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Acest folder este în interiorul propriului folder al programului. Alegeți alt folder.</value>
+    <value>Acest folder este în interiorul propriului folder al aplicației. Alegeți alt folder.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>Nu se poate scrie în acest folder. Alegeți alt folder.</value>
@@ -2175,7 +2175,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Eroare</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Mod portabil: setările și datele se află lângă program.</value>
+    <value>Mod portabil: setările și datele se află lângă aplicație.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Sortează după {0}</value>
@@ -2406,7 +2406,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Excluse prin clic dreapta în Curățare</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Portabil: date lângă program</value>
+    <value>Portabil: date lângă aplicație</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Proiect independent. Mărcile aparțin proprietarilor lor.</value>

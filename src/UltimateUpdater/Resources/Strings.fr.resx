@@ -439,7 +439,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Dernier point de restauration : {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Aucun point de restauration de ce programme pour l'instant</value>
+    <value>Aucun point de restauration de cette application pour l'instant</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Rechercher une fois à chaque démarrage de l'application.</value>
@@ -965,7 +965,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Cela peut prendre des heures</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>La défragmentation d'un gros disque dur dure longtemps. Vous pouvez fermer cette fenêtre, elle continue. Quitter le programme l'arrête.</value>
+    <value>La défragmentation d'un gros disque dur dure longtemps. Vous pouvez fermer cette fenêtre, elle continue. Quitter l'application l'arrête.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>Une optimisation de lecteur est encore en cours</value>
@@ -1352,7 +1352,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Dossier de données</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Serveurs contactés par ce programme</value>
+    <value>Serveurs contactés par cette application</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Déplacer</value>
@@ -1370,7 +1370,7 @@ Ultimate Updater ne peut pas annuler cette action.</value>
     <value>Il s'agit d'un dossier système de Windows. Choisissez un autre dossier.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Ce dossier se trouve dans le dossier du programme lui-même. Choisissez un autre dossier.</value>
+    <value>Ce dossier se trouve dans le dossier de l'application elle-même. Choisissez un autre dossier.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>Il est impossible d'écrire dans ce dossier. Choisissez un autre dossier.</value>
@@ -2175,7 +2175,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Erreur</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Mode portable : les paramètres et les données se trouvent à côté du programme.</value>
+    <value>Mode portable : les paramètres et les données se trouvent à côté de l'application.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Trier par {0}</value>
@@ -2406,7 +2406,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Exclus par clic droit dans Nettoyage</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Portable : données à côté du programme</value>
+    <value>Portable : données à côté de l'application</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Projet indépendant. Les marques appartiennent à leurs propriétaires.</value>

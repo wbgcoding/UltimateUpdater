@@ -439,7 +439,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Letzter Wiederherstellungspunkt: {0}</value>
   </data>
   <data name="RestorePointNone" xml:space="preserve">
-    <value>Noch kein Wiederherstellungspunkt von diesem Programm</value>
+    <value>Noch kein Wiederherstellungspunkt von dieser App</value>
   </data>
   <data name="SettingsScanOnStartDesc" xml:space="preserve">
     <value>Bei jedem Start der App einmal suchen.</value>
@@ -965,7 +965,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Das kann Stunden dauern</value>
   </data>
   <data name="DefragWarningBody" xml:space="preserve">
-    <value>Eine große Festplatte zu defragmentieren dauert sehr lange. Du kannst dieses Fenster schließen, es läuft weiter. Beendest du das Programm, bricht es ab.</value>
+    <value>Eine große Festplatte zu defragmentieren dauert sehr lange. Du kannst dieses Fenster schließen, es läuft weiter. Beendest du die App, bricht es ab.</value>
   </data>
   <data name="DefragQuitWarningTitle" xml:space="preserve">
     <value>Eine Laufwerks-Optimierung läuft noch</value>
@@ -1352,7 +1352,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Datenordner</value>
   </data>
   <data name="AboutNetworkTargets" xml:space="preserve">
-    <value>Server, die dieses Programm kontaktiert</value>
+    <value>Server, die diese App kontaktiert</value>
   </data>
   <data name="SettingsDataFolderChange" xml:space="preserve">
     <value>Verschieben</value>
@@ -1370,7 +1370,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Dies ist ein Windows-Systemordner. Bitte einen anderen Ordner wählen.</value>
   </data>
   <data name="SettingsDataFolderRejectedProgram" xml:space="preserve">
-    <value>Dieser Ordner liegt im Programmordner selbst. Bitte einen anderen Ordner wählen.</value>
+    <value>Dieser Ordner liegt im Ordner der App selbst. Bitte einen anderen Ordner wählen.</value>
   </data>
   <data name="SettingsDataFolderRejectedWritable" xml:space="preserve">
     <value>In diesen Ordner kann nicht geschrieben werden. Bitte einen anderen Ordner wählen.</value>
@@ -1382,7 +1382,7 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
     <value>Das ist der aktuelle Datenordner oder liegt darin. Bitte einen anderen Ordner wählen.</value>
   </data>
   <data name="SettingsDataFolderRejectedTempOrCache" xml:space="preserve">
-    <value>Dieser Ordner wird bei der Bereinigung geleert und eignet sich nicht für Programmdaten. Bitte einen anderen Ordner wählen.</value>
+    <value>Dieser Ordner wird bei der Bereinigung geleert und eignet sich nicht für App-Daten. Bitte einen anderen Ordner wählen.</value>
   </data>
   <data name="SettingsDataFolderFilesLocked" xml:space="preserve">
     <value>Einige Dateien waren gesperrt und konnten nicht verschoben werden: {0}. Es wurde nichts geändert.</value>
@@ -2175,7 +2175,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Fehler</value>
   </data>
   <data name="AboutPortable" xml:space="preserve">
-    <value>Portabler Modus: Einstellungen und Daten liegen neben dem Programm.</value>
+    <value>Portabler Modus: Einstellungen und Daten liegen neben der App.</value>
   </data>
   <data name="SortByTooltip" xml:space="preserve">
     <value>Nach {0} sortieren</value>
@@ -2406,7 +2406,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Per Rechtsklick im Bereinigen ausgeschlossen</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
-    <value>Portabel: Daten neben dem Programm</value>
+    <value>Portabel: Daten neben der App</value>
   </data>
   <data name="AboutLegalShort" xml:space="preserve">
     <value>Unabhängiges Projekt. Marken gehören ihren Inhabern.</value>
