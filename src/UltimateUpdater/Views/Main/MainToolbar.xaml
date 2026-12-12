@@ -145,8 +145,14 @@
                 </Grid>
                 <!-- The label is set from MainWindow.UpdateToolbarLabels: shown only in a window wide enough for the filter chips to stay on the search row. -->
                 <ui:Button x:Name="ToolbarUninstallerButton" Command="{Binding ShowUninstallerCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"
-                           ToolTip="{Binding Loc[UninstallerTitle], Converter={StaticResource ShortcutTooltip}, ConverterParameter=UninstallerTitle}"
-                           AutomationProperties.Name="{Binding Loc[UninstallerTitle]}">
+                           AutomationProperties.Name="{Binding ToolbarUninstallerAutomationName}">
+                    <!-- The run's progress is the tooltip's second line, so the icon-only button of a narrow window still tells it. -->
+                    <ui:Button.ToolTip>
+                        <MultiBinding Converter="{StaticResource ShortcutTooltipWithHint}" ConverterParameter="UninstallerTitle">
+                            <Binding Path="Loc[UninstallerTitle]"/>
+                            <Binding Path="ToolbarUninstallerHintText"/>
+                        </MultiBinding>
+                    </ui:Button.ToolTip>
                     <!-- While an uninstall runs the can's lid opens and closes (AnimatedTrashIcon, 20 px; DESIGN.md "Bewegte Symbole"),
                          so a closed dialog still signals the run. Plain Content like the cleanup button, because the Icon
                          slot only takes an IconElement; the label is set from MainWindow.UpdateToolbarLabels. -->

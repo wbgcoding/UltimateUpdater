@@ -142,7 +142,7 @@ public partial class MainViewModel
     {
         InstallSelfUpdateCommand.NotifyCanExecuteChanged();
         ApplyWaitingSelfUpdateWhenIdle();
-        OnPropertyChanged(nameof(ToolbarUninstallerText));
+        NotifyToolbarUninstaller();
     }
 
     private int _uninstallRunPercent;
@@ -157,7 +157,7 @@ public partial class MainViewModel
                 return;
 
             if (IsUninstallRunning)
-                OnPropertyChanged(nameof(ToolbarUninstallerText));
+                NotifyToolbarUninstaller();
         }
     }
 
@@ -165,6 +165,19 @@ public partial class MainViewModel
     public string ToolbarUninstallerText => IsUninstallRunning
         ? string.Format(Loc["ToolbarUninstallRunning"], UninstallRunPercent)
         : Loc["ToolbarUninstallerLabel"];
+
+    /// <summary>The extra tooltip line of the toolbar button: the run's progress while an uninstall goes, so the icon-only button of a narrow window still tells it. Empty at rest.</summary>
+    public string ToolbarUninstallerHintText => IsUninstallRunning ? ToolbarUninstallerText : string.Empty;
+
+    /// <summary>The toolbar button's accessible name: the run's progress while an uninstall goes (the label is hidden in a narrow window), else the window's title.</summary>
+    public string ToolbarUninstallerAutomationName => IsUninstallRunning ? ToolbarUninstallerText : Loc["UninstallerTitle"];
+
+    private void NotifyToolbarUninstaller()
+    {
+        OnPropertyChanged(nameof(ToolbarUninstallerText));
+        OnPropertyChanged(nameof(ToolbarUninstallerHintText));
+        OnPropertyChanged(nameof(ToolbarUninstallerAutomationName));
+    }
 
     /// <summary>The app is quitting: cancels a running uninstall and waits up to <paramref name="cap"/> for it to wind down.</summary>
     internal Task EndUninstallRunAsync(TimeSpan cap) => _uninstallerViewModel?.EndRunAsync(cap) ?? Task.CompletedTask;

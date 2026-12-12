@@ -74,12 +74,14 @@
                       Visibility="{Binding ShowSingleInstallView, Converter={StaticResource BoolToVisibility}}">
                     <Grid.ColumnDefinitions>
                         <!-- Star, not Auto: at the window's 860px minimum the item name is what gives way
-                             first (it trims to an ellipsis), instead of the whole strip clipping. -->
-                        <ColumnDefinition Width="*" MinWidth="72" MaxWidth="300"/>
-                        <!-- The bar's column: 204 fits the minimum window width exactly; any room beyond that
+                             first (it trims to an ellipsis), instead of the whole strip clipping. 96 keeps the source and the
+                             exact percent under it whole ("winget 83 %"): they never trim, so the name column must
+                             not be squeezed below them. -->
+                        <ColumnDefinition Width="*" MinWidth="96" MaxWidth="300"/>
+                        <!-- The bar's column: 180 plus the name's 96 fit the minimum window width exactly; any room beyond that
                              goes to the bar, up to a length that still reads as one glance. The spacer column
                              takes only what both turn down. -->
-                        <ColumnDefinition Width="1.5*" MinWidth="204" MaxWidth="400"/>
+                        <ColumnDefinition Width="1.5*" MinWidth="180" MaxWidth="400"/>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="0.001*"/>
                         <ColumnDefinition Width="Auto"/>
