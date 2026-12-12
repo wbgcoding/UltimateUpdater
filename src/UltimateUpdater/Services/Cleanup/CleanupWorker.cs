@@ -289,6 +289,8 @@ public static class CleanupWorker
             QuarantinedBytes = outcome.QuarantinedBytes,
             Files = outcome.DeletedFiles,
             Skipped = outcome.SkippedFiles,
+            Stopped = outcome.WasStopped,
+            Failed = outcome.Failed,
         };
     }
 

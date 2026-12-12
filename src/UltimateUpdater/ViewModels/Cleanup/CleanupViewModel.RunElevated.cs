@@ -104,13 +104,28 @@ public partial class CleanupViewModel
             message => state = ApplySingleTargetMessage(state, message).State,
             cancellationToken);
 
-        var machine = completed && state.Outcome is { Failed: false } moved ? moved : new CleanupOutcome(0, 0, machineCount);
+        var machine = completed && state.Outcome is { } reported
+            ? MachineLeftoverOutcome(reported, machineCount)
+            : new CleanupOutcome(0, 0, machineCount);
         return new CleanupOutcome(
             user.FreedBytes + machine.FreedBytes,
             user.DeletedFiles + machine.DeletedFiles,
             user.SkippedFiles + machine.SkippedFiles,
             user.SkippedBytes + machine.SkippedBytes,
             QuarantinedBytes: user.QuarantinedBytes + machine.QuarantinedBytes);
+    }
+
+    /// <summary>
+    /// The machine lane's reply as figures. A reply flagged failed still carries what moved before the failure
+    /// (those folders sit in the quarantine): they are credited, and the rest of the picks count as skipped.
+    /// </summary>
+    internal static CleanupOutcome MachineLeftoverOutcome(CleanupOutcome reported, int machineCount)
+    {
+        if (!reported.Failed)
+            return reported;
+
+        var moved = Math.Clamp(reported.DeletedFiles, 0, machineCount);
+        return new CleanupOutcome(0, moved, machineCount - moved, QuarantinedBytes: moved == 0 ? 0 : reported.QuarantinedBytes);
     }
 
     /// <summary>One command to the shared elevated helper, replies decoded into cleanup messages. The helper belongs to the app, never shut down from here.</summary>

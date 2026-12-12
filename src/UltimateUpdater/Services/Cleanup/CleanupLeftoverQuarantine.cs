@@ -63,6 +63,7 @@ internal static class CleanupLeftoverQuarantine
         long quarantined = 0;
         var moved = 0;
         var stopped = false;
+        var failed = false;
         if (picks.Count > 0)
         {
             using var session = openSession();
@@ -84,28 +85,32 @@ internal static class CleanupLeftoverQuarantine
                     }
 
                     var item = new LeftoverItem(LeftoverKind.Folder, lane, pick.Path, pick.DisplayName, true, pick.SizeBytes);
-                    bool took;
                     try
                     {
-                        took = session.TryMove(item);
+                        if (session.TryMove(item))
+                        {
+                            quarantined += pick.SizeBytes;
+                            moved++;
+                        }
+                        else
+                        {
+                            skipped++;
+                        }
+
+                        afterMove?.Invoke(moved);
                     }
                     catch (OperationCanceledException)
                     {
                         stopped = true;
                         break;
                     }
-
-                    if (took)
+                    catch (Exception ex)
                     {
-                        quarantined += pick.SizeBytes;
-                        moved++;
+                        // What already moved sits in the quarantine: the outcome names it, flagged as failed.
+                        logging.Error("Cleanup leftovers: the quarantine failed part-way", ex);
+                        failed = true;
+                        break;
                     }
-                    else
-                    {
-                        skipped++;
-                    }
-
-                    afterMove?.Invoke(moved);
                 }
             }
         }
@@ -114,7 +119,7 @@ internal static class CleanupLeftoverQuarantine
         prune();
 
         // A same-drive move frees nothing on the drive for 14 days: the figure is reported as quarantined, never as freed.
-        return new CleanupOutcome(0, moved, skipped, WasStopped: stopped, QuarantinedBytes: quarantined);
+        return new CleanupOutcome(0, moved, skipped, WasStopped: stopped, QuarantinedBytes: quarantined, Failed: failed);
     }
 
     private static void Prune(LeftoverLane lane, LoggingService logging)
