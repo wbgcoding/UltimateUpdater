@@ -62,7 +62,7 @@
                 </Grid>
 
                 <StackPanel Grid.Column="1" Margin="0,0,12,0">
-                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                    <TextBlock x:Name="ProgressNameLine" Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
                                ToolTip="{Binding Name}" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                     <TextBlock Text="{Binding Reason}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
@@ -75,7 +75,9 @@
                     </Expander>
                 </StackPanel>
 
-                <TextBlock Grid.Column="2" Text="{Binding StateShortText}" FontSize="12" VerticalAlignment="Top" Margin="0,2,0,0"
+                <!-- The scrollbar floats over the list's right edge: the state keeps clear of it, and a long one wraps instead of pushing the name column out. -->
+                <TextBlock x:Name="ProgressStateLine" Grid.Column="2" Text="{Binding StateShortText}" FontSize="12" VerticalAlignment="Top" Margin="0,2,10,0"
+                           TextWrapping="Wrap" MaxWidth="130" TextAlignment="Right"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
             </Grid>
         </DataTemplate>
