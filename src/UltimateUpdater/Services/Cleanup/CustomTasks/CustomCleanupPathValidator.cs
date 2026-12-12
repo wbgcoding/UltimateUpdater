@@ -60,6 +60,10 @@ public static class CustomCleanupPathValidator
         Add(probe.GetFolder(CommonProgramFilesX86), below: true);
         Add(programData);
         Add(Path.Combine(programData, "UltimateUpdater"), below: true);
+        // Windows' own machine data and installer caches: an elevated task could otherwise empty Defender,
+        // the Start menu or the caches every installed program needs to repair or uninstall itself.
+        Add(Path.Combine(programData, "Microsoft"), below: true);
+        Add(Path.Combine(programData, "Package Cache"), below: true);
         Add(profiles);
         Add(Path.Combine(profiles, "Public"));
         Add(Path.Combine(profiles, "Default"), below: true);
@@ -172,6 +176,11 @@ public static class CustomCleanupPathValidator
                     return Refuse("CustomTaskPathBlocked");
             }
 
+            // Software identification tags (ISO 19770-2) live in ProgramData\regid.*; their names vary by vendor.
+            if (probe.GetFolder(ProgramData) is { } dataFolder &&
+                IsInsideRegidFolder(probe.LongPath(FullPathWithoutShortNameLookup(dataFolder)) ?? dataFolder, full))
+                return Refuse("CustomTaskPathBlocked");
+
             // Administrator rights lift the "needs admin" rule only; the same guard keeps every other account's
             // profile out of reach, since an administrator could otherwise read and change all of them.
             if (runElevated && TouchesOtherAccount(probe, full, insideOnly: false) is { } other)
@@ -194,6 +203,17 @@ public static class CustomCleanupPathValidator
         {
             return Refuse("CustomTaskPathBlocked");
         }
+    }
+
+    private static bool IsInsideRegidFolder(string? programData, string full)
+    {
+        if (string.IsNullOrEmpty(programData))
+            return false;
+        var data = Path.TrimEndingDirectorySeparator(FullPathWithoutShortNameLookup(programData));
+        if (!SameOrInside(full, data) || Same(full, data))
+            return false;
+        var first = full[(data.Length + 1)..].Split('\\', 2)[0];
+        return first.StartsWith("regid.", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>Null when the folder is clear of every other account's profile; otherwise the reason to refuse it.

@@ -18,6 +18,10 @@ public class CustomCleanupPathValidatorTests
     [InlineData(@"C:\PROGRA~1", "CustomTaskPathBlocked")]
     [InlineData(@"C:\ProgramData", "CustomTaskPathBlocked")]
     [InlineData(@"C:\ProgramData\UltimateUpdater\service\users", "CustomTaskPathBlocked")]
+    [InlineData(@"C:\ProgramData\Microsoft\Windows Defender", "CustomTaskPathBlocked")]
+    [InlineData(@"C:\ProgramData\Package Cache\{00000000}", "CustomTaskPathBlocked")]
+    [InlineData(@"C:\ProgramData\regid.1991-06.com.microsoft", "CustomTaskPathBlocked")]
+    [InlineData(@"C:\ProgramData\REGID.2010-04.com.vendor\tags", "CustomTaskPathBlocked")]
     [InlineData(@"C:\Users", "CustomTaskPathBlocked")]
     [InlineData(@"C:\Users\Person", "CustomTaskPathBlocked")]
     [InlineData(@"C:\Users\Default\x", "CustomTaskPathBlocked")]
@@ -171,7 +175,8 @@ public class CustomCleanupPathValidatorTests
         {
             (@"C:\Windows", true), (@"C:\Program Files", true), (@"C:\Program Files (x86)", true),
             (@"C:\NativePrograms", true), (@"C:\SharedPrograms", true), (@"C:\ProgramData", false),
-            (@"C:\ProgramData\UltimateUpdater", true), (@"C:\Users", false), (@"C:\Users\Public", false),
+            (@"C:\ProgramData\UltimateUpdater", true), (@"C:\ProgramData\Microsoft", true),
+            (@"C:\ProgramData\Package Cache", true), (@"C:\Users", false), (@"C:\Users\Public", false),
             (@"C:\Users\Default", true), (@"C:\Users\Person", false), (@"D:\Profiles\MovedProfile", false),
             (@"C:\Users\Person\AppData", false), (@"C:\Users\Person\AppData\Local", false),
             (@"C:\Users\Person\AppData\Roaming", false), (@"C:\Users\Person\AppData\LocalLow", false),
