@@ -67,11 +67,11 @@
                     <TextBlock Text="{Binding Reason}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                Visibility="{Binding HasReason, Converter={StaticResource BoolToVisibility}}"/>
-                    <Expander Header="{Binding Loc[UninstallProgressDetails]}" Padding="0" Margin="0,4,0,0"
+                    <Expander Header="{Binding DataContext.Loc[UninstallProgressDetails], RelativeSource={RelativeSource AncestorType=ui:FluentWindow}}" Padding="0" Margin="0,4,0,0"
                               Visibility="{Binding HasResultDetail, Converter={StaticResource BoolToVisibility}}">
                         <TextBox Text="{Binding ResultDetail, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="110"
                                  VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" Margin="0,4,0,0"
-                                 AutomationProperties.Name="{Binding Loc[UninstallProgressResultDetailName]}"/>
+                                 AutomationProperties.Name="{Binding DataContext.Loc[UninstallProgressResultDetailName], RelativeSource={RelativeSource AncestorType=ui:FluentWindow}}"/>
                     </Expander>
                 </StackPanel>
 

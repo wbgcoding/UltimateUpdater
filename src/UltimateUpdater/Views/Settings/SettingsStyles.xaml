@@ -68,7 +68,7 @@
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="{TemplateBinding Border.CornerRadius}">
-                            <ToggleButton x:Name="ExpanderToggleButton" Margin="0"
+                            <ToggleButton x:Name="ExpanderToggleButton" AutomationProperties.Name="{TemplateBinding AutomationProperties.Name}" Margin="0"
                                           Padding="{TemplateBinding Padding}"
                                           HorizontalAlignment="Stretch"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"

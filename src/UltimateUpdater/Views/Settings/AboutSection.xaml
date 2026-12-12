@@ -16,7 +16,7 @@
         <!-- About: identity, version, licence, project link, and the third-party disclaimer.
              Collapsed by default, same Expander shape as SourcesExpander above. -->
         <Border Style="{StaticResource Card}" Margin="0,6,0,6">
-            <Expander x:Name="AboutExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
+            <Expander x:Name="AboutExpander" AutomationProperties.Name="{Binding Loc[AboutTitle]}" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
                       Margin="0,0,16,0" HorizontalContentAlignment="Stretch">
                 <Expander.Header>
                     <Grid>
@@ -90,7 +90,7 @@
              Collapsed by default, same Expander shape as SourcesExpander above. -->
         <Border Style="{StaticResource Card}" Margin="0,0,0,6"
                 Visibility="{Binding HasNetworkTargets, Converter={StaticResource BoolToVisibility}}">
-            <Expander x:Name="NetworkTargetsExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
+            <Expander x:Name="NetworkTargetsExpander" AutomationProperties.Name="{Binding Loc[AboutNetworkTargets]}" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
                       Margin="0,0,16,0" HorizontalContentAlignment="Stretch">
                 <Expander.Header>
                     <Grid>

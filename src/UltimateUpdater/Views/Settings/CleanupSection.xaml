@@ -102,7 +102,7 @@
                 <!-- Permanently-excluded cleanup paths: a right-click in the cleanup dialog adds to
                      this list, and this is where an entry is released again. Same
                      collapsed-by-default Expander shape as the Sources card above. -->
-                <Expander x:Name="ExcludedPathsExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
+                <Expander x:Name="ExcludedPathsExpander" AutomationProperties.Name="{Binding ExcludedPathsHeaderText}" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
                           Margin="0,0,16,0" HorizontalContentAlignment="Stretch"
                           Visibility="{Binding HasExcludedPaths, Converter={StaticResource BoolToVisibility}}">
                     <Expander.Header>

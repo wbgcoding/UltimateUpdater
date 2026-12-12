@@ -250,7 +250,7 @@
                                   DisplayMemberPath="Display" SelectedValuePath="Value"
                                   SelectedValue="{Binding AutoUpdateOnlyListed}"/>
                     </Grid>
-                    <Expander x:Name="AutoUpdateListExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0"
+                    <Expander x:Name="AutoUpdateListExpander" AutomationProperties.Name="{Binding Loc[AutoUpdateListTitle]}" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0"
                               Padding="0" Margin="34,6,16,0" HorizontalContentAlignment="Stretch"
                               Visibility="{Binding AutoUpdateOnlyListed, Converter={StaticResource BoolToVisibility}}">
                         <Expander.Header>
@@ -314,7 +314,7 @@
                                          AutomationProperties.Name="{Binding Loc[AutoUpdateOnlyCriticalTitle]}"/>
                     </Grid>
                     <Border Style="{StaticResource CardSeparator}"/>
-                    <Expander x:Name="AutoUpdateSourcesExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0"
+                    <Expander x:Name="AutoUpdateSourcesExpander" AutomationProperties.Name="{Binding Loc[AutoUpdateSourcesTitle]}" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0"
                               Padding="0" Margin="0,0,16,0" HorizontalContentAlignment="Stretch">
                         <Expander.Header>
                             <Grid>
@@ -348,7 +348,7 @@
                         </Border>
                     </Expander>
                     <Border Style="{StaticResource CardSeparator}"/>
-                    <Expander x:Name="AutoUpdateExcludedExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0"
+                    <Expander x:Name="AutoUpdateExcludedExpander" AutomationProperties.Name="{Binding Loc[AutoUpdateExcludedTitle]}" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0"
                               Padding="0" Margin="0,0,16,0" HorizontalContentAlignment="Stretch">
                         <Expander.Header>
                             <Grid>

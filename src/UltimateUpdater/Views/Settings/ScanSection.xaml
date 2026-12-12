@@ -69,7 +69,7 @@
         <Border Style="{StaticResource Card}" Margin="0,6,0,6">
             <!-- Right margin keeps the collapse chevron off the card edge, in line with the
                  controls on the other cards. -->
-            <Expander x:Name="SourcesExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
+            <Expander x:Name="SourcesExpander" AutomationProperties.Name="{Binding Loc[SettingsSourcesGroup]}" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
                       Margin="0,0,16,0" HorizontalContentAlignment="Stretch">
                 <Expander.Header>
                     <Grid>

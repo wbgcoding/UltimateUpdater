@@ -133,7 +133,7 @@
 
                 <Border Style="{StaticResource CardSeparator}"/>
 
-                <Expander x:Name="RetentionDetailsExpander" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
+                <Expander x:Name="RetentionDetailsExpander" AutomationProperties.Name="{Binding Loc[SettingsRetentionDetails]}" Style="{StaticResource SmoothExpander}" Background="Transparent" BorderThickness="0" Padding="0"
                           Margin="0,0,16,0" HorizontalContentAlignment="Stretch">
                     <Expander.Header>
                         <Grid>
