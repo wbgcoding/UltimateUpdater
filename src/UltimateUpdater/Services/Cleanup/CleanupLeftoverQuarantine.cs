@@ -32,10 +32,12 @@ internal static class CleanupLeftoverQuarantine
                 : QuarantineSession.OpenMachine(ProgramName, logging),
             () => Prune(lane, logging));
 
-    /// <summary>The same with the discovery, the roots, the quarantine session and the prune supplied (a test points them at a temp tree).</summary>
+    /// <summary>The same with the discovery, the roots, the quarantine session and the prune supplied (a test points
+    /// them at a temp tree). <paramref name="afterMove"/> runs after each pick was handled (a test stops the run there).</summary>
     internal static CleanupOutcome Move(
         IReadOnlyCollection<string> selectedPaths, LeftoverLane lane, LoggingService logging, CancellationToken ct,
-        Func<IReadOnlyList<LeftoverCandidate>> discover, LeftoverRoots roots, Func<QuarantineSession?> openSession, Action prune)
+        Func<IReadOnlyList<LeftoverCandidate>> discover, LeftoverRoots roots, Func<QuarantineSession?> openSession, Action prune,
+        Action<int>? afterMove = null)
     {
         if (selectedPaths is not { Count: > 0 })
             return new CleanupOutcome(0, 0, 0);
@@ -60,6 +62,7 @@ internal static class CleanupLeftoverQuarantine
 
         long quarantined = 0;
         var moved = 0;
+        var stopped = false;
         if (picks.Count > 0)
         {
             using var session = openSession();
@@ -72,9 +75,27 @@ internal static class CleanupLeftoverQuarantine
             {
                 foreach (var pick in picks)
                 {
-                    ct.ThrowIfCancellationRequested();
+                    // A stop part-way keeps what already moved: those folders sit in the quarantine, so the
+                    // outcome has to name them (and the prune below still runs).
+                    if (ct.IsCancellationRequested)
+                    {
+                        stopped = true;
+                        break;
+                    }
+
                     var item = new LeftoverItem(LeftoverKind.Folder, lane, pick.Path, pick.DisplayName, true, pick.SizeBytes);
-                    if (session.TryMove(item))
+                    bool took;
+                    try
+                    {
+                        took = session.TryMove(item);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        stopped = true;
+                        break;
+                    }
+
+                    if (took)
                     {
                         quarantined += pick.SizeBytes;
                         moved++;
@@ -83,6 +104,8 @@ internal static class CleanupLeftoverQuarantine
                     {
                         skipped++;
                     }
+
+                    afterMove?.Invoke(moved);
                 }
             }
         }
@@ -91,7 +114,7 @@ internal static class CleanupLeftoverQuarantine
         prune();
 
         // A same-drive move frees nothing on the drive for 14 days: the figure is reported as quarantined, never as freed.
-        return new CleanupOutcome(0, moved, skipped, QuarantinedBytes: quarantined);
+        return new CleanupOutcome(0, moved, skipped, WasStopped: stopped, QuarantinedBytes: quarantined);
     }
 
     private static void Prune(LeftoverLane lane, LoggingService logging)

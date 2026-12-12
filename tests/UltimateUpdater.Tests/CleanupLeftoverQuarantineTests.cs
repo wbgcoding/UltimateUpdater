@@ -69,6 +69,36 @@ public sealed class CleanupLeftoverQuarantineTests
     }
 
     [Fact]
+    public void A_stop_part_way_keeps_the_figures_of_what_already_moved_and_still_prunes()
+    {
+        using var tree = new LeftoverTree();
+        var folders = Enumerable.Range(0, 4).Select(i => tree.Folder("AppData", "Roaming", "OldTool" + i)).ToList();
+        var root = QuarantineStore.UserRoot(tree.LocalAppData);
+        using var cts = new CancellationTokenSource();
+        var pruned = 0;
+
+        var outcome = CleanupLeftoverQuarantine.Move(
+            folders, LeftoverLane.User, new LoggingService(), cts.Token,
+            () => folders.Select(f => Candidate(f)).ToList(), tree.Roots,
+            () => QuarantineSession.OpenUser(CleanupLeftoverQuarantine.ProgramName, new LoggingService(), root),
+            () => pruned++,
+            afterMove: moved =>
+            {
+                if (moved == 2)
+                    cts.Cancel();
+            });
+
+        Assert.True(outcome.WasStopped);
+        Assert.Equal(2, outcome.DeletedFiles);
+        Assert.Equal(2 * 4096, outcome.QuarantinedBytes);
+        Assert.Equal(1, pruned);
+        Assert.False(Directory.Exists(folders[0]));
+        Assert.False(Directory.Exists(folders[1]));
+        Assert.True(Directory.Exists(folders[2]));
+        Assert.True(Directory.Exists(folders[3]));
+    }
+
+    [Fact]
     public void A_pick_that_discovery_no_longer_offers_stays_in_place_and_counts_as_skipped()
     {
         using var tree = new LeftoverTree();
