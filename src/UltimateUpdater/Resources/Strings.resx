@@ -198,7 +198,7 @@
     <value>Version unchanged after {0} installs. Ignore this package?</value>
   </data>
   <data name="RebootRequiredBadge" xml:space="preserve">
-    <value>Reboot needed</value>
+    <value>Restart needed</value>
   </data>
   <data name="RebootRequiredInfo" xml:space="preserve">
     <value>{0} updates installed. Restart to finish.</value>
