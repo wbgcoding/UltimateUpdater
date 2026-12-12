@@ -74,6 +74,8 @@ internal static class CleanupLeftoverQuarantine
             }
             else
             {
+                // Picks not yet handled: whatever a stop or a failure leaves behind was never tried and counts as skipped.
+                var pending = picks.Count;
                 foreach (var pick in picks)
                 {
                     // A stop part-way keeps what already moved: those folders sit in the quarantine, so the
@@ -97,6 +99,7 @@ internal static class CleanupLeftoverQuarantine
                             skipped++;
                         }
 
+                        pending--;
                         afterMove?.Invoke(moved);
                     }
                     catch (OperationCanceledException)
@@ -112,6 +115,8 @@ internal static class CleanupLeftoverQuarantine
                         break;
                     }
                 }
+
+                skipped += pending;
             }
         }
 

@@ -90,6 +90,7 @@ public sealed class CleanupLeftoverQuarantineTests
 
         Assert.True(outcome.WasStopped);
         Assert.Equal(2, outcome.DeletedFiles);
+        Assert.Equal(2, outcome.SkippedFiles);
         Assert.Equal(2 * 4096, outcome.QuarantinedBytes);
         Assert.Equal(1, pruned);
         Assert.False(Directory.Exists(folders[0]));
@@ -120,6 +121,7 @@ public sealed class CleanupLeftoverQuarantineTests
         Assert.True(outcome.Failed);
         Assert.False(outcome.WasStopped);
         Assert.Equal(2, outcome.DeletedFiles);
+        Assert.Equal(2, outcome.SkippedFiles);
         Assert.Equal(2 * 4096, outcome.QuarantinedBytes);
         Assert.Equal(1, pruned);
         Assert.True(Directory.Exists(folders[2]));
@@ -309,6 +311,42 @@ public sealed class CleanupLeftoverQuarantineTests
         Assert.Equal(0, machine.DeletedFiles);
         Assert.Equal(3, machine.SkippedFiles);
         Assert.Equal(0, machine.QuarantinedBytes);
+    }
+
+    [Fact]
+    public void A_stopped_machine_lane_makes_the_combined_outcome_stopped()
+    {
+        var user = new CleanupOutcome(0, 2, 0, QuarantinedBytes: 100);
+        var machine = CleanupViewModel.MachineLeftoverOutcome(new CleanupOutcome(0, 1, 0, WasStopped: true, QuarantinedBytes: 50), machineCount: 3);
+
+        var combined = CleanupViewModel.CombineLeftoverOutcomes(user, machine);
+
+        Assert.True(combined.WasStopped);
+        Assert.Equal(3, combined.DeletedFiles);
+        Assert.Equal(150, combined.QuarantinedBytes);
+    }
+
+    [Fact]
+    public void A_stopped_machine_reply_that_also_failed_keeps_its_stop_flag()
+    {
+        var machine = CleanupViewModel.MachineLeftoverOutcome(new CleanupOutcome(0, 1, 0, WasStopped: true, Failed: true), machineCount: 3);
+
+        Assert.True(machine.WasStopped);
+        Assert.Equal(2, machine.SkippedFiles);
+    }
+
+    [Fact]
+    public void A_failed_user_lane_makes_the_combined_outcome_failed()
+    {
+        var user = new CleanupOutcome(0, 1, 2, QuarantinedBytes: 40, Failed: true);
+        var machine = new CleanupOutcome(0, 2, 0, QuarantinedBytes: 60);
+
+        var combined = CleanupViewModel.CombineLeftoverOutcomes(user, machine);
+
+        Assert.True(combined.Failed);
+        Assert.False(combined.WasStopped);
+        Assert.Equal(3, combined.DeletedFiles);
+        Assert.Equal(2, combined.SkippedFiles);
     }
 
     [Fact]
