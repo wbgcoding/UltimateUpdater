@@ -36,9 +36,12 @@ public class SettingsSearchIndexerTests
             var titles = LogicalTree((DependencyObject)scroll.Content)
                 .OfType<TextBlock>()
                 .Where(block => ReferenceEquals(block.Style, block.TryFindResource("CardTitle")))
+                .Where(block => !Equals(block.ReadLocalValue(SettingsSearchIndexer.IsCardTitleProperty), false))
                 .ToList();
 
             Assert.NotEmpty(titles);
+            var missing = titles.Select(t => t.Text).Except(entries.Select(e => e.Title)).ToList();
+            Assert.True(missing.Count == 0, "card titles not indexed: " + string.Join(", ", missing));
             Assert.Equal(titles.Count, entries.Count);
             Assert.All(entries, entry => Assert.False(string.IsNullOrWhiteSpace(entry.Title), "an entry has an empty title"));
             Assert.All(entries, entry => Assert.IsType<Border>(entry.Anchor));
