@@ -441,9 +441,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>このアプリによる復元ポイントはまだありません</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>アプリ起動のたびに 1 回確認します。</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>セキュリティに関連する更新を自動的にチェックします。</value>
   </data>
@@ -516,14 +513,8 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ScanClean" xml:space="preserve">
     <value>脅威は見つかりませんでした</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>更新が見つかったときにトレイ通知を表示します。</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>セキュリティに関連する更新のみ通知します。</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Windows に合わせるか、ライトまたはダークを強制します。</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Windows のアクセントカラーを使う</value>
@@ -533,9 +524,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Windows 起動時にトレイに最小化した状態で開始します。</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>ウィンドウを閉じてもトレイで実行し続けます。</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>アプリの更新</value>
@@ -557,9 +545,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>ソース</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>オフにしたソースは確認されません。</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>すべてのソース</value>
@@ -1393,17 +1378,11 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>ログの保持期間</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>古いファイルはアプリの次回起動時に削除されます。</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} 日</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>履歴の保持期間</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>古い項目はアプリの次回起動時に削除されます。</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>ログと履歴の保持期間</value>
@@ -2192,9 +2171,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>ドライブ {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>自動確認</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>ロールバック済み</value>
   </data>
@@ -2383,30 +2359,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>ログフォルダーを開く</value>
-  </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>レジストリのクリーンアップ前に毎回バックアップ</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>クリーンアップの結果をすぐに表示</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>同時に多く実行すると速くなります</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>1日に最大1つ</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>最も古いバックアップから削除</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>ウイルス対策がダウンロード済みファイルを確認</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>オフ: アプリの青。オン: Windows のアクセント</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>クリーンアップで右クリックして除外</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>ポータブル: データはアプリの隣</value>
@@ -3532,9 +3484,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>新しいバージョンを保留</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>新しいバージョンはこの待機期間後にのみ事前選択します。</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>これより新しいバージョンは表示されますが、自動では選択されず、通知もされません。提供元がリリース日を把握している場合にのみ機能します。</value>
@@ -4667,9 +4616,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>バックグラウンドで実行</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>アプリを閉じていても予定の実行が動きます。</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>アプリを閉じていても、予定された実行が行われます。小さな Windows サービスまたは Windows のタスク スケジューラが開始します。</value>
   </data>
@@ -4694,26 +4640,17 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>電源接続時のみ</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>バッテリー駆動中は充電器の接続を待ちます。</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>バッテリー駆動中は、予定された確認、更新、クリーンアップは充電器が接続されるまで待ちます。</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>ゲームやプレゼン中は待つ</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>作業中は予定の実行が待ちます。</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>全画面アプリ、プレゼンテーション、または応答不可がアクティブな間は、予定の実行と通知は終わるまで待ちます。</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>サインイン後に待つ</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>先に Windows が落ち着くのを待ちます。</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>サインイン時の確認と実行はこの時間だけ遅れて始まり、先に Windows が落ち着きます。</value>
@@ -4745,9 +4682,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>更新プログラムを自動でインストール</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>フィルターに合う更新プログラムをインストールします。</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>このスケジュールで確認し、下のフィルターに合う更新プログラムをインストールします。無視した更新と延期した更新は対象外です。</value>
   </data>
@@ -4765,9 +4699,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>実行中のプログラムをスキップ</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>実行中のプログラムは閉じられません。</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>完全自動モードでは、実行中のプログラムは常にスキップされ、閉じられることはありません。</value>
@@ -4790,17 +4721,14 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>管理者権限が必要な更新は、バックグラウンド サービスを通じてインストールされます。サービスがない場合はスキップされ、通知からワンクリックで管理者権限を与えられます。</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>管理者権限の更新: バックグラウンド サービスがないとスキップされます。</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>自動でクリーンアップ</value>
   </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>各プランがスケジュールに従ってプロファイルを実行します。</value>
-  </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>各プランが、クリーンアップ プロファイルの 1 つを独自のスケジュールで実行します。</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>自動プランは、赤い行や、個別の項目を選ぶ行には決して手を付けません。クリーンアップ ウィンドウにはこれらの行に印が付きます。</value>
+    <value>各プランが、クリーンアップ プロファイルの 1 つを独自のスケジュールで実行します。 自動プランは、赤い行や、個別の項目を選ぶ行には決して手を付けません。クリーンアップ ウィンドウにはこれらの行に印が付きます。</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>プランを追加</value>
@@ -4823,9 +4751,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>独自のクリーンアップ タスク</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>タスクに独自のスケジュールを設定します。</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>タスクに独自のスケジュールを設定できます。たとえば、毎週フォルダーをアーカイブできます。</value>
   </data>
@@ -4837,9 +4762,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>起動時は常にオフ</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>更新後もスタートアップはオフのままです。</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>これらのプログラムは、更新でスタートアップが再びオンになっても、オフのままに保たれます。</value>

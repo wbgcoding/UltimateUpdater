@@ -181,10 +181,8 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <ui:SymbolIcon Grid.Column="0" Symbol="History24" Style="{StaticResource CardIcon}"/>
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsLogRetentionDesc]}">
-                                <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsLogRetention]}"/>
-                                <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsLogRetentionDesc]}"/>
-                            </StackPanel>
+                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                                       Text="{Binding Loc[SettingsLogRetention]}"/>
                             <ComboBox x:Name="LogRetentionCombo" AutomationProperties.Name="{Binding Loc[SettingsLogRetention]}" Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="120" HorizontalAlignment="Right"
                                       ItemsSource="{Binding LogRetentionOptions}"
                                       SelectedValuePath="Days"
@@ -204,10 +202,8 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <ui:SymbolIcon Grid.Column="0" Symbol="History24" Style="{StaticResource CardIcon}"/>
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsHistoryRetentionDesc]}">
-                                <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsHistoryRetention]}"/>
-                                <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsHistoryRetentionDesc]}"/>
-                            </StackPanel>
+                            <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                                       Text="{Binding Loc[SettingsHistoryRetention]}"/>
                             <ComboBox x:Name="HistoryRetentionCombo" AutomationProperties.Name="{Binding Loc[SettingsHistoryRetention]}" Grid.Column="2" Style="{StaticResource CardCombo}"
                                       MinWidth="120" HorizontalAlignment="Right"
                                       ItemsSource="{Binding HistoryRetentionOptions}"
@@ -228,14 +224,11 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <ui:SymbolIcon Grid.Column="0" Symbol="History24" Style="{StaticResource CardIcon}"/>
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}">
-                                <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsRegistryBackupRetention]}"/>
-                                <WrapPanel>
-                                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsRegistryBackupRetentionDescShort]}"/>
-                                    <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                                   ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}"/>
-                                </WrapPanel>
-                            </StackPanel>
+                            <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}">
+                                <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsRegistryBackupRetention]}"/>
+                                <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                               ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}"/>
+                            </WrapPanel>
                             <ComboBox x:Name="CleanupRetentionCombo" AutomationProperties.Name="{Binding Loc[SettingsRegistryBackupRetention]}" Grid.Column="2" Style="{StaticResource CardCombo}"
                                       MinWidth="120" HorizontalAlignment="Right"
                                       ItemsSource="{Binding RetentionCountOptions}"
@@ -266,11 +259,11 @@
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon Grid.Column="0" Symbol="ArrowReset24" Style="{StaticResource CardIcon}"
                                Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsResetDesc]}">
-                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsResetGroup]}"/>
-                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsResetDesc]}"
-                               Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
-                </StackPanel>
+                <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsResetDesc]}">
+                    <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsResetGroup]}"/>
+                    <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                   ToolTip="{Binding Loc[SettingsResetDesc]}"/>
+                </WrapPanel>
                 <!-- Styled by the shared DangerButton / DangerButtonLabel styles (App.xaml), which explain the fixed red and the own-Foreground label. -->
                 <ui:Button x:Name="ResetEverythingButton" Grid.Column="2" VerticalAlignment="Center"
                            Style="{StaticResource DangerButton}"

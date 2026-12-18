@@ -25,14 +25,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="FolderOpen24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRegistryBackupFolderDesc]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsRegistryBackupFolder]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsRegistryBackupFolderDescShort]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[SettingsRegistryBackupFolderDesc]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRegistryBackupFolderDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsRegistryBackupFolder]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[SettingsRegistryBackupFolderDesc]}"/>
+                    </WrapPanel>
                     <StackPanel x:Name="CleanupBackupFolderLane" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                         <!-- Committed on LostFocus and again when the window closes
                              (SettingsWindow.xaml.cs): Escape or a click on the main window closes this
@@ -66,10 +63,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="Delete24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[CleanupRecycleInsteadOfDeleteHint]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[CleanupRecycleInsteadOfDelete]}"/>
-                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[CleanupRecycleInsteadOfDeleteHint]}"/>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[CleanupRecycleInsteadOfDeleteHint]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[CleanupRecycleInsteadOfDelete]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[CleanupRecycleInsteadOfDeleteHint]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="CleanupRecycleToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding CleanupRecycleInsteadOfDelete}"
                                      AutomationProperties.Name="{Binding Loc[CleanupRecycleInsteadOfDelete]}"/>
@@ -84,14 +82,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="ArrowSync24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[CleanupPrescanAtStartupHint]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[CleanupPrescanAtStartup]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[CleanupPrescanAtStartupHintShort]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[CleanupPrescanAtStartupHint]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[CleanupPrescanAtStartupHint]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[CleanupPrescanAtStartup]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[CleanupPrescanAtStartupHint]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="CleanupPrescanToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding CleanupPrescanAtStartup}"
                                      AutomationProperties.Name="{Binding Loc[CleanupPrescanAtStartup]}"/>
@@ -112,14 +107,11 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <ui:SymbolIcon Grid.Column="0" Symbol="FolderOpen24" Style="{StaticResource CardIcon}"/>
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsExcludedPathsDesc]}">
-                                <TextBlock Style="{StaticResource CardTitle}" Text="{Binding ExcludedPathsHeaderText}"/>
-                                <WrapPanel>
-                                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsExcludedPathsDescShort]}"/>
-                                    <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                                   ToolTip="{Binding Loc[SettingsExcludedPathsDesc]}"/>
-                                </WrapPanel>
-                            </StackPanel>
+                            <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsExcludedPathsDesc]}">
+                                <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding ExcludedPathsHeaderText}"/>
+                                <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                               ToolTip="{Binding Loc[SettingsExcludedPathsDesc]}"/>
+                            </WrapPanel>
                         </Grid>
                     </Expander.Header>
                     <StackPanel Margin="34,10,34,2">

@@ -441,9 +441,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Niciun punct de restaurare de la această aplicație încă</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Caută o dată la fiecare pornire a aplicației.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Bifează automat actualizările relevante pentru securitate.</value>
   </data>
@@ -516,14 +513,8 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>nicio amenințare găsită</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Afișează o notificare în zona de notificare când se găsesc actualizări.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Notifică doar pentru actualizările relevante pentru securitate.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Se potrivește cu Windows sau forțează modul deschis ori întunecat.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Folosește culoarea de accent din Windows</value>
@@ -533,9 +524,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Pornește cu Windows, minimizat în zona de notificare.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Închiderea ferestrei păstrează aplicația activă în zona de notificare.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Actualizări ale aplicației</value>
@@ -557,9 +545,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Surse</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>În sursele dezactivate nu se caută.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Toate sursele</value>
@@ -1393,17 +1378,11 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Păstrează jurnalele</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Fișierele mai vechi sunt eliminate la următoarea pornire a aplicației.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} zile</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Păstrează istoricul</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Intrările mai vechi sunt eliminate la următoarea pornire a aplicației.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Păstrează jurnalele și istoricul</value>
@@ -2192,9 +2171,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Unitate {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Căutări automate</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Revenit</value>
   </data>
@@ -2383,30 +2359,6 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>Deschide folderul de jurnale</value>
-  </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>Copie de siguranță înainte de fiecare curățare a registrului</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>Curățarea arată imediat rezultatele</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>Mai multe simultan merge mai repede</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>Cel mult unul pe zi</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>Cea mai veche copie dispare prima</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>Antivirusul verifică fișierele descărcate</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>Oprit: albastrul aplicației. Pornit: accentul Windows</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>Excluse prin clic dreapta în Curățare</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>Portabil: date lângă aplicație</value>
@@ -3532,9 +3484,6 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>Reține versiunile noi</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>Preselectează versiunile noi doar după această așteptare.</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Versiunile mai noi decât această durată sunt afișate, dar nu sunt bifate în prealabil și nici anunțate. Funcționează doar acolo unde sursa cunoaște data lansării.</value>
@@ -4667,9 +4616,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>Rulează în fundal</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>Rulările programate merg și cu aplicația închisă.</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>Rulările programate au loc și când aplicația este închisă. Le pornește un mic serviciu Windows sau Planificatorul de activități Windows.</value>
   </data>
@@ -4694,26 +4640,17 @@ Continuați cu drepturi de administrator?</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>Doar când e conectat la priză</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>Pe baterie, rulările așteaptă încărcătorul.</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>Pe baterie, căutările, actualizările și curățările programate așteaptă până se conectează încărcătorul.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Așteaptă în timpul jocurilor și prezentărilor</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>Rulările așteaptă cât ești ocupat.</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>Cât timp este activă o aplicație pe tot ecranul, o prezentare sau Nu deranja, rulările programate și mesajele așteaptă până se termină.</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>Așteaptă după conectare</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>Dă Windows timp să se stabilizeze.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>Căutările și rulările de la conectare pornesc cu această întârziere, ca Windows să se stabilizeze mai întâi.</value>
@@ -4745,9 +4682,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>Instalează actualizările automat</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>Instalează actualizările care se potrivesc filtrelor.</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>Caută după acest program și instalează actualizările care se potrivesc filtrelor de mai jos. Cele ignorate și amânate sunt lăsate deoparte.</value>
   </data>
@@ -4765,9 +4699,6 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>Sari peste programele care rulează</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>Un program care rulează nu este închis niciodată.</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>În modul complet automat, un program care rulează este întotdeauna sărit, niciodată închis.</value>
@@ -4790,17 +4721,14 @@ Continuați cu drepturi de administrator?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Actualizările care cer drepturi de administrator se instalează prin serviciul din fundal. Fără el sunt sărite, iar un mesaj îți permite să dai drepturi de administrator dintr-un clic.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Actualizări de administrator: sărite fără serviciul din fundal.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Curăță automat</value>
   </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>Fiecare plan rulează un profil după programul său.</value>
-  </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Fiecare plan rulează unul dintre profilurile tale de curățare după propriul program.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Planurile automate nu ating niciodată rândurile roșii sau rândurile în care alegi intrări individuale. Fereastra de curățare marchează aceste rânduri.</value>
+    <value>Fiecare plan rulează unul dintre profilurile tale de curățare după propriul program. Planurile automate nu ating niciodată rândurile roșii sau rândurile în care alegi intrări individuale. Fereastra de curățare marchează aceste rânduri.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Adaugă plan</value>
@@ -4823,9 +4751,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>Sarcini de curățare proprii</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>Dă unei sarcini propriul program.</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>Dă unei sarcini propriul program, de exemplu ca să arhivezi un dosar în fiecare săptămână.</value>
   </data>
@@ -4837,9 +4762,6 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>Mereu oprite la pornire</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Pornirea automată rămâne oprită, chiar și după actualizări.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>La aceste programe pornirea automată rămâne oprită, chiar dacă o actualizare o pornește la loc.</value>

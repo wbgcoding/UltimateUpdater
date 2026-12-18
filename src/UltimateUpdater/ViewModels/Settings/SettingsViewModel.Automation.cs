@@ -36,6 +36,7 @@ public partial class SettingsViewModel : ObservableObject
 
     /// <summary>The app's own Windows service wakes the runs where the install allows it (per-machine installs).</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowAutoUpdateAdminNote))]
     private bool useService;
 
     [ObservableProperty]
@@ -53,6 +54,7 @@ public partial class SettingsViewModel : ObservableObject
     private int startupDelayMinutes;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowAutoUpdateAdminNote))]
     private bool autoUpdateEnabled;
 
     [ObservableProperty]
@@ -119,6 +121,23 @@ public partial class SettingsViewModel : ObservableObject
 
     public ObservableCollection<StartupPinRow> StartupPins { get; } = [];
 
+    /// <summary>How many kept-off programs show without opening the expander.</summary>
+    private const int VisibleStartupPins = 3;
+
+    /// <summary>The first kept-off programs, always visible.</summary>
+    public ObservableCollection<StartupPinRow> FirstStartupPins { get; } = [];
+
+    /// <summary>The kept-off programs past the first few, behind a closed expander.</summary>
+    public ObservableCollection<StartupPinRow> MoreStartupPins { get; } = [];
+
+    public bool HasMoreStartupPins => MoreStartupPins.Count > 0;
+
+    public string MoreStartupPinsText => string.Format(Loc["UninstallConfirmMore"], MoreStartupPins.Count);
+
+    /// <summary>Title of the own tasks card, with the number of tasks once there is one.</summary>
+    public string CustomTaskTimersHeader =>
+        CustomTaskTimers.Count == 0 ? Loc["CustomTaskTimersTitle"] : $"{Loc["CustomTaskTimersTitle"]} ({CustomTaskTimers.Count})";
+
     public bool CanAddCleanupPlan => CleanupPlans.Count < AutomationSettingsNormalizer.MaxCleanupPlans;
 
     public bool HasNoCleanupPlans => CleanupPlans.Count == 0;
@@ -157,6 +176,9 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>The service switch is offered: background tasks are on and this is a per-machine install.</summary>
     public bool ShowServiceRow => BackgroundTasks && (_links?.ServiceOffered?.Invoke() ?? false);
 
+    /// <summary>Admin updates have no way to run: auto update is on but the service is not offered or not switched on.</summary>
+    public bool ShowAutoUpdateAdminNote => AutoUpdateEnabled && !(ShowServiceRow && UseService);
+
     public bool ShowBackgroundOffHint => !BackgroundTasks;
 
     /// <summary>The Task Scheduler refused the tasks; scheduled runs then only happen while the app is open.</summary>
@@ -177,6 +199,7 @@ public partial class SettingsViewModel : ObservableObject
         RefreshAutomationStatus();
         RebuildScheduleTexts();
         OnPropertyChanged(nameof(ShowServiceRow));
+        OnPropertyChanged(nameof(ShowAutoUpdateAdminNote));
         RebuildPins();
     }
 
@@ -263,6 +286,7 @@ public partial class SettingsViewModel : ObservableObject
     private void RaiseAutomationHints()
     {
         OnPropertyChanged(nameof(ShowServiceRow));
+        OnPropertyChanged(nameof(ShowAutoUpdateAdminNote));
         OnPropertyChanged(nameof(ShowBackgroundOffHint));
         OnPropertyChanged(nameof(ShowBackgroundFailed));
         OnPropertyChanged(nameof(ShowPortableHint));
@@ -607,6 +631,7 @@ public partial class SettingsViewModel : ObservableObject
             CustomTaskTimers.Add(NewTimerViewModel(timer, Loc["CustomTaskMissing"], missing: true));
 
         OnPropertyChanged(nameof(HasNoCustomTasks));
+        OnPropertyChanged(nameof(CustomTaskTimersHeader));
     }
 
     private CustomTaskTimerViewModel NewTimerViewModel(CustomTaskTimer timer, string name, bool missing)
@@ -643,6 +668,7 @@ public partial class SettingsViewModel : ObservableObject
         CustomTaskTimers.Remove(viewModel);
         CustomTaskTimerCapReached = false;
         OnPropertyChanged(nameof(HasNoCustomTasks));
+        OnPropertyChanged(nameof(CustomTaskTimersHeader));
     }
 
     // --- programs kept off at startup ---
@@ -652,13 +678,19 @@ public partial class SettingsViewModel : ObservableObject
     private void RebuildPins()
     {
         StartupPins.Clear();
+        FirstStartupPins.Clear();
+        MoreStartupPins.Clear();
         foreach (var pin in _settings.Current.StartupManager.Pins)
         {
             var key = PinKey(pin);
-            StartupPins.Add(new StartupPinRow(key, pin.Name, _links?.GuardCount?.Invoke(key) ?? 0, ReleasePin));
+            var row = new StartupPinRow(key, pin.Name, _links?.GuardCount?.Invoke(key) ?? 0, ReleasePin);
+            StartupPins.Add(row);
+            (StartupPins.Count <= VisibleStartupPins ? FirstStartupPins : MoreStartupPins).Add(row);
         }
 
         OnPropertyChanged(nameof(HasNoStartupPins));
+        OnPropertyChanged(nameof(HasMoreStartupPins));
+        OnPropertyChanged(nameof(MoreStartupPinsText));
     }
 
     /// <summary>Stops keeping a program off at startup.</summary>
@@ -687,6 +719,8 @@ public partial class SettingsViewModel : ObservableObject
 
         RebuildScheduleTexts();
         OnPropertyChanged(nameof(AutoUpdateSourcesSummary));
+        OnPropertyChanged(nameof(MoreStartupPinsText));
+        OnPropertyChanged(nameof(CustomTaskTimersHeader));
 
         // The built-in profile names are words of the current language.
         _loadingAutomation = true;

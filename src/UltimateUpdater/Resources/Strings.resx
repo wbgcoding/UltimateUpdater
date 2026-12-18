@@ -441,9 +441,6 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>No restore point from this app yet</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Check once each time the app starts.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Tick security-relevant updates automatically.</value>
   </data>
@@ -516,14 +513,8 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>no threat found</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Show a tray notification when updates are found.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Only notify for security-relevant updates.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Match Windows, or force light or dark.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Use Windows accent colour</value>
@@ -533,9 +524,6 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Start with Windows, minimised to the tray.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Closing the window keeps it running in the tray.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>App updates</value>
@@ -557,9 +545,6 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Sources</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Switched-off sources are not checked.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>All sources</value>
@@ -1393,17 +1378,11 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Keep logs for</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Older files are removed the next time the app starts.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} days</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Keep history</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Older entries are removed the next time the app starts.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Keep logs and history for</value>
@@ -2192,9 +2171,6 @@ Continue with admin rights?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Drive {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Automatic checks</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Rolled back</value>
   </data>
@@ -2383,30 +2359,6 @@ Continue with admin rights?</value>
   </data>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>Open log folder</value>
-  </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>Backup before every registry cleanup</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>Cleanup shows results right away</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>More at once is faster</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>At most one per day</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>The oldest backup goes first</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>Antivirus checks downloaded files</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>Off: app blue. On: Windows accent</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>Excluded via right-click in Cleanup</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>Portable: data next to the app</value>
@@ -3532,9 +3484,6 @@ Continue with admin rights?</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>Hold back new versions</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>Preselect new versions only after this waiting time.</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Versions younger than this are shown but not preselected or announced. Only works where the source knows the release date.</value>
@@ -4667,9 +4616,6 @@ Continue with admin rights?</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>Run in the background</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>Scheduled runs also work with the app closed.</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>Scheduled runs also happen when the app is closed. A small Windows service or the Windows Task Scheduler starts them.</value>
   </data>
@@ -4694,26 +4640,17 @@ Continue with admin rights?</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>Only when plugged in</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>On battery, scheduled runs wait for the charger.</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>On battery, scheduled checks, updates and cleanups wait until the charger is connected.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Wait during games and presentations</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>Scheduled runs wait while you are busy.</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>While a full screen app, a presentation or Do not disturb is active, scheduled runs and messages wait until it ends.</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>Wait after sign-in</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>Gives Windows time to settle first.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>Checks and runs at sign-in start this much later, so Windows can settle first.</value>
@@ -4745,9 +4682,6 @@ Continue with admin rights?</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>Install updates automatically</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>Installs the updates that match your filters.</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>Checks on this schedule and installs the updates that match the filters below. Ignored and postponed updates are left out.</value>
   </data>
@@ -4765,9 +4699,6 @@ Continue with admin rights?</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>Skip programs that are running</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>A running program is never closed.</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>In fully automatic mode a running program is always skipped, never closed.</value>
@@ -4790,17 +4721,14 @@ Continue with admin rights?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Updates that need admin rights install through the background service. Without it they are skipped, and a message lets you give admin rights with one click.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Admin updates: skipped without the background service.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Clean up automatically</value>
   </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>Each plan runs one profile on its schedule.</value>
-  </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Each plan runs one of your cleanup profiles on its own schedule.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Automatic plans never touch red rows or rows where you pick single entries. The Cleanup window marks these rows.</value>
+    <value>Each plan runs one of your cleanup profiles on its own schedule. Automatic plans never touch red rows or rows where you pick single entries. The Cleanup window marks these rows.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Add plan</value>
@@ -4823,9 +4751,6 @@ Continue with admin rights?</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>Own cleanup tasks</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>Gives a task its own schedule.</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>Give a task its own schedule, for example to archive a folder every week.</value>
   </data>
@@ -4837,9 +4762,6 @@ Continue with admin rights?</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>Kept off at startup</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Startup stays off, even after updates.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>These programs keep their startup entry switched off, even when an update turns it back on.</value>

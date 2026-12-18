@@ -94,11 +94,11 @@
             <ListBoxItem Tag="AutomationHeader" Content="{Binding Loc[SettingsAutomationGroup]}"/>
             <ListBoxItem Tag="InstallHeader" Content="{Binding Loc[SettingsInstallGroup]}"/>
             <ListBoxItem Tag="CleanupHeader" Content="{Binding Loc[SettingsRegistryBackupGroup]}"/>
-            <ListBoxItem Tag="DataHeader" Content="{Binding Loc[SettingsDataGroup]}"/>
             <ListBoxItem Tag="NotifyHeader" Content="{Binding Loc[SettingsNotifyGroup]}"/>
             <ListBoxItem Tag="AppearanceHeader" Content="{Binding Loc[SettingsAppearanceGroup]}"/>
             <ListBoxItem Tag="StartupHeader" Content="{Binding Loc[SettingsStartupGroup]}"/>
             <ListBoxItem Tag="UpdatesHeader" Content="{Binding Loc[SettingsUpdatesGroup]}"/>
+            <ListBoxItem Tag="DataHeader" Content="{Binding Loc[SettingsDataGroup]}"/>
             <ListBoxItem Tag="AboutExpander" Content="{Binding Loc[AboutTitle]}"/>
         </ListBox>
 
@@ -116,8 +116,6 @@
 
                 <local:CleanupSection x:Name="CleanupSectionHost"/>
 
-                <local:DataSection/>
-
                 <local:NotificationsSection/>
 
                 <local:AppearanceSection/>
@@ -125,6 +123,8 @@
                 <local:StartupSection/>
 
                 <local:AppUpdatesSection/>
+
+                <local:DataSection/>
 
                 <local:AboutSection/>
             </StackPanel>

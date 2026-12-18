@@ -441,9 +441,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Ainda não há nenhum ponto de restauração deste aplicativo</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Verificar uma vez a cada início do aplicativo.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Marcar automaticamente atualizações relevantes para a segurança.</value>
   </data>
@@ -516,14 +513,8 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>nenhuma ameaça encontrada</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Mostrar uma notificação na bandeja quando forem encontradas atualizações.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Notificar apenas sobre atualizações relevantes para a segurança.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Seguir o Windows ou forçar o modo claro ou escuro.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Usar a cor de destaque do Windows</value>
@@ -533,9 +524,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Iniciar com o Windows, minimizado na bandeja.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Fechar a janela mantém o aplicativo em execução na bandeja.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Atualizações do aplicativo</value>
@@ -557,9 +545,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Fontes</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Fontes desativadas não são verificadas.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Todas as fontes</value>
@@ -1393,17 +1378,11 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Manter logs por</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Arquivos mais antigos são removidos na próxima vez que o aplicativo for iniciado.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} dias</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Manter histórico</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Entradas mais antigas são removidas na próxima vez que o aplicativo for iniciado.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Manter logs e histórico por</value>
@@ -2192,9 +2171,6 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Unidade {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Verificações automáticas</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Revertido</value>
   </data>
@@ -2383,30 +2359,6 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>Abrir pasta de logs</value>
-  </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>Cópia de segurança antes de cada limpeza do registo</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>A limpeza mostra logo os resultados</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>Mais em simultâneo é mais rápido</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>No máximo um por dia</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>A cópia mais antiga sai primeiro</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>O antivírus verifica os ficheiros transferidos</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>Desligado: azul da app. Ligado: destaque do Windows</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>Excluídos com clique direito na Limpeza</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>Portátil: dados junto ao aplicativo</value>
@@ -3532,9 +3484,6 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>Reter novas versões</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>Pré-selecionar versões novas só após esta espera.</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Versões mais recentes que este prazo são mostradas, mas não são pré-selecionadas nem anunciadas. Só funciona onde a origem conhece a data de lançamento.</value>
@@ -4667,9 +4616,6 @@ Continuar com direitos de administrador?</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>Trabalhar em segundo plano</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>As execuções agendadas funcionam com a app fechada.</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>As execuções agendadas também acontecem com a app fechada. Um pequeno serviço do Windows ou o Agendador de Tarefas do Windows inicia-as.</value>
   </data>
@@ -4694,26 +4640,17 @@ Continuar com direitos de administrador?</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>Apenas ligado à corrente</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>Com bateria, as execuções esperam pelo carregador.</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>Com bateria, as verificações, atualizações e limpezas agendadas esperam até o carregador ser ligado.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Esperar durante jogos e apresentações</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>As execuções esperam enquanto está ocupado.</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>Enquanto uma app em ecrã inteiro, uma apresentação ou Não incomodar estiver ativo, as execuções agendadas e as mensagens esperam até terminar.</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>Esperar após iniciar sessão</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>Dá tempo ao Windows para estabilizar.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>As verificações e execuções ao iniciar sessão começam este tempo mais tarde, para o Windows estabilizar primeiro.</value>
@@ -4745,9 +4682,6 @@ Continuar com direitos de administrador?</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>Instalar atualizações automaticamente</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>Instala as atualizações que correspondem aos filtros.</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>Verifica segundo este agendamento e instala as atualizações que correspondem aos filtros abaixo. As ignoradas e adiadas ficam de fora.</value>
   </data>
@@ -4765,9 +4699,6 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>Ignorar programas em execução</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>Um programa em execução nunca é fechado.</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>No modo totalmente automático, um programa em execução é sempre ignorado, nunca fechado.</value>
@@ -4790,17 +4721,14 @@ Continuar com direitos de administrador?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>As atualizações que precisam de direitos de administrador são instaladas através do serviço em segundo plano. Sem ele são ignoradas, e uma mensagem permite dar os direitos com um clique.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Atualizações de administrador: ignoradas sem o serviço em segundo plano.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Limpar automaticamente</value>
   </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>Cada plano executa um perfil segundo o seu agendamento.</value>
-  </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Cada plano executa um dos seus perfis de limpeza com o seu próprio agendamento.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Os planos automáticos nunca tocam em linhas vermelhas nem em linhas onde escolhe entradas individuais. A janela de limpeza assinala estas linhas.</value>
+    <value>Cada plano executa um dos seus perfis de limpeza com o seu próprio agendamento. Os planos automáticos nunca tocam em linhas vermelhas nem em linhas onde escolhe entradas individuais. A janela de limpeza assinala estas linhas.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Adicionar plano</value>
@@ -4823,9 +4751,6 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>Tarefas de limpeza próprias</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>Dá a uma tarefa o seu próprio agendamento.</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>Dê a uma tarefa o seu próprio agendamento, por exemplo para arquivar uma pasta todas as semanas.</value>
   </data>
@@ -4837,9 +4762,6 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>Sempre desativados na Inicialização</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>A inicialização fica desligada, mesmo após atualizações.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>Nestes programas a entrada de inicialização fica desligada, mesmo que uma atualização a volte a ligar.</value>

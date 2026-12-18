@@ -15,55 +15,56 @@
         <TextBlock x:Name="NotifyHeader" Text="{Binding Loc[SettingsNotifyGroup]}" Style="{StaticResource SectionHeader}"/>
 
         <Border Style="{StaticResource Card}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <ui:SymbolIcon Grid.Column="0" Symbol="Alert24" Style="{StaticResource CardIcon}"/>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsNotifyOnFoundDesc]}">
-                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsNotifyOnFound]}"/>
-                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsNotifyOnFoundDesc]}"/>
-                </StackPanel>
-                <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding NotifyOnFound}"
-                                 AutomationProperties.Name="{Binding Loc[SettingsNotifyOnFound]}"/>
-            </Grid>
-        </Border>
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Alert24" Style="{StaticResource CardIcon}"/>
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                               Text="{Binding Loc[SettingsNotifyOnFound]}"/>
+                    <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding NotifyOnFound}"
+                                     AutomationProperties.Name="{Binding Loc[SettingsNotifyOnFound]}"/>
+                </Grid>
 
-        <Border Style="{StaticResource Card}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <ui:SymbolIcon Grid.Column="0" Symbol="Warning24" Style="{StaticResource CardIcon}"/>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsNotifyCriticalOnlyDesc]}">
-                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsNotifyCriticalOnly]}"/>
-                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsNotifyCriticalOnlyDesc]}"/>
-                </StackPanel>
-                <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center"
-                                 IsChecked="{Binding NotifyCriticalOnly}" IsEnabled="{Binding NotifyOnFound}"
-                                 AutomationProperties.Name="{Binding Loc[SettingsNotifyCriticalOnly]}"/>
-            </Grid>
-        </Border>
+                <Border Style="{StaticResource CardSeparator}"/>
 
-        <!-- The banner's own "never again" mirrored here so it can be turned back on. -->
-        <Border Style="{StaticResource Card}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <ui:SymbolIcon Grid.Column="0" Symbol="Broom24" Style="{StaticResource CardIcon}"/>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsCleanupHintTooltip]}">
-                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsCleanupHint]}"/>
-                </StackPanel>
-                <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding CleanupHintEnabled}"
-                                 AutomationProperties.Name="{Binding Loc[SettingsCleanupHint]}"/>
-            </Grid>
+                <Grid Margin="34,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Warning24" Style="{StaticResource CardIcon}"/>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsNotifyCriticalOnlyDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsNotifyCriticalOnly]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[SettingsNotifyCriticalOnlyDesc]}"/>
+                    </WrapPanel>
+                    <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center"
+                                     IsChecked="{Binding NotifyCriticalOnly}" IsEnabled="{Binding NotifyOnFound}"
+                                     AutomationProperties.Name="{Binding Loc[SettingsNotifyCriticalOnly]}"/>
+                </Grid>
+
+                <Border Style="{StaticResource CardSeparator}"/>
+
+                <!-- The banner's own "never again" mirrored here so it can be turned back on. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="Broom24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsCleanupHintTooltip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsCleanupHint]}"/>
+                    </StackPanel>
+                    <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding CleanupHintEnabled}"
+                                     AutomationProperties.Name="{Binding Loc[SettingsCleanupHint]}"/>
+                </Grid>
+            </StackPanel>
         </Border>
     </StackPanel>
 </UserControl>

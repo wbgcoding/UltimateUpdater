@@ -441,9 +441,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Aucun point de restauration de cette application pour l'instant</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Rechercher une fois à chaque démarrage de l'application.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Cocher automatiquement les mises à jour de sécurité.</value>
   </data>
@@ -516,14 +513,8 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>aucune menace trouvée</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Afficher une notification dans la zone de notification lorsque des mises à jour sont trouvées.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Notifier uniquement pour les mises à jour de sécurité.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Suivre Windows, ou forcer le mode clair ou sombre.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Utiliser la couleur d'accentuation de Windows</value>
@@ -533,9 +524,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Démarrer avec Windows, réduite dans la zone de notification.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>La fermeture de la fenêtre laisse l'application active dans la zone de notification.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Mises à jour de l'application</value>
@@ -557,9 +545,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Sources</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>La recherche ignore les sources désactivées.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Toutes les sources</value>
@@ -1393,17 +1378,11 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Conserver les journaux pendant</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Les fichiers plus anciens sont supprimés au prochain démarrage de l'application.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} jours</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Conserver l'historique</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Les entrées plus anciennes sont supprimées au prochain démarrage de l'application.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Conserver les journaux et l'historique pendant</value>
@@ -2192,9 +2171,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Lecteur {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Recherches automatiques</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Rétabli</value>
   </data>
@@ -2383,30 +2359,6 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>Ouvrir le dossier des journaux</value>
-  </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>Sauvegarde avant chaque nettoyage du registre</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>Le nettoyage affiche tout de suite les résultats</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>Plus en parallèle, c'est plus rapide</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>Un par jour au maximum</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>La plus ancienne sauvegarde part en premier</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>L'antivirus vérifie les fichiers téléchargés</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>Désactivé : bleu de l'app. Activé : accent Windows</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>Exclus par clic droit dans Nettoyage</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>Portable : données à côté de l'application</value>
@@ -3532,9 +3484,6 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>Retenir les nouvelles versions</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>Présélectionner les nouvelles versions après ce délai.</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Les versions plus récentes que cette durée sont affichées, mais ni présélectionnées ni signalées. Ne fonctionne que là où la source connaît la date de publication.</value>
@@ -4667,9 +4616,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>Travailler en arrière-plan</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>Les exécutions planifiées marchent app fermée.</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>Les exécutions planifiées ont lieu même quand l'application est fermée. Un petit service Windows ou le Planificateur de tâches Windows les lance.</value>
   </data>
@@ -4694,26 +4640,17 @@ Continuer avec les droits administrateur ?</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>Uniquement sur secteur</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>Sur batterie, les exécutions attendent le chargeur.</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>Sur batterie, les recherches, mises à jour et nettoyages planifiés attendent que le chargeur soit branché.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Attendre pendant les jeux et présentations</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>Les exécutions attendent pendant que vous êtes occupé.</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>Tant qu'une application en plein écran, une présentation ou Ne pas déranger est actif, les exécutions planifiées et les messages attendent la fin.</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>Attendre après la connexion</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>Laisse d'abord Windows se stabiliser.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>Les recherches et exécutions à la connexion démarrent avec ce retard, pour que Windows se stabilise d'abord.</value>
@@ -4745,9 +4682,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>Installer les mises à jour automatiquement</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>Installe les mises à jour qui correspondent aux filtres.</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>Recherche selon ce planning et installe les mises à jour qui correspondent aux filtres ci-dessous. Les mises à jour ignorées et reportées sont exclues.</value>
   </data>
@@ -4765,9 +4699,6 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>Ignorer les programmes en cours d'exécution</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>Un programme en cours n'est jamais fermé.</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>En mode entièrement automatique, un programme en cours est toujours ignoré, jamais fermé.</value>
@@ -4790,17 +4721,14 @@ Continuer avec les droits administrateur ?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Les mises à jour qui demandent les droits admin s'installent via le service en arrière-plan. Sans lui, elles sont ignorées, et un message vous permet d'accorder les droits en un clic.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Mises à jour admin : ignorées sans le service en arrière-plan.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Nettoyer automatiquement</value>
   </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>Chaque plan exécute un profil selon son planning.</value>
-  </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Chaque plan exécute l'un de vos profils de nettoyage selon son propre planning.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Les plans automatiques ne touchent jamais les lignes rouges ni celles où vous choisissez des entrées une par une. La fenêtre de nettoyage marque ces lignes.</value>
+    <value>Chaque plan exécute l'un de vos profils de nettoyage selon son propre planning. Les plans automatiques ne touchent jamais les lignes rouges ni celles où vous choisissez des entrées une par une. La fenêtre de nettoyage marque ces lignes.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Ajouter un plan</value>
@@ -4823,9 +4751,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>Tâches de nettoyage personnelles</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>Donne à une tâche son propre planning.</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>Donnez à une tâche son propre planning, par exemple pour archiver un dossier chaque semaine.</value>
   </data>
@@ -4837,9 +4762,6 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>Toujours désactivés au démarrage</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Le démarrage reste désactivé, même après une mise à jour.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>Ces programmes gardent leur entrée de démarrage désactivée, même si une mise à jour la réactive.</value>

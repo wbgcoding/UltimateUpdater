@@ -23,10 +23,8 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="Color24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[ThemeDesc]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[ThemeLabel]}"/>
-                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[ThemeDesc]}"/>
-                    </StackPanel>
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                               Text="{Binding Loc[ThemeLabel]}"/>
                     <!-- MinWidth and alignment set HERE, not only in the style; a MinWidth rather than
                          a fixed Width so a long localized option is never clipped. -->
                     <ComboBox x:Name="AppearanceThemeCombo" AutomationProperties.Name="{Binding Loc[ThemeLabel]}" Grid.Column="2" Style="{StaticResource CardCombo}"
@@ -47,14 +45,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="PaintBrush24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[ThemeSystemAccentDesc]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[ThemeSystemAccent]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[ThemeSystemAccentDescShort]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[ThemeSystemAccentDesc]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[ThemeSystemAccentDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[ThemeSystemAccent]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[ThemeSystemAccentDesc]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="SystemAccentToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding UseSystemAccent}"
                                      AutomationProperties.Name="{Binding Loc[ThemeSystemAccent]}"/>

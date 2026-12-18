@@ -441,9 +441,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Bu uygulama henüz geri yükleme noktası oluşturmadı</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Uygulama her başladığında bir kez denetle.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Güvenlikle ilgili güncellemeleri otomatik olarak işaretle.</value>
   </data>
@@ -516,14 +513,8 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>tehdit bulunamadı</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Güncelleme bulunduğunda bildirim alanında bir bildirim göster.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Yalnızca güvenlikle ilgili güncellemeler için bildir.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Windows ile eşleş veya açık ya da koyuyu zorla.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Windows vurgu rengini kullan</value>
@@ -533,9 +524,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Windows ile başlat, bildirim alanına küçültülmüş olarak.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Pencereyi kapatmak, uygulamayı bildirim alanında çalışır durumda tutar.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Uygulama güncellemeleri</value>
@@ -557,9 +545,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Kaynaklar</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Kapatılan kaynaklar denetlenmez.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Tüm kaynaklar</value>
@@ -1393,17 +1378,11 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Günlükleri sakla</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Eski dosyalar uygulamanın bir sonraki başlatılmasında kaldırılır.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} gün</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Geçmişi sakla</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Eski kayıtlar uygulamanın bir sonraki başlatılmasında kaldırılır.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Günlükleri ve geçmişi sakla</value>
@@ -2192,9 +2171,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Sürücü {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Otomatik denetimler</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Geri alındı</value>
   </data>
@@ -2383,30 +2359,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>Günlük klasörünü aç</value>
-  </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>Her kayıt defteri temizliğinden önce yedek</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>Temizlik sonuçları hemen gösterir</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>Aynı anda daha fazlası daha hızlıdır</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>Günde en fazla bir</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>En eski yedek ilk silinir</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>Antivirüs indirilen dosyaları denetler</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>Kapalı: uygulama mavisi. Açık: Windows vurgusu</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>Temizlik'te sağ tıklayarak hariç tutuldu</value>
   </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>Taşınabilir: veriler uygulamanın yanında</value>
@@ -3532,9 +3484,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>Yeni sürümleri beklet</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>Yeni sürümleri yalnızca bu bekleme süresinden sonra önceden seç.</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Bu süreden yeni sürümler gösterilir, ancak önceden seçilmez ve bildirilmez. Yalnızca kaynağın yayın tarihini bildiği yerlerde çalışır.</value>
@@ -4667,9 +4616,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>Arka planda çalış</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>Zamanlanmış çalışmalar uygulama kapalıyken de işler.</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>Zamanlanmış çalışmalar uygulama kapalıyken de yapılır. Bunları küçük bir Windows hizmeti veya Windows Görev Zamanlayıcı başlatır.</value>
   </data>
@@ -4694,26 +4640,17 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>Yalnızca prize takılıyken</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>Pildeyken çalışmalar şarj cihazını bekler.</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>Pildeyken zamanlanmış denetimler, güncellemeler ve temizlikler şarj cihazı takılana kadar bekler.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Oyunlar ve sunumlar sırasında bekle</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>Sen meşgulken çalışmalar bekler.</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>Tam ekran bir uygulama, bir sunum veya Rahatsız etme etkinken zamanlanmış çalışmalar ve iletiler bitene kadar bekler.</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>Oturum açtıktan sonra bekle</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>Windows'a önce yerleşme süresi verir.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>Oturum açılışındaki denetimler ve çalışmalar bu kadar geç başlar, böylece Windows önce yerleşir.</value>
@@ -4745,9 +4682,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>Güncellemeleri otomatik yükle</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>Filtrelere uyan güncellemeleri yükler.</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>Bu zamanlamaya göre denetler ve aşağıdaki filtrelere uyan güncellemeleri yükler. Yok sayılan ve ertelenen güncellemeler dışarıda bırakılır.</value>
   </data>
@@ -4765,9 +4699,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>Çalışan programları atla</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>Çalışan bir program asla kapatılmaz.</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>Tam otomatik modda çalışan bir program her zaman atlanır, asla kapatılmaz.</value>
@@ -4790,17 +4721,14 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Yönetici hakları gerektiren güncellemeler arka plan hizmeti üzerinden yüklenir. Hizmet yoksa atlanır ve bir ileti yönetici haklarını tek tıkla vermeni sağlar.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Yönetici güncellemeleri: arka plan hizmeti olmadan atlanır.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Otomatik temizle</value>
   </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>Her plan bir profili kendi zamanlamasına göre çalıştırır.</value>
-  </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Her plan temizleme profillerinden birini kendi zamanlamasına göre çalıştırır.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Otomatik planlar kırmızı satırlara ve tek tek girdi seçtiğin satırlara asla dokunmaz. Temizleme penceresi bu satırları işaretler.</value>
+    <value>Her plan temizleme profillerinden birini kendi zamanlamasına göre çalıştırır. Otomatik planlar kırmızı satırlara ve tek tek girdi seçtiğin satırlara asla dokunmaz. Temizleme penceresi bu satırları işaretler.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Plan ekle</value>
@@ -4823,9 +4751,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>Kendi temizleme görevlerin</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>Bir göreve kendi zamanlamasını verir.</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>Bir göreve kendi zamanlamasını ver, örneğin bir klasörü her hafta arşivlemek için.</value>
   </data>
@@ -4837,9 +4762,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>Başlangıçta hep kapalı</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Başlangıç girdisi güncellemelerden sonra da kapalı kalır.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>Bu programların başlangıç girdisi, bir güncelleme onu yeniden açsa bile kapalı kalır.</value>
