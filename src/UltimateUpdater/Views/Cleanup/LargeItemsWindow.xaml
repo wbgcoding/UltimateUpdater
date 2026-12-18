@@ -6,7 +6,7 @@
         xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls"
         xmlns:converters="clr-namespace:UltimateUpdater.Views.Converters"
         Title="{Binding Loc[LargeItemsTitle]}"
-        Width="900" Height="640" MinWidth="700" MinHeight="520"
+        Width="900" Height="700" MinWidth="700" MinHeight="620"
         WindowStartupLocation="CenterOwner"
         ExtendsContentIntoTitleBar="True"
         Background="{DynamicResource ApplicationBackgroundBrush}">
@@ -194,9 +194,14 @@
                         <WrapPanel/>
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Root}"/>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Width="316" Margin="0,0,8,8" Padding="14,10,14,10" CornerRadius="8" BorderThickness="1"
+                        <Border Width="316" Margin="0,0,8,8" Padding="14,8,14,8" CornerRadius="8" BorderThickness="1"
                                 Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
                                 BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
                             <Grid>
@@ -217,7 +222,7 @@
                                            VerticalAlignment="Center" Margin="8,0,0,0"
                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
-                                <Grid Grid.Row="1" Grid.ColumnSpan="2" Height="48" Margin="0,6,0,0">
+                                <Grid Grid.Row="1" Grid.ColumnSpan="2" Height="46" Margin="0,4,0,0">
                                     <!-- Running or run: bar, "120 GB of 400 GB", the folder in progress. -->
                                     <StackPanel Visibility="{Binding ShowsProgress, Converter={StaticResource BoolToVisibility}}">
                                         <Grid Height="6" Margin="0,6,0,0">

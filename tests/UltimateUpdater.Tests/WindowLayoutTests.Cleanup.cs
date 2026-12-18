@@ -2131,7 +2131,7 @@ public partial class WindowLayoutTests
             }
 
             var list = FindByName<ListBox>(content, "LargeItemsFilesList")!;
-            Assert.True(list.ActualHeight > 60, "The list has no room.");
+            Assert.True(list.ActualHeight > 60, $"The list has no room ({list.ActualHeight:0}px of {content.ActualHeight:0}; drives {FindByName<FrameworkElement>(content, "LargeItemsDrivesScroll")!.ActualHeight:0}x{FindByName<FrameworkElement>(content, "LargeItemsDriveList")!.ActualWidth:0}, list {FindByName<FrameworkElement>(content, "LargeItemsDriveList")!.ActualHeight:0}).");
             var rows = list.Items.Count;
             Assert.Equal(3, rows);
 
