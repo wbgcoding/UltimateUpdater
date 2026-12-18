@@ -15,6 +15,8 @@ internal static class ReviewCapture
 {
     public static void Save(FrameworkElement element, string path, Brush fallbackBackground)
     {
+        // A change made a moment ago may not have been laid out yet (the dispatcher runs layout after the caller); a frame shows what a user would see.
+        element.UpdateLayout();
         var dpi = VisualTreeHelper.GetDpi(element);
         var width = Math.Max(1, (int)Math.Ceiling(element.ActualWidth * dpi.DpiScaleX));
         var height = Math.Max(1, (int)Math.Ceiling(element.ActualHeight * dpi.DpiScaleY));
@@ -37,6 +39,7 @@ internal static class ReviewCapture
     public static void SavePart(FrameworkElement element, string path, Brush fallbackBackground)
     {
         var window = Window.GetWindow(element) ?? throw new InvalidOperationException("The element is not in a window.");
+        window.UpdateLayout();
         var dpi = VisualTreeHelper.GetDpi(window);
         var width = Math.Max(1, (int)Math.Ceiling(window.ActualWidth * dpi.DpiScaleX));
         var height = Math.Max(1, (int)Math.Ceiling(window.ActualHeight * dpi.DpiScaleY));
