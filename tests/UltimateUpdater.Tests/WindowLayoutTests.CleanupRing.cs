@@ -120,18 +120,14 @@ public partial class WindowLayoutTests
             result = WpfHarness.RenderWindow(window, $"cleanup-ring-{face}-{(minimumSize ? "min" : "default")}", width, height);
 
             var box = FindByName<FrameworkElement>(content, "CleanupRingBox")!;
-            var track = FindByName<System.Windows.Shapes.Ellipse>(content, "RingTrack")!;
-            var fill = FindByName<System.Windows.Shapes.Path>(content, "RingFill")!;
+            var track = FindByName<CleanupRing>(content, "Ring")!;
 
             if (box.ActualWidth != 240 || box.ActualHeight != 240)
                 failures.Add($"ring box is {box.ActualWidth}x{box.ActualHeight}, expected 240x240");
-            if (Math.Abs(track.ActualWidth - 226) > 0.1 || Math.Abs(fill.ActualWidth - 226) > 0.1 || track.StrokeThickness != 16 || fill.StrokeThickness != 16)
-                failures.Add($"track {track.ActualWidth}/{track.StrokeThickness}, fill {fill.ActualWidth}/{fill.StrokeThickness}, expected 226/16");
+            if (Math.Abs(track.ActualWidth - 226) > 0.1 || Math.Abs(track.ActualHeight - 226) > 0.1)
+                failures.Add($"ring {track.ActualWidth}x{track.ActualHeight}, expected 226x226");
 
             var trackRect = track.TransformToAncestor(content).TransformBounds(new Rect(0, 0, track.ActualWidth, track.ActualHeight));
-            var fillRect = fill.TransformToAncestor(content).TransformBounds(new Rect(0, 0, fill.ActualWidth, fill.ActualHeight));
-            if (Math.Abs(trackRect.Left - fillRect.Left) > 0.5 || Math.Abs(trackRect.Top - fillRect.Top) > 0.5)
-                failures.Add($"fill {fillRect} is off the track {trackRect}");
 
             var contentRect = new Rect(0, 0, content.ActualWidth, content.ActualHeight);
             if (trackRect.Left < RingMinClearance || contentRect.Right - trackRect.Right < RingMinClearance || trackRect.Top < RingMinClearance)
@@ -143,7 +139,7 @@ public partial class WindowLayoutTests
 
             foreach (var element in RingDescendants(content))
             {
-                if (ReferenceEquals(element, box) || ReferenceEquals(element, track) || ReferenceEquals(element, fill))
+                if (ReferenceEquals(element, box) || ReferenceEquals(element, track))
                     continue;
 
                 var isText = element is TextBlock { Text.Length: > 0 };

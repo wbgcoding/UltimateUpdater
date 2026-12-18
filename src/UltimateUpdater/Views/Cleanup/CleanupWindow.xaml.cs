@@ -7,7 +7,7 @@ public partial class CleanupWindow
 {
     private readonly CleanupViewModel _viewModel;
 
-    /// <summary>The closing count-up of the freed figure. A one-shot that begins where the run ends. Held and let go with the run, and taken off when the dialog closes.</summary>
+    /// <summary>The closing sequence (count-up, ring to success, check mark): one storyboard on <see cref="FinishProgress"/>, begun once the ring has reached its end. Held and let go with the run, and taken off when the dialog closes or a run starts.</summary>
     private Storyboard? _finish;
 
     /// <summary>Whether the run was going the last time the phase changed, so the end of one can be told from any other phase change.</summary>
@@ -16,33 +16,77 @@ public partial class CleanupWindow
     /// <summary>Set the moment this window closes; checked after the one <c>await</c> in the <c>Loaded</c> handler, so a window closed while its catalogue loaded never starts (or re-triggers elevation for) a scan nobody can see, nor races a fresh window opened onto the same, reused view model.</summary>
     private bool _closed;
 
-    /// <summary>What the ring draws. The view model's figure jumps on every tick or finished target, so this follows it on a short animation.</summary>
-    public static readonly DependencyProperty DisplayPercentProperty = DependencyProperty.Register(
-        nameof(DisplayPercent), typeof(double), typeof(CleanupWindow),
-        new PropertyMetadata(0d, OnDisplayPercentChanged));
-
-    /// <summary>The ring's radius, shared by the track and the Path's box.</summary>
-    private const double RingRadius = 105;
-
-    private static void OnDisplayPercentChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
-    {
-        if (sender is not CleanupWindow window || e.NewValue is not double percent)
-            return;
-
-        window.DrawRing(percent);
-    }
-
-    /// <summary>The arc the ring draws. Also called for the starting value, or the ring would show a bare track until the first change.</summary>
-    private void DrawRing(double percent)
-    {
-        if (RingFill is { } ring)
-            ring.Data = PercentToArcConverter.Arc(percent, RingRadius);
-    }
-
+    /// <summary>The ring's arc in percent, as drawn. Setting it puts the ring on that value at once (a window opened onto a run under way, a render test); the run itself moves the ring through its target (see <see cref="SyncRing"/>).</summary>
     public double DisplayPercent
     {
-        get => (double)GetValue(DisplayPercentProperty);
-        set => SetValue(DisplayPercentProperty, value);
+        get => Ring.Value;
+        set => Ring.Snap(value);
+    }
+
+    /// <summary>How far the closing sequence has come, 0-1: the one value the finish storyboard animates. The count-up of the figure, the ring turning green and the check mark drawing all derive from it, so they cannot drift apart. 1 is the settled finished picture, which is also what a window opened onto a finished run shows.</summary>
+    public static readonly DependencyProperty FinishProgressProperty = DependencyProperty.Register(
+        nameof(FinishProgress), typeof(double), typeof(CleanupWindow),
+        new PropertyMetadata(0d, OnFinishProgressChanged));
+
+    public double FinishProgress
+    {
+        get => (double)GetValue(FinishProgressProperty);
+        set => SetValue(FinishProgressProperty, value);
+    }
+
+    private static void OnFinishProgressChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (sender is CleanupWindow window && e.NewValue is double progress)
+            window.ApplyFinishProgress(progress);
+    }
+
+    /// <summary>The widest the freed figure may be: a chord of the ring's inside near its middle, with air to the track.</summary>
+    private const double FigureMaxWidth = 150;
+
+    private const double FigureMaxFont = 36;
+
+    /// <summary>The text the figure's font size was fitted for, so the fit runs once per result and not once per frame.</summary>
+    private string _fittedFor = string.Empty;
+
+    /// <summary>The phase the ring was last told about, so a change of meaning is told apart from a change of value whichever notification arrives first.</summary>
+    private CleanupPhase _ringPhase;
+
+    /// <summary>The run has ended but the ring is still on its way to its end: the closing sequence starts when it gets there.</summary>
+    private bool _finishPending;
+
+    private void ApplyFinishProgress(double progress)
+    {
+        progress = Math.Clamp(progress, 0, 1);
+        var neutral = _viewModel.FinishedFigureIsNeutral;
+        var showsCheck = !neutral && !_viewModel.WasStopped;
+
+        // Staged inside one clock: the figure counts up first, the ring turns to success while it does, the check draws last.
+        static double Stage(double p, double from, double to) => Math.Clamp((p - from) / (to - from), 0, 1);
+        static double EaseOut(double t) => 1 - Math.Pow(1 - t, 3);
+        static double Smooth(double t) => t * t * (3 - 2 * t);
+
+        FitFigure();
+        FinishedStack.Opacity = Stage(progress, 0, 0.15);
+        ShowFreed((long)Math.Round(_viewModel.FreedBytes * EaseOut(Stage(progress, 0, 0.55))));
+        Ring.Completion = neutral ? 0 : Smooth(Stage(progress, 0.1, 0.55));
+        FinishedCheck.Progress = showsCheck ? EaseOut(Stage(progress, 0.5, 0.95)) : 0;
+    }
+
+    /// <summary>Sizes the figure so the longest result it can show ("+1023.9 MB" included) stays inside the ring, in the same tabular face it is drawn in.</summary>
+    private void FitFigure()
+    {
+        var text = CleanupViewModel.FormatFreed(_viewModel.FreedBytes);
+        if (text == _fittedFor)
+            return;
+
+        _fittedFor = text;
+        var shown = FreedNumber.Text;
+        FreedNumber.FontSize = FigureMaxFont;
+        FreedNumber.Text = text;
+        FreedNumber.Measure(new System.Windows.Size(double.PositiveInfinity, double.PositiveInfinity));
+        var width = FreedNumber.DesiredSize.Width;
+        FreedNumber.FontSize = width <= FigureMaxWidth ? FigureMaxFont : Math.Max(20, FigureMaxFont * FigureMaxWidth / width);
+        FreedNumber.Text = shown;
     }
 
     /// <summary>The freed figure the finished ring shows, in bytes. Its own property so the count-up has something animatable to run on.</summary>
@@ -90,12 +134,23 @@ public partial class CleanupWindow
             if (WindowState != WindowState.Minimized)
                 _lastShownState = WindowState;
         };
-        Closing += (_, _) => SavePlacement();
+        Closing += (_, _) =>
+        {
+            SavePlacement();
+            StopMotion();
+        };
 
-        DrawRing(DisplayPercent);
+        _ringPhase = viewModel.Phase;
+        Ring.Snap(viewModel.RingPercent);
+        Ring.IsHeld = viewModel.IsPaused;
+        Ring.Arrived += OnRingArrived;
 
         // The result figure is written, not bound, so it needs its starting value here: a window opened onto a finished run shows what it ended on. After that the run's notifications keep it in step and the closing count-up takes over.
         ShowFreed(viewModel.FreedBytes);
+
+        // A window opened onto a finished run shows its settled picture, not the start of the closing sequence.
+        FinishProgress = viewModel.IsFinished ? 1 : 0;
+        ApplyFinishProgress(FinishProgress);
 
         // The window shows at once (IsCatalogLoading gates the detail list's loading state in XAML); the scan waits until the catalogue exists.
         Loaded += async (_, _) =>
@@ -138,7 +193,7 @@ public partial class CleanupWindow
         {
             _closed = true;
             CleaningBroom.Halt();
-            StopFinish();
+            StopMotion();
             viewModel.WindowClosed();
         };
 
@@ -177,8 +232,9 @@ public partial class CleanupWindow
         if (_closed)
             return;
 
-        // The ring starts where the work already is: DisplayPercent begins at 0 and only glides on a change, so a window opened onto a run in progress would show a bare track.
-        DisplayPercent = _viewModel.RingPercent;
+        // The ring starts where the work already is: it begins empty and only follows a change, so a window opened onto a run in progress would show a bare track.
+        _ringPhase = _viewModel.Phase;
+        Ring.Snap(_viewModel.RingPercent);
         _wasCleaning = _viewModel.IsCleaning;
 
         // The scan starts once the catalogue is ready, so figures fill in while the user reads, but not when the window was re-opened onto work already going: re-measuring would fight the deletion for the same files.
@@ -229,6 +285,9 @@ public partial class CleanupWindow
     /// <summary>The count-up is ambient motion nobody sees while the dialog is minimised or hidden. Pausing never fights the run's own pause, and restoring never resumes a run the user paused (see the IsPaused branch of <see cref="OnViewModelPropertyChanged"/>).</summary>
     private void ApplyFinishVisibility(bool visible)
     {
+        // Nobody sees the sweep of a minimised window: the ring stands on its target and takes no clock.
+        Ring.IsSuspended = !visible;
+
         if (visible)
         {
             if (!_pausedForVisibility)
@@ -256,6 +315,8 @@ public partial class CleanupWindow
         // A held run holds its animation too: a count-up that keeps going while nothing is deleted says the opposite of the dialog. The broom holds itself through its IsHeld binding.
         if (e.PropertyName == nameof(CleanupViewModel.IsPaused))
         {
+            Ring.IsHeld = _viewModel.IsPaused;
+
             if (_viewModel.IsPaused)
             {
                 _finish?.Pause(this);
@@ -269,14 +330,23 @@ public partial class CleanupWindow
             return;
         }
 
-        // The run's own end, which is not the dialog closing: the broom settles through its IsAnimating binding, and the freed figure counts up to its result.
+        // The ring follows whichever of Phase and RingPercent is announced first; SyncRing tells a change of value from a change of meaning.
+        if (e.PropertyName is nameof(CleanupViewModel.Phase) or nameof(CleanupViewModel.RingPercent) or "")
+            SyncRing();
+
+        // The run's own end, which is not the dialog closing: the broom settles through its IsAnimating binding, and once the ring has reached its end the freed figure counts up to its result.
         if (e.PropertyName == nameof(CleanupViewModel.Phase))
         {
             var ended = _wasCleaning && !_viewModel.IsCleaning;
             _wasCleaning = _viewModel.IsCleaning;
 
-            if (ended && _viewModel.IsFinished && MotionPreference.AnimationsEnabled)
-                PlayFinish();
+            if (_viewModel.IsFinished)
+            {
+                if (ended && MotionPreference.AnimationsEnabled)
+                    PlayFinish();
+                else
+                    SettleFinish();
+            }
 
             // Out of sight: the taskbar button flashes until the window is back in front, and a minimised window gets the notice too.
             if (ended && _viewModel.IsFinished && !IsActive)
@@ -294,22 +364,58 @@ public partial class CleanupWindow
             if (_finish is null)
                 ShowFreed(_viewModel.FreedBytes);
         }
+    }
 
-        if (e.PropertyName is not (nameof(CleanupViewModel.RingPercent) or ""))
-            return;
-
+    /// <summary>
+    /// Hands the ring what the view model shows. A change of value is followed smoothly; a change of meaning
+    /// (a run starting, the finished picture making way for the choice) restarts the ring from empty instead of
+    /// letting the arc glide backwards. A run ending on its own end stays one continuous sweep.
+    /// </summary>
+    private void SyncRing()
+    {
+        var phase = _viewModel.Phase;
         var target = _viewModel.RingPercent;
 
-        if (Math.Abs(target - DisplayPercent) < 0.01)
+        // No percentage yet: the ring shimmers so a long first step does not look stuck.
+        Ring.IsIndeterminate = phase == CleanupPhase.Cleaning && target < 0.8;
+        Ring.IsHeld = _viewModel.IsPaused;
+
+        if (phase != _ringPhase)
+        {
+            var finishing = _ringPhase == CleanupPhase.Cleaning && phase == CleanupPhase.Finished;
+            _ringPhase = phase;
+
+            // A new run, or back to choosing: the finished picture goes, at once and unfinished.
+            if (phase != CleanupPhase.Finished)
+            {
+                StopFinish();
+                FinishProgress = 0;
+            }
+
+            if (!finishing)
+            {
+                Ring.Restart(target);
+                return;
+            }
+        }
+
+        Ring.Target = target;
+    }
+
+    private void OnRingArrived(object? sender, EventArgs e)
+    {
+        if (!_finishPending)
             return;
 
-        // Short and eased: long enough to read as motion, short enough that a fast run does not lag behind the numbers. Capped at 60 fps like every other animation here.
-        var glide = new DoubleAnimation(target, TimeSpan.FromMilliseconds(260))
-        {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-        };
-        Timeline.SetDesiredFrameRate(glide, 60);
-        BeginAnimation(DisplayPercentProperty, glide);
+        _finishPending = false;
+        BeginFinish();
+    }
+
+    /// <summary>Everything that moves for this window stops: the closing sequence and the ring's clock. Safe to call twice, and on a window that closes in the middle of either.</summary>
+    private void StopMotion()
+    {
+        StopFinish();
+        Ring.Stop();
     }
 
     /// <summary>The dialog moves by dragging its header, not just the title bar. Guarded: DragMove throws if the button is already up.</summary>
@@ -367,36 +473,64 @@ public partial class CleanupWindow
         }
     }
 
+    /// <summary>Takes the closing sequence off, leaving the picture it was heading for: a finished run settles on its end state, anything else stays as it is.</summary>
     private void StopFinish()
     {
+        _finishPending = false;
         _finish?.Stop(this);
         _finish?.Remove(this);
         _finish = null;
+
+        if (_viewModel.IsFinished)
+            SettleFinish();
     }
 
-    /// <summary>The closing flourish: the freed figure counting up to its result. One shot, taken off the moment it is over so nothing keeps an animated value.</summary>
+    /// <summary>The finished picture without the motion: the figure at its result, the ring green, the check drawn.</summary>
+    private void SettleFinish()
+    {
+        if (FinishProgress >= 1)
+            ApplyFinishProgress(1);
+        else
+            FinishProgress = 1;
+    }
+
+    /// <summary>The closing sequence: one storyboard, one value. It waits for the ring to reach its end, then the figure counts up, the ring turns to success and the check mark draws, in that order. Never two at once, and a run that starts or a window that closes takes it off.</summary>
     private void PlayFinish()
     {
-        const int FinishMs = 600;
-
-        // Never two at once: a second run finishing mid-flourish would leave the first clock on the count.
         StopFinish();
+        FinishProgress = 0;
 
-        // Where the count-up ends, and the value left once the animation is removed.
-        ShowFreed(_viewModel.FreedBytes);
+        // The ring is still sweeping to its end: the figure appears only once it is there.
+        if (!Ring.HasArrived)
+        {
+            _finishPending = true;
+            return;
+        }
+
+        BeginFinish();
+    }
+
+    private void BeginFinish()
+    {
+        const int FinishMs = 1300;
 
         var finish = new Storyboard();
         Timeline.SetDesiredFrameRate(finish, 60);
 
-        var count = new DoubleAnimation(0, _viewModel.FreedBytes, TimeSpan.FromMilliseconds(FinishMs))
-        {
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
-        };
-        Storyboard.SetTarget(count, this);
-        Storyboard.SetTargetProperty(count, new PropertyPath(DisplayFreedProperty));
-        finish.Children.Add(count);
+        var run = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(FinishMs));
+        Storyboard.SetTarget(run, this);
+        Storyboard.SetTargetProperty(run, new PropertyPath(FinishProgressProperty));
+        finish.Children.Add(run);
 
-        finish.Completed += (_, _) => StopFinish();
+        finish.Completed += (_, _) =>
+        {
+            // The animation holds its end value; the local value takes over once it is removed.
+            if (ReferenceEquals(_finish, finish))
+            {
+                FinishProgress = 1;
+                StopFinish();
+            }
+        };
 
         _finish = finish;
         _finish.Begin(this, isControllable: true);

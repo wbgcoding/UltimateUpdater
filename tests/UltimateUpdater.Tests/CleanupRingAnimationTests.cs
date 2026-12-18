@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using UltimateUpdater.Services.Cleanup;
+using UltimateUpdater.Views.Controls;
 
 namespace UltimateUpdater.Tests;
 
@@ -22,10 +23,10 @@ public class CleanupRingAnimationTests : IDisposable
 
     public void Dispose() => MotionPreference.AnimationsEnabledForTest = null;
 
-    /// <summary>What the closing flourish animates: only the freed figure counts up.</summary>
+    /// <summary>What the closing sequence animates: its one progress value, from which the count-up, the ring colour and the check mark derive.</summary>
     private static (DependencyObject Target, DependencyProperty Property, string Name)[] FinishProperties(CleanupWindow window) =>
     [
-        (window, CleanupWindow.DisplayFreedProperty, "DisplayFreed"),
+        (window, CleanupWindow.FinishProgressProperty, "FinishProgress"),
     ];
 
     /// <summary>
@@ -33,31 +34,42 @@ public class CleanupRingAnimationTests : IDisposable
     /// window re-opened onto a running cleanup would never see.
     /// </summary>
     [Fact]
-    public void The_end_of_the_run_plays_the_closing_flourish()
+    public void The_end_of_the_run_plays_the_closing_flourish_once_the_ring_has_reached_its_end()
     {
         WpfHarness.OnUiThread(() =>
         {
             var (window, viewModel) = CreateCleaningWindow();
+            window.Ring.DrivenByRendering = false;
 
             viewModel.FreedBytes = 1_234_567;
+            viewModel.CleanPercent = 100;
             viewModel.Phase = CleanupPhase.Finished;
 
+            // The ring is still on its way: nothing counts up yet, the sequence waits.
+            Assert.Null(Field<Storyboard>(window, "_finish"));
+            Assert.True(Field<bool>(window, "_finishPending"));
+            Assert.Equal(0, window.FinishProgress);
+
+            Arrive(window);
             var finish = Field<Storyboard>(window, "_finish");
             Assert.NotNull(finish);
+            Assert.False(Field<bool>(window, "_finishPending"));
 
             // Part way through: the figure is on its way up rather than already at the result.
-            finish.SeekAlignedToLastTick(window, TimeSpan.FromMilliseconds(200), TimeSeekOrigin.BeginTime);
+            finish.SeekAlignedToLastTick(window, TimeSpan.FromMilliseconds(300), TimeSeekOrigin.BeginTime);
             Assert.InRange(window.DisplayFreed, 1, 1_234_566);
 
-            // Closing the dialog takes it off, and everything it touched is back on its own value, the
-            // freed figure ending on the run's result.
+            // Taking it off leaves the finished picture: figure at the result, ring green, check drawn.
             Call(window, "StopFinish");
             WpfClock.Tick();
 
             Assert.Null(Field<Storyboard>(window, "_finish"));
             WpfClock.AssertNothingAnimated(FinishProperties(window));
+            Assert.Equal(1d, window.FinishProgress);
             Assert.Equal(1_234_567d, window.DisplayFreed);
             Assert.Equal(CleanupViewModel.FormatFreed(1_234_567), window.FreedNumber.Text);
+            Assert.Equal(1d, window.Ring.Completion);
+            Assert.Equal(1d, window.FinishedCheck.Progress);
 
             window.CleaningBroom.Halt();
         });
@@ -134,8 +146,11 @@ public class CleanupRingAnimationTests : IDisposable
         {
             var (window, viewModel) = CreateCleaningWindow();
 
+            window.Ring.DrivenByRendering = false;
             viewModel.FreedBytes = 900_000;
+            viewModel.CleanPercent = 100;
             viewModel.Phase = CleanupPhase.Finished;
+            Arrive(window);
             var finish = Field<Storyboard>(window, "_finish")!;
             WpfClock.Tick();
             Thread.Sleep(60);
@@ -159,25 +174,207 @@ public class CleanupRingAnimationTests : IDisposable
         });
     }
 
-    /// <summary>The ring's fill has to track <see cref="CleanupWindow.DisplayPercent"/> exactly.</summary>
+    /// <summary>The ring's value is what <see cref="CleanupWindow.DisplayPercent"/> sets and reads.</summary>
     [Fact]
-    public void The_progress_geometry_still_follows_DisplayPercent()
+    public void DisplayPercent_puts_the_ring_on_that_value_at_once()
     {
         WpfHarness.OnUiThread(() =>
         {
             var (window, _) = CreateCleaningWindow();
 
             window.DisplayPercent = 40;
-            var at40 = window.RingFill.Data!.ToString();
+            Assert.Equal(40, window.Ring.Value);
 
             window.DisplayPercent = 75;
-            var at75 = window.RingFill.Data!.ToString();
-
-            Assert.NotEqual(at40, at75);
-            Assert.Equal(PercentToArcConverter.Arc(75, 105).ToString(), at75);
+            Assert.Equal(75, window.Ring.Value);
+            Assert.Equal(75, window.DisplayPercent);
 
             window.CleaningBroom.Halt();
         });
+    }
+
+    /// <summary>
+    /// A second run while the first one's closing sequence is still under way: the sequence is taken off, the
+    /// finished picture is reset and the ring starts over from empty without its arc ever gliding backwards
+    /// (the old arc fades out first, the value drops only while nothing shows).
+    /// </summary>
+    [Fact]
+    public void A_run_started_mid_finish_takes_the_finish_off_and_restarts_the_ring_without_a_backwards_glide()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (window, viewModel) = CreateCleaningWindow();
+            window.Ring.DrivenByRendering = false;
+
+            viewModel.FreedBytes = 500_000;
+            viewModel.CleanPercent = 100;
+            viewModel.Phase = CleanupPhase.Finished;
+            Arrive(window);
+            Assert.NotNull(Field<Storyboard>(window, "_finish"));
+
+            // Second run starts: the sequence goes, the picture resets.
+            viewModel.CleanPercent = 0;
+            viewModel.Phase = CleanupPhase.Cleaning;
+            Assert.Null(Field<Storyboard>(window, "_finish"));
+            Assert.False(Field<bool>(window, "_finishPending"));
+            Assert.Equal(0d, window.FinishProgress);
+            Assert.Equal(0d, window.Ring.Completion);
+            Assert.Equal(0d, window.FinishedCheck.Progress);
+
+            // The arc fades out where it stands, then empties unseen.
+            Assert.True(window.Ring.Value > 90);
+            var previous = window.Ring.Value;
+            for (var i = 0; i < 60; i++)
+            {
+                window.Ring.Advance(0.016);
+                if (window.Ring.Value < previous)
+                    Assert.Equal(0d, window.Ring.ArcOpacity);
+
+                previous = window.Ring.Value;
+            }
+
+            Assert.Equal(0d, window.Ring.Value);
+            Assert.Equal(1d, window.Ring.ArcOpacity);
+
+            window.CleaningBroom.Halt();
+        });
+    }
+
+    /// <summary>The dialog closing mid-sequence stops everything: no storyboard, no pending start, no clock on the ring, and a finished run settles on its end picture.</summary>
+    [Fact]
+    public void Closing_mid_finish_stops_the_sequence_and_the_ring_clock()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (window, viewModel) = CreateCleaningWindow();
+            window.Ring.DrivenByRendering = false;
+
+            viewModel.FreedBytes = 700_000;
+            viewModel.CleanPercent = 100;
+            viewModel.Phase = CleanupPhase.Finished;
+            Arrive(window);
+            Assert.NotNull(Field<Storyboard>(window, "_finish"));
+
+            Call(window, "StopMotion");
+            WpfClock.Tick();
+
+            Assert.Null(Field<Storyboard>(window, "_finish"));
+            Assert.False(Field<bool>(window, "_finishPending"));
+            Assert.False(window.Ring.IsMoving);
+            WpfClock.AssertNothingAnimated(FinishProperties(window));
+            Assert.Equal(1d, window.FinishProgress);
+
+            // A run that ends after the window closed (the view model outlives it) starts nothing.
+            window.CleaningBroom.Halt();
+        });
+    }
+
+    /// <summary>Windows animations off: the ring stands on its target at once, no shimmer, no storyboard, the finished picture is simply there.</summary>
+    [Fact]
+    public void Reduced_motion_snaps_the_ring_and_skips_the_closing_sequence()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            MotionPreference.AnimationsEnabledForTest = false;
+            var (window, viewModel) = CreateCleaningWindow();
+
+            viewModel.CleanPercent = 60;
+            Assert.Equal(60, window.Ring.Value);
+            Assert.False(window.Ring.IsMoving);
+
+            viewModel.CleanPercent = 0;
+            Assert.True(window.Ring.IsIndeterminate);
+            Assert.Equal(0d, window.Ring.ShimmerLevel);
+            window.Ring.Advance(0.5);
+            Assert.Equal(0d, window.Ring.ShimmerLevel);
+
+            viewModel.FreedBytes = 800_000;
+            viewModel.CleanPercent = 100;
+            viewModel.Phase = CleanupPhase.Finished;
+
+            Assert.Null(Field<Storyboard>(window, "_finish"));
+            Assert.Equal(100, window.Ring.Value);
+            Assert.Equal(1d, window.FinishProgress);
+            Assert.Equal(1d, window.Ring.Completion);
+            Assert.Equal(1d, window.FinishedCheck.Progress);
+            Assert.Equal(CleanupViewModel.FormatFreed(800_000), window.FreedNumber.Text);
+
+            window.CleaningBroom.Halt();
+        });
+    }
+
+    /// <summary>A run the user stopped half way shows where it got to, not a full ring, and no check mark.</summary>
+    [Fact]
+    public void A_stopped_run_shows_its_progress_and_no_check_mark()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (window, viewModel) = CreateCleaningWindow();
+            window.Ring.DrivenByRendering = false;
+
+            viewModel.CleanPercent = 45;
+            viewModel.FreedBytes = 300_000;
+            viewModel.WasStopped = true;
+            viewModel.Phase = CleanupPhase.Finished;
+
+            Assert.Equal(45, viewModel.RingPercent);
+            Assert.Equal(45, window.Ring.Target);
+
+            Call(window, "StopFinish");
+            Assert.Equal(0d, window.FinishedCheck.Progress);
+
+            window.CleaningBroom.Halt();
+        });
+    }
+
+    /// <summary>The follower never overshoots, never goes backwards towards a higher target and arrives; the shimmer runs only while the ring has no percentage.</summary>
+    [Fact]
+    public void The_ring_follows_smoothly_and_shimmers_only_without_a_percentage()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var ring = new CleanupRing { DrivenByRendering = false };
+
+            ring.Target = 100;
+            var previous = 0d;
+            var biggestStep = 0d;
+            for (var i = 0; i < 400 && !ring.HasArrived; i++)
+            {
+                ring.Advance(0.016);
+                Assert.InRange(ring.Value, previous, 100);
+                biggestStep = Math.Max(biggestStep, ring.Value - previous);
+                previous = ring.Value;
+            }
+
+            Assert.True(ring.HasArrived);
+
+            // Even a jump from empty to full sweeps, never whips: at most about half a turn per second.
+            Assert.True(biggestStep <= 140 * 0.016 + 0.001, $"largest step {biggestStep}");
+
+            ring.IsIndeterminate = true;
+            ring.Advance(0.2);
+            Assert.True(ring.ShimmerLevel > 0);
+
+            ring.IsIndeterminate = false;
+            for (var i = 0; i < 40; i++)
+                ring.Advance(0.016);
+
+            Assert.Equal(0d, ring.ShimmerLevel);
+            Assert.False(ring.IsMoving);
+        });
+    }
+
+    /// <summary>The check mark draws along its stroke: nothing at 0, the short leg first, the whole tick at 1.</summary>
+    [Fact]
+    public void The_check_mark_draws_its_short_leg_first()
+    {
+        Assert.Empty(DrawnCheck.PointsAt(0, 36));
+        Assert.Equal(2, DrawnCheck.PointsAt(0.2, 36).Count);
+        Assert.Equal(3, DrawnCheck.PointsAt(0.8, 36).Count);
+
+        var whole = DrawnCheck.PointsAt(1, 36);
+        Assert.Equal(3, whole.Count);
+        Assert.Equal(30, whole[2].X, 3);
     }
 
     /// <summary>
@@ -203,6 +400,15 @@ public class CleanupRingAnimationTests : IDisposable
             Assert.False(viewModel.IsScanning);
             Assert.Null(window.CleaningBroom.Clock);
         });
+    }
+
+    /// <summary>Runs the ring's clock by hand until it has reached its end, which is what starts a pending finish.</summary>
+    private static void Arrive(CleanupWindow window)
+    {
+        for (var i = 0; i < 600 && !window.Ring.HasArrived; i++)
+            window.Ring.Advance(0.016);
+
+        Assert.True(window.Ring.HasArrived);
     }
 
     private static void SetField<T>(CleanupWindow window, string field, T value) =>
@@ -232,9 +438,8 @@ public class CleanupRingAnimationTests : IDisposable
             .GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic)!
             .Invoke(window, null);
 
-    private static T? Field<T>(CleanupWindow window, string field)
-        where T : class =>
-        typeof(CleanupWindow)
+    private static T? Field<T>(CleanupWindow window, string field) =>
+        (T?)typeof(CleanupWindow)
             .GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)!
-            .GetValue(window) as T;
+            .GetValue(window);
 }

@@ -50,11 +50,11 @@ public partial class CleanupViewModel
     /// <summary>The overall percentage, shown under the broom so the number is never lost behind it.</summary>
     public string CleanPercentText => PercentFormat.Format(CleanPercent);
 
-    /// <summary>The ring's fill, 0-100: the selected share of the total while choosing, the run's progress while cleaning, full when done. Never NaN, and a tiny selection still shows a minimum sliver.</summary>
+    /// <summary>The ring's fill, 0-100: the selected share of the total while choosing, the run's progress while cleaning, full when done and, for a run the user stopped, where it got to (a stopped run never paints a full ring). Never NaN, and a tiny selection still shows a minimum sliver.</summary>
     public double RingPercent => Phase switch
     {
         CleanupPhase.Cleaning => CleanPercent,
-        CleanupPhase.Finished => 100,
+        CleanupPhase.Finished => WasStopped ? CleanPercent : 100,
         _ => TotalBytes <= 0 || SelectedBytes <= 0
             ? 0
             : Math.Clamp(SelectedBytes * 100.0 / TotalBytes, 2, 100),
