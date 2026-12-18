@@ -61,15 +61,39 @@ public partial class CleanupWindow
         var showsCheck = !neutral && !_viewModel.WasStopped;
 
         // Staged inside one clock: the figure counts up first, the ring turns to success while it does, the check draws last.
-        static double Stage(double p, double from, double to) => Math.Clamp((p - from) / (to - from), 0, 1);
         static double EaseOut(double t) => 1 - Math.Pow(1 - t, 3);
         static double Smooth(double t) => t * t * (3 - 2 * t);
 
         FitFigure();
-        FinishedStack.Opacity = Stage(progress, 0, 0.15);
+        FinishedStack.Opacity = Stage(progress, 0.04, 0.2);
+        UpdateCenters(progress);
         ShowFreed((long)Math.Round(_viewModel.FreedBytes * EaseOut(Stage(progress, 0, 0.55))));
         Ring.Completion = neutral ? 0 : Smooth(Stage(progress, 0.1, 0.55));
         FinishedCheck.Progress = showsCheck ? EaseOut(Stage(progress, 0.5, 0.95)) : 0;
+    }
+
+    private static double Stage(double p, double from, double to) => Math.Clamp((p - from) / (to - from), 0, 1);
+
+    /// <summary>
+    /// The run's centre (broom and percentage) stays up for as long as the run is going and, once it has ended,
+    /// until the closing sequence begins: the ring is still catching up to its end then, and the middle must not
+    /// stand empty meanwhile. It crossfades out over the first moments of the closing sequence, as the figure
+    /// fades in.
+    /// </summary>
+    private void UpdateCenters(double finishProgress)
+    {
+        var cleaning = _viewModel.IsCleaning;
+        var lingering = _viewModel.IsFinished && Stage(finishProgress, 0, 0.12) < 1;
+        RunCenter.Visibility = cleaning || lingering ? Visibility.Visible : Visibility.Collapsed;
+        RunCenter.Opacity = cleaning ? 1 : 1 - Stage(finishProgress, 0, 0.12);
+    }
+
+    /// <summary>The percentage under the broom is the ring's own drawn value, so the number climbs with the arc instead of jumping to the run's figure. While the run has no percentage yet it stays out rather than reading a false 0%.</summary>
+    private void ShowRunPercent()
+    {
+        var shown = Ring.ShownValue;
+        RunPercent.Text = PercentFormat.Format(shown);
+        RunPercent.Opacity = Ring.IsIndeterminate && shown < 1 ? 0 : 1;
     }
 
     /// <summary>Sizes the figure so the longest result it can show ("+1023.9 MB" included) stays inside the ring, in the same tabular face it is drawn in.</summary>
@@ -144,6 +168,8 @@ public partial class CleanupWindow
         Ring.Snap(viewModel.RingPercent);
         Ring.IsHeld = viewModel.IsPaused;
         Ring.Arrived += OnRingArrived;
+        Ring.ValueChanged += (_, _) => ShowRunPercent();
+        ShowRunPercent();
 
         // The result figure is written, not bound, so it needs its starting value here: a window opened onto a finished run shows what it ended on. After that the run's notifications keep it in step and the closing count-up takes over.
         ShowFreed(viewModel.FreedBytes);
@@ -348,6 +374,8 @@ public partial class CleanupWindow
                     SettleFinish();
             }
 
+            UpdateCenters(FinishProgress);
+
             // Out of sight: the taskbar button flashes until the window is back in front, and a minimised window gets the notice too.
             if (ended && _viewModel.IsFinished && !IsActive)
             {
@@ -379,6 +407,7 @@ public partial class CleanupWindow
         // No percentage yet: the ring shimmers so a long first step does not look stuck.
         Ring.IsIndeterminate = phase == CleanupPhase.Cleaning && target < 0.8;
         Ring.IsHeld = _viewModel.IsPaused;
+        ShowRunPercent();
 
         if (phase != _ringPhase)
         {
@@ -395,11 +424,14 @@ public partial class CleanupWindow
             if (!finishing)
             {
                 Ring.Restart(target);
+                ShowRunPercent();
+                UpdateCenters(FinishProgress);
                 return;
             }
         }
 
         Ring.Target = target;
+        UpdateCenters(FinishProgress);
     }
 
     private void OnRingArrived(object? sender, EventArgs e)

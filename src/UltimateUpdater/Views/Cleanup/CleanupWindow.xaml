@@ -500,8 +500,10 @@
                      in and out once per stroke). It runs while the run goes and freezes where it is while
                      the run is held; the motion limits are DESIGN.md "Bewegte Symbole". Nothing here
                      triggers a layout pass and the clock is capped at 30 fps: this is ambient motion. The
-                     percentage sits beneath, never behind the animation. -->
-                <Grid Visibility="{Binding IsCleaning, Converter={StaticResource BoolToVisibility}}">
+                     percentage sits beneath, never behind the animation, and follows the ring's drawn value (written
+                     from the code-behind). The scene stays up while the ring catches up after the run, and
+                     crossfades out as the result figure fades in, so the centre is never empty. -->
+                <Grid x:Name="RunCenter" Visibility="Collapsed">
                     <Grid x:Name="CenterScene" Width="140" Height="140"
                           HorizontalAlignment="Center" VerticalAlignment="Center"
                           Margin="0,0,0,22" IsHitTestVisible="False">
@@ -514,7 +516,7 @@
                     <!-- Sits just below the broom (108px icon in a 140px scene lifted 11px above the
                          ring's centre) with a visible gap, and with the two lines under it still inside the
                          226px progress ring's own track. -->
-                    <TextBlock Text="{Binding CleanPercentText}" FontSize="17" FontWeight="SemiBold"
+                    <TextBlock x:Name="RunPercent" FontSize="17" FontWeight="SemiBold"
                                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,100,0,0"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 

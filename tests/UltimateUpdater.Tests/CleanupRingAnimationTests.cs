@@ -402,6 +402,95 @@ public class CleanupRingAnimationTests : IDisposable
         });
     }
 
+    /// <summary>
+    /// The centre is never empty: after the run ends the ring still sweeps up to its end, and for that time the
+    /// broom scene and a percentage that follows the ring's own drawn value stay up. They crossfade out only
+    /// once the closing sequence begins, as the freed figure fades in.
+    /// </summary>
+    [Fact]
+    public void The_running_centre_stays_up_while_the_ring_catches_up_and_gives_way_when_the_finish_begins()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (window, viewModel) = CreateCleaningWindow();
+            window.Ring.DrivenByRendering = false;
+            viewModel.CleanPercent = 40;
+            window.Ring.Snap(40);
+
+            Assert.Equal(Visibility.Visible, window.RunCenter.Visibility);
+            Assert.Equal(PercentFormat.Format(40), window.RunPercent.Text);
+
+            // The run ends: the ring is still at 40 and on its way to 100.
+            viewModel.FreedBytes = 3_300_000_000;
+            viewModel.CleanPercent = 100;
+            viewModel.Phase = CleanupPhase.Finished;
+
+            Assert.True(Field<bool>(window, "_finishPending"));
+            Assert.Equal(Visibility.Visible, window.RunCenter.Visibility);
+            Assert.Equal(1d, window.RunCenter.Opacity);
+            Assert.Equal(0d, window.FinishedStack.Opacity);
+            Assert.Equal(PercentFormat.Format(40), window.RunPercent.Text);
+
+            // The percentage climbs with the ring (never ahead of it), the centre stays up the whole way.
+            var previous = window.Ring.ShownValue;
+            var steps = 0;
+            for (; steps < 600 && !window.Ring.HasArrived; steps++)
+            {
+                window.Ring.Advance(0.016);
+                Assert.Equal(PercentFormat.Format(window.Ring.ShownValue), window.RunPercent.Text);
+                Assert.InRange(window.Ring.ShownValue, previous, 100);
+                previous = window.Ring.ShownValue;
+                if (!window.Ring.HasArrived)
+                {
+                    Assert.Equal(Visibility.Visible, window.RunCenter.Visibility);
+                    Assert.Equal(1d, window.RunCenter.Opacity);
+                    Assert.Equal(0d, window.FinishedStack.Opacity);
+                }
+            }
+
+            Assert.True(steps > 10, "the ring should have taken a visible time to catch up");
+            Assert.Equal(PercentFormat.Format(100), window.RunPercent.Text);
+
+            // The ring has arrived and the finish has begun: broom and percentage give way to the figure.
+            var finish = Field<Storyboard>(window, "_finish");
+            Assert.NotNull(finish);
+            finish.SeekAlignedToLastTick(window, TimeSpan.FromMilliseconds(60), TimeSeekOrigin.BeginTime);
+            Assert.Equal(Visibility.Visible, window.RunCenter.Visibility);
+            Assert.InRange(window.RunCenter.Opacity, 0.01, 0.99);
+
+            finish.SeekAlignedToLastTick(window, TimeSpan.FromMilliseconds(400), TimeSeekOrigin.BeginTime);
+            Assert.True(window.FinishedStack.Opacity > 0.99);
+            Assert.Equal(Visibility.Collapsed, window.RunCenter.Visibility);
+
+            Call(window, "StopFinish");
+            window.CleaningBroom.Halt();
+        });
+    }
+
+    /// <summary>The percentage is the ring's, not the run's: with no percentage yet (the shimmer) it stays out instead of reading a false 0%.</summary>
+    [Fact]
+    public void The_running_percentage_stays_out_while_the_run_has_no_percentage()
+    {
+        WpfHarness.OnUiThread(() =>
+        {
+            var (window, viewModel) = CreateCleaningWindow();
+            window.Ring.DrivenByRendering = false;
+            viewModel.CleanPercent = 0;
+            window.Ring.Snap(0);
+            window.Ring.IsIndeterminate = true;
+            Call(window, "ShowRunPercent");
+            Assert.Equal(0d, window.RunPercent.Opacity);
+
+            window.Ring.IsIndeterminate = false;
+            viewModel.CleanPercent = 30;
+            window.Ring.Snap(30);
+            Assert.Equal(1d, window.RunPercent.Opacity);
+            Assert.Equal(PercentFormat.Format(30), window.RunPercent.Text);
+
+            window.CleaningBroom.Halt();
+        });
+    }
+
     /// <summary>Runs the ring's clock by hand until it has reached its end, which is what starts a pending finish.</summary>
     private static void Arrive(CleanupWindow window)
     {

@@ -118,8 +118,14 @@ public sealed class CleanupRing : FrameworkElement
     /// <summary>Raised once each time the arc has reached its target (or was put there). The finish waits for it.</summary>
     public event EventHandler? Arrived;
 
+    /// <summary>Raised whenever the shown value may have changed, once per frame while the arc moves. The centre's percentage follows it.</summary>
+    public event EventHandler? ValueChanged;
+
     /// <summary>The arc as it is drawn right now, 0-100.</summary>
     public double Value => _value;
+
+    /// <summary>The figure to print beside the arc: <see cref="Value"/>, except while the old arc fades out for a restart, when the new run's own 0 is what counts.</summary>
+    public double ShownValue => _fade == Fade.Out ? 0 : _value;
 
     /// <summary>Where the arc is heading, 0-100. Setting it follows smoothly, or snaps under reduced motion.</summary>
     public double Target
@@ -298,7 +304,10 @@ public sealed class CleanupRing : FrameworkElement
         }
 
         if (changed)
+        {
             InvalidateVisual();
+            ValueChanged?.Invoke(this, EventArgs.Empty);
+        }
 
         if (_arrivalPending && HasArrived)
         {
@@ -320,6 +329,7 @@ public sealed class CleanupRing : FrameworkElement
         _shimmerLevel = 0;
         Unhook();
         InvalidateVisual();
+        ValueChanged?.Invoke(this, EventArgs.Empty);
 
         if (_arrivalPending)
         {
