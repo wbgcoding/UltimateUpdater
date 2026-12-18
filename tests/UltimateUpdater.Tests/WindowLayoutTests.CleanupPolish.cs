@@ -72,9 +72,9 @@ public partial class WindowLayoutTests
 
                 result = WpfHarness.RenderWindow(window, $"cleanup-status-icon-{themeName}", (int)window.Width, (int)window.Height);
 
-                var fill = FindByName<System.Windows.Shapes.Path>(content, "RingFill")!;
+                var fill = FindByName<CleanupRing>(content, "Ring")!;
                 var icon = FindByName<SymbolIcon>(content, "CleanupStatusIcon")!;
-                ring = ColourOf(fill.Stroke);
+                ring = ColourOf(fill.FillBrush);
                 iconBrush = ColourOf(icon.Foreground);
 
                 var host = (FrameworkElement)VisualTreeHelper.GetParent(content)!;
@@ -139,7 +139,7 @@ public partial class WindowLayoutTests
                 var checkBoxes = FindAllByName<CheckBox>(content, "GroupCheckBox");
                 boxes = checkBoxes.Count;
                 icons = FindAllByName<SymbolIcon>(content, "GroupHeaderIcon");
-                var ring = ColourOf(FindByName<System.Windows.Shapes.Path>(content, "RingFill")!.Stroke);
+                var ring = ColourOf(FindByName<CleanupRing>(content, "Ring")!.FillBrush);
 
                 foreach (var icon in icons)
                 {

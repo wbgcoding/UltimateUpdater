@@ -114,6 +114,8 @@ internal static class ReviewRunner
         List<string> findings, List<string> info, List<string> shots)
     {
         session.ThemeService.Apply(session.Theme);
+        session.OutDirectory = options.OutDirectory;
+        session.FrameSuffix = $"{SizeName(size)}.{session.Language}.{session.Theme}";
         var scene = await surface.Build(session);
         var window = scene.Window;
         try

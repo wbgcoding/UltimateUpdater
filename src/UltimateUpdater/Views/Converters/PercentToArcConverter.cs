@@ -36,7 +36,7 @@ public sealed class PercentToArcConverter : IValueConverter
     /// directly, because an ancestor binding cannot resolve once the render harness has detached the content
     /// from its window.
     /// </summary>
-    public static Geometry Arc(double percent, double radius)
+    public static Geometry Arc(double percent, double radius, double smallestVisibleArc = 0.8)
     {
         percent = Math.Clamp(percent, 0, 100);
 
@@ -61,8 +61,7 @@ public sealed class PercentToArcConverter : IValueConverter
 
         // A sliver of an arc renders as a dot or, with rounded caps, a blob bigger than the arc, which looks broken.
         // Below the threshold the ring is drawn empty; the number in the middle still states the real value.
-        const double SmallestVisibleArc = 0.8;
-        if (percent < SmallestVisibleArc)
+        if (percent < smallestVisibleArc)
         {
             var empty = new StreamGeometry();
             empty.Freeze();

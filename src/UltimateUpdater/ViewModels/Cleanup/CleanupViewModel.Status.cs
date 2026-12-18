@@ -96,6 +96,7 @@ public partial class CleanupViewModel
             OnPropertyChanged(nameof(StatusKind));
             OnPropertyChanged(nameof(StatusCaptionText));
             OnPropertyChanged(nameof(FinishedFigureIsNeutral));
+            OnPropertyChanged(nameof(RingPercent));
         }
     }
 

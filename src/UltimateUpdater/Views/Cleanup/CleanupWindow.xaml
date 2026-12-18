@@ -449,26 +449,12 @@
 
             <Grid x:Name="CleanupRingBox" Grid.Column="1" Width="240" Height="240" HorizontalAlignment="Center"
                   VerticalAlignment="Top" Margin="0,10,0,0">
-                <!-- Track. 226 = 2*105 (the arc's radius) + 16 (the stroke), because a Shape draws its stroke
-                     INSIDE the box it is given: Width=226 with StrokeThickness=16 puts its centre line on exactly
-                     radius 105, the circle the arc is drawn on. -->
-                <Ellipse x:Name="RingTrack" Width="226" Height="226" StrokeThickness="16"
-                         Stroke="{DynamicResource ControlFillColorSecondaryBrush}"
-                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
-                <!-- The arc is drawn from DisplayPercent, not straight from the view model: that value is
-                     animated towards the real one, so ticking a box or a progress step glides instead of
-                     snapping.  The explicit 226x226 keeps it straight. Without a size, a Path's layout box is the
-                     bounds of its current geometry, and a part-filled arc spans only one corner of the circle, so
-                     centring the element would centre that corner and the ring would lean away from its track
-                     below 100 %. Stretch=None so the geometry keeps the coordinates the converter computed.  The
-                     geometry is assigned from the code-behind rather than bound through a RelativeSource to the
-                     window: the render harness detaches this content from its Window, and an ancestor binding
-                     then resolves to nothing. -->
-                <Path x:Name="RingFill" Width="226" Height="226" Stretch="None"
-                      StrokeThickness="16" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
-                      Stroke="{DynamicResource AccentFillColorDefaultBrush}"
-                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <!-- The ring is one hand-drawn control (CleanupRing): a quiet track, the accent arc following
+                     the value the code-behind hands it, and a shimmer while a run has no percentage yet. It
+                     is fed from the code-behind rather than bound through a RelativeSource: the render
+                     harness detaches this content from its window, and an ancestor binding then resolves to
+                     nothing. 226 = 2*105 (the arc's radius) + 16 (the stroke). -->
+                <controls:CleanupRing x:Name="Ring" HorizontalAlignment="Center" VerticalAlignment="Center"/>
 
                 <!-- centre while choosing: selected size, and the total underneath -->
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
@@ -501,8 +487,10 @@
                      in and out once per stroke). It runs while the run goes and freezes where it is while
                      the run is held; the motion limits are DESIGN.md "Bewegte Symbole". Nothing here
                      triggers a layout pass and the clock is capped at 30 fps: this is ambient motion. The
-                     percentage sits beneath, never behind the animation. -->
-                <Grid Visibility="{Binding IsCleaning, Converter={StaticResource BoolToVisibility}}">
+                     percentage sits beneath, never behind the animation, and follows the ring's drawn value (written
+                     from the code-behind). The scene stays up while the ring catches up after the run, and
+                     crossfades out as the result figure fades in, so the centre is never empty. -->
+                <Grid x:Name="RunCenter" Visibility="Collapsed">
                     <Grid x:Name="CenterScene" Width="140" Height="140"
                           HorizontalAlignment="Center" VerticalAlignment="Center"
                           Margin="0,0,0,22" IsHitTestVisible="False">
@@ -515,7 +503,7 @@
                     <!-- Sits just below the broom (108px icon in a 140px scene lifted 11px above the
                          ring's centre) with a visible gap, and with the two lines under it still inside the
                          226px progress ring's own track. -->
-                    <TextBlock Text="{Binding CleanPercentText}" FontSize="17" FontWeight="SemiBold"
+                    <TextBlock x:Name="RunPercent" FontSize="17" FontWeight="SemiBold"
                                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,100,0,0"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 
@@ -532,18 +520,18 @@
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 </Grid>
 
-                <!-- centre when finished: the one figure, what was freed -->
-                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
-                            Visibility="{Binding IsFinished, Converter={StaticResource BoolToVisibility}}">
-                    <!-- Written from the code-behind rather than bound: when the run ends the figure
-                         counts up to its result instead of appearing at full size, and that count is an
-                         animated window property (DisplayFreed). Same reason the arc's geometry is
-                         assigned there, an ancestor binding does not resolve once the render harness has
-                         detached this content from its window. -->
+                <!-- centre when finished: a check mark that draws itself above the one figure, what was freed.
+                     Both are written from the code-behind (the finish storyboard drives them), for the same
+                     reason as the ring. The figure's size is fitted to the ring's inside in code. -->
+                <Grid x:Name="FinishedStack" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      Visibility="{Binding IsFinished, Converter={StaticResource BoolToVisibility}}">
+                    <controls:DrawnCheck x:Name="FinishedCheck" Width="34" Height="34" StrokeThickness="4.5"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center"
+                                         Margin="0,0,0,84"/>
                     <!-- Success green, except for a run that was stopped before it freed anything: that one has
                          no success to show and reads like the idle figure. -->
-                    <TextBlock x:Name="FreedNumber" FontSize="44" FontWeight="SemiBold"
-                               HorizontalAlignment="Center">
+                    <TextBlock x:Name="FreedNumber" FontSize="36" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock" BasedOn="{StaticResource TabularNumberText}">
                                 <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}"/>
@@ -555,7 +543,7 @@
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>
-                </StackPanel>
+                </Grid>
             </Grid>
         </Grid>
 

@@ -42,6 +42,11 @@ internal sealed class ReviewSession : IDisposable
 
     public string Theme { get; }
 
+    /// <summary>Where the run writes its pictures, and the tag of the current size, language and theme: for a surface that shoots a burst of frames itself.</summary>
+    public string OutDirectory { get; set; } = string.Empty;
+
+    public string FrameSuffix { get; set; } = string.Empty;
+
     public LoggingService Logging { get; }
 
     public ThemeService ThemeService { get; }
