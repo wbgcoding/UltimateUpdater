@@ -32,7 +32,10 @@ public partial class WindowLayoutTests
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
             foreach (var item in viewModel.Items)
+            {
                 item.IsScanning = false;
+                item.IsDetailsExpanded = true;
+            }
 
             var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
             var content = window.Content as FrameworkElement;
@@ -80,6 +83,53 @@ public partial class WindowLayoutTests
         Assert.Equal(0, outsideAdjustable);
     }
 
+    /// <summary>A tile keeps its age setting inside the "Advanced" section: invisible while the tile is closed
+    /// (the default), on screen and in the row once it is opened.</summary>
+    [Fact]
+    public void Cleanup_tile_hides_the_age_setting_until_advanced_is_opened()
+    {
+        var shownClosed = -1;
+        var advancedClosed = 0;
+        var shownOpen = 0;
+        string header = string.Empty;
+
+        WpfHarness.OnUiThread(() =>
+        {
+            LocalizationService.Instance.Apply("de");
+            ApplyTheme("light");
+
+            var logging = new LoggingService();
+            var settings = new SettingsService(logging, Path.Combine(TestTempRun.Create("wu-test-settings-"), "settings.json"));
+            var viewModel = new CleanupViewModel(new CleanupService(logging), logging, settings);
+            WpfHarness.WaitForCleanupCatalog(viewModel);
+
+            foreach (var item in viewModel.Items)
+                item.IsScanning = false;
+
+            var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
+            var content = (FrameworkElement)window.Content;
+            WpfHarness.RenderWindow(window, "cleanup-advanced-closed-de", (int)window.Width, (int)window.Height);
+            ForceExpandAllGroupCards(content);
+            content.UpdateLayout();
+
+            bool IsOnScreen(FrameworkElement e) => e.ActualWidth > 0 && e.ActualHeight > 0;
+            shownClosed = FindAllByName<StackPanel>(content, "MinAgeRow").Count(IsOnScreen);
+            var adv = FindAllByName<Expander>(content, "AdvancedExpander").Where(IsOnScreen).ToList();
+            advancedClosed = adv.Count;
+            header = ((CleanupItemViewModel)adv[0].DataContext).AdvancedHeaderText;
+
+            foreach (var item in viewModel.Items)
+                item.IsDetailsExpanded = true;
+            content.UpdateLayout();
+            shownOpen = FindAllByName<StackPanel>(content, "MinAgeRow").Count(IsOnScreen);
+        });
+
+        Assert.Equal(0, shownClosed);
+        Assert.True(advancedClosed > 0, "the tiles with a setting must show their Advanced toggle.");
+        Assert.Equal("Erweitert", header);
+        Assert.True(shownOpen > 0, "opening Advanced must show the age setting.");
+    }
+
     /// <summary>The "only files older than" label and the recycle bin's age checkbox read at 4.5:1 or more against the
     /// page in both themes (the checkbox once had no foreground and drew black on the dark page).</summary>
     [Theory]
@@ -103,7 +153,10 @@ public partial class WindowLayoutTests
             WpfHarness.WaitForCleanupCatalog(viewModel);
 
             foreach (var item in viewModel.Items)
+            {
                 item.IsScanning = false;
+                item.IsDetailsExpanded = true;
+            }
 
             var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
             var content = (FrameworkElement)window.Content;

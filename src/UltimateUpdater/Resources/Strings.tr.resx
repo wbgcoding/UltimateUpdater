@@ -1592,6 +1592,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupShowDetails" xml:space="preserve">
     <value>Ayrıntılar ({0})</value>
   </data>
+  <data name="CleanupAdvanced" xml:space="preserve">
+    <value>Gelişmiş</value>
+  </data>
   <data name="CleanupEntryOpenFolder" xml:space="preserve">
     <value>Klasörü aç</value>
   </data>

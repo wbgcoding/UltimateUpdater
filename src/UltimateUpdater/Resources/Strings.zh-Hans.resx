@@ -1592,6 +1592,9 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupShowDetails" xml:space="preserve">
     <value>详情（{0}）</value>
   </data>
+  <data name="CleanupAdvanced" xml:space="preserve">
+    <value>高级</value>
+  </data>
   <data name="CleanupEntryOpenFolder" xml:space="preserve">
     <value>打开文件夹</value>
   </data>

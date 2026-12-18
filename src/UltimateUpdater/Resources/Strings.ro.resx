@@ -1592,6 +1592,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupShowDetails" xml:space="preserve">
     <value>Detalii ({0})</value>
   </data>
+  <data name="CleanupAdvanced" xml:space="preserve">
+    <value>Avansat</value>
+  </data>
   <data name="CleanupEntryOpenFolder" xml:space="preserve">
     <value>Deschide folderul</value>
   </data>

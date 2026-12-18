@@ -899,6 +899,8 @@ public partial class WindowLayoutTests
             foreach (var item in viewModel.Items)
                 item.IsScanning = false;
 
+            viewModel.Items.First(i => i.IsRecycleBin).IsDetailsExpanded = true;
+
             var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
             var content = window.Content as FrameworkElement;
             result = WpfHarness.RenderWindow(window, "cleanup-recycle-age-filter-de", (int)window.Width, (int)window.Height);
@@ -962,6 +964,7 @@ public partial class WindowLayoutTests
                 item.IsScanning = false;
 
             viewModel.Items.First(i => i.IsRecycleBin).RecycleBinMinAgeDays = 3650;
+            viewModel.Items.First(i => i.IsRecycleBin).IsDetailsExpanded = true;
 
             var window = new CleanupWindow(viewModel) { DisplayPercent = 0 };
             var content = window.Content as FrameworkElement;

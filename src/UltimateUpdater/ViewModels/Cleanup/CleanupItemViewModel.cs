@@ -396,6 +396,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(DetailsHeaderText));
         OnPropertyChanged(nameof(OmittedEntriesText));
         OnPropertyChanged(nameof(SelectAllEntriesText));
+        OnPropertyChanged(nameof(AdvancedHeaderText));
         OnPropertyChanged(nameof(RecycleAgeLabelText));
         OnPropertyChanged(nameof(RecycleAgeDaysText));
         RefreshMinAgeText();

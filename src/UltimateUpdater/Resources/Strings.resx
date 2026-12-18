@@ -1592,6 +1592,9 @@ Continue with admin rights?</value>
   <data name="CleanupShowDetails" xml:space="preserve">
     <value>Details ({0})</value>
   </data>
+  <data name="CleanupAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
   <data name="CleanupEntryOpenFolder" xml:space="preserve">
     <value>Open folder</value>
   </data>

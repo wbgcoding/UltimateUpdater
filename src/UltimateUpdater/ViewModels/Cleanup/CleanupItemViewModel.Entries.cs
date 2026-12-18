@@ -12,6 +12,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 {
     public string SelectAllEntriesText => LocalizationService.Instance["CleanupEntriesSelectAll"];
 
+    /// <summary>The label of the tile's one collapsible section.</summary>
+    public string AdvancedHeaderText => LocalizationService.Instance["CleanupAdvanced"];
+
     /// <summary>The target's detail list: grouped rows, never one per file. Each starts checked; unchecking one adjusts <see cref="Bytes"/> and <see cref="Files"/> through <see cref="OnEntryToggled"/>, so every total above it stays correct. A range collection, since a scan can hand it thousands of entries.</summary>
     public RangeObservableCollection<CleanupEntryViewModel> Entries { get; } = [];
 
@@ -114,6 +117,9 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     }
 
     public bool HasEntries => Entries.Count > 0;
+
+    /// <summary>True when the tile has anything for its "Advanced" section: detail rows, or an age setting (the recycle bin and every temp or cache row).</summary>
+    public bool HasAdvanced => HasEntries || HasMinAgeEditor || IsRecycleBin;
 
     public string DetailsHeaderText =>
         string.Format(LocalizationService.Instance["CleanupShowDetails"], Entries.Count);
@@ -313,6 +319,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         ApplyGrouping();
         RefreshSelectedEntryRisk();
         OnPropertyChanged(nameof(HasEntries));
+        OnPropertyChanged(nameof(HasAdvanced));
         OnPropertyChanged(nameof(HasUnknownSize));
         RaiseSizeCell();
         OnPropertyChanged(nameof(DetailsHeaderText));

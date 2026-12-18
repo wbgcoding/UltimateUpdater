@@ -1592,6 +1592,9 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupShowDetails" xml:space="preserve">
     <value>Dettagli ({0})</value>
   </data>
+  <data name="CleanupAdvanced" xml:space="preserve">
+    <value>Avanzate</value>
+  </data>
   <data name="CleanupEntryOpenFolder" xml:space="preserve">
     <value>Apri cartella</value>
   </data>

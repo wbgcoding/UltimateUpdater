@@ -1592,6 +1592,9 @@ Esto no se puede deshacer.</value>
   <data name="CleanupShowDetails" xml:space="preserve">
     <value>Detalles ({0})</value>
   </data>
+  <data name="CleanupAdvanced" xml:space="preserve">
+    <value>Avanzado</value>
+  </data>
   <data name="CleanupEntryOpenFolder" xml:space="preserve">
     <value>Abrir carpeta</value>
   </data>

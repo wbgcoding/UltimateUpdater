@@ -1592,6 +1592,9 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupShowDetails" xml:space="preserve">
     <value>Détails ({0})</value>
   </data>
+  <data name="CleanupAdvanced" xml:space="preserve">
+    <value>Avancé</value>
+  </data>
   <data name="CleanupEntryOpenFolder" xml:space="preserve">
     <value>Ouvrir le dossier</value>
   </data>

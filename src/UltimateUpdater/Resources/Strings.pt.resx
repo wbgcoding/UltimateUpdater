@@ -1592,6 +1592,9 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupShowDetails" xml:space="preserve">
     <value>Detalhes ({0})</value>
   </data>
+  <data name="CleanupAdvanced" xml:space="preserve">
+    <value>Avançado</value>
+  </data>
   <data name="CleanupEntryOpenFolder" xml:space="preserve">
     <value>Abrir pasta</value>
   </data>

@@ -403,46 +403,6 @@
                     </ContentControl.Style>
                 </ContentControl>
 
-                <!-- The recycle bin's own sub-row: indented by the checkbox's own width (20px) so it
-                     reads as an option OF the row above it, not a second, equal-weight row. The checked state
-                     and the day count live on this row's own item,
-                     not the window, only the recycle bin row is ever given a non-zero value or a
-                     change callback (CleanupViewModel's constructor). -->
-                <StackPanel Orientation="Horizontal" Margin="20,6,12,0"
-                            Visibility="{Binding IsRecycleBin, Converter={StaticResource BoolToVisibility}}">
-                    <CheckBox x:Name="RecycleAgeCheckBox" VerticalAlignment="Center"
-                              Foreground="{DynamicResource TextFillColorPrimaryBrush}"
-                              IsChecked="{Binding RecycleBinAgeFilterEnabled}"
-                              Content="{Binding RecycleAgeLabelText}"
-                              AutomationProperties.Name="{Binding RecycleAgeLabelText}"/>
-                    <ui:NumberBox x:Name="RecycleAgeNumberBox" MinWidth="64" Margin="8,0,0,0" Minimum="0" Maximum="3650"
-                                  ClearButtonEnabled="False" SpinButtonPlacementMode="Hidden"
-                                  VerticalAlignment="Center"
-                                  Value="{Binding RecycleBinMinAgeDays, Mode=TwoWay}"
-                                  IsEnabled="{Binding RecycleBinAgeFilterEnabled}"
-                                  AutomationProperties.Name="{Binding RecycleAgeLabelText}"/>
-                    <TextBlock Text="{Binding RecycleAgeDaysText}" Margin="6,0,0,0" FontSize="12"
-                               VerticalAlignment="Center"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                </StackPanel>
-
-                <!-- The same sub-row for the temp and cache rows: how old a file must be before a clean takes it.
-                     The number is in hours, or in days from two days on (MinAgeInDays); a change rescans this row only. -->
-                <StackPanel x:Name="MinAgeRow" Orientation="Horizontal" Margin="20,6,12,0"
-                            ToolTip="{Binding MinAgeTooltip}"
-                            Visibility="{Binding HasMinAgeEditor, Converter={StaticResource BoolToVisibility}}">
-                    <TextBlock x:Name="MinAgeLabel" Text="{Binding MinAgeLabelText}" FontSize="12" VerticalAlignment="Center"
-                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
-                    <ui:NumberBox x:Name="MinAgeNumberBox" MinWidth="72" Margin="8,0,0,0" Minimum="0" Maximum="720"
-                                  ClearButtonEnabled="False" SpinButtonPlacementMode="Hidden"
-                                  VerticalAlignment="Center"
-                                  Value="{Binding MinAgeNumber, Mode=TwoWay}"
-                                  AutomationProperties.Name="{Binding MinAgeLabelText}"/>
-                    <TextBlock Text="{Binding MinAgeUnitText}" Margin="6,0,0,0" FontSize="12"
-                               VerticalAlignment="Center"
-                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                </StackPanel>
-
                 <!-- The one target whose findings are never a single count. Every candidate is its
                      own row with its own tick box, NONE pre-selected, and a warning that never goes
                      away as long as anything is found, this is the one category where "select all"
@@ -573,15 +533,16 @@
                 <!-- Two-way, not a hardcoded False: whether this list is open is the first gate on the
                      per-row marking during a run (CleanupItemViewModel.ApplyEntryProgress), closed
                      means the run never even looks for the row a report belongs to. -->
-                <Expander Margin="0,6,0,0" IsExpanded="{Binding IsDetailsExpanded, Mode=TwoWay}"
-                          AutomationProperties.Name="{Binding DetailsHeaderText}"
+                <Expander x:Name="AdvancedExpander" Margin="0,6,0,0" IsExpanded="{Binding IsDetailsExpanded, Mode=TwoWay}"
+                          AutomationProperties.Name="{Binding AdvancedHeaderText}"
                           Style="{StaticResource CleanupDetailsExpander}"
-                          Visibility="{Binding HasEntries, Converter={StaticResource BoolToVisibility}}">
+                          Visibility="{Binding HasAdvanced, Converter={StaticResource BoolToVisibility}}">
                     <Expander.Header>
                         <!-- The same warning dot as the category header, from this list's ticked
-                             rows only; hidden while they are all Safe. -->
+                             rows only; hidden while they are all Safe. It stays beside the label while the
+                             section is closed, so a risky pick is never hidden away. -->
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding DetailsHeaderText}" FontSize="12"
+                            <TextBlock Text="{Binding AdvancedHeaderText}" FontSize="12"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                             <Border x:Name="DetailsRiskDot" Width="8" Height="8" CornerRadius="4"
                                     Margin="8,0,0,0" VerticalAlignment="Center"
@@ -602,69 +563,114 @@
                         </StackPanel>
                     </Expander.Header>
                     <StackPanel Margin="0,2,0,0">
-                        <!-- Same tri-state pattern as the dialog's own group headers
-                             (CleanupGroupViewModel.IsSelected/ToggleSelectionCommand): OneWay IsChecked
-                             plus a Command, never a two-way binding, so a click always resolves to a
-                             definite all-on/all-off rather than cycling through indeterminate itself.
-                             Left-aligned with the entry checkboxes below it (Grid.Column 0, no left
-                             margin there either). -->
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4"
-                                    Visibility="{Binding EntriesSelectable, Converter={StaticResource BoolToVisibility}}">
-                            <CheckBox VerticalAlignment="Center" Margin="0,0,8,0" IsThreeState="True"
-                                      IsChecked="{Binding AllEntriesSelected, Mode=OneWay}"
-                                      Command="{Binding ToggleAllEntriesCommand}"
-                                      IsEnabled="{Binding DataContext.CanEditDetails, RelativeSource={RelativeSource AncestorType=Window}}"
-                                      AutomationProperties.Name="{Binding SelectAllEntriesText}"/>
-                            <TextBlock Text="{Binding SelectAllEntriesText}"
-                                       FontSize="12" VerticalAlignment="Center"
+                        <!-- The recycle bin's own sub-row: indented by the checkbox's own width (20px) so it
+                             reads as an option OF the row above it, not a second, equal-weight row. The checked state
+                             and the day count live on this row's own item,
+                             not the window, only the recycle bin row is ever given a non-zero value or a
+                             change callback (CleanupViewModel's constructor). -->
+                        <StackPanel Orientation="Horizontal" Margin="0,4,12,0"
+                                    Visibility="{Binding IsRecycleBin, Converter={StaticResource BoolToVisibility}}">
+                            <CheckBox x:Name="RecycleAgeCheckBox" VerticalAlignment="Center"
+                                      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                      IsChecked="{Binding RecycleBinAgeFilterEnabled}"
+                                      Content="{Binding RecycleAgeLabelText}"
+                                      AutomationProperties.Name="{Binding RecycleAgeLabelText}"/>
+                            <ui:NumberBox x:Name="RecycleAgeNumberBox" MinWidth="64" Margin="8,0,0,0" Minimum="0" Maximum="3650"
+                                          ClearButtonEnabled="False" SpinButtonPlacementMode="Hidden"
+                                          VerticalAlignment="Center"
+                                          Value="{Binding RecycleBinMinAgeDays, Mode=TwoWay}"
+                                          IsEnabled="{Binding RecycleBinAgeFilterEnabled}"
+                                          AutomationProperties.Name="{Binding RecycleAgeLabelText}"/>
+                            <TextBlock Text="{Binding RecycleAgeDaysText}" Margin="6,0,0,0" FontSize="12"
+                                       VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                         </StackPanel>
-                        <!-- Right margin keeps every row (and the group headers below) clear of the
-                             overlay scrollbar this ScrollViewer inherits from WPF-UI's theme; the
-                             clearance is the margin on the panel below, explained there. -->
-                        <!-- Virtualized so a target with thousands of entries does not build every row's
-                             visual tree the moment the expander opens. A plain ItemsControl only virtualizes
-                             when a VirtualizingStackPanel sits DIRECTLY under a ScrollViewer with
-                             CanContentScroll="True"; the outer EntriesScroll above does not qualify (it also
-                             wraps the select-all header and the omitted line), so this control gets its own
-                             template carrying that ScrollViewer, with the 240 cap (8 rows at ~30px) on it.
-                             IsVirtualizingWhenGrouping is required: the view is grouped (recycle bin, by
-                             drive) whenever the bin's rows put GroupDescriptions on EntriesView. -->
-                        <ItemsControl ItemsSource="{Binding EntriesView}"
-                                      VirtualizingPanel.IsVirtualizing="True"
-                                      VirtualizingPanel.VirtualizationMode="Recycling"
-                                      VirtualizingPanel.IsVirtualizingWhenGrouping="True"
-                                      ItemTemplate="{StaticResource CleanupEntryTemplate}">
-                            <ItemsControl.Template>
-                                <ControlTemplate TargetType="ItemsControl">
-                                    <!-- No margin on the ItemsControl itself: its scrollbar lives on THIS
-                                         ScrollViewer, so a right margin here would shift the scrollbar left
-                                         along with the rows. The 26px clearance sits on the
-                                         VirtualizingStackPanel below, which insets the rows but leaves this
-                                         ScrollViewer (and its overlay scrollbar) spanning the full width. -->
-                                    <ScrollViewer x:Name="EntriesItemsScroll" MaxHeight="240"
-                                                  VerticalScrollBarVisibility="Auto"
-                                                  CanContentScroll="True"
-                                                  behaviors:BubbleScroll.Enabled="True">
-                                        <ItemsPresenter/>
-                                    </ScrollViewer>
-                                </ControlTemplate>
-                            </ItemsControl.Template>
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <VirtualizingStackPanel Margin="0,0,26,0"/>
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <!-- Only rendered when GroupDescriptions are set on EntriesView (the recycle
-                                 bin, by drive); an empty GroupDescriptions collection renders every
-                                 item flat, with no group headers. -->
-                            <ItemsControl.GroupStyle>
-                                <GroupStyle HeaderTemplate="{StaticResource CleanupEntryGroupHeaderTemplate}"/>
-                            </ItemsControl.GroupStyle>
-                        </ItemsControl>
-                        <TextBlock Text="{Binding OmittedEntriesText}" FontSize="12" Margin="0,3,0,0"
-                                   Visibility="{Binding HasOmittedEntries, Converter={StaticResource BoolToVisibility}}"
-                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+
+                        <!-- The same sub-row for the temp and cache rows: how old a file must be before a clean takes it.
+                             The number is in hours, or in days from two days on (MinAgeInDays); a change rescans this row only. -->
+                        <StackPanel x:Name="MinAgeRow" Orientation="Horizontal" Margin="0,4,12,0"
+                                    ToolTip="{Binding MinAgeTooltip}"
+                                    Visibility="{Binding HasMinAgeEditor, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock x:Name="MinAgeLabel" Text="{Binding MinAgeLabelText}" FontSize="12" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                            <ui:NumberBox x:Name="MinAgeNumberBox" MinWidth="72" Margin="8,0,0,0" Minimum="0" Maximum="720"
+                                          ClearButtonEnabled="False" SpinButtonPlacementMode="Hidden"
+                                          VerticalAlignment="Center"
+                                          Value="{Binding MinAgeNumber, Mode=TwoWay}"
+                                          AutomationProperties.Name="{Binding MinAgeLabelText}"/>
+                            <TextBlock Text="{Binding MinAgeUnitText}" Margin="6,0,0,0" FontSize="12"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding DetailsHeaderText}" FontSize="12" Margin="0,6,0,2"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   Visibility="{Binding HasEntries, Converter={StaticResource BoolToVisibility}}"/>
+                        <StackPanel Visibility="{Binding HasEntries, Converter={StaticResource BoolToVisibility}}">
+                            <!-- Same tri-state pattern as the dialog's own group headers
+                                 (CleanupGroupViewModel.IsSelected/ToggleSelectionCommand): OneWay IsChecked
+                                 plus a Command, never a two-way binding, so a click always resolves to a
+                                 definite all-on/all-off rather than cycling through indeterminate itself.
+                                 Left-aligned with the entry checkboxes below it (Grid.Column 0, no left
+                                 margin there either). -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4"
+                                        Visibility="{Binding EntriesSelectable, Converter={StaticResource BoolToVisibility}}">
+                                <CheckBox VerticalAlignment="Center" Margin="0,0,8,0" IsThreeState="True"
+                                          IsChecked="{Binding AllEntriesSelected, Mode=OneWay}"
+                                          Command="{Binding ToggleAllEntriesCommand}"
+                                          IsEnabled="{Binding DataContext.CanEditDetails, RelativeSource={RelativeSource AncestorType=Window}}"
+                                          AutomationProperties.Name="{Binding SelectAllEntriesText}"/>
+                                <TextBlock Text="{Binding SelectAllEntriesText}"
+                                           FontSize="12" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                            </StackPanel>
+                            <!-- Right margin keeps every row (and the group headers below) clear of the
+                                 overlay scrollbar this ScrollViewer inherits from WPF-UI's theme; the
+                                 clearance is the margin on the panel below, explained there. -->
+                            <!-- Virtualized so a target with thousands of entries does not build every row's
+                                 visual tree the moment the expander opens. A plain ItemsControl only virtualizes
+                                 when a VirtualizingStackPanel sits DIRECTLY under a ScrollViewer with
+                                 CanContentScroll="True"; the outer EntriesScroll above does not qualify (it also
+                                 wraps the select-all header and the omitted line), so this control gets its own
+                                 template carrying that ScrollViewer, with the 240 cap (8 rows at ~30px) on it.
+                                 IsVirtualizingWhenGrouping is required: the view is grouped (recycle bin, by
+                                 drive) whenever the bin's rows put GroupDescriptions on EntriesView. -->
+                            <ItemsControl ItemsSource="{Binding EntriesView}"
+                                          VirtualizingPanel.IsVirtualizing="True"
+                                          VirtualizingPanel.VirtualizationMode="Recycling"
+                                          VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                          ItemTemplate="{StaticResource CleanupEntryTemplate}">
+                                <ItemsControl.Template>
+                                    <ControlTemplate TargetType="ItemsControl">
+                                        <!-- No margin on the ItemsControl itself: its scrollbar lives on THIS
+                                             ScrollViewer, so a right margin here would shift the scrollbar left
+                                             along with the rows. The 26px clearance sits on the
+                                             VirtualizingStackPanel below, which insets the rows but leaves this
+                                             ScrollViewer (and its overlay scrollbar) spanning the full width. -->
+                                        <ScrollViewer x:Name="EntriesItemsScroll" MaxHeight="240"
+                                                      VerticalScrollBarVisibility="Auto"
+                                                      CanContentScroll="True"
+                                                      behaviors:BubbleScroll.Enabled="True">
+                                            <ItemsPresenter/>
+                                        </ScrollViewer>
+                                    </ControlTemplate>
+                                </ItemsControl.Template>
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VirtualizingStackPanel Margin="0,0,26,0"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <!-- Only rendered when GroupDescriptions are set on EntriesView (the recycle
+                                     bin, by drive); an empty GroupDescriptions collection renders every
+                                     item flat, with no group headers. -->
+                                <ItemsControl.GroupStyle>
+                                    <GroupStyle HeaderTemplate="{StaticResource CleanupEntryGroupHeaderTemplate}"/>
+                                </ItemsControl.GroupStyle>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding OmittedEntriesText}" FontSize="12" Margin="0,3,0,0"
+                                       Visibility="{Binding HasOmittedEntries, Converter={StaticResource BoolToVisibility}}"
+                                       Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                        </StackPanel>
                     </StackPanel>
                 </Expander>
             </StackPanel>
