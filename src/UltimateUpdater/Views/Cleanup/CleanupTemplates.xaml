@@ -411,6 +411,7 @@
                 <StackPanel Orientation="Horizontal" Margin="20,6,12,0"
                             Visibility="{Binding IsRecycleBin, Converter={StaticResource BoolToVisibility}}">
                     <CheckBox x:Name="RecycleAgeCheckBox" VerticalAlignment="Center"
+                              Foreground="{DynamicResource TextFillColorPrimaryBrush}"
                               IsChecked="{Binding RecycleBinAgeFilterEnabled}"
                               Content="{Binding RecycleAgeLabelText}"
                               AutomationProperties.Name="{Binding RecycleAgeLabelText}"/>
@@ -430,7 +431,8 @@
                 <StackPanel x:Name="MinAgeRow" Orientation="Horizontal" Margin="20,6,12,0"
                             ToolTip="{Binding MinAgeTooltip}"
                             Visibility="{Binding HasMinAgeEditor, Converter={StaticResource BoolToVisibility}}">
-                    <TextBlock Text="{Binding MinAgeLabelText}" FontSize="12" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="MinAgeLabel" Text="{Binding MinAgeLabelText}" FontSize="12" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                     <ui:NumberBox x:Name="MinAgeNumberBox" MinWidth="72" Margin="8,0,0,0" Minimum="0" Maximum="720"
                                   ClearButtonEnabled="False" SpinButtonPlacementMode="Hidden"
                                   VerticalAlignment="Center"
