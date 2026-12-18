@@ -13,7 +13,6 @@ namespace UltimateUpdater.Tests;
 /// control) a name whose code point lies above U+FFFF, which the control turns into two unrelated
 /// characters, so the icon shows as a letter from another script. Neither throws anywhere.
 /// </summary>
-[Trait("Layer", "Logic")]
 public class SymbolGlyphTests
 {
     // Symbol="Name" inside one XAML tag; the tag text is kept to see whether it is drawn filled.
