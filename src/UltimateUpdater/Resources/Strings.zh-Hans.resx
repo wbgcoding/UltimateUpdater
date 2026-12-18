@@ -4944,13 +4944,13 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>其中 {0} 个是计算机级条目。它们的卸载命令以后可能会以管理员权限运行。</value>
   </data>
   <data name="CleanupLargeItemsButton" xml:space="preserve">
-    <value>还有什么占用空间大？</value>
+    <value>存储使用情况</value>
   </data>
   <data name="CleanupLargeItemsTooltip" xml:space="preserve">
     <value>列出驱动器中最大的文件和文件夹，方便你自行检查。</value>
   </data>
   <data name="LargeItemsTitle" xml:space="preserve">
-    <value>还有什么占用空间大？</value>
+    <value>存储使用情况</value>
   </data>
   <data name="LargeItemsDrive" xml:space="preserve">
     <value>驱动器</value>
@@ -5008,6 +5008,54 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>无法删除。它可能正在使用，或需要管理员权限。</value>
+  </data>
+  <data name="LargeItemsDrives" xml:space="preserve">
+    <value>驱动器</value>
+  </data>
+  <data name="LargeItemsDriveFree" xml:space="preserve">
+    <value>可用 {0}</value>
+  </data>
+  <data name="LargeItemsDriveProgress" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="LargeItemsLastScan" xml:space="preserve">
+    <value>上次扫描：{0}</value>
+  </data>
+  <data name="LargeItemsLastRun" xml:space="preserve">
+    <value>正在显示上次扫描（{0}）的结果。重新扫描可查看当前大小。</value>
+  </data>
+  <data name="LargeItemsFilterPlaceholder" xml:space="preserve">
+    <value>按名称筛选</value>
+  </data>
+  <data name="LargeItemsAllDrives" xml:space="preserve">
+    <value>所有驱动器</value>
+  </data>
+  <data name="LargeItemsAnySize" xml:space="preserve">
+    <value>任意大小</value>
+  </data>
+  <data name="LargeItemsMinSize" xml:space="preserve">
+    <value>最小大小</value>
+  </data>
+  <data name="LargeItemsMinSizeOption" xml:space="preserve">
+    <value>至少 {0}</value>
+  </data>
+  <data name="LargeItemsShown" xml:space="preserve">
+    <value>显示 {1} 项中的 {0} 项</value>
+  </data>
+  <data name="LargeItemsStopped" xml:space="preserve">
+    <value>已停止。列表显示到目前为止找到的内容。</value>
+  </data>
+  <data name="LargeItemsEmptyIdle" xml:space="preserve">
+    <value>勾选驱动器并点击“扫描”。扫描时最大的文件和文件夹会在这里显示。</value>
+  </data>
+  <data name="LargeItemsEmptyScanning" xml:space="preserve">
+    <value>正在查找最大的项目…</value>
+  </data>
+  <data name="LargeItemsEmptyFiltered" xml:space="preserve">
+    <value>没有与筛选器匹配的内容。</value>
+  </data>
+  <data name="LargeItemsEmptyNone" xml:space="preserve">
+    <value>在已扫描的驱动器上没有找到任何内容。</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>{0} 已移入隔离区，保留 14 天</value>

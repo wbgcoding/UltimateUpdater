@@ -4944,13 +4944,13 @@ Mit Admin-Rechten fortfahren?</value>
     <value>{0} davon sind Computereinträge. Ihr Deinstallationsbefehl kann später mit Admin-Rechten laufen.</value>
   </data>
   <data name="CleanupLargeItemsButton" xml:space="preserve">
-    <value>Was ist noch groß?</value>
+    <value>Speicherverbrauch</value>
   </data>
   <data name="CleanupLargeItemsTooltip" xml:space="preserve">
-    <value>Zeigt die größten Dateien und Ordner eines Laufwerks, damit du sie selbst prüfen kannst.</value>
+    <value>Zeigt die größten Dateien und Ordner deiner Laufwerke, damit du sie selbst prüfen kannst.</value>
   </data>
   <data name="LargeItemsTitle" xml:space="preserve">
-    <value>Was ist noch groß?</value>
+    <value>Speicherverbrauch</value>
   </data>
   <data name="LargeItemsDrive" xml:space="preserve">
     <value>Laufwerk</value>
@@ -5008,6 +5008,54 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Das ließ sich nicht entfernen. Es ist vielleicht in Benutzung oder braucht Admin-Rechte.</value>
+  </data>
+  <data name="LargeItemsDrives" xml:space="preserve">
+    <value>Laufwerke</value>
+  </data>
+  <data name="LargeItemsDriveFree" xml:space="preserve">
+    <value>{0} frei</value>
+  </data>
+  <data name="LargeItemsDriveProgress" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="LargeItemsLastScan" xml:space="preserve">
+    <value>Zuletzt {0}</value>
+  </data>
+  <data name="LargeItemsLastRun" xml:space="preserve">
+    <value>Ergebnisse der letzten Suche ({0}). Durchsuche erneut für aktuelle Größen.</value>
+  </data>
+  <data name="LargeItemsFilterPlaceholder" xml:space="preserve">
+    <value>Nach Namen filtern</value>
+  </data>
+  <data name="LargeItemsAllDrives" xml:space="preserve">
+    <value>Alle Laufwerke</value>
+  </data>
+  <data name="LargeItemsAnySize" xml:space="preserve">
+    <value>Beliebige Größe</value>
+  </data>
+  <data name="LargeItemsMinSize" xml:space="preserve">
+    <value>Mindestgröße</value>
+  </data>
+  <data name="LargeItemsMinSizeOption" xml:space="preserve">
+    <value>Mindestens {0}</value>
+  </data>
+  <data name="LargeItemsShown" xml:space="preserve">
+    <value>{0} von {1} angezeigt</value>
+  </data>
+  <data name="LargeItemsStopped" xml:space="preserve">
+    <value>Gestoppt. Die Listen zeigen, was bisher gefunden wurde.</value>
+  </data>
+  <data name="LargeItemsEmptyIdle" xml:space="preserve">
+    <value>Hake die Laufwerke an und klicke auf Durchsuchen. Die größten Dateien und Ordner erscheinen hier schon während der Suche.</value>
+  </data>
+  <data name="LargeItemsEmptyScanning" xml:space="preserve">
+    <value>Suche nach den größten Einträgen…</value>
+  </data>
+  <data name="LargeItemsEmptyFiltered" xml:space="preserve">
+    <value>Nichts passt zum Filter.</value>
+  </data>
+  <data name="LargeItemsEmptyNone" xml:space="preserve">
+    <value>Auf den durchsuchten Laufwerken wurde nichts gefunden.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>{0} für 14 Tage in Quarantäne verschoben</value>

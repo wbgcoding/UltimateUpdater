@@ -4944,13 +4944,13 @@ Continue with admin rights?</value>
     <value>{0} of these are machine entries. Their uninstall command may later run with admin rights.</value>
   </data>
   <data name="CleanupLargeItemsButton" xml:space="preserve">
-    <value>What else is big?</value>
+    <value>Storage usage</value>
   </data>
   <data name="CleanupLargeItemsTooltip" xml:space="preserve">
-    <value>Lists the largest files and folders of a drive so you can check them yourself.</value>
+    <value>Lists the largest files and folders of your drives so you can check them yourself.</value>
   </data>
   <data name="LargeItemsTitle" xml:space="preserve">
-    <value>What else is big?</value>
+    <value>Storage usage</value>
   </data>
   <data name="LargeItemsDrive" xml:space="preserve">
     <value>Drive</value>
@@ -5008,6 +5008,54 @@ Continue with admin rights?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Could not remove it. It may be in use or need admin rights.</value>
+  </data>
+  <data name="LargeItemsDrives" xml:space="preserve">
+    <value>Drives</value>
+  </data>
+  <data name="LargeItemsDriveFree" xml:space="preserve">
+    <value>{0} free</value>
+  </data>
+  <data name="LargeItemsDriveProgress" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="LargeItemsLastScan" xml:space="preserve">
+    <value>Last scan: {0}</value>
+  </data>
+  <data name="LargeItemsLastRun" xml:space="preserve">
+    <value>Showing the results of the last scan ({0}). Scan again for current sizes.</value>
+  </data>
+  <data name="LargeItemsFilterPlaceholder" xml:space="preserve">
+    <value>Filter by name</value>
+  </data>
+  <data name="LargeItemsAllDrives" xml:space="preserve">
+    <value>All drives</value>
+  </data>
+  <data name="LargeItemsAnySize" xml:space="preserve">
+    <value>Any size</value>
+  </data>
+  <data name="LargeItemsMinSize" xml:space="preserve">
+    <value>Minimum size</value>
+  </data>
+  <data name="LargeItemsMinSizeOption" xml:space="preserve">
+    <value>At least {0}</value>
+  </data>
+  <data name="LargeItemsShown" xml:space="preserve">
+    <value>{0} of {1} shown</value>
+  </data>
+  <data name="LargeItemsStopped" xml:space="preserve">
+    <value>Stopped. The lists show what was found so far.</value>
+  </data>
+  <data name="LargeItemsEmptyIdle" xml:space="preserve">
+    <value>Tick the drives and press Scan. The largest files and folders appear here while it runs.</value>
+  </data>
+  <data name="LargeItemsEmptyScanning" xml:space="preserve">
+    <value>Looking for the largest items…</value>
+  </data>
+  <data name="LargeItemsEmptyFiltered" xml:space="preserve">
+    <value>Nothing matches the filter.</value>
+  </data>
+  <data name="LargeItemsEmptyNone" xml:space="preserve">
+    <value>Nothing found on the scanned drives.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>{0} moved to quarantine for 14 days</value>

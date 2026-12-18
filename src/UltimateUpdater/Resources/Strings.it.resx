@@ -4944,13 +4944,13 @@ Continuare con privilegi di amministratore?</value>
     <value>{0} di queste sono voci del computer. Il loro comando di disinstallazione potrebbe essere eseguito in seguito con diritti di amministratore.</value>
   </data>
   <data name="CleanupLargeItemsButton" xml:space="preserve">
-    <value>Cos'altro occupa spazio?</value>
+    <value>Utilizzo dello spazio di archiviazione</value>
   </data>
   <data name="CleanupLargeItemsTooltip" xml:space="preserve">
     <value>Mostra i file e le cartelle più grandi di un'unità, così può controllarli di persona.</value>
   </data>
   <data name="LargeItemsTitle" xml:space="preserve">
-    <value>Cos'altro occupa spazio?</value>
+    <value>Utilizzo dello spazio di archiviazione</value>
   </data>
   <data name="LargeItemsDrive" xml:space="preserve">
     <value>Unità</value>
@@ -5008,6 +5008,54 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Impossibile rimuoverlo. Potrebbe essere in uso o richiedere i diritti di amministratore.</value>
+  </data>
+  <data name="LargeItemsDrives" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="LargeItemsDriveFree" xml:space="preserve">
+    <value>{0} liberi</value>
+  </data>
+  <data name="LargeItemsDriveProgress" xml:space="preserve">
+    <value>{0} di {1}</value>
+  </data>
+  <data name="LargeItemsLastScan" xml:space="preserve">
+    <value>Ultima scansione: {0}</value>
+  </data>
+  <data name="LargeItemsLastRun" xml:space="preserve">
+    <value>Risultati dell’ultima scansione ({0}). Analizza di nuovo per vedere le dimensioni attuali.</value>
+  </data>
+  <data name="LargeItemsFilterPlaceholder" xml:space="preserve">
+    <value>Filtra per nome</value>
+  </data>
+  <data name="LargeItemsAllDrives" xml:space="preserve">
+    <value>Tutte le unità</value>
+  </data>
+  <data name="LargeItemsAnySize" xml:space="preserve">
+    <value>Qualsiasi dimensione</value>
+  </data>
+  <data name="LargeItemsMinSize" xml:space="preserve">
+    <value>Dimensione minima</value>
+  </data>
+  <data name="LargeItemsMinSizeOption" xml:space="preserve">
+    <value>Almeno {0}</value>
+  </data>
+  <data name="LargeItemsShown" xml:space="preserve">
+    <value>{0} di {1} mostrati</value>
+  </data>
+  <data name="LargeItemsStopped" xml:space="preserve">
+    <value>Interrotto. Gli elenchi mostrano quanto trovato finora.</value>
+  </data>
+  <data name="LargeItemsEmptyIdle" xml:space="preserve">
+    <value>Seleziona le unità e premi Analizza. I file e le cartelle più grandi compaiono qui durante l’analisi.</value>
+  </data>
+  <data name="LargeItemsEmptyScanning" xml:space="preserve">
+    <value>Ricerca degli elementi più grandi…</value>
+  </data>
+  <data name="LargeItemsEmptyFiltered" xml:space="preserve">
+    <value>Nessun elemento corrisponde al filtro.</value>
+  </data>
+  <data name="LargeItemsEmptyNone" xml:space="preserve">
+    <value>Nessun risultato nelle unità analizzate.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>{0} spostati in quarantena per 14 giorni</value>

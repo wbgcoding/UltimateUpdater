@@ -4944,13 +4944,13 @@ Continuați cu drepturi de administrator?</value>
     <value>{0} dintre acestea sunt intrări ale computerului. Comanda lor de dezinstalare poate rula ulterior cu drepturi de administrator.</value>
   </data>
   <data name="CleanupLargeItemsButton" xml:space="preserve">
-    <value>Ce altceva este mare?</value>
+    <value>Utilizarea spațiului de stocare</value>
   </data>
   <data name="CleanupLargeItemsTooltip" xml:space="preserve">
     <value>Afișează cele mai mari fișiere și foldere ale unei unități, ca să le puteți verifica singur.</value>
   </data>
   <data name="LargeItemsTitle" xml:space="preserve">
-    <value>Ce altceva este mare?</value>
+    <value>Utilizarea spațiului de stocare</value>
   </data>
   <data name="LargeItemsDrive" xml:space="preserve">
     <value>Unitate</value>
@@ -5008,6 +5008,54 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Nu s-a putut elimina. Poate fi în uz sau poate necesita drepturi de administrator.</value>
+  </data>
+  <data name="LargeItemsDrives" xml:space="preserve">
+    <value>Unități</value>
+  </data>
+  <data name="LargeItemsDriveFree" xml:space="preserve">
+    <value>{0} libere</value>
+  </data>
+  <data name="LargeItemsDriveProgress" xml:space="preserve">
+    <value>{0} din {1}</value>
+  </data>
+  <data name="LargeItemsLastScan" xml:space="preserve">
+    <value>Ultima scanare: {0}</value>
+  </data>
+  <data name="LargeItemsLastRun" xml:space="preserve">
+    <value>Se afișează rezultatele ultimei scanări ({0}). Scanează din nou pentru dimensiunile actuale.</value>
+  </data>
+  <data name="LargeItemsFilterPlaceholder" xml:space="preserve">
+    <value>Filtrează după nume</value>
+  </data>
+  <data name="LargeItemsAllDrives" xml:space="preserve">
+    <value>Toate unitățile</value>
+  </data>
+  <data name="LargeItemsAnySize" xml:space="preserve">
+    <value>Orice dimensiune</value>
+  </data>
+  <data name="LargeItemsMinSize" xml:space="preserve">
+    <value>Dimensiune minimă</value>
+  </data>
+  <data name="LargeItemsMinSizeOption" xml:space="preserve">
+    <value>Cel puțin {0}</value>
+  </data>
+  <data name="LargeItemsShown" xml:space="preserve">
+    <value>{0} din {1} afișate</value>
+  </data>
+  <data name="LargeItemsStopped" xml:space="preserve">
+    <value>Oprit. Listele arată ce s-a găsit până acum.</value>
+  </data>
+  <data name="LargeItemsEmptyIdle" xml:space="preserve">
+    <value>Bifează unitățile și apasă Scanează. Cele mai mari fișiere și foldere apar aici în timpul scanării.</value>
+  </data>
+  <data name="LargeItemsEmptyScanning" xml:space="preserve">
+    <value>Se caută cele mai mari elemente…</value>
+  </data>
+  <data name="LargeItemsEmptyFiltered" xml:space="preserve">
+    <value>Nimic nu se potrivește cu filtrul.</value>
+  </data>
+  <data name="LargeItemsEmptyNone" xml:space="preserve">
+    <value>Nu s-a găsit nimic pe unitățile scanate.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>{0} mutați în carantină pentru 14 zile</value>
