@@ -23,7 +23,7 @@ public class CustomCleanupPathValidatorTests
     [InlineData(@"C:\ProgramData\regid.1991-06.com.microsoft", "CustomTaskPathBlocked")]
     [InlineData(@"C:\ProgramData\REGID.2010-04.com.vendor\tags", "CustomTaskPathBlocked")]
     [InlineData(@"C:\Users", "CustomTaskPathBlocked")]
-    [InlineData(@"C:\Users\Person", "CustomTaskPathBlocked")]
+    [InlineData(@"C:\Users\someone", "CustomTaskPathBlocked")]
     [InlineData(@"C:\Users\Default\x", "CustomTaskPathBlocked")]
     [InlineData(@"\\server\share\x", "CustomTaskPathNotLocal")]
     [InlineData(@"\\?\C:\x", "CustomTaskPathNotLocal")]
@@ -58,13 +58,13 @@ public class CustomCleanupPathValidatorTests
     [InlineData(@"D:\Archive")]
     [InlineData(@"C:\ProgramData\Tool\Logs")]
     [InlineData(@"C:\Users\Public\Archive")]
-    [InlineData(@"C:\Users\Person\AppData\Local\Tool\Logs")]
-    [InlineData(@"C:\Users\Person\Downloads\Archive")]
+    [InlineData(@"C:\Users\someone\AppData\Local\Tool\Logs")]
+    [InlineData(@"C:\Users\someone\Downloads\Archive")]
     public void Ordinary_folders_are_allowed(string path) => Assert.True(Check(path).Allowed);
 
     [Fact]
     public void Filtered_downloads_are_allowed() =>
-        Assert.True(CustomCleanupPathValidator.Validate(@"C:\Users\Person\Downloads", CustomPathRole.Source,
+        Assert.True(CustomCleanupPathValidator.Validate(@"C:\Users\someone\Downloads", CustomPathRole.Source,
             filtered: true, action: CustomTaskAction.Delete, Probe).Allowed);
 
     [Theory]
@@ -177,9 +177,9 @@ public class CustomCleanupPathValidatorTests
             (@"C:\NativePrograms", true), (@"C:\SharedPrograms", true), (@"C:\ProgramData", false),
             (@"C:\ProgramData\UltimateUpdater", true), (@"C:\ProgramData\Microsoft", true),
             (@"C:\ProgramData\Package Cache", true), (@"C:\Users", false), (@"C:\Users\Public", false),
-            (@"C:\Users\Default", true), (@"C:\Users\Person", false), (@"D:\Profiles\MovedProfile", false),
-            (@"C:\Users\Person\AppData", false), (@"C:\Users\Person\AppData\Local", false),
-            (@"C:\Users\Person\AppData\Roaming", false), (@"C:\Users\Person\AppData\LocalLow", false),
+            (@"C:\Users\Default", true), (@"C:\Users\someone", false), (@"D:\Profiles\MovedProfile", false),
+            (@"C:\Users\someone\AppData", false), (@"C:\Users\someone\AppData\Local", false),
+            (@"C:\Users\someone\AppData\Roaming", false), (@"C:\Users\someone\AppData\LocalLow", false),
             (@"D:\RedirectedLocal", false), (@"D:\RedirectedRoaming", false), (@"D:\RedirectedLow", false),
             (@"D:\App", true), (@"D:\AppData", true), (@"D:\AppLocal", true),
             (@"D:\UserQuarantine", true), (@"D:\MachineQuarantine", true)
@@ -187,7 +187,7 @@ public class CustomCleanupPathValidatorTests
             yield return [Path.GetPathRoot(path)!, path, below, false];
 
         foreach (var name in new[] { "Desktop", "Documents", "Pictures", "Music", "Videos", "Downloads", "OneDrive" })
-            yield return [@"C:\", Path.Combine(@"C:\Users\Person", name), false, true];
+            yield return [@"C:\", Path.Combine(@"C:\Users\someone", name), false, true];
     }
 
     private static CustomPathVerdict Destination(string path, string? source) =>
@@ -199,15 +199,15 @@ public class CustomCleanupPathValidatorTests
 
     private static readonly string[] KnownUserFolders =
     [
-        @"C:\Users\Person\Documents", @"C:\Users\Person\Pictures", @"C:\Users\Person\Music", @"C:\Users\Person\Videos",
-        @"C:\Users\Person\Downloads"
+        @"C:\Users\someone\Documents", @"C:\Users\someone\Pictures", @"C:\Users\someone\Music", @"C:\Users\someone\Videos",
+        @"C:\Users\someone\Downloads"
     ];
 
     [Theory]
     [InlineData(@"C:\")]
-    [InlineData(@"C:\Users\Person")]
-    [InlineData(@"C:\Users\Person\Documents")]
-    [InlineData(@"C:\Users\Person\Downloads")]
+    [InlineData(@"C:\Users\someone")]
+    [InlineData(@"C:\Users\someone\Documents")]
+    [InlineData(@"C:\Users\someone\Downloads")]
     public void A_program_folder_too_broad_to_protect_is_no_blocked_root(string baseDirectory) =>
         Assert.Null(CleanupSafety.InstallFolderToBlock(baseDirectory, KnownUserFolders));
 
@@ -228,17 +228,17 @@ public class CustomCleanupPathValidatorTests
     [Theory]
     [InlineData(@"D:\Tools\UltimateUpdater")]
     [InlineData(@"C:\Program Files\Ultimate Updater")]
-    [InlineData(@"C:\Users\Person\Documents\Portable\UltimateUpdater")]
+    [InlineData(@"C:\Users\someone\Documents\Portable\UltimateUpdater")]
     public void A_program_folder_of_its_own_stays_a_blocked_root(string baseDirectory) =>
         Assert.Equal(baseDirectory, CleanupSafety.InstallFolderToBlock(baseDirectory, KnownUserFolders));
 
     /// <summary>The app started from the profile root (a portable copy dropped there, a test rig that pushes the exe
     /// there): the files of the profile must still be offered, while the exe and its data stay protected.</summary>
     [Theory]
-    [InlineData(@"C:\Users\Person\Documents\big.iso")]
-    [InlineData(@"C:\Users\Person\Documents\Projects\Render\scene.exr")]
-    [InlineData(@"C:\Users\Person\Downloads\setup.exe")]
-    [InlineData(@"C:\Users\Person\Videos\holiday.mp4")]
+    [InlineData(@"C:\Users\someone\Documents\big.iso")]
+    [InlineData(@"C:\Users\someone\Documents\Projects\Render\scene.exr")]
+    [InlineData(@"C:\Users\someone\Downloads\setup.exe")]
+    [InlineData(@"C:\Users\someone\Videos\holiday.mp4")]
     [InlineData(@"C:\LargeStuff\disk.img")]
     public void A_file_of_the_profile_is_offered_while_the_program_runs_from_the_profile_root(string file)
     {
@@ -251,8 +251,8 @@ public class CustomCleanupPathValidatorTests
     [Theory]
     [InlineData(@"C:\Windows\Installer\setup.msi")]
     [InlineData(@"C:\Program Files\App\app.dll")]
-    [InlineData(@"C:\Users\Person\data\app.log")]
-    [InlineData(@"C:\Users\Person\pagefile.sys")]
+    [InlineData(@"C:\Users\someone\data\app.log")]
+    [InlineData(@"C:\Users\someone\pagefile.sys")]
     public void System_and_own_places_stay_protected_while_the_program_runs_from_the_profile_root(string file)
     {
         var verdict = CustomCleanupPathValidator.Validate(Path.GetDirectoryName(file), CustomPathRole.Source,
@@ -264,10 +264,10 @@ public class CustomCleanupPathValidatorTests
     private sealed class ProfileRootProbe : FakeProbe
     {
         public override string? GetFolder(CustomProtectedFolder folder) => folder == CustomProtectedFolder.Install
-            ? CleanupSafety.InstallFolderToBlock(@"C:\Users\Person", KnownUserFolders)
+            ? CleanupSafety.InstallFolderToBlock(@"C:\Users\someone", KnownUserFolders)
             : base.GetFolder(folder);
 
-        public override bool IsOwnPath(string path) => path.StartsWith(@"C:\Users\Person\data", StringComparison.OrdinalIgnoreCase);
+        public override bool IsOwnPath(string path) => path.StartsWith(@"C:\Users\someone\data", StringComparison.OrdinalIgnoreCase);
     }
 
     internal class FakeProbe : ICustomPathProbe
@@ -297,7 +297,7 @@ public class CustomCleanupPathValidatorTests
         public bool CanCreateDirectory(string path) => path != @"D:\Admin";
         public virtual bool IsOwnPath(string path) => path is @"D:\OwnParent" or @"D:\OwnParent\Own";
         public IReadOnlyList<string> ReadProfileRoots(string windows) => [@"D:\Profiles\MovedProfile"];
-        public IReadOnlyList<string> ReadOtherAccountProfileRoots(string windows) => [@"C:\Users\Other", @"D:\Profiles\MovedProfile"];
+        public IReadOnlyList<string> ReadOtherAccountProfileRoots(string windows) => [@"C:\Users\guest", @"D:\Profiles\MovedProfile"];
 
         public virtual string? GetFolder(CustomProtectedFolder folder) => folder switch
         {
@@ -308,7 +308,7 @@ public class CustomCleanupPathValidatorTests
             CustomProtectedFolder.CommonProgramFilesX86 => @"C:\SharedPrograms",
             CustomProtectedFolder.ProgramData => @"C:\ProgramData",
             CustomProtectedFolder.UserProfiles => @"C:\Users",
-            CustomProtectedFolder.Profile => @"C:\Users\Person",
+            CustomProtectedFolder.Profile => @"C:\Users\someone",
             CustomProtectedFolder.LocalAppData => @"D:\RedirectedLocal",
             CustomProtectedFolder.RoamingAppData => @"D:\RedirectedRoaming",
             CustomProtectedFolder.LocalAppDataLow => @"D:\RedirectedLow",
@@ -317,7 +317,7 @@ public class CustomCleanupPathValidatorTests
             CustomProtectedFolder.AppLocalData => @"D:\AppLocal",
             CustomProtectedFolder.UserQuarantine => @"D:\UserQuarantine",
             CustomProtectedFolder.MachineQuarantine => @"D:\MachineQuarantine",
-            _ => Path.Combine(@"C:\Users\Person", folder.ToString())
+            _ => Path.Combine(@"C:\Users\someone", folder.ToString())
         };
     }
 }

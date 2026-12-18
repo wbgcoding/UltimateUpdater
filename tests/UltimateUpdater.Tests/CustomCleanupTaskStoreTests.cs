@@ -365,7 +365,7 @@ public sealed class CustomCleanupTaskStoreTests : IDisposable
             CustomProtectedFolder.ProgramFiles => @"C:\Program Files",
             CustomProtectedFolder.ProgramData => @"C:\ProgramData",
             CustomProtectedFolder.UserProfiles => @"C:\Users",
-            CustomProtectedFolder.Profile => @"C:\Users\Person",
+            CustomProtectedFolder.Profile => @"C:\Users\someone",
             _ => null
         };
     }

@@ -55,8 +55,8 @@ public class CustomTaskWorkerValidationTests
     }
 
     [Theory]
-    [InlineData(@"C:\Users\Other\Documents")]
-    [InlineData(@"C:\Users\Other")]
+    [InlineData(@"C:\Users\guest\Documents")]
+    [InlineData(@"C:\Users\guest")]
     [InlineData(@"D:\Profiles\MovedProfile\Downloads")]
     public void A_source_in_another_profile_is_refused(string source) =>
         Assert.Equal("CustomTaskPathOtherUser", Check(Task(source)).ReasonKey);
@@ -66,7 +66,7 @@ public class CustomTaskWorkerValidationTests
     {
         var task = Task();
         task.Action = CustomTaskAction.Move;
-        task.DestinationFolder = @"C:\Users\Other\Archive";
+        task.DestinationFolder = @"C:\Users\guest\Archive";
 
         Assert.Equal("CustomTaskPathOtherUser", Check(task).ReasonKey);
     }
@@ -74,7 +74,7 @@ public class CustomTaskWorkerValidationTests
     [Fact]
     public void The_own_profile_stays_reachable()
     {
-        Assert.NotNull(Check(Task(@"C:\Users\Person\AppData\Local\Tool\Logs")).Task);
+        Assert.NotNull(Check(Task(@"C:\Users\someone\AppData\Local\Tool\Logs")).Task);
     }
 
     [Theory]
