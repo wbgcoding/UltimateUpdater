@@ -27,9 +27,42 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
 
         foreach (var item in items)
             item.PropertyChanged += OnItemPropertyChanged;
+
+        BrowserTiles = Key == CleanupGroupKey.Browser ? BuildBrowserTiles(items) : [];
     }
 
     public CleanupGroupKey Key { get; }
+
+    /// <summary>The Browser section's one tile per installed browser, each holding that browser's data rows as sub-rows. Empty for every other section, and for a Browser section with a row that names no browser (the flat list then shows).</summary>
+    public IReadOnlyList<CleanupBrowserTileViewModel> BrowserTiles { get; }
+
+    /// <summary>The section shows tiles instead of one flat list.</summary>
+    public bool HasBrowserTiles => BrowserTiles.Count > 0;
+
+    /// <summary>The section shows the flat row list: every section but a Browser section that has tiles.</summary>
+    public bool ShowsFlatItems => !HasBrowserTiles;
+
+    private IReadOnlyList<CleanupBrowserTileViewModel> BuildBrowserTiles(IReadOnlyList<CleanupItemViewModel> items)
+    {
+        if (items.Count == 0 || items.Any(i => i.Target.Browser is null))
+            return [];
+
+        return items
+            .GroupBy(i => i.Target.Browser!.Browser.Id)
+            .Select(g => new CleanupBrowserTileViewModel(g.First().Target.Browser!.Browser, g.ToList(), _skipsForMissingAdmin))
+            .ToList();
+    }
+
+    /// <summary>The tile that holds this row, null when the section shows no tiles.</summary>
+    internal CleanupBrowserTileViewModel? TileOf(CleanupItemViewModel item) =>
+        BrowserTiles.FirstOrDefault(t => t.Children.Contains(item));
+
+    /// <summary>Tells every tile to re-read the brushes it resolved by hand, after a theme switch.</summary>
+    public void RefreshThemeBrushes()
+    {
+        foreach (var tile in BrowserTiles)
+            tile.RefreshThemeBrushes();
+    }
 
     /// <summary>Whether the section's body is open. The header's expander is bound two-way to it, so the window's expand and collapse commands, the saved set and a click all end up in one place.</summary>
     [ObservableProperty]
@@ -49,6 +82,8 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedCountText));
         OnPropertyChanged(nameof(SelectedBytes));
         OnPropertyChanged(nameof(ChosenSizeText));
+        foreach (var tile in BrowserTiles)
+            tile.RefreshFilter();
     }
 
     /// <summary>The window's "rescan just this category" command; the header's right-click menu runs it with this group as parameter.</summary>
@@ -345,10 +380,15 @@ public sealed partial class CleanupGroupViewModel : ObservableObject
         OnPropertyChanged(nameof(SelectedCountText));
         OnPropertyChanged(nameof(SelectedBytes));
         OnPropertyChanged(nameof(ChosenSizeText));
+        foreach (var tile in BrowserTiles)
+            tile.RefreshAdminDependentTotals();
     }
 
     public void RefreshLocalizedText()
     {
+        foreach (var tile in BrowserTiles)
+            tile.RefreshLocalizedText();
+
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(RescanHeader));
         OnPropertyChanged(nameof(SelectedRiskHint));

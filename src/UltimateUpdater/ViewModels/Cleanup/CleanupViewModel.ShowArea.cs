@@ -21,6 +21,9 @@ public partial class CleanupViewModel
             ShowAllCategories = true;
 
         group.IsExpanded = true;
+        if (group.TileOf(item) is { } tile)
+            tile.IsExpanded = true;
+
         item.IsDetailsExpanded = true;
         ScrollToItemRequested?.Invoke(this, item.Target.Id);
     }
