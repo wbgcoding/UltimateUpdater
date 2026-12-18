@@ -3513,7 +3513,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>重置失败次数</value>
   </data>
   <data name="RowTagMajor" xml:space="preserve">
-    <value>主版本</value>
+    <value>重大更新</value>
   </data>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>新的主版本号。这类更新改动更大，也更容易导致问题。</value>

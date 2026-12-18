@@ -3513,7 +3513,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Réinitialiser le compteur d'échecs</value>
   </data>
   <data name="RowTagMajor" xml:space="preserve">
-    <value>Version majeure</value>
+    <value>Mise à jour majeure</value>
   </data>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Un nouveau numéro de version principal. Ces mises à jour changent davantage de choses et cassent plus souvent quelque chose.</value>

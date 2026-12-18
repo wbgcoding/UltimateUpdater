@@ -3513,7 +3513,7 @@ Continuar com direitos de administrador?</value>
     <value>Repor o contador de falhas</value>
   </data>
   <data name="RowTagMajor" xml:space="preserve">
-    <value>Versão principal</value>
+    <value>Atualização importante</value>
   </data>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Um novo número de versão principal. Essas atualizações mudam mais coisas e quebram algo com mais frequência.</value>

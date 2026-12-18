@@ -3513,7 +3513,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>失敗回数をリセット</value>
   </data>
   <data name="RowTagMajor" xml:space="preserve">
-    <value>メジャー版</value>
+    <value>大型アップデート</value>
   </data>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>新しいメジャーバージョン番号です。このような更新は変更が大きく、不具合も起きやすくなります。</value>

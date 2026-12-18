@@ -3513,7 +3513,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Resetează contorul de erori</value>
   </data>
   <data name="RowTagMajor" xml:space="preserve">
-    <value>Versiune majoră</value>
+    <value>Actualizare majoră</value>
   </data>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Un nou număr de versiune principală. Astfel de actualizări schimbă mai multe și strică mai des câte ceva.</value>

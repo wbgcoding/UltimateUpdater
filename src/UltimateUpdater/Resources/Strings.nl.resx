@@ -3513,7 +3513,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Foutenteller resetten</value>
   </data>
   <data name="RowTagMajor" xml:space="preserve">
-    <value>Hoofdversie</value>
+    <value>Grote update</value>
   </data>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Een nieuw hoofdversienummer. Zulke updates veranderen meer en maken vaker iets kapot.</value>

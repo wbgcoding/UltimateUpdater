@@ -3513,7 +3513,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Azzera il contatore degli errori</value>
   </data>
   <data name="RowTagMajor" xml:space="preserve">
-    <value>Versione principale</value>
+    <value>Aggiornamento importante</value>
   </data>
   <data name="RowTagMajorTooltip" xml:space="preserve">
     <value>Un nuovo numero di versione principale. Questi aggiornamenti cambiano di più e rompono più spesso qualcosa.</value>
