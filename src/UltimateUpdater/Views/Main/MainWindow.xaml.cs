@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls.Primitives;
@@ -295,8 +295,9 @@ public partial class MainWindow : FluentWindow
         Toolbar.ToolbarUninstallerLabel.Visibility = uninstaller is null ? Visibility.Collapsed : Visibility.Visible;
 
         var startup = showStartup ? _viewModel.Loc["StartupTitle"] : null;
-        if (!Equals(Toolbar.ToolbarStartupButton.Content, startup))
-            Toolbar.ToolbarStartupButton.Content = startup;
+        if (!Equals(Toolbar.ToolbarStartupLabel.Text, startup ?? string.Empty))
+            Toolbar.ToolbarStartupLabel.Text = startup ?? string.Empty;
+        Toolbar.ToolbarStartupLabel.Visibility = startup is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     /// <summary>Which toolbar buttons show their text in a window of this width; the others keep icon and tooltip.</summary>

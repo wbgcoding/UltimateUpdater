@@ -1,4 +1,4 @@
-<UserControl x:Class="UltimateUpdater.Views.Main.MainToolbar"
+﻿<UserControl x:Class="UltimateUpdater.Views.Main.MainToolbar"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -168,7 +168,14 @@
                 <ui:Button x:Name="ToolbarStartupButton" Command="{Binding ShowStartupManagerCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"
                            ToolTip="{Binding Loc[StartupTitle], Converter={StaticResource ShortcutTooltip}, ConverterParameter=StartupTitle}"
                            AutomationProperties.Name="{Binding Loc[StartupTitle]}">
-                    <ui:Button.Icon><ui:SymbolIcon x:Name="ToolbarStartupIcon" Symbol="Rocket24" FontSize="20"/></ui:Button.Icon>
+                    <!-- Plain Content like its neighbours: the Icon slot plus a text label made this button taller than the others.
+                         The gauge matches the Startup apps page of the Windows Task Manager. -->
+                    <ui:Button.Content>
+                      <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon x:Name="ToolbarStartupIcon" Symbol="TopSpeed24" FontSize="20" Width="20" Height="20" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ToolbarStartupLabel" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                      </StackPanel>
+                    </ui:Button.Content>
                 </ui:Button>
                 <ui:Button Command="{Binding ShowHistoryCommand}" Appearance="Secondary" Padding="11,8" Margin="0,0,8,0"
                            ToolTip="{Binding Loc[HistoryButton], Converter={StaticResource ShortcutTooltip}, ConverterParameter=HistoryButton}"

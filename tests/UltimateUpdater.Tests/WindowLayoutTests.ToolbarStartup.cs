@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using UltimateUpdater.Models;
 using UltimateUpdater.Views.Main;
@@ -24,7 +24,7 @@ public partial class WindowLayoutTests
         var off = new List<string>();
         object? startupLabel = null;
         object? uninstallerLabel = null;
-        double startupX = 0, uninstallerX = 0, rowDelta = 0;
+        double startupX = 0, uninstallerX = 0, rowDelta = 0, heightDelta = 0;
         string? tooltip = null;
 
         WpfHarness.OnUiThread(() =>
@@ -43,7 +43,8 @@ public partial class WindowLayoutTests
             var (showUninstaller, showStartup) = MainWindow.ToolbarLabelsShownAt(windowWidth);
             window.Toolbar.ToolbarUninstallerLabel.Text = showUninstaller ? viewModel.ToolbarUninstallerText : string.Empty;
             window.Toolbar.ToolbarUninstallerLabel.Visibility = showUninstaller ? Visibility.Visible : Visibility.Collapsed;
-            startup.Content = showStartup ? viewModel.Loc["StartupTitle"] : null;
+            window.Toolbar.ToolbarStartupLabel.Text = showStartup ? viewModel.Loc["StartupTitle"] : string.Empty;
+            window.Toolbar.ToolbarStartupLabel.Visibility = showStartup ? Visibility.Visible : Visibility.Collapsed;
             result = WpfHarness.RenderWindow(window, $"main-startup-button-{language}-{windowWidth}", windowWidth, 700);
 
             startupX = startup.TranslatePoint(default, content).X;
@@ -51,7 +52,8 @@ public partial class WindowLayoutTests
             rowDelta = Math.Abs(
                 (startup.TranslatePoint(default, content).Y + startup.ActualHeight / 2)
                 - (uninstaller.TranslatePoint(default, content).Y + uninstaller.ActualHeight / 2));
-            startupLabel = startup.Content;
+            startupLabel = window.Toolbar.ToolbarStartupLabel.Text;
+            heightDelta = Math.Abs(startup.ActualHeight - uninstaller.ActualHeight);
             uninstallerLabel = window.Toolbar.ToolbarUninstallerLabel.Text;
             tooltip = startup.ToolTip?.ToString();
             Assert.True(startup.ActualWidth > 0, "the Startup button is not shown");
@@ -71,6 +73,7 @@ public partial class WindowLayoutTests
         AssertRendered(result);
         Assert.True(startupX > uninstallerX, $"[{language} {windowWidth}] Startup x {startupX:0} is not right of the uninstaller x {uninstallerX:0}");
         Assert.True(rowDelta < 8, $"[{language} {windowWidth}] the two buttons are {rowDelta:0.#} px apart vertically");
+        Assert.True(heightDelta < 0.5, $"[{language} {windowWidth}] the Startup button is {heightDelta:0.#} px taller or shorter than the uninstaller button");
         Assert.Contains("Ctrl+T", tooltip);
         Assert.Equal(windowWidth >= MainWindow.StartupLabelMinWidth, startupLabel is string { Length: > 0 });
         Assert.Equal(windowWidth >= MainWindow.UninstallerLabelMinWidth, uninstallerLabel is string { Length: > 0 });
