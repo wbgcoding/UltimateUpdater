@@ -4398,7 +4398,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Gespeicherte Kopien von Webseiten und Bildern. Seiten laden danach beim ersten Mal etwas langsamer.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>Die Liste der besuchten Seiten. Lesezeichen und Passwörter bleiben.</value>
+    <value>Die Liste der besuchten Seiten. Downloads, Lesezeichen und Passwörter bleiben.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Kleine Dateien, die Webseiten speichern, auch deine Anmeldungen. Lesezeichen und gespeicherte Passwörter bleiben.</value>
@@ -4423,6 +4423,24 @@ Mit Admin-Rechten fortfahren?</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>Der Browser schlägt frühere Formulareingaben nicht mehr vor.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: Website-Cache</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: Downloadverlauf</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Skripte, Grafikdaten und Offline-Kopien, die Webseiten für einen schnelleren Start speichern. Seiten laden danach beim ersten Mal etwas langsamer.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>Die Liste der heruntergeladenen Dateien. Die Dateien selbst bleiben auf deinem PC.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>Seiten laden danach beim ersten Mal etwas langsamer, Seiten mit Offline-Funktion laden ihre Daten neu.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>Die Downloadliste des Browsers ist leer. Heruntergeladene Dateien werden nicht entfernt.</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Cookies oder Sitzungen sind angehakt: Du wirst auf Webseiten abgemeldet.</value>

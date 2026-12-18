@@ -59,12 +59,13 @@ def nuspec_info(folder: Path):
 def shipped_packages():
     assets = json.loads(ASSETS.read_text(encoding="utf-8"))
     target = next(t for name, t in assets["targets"].items() if name.endswith("/win-x64"))
+    direct = {name for fw in assets["project"]["frameworks"].values() for name in fw.get("dependencies", {})}
     result = []
     for key, value in sorted(target.items()):
         if value.get("type") != "package":
             continue
         files = list(value.get("compile", {})) + list(value.get("runtime", {})) + list(value.get("native", {}))
-        if any(not f.endswith("_._") for f in files):
+        if key.partition("/")[0] in direct or any(not f.endswith("_._") for f in files):
             pid, _, version = key.partition("/")
             result.append((pid, version))
     return result

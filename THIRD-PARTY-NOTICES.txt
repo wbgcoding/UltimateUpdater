@@ -1748,6 +1748,16 @@ Copyright: © Microsoft Corporation. All rights reserved.
 This package ships no licence file. Its licence is MIT (https://licenses.nuget.org/MIT); the full text is available there.
 
 ==============================================================================
+Microsoft.Data.Sqlite 11.0.1
+==============================================================================
+
+Licence: MIT
+Project: https://docs.microsoft.com/dotnet/standard/data/sqlite/
+Copyright: © Microsoft Corporation. All rights reserved.
+
+This package ships no licence file. Its licence is MIT (https://licenses.nuget.org/MIT); the full text is available there.
+
+==============================================================================
 Raffinert.FuzzySharp 7.0.0
 ==============================================================================
 

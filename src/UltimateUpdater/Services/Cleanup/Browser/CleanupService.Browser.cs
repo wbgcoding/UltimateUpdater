@@ -10,12 +10,16 @@ public partial class CleanupService
     /// <summary>Test seam: answers "is a process of one of these names running"; null asks the system.</summary>
     internal Func<IReadOnlyList<string>, bool>? BrowserRunningProbe { get; set; }
 
+    /// <summary>Test seam: runs after a database cleanup's deletes are committed (see
+    /// <see cref="BrowserDatabaseCleaner.Clean"/>); an exception from it must end with the database restored.</summary>
+    internal Action? BrowserDatabaseAfterModified { get; set; }
+
     private BrowserRoots Roots => BrowserRootsOverride ?? BrowserRoots.Current();
 
     /// <summary>The folder a profile's data of this kind lives in, or null when the browser has none for it
     /// (Firefox without a local cache folder).</summary>
     private static string? BrowserRootFor(BrowserDataSpec spec, BrowserProfile profile) =>
-        spec.Kind == BrowserDataKind.Cache ? profile.CacheRoot : profile.DataRoot;
+        spec.Kind is BrowserDataKind.Cache or BrowserDataKind.WebsiteCache ? profile.CacheRoot : profile.DataRoot;
 
     /// <summary>
     /// Measures what a browser row would remove: for each profile, the allowed entries of its data kind and
@@ -84,6 +88,20 @@ public partial class CleanupService
                 }
             }
 
+            foreach (var job in BrowserDataSafety.DatabaseJobsFor(spec.Browser.Family, spec.Kind))
+            {
+                var database = Path.Combine(root, job.Relative);
+                if (!BrowserDataSafety.IsAllowedDatabase(database, spec.Kind, root, spec.Browser.Family, Roots)
+                    || !File.Exists(database))
+                {
+                    continue;
+                }
+
+                var measured = BrowserDatabaseCleaner.Measure(database, job.Operation);
+                if (measured > 0)
+                    Count(measured, new FileInfo(database).LastWriteTimeUtc);
+            }
+
             if (profileFiles == 0)
                 continue;
 
@@ -91,7 +109,7 @@ public partial class CleanupService
             files += profileFiles;
             entries.Add(new CleanupEntry(
                 root, profile.Name, profileBytes, profileFiles, oldest, newest,
-                spec.Kind == BrowserDataKind.Cache ? CleanupEntryType.Cache : CleanupEntryType.Other));
+                spec.Kind is BrowserDataKind.Cache or BrowserDataKind.WebsiteCache ? CleanupEntryType.Cache : CleanupEntryType.Other));
         }
 
         var (capped, omittedCount, omittedBytes) = CapEntries(entries.OrderByDescending(e => e.Bytes).ToList());
@@ -188,6 +206,9 @@ public partial class CleanupService
                 progress?.Report(new CleanupProgress(path, 0, tally.Freed));
             }
 
+            if (!tally.OpenedMeanwhile)
+                CleanBrowserDatabases(target, spec, root, tally, progress, cancellationToken, pause, running);
+
             if (tally.OpenedMeanwhile)
             {
                 openedMeanwhile = true;
@@ -199,6 +220,56 @@ public partial class CleanupService
             tally.Freed, tally.Deleted, tally.Skipped, tally.SkippedBytes,
             ProtectedFiles: tally.Protected, ProtectedBytes: tally.ProtectedBytes,
             BrowserRunning: openedMeanwhile && tally.Deleted == 0);
+    }
+
+    /// <summary>
+    /// Runs the database jobs of the row's data kind in one profile: each only when the exact file passes the
+    /// database gate and the browser is still closed (asked again, a pause may have outlasted that). The outcome is
+    /// counted like a file: a cleaned database is one deleted item with the bytes it gave back, anything else
+    /// (unrecognised file, an error that was rolled back) is skipped.
+    /// </summary>
+    private void CleanBrowserDatabases(
+        CleanupTarget target, BrowserDataSpec spec, string root, BrowserTally tally,
+        IProgress<CleanupProgress>? progress, CancellationToken cancellationToken, PauseGate? pause,
+        Func<IReadOnlyList<string>, bool> running)
+    {
+        foreach (var job in BrowserDataSafety.DatabaseJobsFor(spec.Browser.Family, spec.Kind))
+        {
+            var database = Path.Combine(root, job.Relative);
+            if (!BrowserDataSafety.IsAllowedDatabase(database, spec.Kind, root, spec.Browser.Family, Roots)
+                || !File.Exists(database))
+            {
+                continue;
+            }
+
+            pause?.WaitReportingPause(cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (running(spec.Browser.ProcessNames))
+            {
+                logging.Info($"Cleanup: '{target.Id}' stopped, {spec.Browser.DisplayName} was opened meanwhile.");
+                tally.OpenedMeanwhile = true;
+                return;
+            }
+
+            var estimate = BrowserDatabaseCleaner.Measure(database, job.Operation);
+            var result = BrowserDatabaseCleaner.Clean(
+                database, job.Operation, message => logging.Warn($"Cleanup: {message}"), BrowserDatabaseAfterModified);
+            switch (result.Status)
+            {
+                case BrowserDatabaseStatus.Cleaned:
+                    tally.Freed += result.FreedBytes;
+                    tally.Deleted++;
+                    break;
+                case BrowserDatabaseStatus.NothingToRemove:
+                    break;
+                default:
+                    tally.Skipped++;
+                    tally.SkippedBytes += estimate;
+                    break;
+            }
+
+            progress?.Report(new CleanupProgress(database, 0, tally.Freed));
+        }
     }
 
     private sealed class BrowserTally

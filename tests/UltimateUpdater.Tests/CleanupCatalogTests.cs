@@ -26,7 +26,7 @@ public class CleanupCatalogTests
     }
 
     [Fact]
-    public void Browser_rows_are_default_off_and_only_the_cache_row_runs_unattended_or_in_bulk()
+    public void Browser_rows_are_default_off_and_only_the_two_cache_rows_run_unattended_or_in_bulk()
     {
         var rows = BuildWithBrowsers().Where(t => t.Kind == CleanupKind.BrowserData).ToList();
 
@@ -38,9 +38,10 @@ public class CleanupCatalogTests
             Assert.NotNull(row.Browser);
             Assert.StartsWith("browser:", row.Id, StringComparison.Ordinal);
             Assert.Equal([row.Browser!.Browser.DisplayName], row.TitleArguments);
-            Assert.Equal(row.Browser.Kind == BrowserDataKind.Cache ? CleanupRiskLevel.Safe : CleanupRiskLevel.Considered, row.RiskLevel);
-            Assert.True(row.Browser.Kind == BrowserDataKind.Cache == CleanupHeadlessRules.AllowsUnattended(row), row.Id);
-            Assert.True(row.Browser.Kind == BrowserDataKind.Cache == CleanupHeadlessRules.AllowsBulkSelection(row), row.Id);
+            var isCache = row.Browser.Kind is BrowserDataKind.Cache or BrowserDataKind.WebsiteCache;
+            Assert.Equal(isCache ? CleanupRiskLevel.Safe : CleanupRiskLevel.Considered, row.RiskLevel);
+            Assert.True(isCache == CleanupHeadlessRules.AllowsUnattended(row), row.Id);
+            Assert.True(isCache == CleanupHeadlessRules.AllowsBulkSelection(row), row.Id);
         });
     }
 
@@ -49,13 +50,14 @@ public class CleanupCatalogTests
     {
         var ids = BuildWithBrowsers().Select(t => t.Id).ToHashSet();
 
-        foreach (var kind in new[] { "cache", "history", "cookies", "sessions" })
+        foreach (var kind in new[] { "cache", "websitecache", "history", "downloads", "cookies", "sessions" })
             Assert.Contains($"browser:edge:{kind}", ids);
 
-        foreach (var kind in new[] { "cache", "cookies", "sessions", "formdata" })
+        foreach (var kind in new[] { "cache", "downloads", "cookies", "sessions", "formdata" })
             Assert.Contains($"browser:firefox:{kind}", ids);
 
         Assert.DoesNotContain("browser:firefox:history", ids);
+        Assert.DoesNotContain("browser:firefox:websitecache", ids);
         Assert.DoesNotContain("browser:edge:formdata", ids);
     }
 

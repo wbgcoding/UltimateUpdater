@@ -133,9 +133,9 @@ public class BrowserDataSafetyTests
     public void A_path_with_dot_dot_that_leaves_the_entry_is_refused()
     {
         var cache = Path.Combine(ChromiumProfile, "GPUCache");
-        Assert.True(BrowserDataSafety.IsAllowed(cache, BrowserDataKind.Cache, ChromiumProfile, null, Roots));
+        Assert.True(BrowserDataSafety.IsAllowed(cache, BrowserDataKind.WebsiteCache, ChromiumProfile, null, Roots));
         Assert.False(BrowserDataSafety.IsAllowed(
-            Path.Combine(cache, "..", "Login Data"), BrowserDataKind.Cache, ChromiumProfile, null, Roots));
+            Path.Combine(cache, "..", "Login Data"), BrowserDataKind.WebsiteCache, ChromiumProfile, null, Roots));
         Assert.False(BrowserDataSafety.IsAllowed(
             Path.Combine(cache, "..", "Bookmarks"), BrowserDataKind.History, ChromiumProfile, null, Roots));
 

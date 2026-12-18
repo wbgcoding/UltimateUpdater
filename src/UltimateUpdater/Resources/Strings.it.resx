@@ -4398,7 +4398,7 @@ Continuare con privilegi di amministratore?</value>
     <value>Copie salvate di pagine web e immagini. Le pagine si caricano un po' più lentamente la prima volta dopo.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>L'elenco delle pagine visitate. Segnalibri e password restano.</value>
+    <value>L'elenco delle pagine visitate. Download, segnalibri e password restano.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Piccoli file salvati dai siti web, inclusi i tuoi accessi. Segnalibri e password salvate restano.</value>
@@ -4423,6 +4423,24 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>Il browser non suggerisce più i dati dei moduli precedenti.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: cache dei siti web</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: cronologia download</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Script, dati grafici e copie offline che i siti web conservano per avviarsi più in fretta. I siti si caricano un po' più lentamente la prima volta dopo.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>L'elenco dei file scaricati. I file stessi restano sul PC.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>I siti si caricano un po' più lentamente la prima volta dopo, quelli con funzione offline scaricano di nuovo i loro dati.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>L'elenco dei download del browser è vuoto. I file scaricati non vengono rimossi.</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Cookie o sessioni sono selezionati: verrai disconnesso dai siti web.</value>

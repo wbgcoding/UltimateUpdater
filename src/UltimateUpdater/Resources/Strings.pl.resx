@@ -4398,7 +4398,7 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>Zapisane kopie stron internetowych i obrazów. Strony ładują się potem za pierwszym razem nieco wolniej.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>Lista odwiedzonych stron. Zakładki i hasła pozostają.</value>
+    <value>Lista odwiedzonych stron. Pobrane pliki, zakładki i hasła pozostają.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Małe pliki zapisywane przez witryny, także Twoje logowania. Zakładki i zapisane hasła pozostają.</value>
@@ -4423,6 +4423,24 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>Przeglądarka nie podpowiada już wcześniejszych danych z formularzy.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: pamięć podręczna witryn</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: historia pobierania</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Skrypty, dane graficzne i kopie offline, które strony internetowe zapisują, aby szybciej się uruchamiać. Strony ładują się potem za pierwszym razem nieco wolniej.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>Lista pobranych plików. Same pliki pozostają na komputerze.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>Strony ładują się potem za pierwszym razem nieco wolniej, a strony z trybem offline pobierają swoje dane ponownie.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>Lista pobrań w przeglądarce jest pusta. Pobrane pliki nie są usuwane.</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Zaznaczono pliki cookie lub sesje: zostaniesz wylogowany z witryn.</value>

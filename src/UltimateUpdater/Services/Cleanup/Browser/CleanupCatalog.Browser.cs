@@ -8,8 +8,8 @@ public static partial class CleanupCatalog
 
     /// <summary>
     /// One row per installed browser and data kind, id <c>browser:&lt;browser&gt;:&lt;kind&gt;</c>. Every row is off
-    /// by default and never part of a built-in profile; the cache is the only green one, history, cookies,
-    /// sessions and form entries are yellow. A kind a browser family does not offer (Firefox history) gets no
+    /// by default and never part of a built-in profile; the two caches are the only green ones, history,
+    /// downloads, cookies, sessions and form entries are yellow. A kind a browser family does not offer (Firefox history) gets no
     /// row. None of them needs administrator rights: the elevated worker never resolves one.
     /// </summary>
     internal static IReadOnlyList<CleanupTarget> BrowserTargets() =>
@@ -29,7 +29,9 @@ public static partial class CleanupCatalog
                 targets.Add(new CleanupTarget(
                     $"browser:{browser.Id}:{kind.ToString().ToLowerInvariant()}", title, description,
                     CleanupKind.BrowserData, DefaultEnabled: false,
-                    RiskLevel: kind == BrowserDataKind.Cache ? CleanupRiskLevel.Safe : CleanupRiskLevel.Considered,
+                    RiskLevel: kind is BrowserDataKind.Cache or BrowserDataKind.WebsiteCache
+                        ? CleanupRiskLevel.Safe
+                        : CleanupRiskLevel.Considered,
                     ConsequenceKey: consequence, NeedsElevation: false)
                 {
                     TitleArguments = [browser.DisplayName],
@@ -46,6 +48,8 @@ public static partial class CleanupCatalog
     private static (string Title, string Description, string Consequence) TextKeys(BrowserDataKind kind) => kind switch
     {
         BrowserDataKind.Cache => ("CleanupBrowserCache", "CleanupBrowserCacheDesc", "CleanupBrowserCacheConsequence"),
+        BrowserDataKind.WebsiteCache => ("CleanupBrowserWebsiteCache", "CleanupBrowserWebsiteCacheDesc", "CleanupBrowserWebsiteCacheConsequence"),
+        BrowserDataKind.Downloads => ("CleanupBrowserDownloads", "CleanupBrowserDownloadsDesc", "CleanupBrowserDownloadsConsequence"),
         BrowserDataKind.History => ("CleanupBrowserHistory", "CleanupBrowserHistoryDesc", "CleanupBrowserHistoryConsequence"),
         BrowserDataKind.Cookies => ("CleanupBrowserCookies", "CleanupBrowserCookiesDesc", "CleanupBrowserCookiesConsequence"),
         BrowserDataKind.Sessions => ("CleanupBrowserSessions", "CleanupBrowserSessionsDesc", "CleanupBrowserSessionsConsequence"),
