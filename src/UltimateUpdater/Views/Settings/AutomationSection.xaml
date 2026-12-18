@@ -33,14 +33,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="ArrowSync24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationBackgroundTip]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationBackgroundTitle]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationBackgroundDesc]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[AutomationBackgroundTip]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationBackgroundTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[AutomationBackgroundTitle]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[AutomationBackgroundTip]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="BackgroundTasksToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding BackgroundTasks}"
                                      AutomationProperties.Name="{Binding Loc[AutomationBackgroundTitle]}"/>
@@ -92,14 +89,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="PlugConnected24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationOnlyOnAcTip]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationOnlyOnAcTitle]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationOnlyOnAcDesc]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[AutomationOnlyOnAcTip]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationOnlyOnAcTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[AutomationOnlyOnAcTitle]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[AutomationOnlyOnAcTip]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="OnlyOnAcToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding OnlyOnAc}"
                                      AutomationProperties.Name="{Binding Loc[AutomationOnlyOnAcTitle]}"/>
@@ -127,14 +121,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="AlertOff24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationQuietTip]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationQuietTitle]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationQuietDesc]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[AutomationQuietTip]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationQuietTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[AutomationQuietTitle]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[AutomationQuietTip]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="QuietWhileBusyToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding QuietWhileBusy}"
                                      AutomationProperties.Name="{Binding Loc[AutomationQuietTitle]}"/>
@@ -147,14 +138,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="Timer24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationStartDelayTip]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutomationStartDelayTitle]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutomationStartDelayDesc]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[AutomationStartDelayTip]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutomationStartDelayTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[AutomationStartDelayTitle]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[AutomationStartDelayTip]}"/>
+                    </WrapPanel>
                     <ComboBox x:Name="StartupDelayCombo" Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="120" HorizontalAlignment="Right"
                               AutomationProperties.Name="{Binding Loc[AutomationStartDelayTitle]}"
                               ItemsSource="{Binding StartupDelayOptions}"
@@ -201,14 +189,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="ArrowDownload24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutoUpdateTip]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoUpdateTitle]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutoUpdateDesc]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[AutoUpdateTip]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutoUpdateTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[AutoUpdateTitle]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[AutoUpdateTip]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="AutoUpdateToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding AutoUpdateEnabled}"
                                      AutomationProperties.Name="{Binding Loc[AutoUpdateTitle]}"/>
@@ -286,14 +271,11 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <ui:SymbolIcon Grid.Column="0" Symbol="Play24" Style="{StaticResource CardIcon}"/>
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutoUpdateSkipRunningTip]}">
-                            <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoUpdateSkipRunningTitle]}"/>
-                            <WrapPanel>
-                                <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutoUpdateSkipRunningDesc]}"/>
-                                <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                               ToolTip="{Binding Loc[AutoUpdateSkipRunningTip]}"/>
-                            </WrapPanel>
-                        </StackPanel>
+                        <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutoUpdateSkipRunningTip]}">
+                            <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[AutoUpdateSkipRunningTitle]}"/>
+                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                           ToolTip="{Binding Loc[AutoUpdateSkipRunningTip]}"/>
+                        </WrapPanel>
                         <ui:ToggleSwitch x:Name="SkipRunningToggle" Grid.Column="2" VerticalAlignment="Center"
                                          IsChecked="{Binding SkipRunning}"
                                          AutomationProperties.Name="{Binding Loc[AutoUpdateSkipRunningTitle]}"/>
@@ -397,14 +379,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="Eraser24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutoCleanupTip]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[AutoCleanupTitle]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[AutoCleanupDesc]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[AutoCleanupTip]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[AutoCleanupTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[AutoCleanupTitle]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[AutoCleanupTip]}"/>
+                    </WrapPanel>
                     
                 </Grid>
                 <TextBlock Style="{StaticResource AutomationNote}" Margin="34,6,0,0" Text="{Binding Loc[AutoCleanupNeverNote]}"/>
@@ -495,14 +474,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="TaskListSquareLtr24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[CustomTaskTimersTip]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[CustomTaskTimersTitle]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[CustomTaskTimersDesc]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[CustomTaskTimersTip]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[CustomTaskTimersTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[CustomTaskTimersTitle]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[CustomTaskTimersTip]}"/>
+                    </WrapPanel>
                     
                 </Grid>
                 <TextBlock Style="{StaticResource AutomationNote}" Margin="34,10,0,0" Text="{Binding Loc[CustomTaskTimersEmpty]}"
@@ -570,14 +546,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="ShieldLock24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[StartupGuardTip]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[StartupGuardTitle]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[StartupGuardDesc]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[StartupGuardTip]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[StartupGuardTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[StartupGuardTitle]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[StartupGuardTip]}"/>
+                    </WrapPanel>
                     
                 </Grid>
                 <TextBlock Style="{StaticResource AutomationNote}" Margin="34,10,0,0" Text="{Binding Loc[StartupGuardEmpty]}"

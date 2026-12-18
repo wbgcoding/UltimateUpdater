@@ -43,14 +43,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="History24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRestorePointDesc]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsRestorePoint]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsRestorePointDescShort]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[SettingsRestorePointDesc]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRestorePointDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsRestorePoint]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[SettingsRestorePointDesc]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="InstallRestorePointToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding CreateRestorePoint}"
                                      AutomationProperties.Name="{Binding Loc[SettingsRestorePoint]}"/>
@@ -90,14 +87,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="ShieldTask24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsScanDownloadsDesc]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsScanDownloads]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsScanDownloadsDescShort]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[SettingsScanDownloadsDesc]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsScanDownloadsDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsScanDownloads]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[SettingsScanDownloadsDesc]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="InstallScanDownloadsToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding ScanDownloads}"
                                      AutomationProperties.Name="{Binding Loc[SettingsScanDownloads]}"/>
@@ -115,9 +109,8 @@
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="ArrowSort24" Style="{StaticResource CardIcon}"/>
                     <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[InstallParallelHint]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[InstallParallelLabel]}"/>
                         <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[InstallParallelHintShort]}"/>
+                            <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[InstallParallelLabel]}"/>
                             <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
                                            ToolTip="{Binding Loc[InstallParallelHint]}"/>
                         </WrapPanel>
@@ -144,10 +137,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="CalendarClock24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsHoldBackTip]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsHoldBack]}"/>
-                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsHoldBackDesc]}"/>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsHoldBackTip]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsHoldBack]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[SettingsHoldBackTip]}"/>
+                    </WrapPanel>
                     <ComboBox x:Name="HoldBackCombo" Grid.Column="2" Style="{StaticResource CardCombo}" MinWidth="120" HorizontalAlignment="Right"
                               AutomationProperties.Name="{Binding Loc[SettingsHoldBack]}"
                               ItemsSource="{Binding HoldBackOptions}"

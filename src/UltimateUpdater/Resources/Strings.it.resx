@@ -2363,30 +2363,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>Apri la cartella dei registri</value>
   </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>Backup prima di ogni pulizia del registro</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>La pulizia mostra subito i risultati</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>Più alla volta è più veloce</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>Al massimo uno al giorno</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>Il backup più vecchio viene eliminato per primo</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>L'antivirus controlla i file scaricati</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>Disattivato: blu dell'app. Attivato: colore di Windows</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>Esclusi con clic destro in Pulizia</value>
-  </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>Portatile: dati accanto all'app</value>
   </data>
@@ -3505,9 +3481,6 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>Trattieni le nuove versioni</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>Preselezionare le nuove versioni solo dopo questa attesa.</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Le versioni più recenti di questo limite vengono mostrate, ma non preselezionate né segnalate. Funziona solo dove la fonte conosce la data di rilascio.</value>
@@ -4640,9 +4613,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>Lavora in background</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>Le esecuzioni pianificate funzionano anche ad app chiusa.</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>Le esecuzioni pianificate avvengono anche quando l'app è chiusa. Le avvia un piccolo servizio di Windows oppure l'Utilità di pianificazione di Windows.</value>
   </data>
@@ -4667,26 +4637,17 @@ Continuare con privilegi di amministratore?</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>Solo con alimentazione</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>A batteria, le esecuzioni aspettano il caricabatterie.</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>A batteria, le ricerche, gli aggiornamenti e le pulizie pianificati aspettano che il caricabatterie sia collegato.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Aspetta durante giochi e presentazioni</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>Le esecuzioni aspettano mentre sei occupato.</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>Finché è attiva un'app a schermo intero, una presentazione o Non disturbare, le esecuzioni pianificate e i messaggi aspettano che finisca.</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>Aspetta dopo l'accesso</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>Dà a Windows il tempo di stabilizzarsi.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>Le ricerche e le esecuzioni all'accesso partono con questo ritardo, così Windows si stabilizza prima.</value>
@@ -4718,9 +4679,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>Installa gli aggiornamenti automaticamente</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>Installa gli aggiornamenti che corrispondono ai filtri.</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>Cerca secondo questa pianificazione e installa gli aggiornamenti che corrispondono ai filtri qui sotto. Quelli ignorati e rimandati restano esclusi.</value>
   </data>
@@ -4738,9 +4696,6 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>Salta i programmi in esecuzione</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>Un programma in esecuzione non viene mai chiuso.</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>In modalità completamente automatica un programma in esecuzione viene sempre saltato, mai chiuso.</value>
@@ -4765,9 +4720,6 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Pulisci automaticamente</value>
-  </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>Ogni piano esegue un profilo secondo la sua pianificazione.</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
     <value>Ogni piano esegue uno dei tuoi profili di pulizia secondo una pianificazione propria.</value>
@@ -4796,9 +4748,6 @@ Continuare con privilegi di amministratore?</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>Attività di pulizia personali</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>Dà a un'attività una pianificazione propria.</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>Dai a un'attività una pianificazione propria, per esempio per archiviare una cartella ogni settimana.</value>
   </data>
@@ -4810,9 +4759,6 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>Sempre disattivati all'avvio</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>L'avvio automatico resta spento, anche dopo gli aggiornamenti.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>Per questi programmi l'avvio automatico resta disattivato, anche se un aggiornamento lo riattiva.</value>

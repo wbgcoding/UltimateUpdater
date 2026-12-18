@@ -45,14 +45,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="PaintBrush24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[ThemeSystemAccentDesc]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[ThemeSystemAccent]}"/>
-                        <WrapPanel>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[ThemeSystemAccentDescShort]}"/>
-                            <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                           ToolTip="{Binding Loc[ThemeSystemAccentDesc]}"/>
-                        </WrapPanel>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[ThemeSystemAccentDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[ThemeSystemAccent]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[ThemeSystemAccentDesc]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="SystemAccentToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding UseSystemAccent}"
                                      AutomationProperties.Name="{Binding Loc[ThemeSystemAccent]}"/>

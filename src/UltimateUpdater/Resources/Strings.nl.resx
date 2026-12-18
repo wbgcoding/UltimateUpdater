@@ -2363,30 +2363,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>Logmap openen</value>
   </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>Back-up vóór elke registeropruiming</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>Opruimen toont meteen resultaten</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>Meer tegelijk is sneller</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>Maximaal één per dag</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>De oudste back-up gaat als eerste weg</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>Antivirus controleert gedownloade bestanden</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>Uit: app-blauw. Aan: Windows-accent</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>Uitgesloten via rechtsklik in Opruimen</value>
-  </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>Draagbaar: gegevens naast de app</value>
   </data>
@@ -3505,9 +3481,6 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>Nieuwe versies tegenhouden</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>Nieuwe versies pas na deze wachttijd vooraf selecteren.</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Versies die jonger zijn dan dit worden getoond, maar niet vooraf aangevinkt of gemeld. Werkt alleen waar de bron de releasedatum kent.</value>
@@ -4640,9 +4613,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>Op de achtergrond werken</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>Geplande runs werken ook als de app gesloten is.</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>Geplande runs vinden ook plaats als de app gesloten is. Een kleine Windows-service of de Windows-taakplanner start ze.</value>
   </data>
@@ -4667,26 +4637,17 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>Alleen aan het stopcontact</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>Op de accu wachten geplande runs op de lader.</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>Op de accu wachten geplande controles, updates en opruimingen tot de lader is aangesloten.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Wachten tijdens games en presentaties</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>Geplande runs wachten terwijl je bezig bent.</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>Zolang een app op volledig scherm, een presentatie of Niet storen actief is, wachten geplande runs en meldingen tot het voorbij is.</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>Wachten na het aanmelden</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>Geeft Windows eerst de tijd om op te starten.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>Controles en runs bij het aanmelden starten zoveel later, zodat Windows eerst rustig kan opstarten.</value>
@@ -4718,9 +4679,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>Updates automatisch installeren</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>Installeert de updates die bij je filters passen.</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>Controleert volgens dit schema en installeert de updates die bij de filters hieronder passen. Genegeerde en uitgestelde updates blijven buiten beschouwing.</value>
   </data>
@@ -4738,9 +4696,6 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>Actieve programma's overslaan</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>Een actief programma wordt nooit gesloten.</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>In de volledig automatische modus wordt een actief programma altijd overgeslagen en nooit gesloten.</value>
@@ -4765,9 +4720,6 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Automatisch opruimen</value>
-  </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>Elk plan voert een profiel uit volgens zijn schema.</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
     <value>Elk plan voert een van je opschoonprofielen uit volgens een eigen schema.</value>
@@ -4796,9 +4748,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>Eigen opschoontaken</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>Geeft een taak een eigen schema.</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>Geef een taak een eigen schema, bijvoorbeeld om elke week een map te archiveren.</value>
   </data>
@@ -4810,9 +4759,6 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>Altijd uit bij het opstarten</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Opstarten blijft uit, ook na updates.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>Bij deze programma's blijft het opstartitem uit, ook als een update het weer aanzet.</value>

@@ -2363,30 +2363,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>Otwórz folder dzienników</value>
   </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>Kopia zapasowa przed każdym czyszczeniem rejestru</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>Czyszczenie od razu pokazuje wyniki</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>Więcej naraz działa szybciej</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>Najwyżej jeden dziennie</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>Najstarsza kopia znika jako pierwsza</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>Antywirus sprawdza pobrane pliki</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>Wył.: niebieski aplikacji. Wł.: akcent Windows</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>Wykluczone prawym przyciskiem w Czyszczeniu</value>
-  </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>Przenośny: dane obok aplikacji</value>
   </data>
@@ -3505,9 +3481,6 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>Wstrzymaj nowe wersje</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>Zaznaczaj nowe wersje dopiero po tym czasie oczekiwania.</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Wersje młodsze niż ta wartość są pokazywane, ale nie są zaznaczane z góry ani zgłaszane. Działa tylko tam, gdzie źródło zna datę wydania.</value>
@@ -4640,9 +4613,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>Działaj w tle</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>Zaplanowane uruchomienia działają też przy zamkniętej aplikacji.</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>Zaplanowane uruchomienia odbywają się także przy zamkniętej aplikacji. Uruchamia je mała usługa systemu Windows albo Harmonogram zadań systemu Windows.</value>
   </data>
@@ -4667,26 +4637,17 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>Tylko przy zasilaniu sieciowym</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>Na baterii uruchomienia czekają na ładowarkę.</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>Na baterii zaplanowane sprawdzania, aktualizacje i czyszczenia czekają, aż ładowarka zostanie podłączona.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Czekaj podczas gier i prezentacji</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>Uruchomienia czekają, gdy jesteś zajęty.</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>Dopóki aktywna jest aplikacja pełnoekranowa, prezentacja lub tryb Nie przeszkadzać, zaplanowane uruchomienia i komunikaty czekają na jej koniec.</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>Czekaj po zalogowaniu</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>Daje systemowi czas na uruchomienie.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>Sprawdzania i uruchomienia przy logowaniu startują o tyle później, aby system mógł się najpierw uspokoić.</value>
@@ -4718,9 +4679,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>Instaluj aktualizacje automatycznie</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>Instaluje aktualizacje pasujące do filtrów.</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>Sprawdza według tego harmonogramu i instaluje aktualizacje pasujące do filtrów poniżej. Zignorowane i odłożone aktualizacje są pomijane.</value>
   </data>
@@ -4738,9 +4696,6 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>Pomijaj uruchomione programy</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>Uruchomiony program nigdy nie jest zamykany.</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>W trybie w pełni automatycznym uruchomiony program jest zawsze pomijany, nigdy zamykany.</value>
@@ -4765,9 +4720,6 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Czyść automatycznie</value>
-  </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>Każdy plan uruchamia profil według swojego harmonogramu.</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
     <value>Każdy plan uruchamia jeden z twoich profili czyszczenia według własnego harmonogramu.</value>
@@ -4796,9 +4748,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>Własne zadania czyszczenia</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>Nadaje zadaniu własny harmonogram.</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>Nadaj zadaniu własny harmonogram, na przykład aby co tydzień archiwizować folder.</value>
   </data>
@@ -4810,9 +4759,6 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>Zawsze wyłączone przy starcie</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>Autostart pozostaje wyłączony, także po aktualizacjach.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>W tych programach autostart pozostaje wyłączony, nawet gdy aktualizacja włączy go z powrotem.</value>

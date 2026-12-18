@@ -2363,30 +2363,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>打开日志文件夹</value>
   </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>每次清理注册表前先备份</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>清理会立即显示结果</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>同时安装越多越快</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>每天最多一个</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>最旧的备份最先删除</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>杀毒软件检查下载的文件</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>关：应用蓝色。开：Windows 强调色</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>在清理中右键排除</value>
-  </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>便携版：数据在应用旁边</value>
   </data>
@@ -3505,9 +3481,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>暂缓新版本</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>新版本仅在此等待期后才预先选择。</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>发布时间短于此期限的版本会显示，但不会被预先勾选或提醒。仅在来源知道发布日期时有效。</value>
@@ -4640,9 +4613,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>在后台运行</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>应用关闭时计划运行也会进行。</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>即使应用已关闭，计划运行也会进行。由一个小型 Windows 服务或 Windows 任务计划程序启动。</value>
   </data>
@@ -4667,26 +4637,17 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>仅在接通电源时</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>使用电池时，计划运行会等待接通电源。</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>使用电池时，计划的检查、更新和清理会等到接通电源后再进行。</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>游戏和演示期间等待</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>你忙碌时计划运行会等待。</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>全屏应用、演示文稿或勿扰模式处于活动状态时，计划运行和消息会等到其结束。</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>登录后等待</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>先让 Windows 稳定下来。</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>登录时的检查和运行会延后这么久开始，让 Windows 先稳定下来。</value>
@@ -4718,9 +4679,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>自动安装更新</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>安装符合筛选条件的更新。</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>按此计划检查，并安装符合下方筛选条件的更新。已忽略和已推迟的更新会被跳过。</value>
   </data>
@@ -4738,9 +4696,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>跳过正在运行的程序</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>正在运行的程序绝不会被关闭。</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>在全自动模式下，正在运行的程序总是被跳过，绝不会被关闭。</value>
@@ -4765,9 +4720,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>自动清理</value>
-  </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>每个计划按自己的时间运行一个配置。</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
     <value>每个计划按自己的时间运行你的一个清理配置。</value>
@@ -4796,9 +4748,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>自定义清理任务</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>为任务设置单独的计划。</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>为任务设置单独的计划，例如每周归档一个文件夹。</value>
   </data>
@@ -4810,9 +4759,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>启动项始终保持关闭</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>即使更新后，启动项也保持关闭。</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>这些程序的启动项会一直保持关闭，即使更新又将其打开。</value>

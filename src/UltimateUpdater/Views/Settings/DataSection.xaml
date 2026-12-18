@@ -224,14 +224,11 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <ui:SymbolIcon Grid.Column="0" Symbol="History24" Style="{StaticResource CardIcon}"/>
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}">
-                                <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsRegistryBackupRetention]}"/>
-                                <WrapPanel>
-                                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsRegistryBackupRetentionDescShort]}"/>
-                                    <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
-                                                   ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}"/>
-                                </WrapPanel>
-                            </StackPanel>
+                            <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}">
+                                <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsRegistryBackupRetention]}"/>
+                                <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                               ToolTip="{Binding Loc[SettingsRegistryBackupRetentionDesc]}"/>
+                            </WrapPanel>
                             <ComboBox x:Name="CleanupRetentionCombo" AutomationProperties.Name="{Binding Loc[SettingsRegistryBackupRetention]}" Grid.Column="2" Style="{StaticResource CardCombo}"
                                       MinWidth="120" HorizontalAlignment="Right"
                                       ItemsSource="{Binding RetentionCountOptions}"

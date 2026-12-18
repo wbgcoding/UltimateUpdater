@@ -2363,30 +2363,6 @@ Esto no se puede deshacer.</value>
   <data name="ErrorDetailOpenLogFolder" xml:space="preserve">
     <value>Abrir carpeta de registros</value>
   </data>
-  <data name="SettingsRegistryBackupFolderDescShort" xml:space="preserve">
-    <value>Copia de seguridad antes de cada limpieza del registro</value>
-  </data>
-  <data name="CleanupPrescanAtStartupHintShort" xml:space="preserve">
-    <value>Limpieza muestra resultados al instante</value>
-  </data>
-  <data name="InstallParallelHintShort" xml:space="preserve">
-    <value>Más a la vez es más rápido</value>
-  </data>
-  <data name="SettingsRestorePointDescShort" xml:space="preserve">
-    <value>Como máximo uno al día</value>
-  </data>
-  <data name="SettingsRegistryBackupRetentionDescShort" xml:space="preserve">
-    <value>La copia más antigua se elimina primero</value>
-  </data>
-  <data name="SettingsScanDownloadsDescShort" xml:space="preserve">
-    <value>El antivirus revisa los archivos descargados</value>
-  </data>
-  <data name="ThemeSystemAccentDescShort" xml:space="preserve">
-    <value>Desactivado: azul de la app. Activado: acento de Windows</value>
-  </data>
-  <data name="SettingsExcludedPathsDescShort" xml:space="preserve">
-    <value>Excluidas con clic derecho en Limpieza</value>
-  </data>
   <data name="AboutPortableShort" xml:space="preserve">
     <value>Portable: datos junto a la aplicación</value>
   </data>
@@ -3505,9 +3481,6 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="SettingsHoldBack" xml:space="preserve">
     <value>Retener versiones nuevas</value>
-  </data>
-  <data name="SettingsHoldBackDesc" xml:space="preserve">
-    <value>Preseleccionar versiones nuevas solo tras esta espera.</value>
   </data>
   <data name="SettingsHoldBackTip" xml:space="preserve">
     <value>Las versiones más recientes que este plazo se muestran, pero no se preseleccionan ni se anuncian. Solo funciona donde el origen conoce la fecha de publicación.</value>
@@ -4640,9 +4613,6 @@ Esto no se puede deshacer.</value>
   <data name="AutomationBackgroundTitle" xml:space="preserve">
     <value>Trabajar en segundo plano</value>
   </data>
-  <data name="AutomationBackgroundDesc" xml:space="preserve">
-    <value>Las ejecuciones programadas funcionan con la app cerrada.</value>
-  </data>
   <data name="AutomationBackgroundTip" xml:space="preserve">
     <value>Las ejecuciones programadas también se realizan con la app cerrada. Las inicia un pequeño servicio de Windows o el Programador de tareas de Windows.</value>
   </data>
@@ -4667,26 +4637,17 @@ Esto no se puede deshacer.</value>
   <data name="AutomationOnlyOnAcTitle" xml:space="preserve">
     <value>Solo con corriente</value>
   </data>
-  <data name="AutomationOnlyOnAcDesc" xml:space="preserve">
-    <value>Con batería, las ejecuciones esperan al cargador.</value>
-  </data>
   <data name="AutomationOnlyOnAcTip" xml:space="preserve">
     <value>Con batería, las búsquedas, actualizaciones y limpiezas programadas esperan hasta que se conecte el cargador.</value>
   </data>
   <data name="AutomationQuietTitle" xml:space="preserve">
     <value>Esperar durante juegos y presentaciones</value>
   </data>
-  <data name="AutomationQuietDesc" xml:space="preserve">
-    <value>Las ejecuciones esperan mientras estás ocupado.</value>
-  </data>
   <data name="AutomationQuietTip" xml:space="preserve">
     <value>Mientras haya una app a pantalla completa, una presentación o No molestar activos, las ejecuciones programadas y los avisos esperan hasta que termine.</value>
   </data>
   <data name="AutomationStartDelayTitle" xml:space="preserve">
     <value>Esperar tras iniciar sesión</value>
-  </data>
-  <data name="AutomationStartDelayDesc" xml:space="preserve">
-    <value>Da tiempo a Windows para estabilizarse.</value>
   </data>
   <data name="AutomationStartDelayTip" xml:space="preserve">
     <value>Las búsquedas y ejecuciones al iniciar sesión empiezan este tiempo más tarde, para que Windows se estabilice primero.</value>
@@ -4718,9 +4679,6 @@ Esto no se puede deshacer.</value>
   <data name="AutoUpdateTitle" xml:space="preserve">
     <value>Instalar actualizaciones automáticamente</value>
   </data>
-  <data name="AutoUpdateDesc" xml:space="preserve">
-    <value>Instala las actualizaciones que cumplen tus filtros.</value>
-  </data>
   <data name="AutoUpdateTip" xml:space="preserve">
     <value>Busca según esta programación e instala las actualizaciones que cumplen los filtros de abajo. Las ignoradas y pospuestas se omiten.</value>
   </data>
@@ -4738,9 +4696,6 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="AutoUpdateSkipRunningTitle" xml:space="preserve">
     <value>Omitir programas en ejecución</value>
-  </data>
-  <data name="AutoUpdateSkipRunningDesc" xml:space="preserve">
-    <value>Un programa en ejecución nunca se cierra.</value>
   </data>
   <data name="AutoUpdateSkipRunningTip" xml:space="preserve">
     <value>En modo totalmente automático un programa en ejecución siempre se omite, nunca se cierra.</value>
@@ -4765,9 +4720,6 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Limpiar automáticamente</value>
-  </data>
-  <data name="AutoCleanupDesc" xml:space="preserve">
-    <value>Cada plan ejecuta un perfil según su programación.</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
     <value>Cada plan ejecuta uno de tus perfiles de limpieza con su propia programación.</value>
@@ -4796,9 +4748,6 @@ Esto no se puede deshacer.</value>
   <data name="CustomTaskTimersTitle" xml:space="preserve">
     <value>Tareas de limpieza propias</value>
   </data>
-  <data name="CustomTaskTimersDesc" xml:space="preserve">
-    <value>Da a una tarea su propia programación.</value>
-  </data>
   <data name="CustomTaskTimersTip" xml:space="preserve">
     <value>Da a una tarea su propia programación, por ejemplo para archivar una carpeta cada semana.</value>
   </data>
@@ -4810,9 +4759,6 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="StartupGuardTitle" xml:space="preserve">
     <value>Siempre desactivados al iniciar</value>
-  </data>
-  <data name="StartupGuardDesc" xml:space="preserve">
-    <value>El inicio sigue desactivado, incluso tras actualizar.</value>
   </data>
   <data name="StartupGuardTip" xml:space="preserve">
     <value>Estos programas mantienen su entrada de inicio desactivada, aunque una actualización la vuelva a activar.</value>
