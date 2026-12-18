@@ -222,8 +222,9 @@ public class KeyboardOperabilityTests
                     continue;
 
                 // A tooltip is an attribute, or a <ui:Button.ToolTip> element where it needs a MultiBinding.
-                var hasToolTip = Regex.IsMatch(block, @"\bToolTip\s*=|<ui:Button\.ToolTip>");
-                var hasAutomationName = Regex.IsMatch(block, @"AutomationProperties\.Name\s*=");
+                // A label that flips with state sets both through <Setter>s in <ui:Button.Style>.
+                var hasToolTip = Regex.IsMatch(block, @"\bToolTip\s*=|<ui:Button\.ToolTip>|Setter\s+Property=""ToolTip""");
+                var hasAutomationName = Regex.IsMatch(block, @"AutomationProperties\.Name\s*=|Setter\s+Property=""AutomationProperties\.Name""");
                 if (hasToolTip && hasAutomationName)
                     continue;
 
