@@ -85,6 +85,27 @@ versioning: [SemVer](https://semver.org).
   and Stop also ends a run that is still making its restore point.
 - The recycle bin and leftover scans in the cleanup window are much faster, the Android SDK listing gives up
   after 60 seconds, and a Windows Update download that fails with a pointer error tries the next way.
+- Major updates are tagged "Major update" in the table, and the Startup button in the toolbar has a gauge
+  icon and the same height as its neighbours.
+
+### Cleanup
+- Every browser is a tile of its own with its data as sub-rows: cache, website cache, history, download
+  history, cookies, open tabs and more. Download history is removed from the browser's own database, only
+  while that browser is closed.
+- The app's own data (old logs, icon cache, reports) has its own group "Ultimate Updater".
+- Each area folds out an Advanced part with its details and the minimum file age; rows show one short line,
+  the full text sits in the title's tooltip.
+- One button left of Sort expands or collapses all groups. The "Add task" button no longer looks disabled.
+- Custom cleanup tasks combine several conditions (age, name, size larger or smaller), and the action is a
+  dropdown. Existing tasks have to be confirmed once more before the background service runs them again.
+- "What else is big?" is now "Storage usage": it scans several drives at once, fills the list live with
+  a bar per drive, shows the last result with its age right away, and filters files and folders.
+- The cleanup ring is redrawn: it moves smoothly, never runs backwards, turns green with a check mark when
+  done, shows a stopped run as stopped and follows the Windows animation setting.
+
+### Settings
+- The pages are shorter: explanations moved into info icons, related switches share one card, long lists
+  fold away, and Data and logs moved down. A wide window shows the settings in two columns.
 
 ## [1.2.0] - 2026-11-15
 
