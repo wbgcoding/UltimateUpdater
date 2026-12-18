@@ -54,6 +54,43 @@ internal static partial class ReviewCatalog
                 viewModel.OnlyFound = true;
             })));
 
+        // Tiles with their "Advanced" section open (details and the minimum age), in the first sections of the list.
+        Add(list, "cleanup.advanced", CleanupArea, "Cleanup window with the Advanced section of the first tiles open", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                foreach (var group in viewModel.Groups.Where(g => g.Items.Any(i => i.Target.DefaultVisible)).Take(2))
+                    group.IsExpanded = true;
+
+                foreach (var item in viewModel.Items.Where(i => i.HasMinAgeEditor && i.Target.DefaultVisible).Take(2))
+                    item.IsDetailsExpanded = true;
+            })));
+
+        // Only the app's own section open: its five rows, and the toggle beside Sort offering "expand all".
+        Add(list, "cleanup.own-group", CleanupArea, "Cleanup window with only the Ultimate Updater section open", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                viewModel.CollapseAllCommand.Execute(null);
+                var group = viewModel.Groups.Single(g => g.Key == CleanupGroupKey.UltimateUpdater);
+                group.IsExpanded = true;
+
+                // Scrolls the section (near the end of the list) into the visible part, like a click on a largest-areas row.
+                if (group.Items.FirstOrDefault() is { } first)
+                {
+                    viewModel.ShowAreaCommand.Execute(first.Target.Id);
+                    await Task.Delay(400);
+                }
+            })));
+
+        // Every section open: the toggle beside Sort now offers "collapse all".
+        Add(list, "cleanup.all-open", CleanupArea, "Cleanup window with every section open, the toggle offering collapse all", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                viewModel.ExpandAllCommand.Execute(null);
+            })));
+
         // The selection menu next to the profile picker, open.
         Add(list, "cleanup.selectmenu", CleanupArea, "Cleanup window with the selection menu open", s =>
         {

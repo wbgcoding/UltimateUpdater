@@ -667,20 +667,42 @@
                            Command="{Binding ToggleAllGroupsCommand}">
                     <ui:Button.Style>
                         <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
-                            <Setter Property="Icon"><Setter.Value><ui:SymbolIcon Symbol="ArrowCollapseAll24"/></Setter.Value></Setter>
-                            <Setter Property="Content" Value="{Binding Loc[CleanupCollapseAllLabel], Mode=OneWay}"/>
                             <Setter Property="ToolTip" Value="{Binding Loc[CleanupCollapseAll], Mode=OneWay}"/>
                             <Setter Property="AutomationProperties.Name" Value="{Binding Loc[CleanupCollapseAllLabel], Mode=OneWay}"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding AnyGroupCollapsed}" Value="True">
-                                    <Setter Property="Icon"><Setter.Value><ui:SymbolIcon Symbol="ArrowExpandAll24"/></Setter.Value></Setter>
-                                    <Setter Property="Content" Value="{Binding Loc[CleanupExpandAllLabel], Mode=OneWay}"/>
                                     <Setter Property="ToolTip" Value="{Binding Loc[CleanupExpandAll], Mode=OneWay}"/>
                                     <Setter Property="AutomationProperties.Name" Value="{Binding Loc[CleanupExpandAllLabel], Mode=OneWay}"/>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </ui:Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon x:Name="CleanupToggleAllIcon" Margin="0,0,8,0" VerticalAlignment="Center">
+                            <ui:SymbolIcon.Style>
+                                <Style TargetType="ui:SymbolIcon">
+                                    <Setter Property="Symbol" Value="ArrowMinimizeVertical24"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding AnyGroupCollapsed}" Value="True">
+                                            <Setter Property="Symbol" Value="ArrowMaximizeVertical24"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ui:SymbolIcon.Style>
+                        </ui:SymbolIcon>
+                        <TextBlock x:Name="CleanupToggleAllText" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding Loc[CleanupCollapseAllLabel], Mode=OneWay}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding AnyGroupCollapsed}" Value="True">
+                                            <Setter Property="Text" Value="{Binding Loc[CleanupExpandAllLabel], Mode=OneWay}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
                 </ui:Button>
                 <!-- How the detail rows of every open area are ordered, and whether the areas inside a section go by size.
                      Remembered in the settings. The menu takes the view model from the button it opens on. -->

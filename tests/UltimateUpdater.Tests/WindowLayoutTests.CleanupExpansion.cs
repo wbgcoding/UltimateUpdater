@@ -83,27 +83,29 @@ public partial class WindowLayoutTests
             Assert.Null(FindByName<FrameworkElement>(content, "CleanupCollapseAllButton"));
 
             var toggle = FindByName<Wpf.Ui.Controls.Button>(content, "CleanupToggleAllButton")!;
+            var toggleText = FindByName<System.Windows.Controls.TextBlock>(content, "CleanupToggleAllText")!;
+            var toggleIcon = FindByName<Wpf.Ui.Controls.SymbolIcon>(content, "CleanupToggleAllIcon")!;
             Assert.Same(viewModel.ToggleAllGroupsCommand, toggle.Command);
             Assert.True(viewModel.AnyGroupCollapsed);
-            Assert.Equal("Alle aufklappen", toggle.Content);
+            Assert.Equal("Alle aufklappen", toggleText.Text);
             Assert.Equal("Alle aufklappen (Strg+Plus)", toggle.ToolTip);
-            Assert.Equal(Wpf.Ui.Controls.SymbolRegular.ArrowExpandAll24, ((Wpf.Ui.Controls.SymbolIcon)toggle.Icon).Symbol);
+            Assert.Equal(Wpf.Ui.Controls.SymbolRegular.ArrowMaximizeVertical24, toggleIcon.Symbol);
 
             viewModel.ToggleAllGroupsCommand.Execute(null);
             content.UpdateLayout();
             Assert.False(viewModel.AnyGroupCollapsed);
             Assert.All(viewModel.Groups.Where(g => g.IsVisibleUnderFilter && g.Items.Any(i => i.Target.DefaultVisible)), g => Assert.True(g.IsExpanded));
-            Assert.Equal("Alle zuklappen", toggle.Content);
+            Assert.Equal("Alle zuklappen", toggleText.Text);
             Assert.Equal("Alle zuklappen (Strg+Minus)", toggle.ToolTip);
-            Assert.Equal(Wpf.Ui.Controls.SymbolRegular.ArrowCollapseAll24, ((Wpf.Ui.Controls.SymbolIcon)toggle.Icon).Symbol);
+            Assert.Equal(Wpf.Ui.Controls.SymbolRegular.ArrowMinimizeVertical24, toggleIcon.Symbol);
 
             // Closing one section brings the expand label back; a second click opens it again.
             viewModel.Groups.First(g => g.IsExpanded).IsExpanded = false;
             Assert.True(viewModel.AnyGroupCollapsed);
-            Assert.Equal("Alle aufklappen", toggle.Content);
+            Assert.Equal("Alle aufklappen", toggleText.Text);
             viewModel.ToggleAllGroupsCommand.Execute(null);
             Assert.False(viewModel.AnyGroupCollapsed);
-            Assert.Equal("Alle zuklappen", toggle.Content);
+            Assert.Equal("Alle zuklappen", toggleText.Text);
 
             var bindings = window.InputBindings.OfType<System.Windows.Input.KeyBinding>().ToList();
             Assert.Contains(bindings, b => b.Key == System.Windows.Input.Key.OemPlus && b.Modifiers == System.Windows.Input.ModifierKeys.Control);
