@@ -139,7 +139,11 @@ public sealed partial class LargeItemsViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(RecycleCommand))]
     [NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
     [NotifyPropertyChangedFor(nameof(HasStatus))]
+    [NotifyPropertyChangedFor(nameof(IsIdle))]
     private bool isScanning;
+
+    /// <summary>No scan runs: the drive boxes and the Scan button can be used.</summary>
+    public bool IsIdle => !IsScanning;
 
     /// <summary>"Scanning C:\, D:\…" while the scans run, empty otherwise.</summary>
     [ObservableProperty]

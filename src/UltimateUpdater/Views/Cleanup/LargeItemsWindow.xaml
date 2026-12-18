@@ -3,9 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:behaviors="clr-namespace:UltimateUpdater.Views.Behaviors"
+        xmlns:controls="clr-namespace:UltimateUpdater.Views.Controls"
         xmlns:converters="clr-namespace:UltimateUpdater.Views.Converters"
         Title="{Binding Loc[LargeItemsTitle]}"
-        Width="900" Height="640" MinWidth="700" MinHeight="420"
+        Width="900" Height="640" MinWidth="700" MinHeight="520"
         WindowStartupLocation="CenterOwner"
         ExtendsContentIntoTitleBar="True"
         Background="{DynamicResource ApplicationBackgroundBrush}">
@@ -152,6 +153,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -162,31 +165,116 @@
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
-        <!-- Drive and scan. -->
-        <Grid Grid.Row="1" Margin="16,4,16,8">
+        <!-- Drives and scan. -->
+        <Grid Grid.Row="1" Margin="24,4,24,8">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Grid.Column="0" Text="{Binding Loc[LargeItemsDrive]}" VerticalAlignment="Center" Margin="0,0,10,0"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-            <ComboBox x:Name="LargeItemsDriveCombo" Grid.Column="1" MinWidth="200" VerticalAlignment="Center"
-                      ItemsSource="{Binding Drives}" SelectedItem="{Binding SelectedDrive, Mode=TwoWay}"
-                      DisplayMemberPath="Caption"
-                      AutomationProperties.Name="{Binding Loc[LargeItemsDrive]}"/>
-            <ui:Button x:Name="LargeItemsScanButton" Grid.Column="2" Appearance="Primary" Margin="12,0,0,0" MinHeight="34"
+            <TextBlock Grid.Column="0" Text="{Binding Loc[LargeItemsDrives]}" FontSize="14" FontWeight="SemiBold"
+                       VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+            <ui:Button x:Name="LargeItemsScanButton" Grid.Column="1" Appearance="Primary" MinHeight="34"
                        Padding="16,6" Command="{Binding ScanCommand}" Content="{Binding Loc[LargeItemsScan]}"
                        Visibility="{Binding IsScanning, Converter={StaticResource InverseBoolToVisibility}}"/>
-            <ui:Button x:Name="LargeItemsStopButton" Grid.Column="3" Appearance="Secondary" Margin="12,0,0,0" MinHeight="34"
+            <ui:Button x:Name="LargeItemsStopButton" Grid.Column="2" Appearance="Secondary" MinHeight="34"
                        Padding="16,6" Command="{Binding StopCommand}" Content="{Binding Loc[LargeItemsStop]}"
                        Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}"/>
         </Grid>
 
+        <!-- One card per fixed drive: the tick, how much is free, and while it runs (and after) its bar, the figure
+             and the folder the walk is in; before a run the age of the saved scan. The block under the tick keeps
+             its height, so a card never jumps when a run starts. -->
+        <ScrollViewer x:Name="LargeItemsDrivesScroll" Grid.Row="2" Margin="24,0,16,4" MaxHeight="232"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <ItemsControl x:Name="LargeItemsDriveList" ItemsSource="{Binding Drives}" Focusable="False"
+                          AutomationProperties.Name="{Binding Loc[LargeItemsDrives]}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="316" Margin="0,0,8,8" Padding="14,10,14,10" CornerRadius="8" BorderThickness="1"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <CheckBox Grid.Row="0" Grid.Column="0" MinWidth="0" Content="{Binding Root}"
+                                          IsChecked="{Binding IsSelected, Mode=TwoWay}" FontWeight="SemiBold"
+                                          IsEnabled="{Binding DataContext.IsIdle, RelativeSource={RelativeSource AncestorType=ui:FluentWindow}}"
+                                          AutomationProperties.Name="{Binding Root}"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding FreeText}" FontSize="12"
+                                           VerticalAlignment="Center" Margin="8,0,0,0"
+                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+
+                                <Grid Grid.Row="1" Grid.ColumnSpan="2" Height="48" Margin="0,6,0,0">
+                                    <!-- Running or run: bar, "120 GB of 400 GB", the folder in progress. -->
+                                    <StackPanel Visibility="{Binding ShowsProgress, Converter={StaticResource BoolToVisibility}}">
+                                        <Grid Height="6" Margin="0,6,0,0">
+                                            <controls:PillProgressBar Maximum="1" Value="{Binding ProgressFraction}"
+                                                                      Visibility="{Binding IsIndeterminate, Converter={StaticResource InverseBoolToVisibility}}"/>
+                                            <controls:IndeterminateBar
+                                                Visibility="{Binding IsIndeterminate, Converter={StaticResource BoolToVisibility}}"/>
+                                        </Grid>
+                                        <TextBlock Text="{Binding ProgressText}" FontSize="12" Margin="0,6,0,0"
+                                                   Style="{StaticResource TabularNumberText}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                        <TextBlock Text="{Binding CurrentFolder}" FontSize="12" TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding CurrentFolder}"
+                                                   Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                    </StackPanel>
+                                    <!-- Not run in this session: when it was scanned last, or nothing. -->
+                                    <TextBlock Text="{Binding LastScanText}" FontSize="12" VerticalAlignment="Center"
+                                               TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                               Visibility="{Binding ShowsLastScan, Converter={StaticResource BoolToVisibility}}"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Filters: name (applied after a short pause), drive (once rows of two drives exist) and minimum size. -->
+        <Grid x:Name="LargeItemsFilterRow" Grid.Row="3" Margin="24,4,24,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="160" MaxWidth="320"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <ui:TextBox x:Name="LargeItemsFilterBox" Grid.Column="0" VerticalAlignment="Center"
+                        PlaceholderText="{Binding Loc[LargeItemsFilterPlaceholder]}"
+                        Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged, Delay=150}"
+                        Icon="{ui:SymbolIcon Search24}"
+                        ToolTip="{Binding Loc[LargeItemsFilterPlaceholder]}"
+                        AutomationProperties.Name="{Binding Loc[LargeItemsFilterPlaceholder]}"/>
+            <ComboBox x:Name="LargeItemsDriveFilterCombo" Grid.Column="1" MinWidth="130" Margin="12,0,0,0" VerticalAlignment="Center"
+                      ItemsSource="{Binding DriveFilters}" SelectedItem="{Binding SelectedDriveFilter, Mode=TwoWay}"
+                      DisplayMemberPath="Caption"
+                      Visibility="{Binding ShowsDriveFilter, Converter={StaticResource BoolToVisibility}}"
+                      AutomationProperties.Name="{Binding Loc[LargeItemsDrive]}"/>
+            <ComboBox x:Name="LargeItemsMinSizeCombo" Grid.Column="2" MinWidth="150" Margin="12,0,0,0" VerticalAlignment="Center"
+                      ItemsSource="{Binding MinSizes}" SelectedItem="{Binding SelectedMinSize, Mode=TwoWay}"
+                      DisplayMemberPath="Caption"
+                      AutomationProperties.Name="{Binding Loc[LargeItemsMinSize]}"/>
+            <TextBlock Grid.Column="3" Text="{Binding CountText}" FontSize="12" Margin="12,0,0,0"
+                       HorizontalAlignment="Right" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </Grid>
+
         <!-- Tabs. -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="12,0,16,0">
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="20,0,24,0">
             <RadioButton x:Name="LargeItemsFilesTab" Style="{StaticResource LargeItemsTab}" GroupName="LargeItemsTabs"
                          IsChecked="True" Content="{Binding Loc[LargeItemsFiles]}" Checked="OnTabChecked"/>
             <RadioButton x:Name="LargeItemsFoldersTab" Style="{StaticResource LargeItemsTab}" GroupName="LargeItemsTabs"
@@ -194,7 +282,7 @@
         </StackPanel>
 
         <!-- Column heads, aligned with the rows below. -->
-        <Grid Grid.Row="3" Margin="16,0,24,4">
+        <Grid Grid.Row="5" Margin="24,0,32,4">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="{StaticResource LockColumn}"/>
                 <ColumnDefinition Width="*" MinWidth="200"/>
@@ -209,7 +297,7 @@
                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
         </Grid>
 
-        <Grid Grid.Row="4" Margin="16,0,16,0">
+        <Grid Grid.Row="6" Margin="24,0,24,0">
             <ListBox x:Name="LargeItemsFilesList" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding Files}"
                       ItemTemplate="{StaticResource LargeItemRow}" ItemContainerStyle="{StaticResource LargeItemContainer}"
                       SelectionMode="Single" SelectionChanged="OnSelectionChanged"
@@ -218,10 +306,20 @@
                       ItemTemplate="{StaticResource LargeItemRow}" ItemContainerStyle="{StaticResource LargeItemContainer}"
                       SelectionMode="Single" SelectionChanged="OnSelectionChanged"
                       AutomationProperties.Name="{Binding Loc[LargeItemsFolders]}"/>
+
+            <!-- An empty open list says why: not scanned yet, looking, nothing matches, or nothing found. -->
+            <StackPanel x:Name="LargeItemsEmptyState" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
+                        Margin="0,0,0,24" Visibility="{Binding ShowsEmpty, Converter={StaticResource BoolToVisibility}}">
+                <ui:SymbolIcon Symbol="HardDrive24" FontSize="32" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                <TextBlock Text="{Binding EmptyText}" MaxWidth="420" Margin="0,10,0,0" TextWrapping="Wrap"
+                           TextAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+            </StackPanel>
         </Grid>
 
-        <!-- Status line: the scan running, folders that could not be read, or why a removal did not work. -->
-        <Grid Grid.Row="5" Margin="16,8,16,14">
+        <!-- Status line: the scan running, stopped, the age of shown results, folders that could not be read, or why a
+             removal did not work. -->
+        <Grid Grid.Row="7" Margin="24,8,24,14">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -230,6 +328,10 @@
                 <TextBlock Text="{Binding ScanText}" FontSize="12" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                            Visibility="{Binding IsScanning, Converter={StaticResource BoolToVisibility}}"/>
+                <TextBlock Text="{Binding StoppedText}" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                <TextBlock Text="{Binding LastRunText}" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                 <TextBlock Text="{Binding UnreadableText}" FontSize="12" TextWrapping="Wrap"
                            Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
                 <TextBlock Text="{Binding MessageText}" FontSize="12" TextWrapping="Wrap"
