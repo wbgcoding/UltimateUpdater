@@ -5046,19 +5046,28 @@ Continuare con privilegi di amministratore?</value>
     <value>Eliminare l'attività «{0}»? I file non vengono toccati.</value>
   </data>
   <data name="CustomTaskSummaryAll" xml:space="preserve">
-    <value>{0}: tutto, {1}</value>
+    <value>tutto</value>
   </data>
   <data name="CustomTaskSummaryOlder" xml:space="preserve">
-    <value>{0}: più vecchi di {1}, {2}</value>
+    <value>più vecchi di {0}</value>
   </data>
   <data name="CustomTaskSummaryPattern" xml:space="preserve">
-    <value>{0}: file chiamati {1}, {2}</value>
+    <value>chiamati {0}</value>
   </data>
   <data name="CustomTaskSummaryLarger" xml:space="preserve">
-    <value>{0}: file più grandi di {1}, {2}</value>
+    <value>più grandi di {0}</value>
   </data>
   <data name="CustomTaskSummarySmaller" xml:space="preserve">
-    <value>{0}: file più piccoli di {1}, {2}</value>
+    <value>più piccoli di {0}</value>
+  </data>
+  <data name="CustomTaskSummaryAnd" xml:space="preserve">
+    <value> e </value>
+  </data>
+  <data name="CustomTaskSummaryLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="CustomTaskRangeEmpty" xml:space="preserve">
+    <value>L’intervallo di dimensione è vuoto: il minimo deve essere inferiore al massimo, altrimenti nessun file corrisponde.</value>
   </data>
   <data name="CustomTaskActionDeleteShort" xml:space="preserve">
     <value>eliminati</value>
@@ -5117,8 +5126,8 @@ Continuare con privilegi di amministratore?</value>
   <data name="CustomTaskWhat" xml:space="preserve">
     <value>Quali file</value>
   </data>
-  <data name="CustomTaskWhatAll" xml:space="preserve">
-    <value>Tutto</value>
+  <data name="CustomTaskWhatNone" xml:space="preserve">
+    <value>Nessuna condizione selezionata: conta ogni file della cartella.</value>
   </data>
   <data name="CustomTaskWhatOlder" xml:space="preserve">
     <value>Più vecchi di</value>
@@ -5199,7 +5208,7 @@ Continuare con privilegi di amministratore?</value>
     <value>La cartella che questa attività pulisce. Le cartelle di Windows e dei programmi non sono consentite.</value>
   </data>
   <data name="CustomTaskWhatTooltip" xml:space="preserve">
-    <value>Scegli quali file della cartella contano.</value>
+    <value>Seleziona le condizioni che un file deve soddisfare. Conta solo se le soddisfa tutte.</value>
   </data>
   <data name="CustomTaskActionTooltip" xml:space="preserve">
     <value>Elimina, cestina o sposta i file, se vuoi compressi.</value>

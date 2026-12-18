@@ -5046,19 +5046,28 @@ Continuar com direitos de administrador?</value>
     <value>Eliminar a tarefa «{0}»? Os ficheiros não são alterados.</value>
   </data>
   <data name="CustomTaskSummaryAll" xml:space="preserve">
-    <value>{0}: tudo, {1}</value>
+    <value>tudo</value>
   </data>
   <data name="CustomTaskSummaryOlder" xml:space="preserve">
-    <value>{0}: mais antigos que {1}, {2}</value>
+    <value>mais antigos que {0}</value>
   </data>
   <data name="CustomTaskSummaryPattern" xml:space="preserve">
-    <value>{0}: ficheiros com o nome {1}, {2}</value>
+    <value>com o nome {0}</value>
   </data>
   <data name="CustomTaskSummaryLarger" xml:space="preserve">
-    <value>{0}: ficheiros maiores que {1}, {2}</value>
+    <value>maiores que {0}</value>
   </data>
   <data name="CustomTaskSummarySmaller" xml:space="preserve">
-    <value>{0}: ficheiros menores que {1}, {2}</value>
+    <value>menores que {0}</value>
+  </data>
+  <data name="CustomTaskSummaryAnd" xml:space="preserve">
+    <value> e </value>
+  </data>
+  <data name="CustomTaskSummaryLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="CustomTaskRangeEmpty" xml:space="preserve">
+    <value>O intervalo de tamanho está vazio: o mínimo tem de ser inferior ao máximo, senão nenhum ficheiro corresponde.</value>
   </data>
   <data name="CustomTaskActionDeleteShort" xml:space="preserve">
     <value>eliminados</value>
@@ -5117,8 +5126,8 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskWhat" xml:space="preserve">
     <value>Que ficheiros</value>
   </data>
-  <data name="CustomTaskWhatAll" xml:space="preserve">
-    <value>Tudo</value>
+  <data name="CustomTaskWhatNone" xml:space="preserve">
+    <value>Nenhuma condição marcada: conta todos os ficheiros da pasta.</value>
   </data>
   <data name="CustomTaskWhatOlder" xml:space="preserve">
     <value>Mais antigos que</value>
@@ -5199,7 +5208,7 @@ Continuar com direitos de administrador?</value>
     <value>A pasta que esta tarefa limpa. As pastas do Windows e dos programas não são permitidas.</value>
   </data>
   <data name="CustomTaskWhatTooltip" xml:space="preserve">
-    <value>Escolhe que ficheiros da pasta contam.</value>
+    <value>Marca as condições que um ficheiro tem de cumprir. Só conta se cumprir todas as marcadas.</value>
   </data>
   <data name="CustomTaskActionTooltip" xml:space="preserve">
     <value>Eliminar, enviar para a reciclagem ou mover os ficheiros, se quiseres comprimidos.</value>

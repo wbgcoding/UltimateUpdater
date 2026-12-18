@@ -6,15 +6,6 @@ namespace UltimateUpdater.Services.Cleanup.CustomTasks;
 /// <summary>The words a custom task is described with (its row, the confirmation, the editor), built from the task alone.</summary>
 internal static class CustomTaskText
 {
-    internal static string SummaryKey(CustomTaskFilterKind filter) => filter switch
-    {
-        CustomTaskFilterKind.OlderThan => "CustomTaskSummaryOlder",
-        CustomTaskFilterKind.NamePattern => "CustomTaskSummaryPattern",
-        CustomTaskFilterKind.LargerThan => "CustomTaskSummaryLarger",
-        CustomTaskFilterKind.SmallerThan => "CustomTaskSummarySmaller",
-        _ => "CustomTaskSummaryAll",
-    };
-
     internal static string ConsequenceKey(CustomTaskAction action) => action switch
     {
         CustomTaskAction.Delete => "CustomTaskConsequenceDelete",
@@ -31,7 +22,7 @@ internal static class CustomTaskText
             CustomTaskAgeUnit.Hours => "CustomTaskUnitHours",
             _ => "CustomTaskUnitDays",
         };
-        return string.Format(CultureInfo.CurrentCulture, "{0} {1}", task.AgeValue, LocalizationService.Instance[unitKey]);
+        return string.Format(CultureInfo.CurrentCulture, "{0} {1}", task.AgeValue ?? 0, LocalizationService.Instance[unitKey]);
     }
 
     /// <summary>What happens to the files: "deleted", "to the recycle bin", "moved to D:\Old", "zipped to D:\Old".</summary>
@@ -48,18 +39,25 @@ internal static class CustomTaskText
         };
     }
 
-    /// <summary>One line: folder, which files, what happens. Same wording on the row and in the confirmation.</summary>
-    internal static string Summary(CustomCleanupTask task)
+    /// <summary>The conditions in words, all of them joined with "and": "older than 30 days and named *.pdf and bigger than 1 MB", or "everything" when none is set.</summary>
+    internal static string Conditions(CustomCleanupTask task)
     {
-        var format = LocalizationService.Instance[SummaryKey(task.Filter)];
-        var action = ActionText(task);
-        return task.Filter switch
-        {
-            CustomTaskFilterKind.OlderThan => string.Format(CultureInfo.CurrentCulture, format, task.SourceFolder, AgeText(task), action),
-            CustomTaskFilterKind.NamePattern => string.Format(CultureInfo.CurrentCulture, format, task.SourceFolder, task.NamePatterns, action),
-            CustomTaskFilterKind.LargerThan or CustomTaskFilterKind.SmallerThan =>
-                string.Format(CultureInfo.CurrentCulture, format, task.SourceFolder, ByteSize.Format(task.SizeBytes), action),
-            _ => string.Format(CultureInfo.CurrentCulture, format, task.SourceFolder, action),
-        };
+        var loc = LocalizationService.Instance;
+        var culture = CultureInfo.CurrentCulture;
+        var parts = new List<string>();
+        if (task.AgeValue.HasValue)
+            parts.Add(string.Format(culture, loc["CustomTaskSummaryOlder"], AgeText(task)));
+        if (task.HasNamePatterns)
+            parts.Add(string.Format(culture, loc["CustomTaskSummaryPattern"], task.NamePatterns.Trim()));
+        if (task.LargerThanBytes is { } larger)
+            parts.Add(string.Format(culture, loc["CustomTaskSummaryLarger"], ByteSize.Format(larger)));
+        if (task.SmallerThanBytes is { } smaller)
+            parts.Add(string.Format(culture, loc["CustomTaskSummarySmaller"], ByteSize.Format(smaller)));
+        return parts.Count == 0 ? loc["CustomTaskSummaryAll"] : string.Join(loc["CustomTaskSummaryAnd"], parts);
     }
+
+    /// <summary>One line: folder, which files (every condition), what happens. Same wording on the row and in the confirmation.</summary>
+    internal static string Summary(CustomCleanupTask task) =>
+        string.Format(CultureInfo.CurrentCulture, LocalizationService.Instance["CustomTaskSummaryLine"],
+            task.SourceFolder, Conditions(task), ActionText(task));
 }

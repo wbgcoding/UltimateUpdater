@@ -5046,19 +5046,28 @@ Esto no se puede deshacer.</value>
     <value>¿Eliminar la tarea «{0}»? Los archivos no se tocan.</value>
   </data>
   <data name="CustomTaskSummaryAll" xml:space="preserve">
-    <value>{0}: todo, {1}</value>
+    <value>todo</value>
   </data>
   <data name="CustomTaskSummaryOlder" xml:space="preserve">
-    <value>{0}: más antiguos de {1}, {2}</value>
+    <value>más antiguos de {0}</value>
   </data>
   <data name="CustomTaskSummaryPattern" xml:space="preserve">
-    <value>{0}: archivos llamados {1}, {2}</value>
+    <value>llamados {0}</value>
   </data>
   <data name="CustomTaskSummaryLarger" xml:space="preserve">
-    <value>{0}: archivos de más de {1}, {2}</value>
+    <value>de más de {0}</value>
   </data>
   <data name="CustomTaskSummarySmaller" xml:space="preserve">
-    <value>{0}: archivos de menos de {1}, {2}</value>
+    <value>de menos de {0}</value>
+  </data>
+  <data name="CustomTaskSummaryAnd" xml:space="preserve">
+    <value> y </value>
+  </data>
+  <data name="CustomTaskSummaryLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="CustomTaskRangeEmpty" xml:space="preserve">
+    <value>El rango de tamaño está vacío: el mínimo debe ser inferior al máximo, si no ningún archivo coincide.</value>
   </data>
   <data name="CustomTaskActionDeleteShort" xml:space="preserve">
     <value>eliminados</value>
@@ -5117,8 +5126,8 @@ Esto no se puede deshacer.</value>
   <data name="CustomTaskWhat" xml:space="preserve">
     <value>Qué archivos</value>
   </data>
-  <data name="CustomTaskWhatAll" xml:space="preserve">
-    <value>Todo</value>
+  <data name="CustomTaskWhatNone" xml:space="preserve">
+    <value>Ninguna condición marcada: cuenta cada archivo de la carpeta.</value>
   </data>
   <data name="CustomTaskWhatOlder" xml:space="preserve">
     <value>Más antiguos de</value>
@@ -5199,7 +5208,7 @@ Esto no se puede deshacer.</value>
     <value>La carpeta que limpia esta tarea. No se permiten las carpetas de Windows ni de programas.</value>
   </data>
   <data name="CustomTaskWhatTooltip" xml:space="preserve">
-    <value>Elige qué archivos de la carpeta cuentan.</value>
+    <value>Marca las condiciones que debe cumplir un archivo. Solo cuenta si cumple todas las marcadas.</value>
   </data>
   <data name="CustomTaskActionTooltip" xml:space="preserve">
     <value>Elimina, recicla o mueve los archivos, si quieres comprimidos.</value>

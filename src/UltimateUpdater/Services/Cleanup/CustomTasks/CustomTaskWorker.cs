@@ -58,8 +58,11 @@ internal static class CustomTaskWorker
         if (task is null)
             return Refuse(FailedKey, "the payload is empty");
 
-        // A value Normalize would quietly replace (an unknown filter becoming "everything") is a refusal here.
-        if (!Enum.IsDefined(task.Filter) || !Enum.IsDefined(task.AgeUnit) || !Enum.IsDefined(task.Action)
+        // A value Normalize would quietly replace is a refusal here. The old single filter is never sent by this version:
+        // converting it here would turn a missing condition into "everything".
+        if (task.LegacyFilter is not null || task.LegacySizeBytes is not null)
+            return Refuse(FailedKey, "the payload uses the old filter format");
+        if (!Enum.IsDefined(task.AgeUnit) || !Enum.IsDefined(task.Action)
             || !Enum.IsDefined(task.Zip) || !Enum.IsDefined(task.CompressionLevel))
             return Refuse(FailedKey, "the payload holds a value out of range");
         if (!task.RunElevated)
@@ -67,14 +70,14 @@ internal static class CustomTaskWorker
 
         task.Normalize();
         var source = CustomCleanupPathValidator.Validate(
-            task.SourceFolder, CustomPathRole.Source, task.Filter, task.Action, probe, runElevated: true);
+            task.SourceFolder, CustomPathRole.Source, task.IsFiltered, task.Action, probe, runElevated: true);
         if (!source.Allowed)
             return Refuse(source.ReasonKey ?? FailedKey, "the source folder is refused: " + source.ReasonKey);
 
         if (task.Action == CustomTaskAction.Move)
         {
             var destination = CustomCleanupPathValidator.Validate(
-                task.DestinationFolder, CustomPathRole.Destination, task.Filter, task.Action, probe, task.SourceFolder, runElevated: true);
+                task.DestinationFolder, CustomPathRole.Destination, task.IsFiltered, task.Action, probe, task.SourceFolder, runElevated: true);
             if (!destination.Allowed)
                 return Refuse(destination.ReasonKey ?? FailedKey, "the destination folder is refused: " + destination.ReasonKey);
         }

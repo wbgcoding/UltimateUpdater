@@ -5046,19 +5046,28 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Aufgabe „{0}“ löschen? Dateien bleiben unberührt.</value>
   </data>
   <data name="CustomTaskSummaryAll" xml:space="preserve">
-    <value>{0}: alles, {1}</value>
+    <value>alles</value>
   </data>
   <data name="CustomTaskSummaryOlder" xml:space="preserve">
-    <value>{0}: älter als {1}, {2}</value>
+    <value>älter als {0}</value>
   </data>
   <data name="CustomTaskSummaryPattern" xml:space="preserve">
-    <value>{0}: Dateien namens {1}, {2}</value>
+    <value>namens {0}</value>
   </data>
   <data name="CustomTaskSummaryLarger" xml:space="preserve">
-    <value>{0}: Dateien größer als {1}, {2}</value>
+    <value>größer als {0}</value>
   </data>
   <data name="CustomTaskSummarySmaller" xml:space="preserve">
-    <value>{0}: Dateien kleiner als {1}, {2}</value>
+    <value>kleiner als {0}</value>
+  </data>
+  <data name="CustomTaskSummaryAnd" xml:space="preserve">
+    <value> und </value>
+  </data>
+  <data name="CustomTaskSummaryLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="CustomTaskRangeEmpty" xml:space="preserve">
+    <value>Der Größenbereich ist leer: Das Minimum muss unter dem Maximum liegen, sonst passt keine Datei.</value>
   </data>
   <data name="CustomTaskActionDeleteShort" xml:space="preserve">
     <value>gelöscht</value>
@@ -5117,8 +5126,8 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CustomTaskWhat" xml:space="preserve">
     <value>Welche Dateien</value>
   </data>
-  <data name="CustomTaskWhatAll" xml:space="preserve">
-    <value>Alles</value>
+  <data name="CustomTaskWhatNone" xml:space="preserve">
+    <value>Keine Bedingung angehakt: Es zählt jede Datei im Ordner.</value>
   </data>
   <data name="CustomTaskWhatOlder" xml:space="preserve">
     <value>Älter als</value>
@@ -5199,7 +5208,7 @@ Mit Admin-Rechten fortfahren?</value>
     <value>Der Ordner, den diese Aufgabe bereinigt. Windows- und Programmordner sind nicht erlaubt.</value>
   </data>
   <data name="CustomTaskWhatTooltip" xml:space="preserve">
-    <value>Wähle, welche Dateien im Ordner zählen.</value>
+    <value>Hake die Bedingungen an, die eine Datei erfüllen muss. Sie zählt nur, wenn alle angehakten zutreffen.</value>
   </data>
   <data name="CustomTaskActionTooltip" xml:space="preserve">
     <value>Dateien löschen, in den Papierkorb legen oder verschieben, auf Wunsch gepackt.</value>

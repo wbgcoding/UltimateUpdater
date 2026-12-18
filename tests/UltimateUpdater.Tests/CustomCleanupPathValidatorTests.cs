@@ -65,7 +65,7 @@ public class CustomCleanupPathValidatorTests
     [Fact]
     public void Filtered_downloads_are_allowed() =>
         Assert.True(CustomCleanupPathValidator.Validate(@"C:\Users\Person\Downloads", CustomPathRole.Source,
-            CustomTaskFilterKind.OlderThan, CustomTaskAction.Delete, Probe).Allowed);
+            filtered: true, action: CustomTaskAction.Delete, Probe).Allowed);
 
     [Theory]
     [InlineData(@"D:\Program Files\App")]
@@ -82,7 +82,7 @@ public class CustomCleanupPathValidatorTests
         var probe = new VolumeProbe(@"E:\Store\Apps");
 
         var result = CustomCleanupPathValidator.Validate(path, CustomPathRole.Source,
-            CustomTaskFilterKind.All, CustomTaskAction.Delete, probe, runElevated: true);
+            filtered: false, action: CustomTaskAction.Delete, probe, runElevated: true);
 
         Assert.Equal("CustomTaskPathBlocked", result.ReasonKey);
     }
@@ -91,7 +91,7 @@ public class CustomCleanupPathValidatorTests
     public void An_unreadable_package_volume_list_adds_nothing()
     {
         Assert.True(CustomCleanupPathValidator.Validate(@"E:\Store\Apps\Package", CustomPathRole.Source,
-            CustomTaskFilterKind.All, CustomTaskAction.Delete, new VolumeProbe(null), runElevated: true).Allowed);
+            filtered: false, action: CustomTaskAction.Delete, new VolumeProbe(null), runElevated: true).Allowed);
     }
 
     /// <summary>The fake probe plus a fixed answer for the Store package volume roots.</summary>
@@ -158,7 +158,7 @@ public class CustomCleanupPathValidatorTests
             Assert.Equal("CustomTaskPathBlocked", Check(Path.Combine(path, "child")).ReasonKey);
         if (allDeleteOnly)
             Assert.True(CustomCleanupPathValidator.Validate(path, CustomPathRole.Source,
-                CustomTaskFilterKind.All, CustomTaskAction.RecycleBin, Probe).Allowed);
+                filtered: false, action: CustomTaskAction.RecycleBin, Probe).Allowed);
     }
 
     public static IEnumerable<object[]> BlockedRootCases()
@@ -192,10 +192,10 @@ public class CustomCleanupPathValidatorTests
 
     private static CustomPathVerdict Destination(string path, string? source) =>
         CustomCleanupPathValidator.Validate(path, CustomPathRole.Destination,
-            CustomTaskFilterKind.All, CustomTaskAction.Move, Probe, source);
+            filtered: false, action: CustomTaskAction.Move, Probe, source);
 
     private static CustomPathVerdict Check(string? path) => CustomCleanupPathValidator.Validate(path,
-        CustomPathRole.Source, CustomTaskFilterKind.All, CustomTaskAction.Delete, Probe);
+        CustomPathRole.Source, filtered: false, action: CustomTaskAction.Delete, Probe);
 
     private static readonly string[] KnownUserFolders =
     [
@@ -243,7 +243,7 @@ public class CustomCleanupPathValidatorTests
     public void A_file_of_the_profile_is_offered_while_the_program_runs_from_the_profile_root(string file)
     {
         var verdict = CustomCleanupPathValidator.Validate(Path.GetDirectoryName(file), CustomPathRole.Source,
-            CustomTaskFilterKind.LargerThan, CustomTaskAction.Delete, new ProfileRootProbe());
+            filtered: true, action: CustomTaskAction.Delete, new ProfileRootProbe());
 
         Assert.True(verdict.Allowed, verdict.ReasonKey);
     }
@@ -256,7 +256,7 @@ public class CustomCleanupPathValidatorTests
     public void System_and_own_places_stay_protected_while_the_program_runs_from_the_profile_root(string file)
     {
         var verdict = CustomCleanupPathValidator.Validate(Path.GetDirectoryName(file), CustomPathRole.Source,
-            CustomTaskFilterKind.LargerThan, CustomTaskAction.Delete, new ProfileRootProbe());
+            filtered: true, action: CustomTaskAction.Delete, new ProfileRootProbe());
 
         Assert.False(verdict.Allowed);
     }

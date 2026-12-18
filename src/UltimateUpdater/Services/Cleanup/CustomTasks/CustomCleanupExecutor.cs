@@ -63,7 +63,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
 
         task.Normalize();
         var source = CustomCleanupPathValidator.Validate(
-            task.SourceFolder, CustomPathRole.Source, task.Filter, task.Action, runElevated: elevatedEntry);
+            task.SourceFolder, CustomPathRole.Source, task.IsFiltered, task.Action, runElevated: elevatedEntry);
         if (!source.Allowed || source.NormalizedPath is not { } sourcePath)
             return Refuse(source.ReasonKey ?? FailedKey);
 
@@ -71,7 +71,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         if (task.Action == CustomTaskAction.Move)
         {
             var destination = CustomCleanupPathValidator.Validate(
-                task.DestinationFolder, CustomPathRole.Destination, task.Filter, task.Action, sourcePath, elevatedEntry);
+                task.DestinationFolder, CustomPathRole.Destination, task.IsFiltered, task.Action, sourcePath, elevatedEntry);
             if (!destination.Allowed || destination.NormalizedPath is not { } normalized)
                 return Refuse(destination.ReasonKey ?? FailedKey);
             destinationPath = normalized;
@@ -97,7 +97,7 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
         if (destinationPath is not null && files.Count > 0)
         {
             var destination = CustomCleanupPathValidator.Validate(
-                destinationPath, CustomPathRole.Destination, task.Filter, task.Action, sourcePath, elevatedEntry);
+                destinationPath, CustomPathRole.Destination, task.IsFiltered, task.Action, sourcePath, elevatedEntry);
             if (!destination.Allowed || destination.NormalizedPath is not { } rechecked)
                 return Refuse(destination.ReasonKey ?? FailedKey);
             using var destinationPins = FolderPins.TryOpen(rechecked, create: true, ct);
@@ -372,25 +372,32 @@ public sealed partial class CustomCleanupExecutor(LoggingService logging)
     private readonly record struct ListedFile(string Path, string Name, bool IsDirectory, long Length, DateTime LastWriteUtc);
     private readonly record struct MoveTarget(string Path, string FinalPath, bool SameDrive);
 
+    /// <summary>All conditions of the task, combined with AND: a file matches only when it meets every condition that is set.</summary>
     private sealed class TaskFilter(CustomCleanupTask task, DateTime nowUtc)
     {
         private readonly string[] _patterns = task.NamePatterns.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        private readonly DateTime _cutoff = nowUtc.Subtract(task.AgeUnit switch
-        {
-            CustomTaskAgeUnit.Minutes => TimeSpan.FromMinutes(task.AgeValue),
-            CustomTaskAgeUnit.Hours => TimeSpan.FromHours(task.AgeValue),
-            _ => TimeSpan.FromDays(task.AgeValue)
-        });
+        private readonly DateTime _cutoff = task.AgeValue is { } age
+            ? nowUtc.Subtract(task.AgeUnit switch
+            {
+                CustomTaskAgeUnit.Minutes => TimeSpan.FromMinutes(age),
+                CustomTaskAgeUnit.Hours => TimeSpan.FromHours(age),
+                _ => TimeSpan.FromDays(age)
+            })
+            : DateTime.MaxValue;
 
-        public bool Matches(string name, long length, DateTime? lastWriteUtc) => task.Filter switch
+        public bool Matches(string name, long length, DateTime? lastWriteUtc)
         {
-            CustomTaskFilterKind.All => true,
-            CustomTaskFilterKind.OlderThan => lastWriteUtc is { } stamp && stamp > DateTime.FromFileTimeUtc(0) && stamp < _cutoff,
-            CustomTaskFilterKind.NamePattern => _patterns.Any(pattern => FileSystemName.MatchesSimpleExpression(pattern, name, ignoreCase: true)),
-            CustomTaskFilterKind.LargerThan => length > task.SizeBytes,
-            CustomTaskFilterKind.SmallerThan => length < task.SizeBytes,
-            _ => false
-        };
+            if (task.HasAge && !(lastWriteUtc is { } stamp && stamp > DateTime.FromFileTimeUtc(0) && stamp < _cutoff))
+                return false;
+            // A name condition made only of separators matches nothing, never everything.
+            if (task.HasNamePatterns && !_patterns.Any(pattern => FileSystemName.MatchesSimpleExpression(pattern, name, ignoreCase: true)))
+                return false;
+            if (task.LargerThanBytes is { } larger && length <= larger)
+                return false;
+            if (task.SmallerThanBytes is { } smaller && length >= smaller)
+                return false;
+            return true;
+        }
     }
 
     private sealed class RunTally(IProgress<CleanupProgress>? progress, int total)

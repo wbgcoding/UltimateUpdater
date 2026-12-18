@@ -5046,19 +5046,28 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>"{0}" görevi silinsin mi? Dosyalara dokunulmaz.</value>
   </data>
   <data name="CustomTaskSummaryAll" xml:space="preserve">
-    <value>{0}: her şey, {1}</value>
+    <value>her şey</value>
   </data>
   <data name="CustomTaskSummaryOlder" xml:space="preserve">
-    <value>{0}: şundan eski: {1}, {2}</value>
+    <value>{0} süresinden eski</value>
   </data>
   <data name="CustomTaskSummaryPattern" xml:space="preserve">
-    <value>{0}: adı {1} olan dosyalar, {2}</value>
+    <value>adı {0} olan</value>
   </data>
   <data name="CustomTaskSummaryLarger" xml:space="preserve">
-    <value>{0}: {1} boyutundan büyük dosyalar, {2}</value>
+    <value>{0} boyutundan büyük</value>
   </data>
   <data name="CustomTaskSummarySmaller" xml:space="preserve">
-    <value>{0}: {1} boyutundan küçük dosyalar, {2}</value>
+    <value>{0} boyutundan küçük</value>
+  </data>
+  <data name="CustomTaskSummaryAnd" xml:space="preserve">
+    <value> ve </value>
+  </data>
+  <data name="CustomTaskSummaryLine" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="CustomTaskRangeEmpty" xml:space="preserve">
+    <value>Boyut aralığı boş: en az değeri en çok değerinin altında olmalı, yoksa hiçbir dosya eşleşmez.</value>
   </data>
   <data name="CustomTaskActionDeleteShort" xml:space="preserve">
     <value>silinir</value>
@@ -5117,8 +5126,8 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskWhat" xml:space="preserve">
     <value>Hangi dosyalar</value>
   </data>
-  <data name="CustomTaskWhatAll" xml:space="preserve">
-    <value>Hepsi</value>
+  <data name="CustomTaskWhatNone" xml:space="preserve">
+    <value>Hiçbir koşul işaretli değil: klasördeki her dosya sayılır.</value>
   </data>
   <data name="CustomTaskWhatOlder" xml:space="preserve">
     <value>Şundan eski</value>
@@ -5199,7 +5208,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Bu görevin temizlediği klasör. Windows ve program klasörlerine izin verilmez.</value>
   </data>
   <data name="CustomTaskWhatTooltip" xml:space="preserve">
-    <value>Klasördeki hangi dosyaların sayılacağını seç.</value>
+    <value>Bir dosyanın karşılaması gereken koşulları işaretle. Dosya yalnızca işaretli tüm koşulları karşılıyorsa sayılır.</value>
   </data>
   <data name="CustomTaskActionTooltip" xml:space="preserve">
     <value>Dosyaları sil, geri dönüşüm kutusuna at veya taşı; istersen sıkıştırılmış olarak.</value>

@@ -821,7 +821,6 @@ public class CleanupHeadlessRunnerTests : IDisposable
             Name = name,
             SourceFolder = source,
             Action = CustomTaskAction.Delete,
-            Filter = CustomTaskFilterKind.All,
             RunElevated = runElevated,
         };
         Assert.Null(rig.Tasks.Save(task));

@@ -95,7 +95,7 @@ internal static class LargeItemProtection
             var verdict = isFolder
                 ? CustomCleanupPathValidator.Validate(full, CustomPathRole.Source)
                 : CustomCleanupPathValidator.Validate(
-                    Path.GetDirectoryName(full), CustomPathRole.Source, CustomTaskFilterKind.LargerThan);
+                    Path.GetDirectoryName(full), CustomPathRole.Source, filtered: true);
             return !verdict.Allowed;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException

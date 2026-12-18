@@ -196,11 +196,16 @@
          hairline. -->
     <Style x:Key="CleanupGroupCard" TargetType="Expander">
         <!-- A category the finished scan found nothing in sits dimmed rather than looking
-             indistinguishable from one with real work to offer. -->
+             indistinguishable from one with real work to offer. The custom tasks section is never
+             dimmed: it holds the add button, which must look as clickable as it is. -->
         <Style.Triggers>
-            <DataTrigger Binding="{Binding IsEmpty}" Value="True">
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsEmpty}" Value="True"/>
+                    <Condition Binding="{Binding KeepsWhenEmpty}" Value="False"/>
+                </MultiDataTrigger.Conditions>
                 <Setter Property="Opacity" Value="0.55"/>
-            </DataTrigger>
+            </MultiDataTrigger>
         </Style.Triggers>
         <Setter Property="Template">
             <Setter.Value>

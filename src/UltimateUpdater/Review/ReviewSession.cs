@@ -101,12 +101,12 @@ internal sealed class ReviewSession : IDisposable
         var archive = Directory.CreateDirectory(Path.Combine(Root, "Archive")).FullName;
         store.Save(new CustomCleanupTask
         {
-            Name = "Old downloads", SourceFolder = downloads, Filter = CustomTaskFilterKind.OlderThan,
+            Name = "Old downloads", SourceFolder = downloads,
             AgeValue = 30, AgeUnit = CustomTaskAgeUnit.Days, Action = CustomTaskAction.RecycleBin,
         });
         store.Save(new CustomCleanupTask
         {
-            Name = "Archive scans", SourceFolder = downloads, Filter = CustomTaskFilterKind.NamePattern, NamePatterns = "*.pdf;*.tmp",
+            Name = "Archive scans", SourceFolder = downloads, AgeValue = 90, NamePatterns = "*.pdf;*.tmp", LargerThanBytes = 1024 * 1024,
             Action = CustomTaskAction.Move, DestinationFolder = archive, Zip = CustomTaskZipMode.PerFile,
         });
         return store;

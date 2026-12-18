@@ -22,6 +22,9 @@ public sealed class CustomCleanupTaskEditorViewModelTests
         Func<CustomCleanupTask, CancellationToken, Task<CustomTaskRunResult>>? measure = null) =>
         new(task, store, new AnyFolderPathProbe(), measure, TimeSpan.Zero);
 
+    private static CustomTaskActionChoice RecycleChoice(CustomCleanupTaskEditorViewModel editor) =>
+        editor.ActionChoices.Single(choice => choice.Value == CustomTaskAction.RecycleBin);
+
     private static async Task FillValidAsync(CustomCleanupTaskEditorViewModel editor)
     {
         editor.Name = "Old downloads";
@@ -92,7 +95,7 @@ public sealed class CustomCleanupTaskEditorViewModelTests
     {
         using var editor = NewEditor(NewStore());
         await FillValidAsync(editor);
-        editor.IsActionMove = true;
+        editor.Action = CustomTaskAction.Move;
         Assert.False(editor.SaveCommand.CanExecute(null));
 
         editor.Destination = @"D:\Downloads\Archive";
@@ -113,7 +116,7 @@ public sealed class CustomCleanupTaskEditorViewModelTests
     {
         using var editor = NewEditor(NewStore());
         editor.Name = "Reports";
-        editor.IsActionMove = true;
+        editor.Action = CustomTaskAction.Move;
         editor.Zip = CustomTaskZipMode.OneArchive;
 
         editor.NamePattern = "{task}-{yyyy}";
@@ -138,9 +141,9 @@ public sealed class CustomCleanupTaskEditorViewModelTests
         var saved = 0;
         editor.Saved += (_, _) => saved++;
         await FillValidAsync(editor);
-        editor.IsFilterPattern = true;
+        editor.UseName = true;
         editor.NamePatterns = "*.pdf;*.tmp";
-        editor.IsActionDelete = true;
+        editor.Action = CustomTaskAction.Delete;
         editor.IncludeSubfolders = false;
 
         editor.SaveCommand.Execute(null);
@@ -149,26 +152,164 @@ public sealed class CustomCleanupTaskEditorViewModelTests
         Assert.Equal(1, saved);
         Assert.Equal("Old downloads", task.Name);
         Assert.Equal(@"D:\Downloads", task.SourceFolder);
-        Assert.Equal(CustomTaskFilterKind.NamePattern, task.Filter);
+        Assert.Equal(30, task.AgeValue);
         Assert.Equal("*.pdf;*.tmp", task.NamePatterns);
+        Assert.Null(task.LargerThanBytes);
+        Assert.Null(task.SmallerThanBytes);
         Assert.Equal(CustomTaskAction.Delete, task.Action);
         Assert.False(task.IncludeSubfolders);
         Assert.False(task.RunElevated);
     }
 
     [Fact]
-    public async Task A_size_filter_stores_the_bytes_of_the_chosen_unit()
+    public async Task A_size_condition_stores_the_bytes_of_the_chosen_unit()
     {
         var store = NewStore();
         using var editor = NewEditor(store);
         await FillValidAsync(editor);
-        editor.IsFilterLarger = true;
-        editor.SizeText = "2";
-        editor.SizeUnit = CustomTaskSizeUnit.GB;
+        editor.UseLarger = true;
+        editor.LargerText = "2";
+        editor.LargerUnit = CustomTaskSizeUnit.GB;
+        editor.UseSmaller = true;
+        editor.SmallerText = "3";
+        editor.SmallerUnit = CustomTaskSizeUnit.GB;
 
         editor.SaveCommand.Execute(null);
 
-        Assert.Equal(2L * 1024 * 1024 * 1024, Assert.Single(store.All()).SizeBytes);
+        var task = Assert.Single(store.All());
+        Assert.Equal(2L * 1024 * 1024 * 1024, task.LargerThanBytes);
+        Assert.Equal(3L * 1024 * 1024 * 1024, task.SmallerThanBytes);
+    }
+
+    [Fact]
+    public void A_new_task_starts_with_the_age_condition_only()
+    {
+        using var editor = NewEditor(NewStore());
+
+        Assert.True(editor.UseAge);
+        Assert.Equal("30", editor.AgeText);
+        Assert.False(editor.UseName);
+        Assert.False(editor.UseLarger);
+        Assert.False(editor.UseSmaller);
+        Assert.False(editor.NoConditions);
+        Assert.Equal(CustomTaskAction.RecycleBin, editor.Action);
+        Assert.False(editor.IsMove);
+    }
+
+    [Fact]
+    public async Task Unticking_every_condition_saves_a_task_for_the_whole_folder_and_says_so()
+    {
+        var store = NewStore();
+        using var editor = NewEditor(store);
+        await FillValidAsync(editor);
+        var changed = new List<string?>();
+        editor.PropertyChanged += (_, args) => changed.Add(args.PropertyName);
+
+        editor.UseAge = false;
+
+        Assert.True(editor.NoConditions);
+        Assert.Contains(nameof(CustomCleanupTaskEditorViewModel.NoConditions), changed);
+        await editor.ValidateAsync();
+        Assert.True(editor.SaveCommand.CanExecute(null));
+        editor.SaveCommand.Execute(null);
+        var task = Assert.Single(store.All());
+        Assert.False(task.IsFiltered);
+        Assert.Null(task.AgeValue);
+    }
+
+    [Fact]
+    public async Task All_four_conditions_can_be_combined_in_one_task()
+    {
+        var store = NewStore();
+        using var editor = NewEditor(store);
+        await FillValidAsync(editor);
+        editor.AgeText = "2";
+        editor.AgeUnit = CustomTaskAgeUnit.Hours;
+        editor.UseName = true;
+        editor.NamePatterns = "*.pdf";
+        editor.UseLarger = true;
+        editor.LargerText = "1";
+        editor.LargerUnit = CustomTaskSizeUnit.MB;
+        editor.UseSmaller = true;
+        editor.SmallerText = "1";
+        editor.SmallerUnit = CustomTaskSizeUnit.GB;
+
+        Assert.Null(editor.RangeReason);
+        editor.SaveCommand.Execute(null);
+
+        var task = Assert.Single(store.All());
+        Assert.Equal(2, task.AgeValue);
+        Assert.Equal(CustomTaskAgeUnit.Hours, task.AgeUnit);
+        Assert.Equal("*.pdf", task.NamePatterns);
+        Assert.Equal(1024L * 1024, task.LargerThanBytes);
+        Assert.Equal(1024L * 1024 * 1024, task.SmallerThanBytes);
+    }
+
+    [Fact]
+    public async Task A_ticked_condition_without_a_usable_value_keeps_Save_off()
+    {
+        using var editor = NewEditor(NewStore());
+        await FillValidAsync(editor);
+        Assert.True(editor.SaveCommand.CanExecute(null));
+
+        editor.UseName = true;
+        editor.NamePatterns = "  ";
+        Assert.False(editor.SaveCommand.CanExecute(null));
+
+        editor.NamePatterns = "*.log";
+        await editor.ValidateAsync();
+        Assert.True(editor.SaveCommand.CanExecute(null));
+
+        editor.UseLarger = true;
+        editor.LargerText = "abc";
+        Assert.False(editor.SaveCommand.CanExecute(null));
+
+        // An unticked condition never blocks, whatever its box holds.
+        editor.UseLarger = false;
+        await editor.ValidateAsync();
+        Assert.True(editor.SaveCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task A_size_range_that_no_file_can_meet_is_named_and_blocks_Save()
+    {
+        using var editor = NewEditor(NewStore());
+        await FillValidAsync(editor);
+        editor.UseLarger = true;
+        editor.LargerText = "2";
+        editor.LargerUnit = CustomTaskSizeUnit.GB;
+        editor.UseSmaller = true;
+        editor.SmallerText = "500";
+        editor.SmallerUnit = CustomTaskSizeUnit.MB;
+
+        Assert.Equal(Text("CustomTaskRangeEmpty"), editor.RangeReason);
+        Assert.False(editor.SaveCommand.CanExecute(null));
+
+        editor.SmallerUnit = CustomTaskSizeUnit.GB;
+        editor.SmallerText = "3";
+        await editor.ValidateAsync();
+
+        Assert.Null(editor.RangeReason);
+        Assert.True(editor.SaveCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public void The_action_drop_down_offers_delete_recycle_and_move_and_move_shows_its_panel()
+    {
+        using var editor = NewEditor(NewStore());
+
+        Assert.Equal(
+            [CustomTaskAction.Delete, CustomTaskAction.RecycleBin, CustomTaskAction.Move],
+            editor.ActionChoices.Select(choice => choice.Value));
+        Assert.Equal(
+            [Text("CustomTaskActionDelete"), Text("CustomTaskActionRecycle"), Text("CustomTaskActionMove")],
+            editor.ActionChoices.Select(choice => choice.Label));
+
+        Assert.False(editor.IsMove);
+        editor.Action = CustomTaskAction.Move;
+        Assert.True(editor.IsMove);
+        editor.Action = CustomTaskAction.Delete;
+        Assert.False(editor.IsMove);
     }
 
     [Fact]
@@ -177,7 +318,7 @@ public sealed class CustomCleanupTaskEditorViewModelTests
         var store = NewStore();
         var original = new CustomCleanupTask
         {
-            Name = "Logs", SourceFolder = @"D:\Logs", Filter = CustomTaskFilterKind.OlderThan,
+            Name = "Logs", SourceFolder = @"D:\Logs",
             AgeValue = 2, AgeUnit = CustomTaskAgeUnit.Hours, Action = CustomTaskAction.Delete,
         };
         Assert.Null(store.Save(original));
@@ -187,7 +328,11 @@ public sealed class CustomCleanupTaskEditorViewModelTests
         Assert.Equal("Logs", editor.Name);
         Assert.Equal("2", editor.AgeText);
         Assert.Equal(CustomTaskAgeUnit.Hours, editor.AgeUnit);
-        Assert.True(editor.IsActionDelete);
+        Assert.Equal(CustomTaskAction.Delete, editor.Action);
+        Assert.True(editor.UseAge);
+        Assert.False(editor.UseName);
+        Assert.False(editor.UseLarger);
+        Assert.False(editor.UseSmaller);
 
         editor.Name = "Logs renamed";
         await editor.ValidateAsync();
@@ -213,9 +358,9 @@ public sealed class CustomCleanupTaskEditorViewModelTests
     {
         using var editor = NewEditor(NewStore());
         Assert.False(editor.RunElevated);
-        Assert.True(editor.RecycleAvailable);
+        Assert.True(RecycleChoice(editor).IsAvailable);
         Assert.Null(editor.ActionReason);
-        Assert.True(editor.IsActionRecycle);
+        Assert.Equal(CustomTaskAction.RecycleBin, editor.Action);
 
         await FillValidAsync(editor);
         Assert.True(editor.SaveCommand.CanExecute(null));
@@ -223,11 +368,11 @@ public sealed class CustomCleanupTaskEditorViewModelTests
         editor.RunElevated = true;
         await editor.ValidateAsync();
 
-        Assert.False(editor.RecycleAvailable);
+        Assert.False(RecycleChoice(editor).IsAvailable);
         Assert.Equal(Text("CustomTaskElevatedNoRecycle"), editor.ActionReason);
         Assert.False(editor.SaveCommand.CanExecute(null));
 
-        editor.IsActionDelete = true;
+        editor.Action = CustomTaskAction.Delete;
         await editor.ValidateAsync();
 
         Assert.Null(editor.ActionReason);
@@ -241,7 +386,7 @@ public sealed class CustomCleanupTaskEditorViewModelTests
         var store = NewStore();
         using var editor = NewEditor(store);
         await FillValidAsync(editor);
-        editor.IsActionDelete = true;
+        editor.Action = CustomTaskAction.Delete;
         editor.RunElevated = true;
         await editor.ValidateAsync();
         editor.SaveCommand.Execute(null);

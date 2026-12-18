@@ -528,7 +528,13 @@ public sealed partial class SettingsService
         settings.CustomCleanupTasks.RemoveAll(task => task is null || task.Id == Guid.Empty ||
             string.IsNullOrWhiteSpace(task.SourceFolder) || !taskIds.Add(task.Id));
         foreach (var task in settings.CustomCleanupTasks)
+        {
+            // A file older than version 4 holds one filter per task: it becomes conditions here, before Normalize and MigrateSchema
+            // (which raises the version) look at the task.
+            if (settings.SchemaVersion < 4)
+                task.MigrateLegacyFilter(fromOldFile: true);
             task.Normalize();
+        }
         settings.CleanupPermanentlyExcludedPaths ??= defaults.CleanupPermanentlyExcludedPaths;
         settings.CleanupMinFileAgeHours = Services.Cleanup.CleanupMinFileAge.Normalize(settings.CleanupMinFileAgeHours);
         // The old reminder banner's "never again" now means the same for the cleanup button's dot.
@@ -651,7 +657,7 @@ public sealed partial class SettingsService
     /// (silence in the file meant hidden), so its choice is written out explicitly: hidden unless the file
     /// recorded an opt-in. Only a fresh install (no file, already the current version) shows the column.
     /// Version 3 moves the scan interval, AC and metered switches into <see cref="AppSettings.Automation"/>;
-    /// a version 1 file runs both steps.
+    /// a version 1 file runs both steps. Version 4 turns the single filter of each own cleanup task into combinable conditions (done in Normalize, before this runs).
     /// </summary>
     private static void MigrateSchema(AppSettings settings)
     {
