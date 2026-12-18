@@ -117,6 +117,38 @@ internal static partial class ReviewCatalog
                 await Task.Delay(1500);
             })));
 
+        // A burst of the ring box (one PNG every 125 ms) from the confirm to well past the end, with a hold in the middle: the only way to see motion in stills.
+        Add(list, "cleanup.run-frames", CleanupArea, "Cleanup run as a burst of ring frames: start, hold, resume, finish", s =>
+            Task.FromResult(CleanupScene(s, TimeSpan.FromMilliseconds(1400), async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                var window = System.Windows.Application.Current.Windows.OfType<CleanupWindow>().Last();
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                var frame = 0;
+
+                async Task ShootAsync(int count)
+                {
+                    for (var i = 0; i < count; i++)
+                    {
+                        ReviewCapture.Save(window, Path.Combine(s.OutDirectory, $"cleanup.run-frames.{frame++:D3}-{clock.ElapsedMilliseconds:D5}ms.{s.FrameSuffix}.png"), ReviewCapture.FallbackBackground(window));
+                        await Task.Delay(125);
+                    }
+                }
+
+                await ShootAsync(2);
+                var run = viewModel.RunCleanupAsync();
+                await ShootAsync(14);
+                viewModel.TogglePauseCommand.Execute(null);
+                await ShootAsync(5);
+                viewModel.TogglePauseCommand.Execute(null);
+                var guard = clock.ElapsedMilliseconds;
+                while (!viewModel.IsFinished && clock.ElapsedMilliseconds - guard < 30_000)
+                    await ShootAsync(1);
+
+                await ShootAsync(14);
+                await run;
+            })));
+
         Add(list, "cleanup.finished", CleanupArea, "Cleanup run finished, freed space shown", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.FromMilliseconds(30), async viewModel =>
             {
