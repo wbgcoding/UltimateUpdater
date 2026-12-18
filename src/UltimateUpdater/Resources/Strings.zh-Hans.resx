@@ -5363,4 +5363,118 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="NotifyCleanupFinished" xml:space="preserve">
     <value>清理完成：已释放 {0}</value>
   </data>
+  <data name="CleanupAllUsersTempDescShort" xml:space="preserve">
+    <value>此电脑上其他账户的 Temp 文件夹</value>
+  </data>
+  <data name="CleanupAppCacheSweepDescShort" xml:space="preserve">
+    <value>未单独列出的程序的缓存和日志文件夹</value>
+  </data>
+  <data name="CleanupAppOwnDataDescShort" xml:space="preserve">
+    <value>此应用的旧日志、崩溃文件和图标缓存</value>
+  </data>
+  <data name="CleanupBrowserCacheDescShort" xml:space="preserve">
+    <value>已保存的网页和图片副本</value>
+  </data>
+  <data name="CleanupBrowserCookiesDescShort" xml:space="preserve">
+    <value>网站 Cookie，包括你的登录状态</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDescShort" xml:space="preserve">
+    <value>下载列表，不包括文件本身</value>
+  </data>
+  <data name="CleanupBrowserFormDataDescShort" xml:space="preserve">
+    <value>表单填写建议，不包括密码</value>
+  </data>
+  <data name="CleanupBrowserHistoryDescShort" xml:space="preserve">
+    <value>已访问页面的列表</value>
+  </data>
+  <data name="CleanupBrowserSessionsDescShort" xml:space="preserve">
+    <value>将重新打开的标签页和打开会话的状态</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDescShort" xml:space="preserve">
+    <value>网站保存的脚本和离线副本</value>
+  </data>
+  <data name="CleanupBuildCacheDescShort" xml:space="preserve">
+    <value>Gradle 构建缓存和 Android SDK 下载缓存</value>
+  </data>
+  <data name="CleanupComponentCleanupDescShort" xml:space="preserve">
+    <value>更新遗留的旧版 Windows 组件</value>
+  </data>
+  <data name="CleanupComponentResetBaseDescShort" xml:space="preserve">
+    <value>释放最多空间；之后无法卸载更新</value>
+  </data>
+  <data name="CleanupCrashDumpsDescShort" xml:space="preserve">
+    <value>崩溃程序的内存转储</value>
+  </data>
+  <data name="CleanupDevCachesExtraDescShort" xml:space="preserve">
+    <value>Gradle 和 Maven 下载、conda 包缓存</value>
+  </data>
+  <data name="CleanupDiskCleanupDescShort" xml:space="preserve">
+    <value>后台磁盘清理，仅含安全项目</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDescShort" xml:space="preserve">
+    <value>Docker 构建缓存；镜像和卷保留</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDescShort" xml:space="preserve">
+    <value>已解压的显卡和芯片组驱动安装文件</value>
+  </data>
+  <data name="CleanupDriversDescShort" xml:space="preserve">
+    <value>未连接的设备和旧驱动程序包</value>
+  </data>
+  <data name="CleanupHibernationDescShort" xml:space="preserve">
+    <value>休眠和快速启动文件，不计入大小</value>
+  </data>
+  <data name="CleanupLauncherCachesDescShort" xml:space="preserve">
+    <value>Steam、Epic、Battle.net、EA 的着色器和网页缓存</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDescShort" xml:space="preserve">
+    <value>已不再安装的程序的文件夹</value>
+  </data>
+  <data name="CleanupMemoryDumpsDescShort" xml:space="preserve">
+    <value>蓝屏后 Windows 写入的内存转储</value>
+  </data>
+  <data name="CleanupOldDotnetDescShort" xml:space="preserve">
+    <value>已被较新补丁取代的 SDK 和运行时</value>
+  </data>
+  <data name="CleanupOldPythonVersionsDescShort" xml:space="preserve">
+    <value>已被较新版本取代的 Python 安装</value>
+  </data>
+  <data name="CleanupPackageCacheDescShort" xml:space="preserve">
+    <value>pip、npm、NuGet、Cargo 等的下载缓存</value>
+  </data>
+  <data name="CleanupPipLeftoversDescShort" xml:space="preserve">
+    <value>pip 在安装中断后遗留的文件夹</value>
+  </data>
+  <data name="CleanupRegistryUninstallEntriesDescShort" xml:space="preserve">
+    <value>已不存在的程序的卸载条目</value>
+  </data>
+  <data name="CleanupRestorePointsDescShort" xml:space="preserve">
+    <value>除最新的以外的所有还原点</value>
+  </data>
+  <data name="CleanupShaderCacheDescShort" xml:space="preserve">
+    <value>显卡驱动的已编译着色器</value>
+  </data>
+  <data name="CleanupSystemRepairDismDescShort" xml:space="preserve">
+    <value>DISM 修复组件存储，耗时较长</value>
+  </data>
+  <data name="CleanupSystemRepairSfcDescShort" xml:space="preserve">
+    <value>通过 sfc /scannow 修复损坏的 Windows 文件</value>
+  </data>
+  <data name="CleanupThumbnailsDescShort" xml:space="preserve">
+    <value>资源管理器会在需要时重新生成</value>
+  </data>
+  <data name="CleanupUpdateCacheDescShort" xml:space="preserve">
+    <value>已应用更新的安装文件</value>
+  </data>
+  <data name="CleanupUserTempDescShort" xml:space="preserve">
+    <value>当前用户账户的 Temp 文件夹</value>
+  </data>
+  <data name="CleanupWindowsLogsDescShort" xml:space="preserve">
+    <value>有关更新、维护和安装的 Windows 日志</value>
+  </data>
+  <data name="CleanupWindowsOldDescShort" xml:space="preserve">
+    <value>功能更新后留下的 Windows.old 文件夹</value>
+  </data>
+  <data name="CleanupWindowsTempDescShort" xml:space="preserve">
+    <value>供 Windows 和安装程序使用的系统 Temp 文件夹</value>
+  </data>
 </root>

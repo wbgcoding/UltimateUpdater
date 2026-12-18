@@ -42,6 +42,7 @@ public sealed partial class CleanupItemViewModel
         Target = target;
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(Description));
+        OnPropertyChanged(nameof(DescriptionShort));
         OnPropertyChanged(nameof(CustomNoteText));
         OnPropertyChanged(nameof(ShowsCustomNote));
     }

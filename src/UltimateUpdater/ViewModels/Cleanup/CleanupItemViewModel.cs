@@ -132,6 +132,23 @@ public sealed partial class CleanupItemViewModel : ObservableObject
                 .Append((object)ByteSize.Format(Target.DescriptionBytes ?? 0))
                 .ToArray());
 
+    /// <summary>The one line a row shows under its title: the key word first, short enough for one line. The full <see cref="Description"/> sits in the title's tooltip. A row without a short text (a custom task, the recycle bin whose line names its age limit, a drive row) shows its <see cref="Description"/>, which is short already.</summary>
+    public string DescriptionShort
+    {
+        get
+        {
+            if (Target.Kind is CleanupKind.CustomTask or CleanupKind.RecycleBin || Target.DescriptionWordKeys.Count > 0)
+                return Description;
+
+            var shortKey = ShortDescriptionKey(Target.DescriptionKey);
+            var text = LocalizationService.Instance[shortKey];
+            return text == shortKey ? Description : text;
+        }
+    }
+
+    /// <summary>The key of the short line that belongs to a row's description key, spelled by one rule so every pair stays findable.</summary>
+    internal static string ShortDescriptionKey(string descriptionKey) => descriptionKey + "Short";
+
     /// <summary>What happens afterwards: shown on the risk dot's tooltip rather than as an always-visible line, so a resting list stays quiet.</summary>
     public string ConsequenceText => LocalizationService.Instance[Target.ConsequenceKey];
 
@@ -326,6 +343,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
 
         OnPropertyChanged(nameof(RecycleBinAgeFilterEnabled));
         OnPropertyChanged(nameof(Description));
+        OnPropertyChanged(nameof(DescriptionShort));
         _onRecycleBinMinAgeDaysChanged?.Invoke(value);
     }
 
@@ -387,6 +405,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(RowTitle));
         OnPropertyChanged(nameof(Description));
+        OnPropertyChanged(nameof(DescriptionShort));
         OnPropertyChanged(nameof(ConsequenceText));
         OnPropertyChanged(nameof(ShowsConsequenceLine));
         OnPropertyChanged(nameof(NotAutomaticTooltip));

@@ -5363,4 +5363,118 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="NotifyCleanupFinished" xml:space="preserve">
     <value>Temizlik bitti: {0} boşaltıldı</value>
   </data>
+  <data name="CleanupAllUsersTempDescShort" xml:space="preserve">
+    <value>Bu bilgisayardaki diğer hesapların Temp klasörleri</value>
+  </data>
+  <data name="CleanupAppCacheSweepDescShort" xml:space="preserve">
+    <value>Listelenmeyen programların önbellek ve günlük klasörleri</value>
+  </data>
+  <data name="CleanupAppOwnDataDescShort" xml:space="preserve">
+    <value>Bu uygulamanın eski günlükleri, çökme dosyaları ve simge önbelleği</value>
+  </data>
+  <data name="CleanupBrowserCacheDescShort" xml:space="preserve">
+    <value>Web sayfalarının ve görsellerin saklanan kopyaları</value>
+  </data>
+  <data name="CleanupBrowserCookiesDescShort" xml:space="preserve">
+    <value>Web sitelerinin çerezleri, oturumların dahil</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDescShort" xml:space="preserve">
+    <value>İndirme listesi, dosyaların kendisi değil</value>
+  </data>
+  <data name="CleanupBrowserFormDataDescShort" xml:space="preserve">
+    <value>Form alanı önerileri, parolalar değil</value>
+  </data>
+  <data name="CleanupBrowserHistoryDescShort" xml:space="preserve">
+    <value>Ziyaret edilen sayfaların listesi</value>
+  </data>
+  <data name="CleanupBrowserSessionsDescShort" xml:space="preserve">
+    <value>Yeniden açılacak sekmeler ve açık oturumların durumu</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDescShort" xml:space="preserve">
+    <value>Sitelerin sakladığı betikler ve çevrimdışı kopyalar</value>
+  </data>
+  <data name="CleanupBuildCacheDescShort" xml:space="preserve">
+    <value>Gradle derleme önbelleği ve Android SDK indirme önbelleği</value>
+  </data>
+  <data name="CleanupComponentCleanupDescShort" xml:space="preserve">
+    <value>Güncellemelerin bıraktığı eski Windows bileşen sürümleri</value>
+  </data>
+  <data name="CleanupComponentResetBaseDescShort" xml:space="preserve">
+    <value>En çok yer açar; güncellemeler sonra kaldırılamaz</value>
+  </data>
+  <data name="CleanupCrashDumpsDescShort" xml:space="preserve">
+    <value>Çöken programların bellek dökümleri</value>
+  </data>
+  <data name="CleanupDevCachesExtraDescShort" xml:space="preserve">
+    <value>Gradle ve Maven indirmeleri, conda paket önbelleği</value>
+  </data>
+  <data name="CleanupDiskCleanupDescShort" xml:space="preserve">
+    <value>Arka planda Disk Temizleme, güvenli seçim</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDescShort" xml:space="preserve">
+    <value>Docker derleme önbelleği; imajlar ve birimler kalır</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDescShort" xml:space="preserve">
+    <value>Grafik ve yonga seti sürücülerinin açılmış kurulum dosyaları</value>
+  </data>
+  <data name="CleanupDriversDescShort" xml:space="preserve">
+    <value>Bağlı olmayan aygıtlar ve eski sürücü paketleri</value>
+  </data>
+  <data name="CleanupHibernationDescShort" xml:space="preserve">
+    <value>Hazırda bekletme ve Hızlı Başlatma dosyası, sayılmaz</value>
+  </data>
+  <data name="CleanupLauncherCachesDescShort" xml:space="preserve">
+    <value>Steam, Epic, Battle.net ve EA gölgelendirici ve web önbellekleri</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDescShort" xml:space="preserve">
+    <value>Artık yüklü olmayan programların klasörleri</value>
+  </data>
+  <data name="CleanupMemoryDumpsDescShort" xml:space="preserve">
+    <value>Windows'un mavi ekrandan sonra yazdığı bellek dökümleri</value>
+  </data>
+  <data name="CleanupOldDotnetDescShort" xml:space="preserve">
+    <value>Daha yeni bir yama ile değiştirilen SDK ve çalışma zamanları</value>
+  </data>
+  <data name="CleanupOldPythonVersionsDescShort" xml:space="preserve">
+    <value>Daha yeni bir sürümle değiştirilen Python kurulumları</value>
+  </data>
+  <data name="CleanupPackageCacheDescShort" xml:space="preserve">
+    <value>pip, npm, NuGet, Cargo ve diğerlerinin indirme önbellekleri</value>
+  </data>
+  <data name="CleanupPipLeftoversDescShort" xml:space="preserve">
+    <value>pip'in yarım kalan kurulumlardan bıraktığı klasörler</value>
+  </data>
+  <data name="CleanupRegistryUninstallEntriesDescShort" xml:space="preserve">
+    <value>Zaten kaldırılmış programların kaldırma kayıtları</value>
+  </data>
+  <data name="CleanupRestorePointsDescShort" xml:space="preserve">
+    <value>En yenisi dışındaki tüm geri yükleme noktaları</value>
+  </data>
+  <data name="CleanupShaderCacheDescShort" xml:space="preserve">
+    <value>Grafik sürücüsünün derlenmiş gölgelendiricileri</value>
+  </data>
+  <data name="CleanupSystemRepairDismDescShort" xml:space="preserve">
+    <value>Bileşen deposunun DISM onarımı, daha uzun sürer</value>
+  </data>
+  <data name="CleanupSystemRepairSfcDescShort" xml:space="preserve">
+    <value>Hasarlı Windows dosyalarını sfc /scannow ile onarır</value>
+  </data>
+  <data name="CleanupThumbnailsDescShort" xml:space="preserve">
+    <value>Gezgin gerektiğinde bunları yeniden oluşturur</value>
+  </data>
+  <data name="CleanupUpdateCacheDescShort" xml:space="preserve">
+    <value>Zaten uygulanmış güncellemelerin kurulum dosyaları</value>
+  </data>
+  <data name="CleanupUserTempDescShort" xml:space="preserve">
+    <value>Geçerli kullanıcı hesabının Temp klasörü</value>
+  </data>
+  <data name="CleanupWindowsLogsDescShort" xml:space="preserve">
+    <value>Güncelleme, bakım ve kurulum için Windows günlükleri</value>
+  </data>
+  <data name="CleanupWindowsOldDescShort" xml:space="preserve">
+    <value>Özellik güncellemesinin bıraktığı Windows.old klasörü</value>
+  </data>
+  <data name="CleanupWindowsTempDescShort" xml:space="preserve">
+    <value>Windows ve yükleyiciler için sistem Temp klasörü</value>
+  </data>
 </root>

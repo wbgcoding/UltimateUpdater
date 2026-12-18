@@ -257,9 +257,18 @@ public class LocalizationCompletenessTests
         foreach (var reason in Enum.GetValues<UltimateUpdater.Services.Uninstall.UninstallRiskReason>())
             used.Add($"UninstallRisk{reason}");
 
+        // A cleanup row's short line is its description key plus "Short" (CleanupItemViewModel.ShortDescriptionKey), so it
+        // is used whenever the description key it belongs to is.
+        foreach (var key in defined.Where(k => k.EndsWith("DescShort", StringComparison.Ordinal)))
+        {
+            var descriptionKey = key[..^"Short".Length];
+            if (defined.Contains(descriptionKey) && text.Contains($"\"{descriptionKey}\"", StringComparison.Ordinal))
+                used.Add(key);
+        }
+
         var unused = FindUnusedKeys(defined, used, text).Order().ToList();
 
-        Assert.True(unused.Count == 0, $"Keys defined but never used: {string.Join(", ", unused)}");
+        Assert.True(unused.Count == 0, $"Keys defined but never used:{string.Join(", ", unused)}");
     }
 
     /// <summary>Isolates the "is this key referenced anywhere" logic <see
