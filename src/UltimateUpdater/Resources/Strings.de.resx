@@ -5018,6 +5018,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Eigene Aufgaben</value>
   </data>
+  <data name="CleanupGroupUltimateUpdater" xml:space="preserve">
+    <value>Ultimate Updater</value>
+  </data>
   <data name="CustomTaskRowTitle" xml:space="preserve">
     <value>{0}</value>
   </data>

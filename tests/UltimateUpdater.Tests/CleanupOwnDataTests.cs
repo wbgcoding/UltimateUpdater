@@ -64,7 +64,7 @@ public class CleanupOwnDataTests : IDisposable
         {
             Assert.Equal(CleanupKind.Directories, t.Kind);
             Assert.False(t.NeedsElevation);
-            Assert.Equal(CleanupGroupKey.Caches, CleanupGroups.For(t));
+            Assert.Equal(CleanupGroupKey.UltimateUpdater, CleanupGroups.For(t));
             Assert.Equal("CleanupAppOwnDataDesc", t.DescriptionKey);
         });
     }

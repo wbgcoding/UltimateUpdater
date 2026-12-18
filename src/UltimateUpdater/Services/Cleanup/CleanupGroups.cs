@@ -16,6 +16,9 @@ public enum CleanupGroupKey
     /// <summary>One row per installed browser and data kind (cache, history, cookies, sessions, form entries), all off by default.</summary>
     Browser,
 
+    /// <summary>The app's own leftovers: its logs, crash reports, icon cache and the backups it keeps.</summary>
+    UltimateUpdater,
+
     /// <summary>The user's own tasks (one folder, a filter, an action), all off by default.</summary>
     CustomTasks,
 }
@@ -50,11 +53,11 @@ public static class CleanupGroups
         ["build-tool-cache"] = CleanupGroupKey.Caches,
         ["launcher-caches"] = CleanupGroupKey.Caches,
         ["developer-caches-extra"] = CleanupGroupKey.Caches,
-        ["app-own-logs"] = CleanupGroupKey.Caches,
-        ["app-own-crash-dumps"] = CleanupGroupKey.Caches,
-        ["app-own-icon-cache"] = CleanupGroupKey.Caches,
-        ["app-own-registry-backups"] = CleanupGroupKey.Caches,
-        ["app-own-driver-backups"] = CleanupGroupKey.Caches,
+        ["app-own-logs"] = CleanupGroupKey.UltimateUpdater,
+        ["app-own-crash-dumps"] = CleanupGroupKey.UltimateUpdater,
+        ["app-own-icon-cache"] = CleanupGroupKey.UltimateUpdater,
+        ["app-own-registry-backups"] = CleanupGroupKey.UltimateUpdater,
+        ["app-own-driver-backups"] = CleanupGroupKey.UltimateUpdater,
         ["app-cache-sweep"] = CleanupGroupKey.Caches,
         ["pip-install-leftovers"] = CleanupGroupKey.Caches,
 
@@ -96,6 +99,9 @@ public static class CleanupGroups
 
         // Last: nothing in it frees space.
         CleanupGroupKey.SystemRepair,
+
+        // The app's own data comes right before them: nothing in it is a general cache.
+        CleanupGroupKey.UltimateUpdater,
 
         // The user's own tasks close the list: they are theirs to find, not part of the built-in order.
         CleanupGroupKey.CustomTasks,
@@ -144,6 +150,7 @@ public static class CleanupGroups
         CleanupGroupKey.ProgramsAndLeftovers => "CleanupGroupProgramsAndLeftovers",
         CleanupGroupKey.Browser => "CleanupGroupBrowser",
         CleanupGroupKey.CustomTasks => "CleanupGroupCustomTasks",
+        CleanupGroupKey.UltimateUpdater => "CleanupGroupUltimateUpdater",
         _ => throw new ArgumentOutOfRangeException(nameof(key)),
     };
 }

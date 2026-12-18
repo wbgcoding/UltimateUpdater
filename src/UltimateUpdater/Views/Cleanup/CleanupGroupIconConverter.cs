@@ -26,6 +26,7 @@ public sealed class CleanupGroupIconConverter : IValueConverter
         CleanupGroupKey.ProgramsAndLeftovers => SymbolRegular.AppGeneric24,
         CleanupGroupKey.Browser => SymbolRegular.GlobeDesktop24,
         CleanupGroupKey.CustomTasks => SymbolRegular.TaskListSquareLtr24,
+        CleanupGroupKey.UltimateUpdater => SymbolRegular.AppFolder24,
         _ => SymbolRegular.Broom24,
     };
 

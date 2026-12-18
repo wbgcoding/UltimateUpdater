@@ -5018,6 +5018,9 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupGroupCustomTasks" xml:space="preserve">
     <value>Tâches personnalisées</value>
   </data>
+  <data name="CleanupGroupUltimateUpdater" xml:space="preserve">
+    <value>Ultimate Updater</value>
+  </data>
   <data name="CustomTaskRowTitle" xml:space="preserve">
     <value>{0}</value>
   </data>

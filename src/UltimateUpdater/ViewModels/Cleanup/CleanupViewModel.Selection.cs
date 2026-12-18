@@ -328,7 +328,7 @@ public partial class CleanupViewModel
             CleanupGroupKey.RecycleBin, CleanupGroupKey.Browser, CleanupGroupKey.Registry, CleanupGroupKey.Drivers,
             CleanupGroupKey.ProgramsAndLeftovers,
             CleanupGroupKey.TempFiles, CleanupGroupKey.Caches,
-            CleanupGroupKey.WindowsMaintenance, CleanupGroupKey.SystemRepair,
+            CleanupGroupKey.WindowsMaintenance, CleanupGroupKey.SystemRepair, CleanupGroupKey.UltimateUpdater,
             CleanupGroupKey.CustomTasks,
         ];
 

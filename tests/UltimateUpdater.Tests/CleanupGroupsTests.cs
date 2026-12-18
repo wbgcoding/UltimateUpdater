@@ -329,15 +329,16 @@ public class CleanupGroupsTests
     }
 
     [Fact]
-    public void The_own_data_rows_are_in_caches_and_follow_each_other()
+    public void The_own_data_rows_are_in_their_own_group_and_follow_each_other()
     {
         var ids = CleanupCatalog.Build().Select(t => t.Id).ToList();
         string[] own = ["app-own-logs", "app-own-crash-dumps", "app-own-icon-cache", "app-own-registry-backups", "app-own-driver-backups"];
         var byId = CleanupCatalog.Build().ToDictionary(t => t.Id);
 
         foreach (var id in own)
-            Assert.Equal(CleanupGroupKey.Caches, CleanupGroups.For(byId[id]));
+            Assert.Equal(CleanupGroupKey.UltimateUpdater, CleanupGroups.For(byId[id]));
         Assert.Equal(own, ids.Skip(ids.IndexOf(own[0])).Take(own.Length));
+        Assert.Equal(own.Order(), byId.Values.Where(t => CleanupGroups.For(t) == CleanupGroupKey.UltimateUpdater).Select(t => t.Id).Order());
     }
 
     [Fact]
@@ -355,7 +356,8 @@ public class CleanupGroupsTests
     public void Maintenance_and_repair_is_last_and_carries_the_no_space_hint()
     {
         Assert.Equal(CleanupGroupKey.CustomTasks, CleanupGroups.Order[^1]);
-        Assert.Equal(CleanupGroupKey.SystemRepair, CleanupGroups.Order[^2]);
+        Assert.Equal(CleanupGroupKey.UltimateUpdater, CleanupGroups.Order[^2]);
+        Assert.Equal(CleanupGroupKey.SystemRepair, CleanupGroups.Order[^3]);
         Assert.True(
             CleanupGroups.Order.ToList().IndexOf(CleanupGroupKey.ProgramsAndLeftovers)
             < CleanupGroups.Order.ToList().IndexOf(CleanupGroupKey.Drivers));
