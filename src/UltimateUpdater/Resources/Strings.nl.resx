@@ -3230,8 +3230,14 @@ Doorgaan met beheerdersrechten?</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Diagnose opslaan</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>Dit is alles wat het bestand bevat. Het blijft op je pc totdat je het zelf verstuurt. Je gebruikersnaam is in elk pad vervangen.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Gebruikersnaam vervangen</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Blijft op deze pc tot je het verstuurt</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>Dit is alles wat het bestand bevat.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>Systeem</value>
@@ -5284,6 +5290,9 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Met beheerdersrechten kan deze taak ook mappen opruimen die Windows beschermt. Controleer de map en het filter goed. Windows vraagt bij elke uitvoering om toestemming, tenzij de achtergrondservice de taak uitvoert. De prullenbak is dan niet beschikbaar.</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Kan ook beschermde mappen opruimen. Controleer map en filter.</value>
   </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Testen</value>

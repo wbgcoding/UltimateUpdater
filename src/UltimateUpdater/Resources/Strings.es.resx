@@ -3230,8 +3230,14 @@ Esto no se puede deshacer.</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Guardar diagnóstico</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>Esto es todo lo que contendrá el archivo. Se queda en tu PC hasta que lo envíes tú. Tu nombre de usuario se sustituye en cada ruta.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Nombre de usuario sustituido</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Se queda en este PC hasta que la envíes</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>Esto es todo lo que contendrá el archivo.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>Sistema</value>
@@ -5284,6 +5290,9 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Con derechos de administrador, esta tarea también puede limpiar carpetas que Windows protege. Revisa con cuidado la carpeta y el filtro. Windows pide permiso en cada ejecución, salvo que la ejecute el servicio en segundo plano. La papelera no está disponible.</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Puede limpiar también carpetas protegidas. Revisa carpeta y filtro.</value>
   </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Probar</value>

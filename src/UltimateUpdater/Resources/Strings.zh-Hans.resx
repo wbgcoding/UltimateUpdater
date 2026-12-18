@@ -3230,8 +3230,14 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>保存诊断信息</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>文件将包含的全部内容就在这里。在你自己发送之前，它只保存在你的电脑上。每个路径中的用户名都已被替换。</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>用户名已被替换</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>在你发送之前只保存在这台电脑上</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>文件将包含的全部内容就在这里。</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>系统</value>
@@ -5284,6 +5290,9 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>使用管理员权限时，此任务也能清理 Windows 保护的文件夹。请仔细检查文件夹和筛选条件。除非由后台服务运行，否则每次运行时 Windows 都会请求许可。此时不能使用回收站。</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>也能清理受保护的文件夹。请检查文件夹和筛选条件。</value>
   </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>测试</value>

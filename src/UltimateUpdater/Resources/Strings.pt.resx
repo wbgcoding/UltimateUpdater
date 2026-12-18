@@ -3230,8 +3230,14 @@ Continuar com direitos de administrador?</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Salvar diagnóstico</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>Isto é tudo o que o arquivo vai conter. Ele fica no seu PC até você enviá-lo por conta própria. Seu nome de usuário é substituído em cada caminho.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Nome de usuário substituído</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Fica neste PC até você enviar</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>Isto é tudo o que o arquivo vai conter.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>Sistema</value>
@@ -5284,6 +5290,9 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Com direitos de administrador, esta tarefa também pode limpar pastas que o Windows protege. Verifica bem a pasta e o filtro. O Windows pede permissão em cada execução, a menos que o serviço em segundo plano a execute. A reciclagem não está disponível.</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Também pode limpar pastas protegidas. Verifica pasta e filtro.</value>
   </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Testar</value>

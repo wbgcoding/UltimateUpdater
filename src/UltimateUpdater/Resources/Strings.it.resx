@@ -3230,8 +3230,14 @@ Continuare con privilegi di amministratore?</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Salva diagnostica</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>Questo è tutto ciò che conterrà il file. Resta sul tuo PC finché non lo invii tu stesso. Il tuo nome utente è sostituito in ogni percorso.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Nome utente sostituito</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Resta su questo PC finché non lo invii</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>Questo è tutto ciò che conterrà il file.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>Sistema</value>
@@ -5284,6 +5290,9 @@ Continuare con privilegi di amministratore?</value>
   </data>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Con i diritti di amministratore questa attività può pulire anche cartelle protette da Windows. Controlla con attenzione cartella e filtro. Windows chiede il permesso a ogni esecuzione, a meno che non la avvii il servizio in background. Il cestino non è disponibile.</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Può pulire anche cartelle protette. Controlla cartella e filtro.</value>
   </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Prova</value>

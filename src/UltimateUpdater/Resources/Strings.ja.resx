@@ -3230,8 +3230,14 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>診断情報を保存</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>ファイルに含まれる内容はこれがすべてです。ご自身で送信するまで、ファイルはこの PC から出ません。すべてのパスでユーザー名は置き換えられます。</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>ユーザー名は置き換え済み</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>送信するまでこの PC から出ません</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>ファイルに含まれる内容はこれがすべてです。</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>システム</value>
@@ -5284,6 +5290,9 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>管理者権限では、Windows が保護しているフォルダーもクリーンアップできます。フォルダーと条件をよく確認してください。バックグラウンドサービスが実行する場合を除き、実行のたびに Windows が許可を求めます。ごみ箱は選べません。</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>保護されたフォルダーも消去できます。フォルダーと条件を確認してください。</value>
   </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>テスト</value>

@@ -3230,8 +3230,14 @@ Continuer avec les droits administrateur ?</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Enregistrer le diagnostic</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>Voici tout ce que contiendra le fichier. Il reste sur votre PC jusqu'à ce que vous l'envoyiez vous-même. Votre nom d'utilisateur est remplacé dans chaque chemin.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Nom d'utilisateur remplacé</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Reste sur ce PC jusqu'à son envoi</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>Voici tout ce que contiendra le fichier.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>Système</value>
@@ -5284,6 +5290,9 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Avec les droits d'administrateur, cette tâche peut aussi nettoyer des dossiers que Windows protège. Vérifie bien le dossier et le filtre. Windows demande l'autorisation à chaque exécution, sauf si le service en arrière-plan la lance. La corbeille n'est pas disponible.</value>
+  </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Peut aussi nettoyer des dossiers protégés. Vérifie dossier et filtre.</value>
   </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Tester</value>

@@ -250,7 +250,6 @@
                      removes the filter. The label carries the source name, so it never collapses to an icon. -->
                 <ToggleButton x:Name="FilterSourceChip" Style="{StaticResource ToolbarFilterChip}"
                               IsChecked="{Binding SourceFilterChipOn, Mode=TwoWay}"
-                              ToolTip="{Binding SourceFilterChipLabel}"
                               AutomationProperties.Name="{Binding SourceFilterChipLabel}"
                               Visibility="{Binding HasSourceFilter, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel Orientation="Horizontal">

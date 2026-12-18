@@ -55,8 +55,7 @@
                 <ui:TextBox x:Name="NameBox" MaxLength="60" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
                             AutomationProperties.Name="{Binding Loc[CustomTaskName], Mode=OneWay}"/>
 
-                <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Loc[CustomTaskFolder], Mode=OneWay}"
-                           ToolTip="{Binding Loc[CustomTaskFolderTooltip], Mode=OneWay}"/>
+                <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Loc[CustomTaskFolder], Mode=OneWay}"/>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -90,8 +89,7 @@
                     </Grid.RowDefinitions>
 
                     <CheckBox x:Name="UseAgeBox" Grid.Row="0" Grid.Column="0" MinHeight="32" VerticalAlignment="Center" IsChecked="{Binding UseAge}"
-                              Content="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"
-                              ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                              Content="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"/>
                     <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,2,0,2">
                         <ui:TextBox x:Name="AgeBox" Width="80" MaxLength="6" Text="{Binding AgeText, UpdateSourceTrigger=PropertyChanged}"
                                     IsEnabled="{Binding UseAge}"
@@ -103,8 +101,7 @@
                     </StackPanel>
 
                     <CheckBox x:Name="UseNameBox" Grid.Row="1" Grid.Column="0" MinHeight="32" VerticalAlignment="Center" IsChecked="{Binding UseName}"
-                              Content="{Binding Loc[CustomTaskWhatPattern], Mode=OneWay}"
-                              ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                              Content="{Binding Loc[CustomTaskWhatPattern], Mode=OneWay}"/>
                     <ui:TextBox x:Name="PatternsBox" Grid.Row="1" Grid.Column="1" Margin="0,2,0,2" MaxLength="200"
                                 Text="{Binding NamePatterns, UpdateSourceTrigger=PropertyChanged}"
                                 PlaceholderText="{Binding Loc[CustomTaskWhatPatternHint], Mode=OneWay}"
@@ -112,8 +109,7 @@
                                 AutomationProperties.Name="{Binding Loc[CustomTaskWhatPattern], Mode=OneWay}"/>
 
                     <CheckBox x:Name="UseLargerBox" Grid.Row="2" Grid.Column="0" MinHeight="32" VerticalAlignment="Center" IsChecked="{Binding UseLarger}"
-                              Content="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"
-                              ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                              Content="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"/>
                     <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,2,0,2">
                         <ui:TextBox x:Name="LargerBox" Width="80" MaxLength="6" Text="{Binding LargerText, UpdateSourceTrigger=PropertyChanged}"
                                     IsEnabled="{Binding UseLarger}"
@@ -125,8 +121,7 @@
                     </StackPanel>
 
                     <CheckBox x:Name="UseSmallerBox" Grid.Row="3" Grid.Column="0" MinHeight="32" VerticalAlignment="Center" IsChecked="{Binding UseSmaller}"
-                              Content="{Binding Loc[CustomTaskWhatSmaller], Mode=OneWay}"
-                              ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                              Content="{Binding Loc[CustomTaskWhatSmaller], Mode=OneWay}"/>
                     <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,2,0,2">
                         <ui:TextBox x:Name="SmallerBox" Width="80" MaxLength="6" Text="{Binding SmallerText, UpdateSourceTrigger=PropertyChanged}"
                                     IsEnabled="{Binding UseSmaller}"
@@ -143,8 +138,7 @@
                            Visibility="{Binding NoConditions, Converter={StaticResource BoolToVisibility}}"/>
                 <TextBlock x:Name="RangeReasonText" Style="{StaticResource ReasonText}" Text="{Binding RangeReason, Mode=OneWay}"/>
 
-                <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Loc[CustomTaskAction], Mode=OneWay}"
-                           ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"/>
+                <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Loc[CustomTaskAction], Mode=OneWay}"/>
                 <ComboBox x:Name="ActionBox" HorizontalAlignment="Left" MinWidth="280" ItemsSource="{Binding ActionChoices}"
                           DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Action}"
                           ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"
@@ -196,8 +190,7 @@
                                 <ColumnDefinition Width="120"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Loc[CustomTaskPattern], Mode=OneWay}"
-                                       ToolTip="{Binding Loc[CustomTaskPatternTooltip], Mode=OneWay}"/>
+                            <TextBlock Grid.Column="0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Loc[CustomTaskPattern], Mode=OneWay}"/>
                             <ui:TextBox x:Name="PatternBox" Grid.Column="1" MaxLength="120" Text="{Binding NamePattern, UpdateSourceTrigger=PropertyChanged}"
                                         ToolTip="{Binding Loc[CustomTaskPatternTooltip], Mode=OneWay}"
                                         AutomationProperties.Name="{Binding Loc[CustomTaskPattern], Mode=OneWay}"/>
@@ -218,7 +211,7 @@
                           ToolTip="{Binding Loc[CustomTaskRunElevatedWarning], Mode=OneWay}"/>
                 <TextBlock x:Name="RunElevatedWarningText" Margin="28,4,0,0" FontSize="12" TextWrapping="Wrap"
                            Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                           Text="{Binding Loc[CustomTaskRunElevatedWarning], Mode=OneWay}"
+                           Text="{Binding Loc[CustomTaskRunElevatedWarningShort], Mode=OneWay}"
                            Visibility="{Binding RunElevated, Converter={StaticResource BoolToVisibility}}"/>
                 <Border Height="12"/>
             </StackPanel>
