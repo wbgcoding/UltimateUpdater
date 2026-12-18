@@ -66,10 +66,11 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="Delete24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[CleanupRecycleInsteadOfDeleteHint]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[CleanupRecycleInsteadOfDelete]}"/>
-                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[CleanupRecycleInsteadOfDeleteHint]}"/>
-                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[CleanupRecycleInsteadOfDeleteHint]}">
+                        <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[CleanupRecycleInsteadOfDelete]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[CleanupRecycleInsteadOfDeleteHint]}"/>
+                    </WrapPanel>
                     <ui:ToggleSwitch x:Name="CleanupRecycleToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding CleanupRecycleInsteadOfDelete}"
                                      AutomationProperties.Name="{Binding Loc[CleanupRecycleInsteadOfDelete]}"/>

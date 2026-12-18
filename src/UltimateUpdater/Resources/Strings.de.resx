@@ -441,9 +441,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Noch kein Wiederherstellungspunkt von dieser App</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Bei jedem Start der App einmal suchen.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Sicherheitsrelevante Updates automatisch anhaken.</value>
   </data>
@@ -516,14 +513,8 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>keine Bedrohung gefunden</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Bei gefundenen Updates im Infobereich benachrichtigen.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Nur bei sicherheitsrelevanten Updates benachrichtigen.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Windows folgen oder hell bzw. dunkel erzwingen.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Windows-Akzentfarbe verwenden</value>
@@ -533,9 +524,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Mit Windows starten, in den Infobereich minimiert.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Beim Schließen im Infobereich weiterlaufen.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>App-Updates</value>
@@ -557,9 +545,6 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Quellen</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Abgeschaltete Quellen werden nicht durchsucht.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Alle Quellen</value>
@@ -1393,17 +1378,11 @@ Ultimate Updater kann das nicht rückgängig machen.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Protokolle aufbewahren</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Ältere Dateien werden beim nächsten Start entfernt.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} Tage</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Verlauf aufbewahren</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Ältere Einträge werden beim nächsten Start entfernt.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Protokolle und Verlauf aufbewahren</value>

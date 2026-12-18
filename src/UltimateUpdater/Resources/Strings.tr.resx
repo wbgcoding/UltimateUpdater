@@ -441,9 +441,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Bu uygulama henüz geri yükleme noktası oluşturmadı</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Uygulama her başladığında bir kez denetle.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Güvenlikle ilgili güncellemeleri otomatik olarak işaretle.</value>
   </data>
@@ -516,14 +513,8 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>tehdit bulunamadı</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Güncelleme bulunduğunda bildirim alanında bir bildirim göster.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Yalnızca güvenlikle ilgili güncellemeler için bildir.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Windows ile eşleş veya açık ya da koyuyu zorla.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Windows vurgu rengini kullan</value>
@@ -533,9 +524,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Windows ile başlat, bildirim alanına küçültülmüş olarak.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Pencereyi kapatmak, uygulamayı bildirim alanında çalışır durumda tutar.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Uygulama güncellemeleri</value>
@@ -557,9 +545,6 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Kaynaklar</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Kapatılan kaynaklar denetlenmez.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Tüm kaynaklar</value>
@@ -1393,17 +1378,11 @@ Bu işlem Ultimate Updater tarafından geri alınamaz.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Günlükleri sakla</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Eski dosyalar uygulamanın bir sonraki başlatılmasında kaldırılır.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} gün</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Geçmişi sakla</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Eski kayıtlar uygulamanın bir sonraki başlatılmasında kaldırılır.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Günlükleri ve geçmişi sakla</value>

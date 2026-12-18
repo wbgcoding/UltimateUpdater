@@ -441,9 +441,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>此应用尚无还原点</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>每次应用启动时检查一次。</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>自动勾选与安全相关的更新。</value>
   </data>
@@ -516,14 +513,8 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="ScanClean" xml:space="preserve">
     <value>未发现威胁</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>发现更新时显示系统托盘通知。</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>仅对与安全相关的更新发出通知。</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>跟随 Windows，或强制使用浅色或深色主题。</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>使用 Windows 强调色</value>
@@ -533,9 +524,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>随 Windows 启动，并最小化到系统托盘。</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>关闭窗口后应用仍在系统托盘中运行。</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>应用更新</value>
@@ -557,9 +545,6 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>来源</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>已关闭的来源不会被检查。</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>所有来源</value>
@@ -1393,17 +1378,11 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>日志保留时长</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>较旧的文件会在应用下次启动时被移除。</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} 天</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>历史记录保留时长</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>较旧的条目会在应用下次启动时被移除。</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>日志和历史记录保留时长</value>

@@ -441,9 +441,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>このアプリによる復元ポイントはまだありません</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>アプリ起動のたびに 1 回確認します。</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>セキュリティに関連する更新を自動的にチェックします。</value>
   </data>
@@ -516,14 +513,8 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="ScanClean" xml:space="preserve">
     <value>脅威は見つかりませんでした</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>更新が見つかったときにトレイ通知を表示します。</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>セキュリティに関連する更新のみ通知します。</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Windows に合わせるか、ライトまたはダークを強制します。</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Windows のアクセントカラーを使う</value>
@@ -533,9 +524,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Windows 起動時にトレイに最小化した状態で開始します。</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>ウィンドウを閉じてもトレイで実行し続けます。</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>アプリの更新</value>
@@ -557,9 +545,6 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>ソース</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>オフにしたソースは確認されません。</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>すべてのソース</value>
@@ -1393,17 +1378,11 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>ログの保持期間</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>古いファイルはアプリの次回起動時に削除されます。</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} 日</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>履歴の保持期間</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>古い項目はアプリの次回起動時に削除されます。</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>ログと履歴の保持期間</value>

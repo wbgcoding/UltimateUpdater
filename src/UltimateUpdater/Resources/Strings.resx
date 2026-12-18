@@ -441,9 +441,6 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>No restore point from this app yet</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Check once each time the app starts.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Tick security-relevant updates automatically.</value>
   </data>
@@ -516,14 +513,8 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>no threat found</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Show a tray notification when updates are found.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Only notify for security-relevant updates.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Match Windows, or force light or dark.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Use Windows accent colour</value>
@@ -533,9 +524,6 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Start with Windows, minimised to the tray.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Closing the window keeps it running in the tray.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>App updates</value>
@@ -557,9 +545,6 @@ This cannot be undone by Ultimate Updater.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Sources</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Switched-off sources are not checked.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>All sources</value>
@@ -1393,17 +1378,11 @@ This cannot be undone by Ultimate Updater.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Keep logs for</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Older files are removed the next time the app starts.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} days</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Keep history</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Older entries are removed the next time the app starts.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Keep logs and history for</value>

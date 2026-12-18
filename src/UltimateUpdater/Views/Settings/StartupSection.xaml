@@ -22,10 +22,11 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon Grid.Column="0" Symbol="Power24" Style="{StaticResource CardIcon}"/>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsAutostartDesc]}">
-                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsAutostart]}"/>
-                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsAutostartDesc]}"/>
-                </StackPanel>
+                <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsAutostartDesc]}">
+                    <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsAutostart]}"/>
+                    <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                   ToolTip="{Binding Loc[SettingsAutostartDesc]}"/>
+                </WrapPanel>
                 <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding AutostartEnabled}"
                                  AutomationProperties.Name="{Binding Loc[SettingsAutostart]}"/>
             </Grid>
@@ -39,10 +40,8 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon Grid.Column="0" Symbol="ArrowMinimize24" Style="{StaticResource CardIcon}"/>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsCloseToTrayDesc]}">
-                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsCloseToTray]}"/>
-                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsCloseToTrayDesc]}"/>
-                </StackPanel>
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                           Text="{Binding Loc[SettingsCloseToTray]}"/>
                 <ui:ToggleSwitch Grid.Column="2" VerticalAlignment="Center" IsChecked="{Binding CloseToTray}"
                                  AutomationProperties.Name="{Binding Loc[SettingsCloseToTray]}"/>
             </Grid>

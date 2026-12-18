@@ -28,10 +28,8 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="Flash24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsScanOnStartDesc]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsScanOnStart]}"/>
-                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsScanOnStartDesc]}"/>
-                    </StackPanel>
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                               Text="{Binding Loc[SettingsScanOnStart]}"/>
                     <ui:ToggleSwitch x:Name="ScanOnStartToggle" Grid.Column="2" VerticalAlignment="Center"
                                      IsChecked="{Binding ScanOnStart}"
                                      AutomationProperties.Name="{Binding Loc[SettingsScanOnStart]}"/>
@@ -78,10 +76,8 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <ui:SymbolIcon Grid.Column="0" Symbol="Apps24" Style="{StaticResource CardIcon}"/>
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsSourcesHint]}">
-                            <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsSourcesGroup]}"/>
-                            <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsSourcesHint]}"/>
-                        </StackPanel>
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                                   Text="{Binding Loc[SettingsSourcesGroup]}"/>
                     </Grid>
                 </Expander.Header>
                 <!-- Symmetric inset: the same distance from the right edge as from the left. -->

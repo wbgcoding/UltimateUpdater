@@ -441,9 +441,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Nessun punto di ripristino di questa app ancora</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Esegui una ricerca a ogni avvio dell'app.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Seleziona automaticamente gli aggiornamenti rilevanti per la sicurezza.</value>
   </data>
@@ -516,14 +513,8 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>nessuna minaccia trovata</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Mostra una notifica nell'area di notifica quando vengono trovati aggiornamenti.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Notifica solo gli aggiornamenti rilevanti per la sicurezza.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Segui Windows oppure forza il tema chiaro o scuro.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Usa il colore di risalto di Windows</value>
@@ -533,9 +524,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Avvia con Windows, ridotto a icona nell'area di notifica.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Chiudendo la finestra, l'app resta in esecuzione nell'area di notifica.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Aggiornamenti dell'app</value>
@@ -557,9 +545,6 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Fonti</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Nelle fonti disattivate non si cerca.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Tutte le fonti</value>
@@ -1393,17 +1378,11 @@ L'operazione non può essere annullata da Ultimate Updater.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Conserva i registri per</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>I file meno recenti vengono rimossi al successivo avvio dell'app.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} giorni</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Conserva la cronologia</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Le voci meno recenti vengono rimosse al successivo avvio dell'app.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Conserva registri e cronologia per</value>

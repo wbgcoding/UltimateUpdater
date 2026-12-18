@@ -23,10 +23,8 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <ui:SymbolIcon Grid.Column="0" Symbol="Color24" Style="{StaticResource CardIcon}"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[ThemeDesc]}">
-                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[ThemeLabel]}"/>
-                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[ThemeDesc]}"/>
-                    </StackPanel>
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Style="{StaticResource CardTitle}"
+                               Text="{Binding Loc[ThemeLabel]}"/>
                     <!-- MinWidth and alignment set HERE, not only in the style; a MinWidth rather than
                          a fixed Width so a long localized option is never clipped. -->
                     <ComboBox x:Name="AppearanceThemeCombo" AutomationProperties.Name="{Binding Loc[ThemeLabel]}" Grid.Column="2" Style="{StaticResource CardCombo}"

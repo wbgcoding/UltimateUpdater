@@ -22,10 +22,11 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <ui:SymbolIcon Grid.Column="0" Symbol="ArrowSync24" Style="{StaticResource CardIcon}"/>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsAutoUpdateCheckDesc]}">
-                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsAutoUpdateCheck]}"/>
-                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsAutoUpdateCheckDesc]}"/>
-                </StackPanel>
+                <WrapPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsAutoUpdateCheckDesc]}">
+                    <TextBlock Style="{StaticResource CardTitle}" VerticalAlignment="Center" Text="{Binding Loc[SettingsAutoUpdateCheck]}"/>
+                    <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                   ToolTip="{Binding Loc[SettingsAutoUpdateCheckDesc]}"/>
+                </WrapPanel>
                 <ui:ToggleSwitch x:Name="AutoUpdateCheckToggle" Grid.Column="2" VerticalAlignment="Center"
                                  IsChecked="{Binding AutoUpdateCheck}"
                                  AutomationProperties.Name="{Binding Loc[SettingsAutoUpdateCheck]}"/>

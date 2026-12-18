@@ -441,9 +441,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Jeszcze nie ma punktu przywracania od tej aplikacji</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Sprawdzaj raz przy każdym uruchomieniu aplikacji.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Automatycznie zaznaczaj aktualizacje istotne dla bezpieczeństwa.</value>
   </data>
@@ -516,14 +513,8 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>nie znaleziono zagrożeń</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Pokaż powiadomienie w zasobniku, gdy zostaną znalezione aktualizacje.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Powiadamiaj tylko o aktualizacjach istotnych dla bezpieczeństwa.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Dopasuj do systemu Windows albo wymuś jasny lub ciemny motyw.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Użyj koloru akcentu systemu Windows</value>
@@ -533,9 +524,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Uruchamiaj razem z systemem Windows, zminimalizowane do zasobnika.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Zamknięcie okna pozostawia aplikację uruchomioną w zasobniku.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Aktualizacje aplikacji</value>
@@ -557,9 +545,6 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Źródła</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Wyłączone źródła nie są sprawdzane.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Wszystkie źródła</value>
@@ -1393,17 +1378,11 @@ Nie można tego cofnąć za pomocą Ultimate Updater.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Przechowuj dzienniki przez</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Starsze pliki zostaną usunięte przy następnym uruchomieniu aplikacji.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} dni</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Przechowuj historię</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Starsze wpisy zostaną usunięte przy następnym uruchomieniu aplikacji.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Przechowuj dzienniki i historię przez</value>

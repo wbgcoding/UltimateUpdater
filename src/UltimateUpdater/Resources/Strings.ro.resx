@@ -441,9 +441,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Niciun punct de restaurare de la această aplicație încă</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Caută o dată la fiecare pornire a aplicației.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Bifează automat actualizările relevante pentru securitate.</value>
   </data>
@@ -516,14 +513,8 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>nicio amenințare găsită</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Afișează o notificare în zona de notificare când se găsesc actualizări.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Notifică doar pentru actualizările relevante pentru securitate.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Se potrivește cu Windows sau forțează modul deschis ori întunecat.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Folosește culoarea de accent din Windows</value>
@@ -533,9 +524,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Pornește cu Windows, minimizat în zona de notificare.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Închiderea ferestrei păstrează aplicația activă în zona de notificare.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Actualizări ale aplicației</value>
@@ -557,9 +545,6 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Surse</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>În sursele dezactivate nu se caută.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Toate sursele</value>
@@ -1393,17 +1378,11 @@ Această acțiune nu poate fi anulată de Ultimate Updater.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Păstrează jurnalele</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Fișierele mai vechi sunt eliminate la următoarea pornire a aplicației.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} zile</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Păstrează istoricul</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Intrările mai vechi sunt eliminate la următoarea pornire a aplicației.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Păstrează jurnalele și istoricul</value>

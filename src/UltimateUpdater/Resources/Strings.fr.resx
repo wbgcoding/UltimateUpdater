@@ -441,9 +441,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Aucun point de restauration de cette application pour l'instant</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Rechercher une fois à chaque démarrage de l'application.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Cocher automatiquement les mises à jour de sécurité.</value>
   </data>
@@ -516,14 +513,8 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>aucune menace trouvée</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Afficher une notification dans la zone de notification lorsque des mises à jour sont trouvées.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Notifier uniquement pour les mises à jour de sécurité.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Suivre Windows, ou forcer le mode clair ou sombre.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Utiliser la couleur d'accentuation de Windows</value>
@@ -533,9 +524,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Démarrer avec Windows, réduite dans la zone de notification.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>La fermeture de la fenêtre laisse l'application active dans la zone de notification.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Mises à jour de l'application</value>
@@ -557,9 +545,6 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Sources</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>La recherche ignore les sources désactivées.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Toutes les sources</value>
@@ -1393,17 +1378,11 @@ Ultimate Updater ne peut pas annuler cette action.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Conserver les journaux pendant</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Les fichiers plus anciens sont supprimés au prochain démarrage de l'application.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} jours</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Conserver l'historique</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Les entrées plus anciennes sont supprimées au prochain démarrage de l'application.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Conserver les journaux et l'historique pendant</value>

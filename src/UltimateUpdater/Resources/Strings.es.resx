@@ -441,9 +441,6 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Todavía no hay ningún punto de restauración de esta aplicación</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Buscar una vez cada vez que se inicie la aplicación.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Marcar automáticamente las actualizaciones relevantes para la seguridad.</value>
   </data>
@@ -516,14 +513,8 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>no se encontraron amenazas</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Muestra una notificación en la bandeja cuando se encuentren actualizaciones.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Notifica solo sobre actualizaciones relevantes para la seguridad.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Usa el tema de Windows o fuerza el claro u oscuro.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Usar el color de énfasis de Windows</value>
@@ -533,9 +524,6 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Inicia con Windows, minimizado en la bandeja.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Al cerrar la ventana, la aplicación sigue ejecutándose en la bandeja.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Actualizaciones de la aplicación</value>
@@ -557,9 +545,6 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Fuentes</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>En las fuentes desactivadas no se busca.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Todas las fuentes</value>
@@ -1393,17 +1378,11 @@ Esto no se puede deshacer con Ultimate Updater.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Conservar registros durante</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Los archivos antiguos se eliminan la próxima vez que se inicia la aplicación.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} días</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Conservar historial</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Las entradas antiguas se eliminan la próxima vez que se inicia la aplicación.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Conservar registros e historial durante</value>

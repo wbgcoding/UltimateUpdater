@@ -441,9 +441,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="RestorePointNone" xml:space="preserve">
     <value>Ainda não há nenhum ponto de restauração deste aplicativo</value>
   </data>
-  <data name="SettingsScanOnStartDesc" xml:space="preserve">
-    <value>Verificar uma vez a cada início do aplicativo.</value>
-  </data>
   <data name="SettingsPreselectCriticalDesc" xml:space="preserve">
     <value>Marcar automaticamente atualizações relevantes para a segurança.</value>
   </data>
@@ -516,14 +513,8 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="ScanClean" xml:space="preserve">
     <value>nenhuma ameaça encontrada</value>
   </data>
-  <data name="SettingsNotifyOnFoundDesc" xml:space="preserve">
-    <value>Mostrar uma notificação na bandeja quando forem encontradas atualizações.</value>
-  </data>
   <data name="SettingsNotifyCriticalOnlyDesc" xml:space="preserve">
     <value>Notificar apenas sobre atualizações relevantes para a segurança.</value>
-  </data>
-  <data name="ThemeDesc" xml:space="preserve">
-    <value>Seguir o Windows ou forçar o modo claro ou escuro.</value>
   </data>
   <data name="ThemeSystemAccent" xml:space="preserve">
     <value>Usar a cor de destaque do Windows</value>
@@ -533,9 +524,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   </data>
   <data name="SettingsAutostartDesc" xml:space="preserve">
     <value>Iniciar com o Windows, minimizado na bandeja.</value>
-  </data>
-  <data name="SettingsCloseToTrayDesc" xml:space="preserve">
-    <value>Fechar a janela mantém o aplicativo em execução na bandeja.</value>
   </data>
   <data name="SettingsUpdatesGroup" xml:space="preserve">
     <value>Atualizações do aplicativo</value>
@@ -557,9 +545,6 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   </data>
   <data name="SettingsSourcesGroup" xml:space="preserve">
     <value>Fontes</value>
-  </data>
-  <data name="SettingsSourcesHint" xml:space="preserve">
-    <value>Fontes desativadas não são verificadas.</value>
   </data>
   <data name="SettingsSourcesSelectAll" xml:space="preserve">
     <value>Todas as fontes</value>
@@ -1393,17 +1378,11 @@ Isto não pode ser desfeito pelo Ultimate Updater.</value>
   <data name="SettingsLogRetention" xml:space="preserve">
     <value>Manter logs por</value>
   </data>
-  <data name="SettingsLogRetentionDesc" xml:space="preserve">
-    <value>Arquivos mais antigos são removidos na próxima vez que o aplicativo for iniciado.</value>
-  </data>
   <data name="SettingsLogRetentionOption" xml:space="preserve">
     <value>{0} dias</value>
   </data>
   <data name="SettingsHistoryRetention" xml:space="preserve">
     <value>Manter histórico</value>
-  </data>
-  <data name="SettingsHistoryRetentionDesc" xml:space="preserve">
-    <value>Entradas mais antigas são removidas na próxima vez que o aplicativo for iniciado.</value>
   </data>
   <data name="SettingsKeepFor" xml:space="preserve">
     <value>Manter logs e histórico por</value>
