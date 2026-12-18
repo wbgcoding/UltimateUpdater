@@ -145,7 +145,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock x:Name="ItemTitle" Text="{Binding Title}" FontSize="13" FontWeight="SemiBold"
+                <TextBlock x:Name="ItemTitle" Text="{Binding RowTitle}" FontSize="13" FontWeight="SemiBold"
                            TextTrimming="CharacterEllipsis" ToolTip="{Binding Title, Converter={StaticResource EmptyToNull}}"
                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
 

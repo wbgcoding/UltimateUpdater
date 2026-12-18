@@ -4442,6 +4442,27 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>Lista pobrań w przeglądarce jest pusta. Pobrane pliki nie są usuwane.</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Pamięć podręczna</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Pamięć podręczna witryn</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Historia</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Historia pobierania</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Pliki cookie</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Otwarte karty i sesje</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Dane formularzy</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Zaznaczono pliki cookie lub sesje: zostaniesz wylogowany z witryn.</value>
   </data>

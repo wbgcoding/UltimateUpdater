@@ -4442,6 +4442,27 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>Tarayıcının indirme listesi boşalır. İndirilen dosyalar silinmez.</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Önbellek</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Web sitesi önbelleği</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Indirme geçmişi</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Çerezler</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Açık sekmeler ve oturumlar</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Form girdileri</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Çerezler veya oturumlar işaretli: web sitelerinden çıkış yapılacak.</value>
   </data>

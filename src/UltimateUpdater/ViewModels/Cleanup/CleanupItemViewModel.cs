@@ -94,6 +94,24 @@ public sealed partial class CleanupItemViewModel : ObservableObject
             LocalizationService.Instance[Target.TitleKey],
             Target.TitleArguments.Cast<object>().ToArray());
 
+    /// <summary>What the row's own title line reads. A browser data row sits under its browser's tile, which already names the browser, so it shows only the kind ("Cookies"); every other row reads as <see cref="Title"/>. The full <see cref="Title"/> stays the name in the confirmation, the history and the search.</summary>
+    public string RowTitle => Target.Browser is { } browser
+        ? LocalizationService.Instance[BrowserRowTitleKey(browser.Kind)]
+        : Title;
+
+    /// <summary>The short title key of a browser data kind, spelled out so every key stays findable in the source.</summary>
+    internal static string BrowserRowTitleKey(BrowserDataKind kind) => kind switch
+    {
+        BrowserDataKind.Cache => "CleanupBrowserRowCache",
+        BrowserDataKind.WebsiteCache => "CleanupBrowserRowWebsiteCache",
+        BrowserDataKind.History => "CleanupBrowserRowHistory",
+        BrowserDataKind.Downloads => "CleanupBrowserRowDownloads",
+        BrowserDataKind.Cookies => "CleanupBrowserRowCookies",
+        BrowserDataKind.Sessions => "CleanupBrowserRowSessions",
+        BrowserDataKind.FormData => "CleanupBrowserRowFormData",
+        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null),
+    };
+
     public override string ToString() => Title;
 
     /// <summary>A key lookup for ordinary targets. A drive row resolves each of <see cref="CleanupTarget.DescriptionWordKeys"/>, appends its byte size as the last argument and formats <see cref="CleanupTarget.DescriptionKey"/> with those. The recycle bin row names the age limit in force, so its text follows the setting.</summary>
@@ -367,6 +385,7 @@ public sealed partial class CleanupItemViewModel : ObservableObject
     public void RefreshLocalizedText()
     {
         OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(RowTitle));
         OnPropertyChanged(nameof(Description));
         OnPropertyChanged(nameof(ConsequenceText));
         OnPropertyChanged(nameof(ShowsConsequenceLine));

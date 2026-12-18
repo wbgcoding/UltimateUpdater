@@ -4442,6 +4442,27 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>La liste des téléchargements du navigateur est vide. Les fichiers téléchargés ne sont pas supprimés.</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Cache des sites web</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Historique des téléchargements</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Onglets et sessions ouverts</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Saisies de formulaires</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Des cookies ou des sessions sont cochés : vous serez déconnecté des sites web.</value>
   </data>

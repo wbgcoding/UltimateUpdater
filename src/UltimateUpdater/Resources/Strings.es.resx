@@ -4442,6 +4442,27 @@ Esto no se puede deshacer.</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>La lista de descargas del navegador queda vacía. Los archivos descargados no se eliminan.</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Caché</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Caché de sitios web</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Historial</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Historial de descargas</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Pestañas y sesiones abiertas</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Datos de formularios</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Hay cookies o sesiones marcadas: se cerrará tu sesión en los sitios web.</value>
   </data>

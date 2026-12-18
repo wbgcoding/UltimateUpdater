@@ -149,6 +149,25 @@ internal static class BrandIcons
         ["ubisoft"] = "ubisoft",
     };
 
+    /// <summary>
+    /// The browsers of the cleanup window, by their catalogue id to the mark's slug. Spelled out rather than found by
+    /// name: Opera GX wears Opera's mark on purpose, and Edge has no entry because no bundled mark exists for it (its
+    /// tile shows a plain globe). An id missing here gets no mark.
+    /// </summary>
+    private static readonly Dictionary<string, string> ByBrowser = new(StringComparer.Ordinal)
+    {
+        ["brave"] = "brave",
+        ["chrome"] = "googlechrome",
+        ["firefox"] = "firefox",
+        ["opera"] = "opera",
+        ["operagx"] = "opera",
+        ["vivaldi"] = "vivaldi",
+    };
+
+    /// <summary>The mark of a cleanup-window browser (see <see cref="ByBrowser"/>), null where none is bundled.</summary>
+    public static BrandMark? ForBrowser(string browserId) =>
+        ByBrowser.TryGetValue(browserId, out var slug) ? Lookup(slug, useAliases: false) : null;
+
     /// <summary>Words that identify the maker rather than the product.</summary>
     private static readonly string[] VendorWords =
         ["mozilla", "google", "microsoft", "oracle", "apache", "jetbrains", "valve", "gnu", "the"];

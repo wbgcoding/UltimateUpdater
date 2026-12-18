@@ -4442,6 +4442,27 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>A lista de transferências do navegador fica vazia. Os ficheiros transferidos não são removidos.</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Cache de sites</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Histórico</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Histórico de transferências</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Separadores e sessões abertos</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Dados de formulários</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Cookies ou sessões estão selecionados: vais ser desligado dos sites.</value>
   </data>

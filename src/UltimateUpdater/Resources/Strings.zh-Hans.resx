@@ -4442,6 +4442,27 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>浏览器的下载列表会被清空。已下载的文件不会被删除。</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>缓存</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>网站缓存</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>下载记录</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookie</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>打开的标签页和会话</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>表单条目</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>已勾选 Cookie 或会话:你将退出网站登录。</value>
   </data>

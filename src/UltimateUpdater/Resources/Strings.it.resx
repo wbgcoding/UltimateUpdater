@@ -4442,6 +4442,27 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>L'elenco dei download del browser è vuoto. I file scaricati non vengono rimossi.</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Cache dei siti web</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Cronologia</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Cronologia download</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookie</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Schede e sessioni aperte</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Dati dei moduli</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Cookie o sessioni sono selezionati: verrai disconnesso dai siti web.</value>
   </data>

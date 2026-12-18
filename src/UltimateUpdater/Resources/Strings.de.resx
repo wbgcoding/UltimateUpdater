@@ -4442,6 +4442,27 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>Die Downloadliste des Browsers ist leer. Heruntergeladene Dateien werden nicht entfernt.</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Website-Cache</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Downloadverlauf</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Offene Tabs und Sitzungen</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Formulareingaben</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Cookies oder Sitzungen sind angehakt: Du wirst auf Webseiten abgemeldet.</value>
   </data>

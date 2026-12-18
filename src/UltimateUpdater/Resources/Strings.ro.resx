@@ -4442,6 +4442,27 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>Lista de descărcări a browserului devine goală. Fișierele descărcate nu sunt șterse.</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Cache-ul site-urilor</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Istoric</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Istoricul descărcărilor</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookie-uri</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>File și sesiuni deschise</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Date din formulare</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Sunt bifate cookie-uri sau sesiuni: vei fi deconectat de pe site-uri.</value>
   </data>

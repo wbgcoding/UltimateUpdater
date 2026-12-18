@@ -4442,6 +4442,27 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>De downloadlijst van de browser is leeg. Gedownloade bestanden worden niet verwijderd.</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Websitecache</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Geschiedenis</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Downloadgeschiedenis</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Open tabbladen en sessies</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Formulierinvoer</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Cookies of sessies zijn aangevinkt: je wordt uitgelogd bij websites.</value>
   </data>

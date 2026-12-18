@@ -4442,6 +4442,27 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
     <value>ブラウザーのダウンロード一覧が空になります。ダウンロードしたファイルは削除されません。</value>
   </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>キャッシュ</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Webサイトのキャッシュ</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>ダウンロード履歴</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookie</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>開いているタブとセッション</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>フォームの入力履歴</value>
+  </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>CookieまたはセッションがオンなのでWebサイトからログアウトされます。</value>
   </data>
