@@ -2171,9 +2171,6 @@ Esto no se puede deshacer.</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Unidad {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Búsquedas automáticas</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Revertido</value>
   </data>

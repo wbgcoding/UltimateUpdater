@@ -2171,9 +2171,6 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Unidade {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Verificações automáticas</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Revertido</value>
   </data>

@@ -2171,9 +2171,6 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>驱动器 {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>自动检查</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>已回退</value>
   </data>

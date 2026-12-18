@@ -2171,9 +2171,6 @@ Continue with admin rights?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Drive {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Automatic checks</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Rolled back</value>
   </data>

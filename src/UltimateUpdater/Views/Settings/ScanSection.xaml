@@ -18,9 +18,6 @@
              the Automation section. -->
         <Border x:Name="AutoScanCard" Style="{StaticResource Card}">
             <StackPanel>
-                <TextBlock Style="{StaticResource CardTitle}" FontWeight="SemiBold" Margin="0,0,0,10"
-                           Text="{Binding Loc[SettingsAutoScanTitle]}"/>
-
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -34,33 +31,33 @@
                                      IsChecked="{Binding ScanOnStart}"
                                      AutomationProperties.Name="{Binding Loc[SettingsScanOnStart]}"/>
                 </Grid>
-            </StackPanel>
-        </Border>
 
-        <!-- How many sources may scan at once; the hardware auto-tune at startup picks the
-             starting value until this (or the matching install slider below) is moved by hand. -->
-        <Border Style="{StaticResource Card}">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <ui:SymbolIcon Grid.Column="0" Symbol="ArrowSort24" Style="{StaticResource CardIcon}"/>
-                <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsParallelScansDesc]}">
-                    <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsParallelScans]}"/>
-                    <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsParallelAuto]}"
-                               Visibility="{Binding ShowParallelismAutoNote, Converter={StaticResource BoolToVisibility}}"/>
-                </StackPanel>
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Slider x:Name="ParallelScansSlider" Width="140" VerticalAlignment="Center"
-                            Minimum="1" Maximum="16" IsSnapToTickEnabled="True" TickFrequency="1"
-                            Value="{Binding MaxParallelSources}"
-                            AutomationProperties.Name="{Binding Loc[SettingsParallelScans]}"/>
-                    <TextBlock Text="{Binding MaxParallelSources}" Width="20" Margin="8,0,0,0"
-                               TextAlignment="Right" VerticalAlignment="Center"/>
-                </StackPanel>
-            </Grid>
+                <Border Style="{StaticResource CardSeparator}"/>
+
+                <!-- How many sources may scan at once; the hardware auto-tune at startup picks the
+                     starting value until this (or the matching install slider below) is moved by hand. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ui:SymbolIcon Grid.Column="0" Symbol="ArrowSort24" Style="{StaticResource CardIcon}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip="{Binding Loc[SettingsParallelScansDesc]}">
+                        <TextBlock Style="{StaticResource CardTitle}" Text="{Binding Loc[SettingsParallelScans]}"/>
+                        <TextBlock Style="{StaticResource CardDesc}" Text="{Binding Loc[SettingsParallelAuto]}"
+                                   Visibility="{Binding ShowParallelismAutoNote, Converter={StaticResource BoolToVisibility}}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Slider x:Name="ParallelScansSlider" Width="140" VerticalAlignment="Center"
+                                Minimum="1" Maximum="16" IsSnapToTickEnabled="True" TickFrequency="1"
+                                Value="{Binding MaxParallelSources}"
+                                AutomationProperties.Name="{Binding Loc[SettingsParallelScans]}"/>
+                        <TextBlock Text="{Binding MaxParallelSources}" Width="20" Margin="8,0,0,0"
+                                   TextAlignment="Right" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
         </Border>
 
         <!-- Sources: many switches, so a card that opens on demand -->

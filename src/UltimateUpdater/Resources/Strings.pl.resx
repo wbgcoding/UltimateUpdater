@@ -2171,9 +2171,6 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Dysk {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Automatyczne sprawdzanie</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Przywrócono</value>
   </data>

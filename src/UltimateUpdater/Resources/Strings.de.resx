@@ -2171,9 +2171,6 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Laufwerk {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Automatisch suchen</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Zurückgesetzt</value>
   </data>

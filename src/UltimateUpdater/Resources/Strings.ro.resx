@@ -2171,9 +2171,6 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Unitate {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Căutări automate</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Revenit</value>
   </data>

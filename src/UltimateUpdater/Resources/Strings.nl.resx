@@ -2171,9 +2171,6 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Schijf {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Automatische controles</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Teruggezet</value>
   </data>

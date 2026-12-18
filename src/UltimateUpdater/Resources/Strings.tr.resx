@@ -2171,9 +2171,6 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Sürücü {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Otomatik denetimler</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Geri alındı</value>
   </data>

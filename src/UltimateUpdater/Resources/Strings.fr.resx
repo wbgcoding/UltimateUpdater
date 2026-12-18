@@ -2171,9 +2171,6 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupHeaderDrive" xml:space="preserve">
     <value>Lecteur {0}</value>
   </data>
-  <data name="SettingsAutoScanTitle" xml:space="preserve">
-    <value>Recherches automatiques</value>
-  </data>
   <data name="HistoryRolledBack" xml:space="preserve">
     <value>Rétabli</value>
   </data>
