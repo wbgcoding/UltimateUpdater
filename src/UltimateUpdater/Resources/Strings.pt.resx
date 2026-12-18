@@ -5372,4 +5372,118 @@ Continuar com direitos de administrador?</value>
   <data name="NotifyCleanupFinished" xml:space="preserve">
     <value>Limpeza concluída: {0} libertados</value>
   </data>
+  <data name="CleanupAllUsersTempDescShort" xml:space="preserve">
+    <value>Pastas Temp das outras contas deste PC</value>
+  </data>
+  <data name="CleanupAppCacheSweepDescShort" xml:space="preserve">
+    <value>Pastas de cache e registos de programas não listados</value>
+  </data>
+  <data name="CleanupAppOwnDataDescShort" xml:space="preserve">
+    <value>Registos antigos, ficheiros de falha e cache de ícones desta app</value>
+  </data>
+  <data name="CleanupBrowserCacheDescShort" xml:space="preserve">
+    <value>Cópias guardadas de páginas web e imagens</value>
+  </data>
+  <data name="CleanupBrowserCookiesDescShort" xml:space="preserve">
+    <value>Cookies de sites, incluindo os teus inícios de sessão</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDescShort" xml:space="preserve">
+    <value>A lista de transferências, não os ficheiros</value>
+  </data>
+  <data name="CleanupBrowserFormDataDescShort" xml:space="preserve">
+    <value>Sugestões de formulários, não as palavras-passe</value>
+  </data>
+  <data name="CleanupBrowserHistoryDescShort" xml:space="preserve">
+    <value>A lista de páginas visitadas</value>
+  </data>
+  <data name="CleanupBrowserSessionsDescShort" xml:space="preserve">
+    <value>Separadores a reabrir e estado das sessões abertas</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDescShort" xml:space="preserve">
+    <value>Scripts e cópias offline que os sites guardam</value>
+  </data>
+  <data name="CleanupBuildCacheDescShort" xml:space="preserve">
+    <value>Cache de compilação do Gradle e de transferências do SDK Android</value>
+  </data>
+  <data name="CleanupComponentCleanupDescShort" xml:space="preserve">
+    <value>Versões antigas de componentes do Windows deixadas por atualizações</value>
+  </data>
+  <data name="CleanupComponentResetBaseDescShort" xml:space="preserve">
+    <value>Liberta mais espaço; depois não se desinstalam atualizações</value>
+  </data>
+  <data name="CleanupCrashDumpsDescShort" xml:space="preserve">
+    <value>Despejos de memória de programas que falharam</value>
+  </data>
+  <data name="CleanupDevCachesExtraDescShort" xml:space="preserve">
+    <value>Transferências do Gradle e Maven, cache de pacotes conda</value>
+  </data>
+  <data name="CleanupDiskCleanupDescShort" xml:space="preserve">
+    <value>Limpeza de disco em segundo plano, seleção segura</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDescShort" xml:space="preserve">
+    <value>Cache de compilação do Docker; imagens e volumes ficam</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDescShort" xml:space="preserve">
+    <value>Ficheiros de instalação extraídos de controladores gráficos e de chipset</value>
+  </data>
+  <data name="CleanupDriversDescShort" xml:space="preserve">
+    <value>Dispositivos desligados e pacotes de controladores antigos</value>
+  </data>
+  <data name="CleanupHibernationDescShort" xml:space="preserve">
+    <value>Ficheiro de hibernação e arranque rápido, não contabilizado</value>
+  </data>
+  <data name="CleanupLauncherCachesDescShort" xml:space="preserve">
+    <value>Caches de shaders e web do Steam, Epic, Battle.net e EA</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDescShort" xml:space="preserve">
+    <value>Pastas de programas que já não estão instalados</value>
+  </data>
+  <data name="CleanupMemoryDumpsDescShort" xml:space="preserve">
+    <value>Despejos de memória que o Windows grava após um ecrã azul</value>
+  </data>
+  <data name="CleanupOldDotnetDescShort" xml:space="preserve">
+    <value>SDK e runtimes substituídos por uma correção mais recente</value>
+  </data>
+  <data name="CleanupOldPythonVersionsDescShort" xml:space="preserve">
+    <value>Instalações do Python substituídas por uma versão mais recente</value>
+  </data>
+  <data name="CleanupPackageCacheDescShort" xml:space="preserve">
+    <value>Caches de transferências de pip, npm, NuGet, Cargo e mais</value>
+  </data>
+  <data name="CleanupPipLeftoversDescShort" xml:space="preserve">
+    <value>Pastas que o pip deixa após instalações interrompidas</value>
+  </data>
+  <data name="CleanupRegistryUninstallEntriesDescShort" xml:space="preserve">
+    <value>Entradas de desinstalação de programas que já não existem</value>
+  </data>
+  <data name="CleanupRestorePointsDescShort" xml:space="preserve">
+    <value>Todos os pontos de restauro exceto o mais recente</value>
+  </data>
+  <data name="CleanupShaderCacheDescShort" xml:space="preserve">
+    <value>Shaders compilados do controlador gráfico</value>
+  </data>
+  <data name="CleanupSystemRepairDismDescShort" xml:space="preserve">
+    <value>Reparação DISM do arquivo de componentes, demora mais</value>
+  </data>
+  <data name="CleanupSystemRepairSfcDescShort" xml:space="preserve">
+    <value>Repara ficheiros do Windows danificados com sfc /scannow</value>
+  </data>
+  <data name="CleanupThumbnailsDescShort" xml:space="preserve">
+    <value>O Explorador recria-as quando necessário</value>
+  </data>
+  <data name="CleanupUpdateCacheDescShort" xml:space="preserve">
+    <value>Ficheiros de instalação de atualizações já aplicadas</value>
+  </data>
+  <data name="CleanupUserTempDescShort" xml:space="preserve">
+    <value>Pasta Temp da conta de utilizador atual</value>
+  </data>
+  <data name="CleanupWindowsLogsDescShort" xml:space="preserve">
+    <value>Registos do Windows de atualizações, manutenção e instalação</value>
+  </data>
+  <data name="CleanupWindowsOldDescShort" xml:space="preserve">
+    <value>Pasta Windows.old deixada por uma atualização de funcionalidades</value>
+  </data>
+  <data name="CleanupWindowsTempDescShort" xml:space="preserve">
+    <value>Pasta Temp do sistema para o Windows e instaladores</value>
+  </data>
 </root>

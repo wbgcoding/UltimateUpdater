@@ -146,8 +146,19 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBlock x:Name="ItemTitle" Text="{Binding RowTitle}" FontSize="13" FontWeight="SemiBold"
-                           TextTrimming="CharacterEllipsis" ToolTip="{Binding Title, Converter={StaticResource EmptyToNull}}"
-                           Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                           TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+                    <!-- The row shows one short line; the full sentence waits here, under the full name. -->
+                    <TextBlock.ToolTip>
+                        <ToolTip DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}"
+                                 MaxWidth="420">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </ToolTip>
+                    </TextBlock.ToolTip>
+                </TextBlock>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
                     <!-- Risk level: a quiet dot. Red means "this one can hurt" (Risky), in updates and in
@@ -310,7 +321,7 @@
             <!-- Row 1 spans under the checkbox, everything below the title indents by the checkbox's
                  width, which makes the grouping visible, so column 0 stays empty here on purpose. -->
             <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
-                <TextBlock Text="{Binding Description}" FontSize="12" TextWrapping="Wrap"
+                <TextBlock Text="{Binding DescriptionShort}" FontSize="12" TextTrimming="CharacterEllipsis"
                            Margin="0,2,12,0"
                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
 

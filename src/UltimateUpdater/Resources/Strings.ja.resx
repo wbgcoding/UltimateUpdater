@@ -5372,4 +5372,118 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="NotifyCleanupFinished" xml:space="preserve">
     <value>クリーンアップ完了: {0} を解放しました</value>
   </data>
+  <data name="CleanupAllUsersTempDescShort" xml:space="preserve">
+    <value>このPCの他のアカウントのTempフォルダー</value>
+  </data>
+  <data name="CleanupAppCacheSweepDescShort" xml:space="preserve">
+    <value>上に一覧にないプログラムのキャッシュとログのフォルダー</value>
+  </data>
+  <data name="CleanupAppOwnDataDescShort" xml:space="preserve">
+    <value>このアプリの古いログ、クラッシュファイル、アイコンキャッシュ</value>
+  </data>
+  <data name="CleanupBrowserCacheDescShort" xml:space="preserve">
+    <value>保存されたWebページと画像のコピー</value>
+  </data>
+  <data name="CleanupBrowserCookiesDescShort" xml:space="preserve">
+    <value>Webサイトのクッキー(ログイン情報を含む)</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDescShort" xml:space="preserve">
+    <value>ダウンロードの一覧(ファイル自体は残ります)</value>
+  </data>
+  <data name="CleanupBrowserFormDataDescShort" xml:space="preserve">
+    <value>フォーム入力の候補(パスワードは残ります)</value>
+  </data>
+  <data name="CleanupBrowserHistoryDescShort" xml:space="preserve">
+    <value>閲覧したページの一覧</value>
+  </data>
+  <data name="CleanupBrowserSessionsDescShort" xml:space="preserve">
+    <value>再び開くタブと開いているセッションの状態</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDescShort" xml:space="preserve">
+    <value>Webサイトが保持するスクリプトとオフラインコピー</value>
+  </data>
+  <data name="CleanupBuildCacheDescShort" xml:space="preserve">
+    <value>GradleのビルドキャッシュとAndroid SDKのダウンロードキャッシュ</value>
+  </data>
+  <data name="CleanupComponentCleanupDescShort" xml:space="preserve">
+    <value>更新で残った古いWindowsコンポーネント</value>
+  </data>
+  <data name="CleanupComponentResetBaseDescShort" xml:space="preserve">
+    <value>最も多く解放。以後は更新をアンインストール不可</value>
+  </data>
+  <data name="CleanupCrashDumpsDescShort" xml:space="preserve">
+    <value>クラッシュしたプログラムのメモリダンプ</value>
+  </data>
+  <data name="CleanupDevCachesExtraDescShort" xml:space="preserve">
+    <value>GradleとMavenのダウンロード、condaパッケージキャッシュ</value>
+  </data>
+  <data name="CleanupDiskCleanupDescShort" xml:space="preserve">
+    <value>バックグラウンドのディスククリーンアップ(安全な項目のみ)</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDescShort" xml:space="preserve">
+    <value>Dockerのビルドキャッシュ(イメージとボリュームは残ります)</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDescShort" xml:space="preserve">
+    <value>展開されたグラフィックスとチップセットドライバーのセットアップファイル</value>
+  </data>
+  <data name="CleanupDriversDescShort" xml:space="preserve">
+    <value>接続されていないデバイスと古いドライバーパッケージ</value>
+  </data>
+  <data name="CleanupHibernationDescShort" xml:space="preserve">
+    <value>休止状態と高速スタートアップ用ファイル(集計外)</value>
+  </data>
+  <data name="CleanupLauncherCachesDescShort" xml:space="preserve">
+    <value>Steam、Epic、Battle.net、EAのシェーダーとWebキャッシュ</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDescShort" xml:space="preserve">
+    <value>インストールされていないプログラムのフォルダー</value>
+  </data>
+  <data name="CleanupMemoryDumpsDescShort" xml:space="preserve">
+    <value>ブルースクリーン後にWindowsが書き込むメモリダンプ</value>
+  </data>
+  <data name="CleanupOldDotnetDescShort" xml:space="preserve">
+    <value>新しいパッチに置き換えられたSDKとランタイム</value>
+  </data>
+  <data name="CleanupOldPythonVersionsDescShort" xml:space="preserve">
+    <value>新しいバージョンに置き換えられたPythonのインストール</value>
+  </data>
+  <data name="CleanupPackageCacheDescShort" xml:space="preserve">
+    <value>pip、npm、NuGet、Cargoなどのダウンロードキャッシュ</value>
+  </data>
+  <data name="CleanupPipLeftoversDescShort" xml:space="preserve">
+    <value>中断したインストールでpipが残すフォルダー</value>
+  </data>
+  <data name="CleanupRegistryUninstallEntriesDescShort" xml:space="preserve">
+    <value>既に削除されたプログラムのアンインストール項目</value>
+  </data>
+  <data name="CleanupRestorePointsDescShort" xml:space="preserve">
+    <value>最新を除くすべての復元ポイント</value>
+  </data>
+  <data name="CleanupShaderCacheDescShort" xml:space="preserve">
+    <value>グラフィックスドライバーのコンパイル済みシェーダー</value>
+  </data>
+  <data name="CleanupSystemRepairDismDescShort" xml:space="preserve">
+    <value>DISMによるコンポーネントストアの修復(時間がかかります)</value>
+  </data>
+  <data name="CleanupSystemRepairSfcDescShort" xml:space="preserve">
+    <value>sfc /scannowで破損したWindowsファイルを修復</value>
+  </data>
+  <data name="CleanupThumbnailsDescShort" xml:space="preserve">
+    <value>必要に応じてエクスプローラーが再作成します</value>
+  </data>
+  <data name="CleanupUpdateCacheDescShort" xml:space="preserve">
+    <value>適用済みの更新のインストールファイル</value>
+  </data>
+  <data name="CleanupUserTempDescShort" xml:space="preserve">
+    <value>現在のユーザーアカウントのTempフォルダー</value>
+  </data>
+  <data name="CleanupWindowsLogsDescShort" xml:space="preserve">
+    <value>更新、保守、セットアップに関するWindowsのログ</value>
+  </data>
+  <data name="CleanupWindowsOldDescShort" xml:space="preserve">
+    <value>機能更新後に残るWindows.oldフォルダー</value>
+  </data>
+  <data name="CleanupWindowsTempDescShort" xml:space="preserve">
+    <value>WindowsとインストーラーのシステムTempフォルダー</value>
+  </data>
 </root>

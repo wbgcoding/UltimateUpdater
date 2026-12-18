@@ -5372,4 +5372,118 @@ Doorgaan met beheerdersrechten?</value>
   <data name="NotifyCleanupFinished" xml:space="preserve">
     <value>Opruimen klaar: {0} vrijgemaakt</value>
   </data>
+  <data name="CleanupAllUsersTempDescShort" xml:space="preserve">
+    <value>Temp-mappen van de andere accounts op deze pc</value>
+  </data>
+  <data name="CleanupAppCacheSweepDescShort" xml:space="preserve">
+    <value>Cache- en logmappen van niet vermelde programma's</value>
+  </data>
+  <data name="CleanupAppOwnDataDescShort" xml:space="preserve">
+    <value>Oude logs, crashbestanden en pictogramcache van deze app</value>
+  </data>
+  <data name="CleanupBrowserCacheDescShort" xml:space="preserve">
+    <value>Opgeslagen kopieën van webpagina's en afbeeldingen</value>
+  </data>
+  <data name="CleanupBrowserCookiesDescShort" xml:space="preserve">
+    <value>Cookies van websites, ook je aanmeldingen</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDescShort" xml:space="preserve">
+    <value>De downloadlijst, niet de bestanden zelf</value>
+  </data>
+  <data name="CleanupBrowserFormDataDescShort" xml:space="preserve">
+    <value>Suggesties voor formuliervelden, geen wachtwoorden</value>
+  </data>
+  <data name="CleanupBrowserHistoryDescShort" xml:space="preserve">
+    <value>De lijst met bezochte pagina's</value>
+  </data>
+  <data name="CleanupBrowserSessionsDescShort" xml:space="preserve">
+    <value>Tabbladen om te heropenen en de status van open sessies</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDescShort" xml:space="preserve">
+    <value>Scripts en offlinekopieën die websites bewaren</value>
+  </data>
+  <data name="CleanupBuildCacheDescShort" xml:space="preserve">
+    <value>Gradle-buildcache en downloadcache van de Android SDK</value>
+  </data>
+  <data name="CleanupComponentCleanupDescShort" xml:space="preserve">
+    <value>Oude Windows-componentversies die updates achterlaten</value>
+  </data>
+  <data name="CleanupComponentResetBaseDescShort" xml:space="preserve">
+    <value>Maakt het meeste vrij; updates daarna niet meer te verwijderen</value>
+  </data>
+  <data name="CleanupCrashDumpsDescShort" xml:space="preserve">
+    <value>Geheugendumps van gecrashte programma's</value>
+  </data>
+  <data name="CleanupDevCachesExtraDescShort" xml:space="preserve">
+    <value>Gradle- en Maven-downloads, conda-pakketcache</value>
+  </data>
+  <data name="CleanupDiskCleanupDescShort" xml:space="preserve">
+    <value>Schijfopruiming op de achtergrond, veilige selectie</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDescShort" xml:space="preserve">
+    <value>Docker-buildcache; images en volumes blijven</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDescShort" xml:space="preserve">
+    <value>Uitgepakte installatiebestanden van grafische en chipsetstuurprogramma's</value>
+  </data>
+  <data name="CleanupDriversDescShort" xml:space="preserve">
+    <value>Niet-verbonden apparaten en oude stuurprogrammapakketten</value>
+  </data>
+  <data name="CleanupHibernationDescShort" xml:space="preserve">
+    <value>Bestand voor slaapstand en snel opstarten, niet meegeteld</value>
+  </data>
+  <data name="CleanupLauncherCachesDescShort" xml:space="preserve">
+    <value>Shader- en webcaches van Steam, Epic, Battle.net, EA</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDescShort" xml:space="preserve">
+    <value>Mappen van programma's die niet meer geïnstalleerd zijn</value>
+  </data>
+  <data name="CleanupMemoryDumpsDescShort" xml:space="preserve">
+    <value>Geheugendumps die Windows na een blauw scherm schrijft</value>
+  </data>
+  <data name="CleanupOldDotnetDescShort" xml:space="preserve">
+    <value>SDK's en runtimes die een nieuwere patch heeft vervangen</value>
+  </data>
+  <data name="CleanupOldPythonVersionsDescShort" xml:space="preserve">
+    <value>Python-installaties die door een nieuwere versie zijn vervangen</value>
+  </data>
+  <data name="CleanupPackageCacheDescShort" xml:space="preserve">
+    <value>Downloadcaches van pip, npm, NuGet, Cargo en meer</value>
+  </data>
+  <data name="CleanupPipLeftoversDescShort" xml:space="preserve">
+    <value>Mappen die pip achterlaat na onderbroken installaties</value>
+  </data>
+  <data name="CleanupRegistryUninstallEntriesDescShort" xml:space="preserve">
+    <value>Verwijderingsvermeldingen van programma's die al weg zijn</value>
+  </data>
+  <data name="CleanupRestorePointsDescShort" xml:space="preserve">
+    <value>Alle herstelpunten behalve de nieuwste</value>
+  </data>
+  <data name="CleanupShaderCacheDescShort" xml:space="preserve">
+    <value>Gecompileerde shaders van het grafische stuurprogramma</value>
+  </data>
+  <data name="CleanupSystemRepairDismDescShort" xml:space="preserve">
+    <value>DISM-herstel van de componentenopslag, duurt langer</value>
+  </data>
+  <data name="CleanupSystemRepairSfcDescShort" xml:space="preserve">
+    <value>Herstelt beschadigde Windows-bestanden via sfc /scannow</value>
+  </data>
+  <data name="CleanupThumbnailsDescShort" xml:space="preserve">
+    <value>Verkenner bouwt ze opnieuw op wanneer nodig</value>
+  </data>
+  <data name="CleanupUpdateCacheDescShort" xml:space="preserve">
+    <value>Installatiebestanden van reeds toegepaste updates</value>
+  </data>
+  <data name="CleanupUserTempDescShort" xml:space="preserve">
+    <value>Temp-map van het huidige gebruikersaccount</value>
+  </data>
+  <data name="CleanupWindowsLogsDescShort" xml:space="preserve">
+    <value>Windows-logs voor updates, onderhoud en installatie</value>
+  </data>
+  <data name="CleanupWindowsOldDescShort" xml:space="preserve">
+    <value>Windows.old-map die een functie-update achterlaat</value>
+  </data>
+  <data name="CleanupWindowsTempDescShort" xml:space="preserve">
+    <value>Systeem-Temp-map voor Windows en installatieprogramma's</value>
+  </data>
 </root>

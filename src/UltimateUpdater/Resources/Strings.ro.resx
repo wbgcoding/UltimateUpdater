@@ -5372,4 +5372,118 @@ Continuați cu drepturi de administrator?</value>
   <data name="NotifyCleanupFinished" xml:space="preserve">
     <value>Curățare terminată: {0} eliberați</value>
   </data>
+  <data name="CleanupAllUsersTempDescShort" xml:space="preserve">
+    <value>Folderele Temp ale celorlalte conturi de pe acest PC</value>
+  </data>
+  <data name="CleanupAppCacheSweepDescShort" xml:space="preserve">
+    <value>Foldere cache și jurnale ale programelor nelistate</value>
+  </data>
+  <data name="CleanupAppOwnDataDescShort" xml:space="preserve">
+    <value>Jurnale vechi, fișiere de blocare și cache-ul pictogramelor aplicației</value>
+  </data>
+  <data name="CleanupBrowserCacheDescShort" xml:space="preserve">
+    <value>Copii salvate ale paginilor web și imaginilor</value>
+  </data>
+  <data name="CleanupBrowserCookiesDescShort" xml:space="preserve">
+    <value>Cookie-uri ale site-urilor, inclusiv autentificările tale</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDescShort" xml:space="preserve">
+    <value>Lista descărcărilor, nu și fișierele</value>
+  </data>
+  <data name="CleanupBrowserFormDataDescShort" xml:space="preserve">
+    <value>Sugestii pentru formulare, nu și parolele</value>
+  </data>
+  <data name="CleanupBrowserHistoryDescShort" xml:space="preserve">
+    <value>Lista paginilor vizitate</value>
+  </data>
+  <data name="CleanupBrowserSessionsDescShort" xml:space="preserve">
+    <value>Filele de redeschis și starea sesiunilor deschise</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDescShort" xml:space="preserve">
+    <value>Scripturi și copii offline păstrate de site-uri</value>
+  </data>
+  <data name="CleanupBuildCacheDescShort" xml:space="preserve">
+    <value>Cache de build Gradle și de descărcări Android SDK</value>
+  </data>
+  <data name="CleanupComponentCleanupDescShort" xml:space="preserve">
+    <value>Versiuni vechi ale componentelor Windows lăsate de actualizări</value>
+  </data>
+  <data name="CleanupComponentResetBaseDescShort" xml:space="preserve">
+    <value>Eliberează cel mai mult; actualizările nu se mai pot dezinstala</value>
+  </data>
+  <data name="CleanupCrashDumpsDescShort" xml:space="preserve">
+    <value>Memory dump-uri ale programelor blocate</value>
+  </data>
+  <data name="CleanupDevCachesExtraDescShort" xml:space="preserve">
+    <value>Descărcări Gradle și Maven, cache de pachete conda</value>
+  </data>
+  <data name="CleanupDiskCleanupDescShort" xml:space="preserve">
+    <value>Curățarea discului în fundal, selecție sigură</value>
+  </data>
+  <data name="CleanupDockerBuildCacheDescShort" xml:space="preserve">
+    <value>Cache de build Docker; imaginile și volumele rămân</value>
+  </data>
+  <data name="CleanupDriverInstallerLeftoversDescShort" xml:space="preserve">
+    <value>Fișiere de instalare dezarhivate ale driverelor grafice și chipset</value>
+  </data>
+  <data name="CleanupDriversDescShort" xml:space="preserve">
+    <value>Dispozitive deconectate și pachete vechi de drivere</value>
+  </data>
+  <data name="CleanupHibernationDescShort" xml:space="preserve">
+    <value>Fișier pentru hibernare și pornire rapidă, nenumărat</value>
+  </data>
+  <data name="CleanupLauncherCachesDescShort" xml:space="preserve">
+    <value>Cache de shadere și web din Steam, Epic, Battle.net, EA</value>
+  </data>
+  <data name="CleanupLeftoverInstallsDescShort" xml:space="preserve">
+    <value>Foldere ale programelor care nu mai sunt instalate</value>
+  </data>
+  <data name="CleanupMemoryDumpsDescShort" xml:space="preserve">
+    <value>Memory dump-uri scrise de Windows după un ecran albastru</value>
+  </data>
+  <data name="CleanupOldDotnetDescShort" xml:space="preserve">
+    <value>SDK-uri și runtime-uri înlocuite de un patch mai nou</value>
+  </data>
+  <data name="CleanupOldPythonVersionsDescShort" xml:space="preserve">
+    <value>Instalări Python înlocuite de o versiune mai nouă</value>
+  </data>
+  <data name="CleanupPackageCacheDescShort" xml:space="preserve">
+    <value>Cache de descărcări pentru pip, npm, NuGet, Cargo și altele</value>
+  </data>
+  <data name="CleanupPipLeftoversDescShort" xml:space="preserve">
+    <value>Foldere lăsate de pip după instalări întrerupte</value>
+  </data>
+  <data name="CleanupRegistryUninstallEntriesDescShort" xml:space="preserve">
+    <value>Intrări de dezinstalare ale programelor deja șterse</value>
+  </data>
+  <data name="CleanupRestorePointsDescShort" xml:space="preserve">
+    <value>Toate punctele de restaurare, în afară de cel mai nou</value>
+  </data>
+  <data name="CleanupShaderCacheDescShort" xml:space="preserve">
+    <value>Shadere compilate ale driverului grafic</value>
+  </data>
+  <data name="CleanupSystemRepairDismDescShort" xml:space="preserve">
+    <value>Reparare DISM a magaziei de componente, durează mai mult</value>
+  </data>
+  <data name="CleanupSystemRepairSfcDescShort" xml:space="preserve">
+    <value>Repară fișierele Windows deteriorate prin sfc /scannow</value>
+  </data>
+  <data name="CleanupThumbnailsDescShort" xml:space="preserve">
+    <value>Exploratorul le reconstruiește la nevoie</value>
+  </data>
+  <data name="CleanupUpdateCacheDescShort" xml:space="preserve">
+    <value>Fișiere de instalare ale actualizărilor deja aplicate</value>
+  </data>
+  <data name="CleanupUserTempDescShort" xml:space="preserve">
+    <value>Folderul Temp al contului de utilizator curent</value>
+  </data>
+  <data name="CleanupWindowsLogsDescShort" xml:space="preserve">
+    <value>Jurnale Windows pentru actualizări, servisare și instalare</value>
+  </data>
+  <data name="CleanupWindowsOldDescShort" xml:space="preserve">
+    <value>Folderul Windows.old lăsat de o actualizare de funcții</value>
+  </data>
+  <data name="CleanupWindowsTempDescShort" xml:space="preserve">
+    <value>Folderul Temp de sistem pentru Windows și programe de instalare</value>
+  </data>
 </root>
