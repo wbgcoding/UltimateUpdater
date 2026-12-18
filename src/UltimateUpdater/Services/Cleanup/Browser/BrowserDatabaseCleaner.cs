@@ -239,6 +239,14 @@ internal static class BrowserDatabaseCleaner
         }
     }
 
+    /// <summary>A command over fixed statement text (never built from browser data).</summary>
+    private static SqliteCommand NewCommand(SqliteConnection connection, string sql)
+    {
+        var command = connection.CreateCommand();
+        command.CommandText = sql;
+        return command;
+    }
+
     private static void Execute(SqliteConnection connection, string sql, SqliteTransaction? transaction = null)
     {
         using var command = connection.CreateCommand();
@@ -250,8 +258,7 @@ internal static class BrowserDatabaseCleaner
     private static HashSet<string> ExistingTables(SqliteConnection connection)
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT name FROM sqlite_master WHERE type = 'table'";
+        using var command = NewCommand(connection, "SELECT name FROM sqlite_master WHERE type = 'table'");
         using var reader = command.ExecuteReader();
         while (reader.Read())
             names.Add(reader.GetString(0));
@@ -266,8 +273,7 @@ internal static class BrowserDatabaseCleaner
 
         foreach (var table in tables)
         {
-            using var command = connection.CreateCommand();
-            command.CommandText = $"SELECT EXISTS(SELECT 1 FROM \"{table}\")";
+            using var command = NewCommand(connection, $"SELECT EXISTS(SELECT 1 FROM \"{table}\")");
             if (Convert.ToInt64(command.ExecuteScalar(), System.Globalization.CultureInfo.InvariantCulture) != 0)
                 return true;
         }
@@ -286,8 +292,8 @@ internal static class BrowserDatabaseCleaner
             return 0;
 
         var total = allTables.Sum(t => RowCount(connection, t));
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT (SELECT page_count FROM pragma_page_count) - (SELECT freelist_count FROM pragma_freelist_count), (SELECT page_size FROM pragma_page_size)";
+        using var command = NewCommand(connection,
+            "SELECT (SELECT page_count FROM pragma_page_count) - (SELECT freelist_count FROM pragma_freelist_count), (SELECT page_size FROM pragma_page_size)");
         using var reader = command.ExecuteReader();
         if (!reader.Read() || total == 0)
             return 0;
@@ -299,18 +305,16 @@ internal static class BrowserDatabaseCleaner
     // Only names read from sqlite_master of this very file, quoted for SQLite; nothing here comes from outside.
     private static long RowCount(SqliteConnection connection, string table)
     {
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT COUNT(*) FROM \"" + table.Replace("\"", "\"\"", StringComparison.Ordinal) + "\"";
+        using var command = NewCommand(connection, "SELECT COUNT(*) FROM \"" + table.Replace("\"", "\"\"", StringComparison.Ordinal) + "\"");
         return Convert.ToInt64(command.ExecuteScalar(), System.Globalization.CultureInfo.InvariantCulture);
     }
 
     /// <summary>Size of Firefox's download annotations: their stored text plus a small per-row overhead.</summary>
     private static long MeasureAnnotations(SqliteConnection connection)
     {
-        using var command = connection.CreateCommand();
-        command.CommandText =
+        using var command = NewCommand(connection,
             "SELECT COALESCE(SUM(LENGTH(COALESCE(content, '')) + 32), 0) FROM moz_annos " +
-            "WHERE anno_attribute_id IN (SELECT id FROM moz_anno_attributes WHERE name LIKE 'downloads/%')";
+            "WHERE anno_attribute_id IN (SELECT id FROM moz_anno_attributes WHERE name LIKE 'downloads/%')");
         return Convert.ToInt64(command.ExecuteScalar(), System.Globalization.CultureInfo.InvariantCulture);
     }
 }
