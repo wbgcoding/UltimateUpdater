@@ -8,17 +8,19 @@ internal enum ReviewSize
 {
     Default,
     Min,
+    /// <summary>A maximised window on a 1920 x 1080 screen, for the layouts that change on a wide window.</summary>
+    Wide,
 }
 
 /// <summary>
 /// The review harness command line (Debug builds only):
-/// <c>--review &lt;ids|all|area:NAME|ID[,ID...]&gt; --out DIR [--lang en,de] [--theme light,dark] [--size default|min|both]</c>.
+/// <c>--review &lt;ids|all|area:NAME|ID[,ID...]&gt; --out DIR [--lang en,de] [--theme light,dark] [--size default|min|wide|both]</c>.
 /// <c>--review ids</c> only lists the surface ids.
 /// </summary>
 internal sealed class ReviewOptions
 {
     public const string Usage =
-        "--review <ids|all|area:NAME|ID[,ID...]> --out <dir> [--lang en,de|all] [--theme light,dark] [--size default|min|both] [--allow-host]";
+        "--review <ids|all|area:NAME|ID[,ID...]> --out <dir> [--lang en,de|all] [--theme light,dark] [--size default|min|wide|both] [--allow-host]";
 
     public required IReadOnlyList<string> Selectors { get; init; }
 
@@ -61,12 +63,15 @@ internal sealed class ReviewOptions
 
         var themes = Split(Value("--theme"), "light,dark");
         var size = Value("--size") ?? "default";
-        var sizes = size.ToLowerInvariant() switch
-        {
-            "min" => new[] { ReviewSize.Min },
-            "both" => [ReviewSize.Default, ReviewSize.Min],
-            _ => new[] { ReviewSize.Default },
-        };
+        // "both" = default + min; names can also be listed, e.g. "default,wide"
+        var sizes = size.ToLowerInvariant() == "both"
+            ? [ReviewSize.Default, ReviewSize.Min]
+            : size.ToLowerInvariant().Split(',', StringSplitOptions.RemoveEmptyEntries).Select(name => name switch
+            {
+                "min" => ReviewSize.Min,
+                "wide" => ReviewSize.Wide,
+                _ => ReviewSize.Default,
+            }).Distinct().ToArray();
 
         return new ReviewOptions
         {

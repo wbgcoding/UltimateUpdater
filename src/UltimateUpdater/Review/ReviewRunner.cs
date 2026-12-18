@@ -93,7 +93,7 @@ internal static class ReviewRunner
         return 0;
     }
 
-    private static string SizeName(ReviewSize size) => size == ReviewSize.Min ? "min" : "default";
+    private static string SizeName(ReviewSize size) => size switch { ReviewSize.Min => "min", ReviewSize.Wide => "wide", _ => "default" };
 
     /// <summary>Same sequence the render tests use, so the harness and the tests agree on what a theme looks like. The
     /// backdrop is None, exactly as the live app applies it in both themes, so harness shots are representative.</summary>
@@ -179,6 +179,13 @@ internal static class ReviewRunner
 
         if (window.SizeToContent == SizeToContent.WidthAndHeight || window.MinWidth <= 0)
             return false;
+
+        if (size == ReviewSize.Wide)
+        {
+            window.Width = 1900;
+            window.Height = 1000;
+            return true;
+        }
 
         window.Width = window.MinWidth;
         if (window.SizeToContent == SizeToContent.Manual)
