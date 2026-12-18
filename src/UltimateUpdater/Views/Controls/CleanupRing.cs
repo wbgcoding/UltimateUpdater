@@ -41,6 +41,9 @@ public sealed class CleanupRing : FrameworkElement
     /// <summary>The fastest the arc sweeps, in percent per second (about half a turn per second), so a jump from 0 to 100 stays a sweep.</summary>
     private const double MaxSpeed = 140;
 
+    /// <summary>The slowest the arc moves while it still has some way to go, in percent per second.</summary>
+    private const double MinSpeed = 16;
+
     /// <summary>Within this distance of the target the ring counts as arrived and the clock is let go.</summary>
     private const double ArrivedWithin = 0.3;
 
@@ -267,6 +270,11 @@ public sealed class CleanupRing : FrameworkElement
             var distance = _target - _value;
             var step = distance * (1 - Math.Exp(-seconds / Tau));
             var limit = MaxSpeed * seconds;
+
+            // The pure exponential tail crawls for over a second towards its last percent; a small floor on the
+            // speed lets the arc come to rest in a calm, finite time without a visible stop-and-go.
+            var floor = Math.Min(MinSpeed * seconds, Math.Abs(distance));
+            step = Math.Sign(distance) * Math.Max(Math.Abs(step), floor);
             step = Math.Clamp(step, -limit, limit);
 
             _value = Math.Abs(distance) < ArrivedWithin / 4 ? _target : _value + step;
@@ -402,7 +410,7 @@ public sealed class CleanupRing : FrameworkElement
         }
 
         geometry.Freeze();
-        dc.PushOpacity(0.55 * _shimmerLevel);
+        dc.PushOpacity(0.72 * _shimmerLevel);
         dc.DrawGeometry(null, RoundPen(colour), geometry);
         dc.Pop();
     }
