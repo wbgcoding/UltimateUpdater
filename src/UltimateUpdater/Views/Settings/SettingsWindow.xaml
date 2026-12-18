@@ -106,7 +106,7 @@
              pushes its scrollbar in from the true window edge along with everything else, so it never
              sits flush against the edge the way a native scrollbar does. -->
         <ScrollViewer x:Name="SettingsScroll" Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Margin="0,0,0,0" VerticalScrollBarVisibility="Auto">
-            <StackPanel Margin="20,0,28,20">
+            <local:SectionColumnsPanel Margin="20,0,28,20">
 
                 <local:ScanSection/>
 
@@ -127,7 +127,7 @@
                 <local:DataSection/>
 
                 <local:AboutSection/>
-            </StackPanel>
+            </local:SectionColumnsPanel>
         </ScrollViewer>
     </Grid>
 </ui:FluentWindow>
