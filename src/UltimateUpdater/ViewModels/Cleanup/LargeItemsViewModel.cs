@@ -112,6 +112,7 @@ public sealed partial class LargeItemsViewModel : ObservableObject
         selectedMinSize = MinSizes[0];
         DriveFilters.Add(new LargeItemsDriveFilter(null, Loc["LargeItemsAllDrives"]));
         selectedDriveFilter = DriveFilters[0];
+        UpdateState();
     }
 
     public LocalizationService Loc => LocalizationService.Instance;

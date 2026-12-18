@@ -2092,24 +2092,35 @@ public partial class WindowLayoutTests
             ApplyTheme(theme);
             LocalizationService.Instance.Apply(language);
 
-            var viewModel = new LargeItemsViewModel(new LoggingService());
+            const long Gb = 1024L * 1024 * 1024;
+            var viewModel = new LargeItemsViewModel(new LoggingService(), new[]
+            {
+                new LargeItemsDriveViewModel(@"C:\", 112 * Gb) { IsSelected = true },
+                new LargeItemsDriveViewModel(@"D:\", 640 * Gb) { IsSelected = true },
+                new LargeItemsDriveViewModel(@"E:\", 1800 * Gb) { IsSelected = true },
+            });
             var longPath = @"D:\Projects\Archive\Customer-Exports\2019\Quarterly-Reports\Raw-Footage-Backup-Final-v2\clip-0001.mov";
-            viewModel.Files.Add(new LargeItemRowViewModel(
-                new UltimateUpdater.Services.Cleanup.LargeItems.LargeItem(longPath, 7L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false),
-                isFolder: false, viewModel));
-            viewModel.Files.Add(new LargeItemRowViewModel(
-                new UltimateUpdater.Services.Cleanup.LargeItems.LargeItem(@"C:\hiberfil.sys", 6L * 1024 * 1024 * 1024, new DateTime(2026, 1, 2), true),
-                isFolder: false, viewModel));
-            viewModel.Files.Add(new LargeItemRowViewModel(
-                new UltimateUpdater.Services.Cleanup.LargeItems.LargeItem(@"D:\Games\Setup.iso", 512L * 1024 * 1024, new DateTime(2024, 11, 30), false),
-                isFolder: false, viewModel));
-
+            viewModel.ShowReport(new UltimateUpdater.Services.Cleanup.LargeItems.LargeItemReport(
+                [
+                    new(longPath, 7 * Gb, new DateTime(2025, 3, 14), false),
+                    new(@"C:\hiberfil.sys", 6 * Gb, new DateTime(2026, 1, 2), true),
+                    new(@"D:\Games\Setup.iso", 512L * 1024 * 1024, new DateTime(2024, 11, 30), false),
+                ],
+                [],
+                0));
+            // The drive cards in every state a card can take, so the narrow window is judged with the widest content.
+            viewModel.Drives[0].Begin(220 * Gb);
+            viewModel.Drives[0].Update(new UltimateUpdater.Services.Cleanup.LargeItems.LargeItemSnapshot(
+                new UltimateUpdater.Services.Cleanup.LargeItems.LargeItemReport([], [], 0), longPath, 0, 148 * Gb));
+            viewModel.Drives[1].LastScanText = LocalizationService.Instance["LargeItemsLastScan"].Replace("{0}", "12 days ago");
+            viewModel.Drives[2].Begin(0);
+            viewModel.LastRunText = LocalizationService.Instance["LargeItemsLastRun"].Replace("{0}", "12 days ago");
             var window = new LargeItemsWindow(viewModel);
             var content = (FrameworkElement)window.Content;
             result = WpfHarness.RenderWindow(
                 window, $"large-items-{language}-{theme}", (int)window.MinWidth, (int)window.MinHeight);
 
-            foreach (var name in new[] { "LargeItemsScanButton", "LargeItemsOpenFolderButton", "LargeItemsFilesTab", "LargeItemsFoldersTab" })
+            foreach (var name in new[] { "LargeItemsScanButton", "LargeItemsOpenFolderButton", "LargeItemsFilesTab", "LargeItemsFoldersTab", "LargeItemsFilterBox", "LargeItemsMinSizeCombo" })
             {
                 var element = FindByName<FrameworkElement>(content, name)!;
                 Assert.True(element.ActualWidth > 20, $"{name} is only {element.ActualWidth:0}px wide.");

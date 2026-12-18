@@ -2,6 +2,7 @@
 using System.IO;
 using UltimateUpdater.Services.Cleanup;
 using UltimateUpdater.Services.Cleanup.CustomTasks;
+using UltimateUpdater.Services.Cleanup.LargeItems;
 using UltimateUpdater.ViewModels.Cleanup;
 using UltimateUpdater.Views.Cleanup;
 
@@ -207,21 +208,106 @@ internal static partial class ReviewCatalog
             return Task.FromResult(new ReviewScene { Window = new CustomCleanupTaskWindow(editor) });
         });
 
-        Add(list, "cleanup.large-items", CleanupArea, "What else is big window with a scanned drive: files, a protected row with its lock, long paths", s =>
-        {
-            var viewModel = new LargeItemsViewModel(s.Logging);
-            var longPath = @"D:\Projects\Archive\Customer-Exports\2019\Quarterly-Reports\Raw-Footage-Backup-Final-v2\clip-0001.mov";
-            LargeItemRowViewModel Row(string path, long bytes, DateTime changed, bool isProtected, bool isFolder = false) =>
-                new(new Services.Cleanup.LargeItems.LargeItem(path, bytes, changed, isProtected), isFolder, viewModel);
+        Add(list, "cleanup.large-items-idle", CleanupArea, "Storage usage window before the first scan: drive cards with a saved scan age or none, the empty hint", s =>
+            Task.FromResult(new ReviewScene { Window = new LargeItemsWindow(LargeItemsScene(s, LargeItemsStage.Idle)) }));
 
-            viewModel.Files.Add(Row(longPath, 7L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false));
-            viewModel.Files.Add(Row(@"C:\hiberfil.sys", 6L * 1024 * 1024 * 1024, new DateTime(2026, 1, 2), true));
-            viewModel.Files.Add(Row(@"D:\Games\Setup.iso", 512L * 1024 * 1024, new DateTime(2024, 11, 30), false));
-            viewModel.Files.Add(Row(@"D:\Downloads\installer-full.exe", 340L * 1024 * 1024, new DateTime(2026, 5, 9), false));
-            viewModel.Folders.Add(Row(@"D:\Projects\Archive", 21L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false, isFolder: true));
-            viewModel.UnreadableText = string.Format(LocalizationService.Instance["LargeItemsUnreadable"], 2);
-            return Task.FromResult(new ReviewScene { Window = new LargeItemsWindow(viewModel) });
-        });
+        Add(list, "cleanup.large-items-scanning", CleanupArea, "Storage usage window mid-scan: bars, current folders, partial lists, Stop", s =>
+            Task.FromResult(new ReviewScene { Window = new LargeItemsWindow(LargeItemsScene(s, LargeItemsStage.Scanning)) }));
+
+        Add(list, "cleanup.large-items", CleanupArea, "Storage usage window after a scan: full bars, files with a protected row and long paths, filter row", s =>
+            Task.FromResult(new ReviewScene { Window = new LargeItemsWindow(LargeItemsScene(s, LargeItemsStage.Finished)) }));
+
+        Add(list, "cleanup.large-items-last-run", CleanupArea, "Storage usage window on open with the saved scan: age on each card, last-run note", s =>
+            Task.FromResult(new ReviewScene { Window = new LargeItemsWindow(LargeItemsScene(s, LargeItemsStage.LastRun)) }));
+
+        Add(list, "cleanup.large-items-stopped", CleanupArea, "Storage usage window after Stop: partial lists kept, stopped note", s =>
+            Task.FromResult(new ReviewScene { Window = new LargeItemsWindow(LargeItemsScene(s, LargeItemsStage.Stopped)) }));
+    }
+
+    private enum LargeItemsStage { Idle, Scanning, Finished, LastRun, Stopped }
+
+    /// <summary>The storage usage window in one state, built from fixed drives and rows so a shot never depends on the PC.</summary>
+    private static LargeItemsViewModel LargeItemsScene(ReviewSession s, LargeItemsStage stage)
+    {
+        const long Gb = 1024L * 1024 * 1024;
+        var loc = LocalizationService.Instance;
+        var drives = new List<LargeItemsDriveViewModel>
+        {
+            new(@"C:\", 112 * Gb) { IsSelected = true },
+            new(@"D:\", 640 * Gb) { IsSelected = stage != LargeItemsStage.Idle },
+            new(@"E:\", 1800 * Gb) { IsSelected = stage == LargeItemsStage.Scanning },
+        };
+        var viewModel = new LargeItemsViewModel(s.Logging, drives);
+        var longPath = @"D:\Projects\Archive\Customer-Exports\2019\Quarterly-Reports\Raw-Footage-Backup-Final-v2\clip-0001.mov";
+        LargeItem Item(string path, long bytes, DateTime changed, bool isProtected = false) => new(path, bytes, changed, isProtected);
+        string LastScan(string age) => string.Format(loc["LargeItemsLastScan"], age);
+
+        var files = new List<LargeItem>
+        {
+            Item(longPath, 7 * Gb, new DateTime(2025, 3, 14)),
+            Item(@"C:\hiberfil.sys", 6 * Gb, new DateTime(2026, 1, 2), isProtected: true),
+            Item(@"D:\Games\Setup.iso", 512L * 1024 * 1024, new DateTime(2024, 11, 30)),
+            Item(@"D:\Downloads\installer-full.exe", 340L * 1024 * 1024, new DateTime(2026, 5, 9)),
+            Item(@"C:\pagefile.sys", 4 * Gb, new DateTime(2026, 1, 2), isProtected: true),
+        };
+        var folders = new List<LargeItem>
+        {
+            Item(@"C:\Windows", 28 * Gb, new DateTime(2026, 4, 1), isProtected: true),
+            Item(@"D:\Projects\Archive", 21 * Gb, new DateTime(2025, 3, 14)),
+            Item(@"C:\Users\Public\Videos", 9 * Gb, new DateTime(2025, 8, 3)),
+        };
+
+        switch (stage)
+        {
+            case LargeItemsStage.Idle:
+                drives[0].LastScanText = LastScan(loc["CleanupYesterday"]);
+                break;
+
+            case LargeItemsStage.Scanning:
+                drives[0].Begin(220 * Gb);
+                drives[0].Update(new LargeItemSnapshot(new LargeItemReport([], [], 0), @"C:\Users\Public\Documents\Archive", 0, 148 * Gb));
+                drives[1].Begin(360 * Gb);
+                drives[1].Update(new LargeItemSnapshot(new LargeItemReport([], [], 0), longPath, 0, 41 * Gb));
+                drives[2].Begin(0);
+                viewModel.ShowReport(new LargeItemReport(files.Take(3).ToList(), folders.Take(2).ToList(), 0));
+                viewModel.ScanText = string.Format(loc["LargeItemsScanning"], @"C:\, D:\, E:\");
+                viewModel.IsScanning = true;
+                break;
+
+            case LargeItemsStage.Finished:
+                foreach (var (drive, used) in drives.Take(2).Zip(new[] { 220 * Gb, 360 * Gb }))
+                {
+                    drive.Begin(used);
+                    drive.Update(new LargeItemSnapshot(new LargeItemReport([], [], 0), string.Empty, 0, used * 9 / 10));
+                    drive.Finish();
+                    drive.LastScanText = LastScan(loc["CleanupToday"]);
+                }
+
+                viewModel.ShowReport(new LargeItemReport(files, folders, 2));
+                viewModel.UnreadableText = string.Format(loc["LargeItemsUnreadable"], 2);
+                break;
+
+            case LargeItemsStage.LastRun:
+                drives[0].LastScanText = LastScan(string.Format(loc["CleanupDaysAgo"], 3));
+                drives[1].LastScanText = LastScan(loc["CleanupYesterday"]);
+                viewModel.ShowReport(new LargeItemReport(files, folders, 0));
+                viewModel.LastRunText = string.Format(loc["LargeItemsLastRun"], string.Format(loc["CleanupDaysAgo"], 3));
+                break;
+
+            case LargeItemsStage.Stopped:
+                foreach (var (drive, used) in drives.Take(2).Zip(new[] { 220 * Gb, 360 * Gb }))
+                {
+                    drive.Begin(used);
+                    drive.Update(new LargeItemSnapshot(new LargeItemReport([], [], 0), string.Empty, 0, used / 3));
+                    drive.Stop();
+                }
+
+                viewModel.ShowReport(new LargeItemReport(files.Take(3).ToList(), folders.Take(2).ToList(), 0));
+                viewModel.StoppedText = loc["LargeItemsStopped"];
+                break;
+        }
+
+        return viewModel;
     }
 
     private static ReviewScene CleanupScene(
