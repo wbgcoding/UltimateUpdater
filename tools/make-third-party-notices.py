@@ -63,7 +63,7 @@ def shipped_packages():
     for key, value in sorted(target.items()):
         if value.get("type") != "package":
             continue
-        files = list(value.get("compile", {})) + list(value.get("runtime", {}))
+        files = list(value.get("compile", {})) + list(value.get("runtime", {})) + list(value.get("native", {}))
         if any(not f.endswith("_._") for f in files):
             pid, _, version = key.partition("/")
             result.append((pid, version))
