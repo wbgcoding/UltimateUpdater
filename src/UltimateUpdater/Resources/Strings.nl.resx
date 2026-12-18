@@ -3629,6 +3629,12 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Alles samenvouwen (Ctrl+Min)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Alles samenvouwen</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Alles uitvouwen</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Zoek onderdelen en mappen (Ctrl+F)</value>
   </data>

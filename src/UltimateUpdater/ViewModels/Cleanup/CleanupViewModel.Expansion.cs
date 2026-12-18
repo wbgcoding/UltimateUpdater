@@ -5,7 +5,7 @@ namespace UltimateUpdater.ViewModels.Cleanup;
 
 /// <summary>
 /// Which sections of the list are open. The set is remembered between windows (<see cref="Models.Settings.AppSettings.CleanupExpandedGroups"/>),
-/// so a user who works in two sections finds them open again; two toolbar commands open or close every visible section at once.
+/// so a user who works in two sections finds them open again; one toolbar toggle (and Ctrl+Plus / Ctrl+Minus) opens or closes every visible section at once.
 /// </summary>
 public partial class CleanupViewModel
 {
@@ -36,6 +36,9 @@ public partial class CleanupViewModel
 
     private void OnGroupPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
+        if (e.PropertyName == nameof(CleanupGroupViewModel.IsExpanded))
+            OnPropertyChanged(nameof(AnyGroupCollapsed));
+
         if (e.PropertyName != nameof(CleanupGroupViewModel.IsExpanded) || _applyingExpansion || sender is not CleanupGroupViewModel group)
             return;
 
@@ -53,6 +56,13 @@ public partial class CleanupViewModel
     /// <summary>True when the section shows in the list: at least one member is on screen (the converter behind the section's visibility asks the same).</summary>
     private bool IsGroupOnScreen(CleanupGroupViewModel group) =>
         group.IsVisibleUnderFilter && (group.KeepsWhenEmpty || group.Items.Any(i => i.Target.DefaultVisible || ShowAllCategories));
+
+    /// <summary>True while a section on screen is closed: the toolbar toggle then offers "expand all", else "collapse all".</summary>
+    public bool AnyGroupCollapsed => Groups.Any(g => IsGroupOnScreen(g) && !g.IsExpanded);
+
+    /// <summary>The toolbar toggle: opens every section on screen while one is closed, else closes them all.</summary>
+    [RelayCommand]
+    private void ToggleAllGroups() => SetAllGroupsExpanded(AnyGroupCollapsed);
 
     [RelayCommand]
     private void ExpandAll() => SetAllGroupsExpanded(true);
@@ -82,6 +92,7 @@ public partial class CleanupViewModel
             _applyingExpansion = false;
         }
 
+        OnPropertyChanged(nameof(AnyGroupCollapsed));
         SaveExpandedGroups();
     }
 
@@ -109,6 +120,8 @@ public partial class CleanupViewModel
         {
             _applyingExpansion = false;
         }
+
+        OnPropertyChanged(nameof(AnyGroupCollapsed));
     }
 
     /// <summary>Writes the open sections as their key names, in list order, deferred so a burst of clicks costs one write.</summary>

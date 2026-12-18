@@ -3629,6 +3629,12 @@ Continuați cu drepturi de administrator?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Restrânge tot (Ctrl+Minus)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Restrânge tot</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Extinde tot</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Caută zone și foldere (Ctrl+F)</value>
   </data>

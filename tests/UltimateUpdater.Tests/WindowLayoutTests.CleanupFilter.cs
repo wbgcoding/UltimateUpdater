@@ -39,7 +39,7 @@ public partial class WindowLayoutTests
             var row = FindByName<FrameworkElement>(content, "CleanupFilterRow")!;
             var rowBounds = BoundsIn(content, row);
             var rects = new List<(string Name, Rect Bounds)>();
-            foreach (var name in new[] { "CleanupSearchBox", "CleanupOnlyTickedChip", "CleanupOnlyFoundChip" })
+            foreach (var name in new[] { "CleanupSearchBox", "CleanupOnlyTickedChip", "CleanupOnlyFoundChip", "CleanupToggleAllButton", "CleanupSortMenuButton" })
             {
                 var element = FindByName<FrameworkElement>(content, name);
                 Assert.NotNull(element);
@@ -56,6 +56,10 @@ public partial class WindowLayoutTests
                 for (var j = i + 1; j < rects.Count; j++)
                     Assert.False(rects[i].Bounds.IntersectsWith(rects[j].Bounds), $"{rects[i].Name} {rects[i].Bounds} overlaps {rects[j].Name} {rects[j].Bounds}");
             }
+
+            // The expand/collapse toggle sits directly left of the sort button, same height.
+            Assert.True(rects[3].Bounds.Right <= rects[4].Bounds.Left, "the toggle sits left of the sort button");
+            Assert.Equal(rects[4].Bounds.Height, rects[3].Bounds.Height, 0.5);
 
             // The hint reads in full beside the Clean button, inside the window.
             var hint = FindByName<FrameworkElement>(content, "CleanupFilterScopeHint")!;

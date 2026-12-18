@@ -3629,6 +3629,12 @@ Continuer avec les droits administrateur ?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Tout réduire (Ctrl+Moins)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Tout réduire</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Tout développer</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Rechercher zones et dossiers (Ctrl+F)</value>
   </data>

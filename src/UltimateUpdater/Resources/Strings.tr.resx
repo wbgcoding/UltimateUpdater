@@ -3629,6 +3629,12 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Tümünü daralt (Ctrl+Eksi)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Tümünü daralt</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Tümünü genişlet</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Alanları ve klasörleri ara (Ctrl+F)</value>
   </data>

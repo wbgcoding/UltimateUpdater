@@ -53,4 +53,24 @@ public partial class CleanupViewModelTests
         Assert.All(viewModel.Groups, g => Assert.False(g.IsExpanded, g.Key.ToString()));
         Assert.Empty(settings.Current.CleanupExpandedGroups);
     }
+
+    [Fact]
+    public void The_toggle_opens_every_section_while_one_is_closed_and_closes_them_once_all_are_open()
+    {
+        var viewModel = Create(CreateSettings());
+        Assert.True(viewModel.AnyGroupCollapsed);
+
+        viewModel.ToggleAllGroupsCommand.Execute(null);
+        Assert.False(viewModel.AnyGroupCollapsed);
+
+        viewModel.Groups.First(g => g.IsExpanded).IsExpanded = false;
+        Assert.True(viewModel.AnyGroupCollapsed);
+
+        viewModel.ToggleAllGroupsCommand.Execute(null);
+        Assert.False(viewModel.AnyGroupCollapsed);
+
+        viewModel.ToggleAllGroupsCommand.Execute(null);
+        Assert.True(viewModel.AnyGroupCollapsed);
+        Assert.All(viewModel.Groups, g => Assert.False(g.IsExpanded, g.Key.ToString()));
+    }
 }

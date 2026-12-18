@@ -3629,6 +3629,12 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Alle zuklappen (Strg+Minus)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Alle zuklappen</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Alle aufklappen</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Bereiche und Ordner suchen (Strg+F)</value>
   </data>

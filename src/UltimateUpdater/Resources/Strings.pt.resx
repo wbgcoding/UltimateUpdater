@@ -3629,6 +3629,12 @@ Continuar com direitos de administrador?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Recolher tudo (Ctrl+Menos)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Recolher tudo</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Expandir tudo</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Pesquisar áreas e pastas (Ctrl+F)</value>
   </data>

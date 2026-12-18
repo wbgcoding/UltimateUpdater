@@ -61,9 +61,9 @@ public partial class WindowLayoutTests
         return true;
     }
 
-    /// <summary>Both toolbar buttons and the two shortcuts reach the commands of the window's view model, and the tooltips name the shortcuts.</summary>
+    /// <summary>The one toggle button reaches the view model's command, its label and tooltip flip with the state, a click opens every section, and the two shortcuts stay.</summary>
     [Fact]
-    public void Cleanup_expand_and_collapse_buttons_and_shortcuts_are_bound()
+    public void Cleanup_toggle_button_flips_its_label_and_expands_every_group()
     {
         WpfHarness.OnUiThread(() =>
         {
@@ -79,12 +79,31 @@ public partial class WindowLayoutTests
             WpfHarness.RenderWindow(window, "cleanup-expand-buttons", (int)window.MinWidth, 700, expandGroups: false);
             content.DataContext = viewModel;
 
-            var expand = FindByName<Wpf.Ui.Controls.Button>(content, "CleanupExpandAllButton")!;
-            var collapse = FindByName<Wpf.Ui.Controls.Button>(content, "CleanupCollapseAllButton")!;
-            Assert.Same(viewModel.ExpandAllCommand, expand.Command);
-            Assert.Same(viewModel.CollapseAllCommand, collapse.Command);
-            Assert.Equal("Alle aufklappen (Strg+Plus)", expand.ToolTip);
-            Assert.Equal("Alle zuklappen (Strg+Minus)", collapse.ToolTip);
+            Assert.Null(FindByName<FrameworkElement>(content, "CleanupExpandAllButton"));
+            Assert.Null(FindByName<FrameworkElement>(content, "CleanupCollapseAllButton"));
+
+            var toggle = FindByName<Wpf.Ui.Controls.Button>(content, "CleanupToggleAllButton")!;
+            Assert.Same(viewModel.ToggleAllGroupsCommand, toggle.Command);
+            Assert.True(viewModel.AnyGroupCollapsed);
+            Assert.Equal("Alle aufklappen", toggle.Content);
+            Assert.Equal("Alle aufklappen (Strg+Plus)", toggle.ToolTip);
+            Assert.Equal(Wpf.Ui.Controls.SymbolRegular.ArrowExpandAll24, ((Wpf.Ui.Controls.SymbolIcon)toggle.Icon).Symbol);
+
+            viewModel.ToggleAllGroupsCommand.Execute(null);
+            content.UpdateLayout();
+            Assert.False(viewModel.AnyGroupCollapsed);
+            Assert.All(viewModel.Groups.Where(g => g.IsVisibleUnderFilter && g.Items.Any(i => i.Target.DefaultVisible)), g => Assert.True(g.IsExpanded));
+            Assert.Equal("Alle zuklappen", toggle.Content);
+            Assert.Equal("Alle zuklappen (Strg+Minus)", toggle.ToolTip);
+            Assert.Equal(Wpf.Ui.Controls.SymbolRegular.ArrowCollapseAll24, ((Wpf.Ui.Controls.SymbolIcon)toggle.Icon).Symbol);
+
+            // Closing one section brings the expand label back; a second click opens it again.
+            viewModel.Groups.First(g => g.IsExpanded).IsExpanded = false;
+            Assert.True(viewModel.AnyGroupCollapsed);
+            Assert.Equal("Alle aufklappen", toggle.Content);
+            viewModel.ToggleAllGroupsCommand.Execute(null);
+            Assert.False(viewModel.AnyGroupCollapsed);
+            Assert.Equal("Alle zuklappen", toggle.Content);
 
             var bindings = window.InputBindings.OfType<System.Windows.Input.KeyBinding>().ToList();
             Assert.Contains(bindings, b => b.Key == System.Windows.Input.Key.OemPlus && b.Modifiers == System.Windows.Input.ModifierKeys.Control);

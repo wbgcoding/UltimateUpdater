@@ -3629,6 +3629,12 @@ Esto no se puede deshacer.</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Contraer todo (Ctrl+Menos)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Contraer todo</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Expandir todo</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Buscar áreas y carpetas (Ctrl+F)</value>
   </data>

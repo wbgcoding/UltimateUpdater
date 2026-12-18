@@ -9,6 +9,8 @@ public partial class CleanupViewModel
     [ObservableProperty]
     private bool showAllCategories;
 
+    partial void OnShowAllCategoriesChanged(bool value) => OnPropertyChanged(nameof(AnyGroupCollapsed));
+
     /// <summary>How many categories <c>CleanupTarget.DefaultVisible = false</c> hides. <see cref="Items"/> is filled once and never reshuffled, so <see cref="OnHiddenCategoriesChanged"/> re-raises this when it is set.</summary>
     public int HiddenCategoriesCount => Items.Count(i => !i.Target.DefaultVisible);
 

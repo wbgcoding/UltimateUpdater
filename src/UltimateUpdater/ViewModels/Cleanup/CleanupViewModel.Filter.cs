@@ -100,6 +100,7 @@ public partial class CleanupViewModel
         OnPropertyChanged(nameof(IsFilterActive));
         OnPropertyChanged(nameof(HasHiddenTickedRows));
         OnPropertyChanged(nameof(ShowsNoFilterMatch));
+        OnPropertyChanged(nameof(AnyGroupCollapsed));
     }
 
     /// <summary>While text is typed the sections with a match open, so the matches are in sight; clearing the text gives every section back as it was. Not saved: it is the search's doing, not the user's choice.</summary>

@@ -3629,6 +3629,12 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Zwiń wszystko (Ctrl+Minus)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Zwiń wszystko</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Rozwiń wszystko</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Szukaj obszarów i folderów (Ctrl+F)</value>
   </data>

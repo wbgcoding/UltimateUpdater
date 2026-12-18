@@ -3629,6 +3629,12 @@ Continuare con privilegi di amministratore?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Comprimi tutto (Ctrl+Meno)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Comprimi tutto</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Espandi tutto</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Cerca aree e cartelle (Ctrl+F)</value>
   </data>

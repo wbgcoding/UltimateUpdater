@@ -81,19 +81,6 @@
             </ui:Button>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <!-- Open or close every section of the list at once (the same as Ctrl+Plus and Ctrl+Minus). -->
-                <ui:Button x:Name="CleanupExpandAllButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
-                           Margin="0,0,8,0" VerticalAlignment="Center" Command="{Binding ExpandAllCommand}"
-                           ToolTip="{Binding Loc[CleanupExpandAll], Mode=OneWay}"
-                           AutomationProperties.Name="{Binding Loc[CleanupExpandAll], Mode=OneWay}">
-                    <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowExpandAll24" FontSize="18"/></ui:Button.Icon>
-                </ui:Button>
-                <ui:Button x:Name="CleanupCollapseAllButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
-                           Margin="0,0,8,0" VerticalAlignment="Center" Command="{Binding CollapseAllCommand}"
-                           ToolTip="{Binding Loc[CleanupCollapseAll], Mode=OneWay}"
-                           AutomationProperties.Name="{Binding Loc[CleanupCollapseAll], Mode=OneWay}">
-                    <ui:Button.Icon><ui:SymbolIcon Symbol="ArrowCollapseAll24" FontSize="18"/></ui:Button.Icon>
-                </ui:Button>
                 <ui:Button x:Name="CleanupLargeItemsButton" Appearance="Secondary" Padding="10,6" MinHeight="34"
                            Margin="0,0,8,0" VerticalAlignment="Center" Click="OnShowLargeItems"
                            ToolTip="{Binding Loc[CleanupLargeItemsTooltip], Mode=OneWay}"
@@ -672,30 +659,54 @@
                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                        Visibility="{Binding ShowsNoFilterMatch, Converter={StaticResource BoolToVisibility}}"/>
 
-            <!-- How the detail rows of every open area are ordered, and whether the areas inside a section go by size.
-                 Remembered in the settings. The menu takes the view model from the button it opens on. -->
-            <ui:DropDownButton x:Name="CleanupSortMenuButton" Grid.Column="3" Appearance="Secondary" Padding="10,5" MinHeight="32"
-                               Margin="12,0,0,0" VerticalAlignment="Center"
-                               Icon="{ui:SymbolIcon ArrowSort24}"
-                               Content="{Binding Loc[CleanupSortMenu], Mode=OneWay}"
-                               AutomationProperties.Name="{Binding Loc[CleanupSortMenu], Mode=OneWay}">
-                <ui:DropDownButton.Flyout>
-                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-                        <MenuItem Header="{Binding Loc[CleanupSortSize], Mode=OneWay}" IsCheckable="True"
-                                  IsChecked="{Binding IsSortedBySize, Mode=OneWay}"
-                                  Command="{Binding SortDetailsByCommand}" CommandParameter="SizeDescending"/>
-                        <MenuItem Header="{Binding Loc[CleanupSortName], Mode=OneWay}" IsCheckable="True"
-                                  IsChecked="{Binding IsSortedByName, Mode=OneWay}"
-                                  Command="{Binding SortDetailsByCommand}" CommandParameter="Name"/>
-                        <MenuItem Header="{Binding Loc[CleanupSortAge], Mode=OneWay}" IsCheckable="True"
-                                  IsChecked="{Binding IsSortedByAge, Mode=OneWay}"
-                                  Command="{Binding SortDetailsByCommand}" CommandParameter="AgeOldestFirst"/>
-                        <Separator/>
-                        <MenuItem Header="{Binding Loc[CleanupSortAreasBySize], Mode=OneWay}" IsCheckable="True"
-                                  IsChecked="{Binding SortAreasBySize, Mode=TwoWay}"/>
-                    </ContextMenu>
-                </ui:DropDownButton.Flyout>
-            </ui:DropDownButton>
+            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- One toggle for every section of the list (the same as Ctrl+Plus and Ctrl+Minus): it offers "expand all"
+                     while a section on screen is closed, else "collapse all". -->
+                <ui:Button x:Name="CleanupToggleAllButton" Appearance="Secondary" Padding="10,5" MinHeight="32"
+                           Margin="12,0,0,0" VerticalAlignment="Center"
+                           Command="{Binding ToggleAllGroupsCommand}">
+                    <ui:Button.Style>
+                        <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                            <Setter Property="Icon"><Setter.Value><ui:SymbolIcon Symbol="ArrowCollapseAll24"/></Setter.Value></Setter>
+                            <Setter Property="Content" Value="{Binding Loc[CleanupCollapseAllLabel], Mode=OneWay}"/>
+                            <Setter Property="ToolTip" Value="{Binding Loc[CleanupCollapseAll], Mode=OneWay}"/>
+                            <Setter Property="AutomationProperties.Name" Value="{Binding Loc[CleanupCollapseAllLabel], Mode=OneWay}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding AnyGroupCollapsed}" Value="True">
+                                    <Setter Property="Icon"><Setter.Value><ui:SymbolIcon Symbol="ArrowExpandAll24"/></Setter.Value></Setter>
+                                    <Setter Property="Content" Value="{Binding Loc[CleanupExpandAllLabel], Mode=OneWay}"/>
+                                    <Setter Property="ToolTip" Value="{Binding Loc[CleanupExpandAll], Mode=OneWay}"/>
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding Loc[CleanupExpandAllLabel], Mode=OneWay}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ui:Button.Style>
+                </ui:Button>
+                <!-- How the detail rows of every open area are ordered, and whether the areas inside a section go by size.
+                     Remembered in the settings. The menu takes the view model from the button it opens on. -->
+                <ui:DropDownButton x:Name="CleanupSortMenuButton" Appearance="Secondary" Padding="10,5" MinHeight="32"
+                                   Margin="8,0,0,0" VerticalAlignment="Center"
+                                   Icon="{ui:SymbolIcon ArrowSort24}"
+                                   Content="{Binding Loc[CleanupSortMenu], Mode=OneWay}"
+                                   AutomationProperties.Name="{Binding Loc[CleanupSortMenu], Mode=OneWay}">
+                    <ui:DropDownButton.Flyout>
+                        <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                            <MenuItem Header="{Binding Loc[CleanupSortSize], Mode=OneWay}" IsCheckable="True"
+                                      IsChecked="{Binding IsSortedBySize, Mode=OneWay}"
+                                      Command="{Binding SortDetailsByCommand}" CommandParameter="SizeDescending"/>
+                            <MenuItem Header="{Binding Loc[CleanupSortName], Mode=OneWay}" IsCheckable="True"
+                                      IsChecked="{Binding IsSortedByName, Mode=OneWay}"
+                                      Command="{Binding SortDetailsByCommand}" CommandParameter="Name"/>
+                            <MenuItem Header="{Binding Loc[CleanupSortAge], Mode=OneWay}" IsCheckable="True"
+                                      IsChecked="{Binding IsSortedByAge, Mode=OneWay}"
+                                      Command="{Binding SortDetailsByCommand}" CommandParameter="AgeOldestFirst"/>
+                            <Separator/>
+                            <MenuItem Header="{Binding Loc[CleanupSortAreasBySize], Mode=OneWay}" IsCheckable="True"
+                                      IsChecked="{Binding SortAreasBySize, Mode=TwoWay}"/>
+                        </ContextMenu>
+                    </ui:DropDownButton.Flyout>
+                </ui:DropDownButton>
+            </StackPanel>
         </Grid>
 
         <Border x:Name="CleanupTargetsCard" Grid.Row="5" Margin="24,0,24,0" CornerRadius="8" BorderThickness="1"

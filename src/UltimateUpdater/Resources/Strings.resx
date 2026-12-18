@@ -3629,6 +3629,12 @@ Continue with admin rights?</value>
   <data name="CleanupCollapseAll" xml:space="preserve">
     <value>Collapse all (Ctrl+Minus)</value>
   </data>
+  <data name="CleanupCollapseAllLabel" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="CleanupExpandAllLabel" xml:space="preserve">
+    <value>Expand all</value>
+  </data>
   <data name="CleanupSearchPlaceholder" xml:space="preserve">
     <value>Search areas and folders (Ctrl+F)</value>
   </data>
