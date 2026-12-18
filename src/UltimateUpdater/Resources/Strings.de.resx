@@ -4718,14 +4718,14 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Updates, die Admin-Rechte brauchen, installiert der Hintergrunddienst. Ohne ihn werden sie übersprungen, und eine Meldung lässt dich mit einem Klick Admin-Rechte geben.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Admin-Updates: ohne Hintergrunddienst übersprungen.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Automatisch bereinigen</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Jeder Plan führt eines deiner Bereinigungsprofile nach eigenem Zeitplan aus.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Automatische Pläne fassen nie rote Zeilen an und nie Zeilen, in denen du einzelne Einträge auswählst. Das Bereinigen-Fenster markiert diese Zeilen.</value>
+    <value>Jeder Plan führt eines deiner Bereinigungsprofile nach eigenem Zeitplan aus. Automatische Pläne fassen nie rote Zeilen an und nie Zeilen, in denen du einzelne Einträge auswählst. Das Bereinigen-Fenster markiert diese Zeilen.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Plan hinzufügen</value>

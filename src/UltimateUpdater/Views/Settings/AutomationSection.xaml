@@ -364,7 +364,13 @@
                             </ItemsControl>
                         </StackPanel>
                     </Expander>
-                    <TextBlock Style="{StaticResource AutomationNote}" Margin="34,10,0,0" Text="{Binding Loc[AutoUpdateAdminNote]}"/>
+                    <!-- Only while admin updates have no way to run: the long explanation is the tooltip. -->
+                    <WrapPanel Margin="34,10,0,0" ToolTip="{Binding Loc[AutoUpdateAdminNote]}"
+                               Visibility="{Binding ShowAutoUpdateAdminNote, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Style="{StaticResource AutomationNote}" Margin="0" Text="{Binding Loc[AutoUpdateAdminNoteShort]}"/>
+                        <ui:SymbolIcon Symbol="Info16" Style="{StaticResource CardInfoIcon}"
+                                       ToolTip="{Binding Loc[AutoUpdateAdminNote]}"/>
+                    </WrapPanel>
                 </StackPanel>
             </StackPanel>
         </Border>
@@ -386,7 +392,6 @@
                     </WrapPanel>
                     
                 </Grid>
-                <TextBlock Style="{StaticResource AutomationNote}" Margin="34,6,0,0" Text="{Binding Loc[AutoCleanupNeverNote]}"/>
                 <TextBlock Style="{StaticResource AutomationNote}" Margin="34,10,0,0" Text="{Binding Loc[AutoCleanupEmpty]}"
                            Visibility="{Binding HasNoCleanupPlans, Converter={StaticResource BoolToVisibility}}"/>
                 <ItemsControl x:Name="CleanupPlansList" ItemsSource="{Binding CleanupPlans}">

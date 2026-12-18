@@ -4718,14 +4718,14 @@ Doorgaan met beheerdersrechten?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Updates die beheerdersrechten nodig hebben, worden via de achtergrondservice geïnstalleerd. Zonder die service worden ze overgeslagen en kun je via een melding met één klik beheerdersrechten geven.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Beheerdersupdates: overgeslagen zonder de achtergrondservice.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Automatisch opruimen</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Elk plan voert een van je opschoonprofielen uit volgens een eigen schema.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Automatische plannen raken nooit rode rijen aan of rijen waarin je losse onderdelen kiest. Het opschoonvenster markeert deze rijen.</value>
+    <value>Elk plan voert een van je opschoonprofielen uit volgens een eigen schema. Automatische plannen raken nooit rode rijen aan of rijen waarin je losse onderdelen kiest. Het opschoonvenster markeert deze rijen.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Plan toevoegen</value>

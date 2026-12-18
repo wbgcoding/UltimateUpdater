@@ -4718,14 +4718,14 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Yönetici hakları gerektiren güncellemeler arka plan hizmeti üzerinden yüklenir. Hizmet yoksa atlanır ve bir ileti yönetici haklarını tek tıkla vermeni sağlar.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Yönetici güncellemeleri: arka plan hizmeti olmadan atlanır.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Otomatik temizle</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Her plan temizleme profillerinden birini kendi zamanlamasına göre çalıştırır.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Otomatik planlar kırmızı satırlara ve tek tek girdi seçtiğin satırlara asla dokunmaz. Temizleme penceresi bu satırları işaretler.</value>
+    <value>Her plan temizleme profillerinden birini kendi zamanlamasına göre çalıştırır. Otomatik planlar kırmızı satırlara ve tek tek girdi seçtiğin satırlara asla dokunmaz. Temizleme penceresi bu satırları işaretler.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Plan ekle</value>

@@ -4718,14 +4718,14 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>管理者権限が必要な更新は、バックグラウンド サービスを通じてインストールされます。サービスがない場合はスキップされ、通知からワンクリックで管理者権限を与えられます。</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>管理者権限の更新: バックグラウンド サービスがないとスキップされます。</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>自動でクリーンアップ</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>各プランが、クリーンアップ プロファイルの 1 つを独自のスケジュールで実行します。</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>自動プランは、赤い行や、個別の項目を選ぶ行には決して手を付けません。クリーンアップ ウィンドウにはこれらの行に印が付きます。</value>
+    <value>各プランが、クリーンアップ プロファイルの 1 つを独自のスケジュールで実行します。 自動プランは、赤い行や、個別の項目を選ぶ行には決して手を付けません。クリーンアップ ウィンドウにはこれらの行に印が付きます。</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>プランを追加</value>

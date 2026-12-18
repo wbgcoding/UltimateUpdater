@@ -4718,14 +4718,14 @@ Continuați cu drepturi de administrator?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Actualizările care cer drepturi de administrator se instalează prin serviciul din fundal. Fără el sunt sărite, iar un mesaj îți permite să dai drepturi de administrator dintr-un clic.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Actualizări de administrator: sărite fără serviciul din fundal.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Curăță automat</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Fiecare plan rulează unul dintre profilurile tale de curățare după propriul program.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Planurile automate nu ating niciodată rândurile roșii sau rândurile în care alegi intrări individuale. Fereastra de curățare marchează aceste rânduri.</value>
+    <value>Fiecare plan rulează unul dintre profilurile tale de curățare după propriul program. Planurile automate nu ating niciodată rândurile roșii sau rândurile în care alegi intrări individuale. Fereastra de curățare marchează aceste rânduri.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Adaugă plan</value>

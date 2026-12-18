@@ -4718,14 +4718,14 @@ Continuare con privilegi di amministratore?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Gli aggiornamenti che richiedono i diritti di amministratore si installano tramite il servizio in background. Senza di esso vengono saltati, e un messaggio ti permette di concedere i diritti con un clic.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Aggiornamenti admin: saltati senza il servizio in background.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Pulisci automaticamente</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Ogni piano esegue uno dei tuoi profili di pulizia secondo una pianificazione propria.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>I piani automatici non toccano mai le righe rosse né quelle in cui scegli singole voci. La finestra di pulizia contrassegna queste righe.</value>
+    <value>Ogni piano esegue uno dei tuoi profili di pulizia secondo una pianificazione propria. I piani automatici non toccano mai le righe rosse né quelle in cui scegli singole voci. La finestra di pulizia contrassegna queste righe.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Aggiungi piano</value>

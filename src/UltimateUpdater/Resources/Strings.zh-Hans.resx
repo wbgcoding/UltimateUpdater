@@ -4718,14 +4718,14 @@ Ultimate Updater 无法撤销此操作。</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>需要管理员权限的更新通过后台服务安装。没有该服务时会跳过它们，并通过一条消息让你一键授予管理员权限。</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>管理员更新：没有后台服务时会跳过。</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>自动清理</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>每个计划按自己的时间运行你的一个清理配置。</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>自动计划绝不会处理红色行，也不会处理需要你逐项选择的行。清理窗口会标出这些行。</value>
+    <value>每个计划按自己的时间运行你的一个清理配置。 自动计划绝不会处理红色行，也不会处理需要你逐项选择的行。清理窗口会标出这些行。</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>添加计划</value>

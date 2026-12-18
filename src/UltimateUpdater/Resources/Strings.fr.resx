@@ -4718,14 +4718,14 @@ Continuer avec les droits administrateur ?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Les mises à jour qui demandent les droits admin s'installent via le service en arrière-plan. Sans lui, elles sont ignorées, et un message vous permet d'accorder les droits en un clic.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Mises à jour admin : ignorées sans le service en arrière-plan.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Nettoyer automatiquement</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Chaque plan exécute l'un de vos profils de nettoyage selon son propre planning.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Les plans automatiques ne touchent jamais les lignes rouges ni celles où vous choisissez des entrées une par une. La fenêtre de nettoyage marque ces lignes.</value>
+    <value>Chaque plan exécute l'un de vos profils de nettoyage selon son propre planning. Les plans automatiques ne touchent jamais les lignes rouges ni celles où vous choisissez des entrées une par une. La fenêtre de nettoyage marque ces lignes.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Ajouter un plan</value>

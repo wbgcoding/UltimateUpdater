@@ -4718,14 +4718,14 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Aktualizacje wymagające praw administratora instaluje usługa w tle. Bez niej są pomijane, a komunikat pozwala nadać uprawnienia administratora jednym kliknięciem.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Aktualizacje administratora: pomijane bez usługi w tle.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Czyść automatycznie</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Każdy plan uruchamia jeden z twoich profili czyszczenia według własnego harmonogramu.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Plany automatyczne nigdy nie ruszają czerwonych wierszy ani wierszy, w których wybierasz pojedyncze wpisy. Okno czyszczenia oznacza te wiersze.</value>
+    <value>Każdy plan uruchamia jeden z twoich profili czyszczenia według własnego harmonogramu. Plany automatyczne nigdy nie ruszają czerwonych wierszy ani wierszy, w których wybierasz pojedyncze wpisy. Okno czyszczenia oznacza te wiersze.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Dodaj plan</value>

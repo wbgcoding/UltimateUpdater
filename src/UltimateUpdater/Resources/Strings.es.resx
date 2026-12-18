@@ -4718,14 +4718,14 @@ Esto no se puede deshacer.</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Las actualizaciones que necesitan derechos de administrador se instalan mediante el servicio en segundo plano. Sin él se omiten, y un aviso te deja dar los derechos con un clic.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Actualizaciones de administrador: se omiten sin el servicio en segundo plano.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Limpiar automáticamente</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Cada plan ejecuta uno de tus perfiles de limpieza con su propia programación.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Los planes automáticos nunca tocan las filas rojas ni las filas donde eliges entradas sueltas. La ventana de limpieza marca estas filas.</value>
+    <value>Cada plan ejecuta uno de tus perfiles de limpieza con su propia programación. Los planes automáticos nunca tocan las filas rojas ni las filas donde eliges entradas sueltas. La ventana de limpieza marca estas filas.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Añadir plan</value>

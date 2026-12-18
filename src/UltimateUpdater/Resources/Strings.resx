@@ -4718,14 +4718,14 @@ Continue with admin rights?</value>
   <data name="AutoUpdateAdminNote" xml:space="preserve">
     <value>Updates that need admin rights install through the background service. Without it they are skipped, and a message lets you give admin rights with one click.</value>
   </data>
+  <data name="AutoUpdateAdminNoteShort" xml:space="preserve">
+    <value>Admin updates: skipped without the background service.</value>
+  </data>
   <data name="AutoCleanupTitle" xml:space="preserve">
     <value>Clean up automatically</value>
   </data>
   <data name="AutoCleanupTip" xml:space="preserve">
-    <value>Each plan runs one of your cleanup profiles on its own schedule.</value>
-  </data>
-  <data name="AutoCleanupNeverNote" xml:space="preserve">
-    <value>Automatic plans never touch red rows or rows where you pick single entries. The Cleanup window marks these rows.</value>
+    <value>Each plan runs one of your cleanup profiles on its own schedule. Automatic plans never touch red rows or rows where you pick single entries. The Cleanup window marks these rows.</value>
   </data>
   <data name="AutoCleanupAdd" xml:space="preserve">
     <value>Add plan</value>

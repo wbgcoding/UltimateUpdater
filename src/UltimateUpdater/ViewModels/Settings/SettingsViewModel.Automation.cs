@@ -36,6 +36,7 @@ public partial class SettingsViewModel : ObservableObject
 
     /// <summary>The app's own Windows service wakes the runs where the install allows it (per-machine installs).</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowAutoUpdateAdminNote))]
     private bool useService;
 
     [ObservableProperty]
@@ -53,6 +54,7 @@ public partial class SettingsViewModel : ObservableObject
     private int startupDelayMinutes;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowAutoUpdateAdminNote))]
     private bool autoUpdateEnabled;
 
     [ObservableProperty]
@@ -157,6 +159,9 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>The service switch is offered: background tasks are on and this is a per-machine install.</summary>
     public bool ShowServiceRow => BackgroundTasks && (_links?.ServiceOffered?.Invoke() ?? false);
 
+    /// <summary>Admin updates have no way to run: auto update is on but the service is not offered or not switched on.</summary>
+    public bool ShowAutoUpdateAdminNote => AutoUpdateEnabled && !(ShowServiceRow && UseService);
+
     public bool ShowBackgroundOffHint => !BackgroundTasks;
 
     /// <summary>The Task Scheduler refused the tasks; scheduled runs then only happen while the app is open.</summary>
@@ -177,6 +182,7 @@ public partial class SettingsViewModel : ObservableObject
         RefreshAutomationStatus();
         RebuildScheduleTexts();
         OnPropertyChanged(nameof(ShowServiceRow));
+        OnPropertyChanged(nameof(ShowAutoUpdateAdminNote));
         RebuildPins();
     }
 
@@ -263,6 +269,7 @@ public partial class SettingsViewModel : ObservableObject
     private void RaiseAutomationHints()
     {
         OnPropertyChanged(nameof(ShowServiceRow));
+        OnPropertyChanged(nameof(ShowAutoUpdateAdminNote));
         OnPropertyChanged(nameof(ShowBackgroundOffHint));
         OnPropertyChanged(nameof(ShowBackgroundFailed));
         OnPropertyChanged(nameof(ShowPortableHint));
