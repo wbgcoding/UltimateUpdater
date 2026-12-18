@@ -198,13 +198,18 @@ administrators can change needs Run with admin rights and then cannot use the re
 Cleanup window or from their own timer in Settings, Automation; they are never part of a profile or of Select all, and
 the window never starts one while the app itself runs with admin rights.
 
-### What else is big
+### Storage usage
 
-The button opens a window that lists the largest files and folders of a drive, so you can look at them yourself.
-Pick a drive, press Scan, switch between files and folders. A row opens its folder, copies its path, or, after a
-confirmation, moves to the recycle bin or is deleted for good. Rows that belong to Windows, a program or your account
-settings are marked with a lock and cannot be removed here. Folders the scan could not read are named below the list and
-are not counted.
+The button opens a window that lists the largest files and folders of your drives, so you can look at them yourself.
+Tick one or more drives (the system drive is ticked at first) and press Scan. The drives are scanned side by side, each
+with its own progress bar that shows how much of the used space has been looked at, and the folder being read. The lists
+fill while the scan runs. Stop ends the scan and keeps what was found so far, marked as possibly incomplete. The last
+finished scan of each drive is saved and shown when you open the window again, with its age ("last scan 3 days ago").
+Switch between files and folders; the filter box narrows the rows by name (small typos are tolerated), and you can limit
+them to one drive or to a minimum size. A row opens its folder, copies its path, or, after a confirmation, moves to the
+recycle bin or is deleted for good. Rows that belong to Windows, a program or your account settings are marked with a
+lock and cannot be removed here. Folders the scan could not read are named below the list and are not counted. Files
+under 1 MB that are hard links may be counted at their plain size.
 
 ## Automation
 

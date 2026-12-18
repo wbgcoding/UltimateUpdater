@@ -4953,13 +4953,13 @@ Kontynuować z uprawnieniami administratora?</value>
     <value>{0} z nich to wpisy komputera. Ich polecenie odinstalowania może zostać później uruchomione z uprawnieniami administratora.</value>
   </data>
   <data name="CleanupLargeItemsButton" xml:space="preserve">
-    <value>Co jeszcze jest duże?</value>
+    <value>Użycie miejsca</value>
   </data>
   <data name="CleanupLargeItemsTooltip" xml:space="preserve">
     <value>Pokazuje największe pliki i foldery na dysku, aby można je było samodzielnie sprawdzić.</value>
   </data>
   <data name="LargeItemsTitle" xml:space="preserve">
-    <value>Co jeszcze jest duże?</value>
+    <value>Użycie miejsca</value>
   </data>
   <data name="LargeItemsDrive" xml:space="preserve">
     <value>Dysk</value>
@@ -5017,6 +5017,54 @@ Kontynuować z uprawnieniami administratora?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Nie udało się usunąć. Element może być używany lub wymagać uprawnień administratora.</value>
+  </data>
+  <data name="LargeItemsDrives" xml:space="preserve">
+    <value>Dyski</value>
+  </data>
+  <data name="LargeItemsDriveFree" xml:space="preserve">
+    <value>{0} wolnych</value>
+  </data>
+  <data name="LargeItemsDriveProgress" xml:space="preserve">
+    <value>{0} z {1}</value>
+  </data>
+  <data name="LargeItemsLastScan" xml:space="preserve">
+    <value>Ostatnie skanowanie: {0}</value>
+  </data>
+  <data name="LargeItemsLastRun" xml:space="preserve">
+    <value>Wyniki ostatniego skanowania ({0}). Zeskanuj ponownie, aby zobaczyć aktualne rozmiary.</value>
+  </data>
+  <data name="LargeItemsFilterPlaceholder" xml:space="preserve">
+    <value>Filtruj według nazwy</value>
+  </data>
+  <data name="LargeItemsAllDrives" xml:space="preserve">
+    <value>Wszystkie dyski</value>
+  </data>
+  <data name="LargeItemsAnySize" xml:space="preserve">
+    <value>Dowolny rozmiar</value>
+  </data>
+  <data name="LargeItemsMinSize" xml:space="preserve">
+    <value>Minimalny rozmiar</value>
+  </data>
+  <data name="LargeItemsMinSizeOption" xml:space="preserve">
+    <value>Co najmniej {0}</value>
+  </data>
+  <data name="LargeItemsShown" xml:space="preserve">
+    <value>Pokazano {0} z {1}</value>
+  </data>
+  <data name="LargeItemsStopped" xml:space="preserve">
+    <value>Zatrzymano. Listy pokazują to, co znaleziono do tej pory.</value>
+  </data>
+  <data name="LargeItemsEmptyIdle" xml:space="preserve">
+    <value>Zaznacz dyski i naciśnij Skanuj. Największe pliki i foldery pojawiają się tutaj w trakcie skanowania.</value>
+  </data>
+  <data name="LargeItemsEmptyScanning" xml:space="preserve">
+    <value>Szukanie największych elementów…</value>
+  </data>
+  <data name="LargeItemsEmptyFiltered" xml:space="preserve">
+    <value>Nic nie pasuje do filtra.</value>
+  </data>
+  <data name="LargeItemsEmptyNone" xml:space="preserve">
+    <value>Na przeskanowanych dyskach nic nie znaleziono.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>Przeniesiono do kwarantanny na 14 dni: {0}</value>

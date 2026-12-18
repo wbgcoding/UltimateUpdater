@@ -275,9 +275,11 @@ public class AutomationNameTests
         yield return ("DiagnosticsPreviewWindow", new DiagnosticsPreviewWindow(new DiagnosticsPreviewViewModel(
             [new DiagnosticsPart(DiagnosticsBundle.SystemFileName, "App version: 1.0.0")], logging)));
 
-        var largeItems = new LargeItemsViewModel(logging);
-        largeItems.Files.Add(new LargeItemRowViewModel(new LargeItem(@"D:\Games\Setup.iso", 512L * 1024 * 1024, new DateTime(2024, 11, 30), false), isFolder: false, largeItems));
-        largeItems.Folders.Add(new LargeItemRowViewModel(new LargeItem(@"D:\Archive", 21L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false), isFolder: true, largeItems));
+        var largeItems = new LargeItemsViewModel(logging, [new LargeItemsDriveViewModel(@"D:\", 100L * 1024 * 1024 * 1024) { IsSelected = true }]);
+        largeItems.ShowReport(new LargeItemReport(
+            [new LargeItem(@"D:\Games\Setup.iso", 512L * 1024 * 1024, new DateTime(2024, 11, 30), false)],
+            [new LargeItem(@"D:\Archive", 21L * 1024 * 1024 * 1024, new DateTime(2025, 3, 14), false)],
+            0));
         yield return ("LargeItemsWindow", new LargeItemsWindow(largeItems));
 
         yield return ("CleanupProfileNameDialog", new CleanupProfileNameDialog(string.Empty));

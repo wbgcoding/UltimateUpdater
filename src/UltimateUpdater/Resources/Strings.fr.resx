@@ -4953,13 +4953,13 @@ Continuer avec les droits administrateur ?</value>
     <value>{0} d'entre elles sont des entrées de l'ordinateur. Leur commande de désinstallation pourra s'exécuter plus tard avec des droits d'administrateur.</value>
   </data>
   <data name="CleanupLargeItemsButton" xml:space="preserve">
-    <value>Qu'est-ce qui est encore volumineux ?</value>
+    <value>Utilisation du stockage</value>
   </data>
   <data name="CleanupLargeItemsTooltip" xml:space="preserve">
     <value>Affiche les fichiers et dossiers les plus volumineux d'un lecteur pour que vous puissiez les vérifier vous-même.</value>
   </data>
   <data name="LargeItemsTitle" xml:space="preserve">
-    <value>Qu'est-ce qui est encore volumineux ?</value>
+    <value>Utilisation du stockage</value>
   </data>
   <data name="LargeItemsDrive" xml:space="preserve">
     <value>Lecteur</value>
@@ -5017,6 +5017,54 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Suppression impossible. L'élément est peut-être utilisé ou nécessite des droits d'administrateur.</value>
+  </data>
+  <data name="LargeItemsDrives" xml:space="preserve">
+    <value>Lecteurs</value>
+  </data>
+  <data name="LargeItemsDriveFree" xml:space="preserve">
+    <value>{0} libres</value>
+  </data>
+  <data name="LargeItemsDriveProgress" xml:space="preserve">
+    <value>{0} sur {1}</value>
+  </data>
+  <data name="LargeItemsLastScan" xml:space="preserve">
+    <value>Dernière analyse : {0}</value>
+  </data>
+  <data name="LargeItemsLastRun" xml:space="preserve">
+    <value>Résultats de la dernière analyse ({0}). Analysez à nouveau pour voir les tailles actuelles.</value>
+  </data>
+  <data name="LargeItemsFilterPlaceholder" xml:space="preserve">
+    <value>Filtrer par nom</value>
+  </data>
+  <data name="LargeItemsAllDrives" xml:space="preserve">
+    <value>Tous les lecteurs</value>
+  </data>
+  <data name="LargeItemsAnySize" xml:space="preserve">
+    <value>Toute taille</value>
+  </data>
+  <data name="LargeItemsMinSize" xml:space="preserve">
+    <value>Taille minimale</value>
+  </data>
+  <data name="LargeItemsMinSizeOption" xml:space="preserve">
+    <value>Au moins {0}</value>
+  </data>
+  <data name="LargeItemsShown" xml:space="preserve">
+    <value>{0} sur {1} affichés</value>
+  </data>
+  <data name="LargeItemsStopped" xml:space="preserve">
+    <value>Arrêté. Les listes montrent ce qui a été trouvé jusqu’ici.</value>
+  </data>
+  <data name="LargeItemsEmptyIdle" xml:space="preserve">
+    <value>Cochez les lecteurs et cliquez sur Analyser. Les plus gros fichiers et dossiers apparaissent ici pendant l’analyse.</value>
+  </data>
+  <data name="LargeItemsEmptyScanning" xml:space="preserve">
+    <value>Recherche des plus gros éléments…</value>
+  </data>
+  <data name="LargeItemsEmptyFiltered" xml:space="preserve">
+    <value>Rien ne correspond au filtre.</value>
+  </data>
+  <data name="LargeItemsEmptyNone" xml:space="preserve">
+    <value>Rien trouvé sur les lecteurs analysés.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>{0} déplacés en quarantaine pour 14 jours</value>

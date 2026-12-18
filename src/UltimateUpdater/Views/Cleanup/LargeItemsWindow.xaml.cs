@@ -5,7 +5,7 @@ using Wpf.Ui.Controls;
 namespace UltimateUpdater.Views.Cleanup;
 
 /// <summary>
-/// "What else is big?": the largest files and folders of one drive, opened from the cleanup window and owned by it.
+/// Storage usage: the largest files and folders of the ticked drives, opened from the cleanup window and owned by it.
 /// A work window: Escape closes it, a click elsewhere does not.
 /// </summary>
 public partial class LargeItemsWindow : FluentWindow
@@ -34,6 +34,7 @@ public partial class LargeItemsWindow : FluentWindow
             if (WindowState != WindowState.Minimized)
                 _lastShownState = WindowState;
         };
+        Loaded += async (_, _) => await viewModel.LoadLastAsync();
         Closing += (_, _) =>
         {
             viewModel.CancelScan();
@@ -58,11 +59,12 @@ public partial class LargeItemsWindow : FluentWindow
 
     private void OnTabChecked(object sender, RoutedEventArgs e)
     {
-        // Checked fires while the window is still being built, before the lists exist.
-        if (LargeItemsFilesList is null || LargeItemsFoldersList is null)
+        // Checked fires while the window is still being built, before the lists and the view model exist.
+        if (LargeItemsFilesList is null || LargeItemsFoldersList is null || _viewModel is null)
             return;
 
         var folders = LargeItemsFoldersTab.IsChecked == true;
+        _viewModel.ShowFolders = folders;
         LargeItemsFilesList.Visibility = folders ? Visibility.Collapsed : Visibility.Visible;
         LargeItemsFoldersList.Visibility = folders ? Visibility.Visible : Visibility.Collapsed;
         LargeItemsOpenFolderButton.IsEnabled = ActiveList.SelectedItem is LargeItemRowViewModel;

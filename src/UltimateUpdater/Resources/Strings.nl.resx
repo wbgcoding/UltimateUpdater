@@ -4953,13 +4953,13 @@ Doorgaan met beheerdersrechten?</value>
     <value>{0} hiervan zijn computervermeldingen. Hun verwijderopdracht kan later met beheerdersrechten worden uitgevoerd.</value>
   </data>
   <data name="CleanupLargeItemsButton" xml:space="preserve">
-    <value>Wat is er nog groot?</value>
+    <value>Opslaggebruik</value>
   </data>
   <data name="CleanupLargeItemsTooltip" xml:space="preserve">
     <value>Toont de grootste bestanden en mappen van een schijf, zodat u ze zelf kunt controleren.</value>
   </data>
   <data name="LargeItemsTitle" xml:space="preserve">
-    <value>Wat is er nog groot?</value>
+    <value>Opslaggebruik</value>
   </data>
   <data name="LargeItemsDrive" xml:space="preserve">
     <value>Schijf</value>
@@ -5017,6 +5017,54 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Verwijderen is niet gelukt. Het item is mogelijk in gebruik of vereist beheerdersrechten.</value>
+  </data>
+  <data name="LargeItemsDrives" xml:space="preserve">
+    <value>Schijven</value>
+  </data>
+  <data name="LargeItemsDriveFree" xml:space="preserve">
+    <value>{0} vrij</value>
+  </data>
+  <data name="LargeItemsDriveProgress" xml:space="preserve">
+    <value>{0} van {1}</value>
+  </data>
+  <data name="LargeItemsLastScan" xml:space="preserve">
+    <value>Laatste scan: {0}</value>
+  </data>
+  <data name="LargeItemsLastRun" xml:space="preserve">
+    <value>Resultaten van de laatste scan ({0}). Scan opnieuw voor actuele groottes.</value>
+  </data>
+  <data name="LargeItemsFilterPlaceholder" xml:space="preserve">
+    <value>Filteren op naam</value>
+  </data>
+  <data name="LargeItemsAllDrives" xml:space="preserve">
+    <value>Alle schijven</value>
+  </data>
+  <data name="LargeItemsAnySize" xml:space="preserve">
+    <value>Elke grootte</value>
+  </data>
+  <data name="LargeItemsMinSize" xml:space="preserve">
+    <value>Minimale grootte</value>
+  </data>
+  <data name="LargeItemsMinSizeOption" xml:space="preserve">
+    <value>Minstens {0}</value>
+  </data>
+  <data name="LargeItemsShown" xml:space="preserve">
+    <value>{0} van {1} getoond</value>
+  </data>
+  <data name="LargeItemsStopped" xml:space="preserve">
+    <value>Gestopt. De lijsten tonen wat tot nu toe is gevonden.</value>
+  </data>
+  <data name="LargeItemsEmptyIdle" xml:space="preserve">
+    <value>Vink de schijven aan en kies Scannen. De grootste bestanden en mappen verschijnen hier tijdens het scannen.</value>
+  </data>
+  <data name="LargeItemsEmptyScanning" xml:space="preserve">
+    <value>Zoeken naar de grootste items…</value>
+  </data>
+  <data name="LargeItemsEmptyFiltered" xml:space="preserve">
+    <value>Niets komt overeen met het filter.</value>
+  </data>
+  <data name="LargeItemsEmptyNone" xml:space="preserve">
+    <value>Niets gevonden op de gescande schijven.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>{0} voor 14 dagen naar quarantaine verplaatst</value>

@@ -4953,13 +4953,13 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Bunların {0} tanesi bilgisayar girdisidir. Kaldırma komutları daha sonra yönetici haklarıyla çalışabilir.</value>
   </data>
   <data name="CleanupLargeItemsButton" xml:space="preserve">
-    <value>Başka nelerin boyutu büyük?</value>
+    <value>Depolama kullanımı</value>
   </data>
   <data name="CleanupLargeItemsTooltip" xml:space="preserve">
     <value>Bir sürücünün en büyük dosya ve klasörlerini listeler, böylece kendiniz kontrol edebilirsiniz.</value>
   </data>
   <data name="LargeItemsTitle" xml:space="preserve">
-    <value>Başka nelerin boyutu büyük?</value>
+    <value>Depolama kullanımı</value>
   </data>
   <data name="LargeItemsDrive" xml:space="preserve">
     <value>Sürücü</value>
@@ -5017,6 +5017,54 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="LargeItemsFailed" xml:space="preserve">
     <value>Kaldırılamadı. Kullanımda olabilir veya yönetici hakları gerektirebilir.</value>
+  </data>
+  <data name="LargeItemsDrives" xml:space="preserve">
+    <value>Sürücüler</value>
+  </data>
+  <data name="LargeItemsDriveFree" xml:space="preserve">
+    <value>{0} boş</value>
+  </data>
+  <data name="LargeItemsDriveProgress" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="LargeItemsLastScan" xml:space="preserve">
+    <value>Son tarama: {0}</value>
+  </data>
+  <data name="LargeItemsLastRun" xml:space="preserve">
+    <value>Son taramanın sonuçları gösteriliyor ({0}). Güncel boyutlar için yeniden tara.</value>
+  </data>
+  <data name="LargeItemsFilterPlaceholder" xml:space="preserve">
+    <value>Ada göre filtrele</value>
+  </data>
+  <data name="LargeItemsAllDrives" xml:space="preserve">
+    <value>Tüm sürücüler</value>
+  </data>
+  <data name="LargeItemsAnySize" xml:space="preserve">
+    <value>Herhangi bir boyut</value>
+  </data>
+  <data name="LargeItemsMinSize" xml:space="preserve">
+    <value>En küçük boyut</value>
+  </data>
+  <data name="LargeItemsMinSizeOption" xml:space="preserve">
+    <value>En az {0}</value>
+  </data>
+  <data name="LargeItemsShown" xml:space="preserve">
+    <value>{0} / {1} gösteriliyor</value>
+  </data>
+  <data name="LargeItemsStopped" xml:space="preserve">
+    <value>Durduruldu. Listeler şimdiye kadar bulunanları gösteriyor.</value>
+  </data>
+  <data name="LargeItemsEmptyIdle" xml:space="preserve">
+    <value>Sürücülerin işaretini koy ve Tara'ya bas. En büyük dosya ve klasörler tarama sırasında burada görünür.</value>
+  </data>
+  <data name="LargeItemsEmptyScanning" xml:space="preserve">
+    <value>En büyük öğeler aranıyor…</value>
+  </data>
+  <data name="LargeItemsEmptyFiltered" xml:space="preserve">
+    <value>Filtreyle eşleşen bir şey yok.</value>
+  </data>
+  <data name="LargeItemsEmptyNone" xml:space="preserve">
+    <value>Taranan sürücülerde bir şey bulunamadı.</value>
   </data>
   <data name="CleanupLeftoversQuarantined" xml:space="preserve">
     <value>{0} 14 günlüğüne karantinaya taşındı</value>
