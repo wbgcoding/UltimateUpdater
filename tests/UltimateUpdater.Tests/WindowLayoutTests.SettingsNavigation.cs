@@ -228,13 +228,13 @@ public partial class WindowLayoutTests
             var cardsPanel = (Panel)card!.Parent;
             Assert.Same(card, cardsPanel.Children[cardsPanel.Children.Count - 1]);
 
-            // Below the Data header, above the Notifications header.
+            // Below the Data header, above the About section.
             var content = (UIElement)scroll.Content;
             double Top(FrameworkElement e) => e.TransformToAncestor(content).Transform(new Point(0, 0)).Y;
             var dataTop = Top((FrameworkElement)window.FindName("DataHeader")!);
-            var notifyTop = Top((FrameworkElement)window.FindName("NotifyHeader")!);
-            Assert.InRange(Top(card), dataTop, notifyTop);
-            Assert.True(Top(card) + card.ActualHeight <= notifyTop, "the reset card overlaps the next section");
+            var aboutTop = Top((FrameworkElement)window.FindName("AboutExpander")!);
+            Assert.InRange(Top(card), dataTop, aboutTop);
+            Assert.True(Top(card) + card.ActualHeight <= aboutTop, "the reset card overlaps the next section");
         });
     }
 }
