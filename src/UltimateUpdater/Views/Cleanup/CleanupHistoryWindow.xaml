@@ -133,7 +133,6 @@
             <ui:Button HorizontalAlignment="Right" Appearance="Secondary" Padding="10,6"
                        Click="OnClearAll"
                        Content="{Binding Loc[CleanupHistoryClearAll]}"
-                       ToolTip="{Binding Loc[CleanupHistoryClearAll]}"
                        AutomationProperties.Name="{Binding Loc[CleanupHistoryClearAll]}">
                 <ui:Button.Icon><ui:SymbolIcon Symbol="Delete24" FontSize="16"/></ui:Button.Icon>
             </ui:Button>
