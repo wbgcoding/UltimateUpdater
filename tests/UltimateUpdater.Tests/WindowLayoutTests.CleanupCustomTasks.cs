@@ -28,7 +28,6 @@ public partial class WindowLayoutTests
             {
                 Name = "Alte Downloads",
                 SourceFolder = @"D:\Downloads",
-                Filter = CustomTaskFilterKind.OlderThan,
                 AgeValue = 30,
                 AgeUnit = CustomTaskAgeUnit.Days,
                 Action = CustomTaskAction.Delete,
@@ -37,7 +36,6 @@ public partial class WindowLayoutTests
             {
                 Name = "Scans archivieren",
                 SourceFolder = @"D:\Scans",
-                Filter = CustomTaskFilterKind.NamePattern,
                 NamePatterns = "*.pdf;*.tmp",
                 Action = CustomTaskAction.Move,
                 DestinationFolder = @"D:\Archiv",

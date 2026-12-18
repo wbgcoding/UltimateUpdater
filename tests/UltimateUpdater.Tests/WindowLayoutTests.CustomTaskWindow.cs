@@ -29,17 +29,17 @@ public partial class WindowLayoutTests
             {
                 Name = "Scans archivieren",
                 Folder = @"C:\Windows\System32",
-                IsFilterPattern = true,
+                UseName = true,
                 NamePatterns = "*.pdf;*.tmp",
-                IsActionMove = true,
+                Action = CustomTaskAction.Move,
                 Destination = @"D:\Archiv",
                 Zip = CustomTaskZipMode.OneArchive,
                 RunElevated = true,
             };
             Task.Run(() => editor.ValidateAsync()).GetAwaiter().GetResult();
             Task.Run(() => editor.TestCommand.ExecuteAsync(null)).GetAwaiter().GetResult();
-            editor.IsActionDelete = true;
-            editor.IsActionMove = true;
+            editor.Action = CustomTaskAction.Delete;
+            editor.Action = CustomTaskAction.Move;
             Task.Run(() => editor.ValidateAsync()).GetAwaiter().GetResult();
 
             var window = new CustomCleanupTaskWindow(editor);
@@ -50,9 +50,9 @@ public partial class WindowLayoutTests
             var width = content.ActualWidth;
             foreach (var name in new[]
             {
-                "NameBox", "FolderBox", "BrowseFolderButton", "FolderReasonText", "SubfoldersBox", "FilterAllRadio", "FilterOlderRadio",
-                "AgeBox", "AgeUnitBox", "FilterPatternRadio", "PatternsBox", "FilterLargerRadio", "SizeBox", "SizeUnitBox", "FilterSmallerRadio",
-                "ActionDeleteRadio", "ActionRecycleRadio", "ActionMoveRadio", "DestinationBox", "BrowseDestinationButton", "ZipBox", "LevelBox",
+                "NameBox", "FolderBox", "BrowseFolderButton", "FolderReasonText", "SubfoldersBox", "UseAgeBox", "AgeBox", "AgeUnitBox",
+                "UseNameBox", "PatternsBox", "UseLargerBox", "LargerBox", "LargerUnitBox", "UseSmallerBox", "SmallerBox", "SmallerUnitBox",
+                "ActionBox", "DestinationBox", "BrowseDestinationButton", "ZipBox", "LevelBox",
                 "PatternBox", "PatternPreviewText", "PatternTokensText", "RemoveEmptyBox", "RunElevatedBox", "RunElevatedWarningText",
                 "TestButton", "TestResultText", "CancelButton", "SaveButton",
             })
@@ -72,7 +72,9 @@ public partial class WindowLayoutTests
                 Assert.True(block.ActualHeight + block.Margin.Top + block.Margin.Bottom >= block.DesiredSize.Height - 0.5, $"{name} is clipped");
             }
 
-            Assert.False(FindByName<RadioButton>(content, "ActionRecycleRadio")!.IsEnabled, "recycle is off with admin rights");
+            Assert.False(editor.ActionChoices.Single(choice => choice.Value == CustomTaskAction.RecycleBin).IsAvailable, "recycle is off with admin rights");
+            Assert.True(FindByName<FrameworkElement>(content, "PatternsBox")!.IsEnabled, "a ticked condition has live inputs");
+            Assert.False(FindByName<FrameworkElement>(content, "LargerBox")!.IsEnabled, "an unticked condition has dead inputs");
             Assert.False(FindByName<Button>(content, "SaveButton")!.IsEnabled, "Save waits for a valid folder");
             Assert.True(FindByName<Button>(content, "SaveButton")!.IsDefault, "Enter saves");
             Assert.False(string.IsNullOrEmpty(FindByName<TextBlock>(content, "FolderReasonText")!.Text));

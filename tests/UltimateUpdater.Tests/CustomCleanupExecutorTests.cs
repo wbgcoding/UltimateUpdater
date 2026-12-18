@@ -20,7 +20,6 @@ public partial class CustomCleanupExecutorTests : IDisposable
     public async Task OlderThan_keeps_young_files()
     {
         var task = NewTask();
-        task.Filter = CustomTaskFilterKind.OlderThan;
         task.AgeValue = 30;
         task.AgeUnit = CustomTaskAgeUnit.Minutes;
         var old = AddFile(task.SourceFolder, "old.txt");
@@ -42,7 +41,6 @@ public partial class CustomCleanupExecutorTests : IDisposable
     public async Task NamePattern_matches_only_pdf()
     {
         var task = NewTask();
-        task.Filter = CustomTaskFilterKind.NamePattern;
         task.NamePatterns = "*.pdf";
         var pdf = AddFile(task.SourceFolder, "paper.PDF");
         var note = AddFile(task.SourceFolder, "note.txt");
@@ -59,17 +57,69 @@ public partial class CustomCleanupExecutorTests : IDisposable
         var small = AddFile(task.SourceFolder, "small.bin", 2);
         var equal = AddFile(task.SourceFolder, "equal.bin", 3);
         var large = AddFile(task.SourceFolder, "large.bin", 4);
-        task.SizeBytes = 3;
-        task.Filter = CustomTaskFilterKind.LargerThan;
+        task.LargerThanBytes = 3;
 
         AssertDone(await Run(task), 1);
         Assert.False(File.Exists(large));
         Assert.True(File.Exists(small));
 
-        task.Filter = CustomTaskFilterKind.SmallerThan;
+        task.LargerThanBytes = null;
+        task.SmallerThanBytes = 3;
         AssertDone(await Run(task), 1);
         Assert.False(File.Exists(small));
         Assert.True(File.Exists(equal));
+    }
+
+    [Fact]
+    public async Task Age_name_and_size_conditions_all_have_to_match()
+    {
+        var task = NewTask();
+        task.AgeValue = 30;
+        task.AgeUnit = CustomTaskAgeUnit.Minutes;
+        task.NamePatterns = "*.pdf";
+        task.LargerThanBytes = 3;
+        task.SmallerThanBytes = 100;
+        var hit = AddFile(task.SourceFolder, "hit.pdf", 10);
+        var young = AddFile(task.SourceFolder, "young.pdf", 10);
+        var otherName = AddFile(task.SourceFolder, "other.txt", 10);
+        var tiny = AddFile(task.SourceFolder, "tiny.pdf", 2);
+        var huge = AddFile(task.SourceFolder, "huge.pdf", 200);
+        var equalLarger = AddFile(task.SourceFolder, "equal-larger.pdf", 3);
+        var equalSmaller = AddFile(task.SourceFolder, "equal-smaller.pdf", 100);
+        foreach (var path in new[] { hit, otherName, tiny, huge, equalLarger, equalSmaller })
+            File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddHours(-2));
+
+        var preview = await _executor.MeasureAsync(task, CancellationToken.None);
+        Assert.Null(preview.RefusedReasonKey);
+        Assert.Equal(1, preview.Files);
+
+        AssertDone(await Run(task), 1);
+        Assert.False(File.Exists(hit));
+        foreach (var kept in new[] { young, otherName, tiny, huge, equalLarger, equalSmaller })
+            Assert.True(File.Exists(kept), kept);
+    }
+
+    [Fact]
+    public async Task No_condition_at_all_hits_every_file()
+    {
+        var task = NewTask();
+        var first = AddFile(task.SourceFolder, "a.txt");
+        var second = AddFile(task.SourceFolder, "b.bin", 7);
+
+        AssertDone(await Run(task), 2);
+        Assert.False(File.Exists(first));
+        Assert.False(File.Exists(second));
+    }
+
+    [Fact]
+    public async Task A_name_condition_made_only_of_separators_matches_nothing()
+    {
+        var task = NewTask();
+        task.NamePatterns = " ; ;";
+        var file = AddFile(task.SourceFolder, "a.txt");
+
+        AssertDone(await Run(task), 0);
+        Assert.True(File.Exists(file));
     }
 
     [Fact]
@@ -566,7 +616,7 @@ public partial class CustomCleanupExecutorTests : IDisposable
             var outputRoot = Path.Combine(parent, "uu-custom-output-" + Guid.NewGuid().ToString("N"));
             var destination = Path.Combine(outputRoot, "destination");
             if (!CustomCleanupPathValidator.Validate(destination, CustomPathRole.Destination,
-                    task.Filter, task.Action, sourcePath: task.SourceFolder).Allowed)
+                    task.IsFiltered, task.Action, sourcePath: task.SourceFolder).Allowed)
                 continue;
             _outputRoots.Add(outputRoot);
             task.DestinationFolder = destination;

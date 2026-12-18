@@ -239,7 +239,7 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
         ? Loc["CustomTaskRangeEmpty"]
         : null;
 
-        public bool IsMove => Action == CustomTaskAction.Move;
+    public bool IsMove => Action == CustomTaskAction.Move;
 
     public bool Zips => IsMove && Zip != CustomTaskZipMode.None;
 

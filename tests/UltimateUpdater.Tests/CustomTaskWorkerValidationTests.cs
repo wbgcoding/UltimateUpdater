@@ -91,7 +91,7 @@ public class CustomTaskWorkerValidationTests
         Assert.NotNull(Check(Task(@"D:\Admin")).Task);
 
         var plain = CustomCleanupPathValidator.Validate(@"D:\Admin", CustomPathRole.Source,
-            CustomTaskFilterKind.All, CustomTaskAction.Delete, Probe);
+            filtered: false, action: CustomTaskAction.Delete, Probe);
         Assert.Equal("CustomTaskPathNeedsAdmin", plain.ReasonKey);
     }
 
@@ -106,10 +106,44 @@ public class CustomTaskWorkerValidationTests
     [Fact]
     public void A_value_out_of_range_is_refused_not_replaced()
     {
-        var json = JsonSerializer.Serialize(Task(), Wire).Replace("\"filter\":0", "\"filter\":99");
+        var json = JsonSerializer.Serialize(Task(), Wire).Replace("\"ageUnit\":2", "\"ageUnit\":99");
 
-        Assert.Contains("\"filter\":99", json);
+        Assert.Contains("\"ageUnit\":99", json);
         Assert.Null(Check(JsonDocument.Parse(json).RootElement).Task);
+    }
+
+    [Theory]
+    [InlineData(",\"filter\":0")]
+    [InlineData(",\"filter\":3,\"sizeBytes\":1048576")]
+    [InlineData(",\"filter\":99")]
+    [InlineData(",\"sizeBytes\":5")]
+    public void A_payload_in_the_old_single_filter_format_is_refused_not_converted(string legacy)
+    {
+        // Converting it would turn a missing condition into "every file": the worker deletes as administrator.
+        var json = JsonSerializer.Serialize(Task(), Wire).TrimEnd('}') + legacy + "}";
+
+        var check = Check(JsonDocument.Parse(json).RootElement);
+
+        Assert.Null(check.Task);
+        Assert.Equal("CleanupTargetFailed", check.ReasonKey);
+    }
+
+    [Fact]
+    public void Every_condition_survives_the_trip_to_the_worker()
+    {
+        var task = Task();
+        task.AgeValue = 7;
+        task.NamePatterns = "*.log";
+        task.LargerThanBytes = 10;
+        task.SmallerThanBytes = 1000;
+
+        var accepted = Check(task).Task;
+
+        Assert.NotNull(accepted);
+        Assert.Equal(7, accepted!.AgeValue);
+        Assert.Equal("*.log", accepted.NamePatterns);
+        Assert.Equal(10L, accepted.LargerThanBytes);
+        Assert.Equal(1000L, accepted.SmallerThanBytes);
     }
 
     [Fact]

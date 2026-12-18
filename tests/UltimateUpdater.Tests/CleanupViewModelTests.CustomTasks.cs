@@ -38,7 +38,6 @@ public partial class CleanupViewModelTests
     {
         Name = name,
         SourceFolder = folder,
-        Filter = CustomTaskFilterKind.OlderThan,
         AgeValue = 30,
         AgeUnit = CustomTaskAgeUnit.Days,
         Action = CustomTaskAction.Delete,

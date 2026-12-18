@@ -288,9 +288,9 @@ public class AutomationNameTests
         {
             Name = "Archive scans",
             Folder = @"C:\Windows\System32",
-            IsFilterPattern = true,
+            UseName = true,
             NamePatterns = "*.pdf;*.tmp",
-            IsActionMove = true,
+            Action = CustomTaskAction.Move,
             Destination = @"D:\Archive",
             Zip = CustomTaskZipMode.OneArchive,
             RunElevated = true,

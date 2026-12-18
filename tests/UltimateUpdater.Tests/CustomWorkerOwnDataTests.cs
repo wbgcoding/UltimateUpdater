@@ -117,7 +117,7 @@ public sealed class CustomWorkerOwnDataTests : IDisposable
         Assert.Contains(Path.Combine(roamingRoot, "UltimateUpdater"), probe.GetOwnDataRoots());
 
         var verdict = CustomCleanupPathValidator.Validate(roaming, CustomPathRole.Source,
-            CustomTaskFilterKind.All, CustomTaskAction.Delete, probe, runElevated: true);
+            filtered: false, action: CustomTaskAction.Delete, probe, runElevated: true);
 
         Assert.False(verdict.Allowed);
     }

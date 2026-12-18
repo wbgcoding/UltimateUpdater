@@ -26,11 +26,11 @@ public sealed class CustomCleanupTaskStoreTests : IDisposable
             Name = "Archiv für Berichte",
             SourceFolder = @"D:\Berichte",
             IncludeSubfolders = false,
-            Filter = CustomTaskFilterKind.NamePattern,
             AgeValue = 15,
             AgeUnit = CustomTaskAgeUnit.Hours,
             NamePatterns = "*.pdf;*.tmp",
-            SizeBytes = 5_000_000_000,
+            LargerThanBytes = 5_000_000,
+            SmallerThanBytes = 5_000_000_000,
             Action = CustomTaskAction.Move,
             DestinationFolder = @"D:\Archiv",
             Zip = CustomTaskZipMode.OneArchive,
@@ -48,11 +48,13 @@ public sealed class CustomCleanupTaskStoreTests : IDisposable
         Assert.Equal(task.Name, saved.Name);
         Assert.Equal(task.SourceFolder, saved.SourceFolder);
         Assert.Equal(task.IncludeSubfolders, saved.IncludeSubfolders);
-        Assert.Equal(task.Filter, saved.Filter);
         Assert.Equal(task.AgeValue, saved.AgeValue);
         Assert.Equal(task.AgeUnit, saved.AgeUnit);
         Assert.Equal(task.NamePatterns, saved.NamePatterns);
-        Assert.Equal(task.SizeBytes, saved.SizeBytes);
+        Assert.Equal(task.LargerThanBytes, saved.LargerThanBytes);
+        Assert.Equal(task.SmallerThanBytes, saved.SmallerThanBytes);
+        Assert.Null(saved.LegacyFilter);
+        Assert.Null(saved.LegacySizeBytes);
         Assert.Equal(task.Action, saved.Action);
         Assert.Equal(task.DestinationFolder, saved.DestinationFolder);
         Assert.Equal(task.Zip, saved.Zip);
@@ -91,9 +93,9 @@ public sealed class CustomCleanupTaskStoreTests : IDisposable
                 {"id":"11111111-1111-1111-1111-111111111111","sourceFolder":" "},
                 {"id":"22222222-2222-2222-2222-222222222222","sourceFolder":null},
                 {"id":"33333333-3333-3333-3333-333333333333","sourceFolder":"D:\\Logs",
-                 "ageValue":-10,"sizeBytes":-25,"filter":99,"ageUnit":99,"action":99,"zip":99,"compressionLevel":99},
+                 "ageValue":-10,"largerThanBytes":-25,"smallerThanBytes":-1,"ageUnit":99,"action":99,"zip":99,"compressionLevel":99},
                 {"id":"44444444-4444-4444-4444-444444444444","sourceFolder":"D:\\Reports",
-                 "ageValue":100001,"sizeBytes":42}
+                 "ageValue":100001,"smallerThanBytes":42}
               ]
             }
             """
@@ -104,8 +106,9 @@ public sealed class CustomCleanupTaskStoreTests : IDisposable
         {
             Assert.Equal(@"D:\Logs", low.SourceFolder);
             Assert.Equal(0, low.AgeValue);
-            Assert.Equal(0L, low.SizeBytes);
-            Assert.Equal(CustomTaskFilterKind.All, low.Filter);
+            Assert.Equal(0L, low.LargerThanBytes);
+            Assert.Equal(0L, low.SmallerThanBytes);
+            Assert.Equal(string.Empty, low.NamePatterns);
             Assert.Equal(CustomTaskAgeUnit.Days, low.AgeUnit);
             Assert.Equal(CustomTaskAction.RecycleBin, low.Action);
             Assert.Equal(CustomTaskZipMode.None, low.Zip);
@@ -114,8 +117,87 @@ public sealed class CustomCleanupTaskStoreTests : IDisposable
         {
             Assert.Equal(@"D:\Reports", high.SourceFolder);
             Assert.Equal(100000, high.AgeValue);
-            Assert.Equal(42L, high.SizeBytes);
+            Assert.Equal(42L, high.SmallerThanBytes);
+            Assert.Null(high.LargerThanBytes);
         });
+    }
+
+    [Fact]
+    public void Tasks_without_conditions_stay_without_conditions()
+    {
+        var storage = new FileSettings(_tempDir)
+        {
+            Json = """
+            {"customCleanupTasks":[{"id":"55555555-5555-5555-5555-555555555555","sourceFolder":"D:\\Logs"}]}
+            """
+        };
+
+        var task = Assert.Single(storage.NewStore(storage.Open()).All());
+        Assert.False(task.IsFiltered);
+        Assert.Null(task.AgeValue);
+        Assert.Null(task.LargerThanBytes);
+        Assert.Null(task.SmallerThanBytes);
+    }
+
+    [Theory]
+    [InlineData("All", 0, null, null, null, "")]
+    [InlineData("OlderThan", 0, 14, null, null, "")]
+    [InlineData("NamePattern", 0, null, null, null, "*.pdf;*.tmp")]
+    [InlineData("LargerThan", 3, null, 5_000_000L, null, "")]
+    [InlineData("SmallerThan", 3, null, null, 5_000_000L, "")]
+    public void A_version_3_file_with_the_old_single_filter_becomes_the_matching_conditions(
+        string filter, int ageValue, int? expectedAge, long? expectedLarger, long? expectedSmaller, string expectedNames)
+    {
+        // The old model always wrote every field: the age value and the name patterns stay behind when another filter is chosen.
+        var oldAge = filter == "OlderThan" ? 14 : ageValue;
+        var storage = new FileSettings(_tempDir)
+        {
+            Json = $$"""
+            {
+              "schemaVersion": 3,
+              "customCleanupTasks": [
+                {"id":"66666666-6666-6666-6666-666666666666","name":"Old","sourceFolder":"D:\\Logs",
+                 "filter":{{(int)Enum.Parse<CustomTaskFilterKind>(filter)}},"ageValue":{{oldAge}},"ageUnit":1,"namePatterns":"*.pdf;*.tmp","sizeBytes":5000000}
+              ]
+            }
+            """
+        };
+
+        var settings = storage.Open();
+        var task = Assert.Single(storage.NewStore(settings).All());
+        Assert.Equal(expectedAge, task.AgeValue);
+        Assert.Equal(CustomTaskAgeUnit.Hours, task.AgeUnit);
+        Assert.Equal(expectedLarger, task.LargerThanBytes);
+        Assert.Equal(expectedSmaller, task.SmallerThanBytes);
+        Assert.Equal(filter == "NamePattern" ? expectedNames : string.Empty, task.NamePatterns);
+        Assert.Equal(expectedAge is not null || expectedLarger is not null || expectedSmaller is not null || expectedNames.Length > 0, task.IsFiltered);
+        Assert.Null(task.LegacyFilter);
+        Assert.Null(task.LegacySizeBytes);
+        Assert.Equal(UltimateUpdater.Models.Settings.AppSettings.CurrentSchemaVersion, settings.Current.SchemaVersion);
+    }
+
+    [Fact]
+    public void A_migrated_task_is_written_in_the_new_format_only()
+    {
+        var storage = new FileSettings(_tempDir)
+        {
+            Json = """
+            {"schemaVersion":3,"customCleanupTasks":[{"id":"77777777-7777-7777-7777-777777777777","name":"Old","sourceFolder":"D:\\Logs",
+             "filter":3,"ageValue":0,"sizeBytes":1048576}]}
+            """
+        };
+        var settings = storage.Open();
+        var store = storage.NewStore(settings);
+        var task = Assert.Single(store.All());
+        Assert.Null(store.Save(task));
+
+        var json = storage.Json!;
+        Assert.DoesNotContain("\"filter\"", json);
+        Assert.DoesNotContain("sizeBytes", json);
+        var reloaded = Assert.Single(storage.NewStore(storage.Open()).All());
+        Assert.Equal(1048576L, reloaded.LargerThanBytes);
+        Assert.Null(reloaded.AgeValue);
+        Assert.Null(reloaded.SmallerThanBytes);
     }
 
     [Fact]
