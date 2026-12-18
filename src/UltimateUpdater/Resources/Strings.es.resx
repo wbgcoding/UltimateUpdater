@@ -5285,6 +5285,9 @@ Esto no se puede deshacer.</value>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Con derechos de administrador, esta tarea también puede limpiar carpetas que Windows protege. Revisa con cuidado la carpeta y el filtro. Windows pide permiso en cada ejecución, salvo que la ejecute el servicio en segundo plano. La papelera no está disponible.</value>
   </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Puede limpiar también carpetas protegidas. Revisa carpeta y filtro.</value>
+  </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Probar</value>
   </data>

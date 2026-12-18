@@ -211,7 +211,7 @@
                           ToolTip="{Binding Loc[CustomTaskRunElevatedWarning], Mode=OneWay}"/>
                 <TextBlock x:Name="RunElevatedWarningText" Margin="28,4,0,0" FontSize="12" TextWrapping="Wrap"
                            Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                           Text="{Binding Loc[CustomTaskRunElevatedWarning], Mode=OneWay}"
+                           Text="{Binding Loc[CustomTaskRunElevatedWarningShort], Mode=OneWay}"
                            Visibility="{Binding RunElevated, Converter={StaticResource BoolToVisibility}}"/>
                 <Border Height="12"/>
             </StackPanel>

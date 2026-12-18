@@ -5285,6 +5285,9 @@ Yönetici haklarıyla devam edilsin mi?</value>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Yönetici haklarıyla bu görev, Windows'un koruduğu klasörleri de temizleyebilir. Klasörü ve filtreyi dikkatle kontrol et. Arka plan hizmeti çalıştırmadıkça Windows her çalıştırmada izin ister. Geri dönüşüm kutusu seçilemez.</value>
   </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Korumalı klasörleri de temizleyebilir. Klasörü ve filtreyi kontrol et.</value>
+  </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Dene</value>
   </data>

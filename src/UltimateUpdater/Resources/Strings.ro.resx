@@ -5285,6 +5285,9 @@ Continuați cu drepturi de administrator?</value>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Cu drepturi de administrator, această sarcină poate curăța și foldere pe care Windows le protejează. Verifică atent folderul și filtrul. Windows cere permisiunea la fiecare rulare, cu excepția cazului în care o rulează serviciul din fundal. Coșul de reciclare nu este disponibil.</value>
   </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Poate curăța și foldere protejate. Verifică folderul și filtrul.</value>
+  </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Testează</value>
   </data>

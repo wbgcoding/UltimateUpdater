@@ -5285,6 +5285,9 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Z uprawnieniami administratora to zadanie może czyścić także foldery chronione przez system Windows. Sprawdź dokładnie folder i filtr. Windows prosi o zgodę przy każdym uruchomieniu, chyba że uruchamia je usługa w tle. Kosz nie jest wtedy dostępny.</value>
   </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Może czyścić także chronione foldery. Sprawdź folder i filtr.</value>
+  </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Testuj</value>
   </data>

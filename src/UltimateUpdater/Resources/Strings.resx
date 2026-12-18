@@ -5285,6 +5285,9 @@ Continue with admin rights?</value>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>With admin rights this task can also clean folders that Windows protects. Check the folder and the filter carefully. Windows asks for permission at every run, unless the background service runs it. The recycle bin is not available.</value>
   </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Can also clean protected folders. Check folder and filter.</value>
+  </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Test</value>
   </data>

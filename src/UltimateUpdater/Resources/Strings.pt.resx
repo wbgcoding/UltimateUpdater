@@ -5285,6 +5285,9 @@ Continuar com direitos de administrador?</value>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Com direitos de administrador, esta tarefa também pode limpar pastas que o Windows protege. Verifica bem a pasta e o filtro. O Windows pede permissão em cada execução, a menos que o serviço em segundo plano a execute. A reciclagem não está disponível.</value>
   </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Também pode limpar pastas protegidas. Verifica pasta e filtro.</value>
+  </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Testar</value>
   </data>

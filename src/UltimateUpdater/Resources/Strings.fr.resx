@@ -5285,6 +5285,9 @@ Continuer avec les droits administrateur ?</value>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Avec les droits d'administrateur, cette tâche peut aussi nettoyer des dossiers que Windows protège. Vérifie bien le dossier et le filtre. Windows demande l'autorisation à chaque exécution, sauf si le service en arrière-plan la lance. La corbeille n'est pas disponible.</value>
   </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Peut aussi nettoyer des dossiers protégés. Vérifie dossier et filtre.</value>
+  </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Tester</value>
   </data>

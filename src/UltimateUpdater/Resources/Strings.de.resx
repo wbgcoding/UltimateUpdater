@@ -5285,6 +5285,9 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Mit Admin-Rechten kann diese Aufgabe auch Ordner bereinigen, die Windows schützt. Prüfe Ordner und Filter genau. Windows fragt bei jedem Lauf nach, außer der Hintergrunddienst führt sie aus. Der Papierkorb steht dann nicht zur Wahl.</value>
   </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Bereinigt auch geschützte Ordner. Ordner und Filter prüfen.</value>
+  </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Testen</value>
   </data>

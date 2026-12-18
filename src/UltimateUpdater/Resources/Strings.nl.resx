@@ -5285,6 +5285,9 @@ Doorgaan met beheerdersrechten?</value>
   <data name="CustomTaskRunElevatedWarning" xml:space="preserve">
     <value>Met beheerdersrechten kan deze taak ook mappen opruimen die Windows beschermt. Controleer de map en het filter goed. Windows vraagt bij elke uitvoering om toestemming, tenzij de achtergrondservice de taak uitvoert. De prullenbak is dan niet beschikbaar.</value>
   </data>
+  <data name="CustomTaskRunElevatedWarningShort" xml:space="preserve">
+    <value>Kan ook beschermde mappen opruimen. Controleer map en filter.</value>
+  </data>
   <data name="CustomTaskTest" xml:space="preserve">
     <value>Testen</value>
   </data>
