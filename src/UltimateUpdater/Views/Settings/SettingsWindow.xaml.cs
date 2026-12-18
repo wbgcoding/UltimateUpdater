@@ -46,6 +46,9 @@ public partial class SettingsWindow : FluentWindow
         SettingsScroll.PreviewMouseWheel += (_, _) => _navigationTarget = null;
         SettingsScroll.PreviewMouseDown += (_, _) => _navigationTarget = null;
         SettingsScroll.PreviewKeyDown += (_, _) => _navigationTarget = null;
+        // the first input freezes the column split, so a card the user opens never moves a section across
+        PreviewMouseDown += (_, _) => Page?.LockSplit();
+        PreviewKeyDown += (_, _) => Page?.LockSplit();
         ApplyNavigationLayout(Width);
 
         // An edit the section has not committed yet (Escape or a click on another window raises no
@@ -72,6 +75,12 @@ public partial class SettingsWindow : FluentWindow
 
         return null;
     }
+
+    // Headers of sections side by side differ by a few pixels in their own margins; within this distance
+    // they count as one line.
+    private const double SharedLine = 24;
+
+    private SectionColumnsPanel? Page => SettingsScroll.Content as SectionColumnsPanel;
 
     private void OnRootSizeChanged(object sender, SizeChangedEventArgs e) => ApplyNavigationLayout(e.NewSize.Width);
 
@@ -200,12 +209,17 @@ public partial class SettingsWindow : FluentWindow
             SettingsScroll.ScrollToVerticalOffset(top);
     }
 
-    private double SectionTop(FrameworkElement element)
+    private double SectionTop(FrameworkElement element) => PositionInPage(element).Y;
+
+    /// <summary>0 for a section in the left (or only) column of the page, 1 for one in the right column.</summary>
+    private int SectionColumn(FrameworkElement element) => PositionInPage(element).X >= ((FrameworkElement)SettingsScroll.Content).ActualWidth / 2 ? 1 : 0;
+
+    private System.Windows.Point PositionInPage(FrameworkElement element)
     {
         // An expander sits inside its own card; the card is what should land at the top.
         FrameworkElement anchor = element is System.Windows.Controls.Expander && element.Parent is Border card ? card : element;
         var content = (UIElement)SettingsScroll.Content;
-        return anchor.TransformToAncestor(content).Transform(new System.Windows.Point(0, 0)).Y;
+        return anchor.TransformToAncestor(content).Transform(new System.Windows.Point(0, 0));
     }
 
     private void OnScrollChanged(object sender, ScrollChangedEventArgs e)
@@ -234,15 +248,19 @@ public partial class SettingsWindow : FluentWindow
     /// <summary>The entry of the last section whose header has reached the top of the visible page.</summary>
     private void HighlightTopmostSection()
     {
-        var entries = new List<ListBoxItem>();
-        var tops = new List<double>();
+        // Two columns put several headers at the same height: the sections are taken in the order of the page
+        // (top to bottom), and of two headers on the same line the one in the left column wins.
+        var found = new List<(ListBoxItem Entry, double Top, int Column)>();
         foreach (var entry in SettingsNav.Items.OfType<ListBoxItem>())
         {
             if (FindName((string)entry.Tag) is not FrameworkElement target)
                 continue;
-            entries.Add(entry);
-            tops.Add(SectionTop(target));
+            found.Add((entry, SectionTop(target), SectionColumn(target)));
         }
+
+        var ordered = found.OrderBy(section => Math.Floor(section.Top / SharedLine)).ThenByDescending(section => section.Column).ToList();
+        var entries = ordered.Select(section => section.Entry).ToList();
+        var tops = ordered.Select(section => section.Top).ToList();
 
         var index = HighlightedSectionIndex(tops, SettingsScroll.VerticalOffset, SettingsScroll.ViewportHeight, SettingsScroll.ScrollableHeight);
         if (index < 0)
