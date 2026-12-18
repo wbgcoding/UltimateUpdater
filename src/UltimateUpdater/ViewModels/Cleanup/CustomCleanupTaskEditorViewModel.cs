@@ -16,6 +16,19 @@ public sealed record CustomTaskChoice<T>(T Value, string Label)
 
 public enum CustomTaskSizeUnit { KB, MB, GB }
 
+/// <summary>One entry of the "what happens" drop-down. <see cref="IsAvailable"/> false greys it out (the recycle bin while the task runs with admin rights).</summary>
+public sealed partial class CustomTaskActionChoice(CustomTaskAction value, string label) : ObservableObject
+{
+    public CustomTaskAction Value { get; } = value;
+
+    public string Label { get; } = label;
+
+    [ObservableProperty]
+    private bool isAvailable = true;
+
+    public override string ToString() => Label;
+}
+
 /// <summary>
 /// The editor behind one custom cleanup task: every field, the live check of the folders (debounced, off the UI
 /// thread), the test run that only measures, and the save into the task store. Nothing here touches a file; the
@@ -35,6 +48,7 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
     private CancellationTokenSource? _testCancellation;
     private int _generation;
     private bool _loading;
+    private readonly CustomTaskActionChoice _recycleChoice;
 
     public CustomCleanupTaskEditorViewModel(CustomCleanupTask? task, CustomCleanupTaskStore store, LoggingService logging)
         : this(task, store, probe: null, measure: null, DefaultDebounce, logging)
@@ -65,6 +79,12 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
             new(CustomTaskAgeUnit.Days, loc["CustomTaskUnitDays"]),
         ];
         SizeUnits = [new(CustomTaskSizeUnit.KB, "KB"), new(CustomTaskSizeUnit.MB, "MB"), new(CustomTaskSizeUnit.GB, "GB")];
+        ActionChoices =
+        [
+            new(CustomTaskAction.Delete, loc["CustomTaskActionDelete"]),
+            _recycleChoice = new(CustomTaskAction.RecycleBin, loc["CustomTaskActionRecycle"]),
+            new(CustomTaskAction.Move, loc["CustomTaskActionMove"]),
+        ];
         ZipModes =
         [
             new(CustomTaskZipMode.None, loc["CustomTaskZipNone"]),
@@ -78,7 +98,7 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
             new(CompressionLevel.SmallestSize, loc["CustomTaskLevelSmallest"]),
         ];
 
-        var source = task ?? new CustomCleanupTask { Action = CustomTaskAction.RecycleBin, Filter = CustomTaskFilterKind.OlderThan, AgeValue = 30 };
+        var source = task ?? new CustomCleanupTask { Action = CustomTaskAction.RecycleBin, AgeValue = DefaultAge };
         _id = source.Id;
         _createdAt = source.CreatedAt;
         _loading = true;
@@ -110,6 +130,8 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
 
     public IReadOnlyList<CustomTaskChoice<CustomTaskSizeUnit>> SizeUnits { get; }
 
+    public IReadOnlyList<CustomTaskActionChoice> ActionChoices { get; }
+
     public IReadOnlyList<CustomTaskChoice<CustomTaskZipMode>> ZipModes { get; }
 
     public IReadOnlyList<CustomTaskChoice<CompressionLevel>> Levels { get; }
@@ -126,13 +148,16 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
     [ObservableProperty]
     private bool includeSubfolders = true;
 
+    // The conditions are independent: each is a tick box with its inputs, a file must meet every ticked one.
     [ObservableProperty]
-    private CustomTaskFilterKind filter;
+    private bool useAge;
 
-    /// <summary>What a new task starts with: files older than 30 days, or bigger than 100 MB once those filters are picked.</summary>
+    /// <summary>What a new task starts with: files older than 30 days; a size condition starts at 100 MB (bigger) or 1 GB (smaller).</summary>
     private const int DefaultAge = 30;
 
-    private const int DefaultSize = 100;
+    private const int DefaultLarger = 100;
+
+    private const int DefaultSmaller = 1;
 
     [ObservableProperty]
     private string ageText = DefaultAge.ToString(System.Globalization.CultureInfo.InvariantCulture);
@@ -141,13 +166,28 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
     private CustomTaskAgeUnit ageUnit = CustomTaskAgeUnit.Days;
 
     [ObservableProperty]
+    private bool useName;
+
+    [ObservableProperty]
     private string namePatterns = string.Empty;
 
     [ObservableProperty]
-    private string sizeText = DefaultSize.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    private bool useLarger;
 
     [ObservableProperty]
-    private CustomTaskSizeUnit sizeUnit = CustomTaskSizeUnit.MB;
+    private string largerText = DefaultLarger.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    [ObservableProperty]
+    private CustomTaskSizeUnit largerUnit = CustomTaskSizeUnit.MB;
+
+    [ObservableProperty]
+    private bool useSmaller;
+
+    [ObservableProperty]
+    private string smallerText = DefaultSmaller.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    [ObservableProperty]
+    private CustomTaskSizeUnit smallerUnit = CustomTaskSizeUnit.GB;
 
     [ObservableProperty]
     private CustomTaskAction action;
@@ -189,22 +229,17 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
     [ObservableProperty]
     private bool isValidating;
 
-    // The radio buttons of "which files" and "what happens": one value each, a wrapper per button.
-    public bool IsFilterAll { get => Filter == CustomTaskFilterKind.All; set { if (value) Filter = CustomTaskFilterKind.All; } }
-    public bool IsFilterOlder { get => Filter == CustomTaskFilterKind.OlderThan; set { if (value) Filter = CustomTaskFilterKind.OlderThan; } }
-    public bool IsFilterPattern { get => Filter == CustomTaskFilterKind.NamePattern; set { if (value) Filter = CustomTaskFilterKind.NamePattern; } }
-    public bool IsFilterLarger { get => Filter == CustomTaskFilterKind.LargerThan; set { if (value) Filter = CustomTaskFilterKind.LargerThan; } }
-    public bool IsFilterSmaller { get => Filter == CustomTaskFilterKind.SmallerThan; set { if (value) Filter = CustomTaskFilterKind.SmallerThan; } }
-    public bool IsActionDelete { get => Action == CustomTaskAction.Delete; set { if (value) Action = CustomTaskAction.Delete; } }
-    public bool IsActionRecycle { get => Action == CustomTaskAction.RecycleBin; set { if (value) Action = CustomTaskAction.RecycleBin; } }
-    public bool IsActionMove { get => Action == CustomTaskAction.Move; set { if (value) Action = CustomTaskAction.Move; } }
+    /// <summary>No condition ticked: every file in the folder counts (said in a hint line, so it is never a surprise).</summary>
+    public bool NoConditions => !UseAge && !UseName && !UseLarger && !UseSmaller;
 
-    public bool IsSizeFilter => Filter is CustomTaskFilterKind.LargerThan or CustomTaskFilterKind.SmallerThan;
+    /// <summary>Both size conditions are on but no size can satisfy them (the minimum is not below the maximum).</summary>
+    public string? RangeReason => UseLarger && UseSmaller
+        && TryNumber(LargerText, out var larger) && TryNumber(SmallerText, out var smaller)
+        && larger * UnitBytes(LargerUnit) >= smaller * UnitBytes(SmallerUnit)
+        ? Loc["CustomTaskRangeEmpty"]
+        : null;
 
-    /// <summary>The recycle bin is only the user's own: an administrator run would fill the administrator's bin (and the store refuses it).</summary>
-    public bool RecycleAvailable => !RunElevated;
-
-    public bool IsMove => Action == CustomTaskAction.Move;
+        public bool IsMove => Action == CustomTaskAction.Move;
 
     public bool Zips => IsMove && Zip != CustomTaskZipMode.None;
 
@@ -232,11 +267,15 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
         Name = task.Name ?? string.Empty;
         Folder = task.SourceFolder ?? string.Empty;
         IncludeSubfolders = task.IncludeSubfolders;
-        Filter = task.Filter;
-        AgeText = (task.AgeValue > 0 ? task.AgeValue : 30).ToString(CultureInfo.CurrentCulture);
+        UseAge = task.AgeValue.HasValue;
+        AgeText = (task.AgeValue is > 0 ? task.AgeValue.Value : DefaultAge).ToString(CultureInfo.CurrentCulture);
         AgeUnit = task.AgeUnit;
+        UseName = task.HasNamePatterns;
         NamePatterns = task.NamePatterns ?? string.Empty;
-        (SizeText, SizeUnit) = SplitSize(task.SizeBytes);
+        UseLarger = task.LargerThanBytes.HasValue;
+        (LargerText, LargerUnit) = SplitSize(task.LargerThanBytes ?? 0, DefaultLarger, CustomTaskSizeUnit.MB);
+        UseSmaller = task.SmallerThanBytes.HasValue;
+        (SmallerText, SmallerUnit) = SplitSize(task.SmallerThanBytes ?? 0, DefaultSmaller, CustomTaskSizeUnit.GB);
         Action = task.Action;
         Destination = task.DestinationFolder ?? string.Empty;
         Zip = task.Zip;
@@ -247,10 +286,10 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
     }
 
     /// <summary>The biggest unit that divides the size evenly, so a saved "2 GB" reopens as "2 GB" and not as "2048 MB".</summary>
-    private static (string Text, CustomTaskSizeUnit Unit) SplitSize(long bytes)
+    private static (string Text, CustomTaskSizeUnit Unit) SplitSize(long bytes, int fallback, CustomTaskSizeUnit fallbackUnit)
     {
         if (bytes <= 0)
-            return ("100", CustomTaskSizeUnit.MB);
+            return (fallback.ToString(CultureInfo.CurrentCulture), fallbackUnit);
 
         var gigabyte = OneKilobyte * OneKilobyte * OneKilobyte;
         if (bytes % gigabyte == 0)
@@ -288,31 +327,42 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
             Name = Name.Trim(),
             SourceFolder = Folder.Trim(),
             IncludeSubfolders = IncludeSubfolders,
-            Filter = Filter,
             Action = Action,
             RemoveEmptySubfolders = RemoveEmptySubfolders,
             RunElevated = RunElevated,
         };
 
-        switch (Filter)
+        if (UseAge)
         {
-            case CustomTaskFilterKind.OlderThan:
-                if (!TryNumber(AgeText, out var age))
-                    return null;
-                task.AgeValue = age;
-                task.AgeUnit = AgeUnit;
-                break;
-            case CustomTaskFilterKind.NamePattern:
-                if (string.IsNullOrWhiteSpace(NamePatterns))
-                    return null;
-                task.NamePatterns = NamePatterns.Trim();
-                break;
-            case CustomTaskFilterKind.LargerThan or CustomTaskFilterKind.SmallerThan:
-                if (!TryNumber(SizeText, out var size))
-                    return null;
-                task.SizeBytes = size * UnitBytes(SizeUnit);
-                break;
+            if (!TryNumber(AgeText, out var age))
+                return null;
+            task.AgeValue = age;
+            task.AgeUnit = AgeUnit;
         }
+
+        if (UseName)
+        {
+            if (string.IsNullOrWhiteSpace(NamePatterns))
+                return null;
+            task.NamePatterns = NamePatterns.Trim();
+        }
+
+        if (UseLarger)
+        {
+            if (!TryNumber(LargerText, out var larger))
+                return null;
+            task.LargerThanBytes = larger * UnitBytes(LargerUnit);
+        }
+
+        if (UseSmaller)
+        {
+            if (!TryNumber(SmallerText, out var smaller))
+                return null;
+            task.SmallerThanBytes = smaller * UnitBytes(SmallerUnit);
+        }
+
+        if (task.LargerThanBytes >= task.SmallerThanBytes)
+            return null;
 
         if (Action == CustomTaskAction.Move)
         {
@@ -338,22 +388,23 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
             string.IsNullOrWhiteSpace(NamePattern) ? "{name}" : NamePattern, wholeTask ? taskName : "Report.pdf", DateTime.Now, taskName, zip: true, wholeTask);
     }
 
-    partial void OnFilterChanged(CustomTaskFilterKind value)
+    partial void OnUseAgeChanged(bool value) => ConditionChanged();
+
+    partial void OnUseNameChanged(bool value) => ConditionChanged();
+
+    partial void OnUseLargerChanged(bool value) => ConditionChanged();
+
+    partial void OnUseSmallerChanged(bool value) => ConditionChanged();
+
+    private void ConditionChanged()
     {
-        OnPropertyChanged(nameof(IsFilterAll));
-        OnPropertyChanged(nameof(IsFilterOlder));
-        OnPropertyChanged(nameof(IsFilterPattern));
-        OnPropertyChanged(nameof(IsFilterLarger));
-        OnPropertyChanged(nameof(IsFilterSmaller));
-        OnPropertyChanged(nameof(IsSizeFilter));
+        OnPropertyChanged(nameof(NoConditions));
+        OnPropertyChanged(nameof(RangeReason));
         Changed();
     }
 
     partial void OnActionChanged(CustomTaskAction value)
     {
-        OnPropertyChanged(nameof(IsActionDelete));
-        OnPropertyChanged(nameof(IsActionRecycle));
-        OnPropertyChanged(nameof(IsActionMove));
         OnPropertyChanged(nameof(IsMove));
         OnPropertyChanged(nameof(Zips));
         OnPropertyChanged(nameof(NamesAnArchive));
@@ -370,7 +421,8 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
 
     partial void OnRunElevatedChanged(bool value)
     {
-        OnPropertyChanged(nameof(RecycleAvailable));
+        // The recycle bin is only the user's own: an administrator run would fill the administrator's bin (and the store refuses it).
+        _recycleChoice.IsAvailable = !value;
         OnPropertyChanged(nameof(ActionReason));
         OnPropertyChanged(nameof(ValidationReason));
         Changed();
@@ -400,9 +452,19 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
 
     partial void OnNamePatternsChanged(string value) => Changed();
 
-    partial void OnSizeTextChanged(string value) => Changed();
+    partial void OnLargerTextChanged(string value) => RangeChanged();
 
-    partial void OnSizeUnitChanged(CustomTaskSizeUnit value) => Changed();
+    partial void OnLargerUnitChanged(CustomTaskSizeUnit value) => RangeChanged();
+
+    partial void OnSmallerTextChanged(string value) => RangeChanged();
+
+    partial void OnSmallerUnitChanged(CustomTaskSizeUnit value) => RangeChanged();
+
+    private void RangeChanged()
+    {
+        OnPropertyChanged(nameof(RangeReason));
+        Changed();
+    }
 
     partial void OnLevelChanged(CompressionLevel value) => Changed();
 
@@ -452,15 +514,15 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
 
         var folder = Folder.Trim();
         var destination = Destination.Trim();
-        var filter = Filter;
+        var filtered = !NoConditions;
         var move = Action == CustomTaskAction.Move;
         var elevated = RunElevated;
         // Admin rights with the recycle bin is its own message (ActionReason); the folders are judged as for a delete.
         var action = elevated && Action == CustomTaskAction.RecycleBin ? CustomTaskAction.Delete : Action;
 
         var (source, target) = await Task.Run(() => (
-            folder.Length == 0 ? null : Check(folder, CustomPathRole.Source, filter, action, null, elevated),
-            move && destination.Length > 0 ? Check(destination, CustomPathRole.Destination, filter, action, folder, elevated) : null));
+            folder.Length == 0 ? null : Check(folder, CustomPathRole.Source, filtered, action, null, elevated),
+            move && destination.Length > 0 ? Check(destination, CustomPathRole.Destination, filtered, action, folder, elevated) : null));
 
         if (generation != _generation)
             return;
@@ -473,11 +535,11 @@ public sealed partial class CustomCleanupTaskEditorViewModel : ObservableObject,
     }
 
     /// <summary>The resource key of the reason a folder is refused, null when it is allowed. Runs off the UI thread, so it reads no UI state.</summary>
-    private string? Check(string path, CustomPathRole role, CustomTaskFilterKind filter, CustomTaskAction action, string? sourcePath, bool elevated)
+    private string? Check(string path, CustomPathRole role, bool filtered, CustomTaskAction action, string? sourcePath, bool elevated)
     {
         var verdict = _probe is null
-            ? CustomCleanupPathValidator.Validate(path, role, filter, action, sourcePath, elevated)
-            : CustomCleanupPathValidator.Validate(path, role, filter, action, _probe, sourcePath, elevated);
+            ? CustomCleanupPathValidator.Validate(path, role, filtered, action, sourcePath, elevated)
+            : CustomCleanupPathValidator.Validate(path, role, filtered, action, _probe, sourcePath, elevated);
         return verdict.Allowed ? null : verdict.ReasonKey ?? "CustomTaskPathBlocked";
     }
 

@@ -55,14 +55,14 @@ public sealed class CustomCleanupTaskStore
         var saved = task.Copy();
         saved.Normalize();
         var source = CustomCleanupPathValidator.Validate(
-            saved.SourceFolder, CustomPathRole.Source, saved.Filter, saved.Action, _probe, runElevated: saved.RunElevated);
+            saved.SourceFolder, CustomPathRole.Source, saved.IsFiltered, saved.Action, _probe, runElevated: saved.RunElevated);
         if (!source.Allowed)
             return source.ReasonKey ?? "CustomTaskPathBlocked";
 
         if (saved.Action == CustomTaskAction.Move)
         {
             var destination = CustomCleanupPathValidator.Validate(
-                saved.DestinationFolder, CustomPathRole.Destination, saved.Filter, saved.Action, _probe, saved.SourceFolder, saved.RunElevated);
+                saved.DestinationFolder, CustomPathRole.Destination, saved.IsFiltered, saved.Action, _probe, saved.SourceFolder, saved.RunElevated);
             if (!destination.Allowed)
                 return destination.ReasonKey ?? "CustomTaskPathBlocked";
         }

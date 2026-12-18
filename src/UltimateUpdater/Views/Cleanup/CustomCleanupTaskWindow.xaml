@@ -34,12 +34,6 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
-
-        <Style x:Key="OptionRadio" TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}">
-            <Setter Property="Margin" Value="0,0,0,2"/>
-            <Setter Property="MinHeight" Value="32"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
     </ui:FluentWindow.Resources>
 
     <Grid>
@@ -81,60 +75,88 @@
 
                 <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Loc[CustomTaskWhat], Mode=OneWay}"
                            ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
-                <RadioButton x:Name="FilterAllRadio" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}"
-                             IsChecked="{Binding IsFilterAll}" Content="{Binding Loc[CustomTaskWhatAll], Mode=OneWay}"
-                             ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
-                <StackPanel Orientation="Horizontal">
-                    <RadioButton x:Name="FilterOlderRadio" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}" MinWidth="150"
-                                 IsChecked="{Binding IsFilterOlder}" Content="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"/>
-                    <ui:TextBox x:Name="AgeBox" Width="80" MaxLength="6" Text="{Binding AgeText, UpdateSourceTrigger=PropertyChanged}"
-                                IsEnabled="{Binding IsFilterOlder}"
-                                AutomationProperties.Name="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"/>
-                    <ComboBox x:Name="AgeUnitBox" Margin="8,0,0,0" MinWidth="120" ItemsSource="{Binding AgeUnits}"
-                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AgeUnit}"
-                              IsEnabled="{Binding IsFilterOlder}"
-                              AutomationProperties.Name="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"/>
-                </StackPanel>
-                <Grid Margin="0,2,0,2">
+                <!-- Independent conditions, all of them must hold (AND). Each is a tick box with its inputs; the inputs
+                     are disabled until the box is ticked, and with nothing ticked the hint line says every file counts. -->
+                <Grid Margin="0,0,0,2">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="170"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <RadioButton x:Name="FilterPatternRadio" Grid.Column="0" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}"
-                                 IsChecked="{Binding IsFilterPattern}" Content="{Binding Loc[CustomTaskWhatPattern], Mode=OneWay}"/>
-                    <ui:TextBox x:Name="PatternsBox" Grid.Column="1" MaxLength="200" Text="{Binding NamePatterns, UpdateSourceTrigger=PropertyChanged}"
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <CheckBox x:Name="UseAgeBox" Grid.Row="0" Grid.Column="0" MinHeight="32" VerticalAlignment="Center" IsChecked="{Binding UseAge}"
+                              Content="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"
+                              ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                    <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,2,0,2">
+                        <ui:TextBox x:Name="AgeBox" Width="80" MaxLength="6" Text="{Binding AgeText, UpdateSourceTrigger=PropertyChanged}"
+                                    IsEnabled="{Binding UseAge}"
+                                    AutomationProperties.Name="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"/>
+                        <ComboBox x:Name="AgeUnitBox" Margin="8,0,0,0" MinWidth="120" ItemsSource="{Binding AgeUnits}"
+                                  DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding AgeUnit}"
+                                  IsEnabled="{Binding UseAge}"
+                                  AutomationProperties.Name="{Binding Loc[CustomTaskWhatOlder], Mode=OneWay}"/>
+                    </StackPanel>
+
+                    <CheckBox x:Name="UseNameBox" Grid.Row="1" Grid.Column="0" MinHeight="32" VerticalAlignment="Center" IsChecked="{Binding UseName}"
+                              Content="{Binding Loc[CustomTaskWhatPattern], Mode=OneWay}"
+                              ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                    <ui:TextBox x:Name="PatternsBox" Grid.Row="1" Grid.Column="1" Margin="0,2,0,2" MaxLength="200"
+                                Text="{Binding NamePatterns, UpdateSourceTrigger=PropertyChanged}"
                                 PlaceholderText="{Binding Loc[CustomTaskWhatPatternHint], Mode=OneWay}"
-                                IsEnabled="{Binding IsFilterPattern}"
+                                IsEnabled="{Binding UseName}"
                                 AutomationProperties.Name="{Binding Loc[CustomTaskWhatPattern], Mode=OneWay}"/>
+
+                    <CheckBox x:Name="UseLargerBox" Grid.Row="2" Grid.Column="0" MinHeight="32" VerticalAlignment="Center" IsChecked="{Binding UseLarger}"
+                              Content="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"
+                              ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,2,0,2">
+                        <ui:TextBox x:Name="LargerBox" Width="80" MaxLength="6" Text="{Binding LargerText, UpdateSourceTrigger=PropertyChanged}"
+                                    IsEnabled="{Binding UseLarger}"
+                                    AutomationProperties.Name="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"/>
+                        <ComboBox x:Name="LargerUnitBox" Margin="8,0,0,0" MinWidth="120" ItemsSource="{Binding SizeUnits}"
+                                  DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding LargerUnit}"
+                                  IsEnabled="{Binding UseLarger}"
+                                  AutomationProperties.Name="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"/>
+                    </StackPanel>
+
+                    <CheckBox x:Name="UseSmallerBox" Grid.Row="3" Grid.Column="0" MinHeight="32" VerticalAlignment="Center" IsChecked="{Binding UseSmaller}"
+                              Content="{Binding Loc[CustomTaskWhatSmaller], Mode=OneWay}"
+                              ToolTip="{Binding Loc[CustomTaskWhatTooltip], Mode=OneWay}"/>
+                    <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,2,0,2">
+                        <ui:TextBox x:Name="SmallerBox" Width="80" MaxLength="6" Text="{Binding SmallerText, UpdateSourceTrigger=PropertyChanged}"
+                                    IsEnabled="{Binding UseSmaller}"
+                                    AutomationProperties.Name="{Binding Loc[CustomTaskWhatSmaller], Mode=OneWay}"/>
+                        <ComboBox x:Name="SmallerUnitBox" Margin="8,0,0,0" MinWidth="120" ItemsSource="{Binding SizeUnits}"
+                                  DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding SmallerUnit}"
+                                  IsEnabled="{Binding UseSmaller}"
+                                  AutomationProperties.Name="{Binding Loc[CustomTaskWhatSmaller], Mode=OneWay}"/>
+                    </StackPanel>
                 </Grid>
-                <StackPanel Orientation="Horizontal">
-                    <RadioButton x:Name="FilterLargerRadio" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}" MinWidth="150"
-                                 IsChecked="{Binding IsFilterLarger}" Content="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"/>
-                    <ui:TextBox x:Name="SizeBox" Width="80" MaxLength="6" Text="{Binding SizeText, UpdateSourceTrigger=PropertyChanged}"
-                                IsEnabled="{Binding IsSizeFilter}"
-                                AutomationProperties.Name="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"/>
-                    <ComboBox x:Name="SizeUnitBox" Margin="8,0,0,0" MinWidth="120" ItemsSource="{Binding SizeUnits}"
-                              DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding SizeUnit}"
-                              IsEnabled="{Binding IsSizeFilter}"
-                              AutomationProperties.Name="{Binding Loc[CustomTaskWhatLarger], Mode=OneWay}"/>
-                </StackPanel>
-                <RadioButton x:Name="FilterSmallerRadio" GroupName="CustomTaskFilter" Style="{StaticResource OptionRadio}"
-                             IsChecked="{Binding IsFilterSmaller}" Content="{Binding Loc[CustomTaskWhatSmaller], Mode=OneWay}"/>
+                <TextBlock x:Name="NoConditionsText" Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           Text="{Binding Loc[CustomTaskWhatNone], Mode=OneWay}"
+                           Visibility="{Binding NoConditions, Converter={StaticResource BoolToVisibility}}"/>
+                <TextBlock x:Name="RangeReasonText" Style="{StaticResource ReasonText}" Text="{Binding RangeReason, Mode=OneWay}"/>
 
                 <TextBlock Style="{StaticResource SectionLabel}" Text="{Binding Loc[CustomTaskAction], Mode=OneWay}"
                            ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"/>
-                <RadioButton x:Name="ActionDeleteRadio" GroupName="CustomTaskAction" Style="{StaticResource OptionRadio}"
-                             IsChecked="{Binding IsActionDelete}" Content="{Binding Loc[CustomTaskActionDelete], Mode=OneWay}"
-                             ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"/>
-                <RadioButton x:Name="ActionRecycleRadio" GroupName="CustomTaskAction" Style="{StaticResource OptionRadio}"
-                             IsChecked="{Binding IsActionRecycle}" IsEnabled="{Binding RecycleAvailable}"
-                             Content="{Binding Loc[CustomTaskActionRecycle], Mode=OneWay}"
-                             ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"/>
-                <RadioButton x:Name="ActionMoveRadio" GroupName="CustomTaskAction" Style="{StaticResource OptionRadio}"
-                             IsChecked="{Binding IsActionMove}" Content="{Binding Loc[CustomTaskActionMove], Mode=OneWay}"
-                             ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"/>
+                <ComboBox x:Name="ActionBox" HorizontalAlignment="Left" MinWidth="280" ItemsSource="{Binding ActionChoices}"
+                          DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Action}"
+                          ToolTip="{Binding Loc[CustomTaskActionTooltip], Mode=OneWay}"
+                          AutomationProperties.Name="{Binding Loc[CustomTaskAction], Mode=OneWay}">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+                            <Setter Property="IsEnabled" Value="{Binding IsAvailable}"/>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                </ComboBox>
 
-                <StackPanel x:Name="MovePanel" Margin="28,2,0,0"
+                <StackPanel x:Name="MovePanel" Margin="0,10,0,0"
                             Visibility="{Binding IsMove, Converter={StaticResource BoolToVisibility}}">
                     <Grid>
                         <Grid.ColumnDefinitions>

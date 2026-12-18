@@ -21,9 +21,9 @@ public static class CustomCleanupPathValidator
     ];
 
     public static CustomPathVerdict Validate(string? path, CustomPathRole role,
-        CustomTaskFilterKind filter = CustomTaskFilterKind.All, CustomTaskAction action = CustomTaskAction.Delete,
+        bool filtered = false, CustomTaskAction action = CustomTaskAction.Delete,
         string? sourcePath = null, bool runElevated = false) =>
-        Validate(path, role, filter, action, new CustomPathProbe(), sourcePath, runElevated);
+        Validate(path, role, filtered, action, new CustomPathProbe(), sourcePath, runElevated);
 
     internal static IReadOnlyList<CustomBlockedRoot>? BlockedRoots(ICustomPathProbe probe, string driveRoot)
     {
@@ -92,7 +92,7 @@ public static class CustomCleanupPathValidator
         return roots;
     }
 
-    internal static CustomPathVerdict Validate(string? path, CustomPathRole role, CustomTaskFilterKind filter,
+    internal static CustomPathVerdict Validate(string? path, CustomPathRole role, bool filtered,
         CustomTaskAction action, ICustomPathProbe probe, string? sourcePath = null, bool runElevated = false)
     {
         static CustomPathVerdict Refuse(string key) => new(false, key, null);
@@ -163,7 +163,7 @@ public static class CustomCleanupPathValidator
                 return Refuse("CustomTaskPathBlocked");
             foreach (var entry in roots)
             {
-                if (entry.AllDeleteOnly && (filter != CustomTaskFilterKind.All || action != CustomTaskAction.Delete))
+                if (entry.AllDeleteOnly && (filtered || action != CustomTaskAction.Delete))
                     continue;
                 if (!Same(Path.GetPathRoot(entry.Path) ?? string.Empty, root))
                     continue;
@@ -188,7 +188,7 @@ public static class CustomCleanupPathValidator
 
             if (role == CustomPathRole.Destination)
             {
-                var source = Validate(sourcePath, CustomPathRole.Source, filter, action, probe, runElevated: runElevated);
+                var source = Validate(sourcePath, CustomPathRole.Source, filtered, action, probe, runElevated: runElevated);
                 if (!source.Allowed)
                     return source;
                 if (SameOrInside(full, source.NormalizedPath!) || SameOrInside(source.NormalizedPath!, full))

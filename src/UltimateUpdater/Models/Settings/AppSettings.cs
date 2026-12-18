@@ -7,10 +7,11 @@ namespace UltimateUpdater.Models.Settings;
 public sealed class AppSettings
 {
     /// <summary>2: the main table's publisher column starts shown; profiles saved before that keep it hidden.
-    /// 3: the scan interval, AC and metered switches moved into <see cref="Automation"/> (see SettingsService.MigrateSchema).</summary>
+    /// 3: the scan interval, AC and metered switches moved into <see cref="Automation"/> (see SettingsService.MigrateSchema).
+    /// 4: an own cleanup task combines age, name and size conditions instead of one filter (<see cref="CustomCleanupTasks"/>).</summary>
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
 
-    public const int CurrentSchemaVersion = 3;
+    public const int CurrentSchemaVersion = 4;
     public ScanSettings Scan { get; set; } = new();
 
     /// <summary>Schedules, conditions and plans of everything the app starts by itself.</summary>

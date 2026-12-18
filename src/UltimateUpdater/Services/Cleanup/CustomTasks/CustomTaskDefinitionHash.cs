@@ -14,15 +14,15 @@ internal static class CustomTaskDefinitionHash
 {
     internal static string Compute(CustomCleanupTask task)
     {
-        var canonical = new StringBuilder("uu-custom-task-v1");
+        var canonical = new StringBuilder("uu-custom-task-v2");
         Add(canonical, task.Id.ToString("D"));
         Add(canonical, task.SourceFolder);
         Add(canonical, task.IncludeSubfolders);
-        Add(canonical, (int)task.Filter);
-        Add(canonical, task.AgeValue);
+        Add(canonical, task.AgeValue?.ToString(CultureInfo.InvariantCulture) ?? string.Empty);
         Add(canonical, (int)task.AgeUnit);
         Add(canonical, task.NamePatterns);
-        Add(canonical, task.SizeBytes);
+        Add(canonical, task.LargerThanBytes?.ToString(CultureInfo.InvariantCulture) ?? string.Empty);
+        Add(canonical, task.SmallerThanBytes?.ToString(CultureInfo.InvariantCulture) ?? string.Empty);
         Add(canonical, (int)task.Action);
         Add(canonical, task.DestinationFolder ?? string.Empty);
         Add(canonical, (int)task.Zip);

@@ -195,9 +195,10 @@ internal static partial class ReviewCatalog
             {
                 Name = "Archive scans",
                 Folder = @"C:\Windows\System32",
-                IsFilterPattern = true,
+                UseName = true,
+                UseLarger = true,
                 NamePatterns = "*.pdf;*.tmp",
-                IsActionMove = true,
+                Action = CustomTaskAction.Move,
                 Destination = Path.Combine(s.Root, "Archive"),
                 Zip = CustomTaskZipMode.OneArchive,
                 RunElevated = true,

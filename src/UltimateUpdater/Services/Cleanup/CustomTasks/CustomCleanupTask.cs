@@ -1,7 +1,9 @@
 using System.IO.Compression;
+using System.Text.Json.Serialization;
 
 namespace UltimateUpdater.Services.Cleanup.CustomTasks;
 
+/// <summary>The one-choice filter of a task saved by an older version. Only read to convert such a task: see <see cref="CustomCleanupTask.MigrateLegacyFilter"/>.</summary>
 public enum CustomTaskFilterKind { All, OlderThan, NamePattern, LargerThan, SmallerThan }
 public enum CustomTaskAgeUnit { Minutes, Hours, Days }
 public enum CustomTaskAction { Delete, RecycleBin, Move }
@@ -15,14 +17,46 @@ public sealed class CustomCleanupTask
     public string Name { get; set; } = string.Empty;
     public string SourceFolder { get; set; } = string.Empty;
     public bool IncludeSubfolders { get; set; } = true;
-    public CustomTaskFilterKind Filter { get; set; }
-    public int AgeValue { get; set; }
+
+    // The conditions are independent and combined with AND: a file is touched only when it meets every one that is set.
+    // None set means every file in the folder.
+
+    /// <summary>Only files last changed longer ago than this (in <see cref="AgeUnit"/>); null = no age condition.</summary>
+    public int? AgeValue { get; set; }
     public CustomTaskAgeUnit AgeUnit { get; set; } = CustomTaskAgeUnit.Days;
 
-    /// <summary>File name patterns separated by semicolons, for example <c>*.pdf;*.tmp</c>.</summary>
+    /// <summary>Only files whose name matches one of these patterns, separated by semicolons, for example <c>*.pdf;*.tmp</c>; empty = no name condition.</summary>
     public string NamePatterns { get; set; } = string.Empty;
 
-    public long SizeBytes { get; set; }
+    /// <summary>Only files bigger than this many bytes; null = no condition.</summary>
+    public long? LargerThanBytes { get; set; }
+
+    /// <summary>Only files smaller than this many bytes; null = no condition.</summary>
+    public long? SmallerThanBytes { get; set; }
+
+    /// <summary>Read from a file written before the conditions became combinable; <see cref="MigrateLegacyFilter"/> turns it into the fields above and clears it, so it is never written.</summary>
+    [JsonPropertyName("filter"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CustomTaskFilterKind? LegacyFilter { get; set; }
+
+    /// <summary>The size of the old single size filter, see <see cref="LegacyFilter"/>.</summary>
+    [JsonPropertyName("sizeBytes"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public long? LegacySizeBytes { get; set; }
+
+    [JsonIgnore]
+    public bool HasAge => AgeValue.HasValue;
+
+    [JsonIgnore]
+    public bool HasNamePatterns => !string.IsNullOrWhiteSpace(NamePatterns);
+
+    [JsonIgnore]
+    public bool HasLargerThan => LargerThanBytes.HasValue;
+
+    [JsonIgnore]
+    public bool HasSmallerThan => SmallerThanBytes.HasValue;
+
+    /// <summary>True when at least one condition narrows the files down (false = the whole folder).</summary>
+    [JsonIgnore]
+    public bool IsFiltered => HasAge || HasNamePatterns || HasLargerThan || HasSmallerThan;
     public CustomTaskAction Action { get; set; } = CustomTaskAction.RecycleBin;
     public string? DestinationFolder { get; set; }
     public CustomTaskZipMode Zip { get; set; }
@@ -38,12 +72,36 @@ public sealed class CustomCleanupTask
 
     internal CustomCleanupTask Copy() => (CustomCleanupTask)MemberwiseClone();
 
+    /// <summary>
+    /// Converts a task saved with the old single filter into conditions. <paramref name="fromOldFile"/>: the file predates the
+    /// conditions, so a missing filter means "everything" and the old age value (always written, 0 when unused) must not
+    /// become an age condition. Without it, only a task that still carries the old fields is converted.
+    /// </summary>
+    internal void MigrateLegacyFilter(bool fromOldFile = false)
+    {
+        if (!fromOldFile && LegacyFilter is null && LegacySizeBytes is null)
+            return;
+
+        var kind = LegacyFilter ?? CustomTaskFilterKind.All;
+        var size = Math.Max(LegacySizeBytes ?? 0, 0);
+        AgeValue = kind == CustomTaskFilterKind.OlderThan ? AgeValue ?? 0 : null;
+        if (kind != CustomTaskFilterKind.NamePattern)
+            NamePatterns = string.Empty;
+        LargerThanBytes = kind == CustomTaskFilterKind.LargerThan ? size : null;
+        SmallerThanBytes = kind == CustomTaskFilterKind.SmallerThan ? size : null;
+        LegacyFilter = null;
+        LegacySizeBytes = null;
+    }
+
     internal void Normalize()
     {
-        AgeValue = Math.Clamp(AgeValue, 0, 100000);
-        SizeBytes = Math.Max(SizeBytes, 0);
-        if (!Enum.IsDefined(Filter))
-            Filter = CustomTaskFilterKind.All;
+        MigrateLegacyFilter();
+        if (AgeValue is { } age)
+            AgeValue = Math.Clamp(age, 0, 100000);
+        if (LargerThanBytes is { } larger)
+            LargerThanBytes = Math.Max(larger, 0);
+        if (SmallerThanBytes is { } smaller)
+            SmallerThanBytes = Math.Max(smaller, 0);
         if (!Enum.IsDefined(AgeUnit))
             AgeUnit = CustomTaskAgeUnit.Days;
         if (!Enum.IsDefined(Action))

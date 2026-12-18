@@ -18,7 +18,7 @@ public static partial class CleanupCatalog
         return new CleanupTarget(
             Id: CustomTaskId(task.Id),
             TitleKey: "CustomTaskRowTitle",
-            DescriptionKey: CustomTaskText.SummaryKey(task.Filter),
+            DescriptionKey: "CustomTaskSummaryLine",
             Kind: CleanupKind.CustomTask,
             DefaultEnabled: false,
             RiskLevel: task.Action == CustomTaskAction.Delete ? CleanupRiskLevel.Considered : CleanupRiskLevel.Safe,

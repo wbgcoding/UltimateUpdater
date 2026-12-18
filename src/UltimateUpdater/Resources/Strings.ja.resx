@@ -5034,19 +5034,28 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>タスク「{0}」を削除しますか？ファイルには影響しません。</value>
   </data>
   <data name="CustomTaskSummaryAll" xml:space="preserve">
-    <value>{0}: すべて、{1}</value>
+    <value>すべて</value>
   </data>
   <data name="CustomTaskSummaryOlder" xml:space="preserve">
-    <value>{0}: {1}より古い、{2}</value>
+    <value>{0}より古い</value>
   </data>
   <data name="CustomTaskSummaryPattern" xml:space="preserve">
-    <value>{0}: 名前が{1}のファイル、{2}</value>
+    <value>名前が{0}</value>
   </data>
   <data name="CustomTaskSummaryLarger" xml:space="preserve">
-    <value>{0}: {1}より大きいファイル、{2}</value>
+    <value>{0}より大きい</value>
   </data>
   <data name="CustomTaskSummarySmaller" xml:space="preserve">
-    <value>{0}: {1}より小さいファイル、{2}</value>
+    <value>{0}より小さい</value>
+  </data>
+  <data name="CustomTaskSummaryAnd" xml:space="preserve">
+    <value>、かつ</value>
+  </data>
+  <data name="CustomTaskSummaryLine" xml:space="preserve">
+    <value>{0}: {1}、{2}</value>
+  </data>
+  <data name="CustomTaskRangeEmpty" xml:space="preserve">
+    <value>サイズの範囲が空です。最小値は最大値より小さくしてください。そうしないと一致するファイルがありません。</value>
   </data>
   <data name="CustomTaskActionDeleteShort" xml:space="preserve">
     <value>削除</value>
@@ -5105,8 +5114,8 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   <data name="CustomTaskWhat" xml:space="preserve">
     <value>対象のファイル</value>
   </data>
-  <data name="CustomTaskWhatAll" xml:space="preserve">
-    <value>すべて</value>
+  <data name="CustomTaskWhatNone" xml:space="preserve">
+    <value>条件が選ばれていません。フォルダー内のすべてのファイルが対象です。</value>
   </data>
   <data name="CustomTaskWhatOlder" xml:space="preserve">
     <value>次より古い</value>
@@ -5187,7 +5196,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>このタスクがクリーンアップするフォルダーです。Windows やプログラムのフォルダーは使えません。</value>
   </data>
   <data name="CustomTaskWhatTooltip" xml:space="preserve">
-    <value>フォルダー内の対象にするファイルを選びます。</value>
+    <value>ファイルが満たす条件にチェックを入れます。チェックした条件をすべて満たすファイルだけが対象です。</value>
   </data>
   <data name="CustomTaskActionTooltip" xml:space="preserve">
     <value>ファイルを削除、ごみ箱へ移動、または移動します。圧縮も選べます。</value>
