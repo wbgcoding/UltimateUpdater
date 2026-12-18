@@ -91,7 +91,6 @@
                                Command="{Binding CopyListCommand}"
                                Icon="{ui:SymbolIcon Copy24}"
                                Content="{Binding Loc[HistoryCopy]}"
-                               ToolTip="{Binding Loc[HistoryCopy]}"
                                AutomationProperties.Name="{Binding Loc[HistoryCopy]}"/>
                     <!-- Asks first (HistoryWindow.xaml.cs); entries still needed to undo an uninstall stay. -->
                     <ui:Button x:Name="HistoryClearButton" Appearance="Secondary" Padding="8,4" FontSize="12" Margin="6,0,0,0"
@@ -99,7 +98,6 @@
                                IsEnabled="{Binding CanClearUpdates}"
                                Icon="{ui:SymbolIcon Delete24}"
                                Content="{Binding Loc[HistoryClear]}"
-                               ToolTip="{Binding Loc[HistoryClear]}"
                                AutomationProperties.Name="{Binding Loc[HistoryClear]}"/>
                 </StackPanel>
 
