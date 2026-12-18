@@ -11,6 +11,14 @@ internal static partial class ReviewCatalog
 {
     private const string CleanupArea = "cleanup";
 
+    /// <summary>A file of the given size (all zero bytes, sparse where the file system allows) so a made-up browser profile has something to measure.</summary>
+    private static void Placeholder(string path, long bytes)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        using var stream = new FileStream(path, FileMode.Create, FileAccess.Write);
+        stream.SetLength(bytes);
+    }
+
     private static void AddCleanup(List<ReviewSurface> list)
     {
         Add(list, "cleanup.choosing", CleanupArea, "Cleanup window before anything is measured", s =>
@@ -80,15 +88,27 @@ internal static partial class ReviewCatalog
                 }
             })));
 
-        // Two installed browsers (made up: the review machine has none) with cookies ticked: the section header carries the login warning.
-        Add(list, "cleanup.browser", CleanupArea, "Cleanup window with the browser section open and cookies ticked, showing the login warning", s =>
+        // Two installed browsers (made up: the review machine has none, so their profile folders are filled with
+        // placeholder files of fixed sizes): Edge opened as a tile with cookies ticked, Firefox left closed.
+        Add(list, "cleanup.browser", CleanupArea, "Cleanup window with the browser section open, the Edge tile expanded and cookies ticked, showing the login warning", s =>
         {
+            var root = Path.Combine(Path.GetTempPath(), "UltimateUpdater-review-browsers");
+            var edge = Path.Combine(root, "Edge", "Default");
+            var firefoxData = Path.Combine(root, "Firefox", "default-release");
+            var firefoxCache = Path.Combine(root, "FirefoxCache", "default-release");
+            Placeholder(Path.Combine(edge, "Cache", "Cache_Data", "data_1"), 412_000_000);
+            Placeholder(Path.Combine(edge, "Code Cache", "js", "index"), 38_000_000);
+            Placeholder(Path.Combine(edge, "Network", "Cookies"), 2_100_000);
+            Placeholder(Path.Combine(edge, "Sessions", "Session_1"), 6_400_000);
+            Placeholder(Path.Combine(firefoxCache, "cache2", "entries", "a1"), 96_000_000);
+            Placeholder(Path.Combine(firefoxData, "cookies.sqlite"), 1_200_000);
+
             CleanupCatalog.BrowsersForTest.Value =
             [
                 new InstalledBrowser("edge", "Microsoft Edge", BrowserFamily.Chromium, ["msedge"],
-                    [new BrowserProfile("Default", @"C:\Review\Edge\Default", @"C:\Review\Edge\Default")]),
+                    [new BrowserProfile("Default", edge, edge)]),
                 new InstalledBrowser("firefox", "Firefox", BrowserFamily.Firefox, ["firefox"],
-                    [new BrowserProfile("default-release", @"C:\Review\Firefox\default-release", null)]),
+                    [new BrowserProfile("default-release", firefoxData, firefoxCache)]),
             ];
             try
             {
@@ -96,10 +116,15 @@ internal static partial class ReviewCatalog
                 {
                     await viewModel.PrescanAsync();
                     foreach (var item in viewModel.Items)
-                        item.IsSelected = item.Target.Kind == CleanupKind.BrowserData && item.Target.Browser?.Kind == BrowserDataKind.Cookies;
+                        item.IsSelected = item.Target.Kind == CleanupKind.BrowserData
+                            && item.Target.Browser is { Kind: BrowserDataKind.Cookies, Browser.Id: "edge" };
 
                     if (viewModel.Groups.FirstOrDefault(g => g.Key == CleanupGroupKey.Browser) is { } group)
+                    {
                         group.IsExpanded = true;
+                        if (group.BrowserTiles.FirstOrDefault(t => t.Id == "edge") is { } tile)
+                            tile.IsExpanded = true;
+                    }
                 }));
             }
             finally

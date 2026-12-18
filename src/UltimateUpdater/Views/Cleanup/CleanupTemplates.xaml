@@ -277,7 +277,7 @@
                  before its chevron), so the sizes read as one column down the whole table. -->
             <Grid Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" MinWidth="96" Margin="0,0,26,0"
                   Visibility="{Binding HasSizeCell, Converter={StaticResource BoolToVisibility}}">
-                <TextBlock Text="{Binding ChosenSizeText}" FontSize="13" FontWeight="SemiBold"
+                <TextBlock x:Name="ItemSizeText" Text="{Binding ChosenSizeText}" FontSize="13" FontWeight="SemiBold"
                            HorizontalAlignment="Right"
                            Visibility="{Binding ShowsSize, Converter={StaticResource BoolToVisibility}}"
                            Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
@@ -735,7 +735,7 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                            <TextBlock x:Name="TileName" Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
                                        TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                             <Border Grid.Column="1" Width="8" Height="8" CornerRadius="4" Margin="8,0,0,0"
@@ -746,7 +746,7 @@
                                     Background="{DynamicResource SystemFillColorCautionBrush}"/>
                         </Grid>
 
-                        <TextBlock Grid.Column="3" Text="{Binding ChosenSizeText}" FontSize="13" FontWeight="SemiBold"
+                        <TextBlock x:Name="TileSizeText" Grid.Column="3" Text="{Binding ChosenSizeText}" FontSize="13" FontWeight="SemiBold"
                                    MinWidth="96" TextAlignment="Right" VerticalAlignment="Center"
                                    Style="{StaticResource TabularNumberText}"
                                    Visibility="{Binding ShowsSize, Converter={StaticResource BoolToVisibility}}"
