@@ -6,6 +6,7 @@ two `.csproj` files and change with routine dependency updates, so they are not 
 | Package | Licence |
 | --- | --- |
 | CommunityToolkit.Mvvm | MIT |
+| Microsoft.Data.Sqlite | MIT |
 | Raffinert.FuzzySharp | MIT |
 | System.Management | MIT |
 | System.ServiceProcess.ServiceController | MIT |
@@ -15,8 +16,9 @@ two `.csproj` files and change with routine dependency updates, so they are not 
 | xunit | Apache-2.0 |
 | xunit.runner.visualstudio | Apache-2.0 |
 
-The first five are bundled in the executable, together with their own dependencies System.CodeDom, System.Diagnostics.EventLog and
-WPF-UI.Abstractions (all MIT) and the self-contained .NET runtime with WPF and Windows Forms (MIT). The
+The first six are bundled in the executable, together with their own dependencies System.CodeDom, System.Diagnostics.EventLog and
+WPF-UI.Abstractions (all MIT), SQLitePCLRaw (Apache-2.0), the native SQLite library from the SQLite package (public domain)
+and the self-contained .NET runtime with WPF and Windows Forms (MIT). The
 last four are test tools and do not ship.
 
 ## Licence texts that ship

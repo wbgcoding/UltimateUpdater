@@ -4404,7 +4404,7 @@ Yönetici haklarıyla devam edilsin mi?</value>
     <value>Web sayfalarının ve resimlerin saklanan kopyaları. Sayfalar sonrasında ilk seferde biraz daha yavaş yüklenir.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>Ziyaret edilen sayfaların listesi. Yer imleri ve parolalar kalır.</value>
+    <value>Ziyaret edilen sayfaların listesi. İndirilenler, yer imleri ve parolalar kalır.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Web sitelerinin sakladığı küçük dosyalar, oturum açmalarınız dahil. Yer imleri ve kayıtlı parolalar kalır.</value>
@@ -4429,6 +4429,45 @@ Yönetici haklarıyla devam edilsin mi?</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>Tarayıcı önceki form girdilerini artık önermez.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: web sitesi önbelleği</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: indirme geçmişi</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Web sitelerinin daha hızlı açılmak için sakladığı betikler, grafik verileri ve çevrimdışı kopyalar. Siteler sonrasında ilk seferde biraz daha yavaş yüklenir.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>İndirilen dosyaların listesi. Dosyaların kendisi bilgisayarda kalır.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>Siteler sonrasında ilk seferde biraz daha yavaş yüklenir, çevrimdışı çalışan siteler verilerini yeniden indirir.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>Tarayıcının indirme listesi boşalır. İndirilen dosyalar silinmez.</value>
+  </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Önbellek</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Web sitesi önbelleği</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Geçmiş</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Indirme geçmişi</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Çerezler</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Açık sekmeler ve oturumlar</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Form girdileri</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Çerezler veya oturumlar işaretli: web sitelerinden çıkış yapılacak.</value>

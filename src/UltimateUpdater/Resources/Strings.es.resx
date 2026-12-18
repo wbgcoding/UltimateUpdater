@@ -4404,7 +4404,7 @@ Esto no se puede deshacer.</value>
     <value>Copias guardadas de páginas web e imágenes. Las páginas cargan algo más despacio la primera vez después.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>La lista de páginas visitadas. Los marcadores y las contraseñas se conservan.</value>
+    <value>La lista de páginas visitadas. Las descargas, los marcadores y las contraseñas se conservan.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Archivos pequeños que guardan los sitios web, incluidos tus inicios de sesión. Los marcadores y las contraseñas guardadas se conservan.</value>
@@ -4429,6 +4429,45 @@ Esto no se puede deshacer.</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>El navegador ya no sugiere datos de formularios anteriores.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: caché de sitios web</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: historial de descargas</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Scripts, datos gráficos y copias sin conexión que los sitios web guardan para arrancar más rápido. Los sitios cargan algo más despacio la primera vez después.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>La lista de archivos descargados. Los archivos en sí se quedan en tu PC.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>Los sitios cargan algo más despacio la primera vez después; los que funcionan sin conexión vuelven a descargar sus datos.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>La lista de descargas del navegador queda vacía. Los archivos descargados no se eliminan.</value>
+  </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Caché</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Caché de sitios web</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Historial</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Historial de descargas</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Pestañas y sesiones abiertas</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Datos de formularios</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Hay cookies o sesiones marcadas: se cerrará tu sesión en los sitios web.</value>

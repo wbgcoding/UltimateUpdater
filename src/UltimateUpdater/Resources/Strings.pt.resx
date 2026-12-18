@@ -4404,7 +4404,7 @@ Continuar com direitos de administrador?</value>
     <value>Cópias guardadas de páginas web e imagens. As páginas carregam um pouco mais devagar na primeira vez depois.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>A lista de páginas visitadas. Favoritos e palavras-passe ficam.</value>
+    <value>A lista de páginas visitadas. Transferências, favoritos e palavras-passe ficam.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Pequenos ficheiros que os sites guardam, incluindo os teus inícios de sessão. Favoritos e palavras-passe guardadas ficam.</value>
@@ -4429,6 +4429,45 @@ Continuar com direitos de administrador?</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>O navegador deixa de sugerir dados de formulários anteriores.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: cache de sites</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: histórico de transferências</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Scripts, dados gráficos e cópias offline que os sites guardam para arrancar mais depressa. Os sites carregam um pouco mais devagar na primeira vez depois.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>A lista de ficheiros transferidos. Os ficheiros em si ficam no PC.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>Os sites carregam um pouco mais devagar na primeira vez depois; os que funcionam offline voltam a obter os seus dados.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>A lista de transferências do navegador fica vazia. Os ficheiros transferidos não são removidos.</value>
+  </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Cache de sites</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Histórico</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Histórico de transferências</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Separadores e sessões abertos</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Dados de formulários</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Cookies ou sessões estão selecionados: vais ser desligado dos sites.</value>

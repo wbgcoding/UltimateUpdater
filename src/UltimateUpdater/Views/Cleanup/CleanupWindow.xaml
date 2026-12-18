@@ -948,8 +948,15 @@
                                     </StackPanel>
                                 </Expander.Header>
 
-                                <ItemsControl ItemsSource="{Binding ItemsView}" AlternationCount="100"
-                                              ItemTemplate="{StaticResource CleanupItemTemplate}"/>
+                                <StackPanel>
+                                    <ItemsControl ItemsSource="{Binding ItemsView}" AlternationCount="100"
+                                                  ItemTemplate="{StaticResource CleanupItemTemplate}"
+                                                  Visibility="{Binding ShowsFlatItems, Converter={StaticResource BoolToVisibility}}"/>
+                                    <!-- The Browser section: one tile per browser, its data kinds as sub-rows. -->
+                                    <ItemsControl x:Name="BrowserTiles" ItemsSource="{Binding BrowserTiles}" AlternationCount="100"
+                                                  ItemTemplate="{StaticResource CleanupBrowserTileTemplate}"
+                                                  Visibility="{Binding HasBrowserTiles, Converter={StaticResource BoolToVisibility}}"/>
+                                </StackPanel>
                             </Expander>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

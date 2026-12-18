@@ -164,7 +164,7 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
     }
 
     [Fact]
-    public async Task Cleaning_history_removes_only_the_history_files()
+    public async Task Cleaning_history_empties_the_history_database_and_removes_its_side_files()
     {
         var profile = EdgeProfile("Default");
         var kept = new[]
@@ -177,14 +177,16 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
         foreach (var file in kept)
             Write(file);
 
-        var gone = new[] { "History", "History-journal", "Visited Links", "Top Sites" }
+        var gone = new[] { "Visited Links", "Top Sites", "Top Sites-journal" }
             .Select(n => Write(Path.Combine(profile, n), new string('x', 100))).ToArray();
+        var history = Path.Combine(profile, "History");
+        FakeChromiumHistory.Create(history, urls: 400, downloads: 3);
         var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
         var service = NewService();
         var target = TargetFor(edge, BrowserDataKind.History);
 
         var scan = await service.ScanAsync(target, CancellationToken.None);
-        Assert.Equal(gone.Sum(TestSizes.Allocated), scan.Bytes);
+        Assert.Equal(gone.Sum(TestSizes.Allocated), scan.Bytes - BrowserDatabaseCleaner.Measure(history, BrowserDatabaseOperation.ChromiumHistory));
         Assert.Equal(4, scan.Files);
         Assert.Equal("Default", Assert.Single(scan.Entries!).DisplayName);
 
@@ -192,7 +194,9 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
 
         Assert.False(outcome.BrowserRunning);
         Assert.Equal(4, outcome.DeletedFiles);
-        Assert.True(outcome.FreedBytes >= 400, "the freed figure is the space on disk, never less than the data");
+        Assert.True(File.Exists(history), "the database is emptied, never deleted");
+        Assert.Equal(0, FakeChromiumHistory.Count(history, "urls"));
+        Assert.Equal(3, FakeChromiumHistory.Count(history, "downloads"));
         Assert.All(gone, f => Assert.False(File.Exists(f), f));
         Assert.All(kept, f => Assert.True(File.Exists(f), f));
     }
@@ -203,18 +207,39 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
         var profile = EdgeProfile("Default");
         Write(Path.Combine(profile, "Cache", "Cache_Data", "f_000001"));
         Write(Path.Combine(profile, "Cache", "Cache_Data", "sub", "f_000002"));
-        Write(Path.Combine(profile, "Code Cache", "js", "index"));
-        Write(Path.Combine(profile, "GPUCache", "data_0"));
+        Write(Path.Combine(profile, "DawnCache", "data_0"));
+        var website = Write(Path.Combine(profile, "GPUCache", "data_0"));
         var untouched = Write(Path.Combine(profile, "Local Storage", "leveldb", "000003.log"));
         var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
 
         var outcome = await NewService().CleanAsync(TargetFor(edge, BrowserDataKind.Cache), null, CancellationToken.None);
 
-        Assert.Equal(4, outcome.DeletedFiles);
+        Assert.Equal(3, outcome.DeletedFiles);
         Assert.True(Directory.Exists(Path.Combine(profile, "Cache", "Cache_Data")));
         Assert.Empty(Directory.GetFileSystemEntries(Path.Combine(profile, "Cache", "Cache_Data")));
-        Assert.Empty(Directory.GetFileSystemEntries(Path.Combine(profile, "GPUCache")));
+        Assert.Empty(Directory.GetFileSystemEntries(Path.Combine(profile, "DawnCache")));
+        Assert.True(File.Exists(website), "the website cache is its own row");
         Assert.True(File.Exists(untouched));
+    }
+
+    [Fact]
+    public async Task Cleaning_the_website_cache_empties_only_its_folders()
+    {
+        var profile = EdgeProfile("Default");
+        var kept = Write(Path.Combine(profile, "Cache", "Cache_Data", "f_000001"));
+        Write(Path.Combine(profile, "Code Cache", "js", "index"));
+        Write(Path.Combine(profile, "GPUCache", "data_0"));
+        Write(Path.Combine(profile, "Service Worker", "CacheStorage", "abc", "0"));
+        var script = Write(Path.Combine(profile, "Service Worker", "ScriptCache", "index"));
+        var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
+
+        var outcome = await NewService().CleanAsync(TargetFor(edge, BrowserDataKind.WebsiteCache), null, CancellationToken.None);
+
+        Assert.Equal(3, outcome.DeletedFiles);
+        Assert.Empty(Directory.GetFileSystemEntries(Path.Combine(profile, "GPUCache")));
+        Assert.Empty(Directory.GetFileSystemEntries(Path.Combine(profile, "Code Cache")));
+        Assert.True(File.Exists(kept));
+        Assert.True(File.Exists(script), "only the cache storage of the service workers is on the list");
     }
 
     [Fact]
@@ -223,10 +248,10 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
         var profile = EdgeProfile("Default");
         for (var i = 0; i < 10; i++)
             Write(Path.Combine(profile, "Cache", "Cache_Data", $"f_{i:D6}"), new string('x', 1_500 + i * 811));
-        Write(Path.Combine(profile, "Code Cache", "js", "index"), new string('y', 90_001));
+        Write(Path.Combine(profile, "DawnCache", "data_0"), new string('y', 90_001));
         var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
         var expected = TestSizes.AllocatedUnder(Path.Combine(profile, "Cache"))
-            + TestSizes.AllocatedUnder(Path.Combine(profile, "Code Cache"));
+            + TestSizes.AllocatedUnder(Path.Combine(profile, "DawnCache"));
         var service = NewService();
         var target = TargetFor(edge, BrowserDataKind.Cache);
 
@@ -242,8 +267,8 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
     {
         var first = EdgeProfile("Default");
         var second = EdgeProfile("Profile 1");
-        var firstHistory = Write(Path.Combine(first, "History"));
-        var secondHistory = Write(Path.Combine(second, "History"));
+        var firstHistory = Write(Path.Combine(first, "Visited Links"));
+        var secondHistory = Write(Path.Combine(second, "Visited Links"));
         var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
         var service = NewService();
         // The browser "starts" as soon as the first profile has been cleaned.
@@ -296,7 +321,7 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
     public async Task A_browser_opened_during_a_pause_stops_the_run_before_the_next_file_entry()
     {
         var profile = EdgeProfile("Default");
-        var files = new[] { "History", "Visited Links", "Top Sites" }
+        var files = new[] { "Visited Links", "Top Sites", "Top Sites-journal" }
             .Select(name => Write(Path.Combine(profile, name)))
             .ToList();
         var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
@@ -363,8 +388,8 @@ public sealed class BrowserCleanupDiscoveryTests : IDisposable
     {
         var first = EdgeProfile("Default");
         var second = EdgeProfile("Profile 1");
-        var firstHistory = Write(Path.Combine(first, "History"));
-        var secondHistory = Write(Path.Combine(second, "History"));
+        var firstHistory = Write(Path.Combine(first, "Visited Links"));
+        var secondHistory = Write(Path.Combine(second, "Visited Links"));
         var edge = Assert.Single(BrowserCleanupDiscovery.Discover(_roots));
 
         await NewService().CleanAsync(TargetFor(edge, BrowserDataKind.History), null, CancellationToken.None,

@@ -4404,7 +4404,7 @@ Continuer avec les droits administrateur ?</value>
     <value>Copies enregistrées de pages web et d'images. Les pages se chargent un peu plus lentement la première fois ensuite.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>La liste des pages visitées. Les favoris et les mots de passe restent.</value>
+    <value>La liste des pages visitées. Les téléchargements, les favoris et les mots de passe restent.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Petits fichiers enregistrés par les sites web, y compris vos connexions. Les favoris et les mots de passe enregistrés restent.</value>
@@ -4429,6 +4429,45 @@ Continuer avec les droits administrateur ?</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>Le navigateur ne propose plus les saisies de formulaires précédentes.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0} : cache des sites web</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0} : historique des téléchargements</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Scripts, données graphiques et copies hors ligne que les sites web conservent pour démarrer plus vite. Les sites se chargent un peu plus lentement la première fois ensuite.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>La liste des fichiers téléchargés. Les fichiers eux-mêmes restent sur le PC.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>Les sites se chargent un peu plus lentement la première fois ensuite, ceux qui fonctionnent hors ligne retéléchargent leurs données.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>La liste des téléchargements du navigateur est vide. Les fichiers téléchargés ne sont pas supprimés.</value>
+  </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Cache des sites web</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Historique des téléchargements</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Onglets et sessions ouverts</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Saisies de formulaires</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Des cookies ou des sessions sont cochés : vous serez déconnecté des sites web.</value>

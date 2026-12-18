@@ -60,6 +60,7 @@ public class XamlBindingTests
             typeof(CleanupViewModel),
             typeof(CleanupGroupViewModel),
             typeof(CleanupItemViewModel),
+            typeof(CleanupBrowserTileViewModel),
             typeof(LeftoverCandidateViewModel),
             typeof(DriverDeviceCandidateViewModel),
             typeof(DriverPackageCandidateViewModel),

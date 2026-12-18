@@ -175,9 +175,10 @@ public sealed class CleanupProfileStore(SettingsService settings, LoggingService
             var selection = new Dictionary<string, bool>(StringComparer.Ordinal);
             foreach (var target in catalog)
             {
+                var tick = false;
                 var restored = target.Kind is not (CleanupKind.RecycleBin or CleanupKind.LeftoverInstalls)
-                    && legacy.ContainsKey(target.Id);
-                selection[target.Id] = restored ? legacy[target.Id] : target.DefaultEnabled;
+                    && CleanupProfileRules.TryGetTick(legacy, target, out tick);
+                selection[target.Id] = restored ? tick : target.DefaultEnabled;
             }
 
             var ticked = selection.Where(e => e.Value).Select(e => e.Key).ToHashSet(StringComparer.Ordinal);

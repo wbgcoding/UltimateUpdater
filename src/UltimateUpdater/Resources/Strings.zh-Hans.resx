@@ -4404,7 +4404,7 @@ Ultimate Updater 无法撤销此操作。</value>
     <value>保存的网页和图片副本。之后第一次打开页面时会稍慢一些。</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>访问过的页面列表。书签和密码会保留。</value>
+    <value>访问过的页面列表。下载记录、书签和密码会保留。</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>网站保存的小文件,包括你的登录状态。书签和已保存的密码会保留。</value>
@@ -4429,6 +4429,45 @@ Ultimate Updater 无法撤销此操作。</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>浏览器不再建议之前的表单条目。</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}:网站缓存</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}:下载记录</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>网站为加快启动而保存的脚本、图形数据和离线副本。之后第一次打开网站时会稍慢一些。</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>已下载文件的列表。文件本身仍保留在电脑上。</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>之后第一次打开网站时会稍慢一些,支持离线的网站会重新获取数据。</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>浏览器的下载列表会被清空。已下载的文件不会被删除。</value>
+  </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>缓存</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>网站缓存</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>下载记录</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookie</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>打开的标签页和会话</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>表单条目</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>已勾选 Cookie 或会话:你将退出网站登录。</value>

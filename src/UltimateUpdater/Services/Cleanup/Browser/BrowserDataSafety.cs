@@ -5,8 +5,18 @@ namespace UltimateUpdater.Services.Cleanup;
 /// <summary>The kinds of browser data a row can clean, each one switched on by the user on its own.</summary>
 public enum BrowserDataKind
 {
+    /// <summary>Stored copies of pages and images the browser can fetch again.</summary>
     Cache,
+
+    /// <summary>Compiled scripts, graphics caches and offline copies sites keep (Chromium only). Part of what
+    /// the cache row removed before it was split; the safe kind like <see cref="Cache"/>.</summary>
+    WebsiteCache,
+
+    /// <summary>The list of visited pages. Chromium keeps its downloads out of it.</summary>
     History,
+
+    /// <summary>The list of downloaded files (the files themselves are never touched).</summary>
+    Downloads,
     Cookies,
     Sessions,
     FormData,
@@ -18,6 +28,24 @@ public enum BrowserFamily
     Chromium,
     Firefox,
 }
+
+/// <summary>What a browser database job does to the file it names. Every operation is a fixed list of
+/// statements over tables of the browser's own schema; nothing is ever built from data found in a file.</summary>
+public enum BrowserDatabaseOperation
+{
+    /// <summary>Chromium <c>History</c>: visited pages, searches and their related tables, downloads kept.</summary>
+    ChromiumHistory,
+
+    /// <summary>Chromium <c>History</c>: only the downloads tables.</summary>
+    ChromiumDownloads,
+
+    /// <summary>Firefox <c>places.sqlite</c>: only the annotations that make up the download list, never the
+    /// bookmarks or visits stored beside them.</summary>
+    FirefoxDownloadAnnotations,
+}
+
+/// <summary>One database file (relative to the profile folder) and what is removed inside it.</summary>
+public sealed record BrowserDatabaseJob(string Relative, BrowserDatabaseOperation Operation);
 
 /// <summary>The two folders every browser path must lie under: the signed-in user's own Local and Roaming
 /// application data. Passed in so a test can use a temporary tree; <see cref="Current"/> is the real one.</summary>
@@ -41,16 +69,15 @@ public static class BrowserDataSafety
     public sealed record Entry(string Relative, bool IsFolder);
 
     private static readonly Entry[] ChromiumCache =
-    [
-        new(@"Cache\Cache_Data", true), new("Code Cache", true), new("GPUCache", true),
-        new(@"Service Worker\CacheStorage", true), new("DawnCache", true), new("GrShaderCache", true),
-    ];
+        [new(@"Cache\Cache_Data", true), new("DawnCache", true), new("GrShaderCache", true)];
 
+    private static readonly Entry[] ChromiumWebsiteCache =
+        [new("Code Cache", true), new("GPUCache", true), new(@"Service Worker\CacheStorage", true)];
+
+    // The History database itself is not here: it is opened and cleaned table by table (see DatabaseJobsFor), never
+    // deleted, so the downloads inside it survive a history cleanup. These are the two small files beside it.
     private static readonly Entry[] ChromiumHistory =
-    [
-        new("History", false), new("History-journal", false), new("Visited Links", false),
-        new("Top Sites", false), new("Top Sites-journal", false),
-    ];
+        [new("Visited Links", false), new("Top Sites", false), new("Top Sites-journal", false)];
 
     private static readonly Entry[] ChromiumCookies =
         [new(@"Network\Cookies", false), new(@"Network\Cookies-journal", false)];
@@ -65,7 +92,18 @@ public static class BrowserDataSafety
     // the sign-in token service, and clearing single tables would mean opening that database: no form data row.
     private static readonly Entry[] ChromiumFormData = [];
 
-    private static readonly Entry[] FirefoxCache = [new("cache2", true)];
+    private static readonly Entry[] FirefoxCache = [new("cache2", true), new("startupCache", true)];
+
+    private static readonly BrowserDatabaseJob[] ChromiumHistoryJobs =
+        [new("History", BrowserDatabaseOperation.ChromiumHistory)];
+
+    private static readonly BrowserDatabaseJob[] ChromiumDownloadJobs =
+        [new("History", BrowserDatabaseOperation.ChromiumDownloads)];
+
+    // places.sqlite also holds the bookmarks, so it is on the never-delete list and is only ever opened for the one
+    // statement that removes the download annotations.
+    private static readonly BrowserDatabaseJob[] FirefoxDownloadJobs =
+        [new("places.sqlite", BrowserDatabaseOperation.FirefoxDownloadAnnotations)];
 
     // A SQLite file goes together with its write-ahead log and shared-memory siblings: a leftover -wal beside a fresh
     // database is replayed into it (the deleted rows come back) or makes Firefox call the database corrupt.
@@ -89,12 +127,13 @@ public static class BrowserDataSafety
     ];
 
     /// <summary>The allowed entries of one data kind for one browser family. Firefox offers no history: its
-    /// history database also holds the bookmarks.</summary>
+    /// history database also holds the bookmarks. Downloads are database jobs, see <see cref="DatabaseJobsFor"/>.</summary>
     public static IReadOnlyList<Entry> EntriesFor(BrowserFamily family, BrowserDataKind kind) =>
         family == BrowserFamily.Chromium
             ? kind switch
             {
                 BrowserDataKind.Cache => ChromiumCache,
+                BrowserDataKind.WebsiteCache => ChromiumWebsiteCache,
                 BrowserDataKind.History => ChromiumHistory,
                 BrowserDataKind.Cookies => ChromiumCookies,
                 BrowserDataKind.Sessions => ChromiumSessions,
@@ -110,8 +149,54 @@ public static class BrowserDataSafety
                 _ => [],
             };
 
+    /// <summary>The database cleanups of one data kind for one browser family: each names one file below the
+    /// profile folder and the fixed set of statements run in it.</summary>
+    public static IReadOnlyList<BrowserDatabaseJob> DatabaseJobsFor(BrowserFamily family, BrowserDataKind kind) =>
+        (family, kind) switch
+        {
+            (BrowserFamily.Chromium, BrowserDataKind.History) => ChromiumHistoryJobs,
+            (BrowserFamily.Chromium, BrowserDataKind.Downloads) => ChromiumDownloadJobs,
+            (BrowserFamily.Firefox, BrowserDataKind.Downloads) => FirefoxDownloadJobs,
+            _ => [],
+        };
+
     /// <summary>True when the browser family offers this data kind at all.</summary>
-    public static bool IsOffered(BrowserFamily family, BrowserDataKind kind) => EntriesFor(family, kind).Count > 0;
+    public static bool IsOffered(BrowserFamily family, BrowserDataKind kind) =>
+        EntriesFor(family, kind).Count > 0 || DatabaseJobsFor(family, kind).Count > 0;
+
+    /// <summary>
+    /// The gate of a database job: true when <paramref name="fullPath"/> is exactly <paramref name="profileRoot"/>
+    /// plus the file of one of the jobs of this data kind and family, under the same rules as
+    /// <see cref="IsAllowed"/> (own application data, no link). The job's own file name is the only list here;
+    /// <c>places.sqlite</c> stays refused by <see cref="IsAllowed"/> for every kind, this gate never deletes.
+    /// </summary>
+    public static bool IsAllowedDatabase(
+        string? fullPath, BrowserDataKind kind, string? profileRoot, BrowserFamily family, BrowserRoots? roots = null)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(fullPath) || string.IsNullOrWhiteSpace(profileRoot)
+                || !Path.IsPathFullyQualified(fullPath) || !Path.IsPathFullyQualified(profileRoot))
+            {
+                return false;
+            }
+
+            var path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(fullPath));
+            var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(profileRoot));
+            if (!IsUnderOwnAppData(root, roots ?? BrowserRoots.Current())
+                || !DatabaseJobsFor(family, kind).Any(j =>
+                    string.Equals(path, Path.Combine(root, j.Relative), StringComparison.OrdinalIgnoreCase)))
+            {
+                return false;
+            }
+
+            return CleanupSafety.IsLocalPathWithoutLinks(path) && !IsReparsePoint(path);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return false;
+        }
+    }
 
     /// <summary>
     /// True when <paramref name="fullPath"/> is, after normalising, exactly <paramref name="profileRoot"/>

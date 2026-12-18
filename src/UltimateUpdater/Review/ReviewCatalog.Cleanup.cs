@@ -12,6 +12,46 @@ internal static partial class ReviewCatalog
 {
     private const string CleanupArea = "cleanup";
 
+    private static ReviewScene BrowserTileScene(ReviewSession session, bool scrollToCookies)
+    {
+        CleanupCatalog.BrowsersForTest.Value =
+        [
+            new InstalledBrowser("edge", "Microsoft Edge", BrowserFamily.Chromium, ["msedge"],
+                [new BrowserProfile("Default", @"C:\Review\Edge\Default", @"C:\Review\Edge\Default")]),
+            new InstalledBrowser("firefox", "Firefox", BrowserFamily.Firefox, ["firefox"],
+                [new BrowserProfile("default-release", @"C:\Review\Firefox\default-release", null)]),
+        ];
+        try
+        {
+            return CleanupScene(session, TimeSpan.Zero, async viewModel =>
+            {
+                await viewModel.PrescanAsync();
+                foreach (var item in viewModel.Items)
+                    item.IsSelected = item.Target.Kind == CleanupKind.BrowserData
+                        && item.Target.Browser is { Kind: BrowserDataKind.Cookies, Browser.Id: "edge" };
+
+                if (viewModel.Groups.FirstOrDefault(g => g.Key == CleanupGroupKey.Browser) is { } group)
+                {
+                    group.IsExpanded = true;
+                    if (group.BrowserTiles.FirstOrDefault(t => t.Id == "edge") is { } tile)
+                        tile.IsExpanded = true;
+                }
+
+                if (scrollToCookies)
+                {
+                    viewModel.ShowAreaCommand.Execute("browser:edge:cookies");
+                    await ReviewPump.SettleAsync();
+                    if (viewModel.Items.FirstOrDefault(i => i.Target.Id == "browser:edge:cookies") is { } cookies)
+                        cookies.IsDetailsExpanded = false;
+                }
+            });
+        }
+        finally
+        {
+            CleanupCatalog.BrowsersForTest.Value = null;
+        }
+    }
+
     private static void AddCleanup(List<ReviewSurface> list)
     {
         Add(list, "cleanup.choosing", CleanupArea, "Cleanup window before anything is measured", s =>
@@ -118,33 +158,12 @@ internal static partial class ReviewCatalog
                 }
             })));
 
-        // Two installed browsers (made up: the review machine has none) with cookies ticked: the section header carries the login warning.
-        Add(list, "cleanup.browser", CleanupArea, "Cleanup window with the browser section open and cookies ticked, showing the login warning", s =>
-        {
-            CleanupCatalog.BrowsersForTest.Value =
-            [
-                new InstalledBrowser("edge", "Microsoft Edge", BrowserFamily.Chromium, ["msedge"],
-                    [new BrowserProfile("Default", @"C:\Review\Edge\Default", @"C:\Review\Edge\Default")]),
-                new InstalledBrowser("firefox", "Firefox", BrowserFamily.Firefox, ["firefox"],
-                    [new BrowserProfile("default-release", @"C:\Review\Firefox\default-release", null)]),
-            ];
-            try
-            {
-                return Task.FromResult(CleanupScene(s, TimeSpan.Zero, async viewModel =>
-                {
-                    await viewModel.PrescanAsync();
-                    foreach (var item in viewModel.Items)
-                        item.IsSelected = item.Target.Kind == CleanupKind.BrowserData && item.Target.Browser?.Kind == BrowserDataKind.Cookies;
-
-                    if (viewModel.Groups.FirstOrDefault(g => g.Key == CleanupGroupKey.Browser) is { } group)
-                        group.IsExpanded = true;
-                }));
-            }
-            finally
-            {
-                CleanupCatalog.BrowsersForTest.Value = null;
-            }
-        });
+        // Two installed browsers (made up: the review machine has none): Edge opened as a tile with cookies ticked,
+        // Firefox left closed. The second surface scrolls to the cookies row so the lower sub-rows and the Firefox tile show.
+        Add(list, "cleanup.browser", CleanupArea, "Cleanup window with the browser section open, the Edge tile expanded and cookies ticked, showing the login warning", s =>
+            Task.FromResult(BrowserTileScene(s, scrollToCookies: false)));
+        Add(list, "cleanup.browser-rows", CleanupArea, "Cleanup window scrolled to the cookies sub-row of the expanded Edge tile and the closed Firefox tile below it", s =>
+            Task.FromResult(BrowserTileScene(s, scrollToCookies: true)));
 
         Add(list, "cleanup.cleaning", CleanupArea, "Cleanup run in progress", s =>
             Task.FromResult(CleanupScene(s, TimeSpan.FromSeconds(4), async viewModel =>

@@ -4404,7 +4404,7 @@ Doorgaan met beheerdersrechten?</value>
     <value>Opgeslagen kopieën van webpagina's en afbeeldingen. Pagina's laden daarna de eerste keer iets langzamer.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>De lijst met bezochte pagina's. Bladwijzers en wachtwoorden blijven staan.</value>
+    <value>De lijst met bezochte pagina's. Downloads, bladwijzers en wachtwoorden blijven staan.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Kleine bestanden die websites opslaan, ook je aanmeldingen. Bladwijzers en opgeslagen wachtwoorden blijven staan.</value>
@@ -4429,6 +4429,45 @@ Doorgaan met beheerdersrechten?</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>De browser stelt eerdere formulierinvoer niet meer voor.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: websitecache</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: downloadgeschiedenis</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Scripts, grafische gegevens en offlinekopieën die websites bewaren om sneller te starten. Sites laden daarna de eerste keer iets langzamer.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>De lijst met gedownloade bestanden. De bestanden zelf blijven op de pc staan.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>Sites laden daarna de eerste keer iets langzamer, sites met een offlinefunctie halen hun gegevens opnieuw op.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>De downloadlijst van de browser is leeg. Gedownloade bestanden worden niet verwijderd.</value>
+  </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Websitecache</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Geschiedenis</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Downloadgeschiedenis</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Open tabbladen en sessies</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Formulierinvoer</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Cookies of sessies zijn aangevinkt: je wordt uitgelogd bij websites.</value>

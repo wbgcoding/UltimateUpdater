@@ -8,6 +8,22 @@ namespace UltimateUpdater.Services.Cleanup;
 /// </summary>
 public static class CleanupProfileRules
 {
+    /// <summary>
+    /// The saved tick of a row. A browser's website cache was part of its cache row before the two were split, so a
+    /// selection saved then has no entry for it: it follows the old cache tick (a ticked cache stays fully ticked).
+    /// </summary>
+    internal static bool TryGetTick(IReadOnlyDictionary<string, bool> selection, CleanupTarget target, out bool ticked)
+    {
+        if (selection.TryGetValue(target.Id, out ticked))
+            return true;
+
+        if (target.Browser is { Kind: BrowserDataKind.WebsiteCache } spec)
+            return selection.TryGetValue($"browser:{spec.Browser.Id}:cache", out ticked);
+
+        ticked = false;
+        return false;
+    }
+
     /// <summary>A row Standard ticks: on by default, safe, and not a repair, drive optimisation or component store row.</summary>
     public static bool InStandard(CleanupTarget t) =>
         t.DefaultEnabled
@@ -42,7 +58,7 @@ public static class CleanupProfileRules
         {
             var selection = userProfile.Selection ?? [];
             return catalog
-                .Where(t => CleanupHeadlessRules.AllowsBulkSelection(t) && selection.TryGetValue(t.Id, out var ticked) && ticked)
+                .Where(t => CleanupHeadlessRules.AllowsBulkSelection(t) && TryGetTick(selection, t, out var ticked) && ticked)
                 .Select(t => t.Id)
                 .ToHashSet(StringComparer.Ordinal);
         }

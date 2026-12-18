@@ -4404,7 +4404,7 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
     <value>保存されたWebページと画像のコピーです。この後の初回は、ページの表示が少し遅くなります。</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>閲覧したページの一覧です。ブックマークとパスワードは残ります。</value>
+    <value>閲覧したページの一覧です。ダウンロード、ブックマーク、パスワードは残ります。</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Webサイトが保存する小さなファイルで、ログイン状態も含まれます。ブックマークと保存済みパスワードは残ります。</value>
@@ -4429,6 +4429,45 @@ Ultimate Updater ではこの操作を元に戻せません。</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>ブラウザーが以前のフォーム入力を候補として表示しなくなります。</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: Webサイトのキャッシュ</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: ダウンロード履歴</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Webサイトが起動を速くするために保存するスクリプト、グラフィックスデータ、オフライン用のコピーです。この後の初回は、サイトの表示が少し遅くなります。</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>ダウンロードしたファイルの一覧です。ファイル自体はPCに残ります。</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>この後の初回は、サイトの表示が少し遅くなります。オフライン対応のサイトはデータを再取得します。</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>ブラウザーのダウンロード一覧が空になります。ダウンロードしたファイルは削除されません。</value>
+  </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>キャッシュ</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Webサイトのキャッシュ</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>ダウンロード履歴</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookie</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>開いているタブとセッション</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>フォームの入力履歴</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>CookieまたはセッションがオンなのでWebサイトからログアウトされます。</value>

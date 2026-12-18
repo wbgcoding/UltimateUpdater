@@ -8,6 +8,13 @@ public partial class CleanupViewModel
     /// <summary>Raised after <see cref="ShowAreaCommand"/> opened the area's section and details; the window brings the row into view. The argument is the target id.</summary>
     public event EventHandler<string>? ScrollToItemRequested;
 
+    /// <summary>A theme switch: every browser tile re-reads the brand brushes it resolved by hand.</summary>
+    public void RefreshThemeBrushes()
+    {
+        foreach (var group in Groups)
+            group.RefreshThemeBrushes();
+    }
+
     /// <summary>Opens the section and the detail list of the area with this target id, then asks the window to scroll to it. An area the list hides by default is revealed first.</summary>
     [RelayCommand]
     private void ShowArea(string? targetId)
@@ -21,6 +28,9 @@ public partial class CleanupViewModel
             ShowAllCategories = true;
 
         group.IsExpanded = true;
+        if (group.TileOf(item) is { } tile)
+            tile.IsExpanded = true;
+
         item.IsDetailsExpanded = true;
         ScrollToItemRequested?.Invoke(this, item.Target.Id);
     }

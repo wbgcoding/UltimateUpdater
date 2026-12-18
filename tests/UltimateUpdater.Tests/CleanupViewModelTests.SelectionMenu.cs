@@ -43,7 +43,7 @@ public partial class CleanupViewModelTests
     {
         var viewModel = CreateWithEdge();
         ElevationService.IsElevatedForTest.Value = true;
-        var personal = viewModel.Items.Where(i => i.Target.Kind == CleanupKind.BrowserData && i.Target.Browser!.Kind != BrowserDataKind.Cache).ToList();
+        var personal = viewModel.Items.Where(i => i.Target.Kind == CleanupKind.BrowserData && i.Target.Browser!.Kind is not (BrowserDataKind.Cache or BrowserDataKind.WebsiteCache)).ToList();
         Assert.NotEmpty(personal);
         var restorePoints = viewModel.Items.Single(i => i.Target.Kind == CleanupKind.RestorePoints);
 

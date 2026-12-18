@@ -4404,7 +4404,7 @@ Continuați cu drepturi de administrator?</value>
     <value>Copii salvate ale paginilor web și imaginilor. Paginile se încarcă puțin mai lent prima dată după aceea.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>Lista paginilor vizitate. Marcajele și parolele rămân.</value>
+    <value>Lista paginilor vizitate. Descărcările, marcajele și parolele rămân.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Fișiere mici salvate de site-uri, inclusiv autentificările tale. Marcajele și parolele salvate rămân.</value>
@@ -4429,6 +4429,45 @@ Continuați cu drepturi de administrator?</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>Browserul nu mai sugerează datele introduse anterior în formulare.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: cache-ul site-urilor</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: istoricul descărcărilor</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Scripturi, date grafice și copii offline pe care site-urile le păstrează ca să pornească mai repede. Site-urile se încarcă puțin mai lent prima dată după aceea.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>Lista fișierelor descărcate. Fișierele în sine rămân pe PC.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>Site-urile se încarcă puțin mai lent prima dată după aceea, iar cele cu funcție offline își descarcă din nou datele.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>Lista de descărcări a browserului devine goală. Fișierele descărcate nu sunt șterse.</value>
+  </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Cache-ul site-urilor</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>Istoric</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Istoricul descărcărilor</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookie-uri</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>File și sesiuni deschise</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Date din formulare</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Sunt bifate cookie-uri sau sesiuni: vei fi deconectat de pe site-uri.</value>

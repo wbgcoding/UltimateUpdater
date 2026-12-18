@@ -35,10 +35,10 @@ public static class CleanupHeadlessRules
                 or CleanupKind.CustomTask);
     }
 
-    /// <summary>A browser row for anything but the cache: it removes something the user keeps (logins, history, open tabs, saved entries).</summary>
+    /// <summary>A browser row for anything but the two caches: it removes something the user keeps (logins, history, open tabs, saved entries).</summary>
     private static bool IsPersonalBrowserData(CleanupTarget target) =>
         target.Kind == CleanupKind.BrowserData
-        && (target.Browser is null || target.Browser.Kind != BrowserDataKind.Cache);
+        && (target.Browser is null || target.Browser.Kind is not (BrowserDataKind.Cache or BrowserDataKind.WebsiteCache));
 
     /// <summary>
     /// The ids of the catalogue rows that need administrator rights AND may run unattended: the only rows the

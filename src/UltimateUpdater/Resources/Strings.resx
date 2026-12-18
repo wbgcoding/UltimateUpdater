@@ -4404,7 +4404,7 @@ Continue with admin rights?</value>
     <value>Stored copies of web pages and images. Pages load a little slower the first time afterwards.</value>
   </data>
   <data name="CleanupBrowserHistoryDesc" xml:space="preserve">
-    <value>The list of visited pages. Bookmarks and passwords stay.</value>
+    <value>The list of visited pages. Downloads, bookmarks and passwords stay.</value>
   </data>
   <data name="CleanupBrowserCookiesDesc" xml:space="preserve">
     <value>Small files websites store, including your logins. Bookmarks and saved passwords stay.</value>
@@ -4429,6 +4429,45 @@ Continue with admin rights?</value>
   </data>
   <data name="CleanupBrowserFormDataConsequence" xml:space="preserve">
     <value>The browser no longer suggests earlier form entries.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCache" xml:space="preserve">
+    <value>{0}: website cache</value>
+  </data>
+  <data name="CleanupBrowserDownloads" xml:space="preserve">
+    <value>{0}: download history</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheDesc" xml:space="preserve">
+    <value>Scripts, graphics data and offline copies that websites keep to start faster. Sites load a little slower the first time afterwards.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsDesc" xml:space="preserve">
+    <value>The list of downloaded files. The files themselves stay on your PC.</value>
+  </data>
+  <data name="CleanupBrowserWebsiteCacheConsequence" xml:space="preserve">
+    <value>Sites load a little slower the first time afterwards, sites that work offline fetch their data again.</value>
+  </data>
+  <data name="CleanupBrowserDownloadsConsequence" xml:space="preserve">
+    <value>The browser's download list is empty. Downloaded files are not removed.</value>
+  </data>
+  <data name="CleanupBrowserRowCache" xml:space="preserve">
+    <value>Cache</value>
+  </data>
+  <data name="CleanupBrowserRowWebsiteCache" xml:space="preserve">
+    <value>Website cache</value>
+  </data>
+  <data name="CleanupBrowserRowHistory" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="CleanupBrowserRowDownloads" xml:space="preserve">
+    <value>Download history</value>
+  </data>
+  <data name="CleanupBrowserRowCookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="CleanupBrowserRowSessions" xml:space="preserve">
+    <value>Open tabs and sessions</value>
+  </data>
+  <data name="CleanupBrowserRowFormData" xml:space="preserve">
+    <value>Form entries</value>
   </data>
   <data name="CleanupBrowserGroupWarning" xml:space="preserve">
     <value>Cookies or sessions are ticked: you will be logged out of websites.</value>
