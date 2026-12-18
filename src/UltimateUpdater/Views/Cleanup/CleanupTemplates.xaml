@@ -678,4 +678,85 @@
         </Border>
         </Grid>
     </DataTemplate>
+
+    <!-- One browser of the Browser section: a tile whose header carries the tri-state box (ticks the caches only),
+         the brand mark (a globe where none is bundled), the name, a caution dot while something personal is ticked
+         and the size, and whose body is the ordinary target row for each data kind. -->
+    <DataTemplate x:Key="CleanupBrowserTileTemplate">
+        <Grid x:Name="TileShell"
+              Visibility="{Binding IsVisibleUnderFilter, Converter={StaticResource BoolToVisibility}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Grid.Row="0" Height="1" BorderThickness="0,1,0,0" SnapsToDevicePixels="True"
+                    BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Path=(ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=ContentPresenter}}" Value="0">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+            </Border>
+            <Expander x:Name="BrowserTile" Grid.Row="1" IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
+                      AutomationProperties.Name="{Binding Name}"
+                      Style="{StaticResource CleanupBrowserTile}">
+                <Expander.Header>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <CheckBox x:Name="TileCheckBox" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0"
+                                  IsThreeState="True" IsChecked="{Binding IsSelected, Mode=OneWay}"
+                                  Command="{Binding ToggleSelectionCommand}"
+                                  AutomationProperties.Name="{Binding Name}"/>
+
+                        <Border Grid.Column="1" Width="24" Height="24" CornerRadius="6" Margin="0,0,10,0"
+                                VerticalAlignment="Center" Background="{Binding TileBackground}">
+                            <Grid>
+                                <Path Data="{Binding BrandGeometry}" Fill="{Binding BrandBrush}" Stretch="Uniform"
+                                      Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Visibility="{Binding UsesBrandMark, Converter={StaticResource BoolToVisibility}}"/>
+                                <ui:SymbolIcon Symbol="Globe24" FontSize="14" Foreground="{Binding BrandBrush}"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Visibility="{Binding UsesBrandMark, Converter={StaticResource InverseBoolToVisibility}}"/>
+                            </Grid>
+                        </Border>
+
+                        <Grid Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold"
+                                       TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                            <Border Grid.Column="1" Width="8" Height="8" CornerRadius="4" Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding ShowsSelectedRisk, Converter={StaticResource BoolToVisibility}}"
+                                    ToolTip="{Binding SelectedRiskHint}"
+                                    AutomationProperties.Name="{Binding SelectedRiskHint}"
+                                    Background="{DynamicResource SystemFillColorCautionBrush}"/>
+                        </Grid>
+
+                        <TextBlock Grid.Column="3" Text="{Binding ChosenSizeText}" FontSize="13" FontWeight="SemiBold"
+                                   MinWidth="96" TextAlignment="Right" VerticalAlignment="Center"
+                                   Style="{StaticResource TabularNumberText}"
+                                   Visibility="{Binding ShowsSize, Converter={StaticResource BoolToVisibility}}"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                    </Grid>
+                </Expander.Header>
+
+                <ItemsControl ItemsSource="{Binding ChildrenView}" AlternationCount="100"
+                              ItemTemplate="{StaticResource CleanupItemTemplate}"/>
+            </Expander>
+        </Grid>
+    </DataTemplate>
 </ResourceDictionary>

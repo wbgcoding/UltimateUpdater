@@ -146,6 +146,7 @@ public partial class CleanupWindow
         Closed += (_, _) => viewModel.PropertyChanged -= OnViewModelPropertyChanged;
         viewModel.ScrollToItemRequested += OnScrollToItemRequested;
         Closed += (_, _) => viewModel.ScrollToItemRequested -= OnScrollToItemRequested;
+        HookThemeBrushes(viewModel);
 
         void OnAnnouncement(string text, bool important) => Announcer.Announce(this, text, important);
         viewModel.Announcement += OnAnnouncement;
