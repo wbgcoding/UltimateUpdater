@@ -3230,8 +3230,14 @@ Continuare con privilegi di amministratore?</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Salva diagnostica</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>Questo è tutto ciò che conterrà il file. Resta sul tuo PC finché non lo invii tu stesso. Il tuo nome utente è sostituito in ogni percorso.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Nome utente sostituito</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Resta su questo PC finché non lo invii</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>Questo è tutto ciò che conterrà il file.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>Sistema</value>

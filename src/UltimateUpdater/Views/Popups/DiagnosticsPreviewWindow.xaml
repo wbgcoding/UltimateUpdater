@@ -26,9 +26,28 @@
             </ui:TitleBar.Icon>
         </ui:TitleBar>
 
-        <TextBlock x:Name="DiagnosticsIntroText" Grid.Row="1" Margin="20,4,20,12" TextWrapping="Wrap" FontSize="13"
-                   Text="{Binding Loc[DiagnosticsIntro]}"
-                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+        <!-- A subtitle and two short facts, each led by an icon, instead of one paragraph. -->
+        <StackPanel x:Name="DiagnosticsIntroText" Grid.Row="1" Margin="20,4,20,12">
+            <TextBlock TextWrapping="Wrap" FontSize="13"
+                       Text="{Binding Loc[DiagnosticsSubtitle]}"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+            <WrapPanel Margin="0,6,0,0">
+                <StackPanel Orientation="Horizontal" Margin="0,0,20,2">
+                    <ui:SymbolIcon Symbol="LockClosed16" FontSize="14" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock Margin="6,0,0,0" FontSize="13" VerticalAlignment="Center"
+                               Text="{Binding Loc[DiagnosticsStaysLocal]}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                    <ui:SymbolIcon Symbol="Person16" FontSize="14" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock Margin="6,0,0,0" FontSize="13" VerticalAlignment="Center"
+                               Text="{Binding Loc[DiagnosticsUserReplaced]}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+            </WrapPanel>
+        </StackPanel>
 
         <!-- Each tab is the exact text of one file in the zip. The text box is read-only and selectable; its own
              scrollbars are the framework's (Style x:Null), so a long log scrolls inside the tab. -->

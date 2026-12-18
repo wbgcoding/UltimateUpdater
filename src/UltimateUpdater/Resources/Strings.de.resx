@@ -3230,8 +3230,14 @@ Mit Admin-Rechten fortfahren?</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Diagnose speichern</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>Das ist alles, was die Datei enthält. Sie bleibt auf deinem PC, bis du sie selbst verschickst. Dein Benutzername ist in jedem Pfad ersetzt.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Benutzername ersetzt</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Bleibt auf diesem PC, bis du sie sendest</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>Das ist alles, was die Datei enthält.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>System</value>

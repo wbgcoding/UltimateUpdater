@@ -3230,8 +3230,14 @@ Continuar com direitos de administrador?</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Salvar diagnóstico</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>Isto é tudo o que o arquivo vai conter. Ele fica no seu PC até você enviá-lo por conta própria. Seu nome de usuário é substituído em cada caminho.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Nome de usuário substituído</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Fica neste PC até você enviar</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>Isto é tudo o que o arquivo vai conter.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>Sistema</value>

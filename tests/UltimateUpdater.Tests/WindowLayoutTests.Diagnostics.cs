@@ -47,7 +47,7 @@ public partial class WindowLayoutTests
             var lastHeaderRight = headers.Max(item => item.TransformToAncestor(content).Transform(new Point(item.ActualWidth, 0)).X);
             Assert.True(lastHeaderRight <= width, $"The tab headers end at {lastHeaderRight:0}px, past the {width}px window.");
 
-            var intro = FindByName<TextBlock>(content, "DiagnosticsIntroText")!;
+            var intro = FindByName<FrameworkElement>(content, "DiagnosticsIntroText")!;
             var introBottom = intro.TransformToAncestor(content).Transform(new Point(0, intro.ActualHeight)).Y;
             var tabsTop = tabs.TransformToAncestor(content).Transform(new Point(0, 0)).Y;
             Assert.True(introBottom <= tabsTop + 1, $"The intro ends at {introBottom:0}px, over the tabs at {tabsTop:0}px.");

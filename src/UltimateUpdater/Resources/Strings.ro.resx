@@ -3230,8 +3230,14 @@ Continuați cu drepturi de administrator?</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Salvează diagnosticul</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>Acesta este tot ce va conține fișierul. Rămâne pe PC-ul tău până îl trimiți tu însuți. Numele tău de utilizator este înlocuit în fiecare cale.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Numele de utilizator este înlocuit</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Rămâne pe acest PC până îl trimiți</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>Acesta este tot ce va conține fișierul.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>Sistem</value>

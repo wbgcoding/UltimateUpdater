@@ -3230,8 +3230,14 @@ Kontynuować z uprawnieniami administratora?</value>
   <data name="DiagnosticsTitle" xml:space="preserve">
     <value>Zapisz diagnostykę</value>
   </data>
-  <data name="DiagnosticsIntro" xml:space="preserve">
-    <value>To wszystko, co zawiera plik. Zostaje na Twoim komputerze, dopóki sam go nie wyślesz. Twoja nazwa użytkownika jest zastąpiona w każdej ścieżce.</value>
+  <data name="DiagnosticsUserReplaced" xml:space="preserve">
+    <value>Nazwa użytkownika zastąpiona</value>
+  </data>
+  <data name="DiagnosticsStaysLocal" xml:space="preserve">
+    <value>Zostaje na tym komputerze do wysłania</value>
+  </data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve">
+    <value>To wszystko, co zawiera plik.</value>
   </data>
   <data name="DiagnosticsPartSystem" xml:space="preserve">
     <value>System</value>
