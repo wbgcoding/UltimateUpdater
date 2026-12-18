@@ -64,6 +64,15 @@ public partial class WindowLayoutTests
             var right = sections.Where(s => SectionBoundsIn(s, page).X >= middle).ToList();
             Assert.True(left.Count >= 3 && right.Count >= 3, $"columns hold {left.Count} and {right.Count} sections: " + string.Join("; ", sections.Select(s => s.GetType().Name + " " + SectionBoundsIn(s, page))));
 
+            // the two top headers sit on one line
+            double HeaderTop(FrameworkElement section)
+            {
+                var header = VisualDescendants<TextBlock>(section).First(UltimateUpdater.Views.Behaviors.SettingsSearchIndexer.GetIsSectionHeader);
+                return header.TranslatePoint(new Point(0, 0), page).Y;
+            }
+            Assert.True(Math.Abs(HeaderTop(left[0]) - HeaderTop(right[0])) < 0.5,
+                $"top headers at {HeaderTop(left[0]):0.#} and {HeaderTop(right[0]):0.#}");
+
             // section order: the left column is a prefix of the sections, the right one the rest
             Assert.Equal(sections.Take(left.Count), left);
             Assert.Equal(sections.Skip(left.Count), right);

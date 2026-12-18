@@ -20,6 +20,10 @@ public sealed class SectionColumnsPanel : Panel
     /// <summary>Space between the two columns.</summary>
     public const double ColumnGap = 24;
 
+    /// <summary>The page's first header sits 4 px below the top (ScanSection), every other header 16 px
+    /// (SectionHeader style), so the right column starts this much higher to put both top headers on one line.</summary>
+    public const double RightColumnLead = 12;
+
     // Visible sections placed in the left column (the rest go right); -1 = split not made yet.
     private int _leftCount = -1;
     private string _splitKey = "";
@@ -95,7 +99,7 @@ public sealed class SectionColumnsPanel : Panel
         }
 
         var columnWidth = ColumnWidth(arrangeSize.Width);
-        double left = 0, right = 0;
+        double left = 0, right = -RightColumnLead;
         var placed = 0;
         foreach (var child in Shown())
         {
